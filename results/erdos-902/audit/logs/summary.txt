@@ -1,0 +1,16 @@
+Z47 DONE n=47 m=23 K=4 nodes=390235 found=0 secs=3
+Z49 DONE n=49 m=24 K=4 nodes=749719 found=0 secs=6
+Z7xZ7 DONE n=49 m=24 K=4 nodes=773887 found=0 secs=6
+Z51 DONE n=51 m=25 K=4 nodes=1454727 found=0 secs=12
+Z53 DONE n=53 m=26 K=4 nodes=2794187 found=0 secs=27
+Z55 DONE n=55 m=27 K=4 nodes=5453647 found=0 secs=58
+Z11sdZ5 DONE n=55 m=27 K=4 nodes=9518779 found=0 secs=100
+Z57 DONE n=57 m=28 K=4 nodes=10658675 found=0 secs=129
+Z19sdZ3 DONE n=57 m=28 K=4 nodes=16411087 found=0 secs=233
+Z59 fix=1 DONE n=59 m=29 K=4 nodes=10423456 found=0 secs=186
+Z61 fix=1 DONE n=61 m=30 K=4 nodes=20566308 found=0 secs=460
+Z63 fix=1 DONE n=63 m=31 K=4 nodes=40885180 found=0 secs=1095
+Z3xZ21 fix=1 DONE n=63 m=31 K=4 nodes=48218212 found=0 secs=969
+Z65 fix=1 DONE n=65 m=32 K=4 nodes=81321406 found=0 secs=1572
+Z3x(Z7sdZ3) fix=0 DONE n=63 m=31 K=4 nodes=152853051 found=0 secs=2221
+Z7sdZ9 fix=0 DONE n=63 m=31 K=4 nodes=149768831 found=0 secs=2163

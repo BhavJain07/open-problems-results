@@ -1,0 +1,2 @@
+n=5 graphs=34
+DONE n=5 mod=1 rem=0 graphs=34 switching_classes_up_to_iso=62 signed_graphs_up_to_iso=406 nonreconstructible_iso_classes=0 collision_groups=0

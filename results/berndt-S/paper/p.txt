@@ -1,0 +1,1273 @@
+                                                             AN ARITHMETIC SUM ASSOCIATED
+                                                           WITH THE CLASSICAL THETA FUNCTION
+
+                                                       BRUCE C. BERNDT, RAGHAVENDRA BHAT, JEFFREY L. MEYER,
+                                                                  LIKUN XIE, ALEXANDRU ZAHARESCU
+
+
+                                                  Abstract. The sum S(h, k) := k−1            j+1+[hj/k]
+
+
+
+
+arXiv:2501.03234v3 [math.NT] 9 Jan 2026
+                                                                                   P
+                                                                                      j=1 (−1)           appears in the modular trans-
+                                                  formation formulae of the classical theta function ϑ3 (z). The double sum S(k) :=
+                                                  Pk−1
+                                                     h=1 S(h, k) has a remarkable distribution of values. Although properties for S(k)
+                                                  and a related sum can be established, several interesting conjectures are open.
+
+
+
+
+                                                                      1. Introduction and Motivation
+                                            The arithmetical sum
+                                                                                        k−1
+                                                                                        X
+                                                                           S(h, k) :=         (−1)j+1+[hj/k] ,                           (1.1)
+                                                                                        j=1
+                                          where h and k are positive integers and [x] is the greatest integer less than or equal
+                                          to x, appears in the transformation formula for the classical theta function ϑ3 (z). The
+                                          sum S(h, k) is analogous to the classical Dedekind sum s(h, k), which appears in the
+                                          transformation formula for the Dedekind eta-function η(z).
+                                             For each positive integer k, define
+                                                                                          k−1
+                                                                                          X
+                                                                                S(k) :=           S(h, k).                               (1.2)
+                                                                                          h=1
+                                          Initial calculations led us to make the following conjecture.
+                                          Conjecture 1.1. For each odd prime k > 5,
+                                                                                      S(k) > 0.
+                                            Conjecture 1.1 appears to be very difficult to prove. Further conjectures arising from
+                                          our calculations are given in Section 3.
+                                            A priori, since S(k) is the sum of (k − 1)2 summands, each equal to either +1 or
+                                          −1, one naturally would expect that neither sign would dominate; i.e., S(k) would be
+                                          positive roughly half of the time. But this intuition is apparently misleading. From the
+                                          definition of S(k) in (1.2) and our arguments in the sequel, we see that the difficulties
+                                          we face in proving Conjecture 1.1 arise from a more fundamental problem, namely, our
+
+                                             2020 Mathematics Subject Classification. Primary 11N56; Secondary 11N37, 11F20.
+                                             Key words and phrases. arithmetic sums, theta function ϑ3 (z), analogue of Dedekind sum, asymp-
+                                          totic formula, Riemann zeta function.
+                                                                                              1
+2                 B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+lack of knowledge about the distribution of the residues of hj modulo k, where k is
+prime and 1 ≤ j, h ≤ k − 1.
+   In this paper, we shall also study analogues of S(h, k) and S(k). To that end, define
+                                                 2k−1
+                                                 X
+                                      T (k) :=          T (h, k),                     (1.3)
+                                                 h=1
+
+where
+                                             2k−1
+                                             X
+                              T (h, k) :=           (−1)j+1+[hj/k] .                  (1.4)
+                                              j=1
+
+In contrast to S(k), we obtain in Section 5 an asymptotic formula for a sum closely
+related to T (k).
+   There exists an extensive literature on the Dedekind sum s(h, k). E.g., see the treatise
+of H. Rademacher and E. Grosswald [7]. In contrast, little is known about S(h, k). In
+Section 7, several elementary properties of S(h, k), S(k), T (h, k), and T (k) are proved.
+   At a more recondite level, the map which sends a pair (j, k) to the congruence class of
+hj modulo k describes a surface modulo k, and one may reinterpret the main questions
+discussed in this paper in terms of some delicate/subtle properties of this surface. We
+remark in passing that those level curves on this surface given by congruences of the
+form hj ≡ C (mod k), where C and k are co-prime, are modular hyperbolas modulo k.
+Modular hyperbolas come with their own interesting distribution problems, results, and
+conjectures. For a survey on modular hyperbolas, the reader is referred to I. E. Shpar-
+linski’s comprehensive paper [8].
+   We close our introduction with an outline of the remainder of the paper. In the
+next section, we offer the transformation formula of ϑ3 (z). Section 3 provides the
+conjectures, which motivated this paper. In Section 4, we establish some preliminary
+results, which are needed in Section 5, in which we prove an asymptotic formula for
+a sum closely related to T (k). In Section 6, we employ both elementary and analytic
+methods to establish several lower bounds for S(k), which point out the difficulties we
+face in proving the conjectures of Section 3. Lastly, we establish some elementary facts
+about S(k) in Section 7.
+
+      2. Transformation Formulas and Background for S(h, k) and S(k)
+    Recall that the Dedekind eta-function η(z) is defined by
+                                      ∞
+                                      Y
+                     η(z) := q 1/24       (1 − q n ),     q = e2πiz ,   z ∈ H.
+                                      n=1
+
+The Dedekind eta-function satisfies a well-known transformation formula [6, p. 145].
+(Here, and in what follows, log w denotes the principal value of the logarithm.) If c and
+d are co-prime integers with c > 0, and if
+                                             az + b
+                                 V (z) =            ,      z ∈ H,
+                                             cz + d
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                     3
+
+then                                                      
+                                             1      cz + d
+                log{η(V (z))} = log{η(z)} + log              + πis(−d, c),
+                                             2         i
+where s(d, c) is the Dedekind sum defined by
+                                       c−1       
+                                       X      dj        j
+                            s(d, c) :=                       ,
+                                               c         c
+                                         j=1
+
+and where                           (
+                                     x − [x] − 12 ,        if x ∈
+                                                                / Z,
+                           ((x)) :=
+                                     0,                    if x ∈ Z.
+Dedekind sums satisfy a famous reciprocity theorem [7, p. 4, Theorem 1]. If c and d are
+co-prime, positive integers, then
+                                                              
+                                           1  1 c      1     d
+                      s(c, d) + s(d, c) = − +       +     +      .                (2.1)
+                                           4 12 d cd c
+  Next, recall that the classical theta function ϑ3 (z) is defined by
+                                      ∞
+                                               2
+                                      X
+                         ϑ3 (z) :=          qn ,   q = eπiz ,   z ∈ H.
+                                     n=−∞
+
+The function log{ϑ3 (z)} obeys a modular transformation formula [1, p. 339, Theorem
+4.1]. If c and d are co-prime integers of opposite parity with c > 0, and if
+                                            az + b
+                                   V (z) =         , z ∈ H,
+                                            cz + d
+then
+                                               1            1     1
+              log{ϑ3 (V (z)} = log{ϑ3 (z)} + log(cz + d) − πi + πiS(d, c),
+                                               2            4     4
+where S(d, c) is defined by (1.1). The sum S(d, c) satisfies a beautiful reciprocity the-
+orem [1, p. 339, Theorem 4.2]. Let c and d be positive, co-prime integers of opposite
+parity. Then,
+                                     S(d, c) + S(c, d) = 1.                           (2.2)
+(Note that the sum S(d, c) has one less term than the corresponding sum appearing in
+[1, p. 339].) Thus, S(d, c) is an analogue of the Dedekind sum s(d, c), and the reciprocity
+theorem (2.2) is an analogue of (2.1).
+
+                  3. Numerical Calculations and Conjectures
+   The tables that follow give the first few values for S(k) and T (k). In contrast to S(k),
+all of the values of T (k) are negative. See Lemma 4.1, which verifies this observation.
+
+                                     Table 1. S(k) values
+
+           k 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+          S(k) 0 1 2 5 4 7 10 11 11 8 17 14 21 20 15 18 39 24 21 38
+4                 B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+                                  Table 2. T (k) values
+
+       k   1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+     T (k) -1 -1 -5 -1 -9 -9 -13 -1 -25 -17 -21 -17 -25 -25 -61 -1 -33 -49 -37 -33
+
+
+  Numerical calculations suggest that Conjecture 1.1 can be strengthened. First, there
+are only 17 primes less than 10000, namely, 2, 3, 5, 7, 11, 13, 17, 23, 29, 41, 53, 59,
+83, 113, 149, 179, 233, for which S(k) is less than 2k. Thus, we record the following
+conjecture.
+Conjecture 3.1. For each prime k > 233,
+                                        S(k) > 2k.
+   Moreover, with 3119 being the largest, there are only 87 primes less than 10000 that
+fail the inequality S(k) < 3k: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53,
+59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 131, 137, 139, 149, 163, 167,
+173, 179, 193, 197, 233, 239, 251, 257, 263, 269, 293, 317, 347, 349, 359, 383, 389, 419,
+439, 443, 449, 479, 503, 509, 557, 563, 569, 593, 599, 683, 719, 743, 797, 809, 827, 839,
+863, 1013, 1019, 1049, 1103, 1229, 1259, 1409, 1733, 1889, 1913, 2339, 2459, 2969, 3119.
+Accordingly, we make the following conjecture:
+Conjecture 3.2. For each prime k > 3119,
+                                        S(k) > 3k.
+    For primes k ≤ 50000, there are 8 pairs
+           {(32603, 126466), (33149, 126068), (34649, 134104), (34913, 137712)},
+
+           {(35573, 137420), (41579, 165026), (44909, 175916), (49139, 189522)}
+that do not satisfy the inequality S(k) > 4k when k is a prime. In particular, note that
+the largest value of k in this set is 49139, which is close to 50000. Therefore, on the
+basis of our data, at this point, we cannot make the conjecture S(k) > 4k for primes k.
+   As we increase the number of calculated values of S(k), where k is prime, the slope of
+the best fit straight line increases. The best fit straight line and the best fit (quadratic)
+curve (both colored black on the graph) are extremely close together, indicating an
+almost linear growth, as claimed in Conjecture 3.3 below. The best fit straight line has
+a slope of approximately 5.7.
+   On the other hand, if we attempt to find best fit curves involving higher powers of k
+and logarithms, we do not find any fits that are convincingly more accurate. Thus, S(k)
+appears to have a growth rate that is slightly greater than linear. With some temerity,
+we then make the following conjecture.
+Conjecture 3.3. Let C1 and C2 be any fixed positive numbers. Let ϵ > 0 be fixed.
+Then, for all primes k sufficiently large,
+                                  C1 k < S(k) < C2 k 1+ϵ .
+       AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                 5
+
+   Although the summands of S(k) are only trivial exponential sums, the second in-
+equality in Conjecture 3.3 is perhaps analogous to conjectures in prime number theory
+for which “square-root cancellation” is surmised.
+   We provide two graphs below. The first image depicts the values of S(k) for k = 1
+to k = 10000. Note that there are several negative values of S(k). In the second graph,
+for primes k, such that 1 ≤ k ≤ 50000, the values of S(k) are depicted.
+
+
+
+
+  We offer some observations about the negative values of S(k). As seen from our
+graph, we have calculated S(k) for all k up to 10000.
+6                  B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+   For k ≤ 10000, there are 39 negative values of S(k). For some of these, k is a multiple
+of 3, but not a multiple of 5, with the first being S(2079) = −1390 and the last being
+S(9933) = −448.
+   For k ≤ 10000, there are 8 negative values of S(k) when k is a multiple of 5, but not a
+multiple of 3, with the first being S(5005) = −1332 and the last being S(8855) = −7950.
+   For k ≤ 10000, there are 104 negative values of S(k) when k is a multiple of both 5
+and 3, with the first being S(945) = −296 and the last being S(9975) = −22450.
+   Hence, altogether, there are 151 negative values of S(k) for k ≤ 10000. Contrary to
+what one might expect, for negative values of S(k), there are many more values of k
+divisible by 15 than there are divisible by 3 or 5 only.
+   In a written communication, Wolfgang Berndt observed that k need not be a multiple
+of 3 or 5 for S(k) to be negative. For example, S(17017) = S(7 · 11 · 13 · 17) = −2364,
+and S(19019) = S(7 · 11 · 13 · 19) = −20578. Furthermore, S(k) can even be smaller
+than −k. For example, S(3465) = −7800 and S(10395) = −40726. Thus, despite the
+positive bias of S(k)/k to grow stronger for primes k, S(k)/k is perhaps also unlimited
+on the negative side, especially for “very composite” k.
+
+                            4. Preliminary Results on T (k)
+   In Section 5, Theorem 5.1 gives an asymptotic formula for a sum closely related
+to T (k), defined in (1.3). In this section, we lay the groundwork for Theorem 5.1 by
+establishing Lemmas 4.1 and 4.2 below. In particular, we can conveniently express T (k)
+by a single summation, in contrast to S(k), for which we have representations by only
+double sums. Moreover, our formula does not involve sums over powers of −1, but
+instead sums involving the Euler’s totient function ϕ(n), defined by
+                          ϕ(n) = {m : 1 ≤ m < n; gcd(m, n) = 1} .
+    Throughout this section, k is an odd positive integer greater than 1.
+Lemma 4.1. If k is an odd positive integer, then
+                                                     
+                                            X        k
+                        T (k) = 2k − 1 − 2      d·ϕ     .
+                                                     d
+                                                  d|k
+
+    We show that Lemma 4.1 can be recast using the following lemma.
+Lemma 4.2. For odd k,
+                                       
+                            X          k         X
+                                  d·ϕ     =              gcd(k, h).
+                                       d
+                            d|k               1≤h≤2k−1
+                                                h odd
+
+Proof. We have
+     X                 X
+           gcd(h, k) =   d · #{h : gcd(h, k) = d, 1 ≤ h ≤ 2k − 1, h odd }
+    1≤h≤2k−1              d|k
+      h odd
+                                                                              
+                          X                     h k
+                      =         d · # h : gcd    ,    = 1, 1 ≤ h ≤ 2k − 1, h odd
+                                                d d
+                          d|k
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                 7
+                                                                            
+                        X                    k                  2k − 1
+                      =     d · # m : gcd m,     = 1, 1 ≤ m ≤            , m odd
+                                             d                    d
+                        d|k
+                                  
+                        X         k
+                      =     d·ϕ      ,                                           (4.1)
+                                  d
+                          d|k
+
+since d ∤ j, for k + 1 ≤ j ≤ 2k − 1.                                                   □
+  We prove Lemma 4.1 with the help of a few useful lemmas.
+Lemma 4.3. For h and k both odd,
+                                                    X
+                                    T (h, k) =               (−1).
+                                                 1≤j≤2k−1
+                                                  hj/k∈Z
+
+Proof. For brevity, set
+                              T (h, j, k) := (−1)j+1+[hj/k] .
+By elementary considerations,
+                                        (
+                                           −T (h, j, k),   if hj
+                                                              k ∈/ Z,
+                    T (h, 2k − j, k) =                        hj
+                                           T (h, j, k),    if k ∈ Z.
+Therefore, we conclude that
+                                  X                          X
+                 T (h, k) =                T (h, j, k) =              (−1)j+1+hj/k .
+                                1≤j≤2k−1                   1≤j≤2k−1
+                                                            hj/k∈Z
+
+Since the parity of hj                             hj
+                    k matches the parity of j when k ∈ Z, and since h and k are both
+odd, we see that (−1)  j+1+hj/k = −1. Thus,
+                                            X
+                                T (h, k) =       (−1).
+                                                 1≤j≤2k−1
+                                                  hj/k∈Z
+
+                                                                                       □
+Lemma 4.4. For h and k both odd,
+                                   T (h, k) = 1 − 2 · gcd(h, k).
+Proof. Let d = gcd(h, k). The least common multiple of h and k can be expressed as
+                                                hk
+                                    lcm(h, k) =    .
+                                                 d
+Thus, for some n ∈ N,
+                                hj                   nk
+                                   ∈Z ⇔ j=              .
+                                k                     d
+Since 1 ≤ j ≤ 2k − 1, we have 1 ≤ n < 2d. Thus, by Lemma 4.3,
+                                
+                X           nk          X
+     T (h, k) =       T h,     ,k =           (−1) = −(2d − 1) = 1 − 2 · gcd(k, h).
+                             d
+                1≤n<2d                       1≤n<2d
+                                                                                       □
+8                  B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+Proof of Lemma 4.1. From Corollary 7.7 (to be proved in Section 7) and Lemma 4.4,
+                           X             X
+                  T (k) =         1+           (1 − 2 · gcd(h, k))
+                                 1≤h≤2k−1             1≤h≤2k−1
+                                   h even               h odd
+                                                      X
+                               = 2k − 1 − 2                      gcd(h, k).
+                                                  1≤h≤2k−1
+                                                    h odd
+Lemma 4.1 now follows from Lemma 4.2.                                                             □
+
+          5. Asymptotic Formula for Partial Sums Related to T (k)
+    Recall from Lemma 4.1 that
+                                                                          
+                                                               X          k
+                                T (k) = 2k − 1 − 2                   d·ϕ     .                 (5.1)
+                                                                          d
+                                                               d|k
+
+Motivated by (5.1), we derive an asymptotic formula for the sum on the right-hand side
+above. Set                    X        n
+                              
+                                   d·ϕ      ,    if n is odd,
+                        an := d|n        d                                       (5.2)
+                              
+                              0,                 if n is even.
+We define a generating function for an by
+                                              ∞
+                                              X an
+                                   F (s) :=                ,         ℜ(s) > 2.                 (5.3)
+                                                      ns
+                                              n=1
+Next, define
+                         ∞                    n
+                                                                                1 − p1s
+                               P                  
+                                 d|n d · ϕ    d           ζ(s − 1)2
+                         X                                              Y
+               G(s) :=                                =             =                   2 ,   (5.4)
+                                     ns                     ζ(s)
+                                                                             
+                                                                                     1
+                         n=1                                          p prime 1 − s−1
+                                                                                   p
+
+where the second identity can be established by multiplying the quotient of zeta func-
+tions on the right-hand side. (See also [9, p. 6, Equation (1.2.12)].) It follows from
+(5.2)–(5.4) that
+                                                2                    2
+               Y         1 − p1s            1
+                                      1 − 2s−1                    1
+                                                            1 − 2s−1       ζ(s − 1)2
+   F (s) =                       2 =              · G(s) =              ·           . (5.5)
+                                        1 − 21s               1 − 21s        ζ(s)
+                      
+                             1
+           p odd prime 1 −
+                               ps−1
+
+    We come to the most important result in this section.
+Theorem 5.1. For each ϵ such that 0.134 < ϵ < 12 , we have
+         X′       x2          1                            3     
+             an = 2 log x + 2 −36ζ ′ (2) + A x2 + Oϵ x 2 +ϵ log2 x ,
+                                                
+                  π          6π
+             n≤x
+
+where
+                                      A = 12γ − 3 + 10 log 2,
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                                    9
+
+γ denotes Euler’s constant, and the prime ′ on the summation sign indicates that if x
+is an integer, then we count only 12 ax .
+Proof. By Perron’s summation formula [3, pp. 12–14],
+                        Z c+i∞                 Z c+iT
+           X′         1             xs       1             xs
+               an =            F (s) ds =             F (s) ds + E(T ),                               (5.6)
+                     2πi c−i∞       s      2πi c−iT        s
+            n≤x
+
+where F (s) is defined in (5.5) and
+                                         Z c−iT       Z c+i∞ 
+                                    1                                     xs
+                           E(T ) =                 +              F (s)      ds.                      (5.7)
+                                   2πi     c−i∞         c+iT              s
+  Let c > 2 and 32 ≤ σ0 < c, where c and σ0 will be determined later. Consider
+                                                      1
+                                                          2
+                              xs                1 − 2s−1       ζ(s − 1)2 xs
+                     Z                    Z
+                   1                   1
+           IT :=         F (s) ds =                          ·              ds,
+                 2πi CT       s       2πi CT      1 − 21s        ζ(s)    s
+where CT is the positively oriented rectangle with vertices σ0 ± iT and c ± iT . On the
+interior of CT , the integrand    is analytic except for a double pole at s = 2, arising from
+ζ 2 (s − 1). Let Ra f (s) denote the residue of a function f (s) at s = a. Therefore, by
+                         
+the residue theorem,
+                              1
+                                   2                !
+                        1 − 2s−1        ζ(s − 1)2 xs
+      IT = R2 :=R2                    ·
+                          1 − 21s         ζ(s)    s
+               −36x2 ζ ′ (2) + 12γπ 2 x2 − 3π 2 x2 + 10π 2 x2 log(2) + 6π 2 x2 log(x)
+              =                                                                       , (5.8)
+                                                6π 4
+where the residue can be calculated either by hand or by Mathematica.
+   We next calculate IT by a second method. Let I1 , I2 , I3 , I4 denote, respectively, the
+integrals over
+      [c − iT, c + iT ],    [c + iT, σ0 + iT ],    [σ0 + iT, σ0 − iT ],        [σ0 − iT, c − iT ].
+  We first find a suitable bound for I2 . Accordingly,
+                               Z c+iT          1
+                                                   2
+                             1           1 − 2s−1       ζ(s − 1)2 xs
+                     I2 = −                           ·              ds
+                            2πi σ0 +iT     1 − 21s        ζ(s)    s
+                           1 c u
+                             Z
+                        ≪       x |ζ(u − 1 + iT )|2 du.                                               (5.9)
+                           T σ0
+From [9, p. 96, Equation (5.1.4)], we have
+                                 |ζ(u − 1 + iT )| ≪ T 1−(σ0 −1) ,
+when σ0 ≤ u < 2, and
+                              |ζ(u − 1 + iT )| ≪ log T,
+when 2 ≤ u ≤ 3. Using these bounds in (5.9), we obtain
+                             log2 T c u                           log2 T xc
+                 Z 2
+                                                       x2
+                                    Z
+             1
+     I2 ≪ 2σ0 −3     xu du +            x du ≪ 2σ0 −3           +           .                        (5.10)
+          T       σ0            T    2            T       log x    T log x
+10                 B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+By the same argument, this bound holds for I4 as well.
+  We now turn to bounding I3 . To that end,
+                             Z σ0 +iT          1
+                                                   2
+                         1               1 − 2s−1       ζ(s − 1)2 xs
+                  I3 =                                ·              ds
+                        2πi σ0 −iT         1 − 21s         ζ(s)   s
+                             Z T
+                          σ0      |ζ(σ0 − 1 + it)|2
+                     ≪x                                 dt
+                              −T        |σ0 + it|
+                                    Z T
+                          σ0     σ0       |ζ(σ0 − 1 + it)|2
+                     ≪x +x                                    dt.                   (5.11)
+                                      1             t
+Using a dyadic decomposition, we find, from (5.11), that
+                                 [log2 T ]
+                                   X 1 Z 2v+1
+                        σ0
+                  I3 ≪ x + x  σ0
+                                                 |ζ(σ0 − 1 + it)|2 dt.              (5.12)
+                                           2v 2v
+                                        v=0
+Employing [9, p. 118, Theorem 7.2(A)], we find that
+                          Z 2v+1
+                                 |ζ(σ0 − 1 + it)|2 dt ≪ v2v .
+                              2v
+Using the bound above in (5.12), we arrive at
+                                                  [log2 T ]
+                                                   X
+                                   σ0        σ0
+                           I3 ≪ x       +x                    v ≪ xσ0 log2 T.       (5.13)
+                                                   v=0
+     In summary, by (5.10) and (5.13), we deduce that
+                                          x2      log2 T xc
+                  I2 + I3 + I4 ≪                         +  + xσ0 log2 T.          (5.14)
+                                T 2σ0 −3 log x     T log x
+   To optimize the bounds for I2 , I3 , and I4 , we seek suitable constants such that the
+maximal exponents of x in the estimates of I2 and I4 are equal. We also desire the
+maximal exponent of x in the estimate of I3 to be very close to the exponents in the
+estimates of I2 and I4 .
+   Let
+                                             3
+                                        σ0 = + ϵ,                                  (5.15)
+                                             2
+for 0.134 < ϵ < 12 . If we take
+                                   c=3            and         T = xa ,              (5.16)
+where a is to be determined, the maximal exponent of x in the estimate of I2 and I4 is
+                               max{2 − a(2σ0 − 3), c − a}.
+To make them equal, we take
+                                                      1
+                                          a=               .
+                                                    1 − 2ϵ
+Then,
+                                                                           1
+                        max{2 − a(2σ0 − 3), c − a} = 3 −                        .   (5.17)
+                                                                         1 − 2ϵ
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                            11
+
+   Compare the exponent above with the exponent from the bound of I3 , i.e., 32 + ϵ, by
+(5.15). For ϵ > 0.134, we find that
+                                                    1     3
+                                        3−               < + ϵ.
+                                                  1 − 2ϵ  2
+Putting these together in (5.14), we conclude that
+                                                                 3
+                                  I2 + I3 + I4 = Oϵ (x 2 +ϵ log2 x).                          (5.18)
+
+Combining (5.18) with (5.8), we further conclude that
+                                                                           3
+                       I1 = IT − I2 − I3 − I4 = R2 + Oϵ (x 2 +ϵ log2 x).                      (5.19)
+
+ Returning to (5.6), we see that it remains to bound E(T ), which is given by (5.7).
+With d(n) denoting the number of positive divisors of n below, we find that
+                   ∞
+                     P          n       ∞
+                                          P n                ∞
+                                                                P ϕ(d)
+                xc X d|n dϕ( d )     xc X d|n d ϕ(d)      xc X     d|n d
+        E(T ) ≤               x    =               x    =
+                T     c
+                     n | log( n )|   T     c
+                                          n | log( n )|   T    n | log( nx )|
+                                                                c−1
+                      n=1                             n=1                               n=1
+                     ∞                                   ∞
+                  xc X          d(n)                  xc X             1
+              ≤                               ≤2                                    ,         (5.20)
+                  T       nc−1 | log( nx )|           T       nc−3/2 | log( nx )|
+                      n=1                                 n=1
+
+where we used the easy bound d(n) ≤ 2n1/2 .
+   We separate two cases. First, let E1 (T ) denote those summands on the right side
+of (5.20) for which n ≤ 43 x or n ≥ 54 x. For these terms, | log( nx )| has a positive lower
+bound, and hence,
+                                                   xc 1       x5/2
+                                   E1 (T ) ≪                =      .                          (5.21)
+                                                   T xc−5/2    T
+   Second,
+       P     let E2 (T ) denote those summands in E(T ) for which 3x       5x
+                                                                   4 < n < 4 . Observe
+that n≤y an does not change in each interval, N < y < N + 1, for any fixed positive
+integer N . Therefore, we may choose x = N0 + 1/2, for each positive integer N0 . Then
+for 43 x < n < 45 x, by the mean value theorem,
+                                           x            |x − n|    1
+                                     log              ≥           ≥    .
+                                              n              x      2x
+Therefore, the contribution in this case is
+
+                                        xc+1 X     1      x7/2
+                            E2 (T ) ≪                   ≪      .                              (5.22)
+                                         T 3   5
+                                                 nc−3/2    T
+                                                  4
+                                                      x<n< 4 x
+
+Combining (5.21) and (5.22) and also using (5.14) and (5.16), we deduce that
+
+                                       E(T ) ≪ x7/2−a ≪ x3/2 .                                (5.23)
+12                   B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+     In summary, from (5.6), (5.19), and (5.23), we have shown that
+                        X′
+                             an =I1 + E(T )
+                              n≤x
+                                                     3
+                                        =R2 + Oϵ (x 2 +ϵ log2 x) + O(x3/2 )
+                                                     3
+                                        =R2 + Oϵ (x 2 +ϵ log2 x),
+where R2 is given by (5.8). This completes the proof of Theorem 5.1.                               □
+
+                                    6. Lower bounds for S(k)
+  In considering Conjecture 1.1, we seek lower bounds for S(k). We propose several
+such bounds in this section. Our first bounds are simple.
+  From Proposition 7.5, S(h, k) = 0, when h and k are co-prime positive integers. Thus,
+we can write
+
+              k−1 X
+                  k−1                        k−1 X
+                                                 k−1                                 k−1
+              X                              X                         (k − 1)2    X
+     S(k) =              (−1)j+1+[hj/k] =               (−1)[hj/k] =            −2   r(j, k),   (6.1)
+                                                                          2
+               j=1 h=1                        j=1 h=1                                 j=1
+              j odd                          j odd                                   j odd
+
+where                                                         
+                                                     hj
+                    r(j, k) = # h : 1 ≤ h ≤ k − 1;        is odd .                (6.2)
+                                                      k
+                                             h i                                h i
+Observe that if we assume that each value of hjk   is odd, or that each value of hj
+                                                                                 k   is
+even, then we obtain the trivial bounds
+                                        (k − 1)2          (k − 1)2
+                                    −            ≤ S(k) ≤          .                            (6.3)
+                                           2                 2
+Using the elementary relation,
+                                              (
+                                           hxi 0,            if [x] is even,
+                                  [x] − 2   =                                                   (6.4)
+                                          2    1,            if [x] is odd,
+and the elementary evaluation (see [7, p. 32, Equation (41)] or [2, p. 214, Equation
+(4.6)]),
+                           n−1
+                           X  mj  (m − 1)(n − 1)
+                                      =                ,                       (6.5)
+                                 n             2
+                                     j=1
+where m and n are co-prime, we can write
+                    k−1                                k−1     
+                    X      hj       hj     (j − 1)(k − 1)    X     hj
+          r(j, k) =             −2       =                −2            .                       (6.6)
+                           k        2k           2                 2k
+                            h=1                                                h=1
+(The sum over h on the right-hand side does not have a known closed form.) If we write
+j = 2b + 1, then                                        
+                      hb       hj      h(2b + 1)      h(b + 1)
+                           ≤       =              ≤              .
+                       k       2k         2k             k
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                                    13
+
+Using these trivial bounds for the floor function in (6.6), and then using the resulting
+inequalities in (6.1), we obtain the same trivial bounds (6.3).
+Theorem 6.1. If k is an odd prime, then
+                                           k−1 k−1
+                                            2   2
+                                           X X  2hℓ                                       
+                                2                                              h(2ℓ − 1) 1
+            S(k) = − (k − 1) + 4                                      +                 −          .
+                                                                k                  k      2
+                                           ℓ=1 h=1
+
+Proof. By Proposition 7.5, S(h, k) = 0 when h and k are both odd; so we can write
+                              k−1                         k−1
+                              2
+                              X                             k−1
+                                                          2 X
+                                                          X
+                     S(k) =           S(2h, k) =                     (−1)j+1+[2hj/k]
+                              h=1                         h=1 j=1
+                                       k−1
+                                    k−1 2
+                                    XX
+                          = −                    (−1)j+[2hj/k]
+                                    j=1 h=1
+                                           k−1
+                                    k−1 X
+                                    X   2
+
+                          = −                    (−1)[(2hj+jk)/k]
+                                    j=1 h=1
+                                k−1
+                                X                         (k − 1)2
+                          =2              m(j, k) −                ,                                   (6.7)
+                                                             2
+                                j=1
+
+where                                                        
+                                        k − 1 (2h + k)j
+                m(j, k) = # h : 1 ≤ h ≤      ;            is odd ,                                     (6.8)
+                                          2       k
+andh whereiin the last line of (6.7), we added and subtracted the number of odd values
+of 2hj+jk
+      k    .
+  Using (6.4), we have the representation,
+                                    k−1
+                                    2                                            
+                                    X    (2h + k)j                     (2h + k)j
+                    m(j, k) =                                       −2
+                                                      k                   2k
+                                    h=1
+                                    k−1
+                                    2                        
+                                    X          2hj        hj   j
+                            =               j+       −2      +      .
+                                                k         k    2
+                                    h=1
+
+Employing (6.5) in the fourth equality below, we find that
+               k−1 k−1
+k−1             2
+              XX   2                             
+X                             4hℓ         2hℓ 2ℓ
+    m(j, k) =          2ℓ +         −2         +
+                               k           k      2
+j=1           ℓ=1 h=1
+                                                            !
+                           2h(2ℓ − 1)          h(2ℓ − 1) 2ℓ − 1
+              + 2ℓ − 1 +                −2              +
+                               k                   k        2
+14                  B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+                  k−1 k−1
+                  2 X
+                    2                                        
+                  X      4hℓ              2h(2ℓ − 1)
+              =                         +
+                                    k         k
+                  ℓ=1 h=1
+                    k−1 k−1
+                     2   2
+                    X X   2hℓ                       
+                                       h(2ℓ − 1) 1
+                  −      2        +2            −     +1
+                             k             k      2
+                    ℓ=1 h=1
+                        k−1                  k−1 k−1
+                  k−1 X
+                      2                     2 X
+                                               2 
+                                                                                                              (k − 1)2
+                                                                                                  
+                  X       2hℓ                X      2hℓ                  h(2ℓ − 1) 1
+              =                         −2                             +          −                       −
+                                k                                k           k      2                            4
+                  ℓ=1 h=1                    ℓ=1 h=1
+                  k−1                                  k−1 k−1
+                  2                                    2 X
+                                                         2 
+                                                                                                                       (k − 1)2
+                                                                                                            
+                  X (2h − 1)(k − 1)                    X      2hℓ                       h(2ℓ − 1) 1
+              =                                  −2                             +                −                 −
+                                2                                         k                 k      2                      4
+                  h=1                                  ℓ=1 h=1
+                          k−1                      k−1 k−1
+                   2              2 X
+                                    2
+                                                                                               (k − 1)2
+                                                                                      
+                k−1X              X                                  2hℓ     h(2ℓ − 1) 1
+              =      (2h − 1) − 2                                         +           −      −
+                 2                                                    k          k      2         4
+                         h=1                       ℓ=1 h=1
+                                                                     k−1 k−1
+                k − 1 (k − 1)2 (k − 1)2    X 2
+                                           2                                                         
+                                             X                                      2hℓ     h(2ℓ − 1) 1
+              =      ·        −         −2                                               +           −
+                  2      4        4                                                  k          k      2
+                                                                     ℓ=1 h=1
+                                                 k−1 k−1
+                (k − 1)2 (k − 3)                  2   2                           
+                                    XX                           2hℓ     h(2ℓ − 1) 1
+              =                  −2                                   +           −      .                                 (6.9)
+                       8                                          k          k      2
+                                                 ℓ=1 h=1
+It seems reasonable to restate this last identity in terms of fractional parts, rather than
+greatest integer functions. We therefore find that
+                                k−1 k−1
+                                2 X
+                                  2                                                 
+                                X      2hℓ                   h(2ℓ − 1) 1
+                                                           +          −
+                                                   k             k      2
+                                ℓ=1 h=1
+                                         k−1 k−1
+                     (k − 1)3   X 2
+                                2                                                                
+                                  X                         2hℓ               h(2ℓ − 1) 1
+                   =          −                                       +                −                  .               (6.10)
+                        16                                   k                    k      2
+                                         ℓ=1 h=1
+     Finally, using (6.7), (6.9), and (6.10), we deduce that
+                                                              k−1 k−1
+                                                                                                                       !
+            (k − 1)2 (k − 5)    (k − 1)3   2 X
+                                             2                                               
+                                           X                                    2hℓ                 h(2ℓ − 1) 1
+     S(k) =                  −4          −                                                  +                −
+                   4               16                                            k                      k      2
+                                                              ℓ=1 h=1
+                                                            k−1 k−1
+            (k − 1)2 (k − 5) (k − 1)3                        2   2                                             
+                                         XX                                   2hℓ               h(2ℓ − 1) 1
+          =                 −         +4                                                +                −
+                   4            4                                              k                    k      2
+                                                           ℓ=1 h=1
+                                k−1 k−1
+                                 2   2
+                                X X                                                     
+                         2                         2hℓ               h(2ℓ − 1) 1
+          = − (k − 1) + 4                                    +                −                  ,                        (6.11)
+                                                    k                    k      2
+                                ℓ=1 h=1
+and this completes the proof.                                                                                                 □
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                     15
+
+   It is here that the difficulty of proving that S(k) > 0 becomes apparent. If one
+surmises that the fractional parts on average are equal to 21 , then, on average, the right
+side of (6.11) should be close to 0. However, the data do not show this. So there must
+be a skewed distribution of the fractional parts so that the expressions in the sum are
+somehow larger than 1 on average.
+   We may pair the fractional parts in the sum of (6.11) as follows to form integers.
+Define                                                      
+                                       2hl     h(2l − 1) 1
+                         f (l, h) :=        +            −       .
+                                        k          k        2
+Proposition 6.2. For m < k+1
+                          4 , let
+                                                                         
+                                                            k−1
+                              g(m, h) := f (m, h) + f           − m + 1, h .
+                                                             2
+Then g(m, h) is an integer.
+Proof. Rewrite g(m, h) as
+                                                   
+                   2mh      h 2mh     2mh h 1     −2mh 1
+       g(m, h) =          +   −    +     − −   +      −     .
+                    k       k   k      k  k 2       k   2
+We separate several cases.
+
+          h             2mh
+Case A.     k       ≤
+                    . Then,
+                          k
+                         
+                                                              
+             2mh          h    2mh     2mh h 1                2mh 1
+  g(m, h) =        +1+       −      +        − −        +1−      +
+               k          k     k        k     k 2             k   2
+                                             
+                 h     2mh h 1           2mh 1
+          =1 +     +        − −    +1−        +     .
+                 k      k    k 2           k    2
+We have the following sub-cases.
+ Sub-Case A1. If 2mh          − hk ≥ 21 , then we must have 2mh          > 12 , and so
+                                                             
+                          k                                        k
+                                                                         
+                       h       2mh         h     1            2mh         1
+     g(m, h) = 1 +          +          −       − +1−                    + − 1 = 2.
+                       k         k         k     2              k         2
+                              − k < 21 and 2mh
+                                h
+                                                     > 12 , then
+                       2mh                   
+ Sub-Case A2. If          k                      k
+                                                                           
+                     h            2mh        h     1            2mh          1
+   g(m, h) = 1 +          +1+            −       − +1−                   + − 1 = 3.
+                     k             k         k     2               k         2
+                       2mh
+                              − k < 21 and 2mh
+                                h
+                                                     < 12 , then
+                                              
+ Sub-Case A3. If          k                      k
+                                                                         
+                       h            2mh        h     1             2mh          1
+     g(m, h) = 1 +          +1+            −       − +1−                    +       = 2.
+                       k             k         k     2                k         2
+
+Case B. hk > 2mh         . Then, since hk < 21 , we must have 2mh         < 21 . Thus
+                                                              
+                    k                                                k
+                                                                      
+                     h            2mh        h     1            2mh          1
+       g(m, h) =          +1+            −       − +1−                   +        = 1.
+                     k             k         k     2               k         2
+16               B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+Since we have examined all possible cases, Proposition 6.2 follows.                    □
+   When k−1 2 is odd, i.e., k ≡ 3 (mod 4), there is an unpaired term f (l, h) in the sum
+(6.11) for l = k+14 . Thus,
+                                                                   
+                                         2h(k + 1)         hk−1 1
+                         f (l, h) =                   +          −
+                                            4k             k 2      2
+                                                                
+                                         h    h         h    h   1
+                                  =        +       +       −   −                   (6.12)
+                                         2 2k           2 2k 2
+Now, h2 = 12 or 0 and 2k
+                           h
+                                   < 21 . Hence, from (6.12),
+      
+                                                  
+                      h     h          h     h     1
+         f (l, h) =     +        +        −     −
+                      2 2k             2 2k 2
+                                                               
+                      h         h               h         h    1        h  1
+                  =      +           +1+            −        − =2         + .      (6.13)
+                      2         2k              2        2k    2        2  2
+
+  If one can show that the number of pairs (m, h) that satisfy condition A2 is greater
+than the number of pairs that satisfy condition B, then we have a proof of the conjecture
+S(k) > 0 for prime k.
+  We establish another lower bound for S(k) by employing Riemann–Stieltjes integrals.
+The new bound is somewhat sharper than the earlier lower bounds in this section. Let
+                                               k−1
+                                               X   1
+                                     H(k) :=               .
+                                                       j
+                                                j=1
+                                               j odd
+
+Theorem 6.3. If k is an odd prime, then
+                                 k−1           (k − 1)(k + 1)
+                      S(k) ≥ −       + kH(k) −                ,
+                                  2                  4
+where, as k → ∞,
+                                                                
+                                     1           γ              1
+                           H(k) =      log (2k) + + O              ,
+                                     2           2              k
+where γ denotes Euler’s constant.
+Proof. Recall from (6.1) the identity
+                                                   k−1
+                                     (k − 1)2    X
+                            S(k) =            −2   r(j, k),                        (6.14)
+                                        2
+                                                    j=1
+                                                   j odd
+
+where r(j, k) is defined in (6.2). From (6.6),
+                                       k−1          
+                                       X      hj       hj
+                             r(j, k) =             −2      .                       (6.15)
+                                              k        2k
+                                        h=1
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                        17
+
+Thus, by (6.15),
+                                               k          
+                           1               1X       hj       hj
+                        lim r(j, k) = lim                −2
+                       k→∞ k          k→∞ k          k       2k
+                                              h=1
+                                      Z 1           
+                                                     jx
+                                    =      [jx] − 2       dx
+                                        0             2
+                                               
+                                      1 j−1
+                                    =             .                                      (6.16)
+                                      j     2
+To obtain the last equality in (6.16), first note that
+                               (
+                              jx        1,      if k + 21 ≤ jx
+                                                             2 ≤ k + 1,
+                    [jx] − 2       =                                                     (6.17)
+                               2        0,      otherwise.
+Next, subdivide the interval [0, 1] into subintervals of length 1j . From (6.17), we see
+that the largest value of k is j−1                                           1 j−1
+                                  2 . The value of the integral is therefore j · 2 , and
+consequently (6.16) follows.
+  From the limit in (6.16), we are motivated to define an error term ϵj (k) by
+                                                         
+                                      1          1 j−1
+                             ϵj (k) := r(j, k) −            .                      (6.18)
+                                      k          j    2
+We derive an upper bound for ϵj (k). Define
+                                                               
+                                                             jx
+                                  f (j, k) := [jx] − 2            ,                      (6.19)
+                                                              2
+as in (6.17). Subdivide the interval [0, 1] into subintervals of length 1j . Consider the
+sequence of fractions
+                                     1 2       k−1
+                                       , ,...,        ,
+                                     k k         k
+and set
+                                      n
+                                an = , 1 ≤ n ≤ k − 1.
+                                      k
+Consider a point
+                                   n
+                                     , 1 ≤ n ≤ j − 1.
+                                   j
+Let am be the closest fraction to nj to the left. Of course, am+1 is the closest fraction
+to nj on the right. We note that |am+1 − am | = k1 . From (6.17) and (6.19), we see that
+the contribution of each of these subintervals to f (j, k) is 21 · k1 . Since there are j − 1 of
+these contributions, we conclude that
+                                               j−1
+                                      ϵj (k) ≤      .
+                                                2k
+Therefore, by (6.18),
+                                           k   k     j−1
+                               r(j, k) ≤ −        +        .                              (6.20)
+                                           2 2j         2
+18                  B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+     Finally, from (6.14) and (6.20), we conclude that
+                                             k−1 
+                                (k − 1)2
+                                                               
+                                             X     k   k   j−1
+                        S(k) ≥           −2          −   +
+                                    2              2 2j     2
+                                               j=1
+                                              j odd
+                                             k−1
+                                  k−1    X 1 (k − 1)(k + 1)
+                             =−       +k     −              .                         (6.21)
+                                   2       j       4
+                                              j=1
+                                             j odd
+
+Recall the familiar asymptotic formula for the harmonic sum, as k → ∞,
+                              k                     
+                             X   1                  1
+                                   = log k + γ + O      ,
+                                 j                  k
+                                j=1
+
+where γ denotes Euler’s constant. Hence, we deduce that, as k → ∞,
+          k−1      k−1        (k−1)/2                                
+          X    1 X1 1 X 1                1                γ        1
+                 =        −             = log (2(k − 1)) + + O
+               j        j   2         j  2                2       k−1
+             j=1       j=1        j=1
+            j odd
+                                                                  
+                                            1         γ           1
+                                           = log(2k) + + O           .                (6.22)
+                                            2         2           k
+Together, (6.21) and (6.22) complete the proof of Theorem 6.3.                             □
+   This is a slight improvement over our previous lower bounds, but it is still not positive.
+As we can see from the proof above, a proper upper bound for ϵj (k) is crucial to gaining
+a better lower bound for S(k), but to get a smaller upper bound for ϵj (k), we need to
+obtain a better understanding of the distribution of fractional parts in (6.11), or the
+distribution of the residue classes of hj modulo 2k. In other words, we need to have a
+suitable estimate for the sum
+                                      k−1 X
+                                          k−1     
+                                      X         hj
+                                                     .
+                                                2k
+                                         j=1 h=1
+                                        j odd
+Observe that, since j is odd, gcd(j, 2k) = 1, and therefore {hj} exhausts all of the
+nonzero residue classes modulo 2k. However, our range of h is only 1 ≤ h ≤ k − 1.
+
+                                 7. Elementary results
+   As indicated in the Introduction, since Dedekind sums have been extensively studied
+in the literature, we are motivated to develop a corresponding theory for S(h, k) and
+the concomitant sums examined in this paper. See [4] and [5] for earlier elementary
+results on S(h, k). Our proofs are elementary.
+Proposition 7.1. For primes k, the values of S(k) are equally distributed modulo 4.
+   More precisely, there are only two possible cases for primes k, namely S(k) ≡
+0 (mod 4) and S(k) ≡ 2 (mod 4), and these two residue classes are evenly distributed.
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                              19
+
+Proof. By considering the cases k ≡ 1, 3 (mod 4) separately, we can easily establish
+Proposition 7.1.                                                                  □
+Proposition 7.2. For each positive integer k, S(k) and k have opposite parity.
+Proof. The desired result is immediate upon considering the parities of S(h, k) and k.
+                                                                                     □
+Corollary 7.3. The only pair for which both k and S(k) are prime is (3, 2).
+Proposition 7.4. When h = k − 1, S(h, k) = h.
+Proof. If h = k − 1, then for each value of j, 1 ≤ j ≤ k, we see that
+                                               
+                                hj       (k − 1)j
+                                    =               = j − 1.
+                                k           k
+Hence,
+                                             k−1
+                                             X
+                               S(k − 1, k) =      1 = k − 1.
+                                                  j=1
+                                                                                                    □
+Proposition 7.5. If h and k are odd, co-prime, positive integers, then
+                                           S(h, k) = 0.
+Proof. For 1 ≤ j ≤ k−1
+                    2 , by an elementary calculation, we see that
+
+                             (−1)k−j+1+[(k−j)h/k] = −(−1)j+1+[hj/k] .                            (7.1)
+It follows from (1.1) and (7.1) that S(h, k) = 0.                                                   □
+   The following proposition relates S(h, k) and T (h, k). Thus, if we prove a result about
+T (h, k), we can obtain a corresponding result for S(h, k).
+Proposition 7.6. If h and k are positive, co-prime integers, then
+                   T (h, k) = 1 + (−1)k+h S(h, k) + (−1)k+h+1 .
+                                           
+
+Proof. We have
+                       2k−1
+                       X
+          T (h, k) =         (−1)j+1+[hj/k]
+                       j=1
+                       k−1
+                       X                                                2k−1
+                                                                        X
+                                 j+1+[hj/k]            k+1+[hk/k]
+                  =          (−1)             + (−1)                +           (−1)j+1+[hj/k]
+                       j=1                                              j=k+1
+                                                  k−1
+                                                  X
+                  = S(h, k) + (−1)k+h+1 +               (−1)k+j+1+[h(k+j)/k]
+                                                  j=1
+                                                             k−1
+                                                             X
+                  = S(h, k) + (−1)k+h+1 + (−1)k+h                (−1)j+1+[hj/k]
+                                                             j=1
+20                  B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+
+                    = 1 + (−1)k+h S(h, k) + (−1)k+h+1 .
+                                 
+
+                                                                                                  □
+Corollary 7.7. If h and k are positive, co-prime integers of opposite parity, then
+                                               T (h, k) = 1.
+Proof. The corollary follows immediately from Propositions 7.5 and 7.6.                           □
+Theorem 7.8. Let gcd(h, k) = 1 with k > 0, and let q be any positive integer. Then
+                         
+                         S(h, k),
+                                     if h + k and q are odd;
+             S(qh, qk) = 1,           if h + k is odd and q is even;
+                         
+                           −(q − 1), if h and k are odd.
+                         
+
+Proof. From the definition (1.1), we have
+                              qk−1
+                              X
+                S(qh, qk) =          (−1)j+1+[hj/k]
+                               j=1
+                            q−1 (ℓ+1)k−1
+                            X      X                     q−1
+                                                         X
+                                            j+1+[hj/k]
+                          =             (−1)           +     (−1)ℓk+1+ℓh
+                              ℓ=0 j=ℓk+1                             ℓ=1
+                              q−1 X
+                              X   k−1                                      q−1
+                                                                           X
+                                               j+ℓk+1+[h(j+ℓk)/k]
+                          =             (−1)                          −          (−1)ℓ(h+k)
+                              ℓ=0 j=1                                      ℓ=1
+                              q−1
+                              X                  k−1
+                                                 X                             q−1
+                                                                               X
+                                        ℓ(h+k)             j+1+[hj/k]
+                          =         (−1)               (−1)                −         (−1)ℓ(h+k)
+                              ℓ=0                j=1                           ℓ=1
+                                        q−1
+                                        X                     q−1
+                                                              X
+                          = S(h, k)           (−1)ℓ(h+k) −          (−1)ℓ(h+k) .
+                                        ℓ=0                   ℓ=1
+The theorem now follows upon an analysis of the sums on ℓ for the different parities of
+h, k, and q.                                                                         □
+     As consequences of Lemma 4.1, we obtain the following results.
+Corollary 7.9. For each prime p,
+                                              T (p) = 1 − 2p.
+Proof. From Lemma 4.1,
+                                                         X
+                              T (p) = 2p − 1 − 2                    gcd(h, p).
+                                                       1≤h≤2p−1
+                                                         h odd
+Since p is prime, gcd(h, p) = 1 for all h that are not multiples of p. In the interval of
+interest, there are p odd numbers, and the only multiple of p is p itself. Thus,
+        T (p) = 2p − 1 − 2 · (gcd(p, p)) − 2 · (p − 1) = 2p − 1 − 2p − 2p + 2 = 1 − 2p.
+                                                                                                  □
+        AN ARITHMETIC SUM ASSOCIATED WITH THE CLASSICAL THETA FUNCTION                   21
+
+Corollary 7.10. If p and q are odd primes,
+                               T (pq) = 4(p + q) − 6pq − 3.
+Proof. From Lemmas 4.1 and 4.2, we have
+                                                 X
+                        T (pq) = 2pq − 1 − 2                gcd(h, pq).               (7.2)
+                                               1≤h≤2pq−1
+                                                 h odd
+First, consider the interval [1, pq]. Other than pq, there are (q − 1) multiples of p, and
+there are (p − 1) multiples of q. Thus, in [1, pq], this contribution to the sum on the
+right side is                                              
+                                −2 (q − 1)p + (p − 1)q + 1 .                          (7.3)
+Because gcd(j, pq) = gcd(pq − j, pq), 1 ≤ j ≤ pq − 1, this contribution of the terms in
+[pq + 1, 2pq − 1] is, by (7.3),
+                                                        
+                                  −2 (q − 1)p + (p − 1)q .                            (7.4)
+In conclusion, from (7.2)–(7.4),
+                                                  
+          T (pq) = 2pq − 1 − 4 (q − 1)p + (p − 1)q − 2 = −6pq + 4p + 4q − 3.
+                                                                                         □
+  We provide a list of elementary results on T (k) when k is even. The proofs of the
+analogue of Lemma 4.1 along with the necessary lemmas are similar to those above.
+Lemma 7.11. When k is even,
+                                                X
+                         T (k) = 2k − 1 −                 2 gcd(h, k).
+                                            1≤h≤2k−1
+                                            h≡2 (mod 4)
+
+Proposition 7.12. For k even and h odd,
+                                       T (h, k) = 1.
+Proposition 7.13. If k ≡ 2 (mod 4) and h ≡ 0 (mod 4), then
+                                       T (h, k) = 1.
+Proposition 7.14. If k ≡ 2 (mod 4) and h ≡ 2 (mod 4), then
+                                T (h, k) = 1 − 2 gcd(h, k).
+Proposition 7.15. If k ≡ 0 (mod 4) and h ≡ 0 (mod 4), then
+                                T (h, k) = 1 − 2 gcd(h, k).
+Corollary 7.16. For all natural numbers n,
+                                      T (2n ) = −1.
+
+                                8. Acknowledgements
+   We are grateful to Wolfgang Berndt for his comments and calculations at the conclu-
+sion of Section 3, and to the referee for very helpful suggestions.
+22                  B. C. BERNDT, R. BHAT, J. MEYER, L. XIE, A. ZAHARESCU
+
+                                  9. Financial Declaration
+   The authors declare that they do not have any involvement with any organization
+with financial interest, or with non-financial interest, in the subject matter discussed in
+this manuscript.
+
+                                            References
+[1] B. C. Berndt, Analytic Eisenstein series, theta-functions, and series relations in the spirit of Ra-
+    manujan, J. Reine Angew. Math. 304 (1978), 332–365.
+[2] B. C. Berndt and U. Dieter, Sums involving the greatest integer function and Riemann– Stieltjes
+    integration, J. Reine Angew. Math. 337 (1982), 208–220.
+[3] G. H. Hardy and M. Riesz, The General Theory of Dirichlet’s Series, Stechert-Hafner, New York,
+    1964.
+[4] J. L. Meyer, Properties of certain integer-valued analogues of Dedekind sums, Acta Arith. 82 (1997),
+    no. 3, 229-–242.
+[5] J. L. Meyer, Three-term relations for some analogues of the Dedekind sum, in Number Theory for
+    the Millennium II, M. A. Bennett, B. C. Berndt, N. Boston, H. G. Diamond, A. J. Hildebrand, and
+    W. Philipp, eds., A K Peters, Ltd., Natick, MA, 2002, pp. 441-–447.
+[6] H. Rademacher, Topics in Analytic Number Theory, Springer-Verlag, New York, 1973.
+[7] H. Rademacher and E. Grosswald, Dedekind Sums, Carus Math. Monograph #16, Math. As-
+    soc. Amer., 1972.
+[8] I. E. Shparlinski, Modular hyperbolas, Jpn. J. Math. 7 (2012), 235-–294.
+[9] E. C. Titchmarsh. The Theory of the Riemann Zeta Function, second ed., Oxford University Press,
+    Oxford, 1986.
+
+   Department of Mathematics, University of Illinois, 1409 West Green Street, Urbana,
+IL 61801, USA
+   Email address: berndt@illinois.edu
+
+   Department of Mathematics, University of Illinois, 1409 West Green Street, Urbana,
+IL 61801, USA
+   Email address: rnbhat2@illinois.edu
+
+  Department of Mathematics, 215 Carnegie Library, Syracuse University, Syracuse, NY
+13244, USA
+  Email address: jlmeye01@syr.edu
+
+     Max-Planck-Institut für Mathematik, Vivatsgasse 7, 53111, Bonn, Germany
+     Email address: xie@mpim-bonn.mpg.de
+
+  Department of Mathematics, University of Illinois, 1409 West Green Street, Urbana,
+IL 61801, USA; Institute of Mathematics of the Romanian Academy, P.O. Box 1-764,
+Bucharest RO-70700, Romania
+  Email address: zaharesc@illinois.edu
+

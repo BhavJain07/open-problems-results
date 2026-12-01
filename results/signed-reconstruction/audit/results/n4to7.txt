@@ -1,0 +1,12 @@
+n=4 weak=0 part=0/1 graphs=11 classorbits=18 isoclasses=66 nonrecon=61 groups=24
+n=4 weak=1 part=0/1 graphs=11 classorbits=14 isoclasses=36 nonrecon=27 groups=12
+n=4 weak=2 part=0/1 graphs=11 classorbits=18 isoclasses=66 nonrecon=61 groups=24
+n=5 weak=0 part=0/1 graphs=34 classorbits=100 isoclasses=792 nonrecon=0 groups=0
+n=5 weak=1 part=0/1 graphs=34 classorbits=62 isoclasses=406 nonrecon=0 groups=0
+n=5 weak=2 part=0/1 graphs=34 classorbits=100 isoclasses=792 nonrecon=0 groups=0
+n=6 weak=0 part=0/1 graphs=156 classorbits=1242 isoclasses=25506 nonrecon=0 groups=0
+n=6 weak=1 part=0/1 graphs=156 classorbits=702 isoclasses=12796 nonrecon=0 groups=0
+n=6 weak=2 part=0/1 graphs=156 classorbits=1242 isoclasses=25506 nonrecon=0 groups=0
+n=7 weak=0 part=0/1 graphs=1044 classorbits=43425 isoclasses=2302938 nonrecon=0 groups=0
+n=7 weak=1 part=0/1 graphs=1044 classorbits=22098 isoclasses=1151800 nonrecon=0 groups=0
+n=7 weak=2 part=0/1 graphs=1044 classorbits=43425 isoclasses=2302938 nonrecon=0 groups=0

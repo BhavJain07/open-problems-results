@@ -1,0 +1,5 @@
+certs/K7_2planar_drawing_0.json: {"vertices": 7, "edges": 21, "crossings": 9, "max_crossings_per_edge": 2} OK: valid simple 2-planar drawing 
+certs/K7_2planar_drawing_1.json: {"vertices": 7, "edges": 21, "crossings": 9, "max_crossings_per_edge": 2} OK: valid simple 2-planar drawing 
+certs/K8-2K2_2planar_drawing.json: {"vertices": 8, "edges": 26, "crossings": 14, "max_crossings_per_edge": 2} OK: valid simple 2-planar drawing 
+certs/K8-P3_2planar_drawing.json: {"vertices": 8, "edges": 26, "crossings": 13, "max_crossings_per_edge": 2} OK: valid simple 2-planar drawing 
+certs/cyclic7_G_drawing.json: {"vertices": 13, "edges": 50, "crossings": 25, "max_crossings_per_edge": 2} OK: valid simple 2-planar drawing 

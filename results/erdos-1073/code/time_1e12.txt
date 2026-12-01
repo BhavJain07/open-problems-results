@@ -1,0 +1,1 @@
+./incid 1000000000000 2 > inc_1e12.txt  7380.88s user 98.94s system 150% cpu 1:22:35.36 total

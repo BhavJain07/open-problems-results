@@ -1,0 +1,45 @@
+# PG2(5) all unions n=434 |Aut|=0 vertex-orbits=[372, 62] orbitals(<= 99)=18
+evaluated 59
+#  orbital 0: edge dist=1 size=186
+#  orbital 1: edge dist=1 size=372
+#  orbital 2: edge dist=1 size=930
+#  orbital 3: nonedge dist=2 size=372
+#  orbital 4: nonedge dist=2 size=1860
+#  orbital 5: nonedge dist=3 size=186
+#  orbital 6: nonedge dist=3 size=930
+#  orbital 7: nonedge dist=3 size=1860
+#  orbital 8: nonedge dist=3 size=4650
+#  orbital 9: nonedge dist=4 size=1860
+#  orbital 10: nonedge dist=4 size=9300
+#  orbital 11: nonedge dist=5 size=930
+#  orbital 12: nonedge dist=5 size=4650
+#  orbital 13: nonedge dist=5 size=9300
+#  orbital 14: nonedge dist=5 size=23250
+#  orbital 15: nonedge dist=6 size=9300
+#  orbital 16: nonedge dist=6 size=23250
+#  orbital 17: nonedge dist=7 size=775
+# W(4) all unions n=1020 |Aut|=0 vertex-orbits=[850, 170] orbitals(<= 99)=24
+#  orbital 0: edge dist=1 size=425
+#  orbital 1: edge dist=1 size=850
+#  orbital 2: edge dist=1 size=1700
+#  orbital 3: nonedge dist=2 size=850
+#  orbital 4: nonedge dist=2 size=3400
+#  orbital 5: nonedge dist=3 size=425
+#  orbital 6: nonedge dist=3 size=1700
+#  orbital 7: nonedge dist=3 size=3400
+#  orbital 8: nonedge dist=3 size=6800
+#  orbital 9: nonedge dist=4 size=3400
+#  orbital 10: nonedge dist=4 size=13600
+#  orbital 11: nonedge dist=5 size=1700
+#  orbital 12: nonedge dist=5 size=6800
+#  orbital 13: nonedge dist=5 size=13600
+#  orbital 14: nonedge dist=5 size=27200
+#  orbital 15: nonedge dist=6 size=13600
+#  orbital 16: nonedge dist=6 size=54400
+#  orbital 17: nonedge dist=7 size=6800
+#  orbital 18: nonedge dist=7 size=27200
+#  orbital 19: nonedge dist=7 size=54400
+#  orbital 20: nonedge dist=7 size=108800
+#  orbital 21: nonedge dist=8 size=54400
+#  orbital 22: nonedge dist=8 size=108800
+#  orbital 23: nonedge dist=9 size=5440

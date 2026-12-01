@@ -1,0 +1,1 @@
+DONE n=8 mod=2 rem=0 graphs=12346 switching_classes_up_to_iso=2449008 signed_graphs_up_to_iso=294603431 nonreconstructible_iso_classes=0 collision_groups=0

@@ -1,0 +1,3 @@
+{"m": 5, "tree": 0, "clauses": 110, "bad": 0, "dupclauses": 0, "deleted_leaves": 180, "cnf_sha_match_record": true, "record_ok": true, "nrecords": 1, "cnf_sha256": "136bdb3a532fc63db9d1ce835642662c83e483ccdd79a12ebc1bbf828f797cca"}
+{"m": 5, "tree": 1, "clauses": 36, "bad": 0, "dupclauses": 0, "deleted_leaves": 72, "cnf_sha_match_record": true, "record_ok": true, "nrecords": 1, "cnf_sha256": "a08c95eb6ab9fa1dc33181015335bc36aa435892596f93f78b88ee93521434e2"}
+{"m": 5, "tree": 2, "clauses": 1, "bad": 0, "dupclauses": 0, "deleted_leaves": 4, "cnf_sha_match_record": true, "record_ok": true, "nrecords": 1, "cnf_sha256": "04b23df91cef190942da405ef204815bdef2ef56721ec8cfe070251f46009ede"}

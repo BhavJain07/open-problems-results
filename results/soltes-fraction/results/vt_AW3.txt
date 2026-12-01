@@ -1,0 +1,22 @@
+# AW3 n=320 |Aut|=0 vertex-orbits=[160, 160] orbitals(<= 12)=20
+evaluated 211
+#  orbital 0: edge dist=1 size=160
+#  orbital 1: edge dist=1 size=240
+#  orbital 2: edge dist=1 size=240
+#  orbital 3: nonedge dist=2 size=480
+#  orbital 4: nonedge dist=2 size=480
+#  orbital 5: nonedge dist=3 size=240
+#  orbital 6: nonedge dist=3 size=240
+#  orbital 7: nonedge dist=3 size=1440
+#  orbital 8: nonedge dist=4 size=1440
+#  orbital 9: nonedge dist=4 size=1440
+#  orbital 10: nonedge dist=5 size=1440
+#  orbital 11: nonedge dist=5 size=2160
+#  orbital 12: nonedge dist=5 size=2160
+#  orbital 13: nonedge dist=6 size=4320
+#  orbital 14: nonedge dist=6 size=4320
+#  orbital 15: nonedge dist=7 size=2160
+#  orbital 16: nonedge dist=7 size=2160
+#  orbital 17: nonedge dist=7 size=12960
+#  orbital 18: nonedge dist=8 size=6480
+#  orbital 19: nonedge dist=8 size=6480

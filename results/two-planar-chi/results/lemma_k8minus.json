@@ -1,0 +1,26 @@
+[
+ {
+  "graph": "K8-e",
+  "k": 2,
+  "n": 8,
+  "m": 27,
+  "kplanar": false,
+  "time_s": 63.5
+ },
+ {
+  "graph": "K8-P3",
+  "k": 2,
+  "n": 8,
+  "m": 26,
+  "kplanar": true,
+  "time_s": 21.2
+ },
+ {
+  "graph": "K8-2K2",
+  "k": 2,
+  "n": 8,
+  "m": 26,
+  "kplanar": true,
+  "time_s": 18.7
+ }
+]

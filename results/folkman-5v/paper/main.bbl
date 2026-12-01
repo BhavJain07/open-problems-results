@@ -1,0 +1,98 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Kissat2024}
+Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
+  Florian Pollitt, \emph{{CaDiCaL}, {Gimsatul}, {IsaSAT} and {Kissat} entering
+  the {SAT} {C}ompetition 2024}, Proc. of SAT Competition 2024: Solver,
+  Benchmark and Proof Checker Descriptions, Department of Computer Science
+  Report Series B, vol. B-2024-1, University of Helsinki, 2024, pp.~8--10.
+
+\bibitem{BikovNenov2020}
+Aleksandar Bikov and Nedyalko Nenov, \emph{On the independence number of
+  $(3,3)$-{R}amsey graphs and the {F}olkman number {$F_e(3,3;4)$}}, Australas.
+  J. Combin. \textbf{77} (2020), 35--50.
+
+\bibitem{Bodlaender1998}
+Hans~L. Bodlaender, \emph{A partial $k$-arboretum of graphs with bounded
+  treewidth}, Theoret. Comput. Sci. \textbf{209} (1998), no.~1--2, 1--45.
+
+\bibitem{BCN1989}
+A.~E. Brouwer, A.~M. Cohen, and A.~Neumaier, \emph{Distance-regular graphs},
+  Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~18,
+  Springer-Verlag, Berlin, 1989.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Comput. Sci., vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{Diestel2017}
+Reinhard Diestel, \emph{Graph theory}, fifth ed., Graduate Texts in
+  Mathematics, vol. 173, Springer, Berlin, 2017.
+
+\bibitem{DudekRodl2008}
+Andrzej Dudek and Vojt{\v{e}}ch R{\"o}dl, \emph{On the {F}olkman number
+  $f(2,3,4)$}, Experiment. Math. \textbf{17} (2008), no.~1, 63--67.
+
+\bibitem{Folkman1970}
+Jon Folkman, \emph{Graphs with monochromatic complete subgraphs in every edge
+  coloring}, SIAM J. Appl. Math. \textbf{18} (1970), 19--24.
+
+\bibitem{Hall1980}
+J.~I. Hall, \emph{Locally {P}etersen graphs}, J. Graph Theory \textbf{4}
+  (1980), no.~2, 173--187.
+
+\bibitem{HJNRX2023}
+Zohair~Raza Hassan, Yu~Jiang, David~E. Narv{\'a}ez, Stanis{\l}aw Radziszowski,
+  and Xiaodong Xu, \emph{On some generalized vertex {F}olkman numbers}, Graphs
+  Combin. \textbf{39} (2023), no.~3, Paper No. 62, arXiv:2110.03121.
+
+\bibitem{HRV2026}
+Zohair~Raza Hassan, Stanis{\l}aw Radziszowski, and Steven Van~Overberghe,
+  \emph{On small {F}olkman graphs arrowing {$K_2$} or {$K_3$}}, 2026,
+  arXiv:2605.16542.
+
+\bibitem{LRX2014}
+Alexander Lange, Stanis{\l}aw Radziszowski, and Xiaodong Xu, \emph{Use of
+  {MAX-CUT} for {R}amsey arrowing of triangles}, J. Combin. Math. Combin.
+  Comput. \textbf{88} (2014), 61--71.
+
+\bibitem{ReiherRodl2023}
+Christian Reiher and Vojt{\v{e}}ch R{\"o}dl, \emph{The girth {R}amsey theorem},
+  2023, arXiv:2308.15589; to appear in Annals of Mathematics Studies, Princeton
+  University Press.
+
+\bibitem{RRS2025}
+Christian Reiher, Vojt{\v{e}}ch R{\"o}dl, and Mathias Schacht,
+  \emph{Unavoidable subgraphs in {R}amsey graphs}, 2025, arXiv:2502.09830.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem{Wigderson2025}
+Yuval Wigderson, \emph{Extremal graph theory and {R}amsey theory}, Lecture
+  notes, Park City Mathematics Institute (PCMI) 2025, Section 17 (``Folkman's
+  theorem and beyond'');
+  \url{https://www.ias.edu/sites/default/files/Notes12.pdf}, 2025.
+
+\bibitem{XLR2018}
+Xiaodong Xu, Meilian Liang, and Stanis{\l}aw Radziszowski, \emph{On the
+  nonexistence of some generalized {F}olkman numbers}, Graphs Combin.
+  \textbf{34} (2018), no.~5, 1101--1110, arXiv:1705.06268.
+
+\bibitem{XuRadziszowski2016}
+Xiaodong Xu and Stanis{\l}aw Radziszowski, \emph{On some open questions for
+  {R}amsey and {F}olkman numbers}, Graph Theory: Favorite Conjectures and Open
+  Problems, Vol.~1 (Ralucca Gera, Stephen Hedetniemi, and Craig Larson, eds.),
+  Problem Books in Mathematics, Springer, 2016, pp.~43--62.
+
+\end{thebibliography}

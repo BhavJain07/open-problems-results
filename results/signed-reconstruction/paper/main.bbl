@@ -1,0 +1,67 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BondyMercier2011}
+J.~A. Bondy and F.~Mercier, \emph{Switching reconstruction of digraphs}, J.
+  Graph Theory \textbf{67} (2011), no.~4, 332--348.
+
+\bibitem{CDS2026}
+Matteo Cavaleri, Alfredo Donno, and Stefano Spessato, \emph{Switching
+  reconstruction of signed graphs: net-degree and balance}, arXiv:2611.13901
+  [math.CO], v1, 2026, Submitted 10 November 2026.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- {CADE} 28, Lecture Notes in
+  Comput. Sci., vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{McKayPiperno2014}
+Brendan~D. McKay and Adolfo Piperno, \emph{Practical graph isomorphism, {II}},
+  J. Symbolic Comput. \textbf{60} (2014), 94--112.
+
+\bibitem{McKaySchweitzer2014}
+Brendan~D. McKay and Pascal Schweitzer, \emph{Switching reconstruction of
+  digraphs}, J. Graph Theory \textbf{76} (2014), no.~4, 279--296.
+
+\bibitem{McLeodMcKayFaller2019}
+J.~C. McLeod, B.~D. McKay, and B.~Faller, \emph{The $r$-switching-stable
+  graphs}, Discrete Appl. Math. \textbf{266} (2019), 16--29.
+
+\bibitem{Niesink2010}
+P.~Niesink, \emph{The vertex-switching reconstruction problem}, {M.Sc.} thesis,
+  University of Ottawa, 2010.
+
+\bibitem{OEIS}
+{OEIS Foundation Inc.}, \emph{The {O}n-{L}ine {E}ncyclopedia of {I}nteger
+  {S}equences}, \url{https://oeis.org}, Sequences A000088, A004102, A007127;
+  accessed November 2026.
+
+\bibitem{Stanley1985}
+Richard~P. Stanley, \emph{Reconstruction from vertex-switching}, J. Combin.
+  Theory Ser. B \textbf{38} (1985), no.~2, 132--138.
+
+\bibitem{Tan2023}
+Jane Tan, \emph{Graph reconstruction and structure}, {DPhil} thesis, University
+  of Oxford, 2023, Oxford University Research Archive,
+  \url{https://ora.ox.ac.uk/objects/uuid:5b6d514c-241f-4a77-8fa2-55fd069df278}.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
+  the 9th {ACM} {SIGPLAN} International Conference on Certified Programs and
+  Proofs ({CPP} 2020), ACM, 2020, pp.~367--381.
+
+\bibitem{Zaslavsky1981}
+Thomas Zaslavsky, \emph{Characterizations of signed graphs}, J. Graph Theory
+  \textbf{5} (1981), no.~4, 401--406.
+
+\bibitem{Zaslavsky1982}
+\bysame, \emph{Signed graphs}, Discrete Appl. Math. \textbf{4} (1982), no.~1,
+  47--74.
+
+\end{thebibliography}

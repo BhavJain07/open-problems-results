@@ -1,0 +1,3 @@
+{"m":5,"tree":0,"cnf_sha256":"136bdb3a532fc63db9d1ce835642662c83e483ccdd79a12ebc1bbf828f797cca","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":725,"drat_trim":"s VERIFIED real 0.06 "}
+{"m":5,"tree":1,"cnf_sha256":"a08c95eb6ab9fa1dc33181015335bc36aa435892596f93f78b88ee93521434e2","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":7080,"drat_trim":"s VERIFIED real 0.06 "}
+{"m":5,"tree":2,"cnf_sha256":"04b23df91cef190942da405ef204815bdef2ef56721ec8cfe070251f46009ede","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":40,"drat_trim":"s VERIFIED real 0.04 "}

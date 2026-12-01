@@ -1,0 +1,14 @@
+n=4 graphs=11
+COLLISION graph=30 m=4 |Aut|=8 |H|=16 sigma=0 group=2 : A=15 label=0 A=5 label=6
+COLLISION graph=44 m=3 |Aut|=2 |H|=4 sigma=0 group=2 : A=15 label=0 A=12 label=3
+COLLISION graph=48 m=2 |Aut|=2 |H|=4 sigma=0 group=2 : A=15 label=0 A=11 label=1
+COLLISION graph=52 m=3 |Aut|=6 |H|=12 sigma=0 group=2 : A=15 label=0 A=3 label=1
+COLLISION graph=56 m=3 |Aut|=6 |H|=6 sigma=0 group=2 : A=0 label=0 A=3 label=3
+COLLISION graph=60 m=4 |Aut|=2 |H|=2 sigma=0 group=3 : A=1 label=1 A=11 label=6 A=7 label=d
+COLLISION graph=60 m=4 |Aut|=2 |H|=2 sigma=0 group=3 : A=15 label=0 A=10 label=7 A=6 label=c
+COLLISION graph=62 m=5 |Aut|=4 |H|=4 sigma=0 group=2 : A=1 label=3 A=7 label=15
+COLLISION graph=62 m=5 |Aut|=4 |H|=4 sigma=0 group=3 : A=15 label=0 A=12 label=f A=10 label=16
+COLLISION graph=62 m=5 |Aut|=4 |H|=4 sigma=8 group=2 : A=0 label=4 A=7 label=7
+COLLISION graph=63 m=6 |Aut|=24 |H|=24 sigma=0 group=2 : A=15 label=0 A=10 label=1e
+COLLISION graph=63 m=6 |Aut|=24 |H|=8 sigma=8 group=2 : A=15 label=8 A=12 label=16
+DONE n=4 mod=1 rem=0 graphs=11 switching_classes_up_to_iso=14 signed_graphs_up_to_iso=36 nonreconstructible_iso_classes=27 collision_groups=12

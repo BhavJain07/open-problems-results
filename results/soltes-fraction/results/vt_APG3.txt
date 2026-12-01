@@ -1,0 +1,11 @@
+# APG3 n=104 |Aut|=0 vertex-orbits=[104] orbitals(<= 9)=9
+evaluated 130
+#  orbital 0: edge dist=1 size=52
+#  orbital 1: edge dist=1 size=156
+#  orbital 2: nonedge dist=2 size=312
+#  orbital 3: nonedge dist=3 size=156
+#  orbital 4: nonedge dist=3 size=468
+#  orbital 5: nonedge dist=4 size=936
+#  orbital 6: nonedge dist=5 size=468
+#  orbital 7: nonedge dist=5 size=1404
+#  orbital 8: nonedge dist=6 size=1404

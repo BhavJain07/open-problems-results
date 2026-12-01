@@ -1,0 +1,156 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AKS95}
+M.~Ajtai, J.~Koml{\'o}s, and E.~Szemer{\'e}di, \emph{On a conjecture of
+  {L}oebl}, Graph Theory, Combinatorics, and Algorithms, {V}ol.~1,~2
+  ({K}alamazoo, {MI}, 1992), Wiley, New York, 1995, pp.~1135--1146.
+
+\bibitem{BB03}
+Olivier Bailleux and Yacine Boufkhad, \emph{Efficient {CNF} encoding of
+  {B}oolean cardinality constraints}, Principles and Practice of Constraint
+  Programming ({CP} 2003), Lecture Notes in Comput. Sci., vol. 2833, Springer,
+  2003, pp.~108--122.
+
+\bibitem{BLW00}
+Cristina Bazgan, Hao Li, and Mariusz Wo{\'z}niak, \emph{On the
+  {L}oebl--{K}oml{\'o}s--{S}{\'o}s conjecture}, J. Graph Theory \textbf{34}
+  (2000), no.~4, 269--276.
+
+\bibitem{CaDiCaL2}
+Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
+  Florian Pollitt, \emph{{CaDiCaL} 2.0}, Computer Aided Verification ({CAV}
+  2024), Lecture Notes in Comput. Sci., vol. 14681, Springer, 2024,
+  pp.~133--152.
+
+\bibitem{Kissat20}
+Armin Biere, Katalin Fazekas, Mathias Fleury, and Maximillian Heisinger,
+  \emph{{CaDiCaL}, {K}issat, {P}aracooba, {P}lingeling and {T}reengeling
+  entering the {SAT} {C}ompetition 2020}, Proc. of {SAT} {C}ompetition 2020 --
+  Solver and Benchmark Descriptions, Department of Computer Science Report
+  Series B, vol. B-2020-1, University of Helsinki, 2020, pp.~51--53.
+
+\bibitem{EP580}
+Thomas~F. Bloom, \emph{Erd{\H{o}}s {P}roblem \#580},
+  \url{https://www.erdosproblems.com/580}, Including the forum thread and
+  proof-claims page; accessed 2026-11-30.
+
+\bibitem{CG98}
+Fan Chung and Ron Graham, \emph{Erd{\H{o}}s on graphs: His legacy of unsolved
+  problems}, A K Peters, Wellesley, MA, 1998.
+
+\bibitem{CEGAR00}
+Edmund Clarke, Orna Grumberg, Somesh Jha, Yuan Lu, and Helmut Veith,
+  \emph{Counterexample-guided abstraction refinement}, Computer Aided
+  Verification ({CAV} 2000), Lecture Notes in Comput. Sci., vol. 1855,
+  Springer, 2000, pp.~154--169.
+
+\bibitem{CMPS19}
+Michael Codish, Alice Miller, Patrick Prosser, and Peter~J. Stuckey,
+  \emph{Constraints for symmetry breaking in graph representation}, Constraints
+  \textbf{24} (2019), no.~1, 1--24.
+
+\bibitem{Cooley09}
+Oliver Cooley, \emph{Proof of the {L}oebl--{K}oml{\'o}s--{S}{\'o}s conjecture
+  for large, dense graphs}, Discrete Math. \textbf{309} (2009), no.~21,
+  6190--6228.
+
+\bibitem{CGLR96}
+James~M. Crawford, Matthew~L. Ginsberg, Eugene~M. Luks, and Amitabha Roy,
+  \emph{Symmetry-breaking predicates for search problems}, Proc. 5th Int. Conf.
+  on Principles of Knowledge Representation and Reasoning ({KR}'96), Morgan
+  Kaufmann, 1996, pp.~148--159.
+
+\bibitem{LRAT17}
+Lu{\'i}s Cruz-Filipe, Marijn J.~H. Heule, Warren~A. Hunt, Jr., Matt Kaufmann,
+  and Peter Schneider-Kamp, \emph{Efficient certified {RAT} verification},
+  Automated Deduction -- {CADE} 26, Lecture Notes in Comput. Sci., vol. 10395,
+  Springer, 2017, pp.~220--236.
+
+\bibitem{lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- {CADE} 28, Lecture Notes in
+  Comput. Sci., vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{EFLS95}
+P.~Erd{\H{o}}s, Z.~F{\"u}redi, M.~Loebl, and V.~T. S{\'o}s, \emph{Discrepancy
+  of trees}, Studia Sci. Math. Hungar. \textbf{30} (1995), no.~1--2, 47--57.
+
+\bibitem{FormalConjectures}
+{Google DeepMind and contributors}, \emph{formal-conjectures: a collection of
+  formalized conjectures in {L}ean},
+  \url{https://github.com/google-deepmind/formal-conjectures}, pull request
+  \#7133, 2026.
+
+\bibitem{networkx}
+Aric~A. Hagberg, Daniel~A. Schult, and Pieter~J. Swart, \emph{Exploring network
+  structure, dynamics, and function using {N}etwork{X}}, Proc. 7th Python in
+  Science Conference ({SciPy} 2008), 2008, pp.~11--15.
+
+\bibitem{HKPSSS17}
+Jan Hladk{\'y}, J{\'a}nos Koml{\'o}s, Diana Piguet, Mikl{\'o}s Simonovits, Maya
+  Stein, and Endre Szemer{\'e}di, \emph{The approximate
+  {L}oebl--{K}oml{\'o}s--{S}{\'o}s conjecture {I}: {T}he sparse decomposition},
+  SIAM J. Discrete Math. \textbf{31} (2017), no.~2, 945--982, Parts II--IV:
+  ibid., 983--1016, 1017--1071, 1072--1148.
+
+\bibitem{HP16}
+Jan Hladk{\'y} and Diana Piguet, \emph{{L}oebl--{K}oml{\'o}s--{S}{\'o}s
+  conjecture: dense case}, J. Combin. Theory Ser. B \textbf{116} (2016),
+  123--190.
+
+\bibitem{pysat}
+Alexey Ignatiev, Antonio Morgado, and Joao Marques-Silva, \emph{{PySAT}: a
+  {P}ython toolkit for prototyping with {SAT} oracles}, Theory and Applications
+  of Satisfiability Testing ({SAT} 2018), Lecture Notes in Comput. Sci., vol.
+  10929, Springer, 2018, pp.~428--437.
+
+\bibitem{Marshall26}
+Lee Marshall, \emph{ai-math-results: {AI}-generated, computer-checked
+  mathematical results}, Zenodo, version v2026.10.31,
+  \doi{10.5281/zenodo.23842047}; directory \texttt{results/erdos-580} of
+  \url{https://github.com/LeeMarshall1113/ai-math-results}, 2026.
+
+\bibitem{PS08}
+Diana Piguet and Maya~Jakobine Stein, \emph{The
+  {L}oebl--{K}oml{\'o}s--{S}{\'o}s conjecture for trees of diameter 5 and for
+  certain caterpillars}, Electron. J. Combin. \textbf{15} (2008), Paper R106.
+
+\bibitem{cakelpr21}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{cake\_lpr:
+  verified propagation redundancy checking in {CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems ({TACAS} 2021), Lecture Notes in
+  Comput. Sci., vol. 12652, Springer, 2021, pp.~223--241.
+
+\bibitem{mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proc. 9th ACM
+  SIGPLAN Int. Conf. on Certified Programs and Proofs ({CPP} 2020), ACM, 2020,
+  pp.~367--381.
+
+\bibitem{DRATtrim14}
+Nathan Wetzler, Marijn J.~H. Heule, and Warren~A. Hunt, Jr., \emph{{DRAT-trim}:
+  efficient checking and trimming using expressive clausal proofs}, Theory and
+  Applications of Satisfiability Testing ({SAT} 2014), Lecture Notes in Comput.
+  Sci., vol. 8561, Springer, 2014, pp.~422--429.
+
+\bibitem{WROM86}
+Robert~Alan Wright, Bruce Richmond, Andrew Odlyzko, and Brendan~D. McKay,
+  \emph{Constant time generation of free trees}, SIAM J. Comput. \textbf{15}
+  (1986), no.~2, 540--548.
+
+\bibitem{Zeraoulia26}
+Rafik Zeraoulia, \emph{Computer-assisted verification of {E}rd{\H{o}}s
+  {P}roblem \#580 for small orders}, Zenodo, version 1.0.2,
+  \doi{10.5281/zenodo.21348157}, 2026.
+
+\bibitem{Zhao11}
+Yi~Zhao, \emph{Proof of the $(n/2-n/2-n/2)$ conjecture for large $n$},
+  Electron. J. Combin. \textbf{18} (2011), no.~1, Paper 27, 61 pp.
+
+\end{thebibliography}

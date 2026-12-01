@@ -1,0 +1,2 @@
+n=6 graphs=156
+DONE n=6 mod=1 rem=0 graphs=156 switching_classes_up_to_iso=702 signed_graphs_up_to_iso=12796 nonreconstructible_iso_classes=0 collision_groups=0

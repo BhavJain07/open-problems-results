@@ -1,0 +1,10 @@
+n=11
+maps_read=394498 kept=394498 maxface=5 hist: chi=3:2 chi=4:43702 chi=5:302639 chi=6:48155
+real 1.48
+n=12
+maps_read=5528006 kept=5528006 maxface=5 hist: chi=3:8 chi=4:482091 chi=5:4373711 chi=6:672196
+real 22.43
+n=13
+idx=43516206 chi=7 n=13 rot: 1,2,3 0,4,5 0,6,7 0,7,8 1,8,9 1,9,6 2,5,10 2,11,3 3,12,4 4,12,10,5 6,9,11 7,10,12 8,11,9
+maps_read=80495824 kept=80495824 maxface=5 hist: chi=3:8 chi=4:5507056 chi=5:65205042 chi=6:9783717 chi=7:1
+real 376.39

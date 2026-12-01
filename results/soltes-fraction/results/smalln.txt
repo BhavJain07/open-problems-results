@@ -1,0 +1,41 @@
+n=2 graphs=2 connected=1 max_soltes=0 (1 graphs) hist={0: 1} any_frac>4/5=no
+   edges: 0-1
+n=3 graphs=4 connected=2 max_soltes=0 (2 graphs) hist={0: 2} any_frac>4/5=no
+   edges: 0-2 1-2
+   edges: 0-1 0-2 1-2
+n=4 graphs=11 connected=6 max_soltes=0 (6 graphs) hist={0: 6} any_frac>4/5=no
+   edges: 0-3 1-3 2-3
+   edges: 0-2 0-3 1-3
+   edges: 0-2 0-3 1-3 2-3
+   edges: 0-2 0-3 1-2 1-3
+   edges: 0-2 0-3 1-2 1-3 2-3
+n=5 graphs=34 connected=21 max_soltes=0 (21 graphs) hist={0: 21} any_frac>4/5=no
+   edges: 0-4 1-4 2-4 3-4
+   edges: 0-3 0-4 1-4 2-4
+   edges: 0-3 0-4 1-4 2-4 3-4
+   edges: 0-3 0-4 1-3 2-4
+   edges: 0-3 0-4 1-3 1-4 2-4
+n=6 graphs=156 connected=112 max_soltes=0 (112 graphs) hist={0: 112} any_frac>4/5=no
+   edges: 0-5 1-5 2-5 3-5 4-5
+   edges: 0-4 0-5 1-5 2-5 3-5
+   edges: 0-4 0-5 1-5 2-5 3-5 4-5
+   edges: 0-4 0-5 1-4 2-5 3-5
+   edges: 0-4 0-5 1-4 1-5 2-5 3-5
+n=7 graphs=1044 connected=853 max_soltes=1 (5 graphs) hist={0: 848, 1: 5} any_frac>4/5=no
+   edges: 0-4 0-5 1-4 1-6 2-5 2-6 3-5 3-6 4-6 5-6
+   edges: 0-3 0-5 0-6 1-4 1-5 1-6 2-5 2-6 3-6 4-6 5-6
+   edges: 0-3 0-4 0-6 1-4 1-5 2-5 2-6 3-6 5-6
+   edges: 0-3 0-4 0-6 1-4 1-5 1-6 2-5 2-6 4-6 5-6
+   edges: 0-3 0-5 0-6 1-4 1-5 2-4 2-6 3-5 3-6 4-6 5-6
+n=8 graphs=12346 connected=11117 max_soltes=1 (103 graphs) hist={0: 11014, 1: 103} any_frac>4/5=no
+   edges: 0-5 0-6 1-5 1-7 2-6 2-7 3-6 3-7 4-6 4-7 5-7
+   edges: 0-5 0-6 0-7 1-5 1-7 2-6 2-7 3-6 3-7 4-6 5-7 6-7
+   edges: 0-5 0-6 1-5 1-7 2-5 2-7 3-6 3-7 4-6 5-7 6-7
+   edges: 0-5 0-6 0-7 1-5 1-6 1-7 2-5 2-7 3-6 3-7 4-6 4-7 5-7 6-7
+   edges: 0-4 0-6 0-7 1-5 1-6 1-7 2-6 2-7 3-6 3-7 4-7 5-7
+n=9 graphs=274668 connected=261080 max_soltes=2 (17 graphs) hist={0: 258843, 1: 2220, 2: 17} any_frac>4/5=no
+   edges: 0-5 0-6 0-7 1-6 1-8 2-7 2-8 3-7 3-8 4-7 4-8 5-7 6-8 7-8
+   edges: 0-5 0-6 0-8 1-5 1-7 2-6 2-7 3-8 4-8 5-8
+   edges: 0-5 0-6 1-5 1-7 2-6 2-8 3-7 3-8 4-7 5-8
+   edges: 0-5 0-7 0-8 1-5 1-7 2-6 2-7 3-6 3-8 4-7 4-8 5-8 7-8
+   edges: 0-5 0-7 0-8 1-5 1-7 2-6 2-7 3-6 3-8 4-7 4-8 6-8 7-8

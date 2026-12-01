@@ -1,0 +1,1 @@
+Z67 DONE n=67 m=33 K=4 nodes=161777908 found=1 secs=4332

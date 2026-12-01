@@ -1,0 +1,1 @@
+{"slice_file": "results/a1/T_32.g6", "candidates": 24, "edge_critical": ["L??E@c}NeYXg~?", "L??E@c}NeY^_~?"], "two_planar": [], "tested": [{"T": "L??E@c}NeYXg~?", "edges_G": 60, "two_planar": false, "time_s": 129.9}, {"T": "L??E@c}NeY^_~?", "edges_G": 59, "two_planar": false, "time_s": 125.5}]}

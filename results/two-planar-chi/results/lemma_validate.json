@@ -1,0 +1,65 @@
+[
+ {
+  "graph": "K3,6",
+  "k": 1,
+  "n": 9,
+  "m": 18,
+  "kplanar": true,
+  "time_s": 1.9,
+  "expected": true
+ },
+ {
+  "graph": "K3,7",
+  "k": 1,
+  "n": 10,
+  "m": 21,
+  "kplanar": false,
+  "time_s": 9.6,
+  "expected": false
+ },
+ {
+  "graph": "K4,4",
+  "k": 1,
+  "n": 8,
+  "m": 16,
+  "kplanar": true,
+  "time_s": 0.3,
+  "expected": true
+ },
+ {
+  "graph": "K4,5",
+  "k": 1,
+  "n": 9,
+  "m": 20,
+  "kplanar": false,
+  "time_s": 2.3,
+  "expected": false
+ },
+ {
+  "graph": "K4,6",
+  "k": 2,
+  "n": 10,
+  "m": 24,
+  "kplanar": true,
+  "time_s": 1030.0,
+  "expected": true
+ },
+ {
+  "graph": "K4,7",
+  "k": 2,
+  "n": 11,
+  "m": 28,
+  "kplanar": false,
+  "time_s": 3724.7,
+  "expected": false
+ },
+ {
+  "graph": "K5,5",
+  "k": 2,
+  "n": 10,
+  "m": 25,
+  "kplanar": false,
+  "time_s": 1393.9,
+  "expected": false
+ }
+]

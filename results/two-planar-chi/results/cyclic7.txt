@@ -1,0 +1,7 @@
+P: n=13 e=20 faces=9 sizes=[4, 4, 4, 4, 4, 5, 5, 5, 5] connectivity=3 degrees=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4]
+G (face-clique graph): n=13 m=50  (5n-10=55)
+chi(G)=7 (6-colouring UNSAT, 7-colouring found); omega(G)=5; alpha(G)=2
+faces: [[0, 1, 4, 8, 3], [0, 2, 6, 5, 1], [0, 3, 7, 2], [1, 5, 9, 4], [2, 7, 11, 10, 6], [3, 8, 12, 11, 7], [4, 9, 12, 8], [5, 6, 10, 9], [9, 10, 11, 12]]
+crossings: 25
+{"vertices": 13, "edges": 50, "crossings": 25, "max_crossings_per_edge": 2}
+OK: valid simple 2-planar drawing

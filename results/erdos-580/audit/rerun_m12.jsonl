@@ -1,0 +1,7 @@
+{"m":12,"tree":122,"cnf":"9fee18df6da21e574f6654a91213ada3a1805840e0feecc37693307f65aec192 True","cadical":"s UNSATISFIABLE real 0.89 ","drat_bytes":3249222,"drat_trim":"s VERIFIED real 1.16 "}
+{"m":12,"tree":328,"cnf":"38330a2ae578cfd212bd9cb3ff9dc7c0c5b6ff593fee85b171c4d05e7494da55 True","cadical":"s UNSATISFIABLE real 0.02 ","drat_bytes":37749,"drat_trim":"s VERIFIED real 0.04 "}
+{"m":12,"tree":515,"cnf":"cad916f467b4d2008d436356e4c10019db8bb30ee0d51dd4749ad76a1024d6ac True","cadical":"s UNSATISFIABLE real 0.01 ","drat_bytes":148973,"drat_trim":"s VERIFIED real 0.05 "}
+{"m":12,"tree":525,"cnf":"7c64bd8feee01c756b677f5c0992b2291f798b94eb96646fbd6b637f3c340a5b True","cadical":"s UNSATISFIABLE real 0.01 ","drat_bytes":51673,"drat_trim":"s VERIFIED real 0.04 "}
+{"m":12,"tree":106,"cnf":"7ff33da9aab31e3e6735e1280dc146cb34cd5e447cfbbbeda9dfe3c3eea25452 True","cadical":"s UNSATISFIABLE real 3.84 ","drat_bytes":5893063,"drat_trim":"s VERIFIED real 3.54 "}
+{"m":12,"tree":229,"cnf":"17168fa9dd3968919855f7298183ee19a4e34ec94725a8f3ea2fa44edbe45d18 True","cadical":"s UNSATISFIABLE real 0.02 ","drat_bytes":35302,"drat_trim":"s VERIFIED real 0.03 "}
+{"m":12,"tree":451,"cnf":"6d9689b239ce565eaf96f76dc1e3a785e567f68b6b408b02e6d118b556ad8a9a True","cadical":"s UNSATISFIABLE real 179.27 ","drat_bytes":116452716,"drat_trim":"s VERIFIED real 87.74 "}

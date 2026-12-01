@@ -1,0 +1,47 @@
+n= 4 certified D^2 <= 2.000000001  (exact M/m = 2.000000000000)  unit-triangles(1e-6)=0  strict-rattlers=0 
+n= 5 certified D^2 <= 2.618033989  (exact M/m = 2.618033988753)  unit-triangles(1e-6)=0  strict-rattlers=0 
+n= 6 certified D^2 <= 3.618033989  (exact M/m = 3.618033988754)  unit-triangles(1e-6)=0  strict-rattlers=0 
+n= 7 certified D^2 <= 4.000000001  (exact M/m = 4.000000000009)  unit-triangles(1e-6)=6  strict-rattlers=0 
+n= 8 certified D^2 <= 5.048917340  (exact M/m = 5.048917339533)  unit-triangles(1e-6)=0  strict-rattlers=1 p1:slack=0.1334
+n= 9 certified D^2 <= 6.600978660  (exact M/m = 6.600978659161)  unit-triangles(1e-6)=0  strict-rattlers=0 
+n=10 certified D^2 <= 7.713455165  (exact M/m = 7.713455164166)  unit-triangles(1e-6)=2  strict-rattlers=0 
+n=11 certified D^2 <= 8.222295312  (exact M/m = 8.222295311708)  unit-triangles(1e-6)=1  strict-rattlers=1 p5:slack=0.1059
+n=12 certified D^2 <= 8.464101616  (exact M/m = 8.464101615155)  unit-triangles(1e-6)=7  strict-rattlers=0 
+n=13 certified D^2 <= 9.930035789  (exact M/m = 9.930035788787)  unit-triangles(1e-6)=2  strict-rattlers=0 
+n=14 certified D^2 <= 10.994717906  (exact M/m = 10.994717905688)  unit-triangles(1e-6)=1  strict-rattlers=0 
+n=15 certified D^2 <= 12.038438278  (exact M/m = 12.038438277949)  unit-triangles(1e-6)=2  strict-rattlers=0 
+n=16 certified D^2 <= 12.889229908  (exact M/m = 12.889229907716)  unit-triangles(1e-6)=1  strict-rattlers=0 
+n=17 certified D^2 <= 14.090518705  (exact M/m = 14.090518704797)  unit-triangles(1e-6)=5  strict-rattlers=0 
+n=18 certified D^2 <= 14.725276092  (exact M/m = 14.725276091704)  unit-triangles(1e-6)=3  strict-rattlers=1 p1:slack=0.0000
+n=19 certified D^2 <= 14.928203231  (exact M/m = 14.928203230309)  unit-triangles(1e-6)=12  strict-rattlers=0 
+n=20 certified D^2 <= 16.734525501  (exact M/m = 16.734525500950)  unit-triangles(1e-6)=2  strict-rattlers=1 p13:slack=0.1204
+n=21 certified D^2 <= 17.774980555  (exact M/m = 17.774980554267)  unit-triangles(1e-6)=1  strict-rattlers=1 p11:slack=0.0408
+n=22 certified D^2 <= 19.053984510  (exact M/m = 19.053984509874)  unit-triangles(1e-6)=2  strict-rattlers=0 
+n=23 certified D^2 <= 20.039612313  (exact M/m = 20.039612312082)  unit-triangles(1e-6)=2  strict-rattlers=0 
+n=24 certified D^2 <= 20.928203231  (exact M/m = 20.928203230317)  unit-triangles(1e-6)=19  strict-rattlers=0 
+n=25 certified D^2 <= 22.121568203  (exact M/m = 22.121568202889)  unit-triangles(1e-6)=8  strict-rattlers=1 p22:slack=0.0001
+n=26 certified D^2 <= 22.810549898  (exact M/m = 22.810549897708)  unit-triangles(1e-6)=6  strict-rattlers=0 
+n=27 certified D^2 <= 23.083331497  (exact M/m = 23.083331496345)  unit-triangles(1e-6)=13  strict-rattlers=0 
+n=28 certified D^2 <= 24.981438862  (exact M/m = 24.981438861320)  unit-triangles(1e-6)=5  strict-rattlers=0 
+n=29 certified D^2 <= 25.924603995  (exact M/m = 25.924603994110)  unit-triangles(1e-6)=3  strict-rattlers=0 
+n=30 certified D^2 <= 26.879264785  (exact M/m = 26.879264784636)  unit-triangles(1e-6)=4  strict-rattlers=0 
+n=31 certified D^2 <= 28.000000001  (exact M/m = 28.000000000028)  unit-triangles(1e-6)=42  strict-rattlers=0 
+n=32 certified D^2 <= 29.223754866  (exact M/m = 29.223754865645)  unit-triangles(1e-6)=4  strict-rattlers=0 
+n=33 certified D^2 <= 29.806008451  (exact M/m = 29.806008450603)  unit-triangles(1e-6)=4  strict-rattlers=0 
+n=34 certified D^2 <= 30.904708439  (exact M/m = 30.904708438077)  unit-triangles(1e-6)=7  strict-rattlers=2 p2:slack=0.0113 p10:slack=0.0208
+n=35 certified D^2 <= 32.077691909  (exact M/m = 32.077691908153)  unit-triangles(1e-6)=13  strict-rattlers=0 
+n=36 certified D^2 <= 32.833850401  (exact M/m = 32.833850400188)  unit-triangles(1e-6)=8  strict-rattlers=0 
+n=37 certified D^2 <= 33.163437478  (exact M/m = 33.163437477577)  unit-triangles(1e-6)=18  strict-rattlers=0 
+n=38 certified D^2 <= 35.266161389  (exact M/m = 35.266161388540)  unit-triangles(1e-6)=5  strict-rattlers=1 p4:slack=0.0372
+n=39 certified D^2 <= 36.283783731  (exact M/m = 36.283783730772)  unit-triangles(1e-6)=6  strict-rattlers=4 p3:slack=0.0303 p7:slack=0.0001 p15:slack=0.0004 p20:slack=0.0002
+n=40 certified D^2 <= 37.081267518  (exact M/m = 37.081267517749)  unit-triangles(1e-6)=4  strict-rattlers=1 p32:slack=0.0003
+n=41 certified D^2 <= 38.707126550  (exact M/m = 38.707126549650)  unit-triangles(1e-6)=7  strict-rattlers=1 p28:slack=0.0563
+n=42 certified D^2 <= 39.000000001  (exact M/m = 39.000000000052)  unit-triangles(1e-6)=52  strict-rattlers=1 p24:slack=0.0007
+n=43 certified D^2 <= 40.634065923  (exact M/m = 40.634065922450)  unit-triangles(1e-6)=6  strict-rattlers=0 
+n=44 certified D^2 <= 41.633700779  (exact M/m = 41.633700778967)  unit-triangles(1e-6)=9  strict-rattlers=0 
+n=45 certified D^2 <= 42.366441051  (exact M/m = 42.366441050076)  unit-triangles(1e-6)=35  strict-rattlers=0 
+n=46 certified D^2 <= 43.716145206  (exact M/m = 43.716145205171)  unit-triangles(1e-6)=12  strict-rattlers=1 p3:slack=0.0008
+n=47 certified D^2 <= 44.594525210  (exact M/m = 44.594525209378)  unit-triangles(1e-6)=12  strict-rattlers=3 p10:slack=0.0002 p35:slack=0.0444 p42:slack=0.0021
+n=48 certified D^2 <= 44.981688225  (exact M/m = 44.981688224846)  unit-triangles(1e-6)=19  strict-rattlers=0 
+n=49 certified D^2 <= 46.944828981  (exact M/m = 46.944828980661)  unit-triangles(1e-6)=17  strict-rattlers=4 p10:slack=0.0000 p23:slack=0.0004 p31:slack=0.0013 p35:slack=0.0077
+n=50 certified D^2 <= 47.933295400  (exact M/m = 47.933295399573)  unit-triangles(1e-6)=6  strict-rattlers=0 

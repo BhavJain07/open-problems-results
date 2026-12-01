@@ -1,0 +1,2 @@
+{"m":4,"tree":0,"cnf_sha256":"a97a2b2f113db0c357685e781189be1bacb6085c19a6fef07472a432b490bc67","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":374,"drat_trim":"s VERIFIED real 0.05 "}
+{"m":4,"tree":1,"cnf_sha256":"4f24ed941528d375aa5ecab5e72d8d8cc68a7df50f690ed76185866f0f25c753","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":30,"drat_trim":"s VERIFIED real 0.04 "}

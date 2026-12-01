@@ -1,0 +1,47 @@
+4 latticeD2= 3 M= 4 maxsets= 2 bestfoundD2=2.00000 
+5 latticeD2= 4 M= 7 maxsets= 1 bestfoundD2=2.61803 
+6 latticeD2= 4 M= 7 maxsets= 1 bestfoundD2=3.61803 
+7 latticeD2= 4 M= 7 maxsets= 1 bestfoundD2=4.00000 equal
+8 latticeD2= 7 M= 9 maxsets= 2 bestfoundD2=5.04892 
+9 latticeD2= 7 M= 9 maxsets= 2 bestfoundD2=6.60098 
+10 latticeD2= 9 M= 12 maxsets= 1 bestfoundD2=7.71346 
+11 latticeD2= 9 M= 12 maxsets= 1 bestfoundD2=8.22230 
+12 latticeD2= 9 M= 12 maxsets= 1 bestfoundD2=8.46410 
+13 latticeD2= 12 M= 13 maxsets= 1 bestfoundD2=9.93004 
+14 latticeD2= 13 M= 16 maxsets= 2 bestfoundD2=10.99472 
+15 latticeD2= 13 M= 16 maxsets= 2 bestfoundD2=12.03844 
+16 latticeD2= 13 M= 16 maxsets= 2 bestfoundD2=12.88923 
+17 latticeD2= 16 M= 19 maxsets= 1 bestfoundD2=14.09052 
+18 latticeD2= 16 M= 19 maxsets= 1 bestfoundD2=14.72528 
+19 latticeD2= 16 M= 19 maxsets= 1 bestfoundD2=14.92820 
+20 latticeD2= 19 M= 21 maxsets= 1 bestfoundD2=16.73453 
+21 latticeD2= 19 M= 21 maxsets= 1 bestfoundD2=17.77498 
+22 latticeD2= 21 M= 24 maxsets= 2 bestfoundD2=19.05398 
+23 latticeD2= 21 M= 24 maxsets= 2 bestfoundD2=20.03961 
+24 latticeD2= 21 M= 24 maxsets= 2 bestfoundD2=20.92820 
+25 latticeD2= 25 M= 27 maxsets= 1 bestfoundD2=22.12157 
+26 latticeD2= 25 M= 27 maxsets= 1 bestfoundD2=22.81055 
+27 latticeD2= 25 M= 27 maxsets= 1 bestfoundD2=23.08333 
+28 latticeD2= 28 M= 31 maxsets= 1 bestfoundD2=24.98144 
+29 latticeD2= 28 M= 31 maxsets= 1 bestfoundD2=25.92460 
+30 latticeD2= 28 M= 31 maxsets= 1 bestfoundD2=26.87926 
+31 latticeD2= 28 M= 31 maxsets= 1 bestfoundD2=28.00000 equal
+32 latticeD2= 31 M= 34 maxsets= 2 bestfoundD2=29.22375 
+33 latticeD2= 31 M= 34 maxsets= 2 bestfoundD2=29.80601 
+34 latticeD2= 31 M= 34 maxsets= 2 bestfoundD2=30.90471 
+35 latticeD2= 36 M= 37 maxsets= 1 bestfoundD2=32.07769 
+36 latticeD2= 36 M= 37 maxsets= 1 bestfoundD2=32.83385 
+37 latticeD2= 36 M= 37 maxsets= 1 bestfoundD2=33.16344 
+38 latticeD2= 39 M= 42 maxsets= 1 bestfoundD2=35.26616 
+39 latticeD2= 39 M= 42 maxsets= 1 bestfoundD2=36.28378 
+40 latticeD2= 39 M= 42 maxsets= 1 bestfoundD2=37.08127 
+41 latticeD2= 39 M= 42 maxsets= 1 bestfoundD2=38.70713 
+42 latticeD2= 39 M= 42 maxsets= 1 bestfoundD2=39.00000 equal
+43 latticeD2= 43 M= 45 maxsets= 2 bestfoundD2=40.63406 
+44 latticeD2= 43 M= 45 maxsets= 2 bestfoundD2=41.63370 
+45 latticeD2= 43 M= 45 maxsets= 2  
+46 latticeD2= 49 M= 49 maxsets= 10  
+47 latticeD2= 49 M= 49 maxsets= 10  
+48 latticeD2= 49 M= 49 maxsets= 10  
+49 latticeD2= 49 M= 49 maxsets= 10  
+50 latticeD2= 52 M= 55 maxsets= 1  

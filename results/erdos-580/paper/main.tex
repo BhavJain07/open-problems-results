@@ -1,0 +1,360 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newenvironment{alphenum}{\begin{enumerate}\renewcommand{\theenumi}{\alph{enumi}}\renewcommand{\labelenumi}{\textup{(\theenumi)}}}{\end{enumerate}}
+\newenvironment{romanenum}{\begin{enumerate}\renewcommand{\theenumi}{\roman{enumi}}\renewcommand{\labelenumi}{\textup{(\theenumi)}}}{\end{enumerate}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{blw}{Theorem (Bazgan--Li--Wo\'zniak \cite[Theorem~4]{BLW00})}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\St}{\mathrm{St}}
+\newcommand{\lex}{\le_{\mathrm{lex}}}
+\newcommand{\ltlex}{<_{\mathrm{lex}}}
+
+\title[The vertex form of the Erd\H{o}s--F\"uredi--Loebl--S\'os conjecture for $n\le 25$]{The vertex form of the Erd\H{o}s--F\"uredi--Loebl--S\'os conjecture holds for all $n\le 25$}
+\author{Bhav Jain}
+\date{December 1, 2026}
+\subjclass[2020]{Primary 05C05; Secondary 05C35, 68V15, 68R10}
+\keywords{trees in graphs, Loebl--Koml\'os--S\'os conjecture, $(n/2$--$n/2$--$n/2)$ conjecture, Erd\H{o}s problem \#580, SAT solving, proof certificates, LRAT}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s problem \#580 asks whether every graph $G$ on $n$ vertices in which at least $n/2$ vertices have degree at least $n/2$ contains every tree on at most $n/2$ \emph{vertices}. We call this the \emph{vertex form} of the Erd\H{o}s--F\"uredi--Loebl--S\'os $(n/2$--$n/2$--$n/2)$ conjecture. It is weaker than the form usually studied in the literature, where the trees have at most $n/2$ \emph{edges}. That edge form is the case $k=n/2$ of the Loebl--Koml\'os--S\'os conjecture and was proved by Zhao for all sufficiently large~$n$, with an unspecified threshold. We prove that the vertex form holds for every $n\le 25$; the previous computer-verified range was $n\le 21$. For $n\le 23$ the proof uses only short pen-and-paper reductions and SAT certificates. For $n\in\{24,25\}$ it uses SAT certificates for $550$ of the $551$ trees on $12$ vertices, and a theorem of Bazgan, Li and Wo\'zniak for the remaining tree, the path $P_{12}$. The reduction goes to an edge-minimal host with a rigid structure. A leaf re-attachment lemma lets us forbid only copies of the tree minus some of its leaves, and lexicographic symmetry breaking cuts down the search. Each of the $984$ resulting unsatisfiable formulas was found by counterexample-guided refinement. Each was certified twice: an LRAT proof from CaDiCaL checked by the verified checker \texttt{cake\_lpr}, and a DRAT proof from Kissat checked by \texttt{drat-trim}. All $84.7$ million forbidden-copy clauses were checked by two independently written checkers. We do not prove anything about the edge form.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple. A graph $G$ \emph{contains} a graph $T$ if there is an injective map $V(T)\to V(G)$ that sends edges to edges. The subgraph need not be induced. Write $|T|$ for the number of vertices of~$T$.
+
+Erd\H{o}s, F\"uredi, Loebl and S\'os~\cite{EFLS95} stated a conjecture of Loebl, now called the $(n/2$--$n/2$--$n/2)$ conjecture. On the Erd\H{o}s problems website it is Problem~\#580~\cite{EP580}, worded as follows (the Chung--Graham collection~\cite{CG98} uses the same wording).
+
+\begin{quote}
+\emph{Let $G$ be a graph on $n$ vertices such that at least $n/2$ vertices have degree at least $n/2$. Must $G$ contain every tree on at most $n/2$ vertices?}
+\end{quote}
+
+Read literally, the statement for a fixed~$n$ is the following. We call it $\St(n)$.
+
+\begin{definition}\label{def:St}
+$\St(n)$ is the assertion: \emph{if $G$ is a graph on $n$ vertices with $2\cdot|\{v:2\deg_G(v)\ge n\}|\ge n$, then $G$ contains every tree $T$ with $2|T|\le n$.}
+\end{definition}
+
+For $n=2m$, $\St(n)$ says: if at least $m$ vertices have degree at least $m$, then $G$ contains every tree on at most $m$ vertices. For $n=2m+1$ it says: if at least $m+1$ vertices have degree at least $m+1$, then $G$ contains every tree on at most $m$ vertices.
+
+\subsection*{Vertex form versus edge form}
+The literature states this conjecture with trees on at most $n/2$ \emph{edges}. Zhao~\cite{Zhao11} and the Loebl--Koml\'os--S\'os (LKS) conjecture both use this form. The LKS conjecture says that if at least $n/2$ vertices of an $n$-vertex graph have degree at least~$k$, then the graph contains every tree with $k$ edges~\cite{BLW00,EFLS95}. For $n=2m$ the edge form asks for trees on $m+1$ vertices, so it is strictly stronger than $\St(2m)$. The vertex form $\St(2m)$ also follows from the LKS conjecture with $k=m-1$, since that has a weaker degree hypothesis. \textbf{This note is only about the vertex form $\St(n)$. We prove nothing about the edge form.} All earlier computational work on \#580 that we know of~\cite{Zeraoulia26,Marshall26} also treats the vertex form, so the comparison below is like for like.
+
+\subsection*{History}
+Ajtai, Koml\'os and Szemer\'edi~\cite{AKS95} proved an approximate version for large~$n$, in which at least $(1+\varepsilon)n/2$ vertices have degree at least $(1+\varepsilon)n/2$. Zhao~\cite{Zhao11} proved the exact edge form for all $n\ge n_0$, but $n_0$ is not given explicitly. This settles the vertex form for large~$n$ too, so the open part of \#580 is the finite range below~$n_0$. On the LKS conjecture more broadly, the following results are known:
+\begin{itemize}
+\item Bazgan, Li and Wo\'zniak~\cite{BLW00} proved it for paths and for $k\ge n-3$.
+\item Piguet and Stein~\cite{PS08} proved it for trees of diameter at most~$5$ and for some caterpillars.
+\item Cooley~\cite{Cooley09} and Hladk\'y and Piguet~\cite{HP16} proved it when $k$ is linear in $n$ and $n$ is large.
+\item Hladk\'y, Koml\'os, Piguet, Simonovits, Stein and Szemer\'edi~\cite{HKPSSS17} proved an approximate version for large~$k$.
+\end{itemize}
+
+\subsection*{Computational work}
+\begin{itemize}
+\item In July 2026 Zeraoulia~\cite{Zeraoulia26} reported a verification of $\St(n)$ for all $n\le 19$, using SAT solving with DRUP proofs together with cited special cases.
+\item In a comment on the proof-claims page~\cite{EP580}, J.~Land reported an extension to $n\le 21$. No artefacts were published.
+\item Marshall~\cite{Marshall26} published a certified proof for $n\le 21$ in October 2026. Of the $106$ trees on $10$ vertices, $75$ are covered by cited theorems (Piguet--Stein and Bazgan--Li--Wo\'zniak) and $31$ by SAT with LRAT proofs checked by \texttt{cake\_lpr}.
+\end{itemize}
+We know of no published verification of any case $n\ge 22$. We searched the problem page, its forum and proof-claims pages, arXiv, Zenodo, MathOverflow and GitHub on 2026-11-30.
+
+\begin{theorem}\label{thm:main}
+$\St(n)$ holds for every $n\le 25$. More precisely:
+\begin{alphenum}
+\item For $n\le 23$ the proof uses Lemmas~\ref{lem:odd}--\ref{lem:sb} below and SAT certificates. It cites no published embedding theorem.
+\item For $n\in\{24,25\}$ the proof uses the same ingredients for every tree on $12$ vertices except the path~$P_{12}$. For $P_{12}$ it uses Theorem~4 of Bazgan, Li and Wo\'zniak~\cite{BLW00}.
+\end{alphenum}
+\end{theorem}
+
+The method is a reduction to a rigid ``reduced host'' (\S\ref{sec:red}), followed by a counterexample-guided SAT search, one tree at a time (\S\ref{sec:enc}). Every unsatisfiable formula is certified twice, by two solvers and two proof checkers (\S\ref{sec:cert}). The same pipeline re-proves $n\le 21$ without citing any embedding theorem. For $m=10$ ($n=20$) it needs under ten CPU-minutes in total.
+
+\section{Reductions}\label{sec:red}
+
+\begin{lemma}[odd from even]\label{lem:odd}
+$\St(2m)$ implies $\St(2m+1)$.
+\end{lemma}
+\begin{proof}
+Let $G$ have $2m+1$ vertices, at least $m+1$ of which have degree at least $m+1$. Delete any vertex~$x$. At least $m$ of these high-degree vertices remain, and each still has degree at least $m$ in $G-x$. The trees in $\St(2m+1)$ have at most $m$ vertices, so $\St(2m)$ applied to $G-x$ embeds them.
+\end{proof}
+
+\begin{lemma}[small cases and small trees]\label{lem:small}
+$\St(n)$ holds for $n\le 5$. Moreover, to prove $\St(2m)$ it is enough to consider trees with exactly $m$ vertices.
+\end{lemma}
+\begin{proof}
+For $n\le 3$ the only tree to embed is $K_1$. For $n\in\{4,5\}$ the trees have at most two vertices. Some vertex has degree at least $2$, so $G$ has an edge. For the second claim, a tree on fewer than $m$ vertices is a subtree of a tree on exactly $m$ vertices: attach a path to it.
+\end{proof}
+
+\begin{definition}
+Let $m\ge 1$. A \emph{reduced host} is a graph $H$ on $V=L\sqcup S$ with $|L|=|S|=m$ such that $S$ is independent and $\deg_H(u)=m$ for every $u\in L$.
+\end{definition}
+
+\begin{lemma}[edge-minimal host]\label{lem:host}
+Let $m\ge 1$, and let $T$ be a tree with $|T|=m$. Suppose some graph $G$ on $2m$ vertices has at least $m$ vertices of degree at least $m$ and does not contain $T$. Then some reduced host does not contain $T$.
+\end{lemma}
+\begin{proof}
+Among the spanning subgraphs of $G$ with at least $m$ vertices of degree at least $m$, choose an edge-minimal one, $G'$. Then $G'$ does not contain~$T$. Let $H=\{v:\deg_{G'}(v)\ge m\}$, so $|H|\ge m$. Deleting an edge $uv$ removes from $H$ exactly those of $u,v$ that lie in $H$ and have degree exactly $m$.
+
+Suppose $|H|\ge m+1$. If some edge removed at most one vertex from $H$ when deleted, the graph would still have $|H|\ge m$, contradicting minimality. So every edge of $G'$ has both ends in $H$, and both ends have degree exactly~$m$. Every vertex of $H$ has degree $m\ge 1$, so each lies on such an edge. Hence $G'[H]$ is $m$-regular and every vertex outside $H$ is isolated.
+\begin{itemize}
+\item If $|H|\ge m+2$, deleting any one edge leaves $|H|\ge m$. This contradicts minimality.
+\item If $|H|=m+1$, then $G'[H]$ is $m$-regular on $m+1$ vertices, so $G'[H]=K_{m+1}$, which contains~$T$. This is also a contradiction.
+\end{itemize}
+Hence $|H|=m$. Put $L=H$ and $S=V\setminus H$.
+\begin{itemize}
+\item An edge inside $S$ could be deleted without changing~$H$. So $S$ is independent.
+\item Suppose $u\in L$ had $\deg(u)>m$. If $u$ had a neighbour $s\in S$, deleting $us$ would not change $H$, since $\deg(u)-1\ge m$ and $s\notin H$. So $N(u)\subseteq L\setminus\{u\}$, which gives $\deg(u)\le m-1$, a contradiction.
+\end{itemize}
+Hence $G'$ is a reduced host, and it does not contain~$T$.
+\end{proof}
+
+The proof also shows $\deg(s)\le m-1$ for all $s\in S$. We do not use this.
+
+\begin{lemma}[leaf re-attachment]\label{lem:leaf}
+Let $T$ be a tree on $m\ge 3$ vertices, and let $D$ be a set of leaves of~$T$. Let $P=N_T(D)$ be the set of their parents. Let $X$ be a graph, and let $\varphi\colon V(T)\setminus D\to V(X)$ be an embedding of $T-D$ with $\deg_X(\varphi(p))\ge m-1$ for every $p\in P$. Then $\varphi$ extends to an embedding of $T$ into $X$.
+\end{lemma}
+\begin{proof}
+Since $m\ge 3$, no two leaves are adjacent. So $P\cap D=\emptyset$ and $T-D$ is a tree. Treat the parents one at a time. Let $p\in P$ have $r$ leaves in~$D$. Before these leaves are placed, at most $m-r$ vertices of $X$ are used, $\varphi(p)$ among them. So at most $m-r-1$ neighbours of $\varphi(p)$ are used, and $\varphi(p)$ has at least $(m-1)-(m-r-1)=r$ unused neighbours. Map the $r$ leaves of $p$ injectively to these neighbours.
+\end{proof}
+
+Fix $m\ge 3$. Take $L=\{0,\dots,m-1\}$ and $S=\{m,\dots,2m-1\}$, and give each pair in $L\times L$ or $L\times S$ a Boolean edge variable $e_{ab}$. There are $\binom m2+m^2$ such variables. Pairs inside $S$ get no variable, since they are never edges.
+
+\begin{definition}
+An \emph{avoidance clause} for $T$ is determined by a set $D$ of leaves of~$T$ and an injective map $\varphi\colon V(T)\setminus D\to L\sqcup S$ such that
+\begin{romanenum}
+\item every parent of a leaf in $D$ is mapped into~$L$;
+\item no edge of $T-D$ is mapped into $S\times S$.
+\end{romanenum}
+The clause is $\bigvee_{ab\in E(T-D)}\neg e_{\varphi(a)\varphi(b)}$.
+\end{definition}
+
+\begin{corollary}\label{cor:avoid}
+Every reduced host that does not contain $T$ satisfies every avoidance clause for~$T$.
+\end{corollary}
+\begin{proof}
+Suppose a reduced host falsifies an avoidance clause. Then $\varphi$ embeds $T-D$ in it, and each parent of a leaf in $D$ goes to a vertex of degree $m\ge m-1$. Lemma~\ref{lem:leaf} then gives a copy of~$T$.
+\end{proof}
+
+\subsection*{Symmetry breaking}
+Identify a host with its symmetric $0/1$ adjacency matrix $A$ on $\{0,\dots,2m-1\}$. Its $S\times S$ block is identically zero. Let $w(A)$ be the word of upper-triangular entries $A_{rc}$ ($r<c$), read row by row, and order matrices by $A\lex B$ if and only if $w(A)\lex w(B)$. The group $\Gamma=\mathrm{Sym}(L)\times\mathrm{Sym}(S)$ acts by relabelling. Write $A^\tau$ for the image of $A$ under~$\tau$. Let $P(A)$ be the condition
+\[
+A\lex A^\tau\quad\text{for every adjacent transposition }\tau=(i\ i{+}1)\text{ with } \{i,i+1\}\subseteq L\text{ or }\{i,i+1\}\subseteq S.
+\]
+
+\begin{lemma}\label{lem:sb}
+\begin{alphenum}
+\item Let $\tau=(i\ i{+}1)$ and let $R_j$ be row $j$ of $A$ with columns $i$ and $i+1$ deleted, read in increasing column order. Then $A\lex A^\tau$ if and only if $R_i\lex R_{i+1}$.
+\item Every $\Gamma$-orbit of reduced hosts contains a host satisfying~$P$.
+\item Let $\mathcal B$ be any CNF formula that has a satisfying extension for every reduced host satisfying~$P$, and let $\mathcal C$ be any set of avoidance clauses for~$T$. If $\mathcal B\wedge\mathcal C$ is unsatisfiable, then every reduced host contains~$T$.
+\end{alphenum}
+\end{lemma}
+\begin{proof}
+(a) The entries that can change under $\tau$ are $A_{ri},A_{r,i+1}$ for $r<i$ (these swap), $A_{i,c}$ and $A_{i+1,c}$ for $c>i+1$ (these swap), and nothing else. In particular $A_{i,i+1}$ is fixed. In the reading order these entries come as follows. First, for $r=0,1,\dots,i-1$, the pairs $(A_{ri},A_{r,i+1})$ appear as consecutive positions. Then row $i$ gives $A_{i,c}$ for $c>i+1$, and finally row $i+1$ gives $A_{i+1,c}$.
+
+Within a pair $(A_{ri},A_{r,i+1})$ the first entry of $A^\tau$ is $A_{r,i+1}$. So the first difference between $w(A)$ and $w(A^\tau)$ in these pairs occurs at the first $r<i$ with $A_{ri}\ne A_{r,i+1}$, and there $w(A)$ is smaller if and only if $A_{ri}<A_{r,i+1}$. If no such $r$ exists, the comparison moves on to row~$i$, where $A_{i,c}$ is compared with $A^\tau_{i,c}=A_{i+1,c}$ for $c=i+2,\dots$. If those entries also agree, then row $i+1$ agrees too.
+
+By symmetry $A_{ri}=(R_i)_r$ and $A_{r,i+1}=(R_{i+1})_r$. So the whole comparison is exactly the lexicographic comparison of $R_i$ with $R_{i+1}$.
+
+(b) Let $A^*$ be the $\lex$-minimum of the orbit. Then $A^*\lex (A^*)^\tau$ for every $\tau\in\Gamma$.
+
+(c) Suppose some reduced host does not contain~$T$. By~(b), some host in its orbit satisfies~$P$. Relabelling preserves being a reduced host and not containing $T$, so this host is also $T$-free. By hypothesis it extends to a model of~$\mathcal B$, and by Corollary~\ref{cor:avoid} that model also satisfies~$\mathcal C$. Hence $\mathcal B\wedge\mathcal C$ is satisfiable.
+\end{proof}
+
+Note that (c) only needs every $P$-host to extend to a model of $\mathcal B$, that is, $\mathcal B$ must not over-constrain. If $\mathcal B$ admits extra models, the argument stays sound and only the search gets harder. The tests in \S\ref{sec:cert} check both directions anyway. Combining Lemmas~\ref{lem:odd}--\ref{lem:sb} gives the following.
+
+\begin{proposition}\label{prop:reduce}
+Let $m\ge 3$. Suppose that for every tree $T$ on exactly $m$ vertices, either some $\mathcal B\wedge\mathcal C_T$ as in Lemma~\ref{lem:sb}(c) is unsatisfiable, or $T$ is contained in every graph that satisfies the hypothesis of $\St(2m)$. Then $\St(2m)$ and $\St(2m+1)$ hold.
+\end{proposition}
+
+The case split is per tree, because $\St(2m)$ is a conjunction over trees. This is what allows a cited theorem to be used for a single tree.
+
+\section{Encoding and counterexample-guided search}\label{sec:enc}
+
+\subsection*{Base formula}
+For each $m$ the formula $\mathcal B_m$ is generated once. It is the same for every tree.
+\begin{enumerate}
+\item \emph{Degrees.} For each $u\in L$ we take a full totalizer~\cite{BB03} on the $2m-1$ variables at~$u$, truncated at $m+1$. Its outputs satisfy $o_k\leftrightarrow\sum\ge k$, and we assert $o_m\wedge\neg o_{m+1}$, so $\deg(u)=m$.
+\item \emph{Symmetry breaking.} For every adjacent pair $i,i+1$ inside $L$ or inside $S$ we add $R_i\lex R_{i+1}$, with the standard prefix-equality chain. This is the row-wise lex-leader constraint of Codish, Miller, Prosser and Stuckey~\cite{CMPS19}, restricted to $\Gamma$; see also Crawford et al.~\cite{CGLR96}. In the chain, $e_0$ is true; for each~$j$, $e_j\to(a_j\le b_j)$ and $e_j\wedge(a_j=b_j)\to e_{j+1}$. Any pair with $A\lex B$ extends to a model by setting $e_j$ to ``the first $j$ entries agree''. Column positions where both entries are the constant~$0$ (from $S\times S$) are dropped.
+\end{enumerate}
+At $m=11$, $\mathcal B_m$ has $1401$ variables, $176$ of them edge variables, and $6511$ clauses. At $m=12$ it has $1714$ variables, $210$ of them edge variables, and $8278$ clauses.
+
+\subsection*{CEGAR loop}
+For each tree $T$ on $m$ vertices we run a counterexample-guided refinement loop~\cite{CEGAR00} on incremental CaDiCaL~\cite{CaDiCaL2}:
+\begin{enumerate}
+\item Solve $\mathcal B_m\wedge\mathcal C$. If the result is UNSAT, stop.
+\item Otherwise, read a host $X$ off the model and search $X$ for copies of $T$ by depth-first search. Prefer copies in which every leaf whose parent lands in $L$ is dropped. Such copies give short avoidance clauses: a dropped leaf has no edge literal.
+\item Add up to $K$ new avoidance clauses to $\mathcal C$, recording the witnessing map $\varphi$ with each clause, and go back to step~1.
+\end{enumerate}
+We used $K=1000$ for $m\le 11$ and $K\in\{1000,5000\}$ at $m=12$. The loop cannot return a spurious UNSAT, by Lemma~\ref{lem:sb}(c). If it returned a $T$-free host, that host would be a genuine counterexample, but this never happened. The CEGAR program is not part of the trusted base: its output is re-checked as described below. All $434$ runs for $3\le m\le 11$ and all $550$ runs for non-path trees at $m=12$ ended in UNSAT. The path is the hardest case, because it has only two leaves and Lemma~\ref{lem:leaf} hardly helps.
+\begin{itemize}
+\item $P_{11}$ needed $311$ rounds and $311{,}000$ clauses ($528$\,s).
+\item At $m=12$ the hardest non-path trees were the three-legged spiders $S(1,1,9)$, $S(1,3,7)$ and $S(1,5,5)$, with up to $1.46$ million clauses.
+\item For $P_{12}$, a run with $K=20000$ was stopped after $4$\,h~$7$\,min. By then it had $5.72$ million clauses, more than $10$ minutes per SAT call, and had not converged (see \S\ref{sec:p12}).
+\end{itemize}
+
+\section{Certification}\label{sec:cert}
+
+For each tree, the final formula $F_T=\mathcal B_m\wedge\mathcal C_T$ is rebuilt from the stored base and clause files. It is then put through four independent checks.
+\begin{enumerate}
+\item \textbf{Clause check.} The program \texttt{check\_avoid.py} (about $130$ lines) is separate from the CEGAR code. It does two things:
+\begin{itemize}
+\item it regenerates $\mathcal B_m$ and compares it with the prefix of $F_T$ clause by clause;
+\item for every other clause, it checks the recorded map against the definition of an avoidance clause: the deleted vertices are leaves with a parent in $L$, the map is injective, no edge lands in $S\times S$, and the clause is \emph{exactly} the negation of the kept edges.
+\end{itemize}
+\item \textbf{LRAT path.} A fresh CaDiCaL~3.1.0 run emits a binary LRAT proof~\cite{LRAT17}. The proof is checked by \texttt{cake\_lpr}~\cite{cakelpr21}, which is verified in CakeML down to machine code. Every check returned \texttt{s VERIFIED UNSAT}.
+\item \textbf{DRAT path.} Kissat~4.0.4~\cite{Kissat20} emits a DRAT proof, which is checked by \texttt{drat-trim}~\cite{DRATtrim14}. Every check returned \texttt{s VERIFIED}.
+\item \textbf{Records.} For every tree we record the SHA-256 of $F_T$ and of the clause file, the checker verdicts and timings, and a hash prefix of the LRAT proof. The proofs themselves were deleted after checking: at $m=12$ they total $12.4$\,GB of LRAT and $5.8$\,GB of DRAT. The kept clause files regenerate every $F_T$ with the recorded hash.
+\end{enumerate}
+
+\subsection*{Validation of the base encoding}
+The base encoding is the least directly checkable part of the trust base. The suite \texttt{validate.py} has $57$ tests, all passing, plus two more at $m=12$:
+\begin{itemize}
+\item \textbf{(T1) Totalizer.} The projected models are exactly the $m$-subsets of the $2m-1$ incident variables, for $3\le m\le 12$. That is $\binom{23}{12}=1{,}352{,}078$ models at $m=12$.
+\item \textbf{(T2) Base without symmetry breaking.} Its models are exactly the brute-force reduced hosts: $136$ for $m=3$ and $25{,}329$ for $m=4$.
+\item \textbf{(T3) Symmetry breaking.} The symmetry-breaking CNF agrees with $P$: exhaustively for $m\le 4$, and on $300$ samples for each $5\le m\le 12$. The descent $A\mapsto A^\tau$ while $A^\tau\ltlex A$ reaches $P$ from every host for $m\le 4$.
+\item \textbf{(T4) End to end with weaker hypotheses.} We lower the $L$-degree below $m$ or take trees larger than $m$, so that $T$-free hosts exist. Brute-force counts of $T$-free $P$-hosts then equal the model counts of an independent eager encoding, and CEGAR (with leaf deletion off) answers SAT exactly when brute force finds a host. This shows that the pipeline is not vacuous.
+\item \textbf{(T5) Lemma~\ref{lem:leaf}.} The lemma was sampled on hosts for $m=4,5,6$.
+\end{itemize}
+A second encoding (\texttt{independent.py}) does not import the generator. It uses pysat~\cite{pysat}, networkx trees, binomial cardinality constraints, all full-tree embeddings, and no symmetry breaking or Lemma~\ref{lem:leaf}. It agrees that every tree is UNSAT for $3\le m\le 6$. Our tree lists, built by leaf growth with AHU canonical forms, are in bijection with networkx's implementation~\cite{networkx} of the Wright--Richmond--Odlyzko--McKay algorithm~\cite{WROM86} for $k\le 12$ (OEIS A000055: $235$ trees for $k=11$ and $551$ for $k=12$).
+
+\subsection*{Independent audit}
+A separate adversarial audit re-verified the result with code written before reading the pipeline's sources. It did the following:
+\begin{romanenum}
+\item Re-derived Lemmas~\ref{lem:odd}--\ref{lem:sb} by hand, including the identity in Lemma~\ref{lem:sb}(a).
+\item Brute-forced Lemma~\ref{lem:host} over all edge-minimal graphs for $n=4,6$ (and random ones for $n=8,10$). Brute-forced Lemma~\ref{lem:leaf} on hosts with $L$-degree exactly $m-1$ for $m=4,5$.
+\item Checked that a direct encoding of a counterexample to $\St(n)$, with no reduction at all, is unsatisfiable for every $n\le 11$ and every relevant tree. Checked that the reduced-host formulation without symmetry breaking or leaf deletion is unsatisfiable for $m\le 7$.
+\item Checked $\mathcal B_m$ against its own definition of~$P$: exhaustively for $m\le 4$, and on samples for $5\le m\le 12$.
+\item Re-checked all $84{,}747{,}553$ recorded avoidance clauses with a checker that imports nothing from the pipeline ($0$ failures). It rebuilt every $F_T$ byte for byte and matched all $984$ recorded hashes.
+\item Enumerated trees independently, matching OEIS A000055 for $k\le 12$.
+\item Re-solved every $m=10$ tree, $8$ trees at $m=11$ including $P_{11}$, and $7$ trees at $m=12$ with CaDiCaL emitting binary DRAT, a third solver/format pairing. All were \texttt{s VERIFIED} by \texttt{drat-trim}.
+\item Confirmed Theorem~4 of~\cite{BLW00}, quoted below, against the authors' version of the paper.
+\end{romanenum}
+
+\section{Results}
+
+Table~\ref{tab:size} lists the instances and Table~\ref{tab:time} the costs. Times are wall-clock seconds summed over trees, for single-threaded processes run two or three at a time on an Apple M3 Pro laptop with 18\,GB of RAM. CEGAR times are as logged.
+
+\begin{table}[ht]
+\small
+\caption{Instances. ``Avoid.'' is the number of avoidance clauses: the total over all trees, and the largest for a single tree.}\label{tab:size}
+\begin{tabular}{rrrrrrr}
+\toprule
+$m$ & $n$ & trees & base vars & base clauses & avoid.\ total & avoid.\ max \\
+\midrule
+3 & 6, 7 & 1 & 55 & 163 & 1 & 1\\
+4 & 8, 9 & 2 & 118 & 382 & 31 & 30\\
+5 & 10, 11 & 3 & 209 & 725 & 147 & 110\\
+6 & 12, 13 & 6 & 331 & 1216 & 2{,}721 & 1{,}260\\
+7 & 14, 15 & 11 & 480 & 1865 & 8{,}764 & 2{,}000\\
+8 & 16, 17 & 23 & 656 & 2690 & 45{,}484 & 7{,}000\\
+9 & 18, 19 & 47 & 868 & 3727 & 173{,}976 & 28{,}000\\
+10 & 20, 21 & 106 & 1119 & 5000 & 1{,}023{,}869 & 85{,}000\\
+11 & 22, 23 & 235 & 1401 & 6511 & 5{,}827{,}884 & 311{,}000\\
+12 & 24, 25 & 550${}+P_{12}$ & 1714 & 8278 & 77{,}664{,}676 & 1{,}460{,}000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\small
+\caption{Costs in seconds. The proof sizes are totals and were transient. Every tree passed every check.}\label{tab:time}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$m$ & CEGAR & CaDiCaL & LRAT & \texttt{cake\_lpr} & Kissat & DRAT & \texttt{drat-trim}\\
+\midrule
+3--9 & 66 & 1 & 3\,MB & 1 & 7 & 8\,MB & 8\\
+10 & 432 & 14 & 35\,MB & 6 & 54 & 38\,MB & 25\\
+11 & 3{,}036 & 1{,}390 & 1.57\,GB & 184 & 1{,}107 & 0.68\,GB & 927\\
+12 & 11{,}541 & 10{,}996 & 12.39\,GB & 1{,}264 & 10{,}766 & 5.82\,GB & 9{,}312\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $m=11$ the largest single proof was that of $P_{11}$: $588$\,MB of LRAT and $813$\,s of CaDiCaL. At $m=12$ the largest proof was $1.25$\,GB and the longest CaDiCaL run took $2276$\,s.
+
+\section{The path \texorpdfstring{$P_{12}$}{P12}}\label{sec:p12}
+
+Plain CEGAR did not converge for $P_{12}$ (\S\ref{sec:enc}). Extrapolating from $P_{11}$, a proof would also have been too large for the disk we had. Paths, however, are covered by a published result. We quote it verbatim; here ``length'' counts edges, and $P_r$ is the path on $r$ vertices.
+
+\begin{blw}
+If $G$ is a graph on $n$ vertices and it has at least $\frac{n}{2}$ vertices with the degrees at least $k$, then $G$ contains a path of length at least $k$.
+\end{blw}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:odd} and~\ref{lem:small}, it suffices to prove $\St(2m)$ for $3\le m\le 12$, for trees with exactly $m$ vertices. For $m\le 11$, and for every tree on $12$ vertices other than $P_{12}$, the certified unsatisfiability of $F_T$ and Proposition~\ref{prop:reduce} do this.
+
+For $P_{12}$, let $G$ have $24$ vertices, at least $12$ of which have degree at least $12$. Theorem~4 with $n=24$ and $k=12$ gives a path with at least $12$ edges. This path has at least $13$ vertices, so it contains $P_{12}$. In fact $k=11$ would already be enough. Theorem~4 is applied to $G$ itself, so neither the reduction nor the encoding is involved. Finally, $\St(25)$ follows from $\St(24)$ by Lemma~\ref{lem:odd}.
+\end{proof}
+
+\begin{remark}
+Nothing at $n\le 23$ uses~\cite{BLW00}. A SAT-only proof for $n=24$ would need a path-specific reduction. Plain CEGAR stalls on $P_{12}$ because there are very many partial embeddings of a long path and only two leaves to re-attach.
+\end{remark}
+
+\section{Trust base and formalisation}
+
+The correctness of Theorem~\ref{thm:main} rests on:
+\begin{enumerate}
+\item the pen-and-paper Lemmas~\ref{lem:odd}--\ref{lem:sb} and Proposition~\ref{prop:reduce};
+\item the claim that $\mathcal B_m$ does not over-constrain. This is supported by T1--T3 and by the audit's own semantic check;
+\item the avoidance-clause checker. Two independent implementations agree on all $84.7$ million clauses;
+\item \texttt{cake\_lpr}, which is formally verified. \texttt{drat-trim}, with a different solver, gives a second, unverified path;
+\item completeness of the tree lists, which was cross-checked three ways;
+\item for $n\in\{24,25\}$ only, Theorem~4 of~\cite{BLW00}, applied to $P_{12}$.
+\end{enumerate}
+The CEGAR program, the solvers and the hardware are not trusted.
+
+\subsection*{Lean}
+The file \texttt{Formal/Erdos/E580.lean} (Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}) states $\St(n)$ and proves Lemma~\ref{lem:odd} and the cases $n\le 3$. The file is written in Unicode; we show an ASCII transliteration:
+\begin{verbatim}
+def Contains {V : Type*} {k : Nat} (G : SimpleGraph V)
+    (T : SimpleGraph (Fin k)) : Prop :=
+  exists f : Fin k -> V, Function.Injective f /\
+    forall a b, T.Adj a b -> G.Adj (f a) (f b)
+
+def Statement (n : Nat) : Prop :=
+  forall (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
+    n <= 2 * (univ.filter (fun v => n <= 2 * G.degree v)).card ->
+    forall (k : Nat) (T : SimpleGraph (Fin k)), T.IsTree ->
+      2 * k <= n -> Contains G T
+
+theorem statement_odd_of_even (m : Nat)
+    (h : Statement (2 * m)) : Statement (2 * m + 1)
+theorem statement_le_three (n : Nat) (hn : n <= 3) : Statement n
+\end{verbatim}
+Both theorems depend only on the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \texttt{Statement} agrees with the statement proposed in pull request \#7133 of the formal-conjectures repository~\cite{FormalConjectures}. The reduction and the SAT certificates are not formalised. Replaying $14$\,GB of LRAT in the Lean kernel is out of reach without trusted evaluation.
+
+\section{Concluding remarks}
+
+The vertex form of \#580 now holds for $n\le 25$. That is still far from Zhao's ineffective~$n_0$, so it does not settle the problem. Two natural next steps are a SAT-only certificate for $P_{12}$ and the case $m=13$ ($1301$ trees). At $m=12$ the non-path trees cost about $3$ CPU-hours of CEGAR and about $9$ CPU-hours of proving and checking, so $m=13$ looks feasible except for path-like trees.
+
+We have not attempted the edge form, in which $n=2m$ and $|T|=m+1$. The proofs of Lemmas~\ref{lem:host} and~\ref{lem:leaf} appear to go through for $|T|=m+1$: $K_{m+1}$ still contains $T$, and the $L$-vertices still have degree $m=|T|-1$. So small cases of the edge form may be within reach of the same pipeline, but we make no claim about them here.
+
+\section*{Data and code availability}
+All code, base formulas, tree lists, gzipped avoidance-clause files, per-tree certificate records with SHA-256 hashes, validation logs, the audit scripts and the Lean file are available at \url{https://github.com/BhavJain07/open-problems-results}. From the clause files, every $F_T$ and both proofs can be regenerated with the stated solver versions. Re-running CEGAR itself may produce different clause sets. The kept clause files are the reference, and their hashes match the certificate records.
+
+\section*{Acknowledgements}
+The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author; all claims were independently re-verified by separately written code. We thank the authors of CaDiCaL, Kissat, \texttt{drat-trim} and \texttt{cake\_lpr}, and the maintainers of the Erd\H{o}s problems website.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

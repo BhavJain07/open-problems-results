@@ -1,0 +1,63 @@
+# Master shortlist (merged from triage/*.md, 2026-11-29)
+
+The intake statuses are stale. Already solved or actively claimed, so skip: 742, 848, 1041, 506, 617(r=5), 1011, 934, 82, 371, 431, 952, 970, 689, 306, 341, 985, 655, 654, 1084, 1207, 1133, 1150, 521, 260, 670, 827(k=4), 604, 510.
+Forum posting on erdosproblems.com is currently suspended site-wide, so recent results may be invisible. Every attempt re-checks arXiv and GitHub.
+
+## Batch 1 (launched)
+| # | Problem | Attack | Why |
+|---|---|---|---|
+| 85 | C4-free min-degree f(n): is f(49) < f(48)? | SAT + symmetry breaking; table for n ≈ 40–60 | 0 computation posted; a result either way |
+| 902 | Schütte tournaments: smallest S_4 tournament (best known: 67, Paley) | SAT/sweep over circulant tournaments on Z_N, N < 67; then local search | 4 comments, no computation posted |
+| 366/364/137 | Consecutive powerful / 3-full numbers | Enumerate 3-full numbers to ~1e28 and test neighbours (rigorous frontier 1e22) | Any hit settles it in Lean; otherwise a new verified range |
+| 1073 | Composite u dividing n!+1: is A(x) ≤ x^{o(1)}? | Elementary power-saving bound (prime factors > n ⇒ n < √u) + extend A256519 | 0 comments, nobody working on it |
+| 103/99 | Min-diameter unit-separated point sets: h(n)→∞? Must optimisers contain a unit triangle? ($100 for a counterexample to #99) | Exact triangular-lattice search (ILP/clique) n ≤ ~150 + basin-hopping off-lattice | ~0 activity |
+
+## Reserve (next batches)
+488 (certified primitive-set sweep), 475 (Graham rearrangement p ≤ 37), 699 (sieve to 1e12), 580 (SAT n = 22–23 with LRAT), 1088 (f_d(4)), 661, 653/959, 273 (covering-system search), 585, 84, 813, 1016, 1159, 1055, 385/430, 128 (flag algebras), 64, 743 (cross-check), 1160.
+
+## Results log
+- **#902: PARTIAL.** No Cayley S_4 tournament on any group of odd order 47–65 (16 groups); QR_67 is the unique S_4 circulant on Z_67. The cyclic part confirms Fisher 1996 / Wilder 2026; the non-cyclic groups and the uniqueness appear new. Audit running.
+- **#1073: PARTIAL.** Strong heuristic plus data suggest A(x) ~ 18.8·√x/(log x)², i.e. the answer is likely NO. Terms computed to 10^12 (29,985; OEIS had 719). Lean: A unbounded plus Wilson-type lemmas. The upper bound is weak. Possible OEIS b-file submission (needs the user's OK).
+- **#475:** launched.
+- **#366/364/137: PARTIAL.** Verified to 10^31 (previously 10^22): only (8,9) and (12167,12168). Cross-checked against OEIS A362973 counts. Lean proves the test lemmas. Expected negative; modest. Not yet audited.
+- **#103/#99: PARTIAL.** Lean: a free point ⇒ h(n) = ⊤; rigorous h(8) = ⊤. Census of n = 4..50 best configurations (all n ≥ 10 contain a unit triangle; half have free points, half are rigid). Exact lattice table and rational upper bounds. Numerical beyond n = 8. Not audited.
+- **#902 AUDIT: CONFIRMED** (independent DFS; all 16 groups; certificates sound). Novelty caveat: Z67 uniqueness may be implicit in Fisher 1996, so say 'certifies' rather than 'new'. The non-cyclic orders 55/57/63 appear new (modest).
+
+## Significance-first batch (from triage/formal-conjectures-other.md)
+- Launched: Kourovka 20.51 (MacHale: odd t > 3 as k(G) for non-abelian odd-order G); Berndt et al. Conj 1.1 (S(k) > 0).
+- Queue, in order: union-closed constant (certify Liu's 0.38271 and push past it); Gowers–Long F(n) ≤ n^{3/2} (exact small F(n) by SAT); Green 14 (W(3,r) ≥ 2r² colourings); ETP 677→255 (finite magma search, background); Sidon autocorrelation lower bound; Fox–Kleitman SAT; Catch-Up game.
+- Swept by others in 2026 (avoid): WrittenOnTheWallII (58/65 solved), OEIS (AlphaProof Nexus), no-three-in-line race, AME quantum states, Steiner t ≥ 6.
+- **#475: PARTIAL (a replication).** Every prime p ≤ 41 verified (strong form), with an independent re-checker; this replicates Wilder 2026 (unrefereed). Lean: p ≤ 11 via decide +kernel. Next would be p = 43 (about 10 h).
+- **Berndt S(k) > 0: NO PROGRESS.** Prior work exists: Fraser 2026 (GitHub) has the same upper bound, positivity beyond an ineffective threshold, and a check to 6e6. Gap: an explicit threshold ≲ 1e7. Our identities S(k) = 8Σs(j,2k) − 4Σs(j,k) may be new (not checked).
+- **Union-closed: ALREADY SOLVED ELSEWHERE.** Costa–Sadhu 2610.02295 and Jiang 2609.08291 certify and improve the constant to 0.382885, at the method's ceiling C*. Ours is an independent re-certification; three richer relaxations fail to beat C*. Lean: the reduction, the ceiling and the Bernstein certificates. The FC entry c6a_lower_bound_improved appears settled (reporting upstream needs the user's OK).
+- **Lesson (2026-11-29):** curated public lists (Erdős, formal-conjectures, Tao's constants) are being raced. 3 of 9 picks were already taken by 2026 AI-assisted work. Shift sourcing to less-raced places: open-questions sections of recent papers, Kourovka, Open Problem Garden, MathOverflow.
+
+## Less-raced batch (triage/less-raced.md)
+Kourovka is heavily raced too: about 35 of the 150 problems in the 21st issue were solved in 2026. Launched: L3 (the last open 5-vertex case of F_e(3,3;H)), L4 (an 8-chromatic 2-planar graph?).
+Queue: L5 (Robinson's Ψ conjecture, GAP sweep), L6 (RP⁵ minimum vertices: 24?), L7 (Milojević–Sudakov, p ≤ 1/3), L9 (icosahedron with rational points; filler), L1 (Kotzig K_64 perfect starters; background), L2 (Folkman F_e(3,3;4) on G127; background), L8 (all-even point sets).
+- **#580: PARTIAL, NEW.** Certified n ≤ 23 (previously n ≤ 21, Marshall Oct 2026). Vertex form; 434 SAT instances, dual-certified (cake_lpr LRAT + drat-trim DRAT); 57 encoding tests plus an independent encoding for n ≤ 13. Pushing to n = 24–25. Needs an audit.
+- **Kourovka 20.51: PARTIAL, NEW.** Reduced to prime t (Lean); every odd t ≤ 1e10 attained (2 independent programs); infinitely many prime t via Iwaniec 1974; lower density ≥ 0.935; conditional full theorem in Lean; t ≤ 200 unconditional in Lean. A full proof needs Conjecture-F-type primes. Audit launched.
+- **Folkman F_e(3,3; co-(P2∪P3)): CLAIMED SOLVED (non-constructive).** Exists, via an elementary lemma plus Reiher–Rödl's girth Ramsey theorem (2308.15589 Thm 1.6). Also: an r-colour iff-K4-minor criterion and the full 5-vertex classification. Lean is conditional on the Reiher–Rödl hypothesis. Audit launched (risk: folklore).
+- **#85: PARTIAL.** For n = 49: any δ ≥ 7 C4-free graph has exactly one degree-8 vertex and lies in 17 core cases plus 3 stalled cases (DRAT-checked, resting on hand lemmas). For n = 46: 7-regular, a triangle-configuration structure; one case stalled. New observation: f(46), f(49), f(51), f(53) are all open and each could break monotonicity. Undecided.
+- **RP⁵/RP⁶: ALREADY SOLVED ELSEWHERE.** Chang arXiv:2610.25171 (min 24 for RP⁵; unrefereed, Codex-assisted); Kolosov's 44-vertex RP⁶ (Sep 2026). Possible follow-up: an independent audit of Chang's computation.
+- **Folkman AUDIT: proof CONFIRMED, novelty DISPUTED.** The general criterion is in Wigderson's PCMI 2025 notes (Reiher–Rödl). Ours is a bridging observation settling a named open problem: worth a 2–3 page note plus emails to the posers (needs the user's OK).
+- **Kourovka 20.51 AUDIT: maths CONFIRMED, novelty corrected.** Buckley–MacHale 2013 already have the family and a check to 1e7; Left to Solve has a Lean reduction (Nov 27). New here: 1e10, the Iwaniec infinitude, density ≥ 0.935.
+- **Milojević–Sudakov: PARTIAL, NEW.** The good-p set is closed under products (Lean); reduction to (1/6, 1/3] (Lean); new good values 3/11, 2/7, 3/10, 5/17, 7/23 from MMS cases; a computer-assisted proof for ≤ 9 weights (exact certificates plus an independent checker). Raced (First Proof P3). Needs an audit.
+- **Icosahedron (MO 452847): ALREADY SOLVED ELSEWHERE.** Levit arXiv:2611.11577 (Nov 8 2026; answer NO, Lean-checked, Codex/Claude-assisted). Even individual MathOverflow questions are being raced.
+- **Milojević–Sudakov AUDIT: maths CONFIRMED.** Product closure and the reduction are already in First Proof 3A (ProofCouncil). New: m = 8, 9 certificates (Barritz did ≤ 7), MMS-derived good values. Checker gap patched.
+- **ETP 677⇒255: PARTIAL.** Lean fibre-reduction lemma (possibly folklore): a minimal counterexample has no quotient onto an idempotent base. Certified exclusion over B31 bundles: fibres 2–4 fully DRAT-verified; 5–6 partial. Beyond Reinke's Nov 2025 report. Crowded (ICARM database, order 12 in progress).
+- **#580 UPDATE: n ≤ 25.** n ≤ 23 SAT-only; n = 24, 25 SAT for 550/551 trees plus Bazgan–Li–Woźniak Thm 4 for P12. Dual-certified (LRAT + DRAT). Audit launched.
+- **Track A (formalise solved Erdős problems): EXHAUSTED.** plby/lean-proofs and lefttosolve2 cover nearly all 186. Pivot: freshly posed (Oct–Nov 2026) problems with finite or constructive full-solution potential.
+- **Kotzig K64: PARTIAL.** Symmetry bound: any perfect 1-factorisation of K64 has ≤ 63 automorphisms (Burnside part in Lean). Calibrated cost model: about 1,500 core-years for the Wolfe–Pike method. Negative non-exhaustive runs. Side result: a non-abelian (Z13⋊Z3) starter gives a P1F of K40 (possibly first non-abelian example; unchecked).
+- **#580 AUDIT: CONFIRMED n ≤ 25 (vertex form), appears new.** Fixes applied. Outreach target: FC PR #7133 / erdosproblems forum (needs the user's OK).
+- **Fresh triage done** (triage/fresh.md). Fresh arXiv problems are swept daily by AFTD and lefttosolve2. Launched: F2 five sages (2610.33032), F1 non-reconstructible signed graphs (2611.13901), F3 covering-number Vizing generalisation (2611.15599).
+- **All-even: ALREADY SOLVED ELSEWHERE (main target; 316-pt counterexample by byigitt, GPT-6.2-assisted, 2026-11-27).** Ours: a SMALLER 164-point counterexample (T-symmetric), plus an explicit planar non-rigid set; the half-turn obstruction is in Lean (no all-even set has a half-turn symmetry); exhaustive negative boxes ≤ 6×5×5; the weak conjecture is still open. Unaudited.
+- **2-planar χ: PARTIAL.** No 8-chromatic 2-planar graph on ≤ 14 vertices (Gallai joins plus exhaustive search); optimal 2-planar graphs with ≤ 30 faces are 6-colourable; P13: the unique 13-vertex example reaching Plummer–Toft equality (possibly new versus DHHKN 1603.06722). Every not-2-planar verdict rests on one enumerator, so it needs an audit. The f = 32 run continues in the background.
+- **Covering-Vizing (2611.15599): ALREADY SOLVED ELSEWHERE** one day earlier: lavidal/SolvedConjectures (Lean disproof, 4×7 circle-metric counterexample), re-checked independently. Follow-up launched: the graph distance-k domination version (unasked).
+- **Šoltés fraction > 4/5: NO PROGRESS.** Exhaustive search to 9 vertices; symmetric port constructions miss (closest Δ = +99 on PG(2,4)); Lean statement plus kernel-checkable tooling ready. Needs a census of 5- or 6-valent girth-7–8 symmetric graphs (GAP).
+- **2-planar AUDIT: nothing refuted.** An independent checker confirms the not-2-planar verdicts; P13 is not in the literature (expert check advised).
+- **Signed reconstruction: n = 8 SETTLED (all reconstructible).** Answers Bondy–Mercier's 8-vertex question; any counterexample needs n ≥ 12. Weak-iso variant: 7,085 counterexamples (one pair in Lean). Audit launched.
+- **Signed reconstruction AUDIT: CONFIRMED** (independent full recomputation). The Bondy–Mercier 8-vertex question is answered: no counterexample.
+- **Distance-r Vizing (graph follow-up): PARTIAL.** Certified small ranges; packing bound plus monotonicity in Lean; any counterexample needs a large factor. Single implementation, not audited.
+- **Group testing 329: NO PROGRESS** on the open question. Side result: a Lean kernel proof of A(11) ≥ 328 (first machine-checked; about 45 min).
+- **Five sages: NO PROGRESS** (unresolved; heuristics lean NO). Lean statement, checker and the 4-symbol control.

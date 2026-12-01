@@ -1,0 +1,5 @@
+# Explicit split tree; terminal rule is distinct-slot G_k embedding.
+255:2 @8 --[128:1]-->
+  128:1 @7 [embedded G_7]
+  128:1,127:1 @7 [embedded G_7]
+  127:1 @7 [embedded G_7]

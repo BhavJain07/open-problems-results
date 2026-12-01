@@ -1,0 +1,1 @@
+pairs tested 963664 aborted 0 counterexamples 0

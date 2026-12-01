@@ -1,0 +1,3 @@
+complement r49_s3.cnf cubes49_s3.txt exit=20 2s VERIFIED
+complement r49_s1b.cnf cubes_s1b.txt exit=20 2s VERIFIED
+complement r49_s1a.cnf cubes_s1a_all.txt exit=20 2s VERIFIED

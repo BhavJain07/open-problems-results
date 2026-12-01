@@ -1,0 +1,2 @@
+8 {'branch': 324, 'inf': 51, 'third': 176, 'poly': 98} total 649
+9 {'branch': 2905, 'inf': 802, 'third': 1502, 'poly': 602} total 5811

@@ -1,0 +1,19 @@
+K4: 2 non-isomorphic simple 2-planar drawings
+K5: 4 non-isomorphic simple 2-planar drawings
+K6: 6 non-isomorphic simple 2-planar drawings
+K7: 2 non-isomorphic simple 2-planar drawings
+{"K7_drawing": 0, "excluded_vertex": 0, "extensions": 0}
+{"K7_drawing": 0, "excluded_vertex": 1, "extensions": 0}
+{"K7_drawing": 0, "excluded_vertex": 2, "extensions": 0}
+{"K7_drawing": 0, "excluded_vertex": 3, "extensions": 0}
+{"K7_drawing": 0, "excluded_vertex": 4, "extensions": 0}
+{"K7_drawing": 0, "excluded_vertex": 5, "extensions": 0}
+{"K7_drawing": 0, "excluded_vertex": 6, "extensions": 0}
+{"K7_drawing": 1, "excluded_vertex": 0, "extensions": 0}
+{"K7_drawing": 1, "excluded_vertex": 1, "extensions": 0}
+{"K7_drawing": 1, "excluded_vertex": 2, "extensions": 0}
+{"K7_drawing": 1, "excluded_vertex": 3, "extensions": 0}
+{"K7_drawing": 1, "excluded_vertex": 4, "extensions": 0}
+{"K7_drawing": 1, "excluded_vertex": 5, "extensions": 0}
+{"K7_drawing": 1, "excluded_vertex": 6, "extensions": 0}
+K8-e 2-planar: False

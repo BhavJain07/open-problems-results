@@ -1,0 +1,16 @@
+Z47: n=47 m=23 killers=451 prefixes P=0 [0,1) | OK all 8388608 orientations killed
+Z49: n=49 m=24 killers=578 prefixes P=0 [0,1) | OK all 16777216 orientations killed
+Z7xZ7: n=49 m=24 killers=611 prefixes P=0 [0,1) | OK all 16777216 orientations killed
+Z51: n=51 m=25 killers=714 prefixes P=0 [0,1) | OK all 33554432 orientations killed
+Z53: n=53 m=26 killers=879 prefixes P=0 [0,1) | OK all 67108864 orientations killed
+Z55: n=55 m=27 killers=1075 prefixes P=0 [0,1) | OK all 134217728 orientations killed
+Z11sdZ5: n=55 m=27 killers=1394 prefixes P=0 [0,1) | OK all 134217728 orientations killed
+Z57: n=57 m=28 killers=1295 prefixes P=0 [0,1) | OK all 268435456 orientations killed
+Z19sdZ3: n=57 m=28 killers=1729 prefixes P=0 [0,1) | OK all 268435456 orientations killed
+Z59: n=59 m=29 killers=1575 prefixes P=0 [0,1) | OK all 536870912 orientations killed
+Z61: n=61 m=30 killers=1866 prefixes P=0 [0,1) | OK all 1073741824 orientations killed
+Z63: n=63 m=31 killers=2280 prefixes P=0 [0,1) | OK all 2147483648 orientations killed
+Z3xZ21: n=63 m=31 killers=2255 prefixes P=0 [0,1) | OK all 2147483648 orientations killed
+Z7sdZ9: n=63 m=31 killers=2847 prefixes P=0 [0,1) | OK all 2147483648 orientations killed
+Z3x(Z7sdZ3): n=63 m=31 killers=2852 prefixes P=0 [0,1) | OK all 2147483648 orientations killed
+Z65: n=65 m=32 killers=2738 prefixes P=0 [0,1) | OK all 4294967296 orientations killed

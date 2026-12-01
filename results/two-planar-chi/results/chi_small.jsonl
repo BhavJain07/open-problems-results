@@ -1,0 +1,7 @@
+{"file": "results/pent_f12.pc", "count": 1, "hist": {"chi=5,simple=True": 1}}
+{"file": "results/pent_f16.pc", "count": 1, "hist": {"chi=6,simple=True": 1}}
+{"file": "results/pent_f18.pc", "count": 1, "hist": {"chi=5,simple=True": 1}}
+{"file": "results/pent_f20.pc", "count": 6, "hist": {"chi=6,simple=True": 6}}
+{"file": "results/pent_f22.pc", "count": 14, "hist": {"chi=5,simple=True": 1, "chi=6,simple=True": 13}}
+{"file": "results/pent_f24.pc", "count": 96, "hist": {"chi=5,simple=True": 8, "chi=6,simple=True": 88}}
+{"file": "results/pent_f26.pc", "count": 518, "hist": {"chi=6,simple=True": 518}}

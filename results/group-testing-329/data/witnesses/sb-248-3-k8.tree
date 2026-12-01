@@ -1,0 +1,44 @@
+# Explicit split tree; terminal rule is distinct-slot G_k embedding.
+248:3 @8 --[127:2]-->
+  127:2 @7 --[64:1]-->
+    64:1 @6 [embedded G_6]
+    64:1,63:1 @6 [embedded G_6]
+    63:1 @6 [embedded G_6]
+  121:2,127:1 @7 --[63:2,63:0]-->
+    63:2 @6 --[31:1]-->
+      31:1 @5 [embedded G_5]
+      32:1,31:1 @5 [embedded G_5]
+      32:1 @5 [embedded G_5]
+    58:2,63:1 @6 --[27:0,32:1]-->
+      32:1 @5 [embedded G_5]
+      27:2,31:1 @5 --[15:2,15:0]-->
+        15:2 @4 --[8:1]-->
+          8:1 @3 [embedded G_3]
+          8:1,7:1 @3 [embedded G_3]
+          7:1 @3 [embedded G_3]
+        12:2,15:1 @4 --[7:2,7:0]-->
+          7:2 @3 --[3:1]-->
+            3:1 @2 [embedded G_2]
+            4:1,3:1 @2 [embedded G_2]
+            4:1 @2 [embedded G_2]
+          5:2,7:1 @3 --[2:0,4:1]-->
+            4:1 @2 [embedded G_2]
+            2:2,3:1 @2 --[1:1,2:1]-->
+              2:1,1:1 @1 [embedded G_1]
+              1:1,1:1,1:1 @1 --[1:1,1:0,0:0]-->
+                1:1 @0 [embedded G_0]
+                1:1 @0 [embedded G_0]
+                1:1 @0 [embedded G_0]
+              1:1 @1 [embedded G_1]
+            3:2 @2 --[1:1]-->
+              1:1 @1 [embedded G_1]
+              2:1,1:1 @1 [embedded G_1]
+              2:1 @1 [embedded G_1]
+          8:1 @3 [embedded G_3]
+        16:1 @4 [embedded G_4]
+      31:2 @5 --[15:1]-->
+        15:1 @4 [embedded G_4]
+        16:1,15:1 @4 [embedded G_4]
+        16:1 @4 [embedded G_4]
+    64:1 @6 [embedded G_6]
+  121:1 @7 [embedded G_7]

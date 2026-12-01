@@ -1,0 +1,581 @@
+\documentclass{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Deck}{\operatorname{Deck}}
+
+\begin{document}
+
+\title{Every signed graph on eight vertices is switching-reconstructible}
+
+\author{Bhav Jain}
+
+\subjclass[2020]{05C22, 05C60, 05C30, 05-04}
+\keywords{signed graph, switching, switching reconstruction, two-edge-coloured graph, computer-assisted proof}
+
+\date{December 2026}
+
+\begin{abstract}
+The switching deck of a signed graph $(\Gamma,\sigma)$ on $n$ vertices is the
+multiset of the isomorphism classes of the $n$ signed graphs obtained by
+switching $\sigma$ at a single vertex, and $(\Gamma,\sigma)$ is reconstructible if
+it is determined up to isomorphism by its deck. Exactly five of the $66$
+isomorphism classes of signed graphs on four vertices are reconstructible.
+Bondy and Mercier raised the question whether non-reconstructible signed
+(equivalently, $2$-edge-coloured) graphs exist on eight vertices, and Cavaleri,
+Donno and Spessato recently asked whether they exist on any number of vertices
+other than four. We show, by an exhaustive computation replicated by two
+independently written programs, that every signed graph on eight vertices is
+reconstructible. Together with the switching analogue of Stanley's theorem for
+$n\not\equiv 0\pmod 4$, it follows that a non-reconstructible signed graph on
+$n\neq 4$ vertices must have $n\geq 12$ and $4\mid n$. The computation rests on a
+short reduction to the orbits of the stabiliser of a labelled switching class.
+We also observe that the answer changes if isomorphisms may exchange the two
+signs: under this weak isomorphism there are $7085$ non-reconstructible classes
+on eight vertices and none on five, six or seven, and we give an explicit
+eight-vertex pair, checked by hand and in the Lean proof assistant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Switching a signed graph at a vertex $v$ changes the sign of every edge at $v$
+\cite{Zaslavsky1981,Zaslavsky1982}. The \emph{switching deck} of a signed graph
+records, up to isomorphism, the $n$ signed graphs obtained by switching at each
+single vertex, and the \emph{switching reconstruction problem} asks which signed
+graphs are determined by their deck. It is the signed (equivalently,
+$2$-edge-coloured) version of Stanley's vertex-switching reconstruction problem
+\cite{Stanley1985}: Stanley's problem is the special case in which the
+underlying graph is complete, the negative edges of $(K_n,\sigma)$ forming a
+graph whose Seidel switchings are the switchings of $\sigma$
+\cite[Remark~2.1]{CDS2026}.
+
+Bondy and Mercier \cite{BondyMercier2011} posed the switching reconstruction
+problem for digraphs and for $2$-edge-coloured graphs. For digraphs,
+non-reconstructible examples on eight vertices exist
+\cite{BondyMercier2011,McKaySchweitzer2014}. For $2$-edge-coloured graphs,
+Bondy and Mercier observed that Stanley's theorem (every graph on
+$n\not\equiv0\pmod4$ vertices is reconstructible) carries over, and they raised
+the question for eight vertices. Cavaleri, Donno and Spessato
+\cite{CDS2026} recently studied the problem in the language of signed graphs
+and recorded the question in the following form (text after
+\cite[Example~2.3]{CDS2026}, and the end of \cite[Section~1]{CDS2026}): exactly
+five isomorphism classes of signed graphs on four vertices are reconstructible,
+and \emph{whether non-reconstructible signed graphs exist on more than four
+vertices is open}; in Tan's thesis \cite{Tan2023} the existence of such examples
+on eight vertices is claimed, but no construction or proof is provided. By
+\cite[Proposition~2.4]{CDS2026}, every signed graph on $n\not\equiv0\pmod 4$
+vertices is reconstructible, so $n=8$ is the first open case.
+
+We settle this case.
+
+\begin{theorem}\label{thm:main}
+Every signed graph on $8$ vertices is reconstructible from its switching deck.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+If a signed graph on $n$ vertices is not reconstructible, then $n=4$, or
+$n\geq 12$ and $n\equiv 0\pmod 4$.
+\end{corollary}
+
+\begin{proof}
+Combine Theorem~\ref{thm:main} with \cite[Proposition~2.4]{CDS2026}.
+\end{proof}
+
+Theorem~\ref{thm:main} is computer-assisted. Section~\ref{sec:reduction}
+proves a reduction that makes the computation small: two signed graphs with the
+same deck have the same underlying graph and, after relabelling, signatures in
+the same labelled switching class, and isomorphism inside a switching class is
+the orbit relation of its stabiliser in $\Aut(\Gamma)$.
+Section~\ref{sec:computation} describes the computation and its validation; it
+was carried out by two programs written independently of each other, one of
+which does not use the stabiliser reduction at all, and every enumeration count
+agrees with the On-Line Encyclopedia of Integer Sequences \cite{OEIS}.
+
+The isomorphism notion matters. If isomorphisms are also allowed to exchange
+the two signs globally (\emph{weak isomorphism}, the convention used in
+\cite{CDS2026,McLeodMcKayFaller2019} for $2$-vertex-coloured graphs), then
+non-reconstructible signed graphs on eight vertices \emph{do} exist
+(Section~\ref{sec:weak}, Theorem~\ref{thm:weak}). Section~\ref{sec:remarks}
+discusses Tan's remark and a targeted, non-exhaustive search on twelve vertices,
+and Section~\ref{sec:lean} describes a partial Lean formalisation.
+
+\section{Definitions}\label{sec:defs}
+
+We use the definitions of \cite[Section~2]{CDS2026} verbatim. A \emph{signed
+graph} is a pair $(\Gamma,\sigma)$, where $\Gamma=(V_\Gamma,E_\Gamma)$ is a simple
+graph and $\sigma\colon E_\Gamma\to\{-1,+1\}$ is the \emph{signature}; we write
+$\sigma(v,w)$ for $\sigma(\{v,w\})$ and extend $\sigma$ to all pairs of distinct
+vertices by $\sigma(v,w)=0$ when $v$ and $w$ are not adjacent. Two signed graphs
+$(\Gamma_1,\sigma_1)$ and $(\Gamma_2,\sigma_2)$ are \emph{isomorphic}, written
+$(\Gamma_1,\sigma_1)\cong(\Gamma_2,\sigma_2)$, if there is a bijection
+$\phi\colon V_{\Gamma_1}\to V_{\Gamma_2}$ with
+$\sigma_1(u,v)=\sigma_2(\phi(u),\phi(v))$ for all distinct $u,v\in V_{\Gamma_1}$.
+In particular isomorphisms preserve signs. The \emph{switching} of $\sigma$ at a
+vertex $v$ is the signature $\sigma_v$ obtained by changing the sign of every
+edge incident to $v$. For $A\subseteq V_\Gamma$, $\sigma_A$ is obtained by switching
+at every vertex of $A$, i.e.\ by changing the sign of every edge with exactly
+one endpoint in $A$; thus $(\sigma_A)_B=\sigma_{A\triangle B}$. The \emph{labelled
+switching class} of $\sigma$ is $[\sigma]=\{\sigma_A: A\subseteq V_\Gamma\}$.
+
+The \emph{switching deck} of $(\Gamma,\sigma)$ on $n$ vertices is the multiset of
+the $n$ isomorphism classes of the signed graphs $(\Gamma,\sigma_v)$, $v\in
+V_\Gamma$, the \emph{cards}. The signed graph $(\Gamma,\sigma)$ is
+\emph{reconstructible} if every signed graph with the same deck is isomorphic to
+it.
+
+\begin{definition}\label{def:weak}
+Two signed graphs are \emph{weakly isomorphic} if there are a bijection $\phi$
+and $\varepsilon\in\{\pm1\}$ with $\sigma_1(u,v)=\varepsilon\,\sigma_2(\phi(u),\phi(v))$
+for all distinct $u,v$. The \emph{weak deck} is the multiset of weak isomorphism
+classes of the cards, and $(\Gamma,\sigma)$ is \emph{weakly reconstructible} if
+every signed graph with the same weak deck is weakly isomorphic to it.
+\end{definition}
+
+Weak isomorphism is \emph{not} the notion of \cite{CDS2026} for signed graphs; we
+use it only in Section~\ref{sec:weak}.
+
+\section{The reduction}\label{sec:reduction}
+
+Fix a graph $\Gamma$ with vertex set $V$, $|V|=n\geq1$. The group $\Aut(\Gamma)$
+acts on signatures of $\Gamma$ by $(g\cdot\sigma)(u,v)=\sigma(g^{-1}u,g^{-1}v)$, and
+$g$ is an isomorphism $(\Gamma,\sigma)\to(\Gamma,g\cdot\sigma)$. A direct check
+gives
+\begin{equation}\label{eq:equiv}
+  g\cdot(\sigma_A)=(g\cdot\sigma)_{g(A)}\qquad(g\in\Aut(\Gamma),\ A\subseteq V),
+\end{equation}
+so $g\cdot[\sigma]=[g\cdot\sigma]$ and $\Aut(\Gamma)$ permutes the labelled
+switching classes.
+
+\begin{lemma}\label{lem:iso}
+For signatures $\sigma,\tau$ of $\Gamma$, $(\Gamma,\sigma)\cong(\Gamma,\tau)$ if and only
+if $\tau=g\cdot\sigma$ for some $g\in\Aut(\Gamma)$.
+\end{lemma}
+
+\begin{proof}
+If $\phi$ is an isomorphism, then $\sigma(u,v)\neq0$ if and only if
+$\tau(\phi u,\phi v)\neq0$, so $\phi\in\Aut(\Gamma)$, and
+$\tau(u,v)=\sigma(\phi^{-1}u,\phi^{-1}v)=(\phi\cdot\sigma)(u,v)$. The converse was
+noted above.
+\end{proof}
+
+\begin{lemma}\label{lem:sameclass}
+If a signed graph $(\Gamma',\sigma')$ has the same deck as $(\Gamma,\sigma)$, then
+$(\Gamma',\sigma')\cong(\Gamma,\rho)$ for some $\rho\in[\sigma]$.
+\end{lemma}
+
+\begin{proof}
+Pick $v\in V$. The card $(\Gamma,\sigma_v)$ is isomorphic to some card
+$(\Gamma',\sigma'_w)$ via a bijection $\phi\colon V\to V_{\Gamma'}$, which is a
+graph isomorphism $\Gamma\to\Gamma'$ because it preserves the non-zero values.
+Put $\rho(x,y)=\sigma'(\phi x,\phi y)$, a signature of $\Gamma$ with
+$(\Gamma,\rho)\cong(\Gamma',\sigma')$ via $\phi$. Since $\phi$ transports
+switching at $u=\phi^{-1}(w)$ to switching at $w$, we get
+$\sigma_v(x,y)=\sigma'_w(\phi x,\phi y)=\rho_u(x,y)$. Hence $\sigma_v=\rho_u$ and
+$\rho=(\sigma_v)_u=\sigma_{\{u\}\triangle\{v\}}\in[\sigma]$.
+\end{proof}
+
+Let $H=H_\sigma=\{g\in\Aut(\Gamma): g\cdot\sigma\in[\sigma]\}$. By
+\eqref{eq:equiv}, $H$ is the setwise stabiliser of $[\sigma]$, hence a subgroup,
+and it depends only on $[\sigma]$.
+
+\begin{lemma}\label{lem:orbits}
+For $\tau_1,\tau_2\in[\sigma]$ we have $(\Gamma,\tau_1)\cong(\Gamma,\tau_2)$ if and
+only if $\tau_2\in H\cdot\tau_1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:iso}, $\tau_2=g\cdot\tau_1$ for some $g\in\Aut(\Gamma)$, and then
+$g\cdot[\sigma]=g\cdot[\tau_1]=[\tau_2]=[\sigma]$, so $g\in H$.
+\end{proof}
+
+For $\tau\in[\sigma]$ all cards $\tau_v$ lie in $[\sigma]$. Define the multiset of
+$H$-orbits
+\[
+  D(\tau)=\{\!\{\,H\cdot\tau_v : v\in V\,\}\!\}.
+\]
+If $\tau'=h\cdot\tau$ with $h\in H$, then $\tau'_{h(v)}=h\cdot\tau_v$ by
+\eqref{eq:equiv}, so $D(\tau')=D(\tau)$ and $D$ is a function on the orbit set
+$H\backslash[\sigma]$.
+
+\begin{proposition}\label{prop:criterion}
+The following are equivalent:
+\begin{enumerate}
+\item every signed graph $(\Gamma,\tau)$ with $\tau\in[\sigma]$ is reconstructible;
+\item the map $H\cdot\tau\mapsto D(\tau)$ on $H\backslash[\sigma]$ is injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:orbits}, $\tau\mapsto$ (isomorphism class of $(\Gamma,\tau)$)
+induces a bijection from $H\backslash[\sigma]$ onto the isomorphism classes of
+signed graphs $(\Gamma,\rho)$, $\rho\in[\sigma]$. Since all cards of such signed
+graphs again have signatures in $[\sigma]$, for $\tau_1,\tau_2\in[\sigma]$ the decks of
+$(\Gamma,\tau_1)$ and $(\Gamma,\tau_2)$ coincide if and only if
+$D(\tau_1)=D(\tau_2)$.
+
+(1)$\Rightarrow$(2): if $D(\tau_1)=D(\tau_2)$, the two signed graphs have the same
+deck, so they are isomorphic by (1), so $H\tau_1=H\tau_2$.
+(2)$\Rightarrow$(1): let $(\Gamma',\sigma')$ have the same deck as $(\Gamma,\tau)$,
+$\tau\in[\sigma]$. As $[\tau]=[\sigma]$, Lemma~\ref{lem:sameclass} gives
+$(\Gamma',\sigma')\cong(\Gamma,\rho)$ with $\rho\in[\sigma]$. Then $(\Gamma,\rho)$
+and $(\Gamma,\tau)$ have the same deck, so $D(\rho)=D(\tau)$, so $H\rho=H\tau$
+by (2), and $(\Gamma',\sigma')\cong(\Gamma,\tau)$.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Every signed graph on $n$ vertices is reconstructible if and only if condition
+(2) of Proposition~\ref{prop:criterion} holds for every graph $\Gamma$ in a set
+of representatives of the isomorphism classes of graphs on $n$ vertices and
+every $\sigma$ in a set of representatives of the $\Aut(\Gamma)$-orbits of
+labelled switching classes on $\Gamma$.
+\end{corollary}
+
+\begin{proof}
+Every signed graph on $n$ vertices is isomorphic to some $(\Gamma,\tau)$ with
+$\Gamma$ a representative; if $[\tau]=g\cdot[\sigma]$ with $\sigma$ a
+representative, then $(\Gamma,\tau)\cong(\Gamma,g^{-1}\cdot\tau)$ and
+$g^{-1}\cdot\tau\in[\sigma]$.
+\end{proof}
+
+\begin{remark}[Affine action]\label{rem:affine}
+For $h\in H$ choose $C_h\subseteq V$ with $h\cdot\sigma=\sigma_{C_h}$. By
+\eqref{eq:equiv}, $h\cdot\sigma_A=(\sigma_{C_h})_{h(A)}=\sigma_{C_h\triangle h(A)}$,
+so the action of $H$ on $[\sigma]$ is computed on vertex subsets by the affine
+maps $A\mapsto C_h\triangle h(A)$. (The set $C_h$ is determined up to adding a
+union of vertex sets of connected components of $\Gamma$, which are exactly the
+sets $K$ with $\sigma_K=\sigma$.)
+\end{remark}
+
+\section{The computation}\label{sec:computation}
+
+\subsection{Encoding}
+A signature of $\Gamma$ is encoded as a vector in $\F^{E_\Gamma}$ (bit $1$ for a
+negative edge, read as an integer bitmask). Switching at $A$ adds the cut
+$\delta(A)$, the set of edges with exactly one end in $A$, so labelled switching
+classes are the cosets of the cut space $\delta(\F^{V})$, which has dimension
+$n-c$, where $c$ is the number of components; there are $2^{m-n+c}$ classes on
+$\Gamma$ with $m$ edges.
+
+\subsection{Implementation A}
+For each $n\le 8$:
+\begin{enumerate}
+\item \emph{Graphs.} All graphs on $n$ vertices are generated vertex by vertex:
+every graph on $k-1$ vertices is extended in all $2^{k-1}$ ways by a new
+vertex, and duplicates are removed by a canonical form, the lexicographically
+least adjacency bitstring over all vertex orders compatible with a sorted
+isomorphism-invariant vertex labelling (degree, then sorted neighbour degrees).
+\item \emph{Automorphisms.} $\Aut(\Gamma)$ is listed element by element by
+backtracking.
+\item \emph{Classes.} Fix a breadth-first spanning forest $F$. Each labelled
+switching class contains exactly one signature that is positive on $F$; this
+normal form identifies the classes with $\F^{E_\Gamma\setminus F}$. Orbits of
+$\Aut(\Gamma)$ on classes are found by applying every automorphism and
+normalising, which also yields $H$ and, for each $h\in H$, a set $C_h$ as in
+Remark~\ref{rem:affine}.
+\item \emph{Labels.} For each orbit representative $\sigma$ and each of the $2^n$
+sets $A\subseteq V$, the label of $\sigma_A$ is the least bitmask among
+$\sigma_{C_h\triangle h(A)}$, $h\in H$; by Lemma~\ref{lem:orbits} labels are
+complete invariants for isomorphism inside $[\sigma]$.
+\item \emph{Decks.} The deck of $\sigma_A$ is the sorted list of the labels of
+$\sigma_{A\triangle\{v\}}$, $v\in V$. The program asserts that the deck is
+constant on each label, and reports any two distinct labels with equal decks.
+\end{enumerate}
+By Corollary~\ref{cor:finite}, Theorem~\ref{thm:main} is equivalent to the
+absence of such reports for $n=8$.
+
+A variant A$'$ of Implementation~A shares steps~(1)--(3) but replaces the
+cocycle formula: it tests $g\in H$ by checking $g\cdot\sigma+\sigma\in\delta(\F^V)$
+against all $2^n$ cuts (asserting agreement with step~(3)), and computes labels
+by permuting the edges of $\sigma_A$ directly, as $\min_{h\in H}h\cdot\sigma_A$.
+
+\subsection{Implementation B}
+A second program was written independently, before and without reading the
+code of Implementation~A. It enumerates graphs by edge addition with
+deduplication by \texttt{nauty} canonical labelling \cite{McKayPiperno2014}
+(through \texttt{pynauty}), computes $\Aut(\Gamma)$ by brute force over all $n!$
+permutations (checking the group order against \texttt{nauty}), and represents
+switching classes by reduction modulo a reduced row-echelon basis of the cut
+space (checking that its rank is $n-c$). It has two modes.
+\begin{itemize}
+\item \emph{Mode H} uses Proposition~\ref{prop:criterion}, as above.
+\item \emph{Mode FULL} does not use Lemmas~\ref{lem:sameclass} and
+\ref{lem:orbits}. Every signature $\tau$ of $\Gamma$ is labelled by the least
+element of its full $\Aut(\Gamma)$-orbit, and the pairs (deck, label) of
+\emph{all} signed graphs with underlying graph $\Gamma$, across all switching
+classes, are pooled and compared. It uses only the fact that all cards of a
+signed graph have the same underlying graph as the signed graph itself, and
+checks that each label occurs in exactly one switching class.
+\end{itemize}
+Finally, two first-principles brute-force programs (one accompanying each
+implementation) enumerate all $3^{\binom n2}$ labelled signed graphs on $n\le5$ vertices,
+compute canonical forms by minimising over all $n!$ relabellings, and compute
+decks directly from the definition.
+
+\subsection{Results and validation}
+Table~\ref{tab:counts} lists the outcome. The columns ``graphs'',
+``classes'' and ``signed graphs'' are, respectively, the numbers of graphs, of
+$\Aut$-orbits of labelled switching classes summed over all graphs, and of
+distinct labels summed over all classes, for each $n$.
+
+\begin{table}[ht]
+\centering
+\caption{Enumeration counts and non-reconstructible isomorphism classes. The
+first three columns equal OEIS A000088, A007127 and A004102 \cite{OEIS}.}
+\label{tab:counts}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & graphs & switching classes & signed graphs & non-reconstructible \\
+\midrule
+4 & 11 & 18 & 66 & 61 \\
+5 & 34 & 100 & 792 & 0 \\
+6 & 156 & 1\,242 & 25\,506 & 0 \\
+7 & 1\,044 & 43\,425 & 2\,302\,938 & 0 \\
+8 & 12\,346 & 4\,925\,635 & 591\,901\,884 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The following checks were made.
+\begin{itemize}
+\item \emph{OEIS.} For $4\le n\le 8$ the counts agree with A000088 (graphs),
+A007127 (switching classes of signed graphs on $n$ unlabelled nodes) and
+A004102 (signed graphs on $n$ nodes) \cite{OEIS}. Agreement with A007127 shows
+that the class enumeration is complete. Agreement with A004102 is strong
+evidence that the labels separate exactly the isomorphism classes: an error in
+$H$ or in the labelling that split or merged isomorphism classes would change
+the total.
+\item \emph{Positive control.} At $n=4$ all programs find $61$ non-reconstructible
+classes among $66$ (in $24$ groups of classes sharing a deck), so exactly $5$ are
+reconstructible, in agreement with \cite[Example~2.3]{CDS2026}. The two brute
+forces confirm $61/66$ at $n=4$ and $0/792$ at $n=5$. The pair of
+\cite[Fig.~1]{CDS2026} is reproduced, and is also checked in Lean
+(Section~\ref{sec:lean}).
+\item \emph{Agreement at $n=8$.} Implementations A, A$'$, and B in both modes
+give the same totals ($4\,925\,635$ classes, $591\,901\,884$ isomorphism classes)
+and no two non-isomorphic signed graphs with equal decks. The internal
+assertions (deck constant on labels; stabiliser tests; rank and group-order
+checks) never failed.
+\end{itemize}
+
+\emph{Runtimes} on one Apple M3 Pro laptop: Implementation~A takes about
+$70$\,s for each of two halves of the $n=8$ graph list, A$'$ about $105$\,s per
+half, Implementation~B about $50$\,s (mode H) and $100$\,s (mode FULL) for each
+of three thirds.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Corollary~\ref{cor:finite}, it suffices to verify condition~(2) of
+Proposition~\ref{prop:criterion} for each of the $12\,346$ graphs on $8$
+vertices and each of the $4\,925\,635$ orbit representatives of switching
+classes. This was done by Implementation~A, and confirmed by
+Implementation~B, whose mode FULL establishes the conclusion without using
+Proposition~\ref{prop:criterion}.
+\end{proof}
+
+\subsection{Reproduction}
+The repository listed under \emph{Data and code availability} contains, in the
+directory \texttt{open-problems/signed-reconstruction/}, the following sources
+and all output logs:
+\begin{itemize}
+\item Implementation A: \texttt{src/search.c}; variant A$'$: \texttt{src/verify.c};
+weak variant: \texttt{src/weak.c};
+\item Implementation B: \texttt{audit/code/audit\_recon.c} and
+\texttt{audit/code/gen\_graphs.py};
+\item brute force: \texttt{src/bruteforce\_small.py} and
+\texttt{audit/code/brute\_small.py}.
+\end{itemize}
+For instance, compiling \texttt{search.c} with \texttt{cc -O2} and running it
+with arguments \texttt{8 2 0} and \texttt{8 2 1} reproduces the two halves of
+the $n=8$ run. The command lines for the other programs are listed in the
+repository.
+
+\section{Weak isomorphism}\label{sec:weak}
+
+The reduction of Section~\ref{sec:reduction} carries over verbatim to weak
+isomorphism, with $\Aut(\Gamma)$ replaced by $\Aut(\Gamma)\times\{\pm1\}$ acting by
+$(g,\varepsilon)\cdot\sigma=\varepsilon\,(g\cdot\sigma)$: Lemma~\ref{lem:sameclass} now
+yields $\rho\in[\sigma]\cup[-\sigma]$ (and $-\rho$ is weakly isomorphic to
+$\rho$), and the stabiliser of $[\sigma]$ in $\Aut(\Gamma)\times\{\pm1\}$ replaces
+$H$. Running the
+corresponding variants of Implementations~A$'$ and~B gives the following.
+
+\begin{theorem}\label{thm:weak}
+Up to weak isomorphism there are $36$, $406$, $12\,796$, $1\,151\,800$ and
+$295\,955\,002$ signed graphs on $4,\dots,8$ vertices. None on $5$, $6$ or $7$
+vertices is weakly non-reconstructible. On $8$ vertices exactly $7085$ weak
+isomorphism classes are weakly non-reconstructible; they fall into $3509$ groups
+of pairwise non-weakly-isomorphic classes with a common weak deck, on $403$
+underlying graphs. (On $4$ vertices, $27$ of the $36$ classes are weakly
+non-reconstructible.)
+\end{theorem}
+
+Both programs agree on every number, and the first-principles brute force
+confirms $27/36$ at $n=4$. We found no OEIS entry for the totals. Among the
+groups at $n=8$, $23$ have underlying graph $K_8$; via
+\cite[Remark~2.1]{CDS2026} they give graphs on eight vertices whose Seidel
+switching decks agree when each card is taken up to complementation.
+
+The smallest example is very simple, and we verify it by hand.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9,
+  v/.style={circle,fill,inner sep=1.4pt},
+  negedge/.style={dashed,thick}, posedge/.style={thick}]
+\begin{scope}
+\node[v,label=left:{\small$0$}] (a0) at (0,1) {};
+\node[v,label=right:{\small$6$}] (a6) at (1,1) {};
+\node[v,label=right:{\small$1$}] (a1) at (1,0) {};
+\node[v,label=left:{\small$7$}] (a7) at (0,0) {};
+\draw[negedge] (a0)--(a6); \draw[posedge] (a6)--(a1); \draw[posedge] (a1)--(a7); \draw[posedge] (a7)--(a0);
+\node[v,label=left:{\small$2$}] (b2) at (2.7,1) {};
+\node[v,label=right:{\small$4$}] (b4) at (3.7,1) {};
+\node[v,label=right:{\small$3$}] (b3) at (3.7,0) {};
+\node[v,label=left:{\small$5$}] (b5) at (2.7,0) {};
+\draw[posedge] (b2)--(b4)--(b3)--(b5)--(b2);
+\node at (1.85,-0.7) {$(\Gamma,\sigma_1)$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\node[v,label=left:{\small$0$}] (a0) at (0,1) {};
+\node[v,label=right:{\small$6$}] (a6) at (1,1) {};
+\node[v,label=right:{\small$1$}] (a1) at (1,0) {};
+\node[v,label=left:{\small$7$}] (a7) at (0,0) {};
+\draw[negedge] (a0)--(a6); \draw[negedge] (a6)--(a1); \draw[negedge] (a1)--(a7); \draw[posedge] (a7)--(a0);
+\node[v,label=left:{\small$2$}] (b2) at (2.7,1) {};
+\node[v,label=right:{\small$4$}] (b4) at (3.7,1) {};
+\node[v,label=right:{\small$3$}] (b3) at (3.7,0) {};
+\node[v,label=left:{\small$5$}] (b5) at (2.7,0) {};
+\draw[posedge] (b2)--(b4)--(b3)--(b5)--(b2);
+\node at (1.85,-0.7) {$(\Gamma,\sigma_2)$};
+\end{scope}
+\end{tikzpicture}
+\caption{A pair with the same weak deck that is not weakly isomorphic (solid:
+positive, dashed: negative).}
+\label{fig:weak}
+\end{figure}
+
+\begin{example}\label{ex:weak}
+Let $\Gamma=C\sqcup C'$ be the disjoint union of the $4$-cycles $C=(0,6,1,7)$
+and $C'=(2,4,3,5)$. Let $\sigma_1$ have the single negative edge $06$, and let
+$\sigma_2=(\sigma_1)_1$, whose negative edges are $06,16,17$ (Figure~\ref{fig:weak}).
+A signed $4$-cycle is determined up to isomorphism by its number $k$ of negative
+edges and, when $k=2$, by whether they are adjacent; write $(k;\ell)$ for a
+signature of $\Gamma$ with $k$ negative edges on one $4$-cycle and $\ell$ on the
+other, and $\ell=2a$ for two adjacent negative edges. Switching at a vertex
+changes the signs of its two edges in its own cycle. The cards are:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $\sigma_1$ & $\sigma_2$\\
+\midrule
+$v\in C$ & $(1;0)$ at $0,6$;\ \ $(3;0)$ at $1,7$ & $(1;0)$ at $1,6$;\ \ $(3;0)$ at $0,7$\\
+$v\in C'$ & $(1;2a)$ at $2,3,4,5$ & $(3;2a)$ at $2,3,4,5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Negating all signs turns $(3;2a)$ into $(1;2a)$, since the complement of two
+adjacent edges of a $4$-cycle is again two adjacent edges. Hence
+$(\Gamma,\sigma_1)$ and $(\Gamma,\sigma_2)$ have the same weak deck. They are not
+weakly isomorphic, since a weak isomorphism maps the pair (number of negative
+edges, number of positive edges) $=(1,7)$ to $(1,7)$ or $(7,1)$, while
+$\sigma_2$ has $(3,5)$. Note that the ordinary decks differ ($(1;2a)$ versus
+$(3;2a)$), in accordance with Theorem~\ref{thm:main}.
+\end{example}
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection{Tan's remark}
+Tan's thesis \cite[p.~35]{Tan2023} states: ``there are examples of
+non-reconstructible two-edge-coloured graphs on 8 vertices'', without an
+example. In the formal set-up of the thesis \cite[p.~85]{Tan2023}, two
+$2$-edge-coloured graphs are equivalent when they are related by an automorphism
+of the underlying graph, which is colour-preserving; this is the notion of
+\cite{CDS2026} and of Theorem~\ref{thm:main}. Theorem~\ref{thm:main} therefore
+shows that the remark is incorrect for the thesis's own notion. We do not know
+which examples were intended. One possibility is weak isomorphism, under which
+eight-vertex examples exist (Theorem~\ref{thm:weak}), but this is speculation.
+
+\subsection{Twelve vertices}
+By Corollary~\ref{cor:main}, the next open case is $n=12$, which is far beyond
+exhaustive search: A004102 gives about $4.2\times10^{11}$ signed graphs already
+for $n=9$. We ran a targeted search on $3920$ symmetric underlying graphs on
+twelve vertices (circulants on $\mathbb{Z}_{12}$; Cayley graphs of
+$\mathbb{Z}_2\times\mathbb{Z}_6$, $D_6$, $A_4$ and $\mathrm{Dic}_3$; circulants
+on $8$--$11$ vertices with extra vertices; unions and joins of two circulants;
+lexicographic and Cartesian products of small graphs), restricted by a necessary
+condition derived from \cite[Theorem~5.17]{Tan2023}, which forces
+$|H|\cdot2^{c}\geq 32$ for a non-reconstructible switching class. The
+analysis was complete for $2081$ graphs and sampled, under a CPU time cap, for
+$1663$ others ($176$ were skipped because $|\Aut(\Gamma)|>10^5$). No
+non-reconstructible signed graph was found. This is evidence only and we do not
+claim any result for $n=12$. A proof that every signed graph on $n\neq4$ vertices is
+reconstructible would include Stanley's conjecture \cite{Stanley1985} that every
+graph on at least five vertices is switching-reconstructible, which has been
+verified by computer for $n<16$ \cite{Niesink2010}.
+
+\section{Formalisation}\label{sec:lean}
+
+The definitions of Section~\ref{sec:defs} and the two explicit examples were
+formalised in Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib2020} (in the repository, directory
+\texttt{formal/Formal/SignedRecon/}, files \texttt{Defs.lean} and
+\texttt{Examples.lean}). A signed graph on a type $V$ is a symmetric, loopless function
+$V\to V\to\mathbb{Z}$ with values in $\{-1,0,1\}$, exactly the extension of
+$\sigma$ by $0$ used in \cite{CDS2026}; equality of decks is expressed by a
+bijection $\pi$ of vertex sets with the card at $v$ isomorphic to the card at
+$\pi(v)$, which is equivalent to equality of multisets of isomorphism classes;
+and \texttt{Reconstructible} quantifies over signed graphs on all finite types.
+The following are proved:
+\begin{itemize}
+\item the pair of \cite[Fig.~1]{CDS2026} has the same deck and is not
+isomorphic, so its first member is not reconstructible (a sanity check of the
+definitions against the literature);
+\item the pair of Example~\ref{ex:weak} has the same weak deck and is not weakly
+isomorphic.
+\end{itemize}
+Deck equalities are certified by explicit vertex bijections and card
+isomorphisms, checked with the tactics \texttt{decide} and \texttt{decide +kernel};
+non-isomorphism uses the invariance of the number of negative edges. Only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are used,
+with no \texttt{sorry} and no \texttt{native\_decide}.
+
+Theorem~\ref{thm:main} itself and the reduction of
+Section~\ref{sec:reduction} are \emph{not} formalised. A kernel-checked proof
+would need a formal version of Proposition~\ref{prop:criterion} together with a
+certificate for each of the $4\,925\,635$ switching classes, which is far beyond
+what \texttt{decide} can handle; Theorem~\ref{thm:main} rests on the
+computations of Section~\ref{sec:computation}.
+
+\section*{Data and code availability}
+All code, output logs, certificates for the explicit examples, and the Lean
+files are available at \url{https://github.com/BhavJain07/open-problems-results}.
+
+\section*{Acknowledgements}
+The computations, proofs and this manuscript were produced with substantial
+assistance from AI systems (Anthropic Claude) under the direction of the
+author; results were independently re-verified by separately written code.
+The author is responsible for any remaining errors.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

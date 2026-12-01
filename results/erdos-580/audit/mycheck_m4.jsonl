@@ -1,0 +1,2 @@
+{"m": 4, "tree": 0, "clauses": 30, "bad": 0, "dupclauses": 0, "deleted_leaves": 36, "cnf_sha_match_record": true, "record_ok": true, "nrecords": 1, "cnf_sha256": "a97a2b2f113db0c357685e781189be1bacb6085c19a6fef07472a432b490bc67"}
+{"m": 4, "tree": 1, "clauses": 1, "bad": 0, "dupclauses": 0, "deleted_leaves": 3, "cnf_sha_match_record": true, "record_ok": true, "nrecords": 1, "cnf_sha256": "4f24ed941528d375aa5ecab5e72d8d8cc68a7df50f690ed76185866f0f25c753"}

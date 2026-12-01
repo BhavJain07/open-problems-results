@@ -1,0 +1,192 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\pdfstringdefDisableCommands{\def\Hb{complement of P2 u P3}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Hb}{\overline{P_2\cup P_3}}
+\DeclareRobustCommand{\Fe}{F_e}
+\newcommand{\arr}{\longrightarrow}
+
+\title[$\Fe(3,3;\overline{P_2\cup P_3})$ exists]{The edge Folkman number \texorpdfstring{$\Fe(3,3;\overline{P_2\cup P_3})$}{Fe(3,3; complement of P2 u P3)} exists}
+\author{Bhav Jain}
+\date{December 2026}
+
+\subjclass[2020]{05C55 (primary), 05D10, 05C35}
+\keywords{Folkman numbers, Ramsey graphs, girth Ramsey theorem, forests of triangles, $K_4$ minor}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Hb$ be the complement of $P_2\cup P_3$, i.e.\ $K_4$ with one edge subdivided. Hassan, Radziszowski and Van Overberghe (2026) asked whether there is a finite $\Hb$-free graph $G$ such that every red/blue colouring of $E(G)$ contains a monochromatic triangle; equivalently, whether the edge Folkman number $F_e(3,3;\Hb)$ exists. The same question was posed by Xu, Liang and Radziszowski (2017) and by Hassan et al.\ (2021). We observe that the answer is yes, and that it follows directly from the girth Ramsey theorem of Reiher and R\"odl together with an elementary lemma: a $K_4$-free graph in which every $4$-cycle has a chord contains no $\Hb$. The general statement behind this (a graph is unavoidable in many-colour Ramsey graphs for $K_3$ if and only if it has no $K_4$ minor) is due to Reiher and R\"odl and is recorded in lecture notes of Wigderson. Our contribution is only to connect it to the open problem. Together with earlier results, this completes the five-vertex picture: for a graph $H$ on five vertices, $F_e(3,3;H)$ exists if and only if $H$ contains $K_4$ or the once-subdivided $K_4$. The proof is non-constructive. We also record that $F_e(3,3;\Hb)\ge 21$, that the known explicit Folkman candidates $G_{127}$, $L(785,53)$, $G_{786}$ and $G_{941}$ all contain $\Hb$, and that the $\Hb$-free and $K_4$-free locally Petersen graphs of Conway--Smith (63 vertices) and Hall (65 vertices) are not Ramsey for $K_3$. Both have explicit certified good colourings.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+
+All graphs are finite and simple. We write $G\arr(3^r)^e$ if every colouring of $E(G)$ with $r$ colours contains a monochromatic triangle, and $G\arr(3,3)^e$ when $r=2$. A graph $G$ is \emph{$H$-free} if it has no subgraph isomorphic to $H$; the copy need not be induced, as in~\cite{XLR2018,HRV2026}. The \emph{edge Folkman number} $F_e(3^r;H)$ is the least order of an $H$-free graph $G$ with $G\arr(3^r)^e$. We say that it \emph{exists} if such a $G$ exists. Folkman~\cite{Folkman1970} proved that $F_e(3,3;K_4)$ exists. Its value is famously unknown: $21\le F_e(3,3;4)\le 786$~\cite{BikovNenov2020,LRX2014}.
+
+Xu, Liang and Radziszowski~\cite{XLR2018} began a systematic study of which $F_e(3,3;H)$ exist. They showed that $F_e(3,3;B_3)$ and $F_e(3,3;K_1+P_4)$ do not exist, where $B_3=K_2+3K_1$ is the book with three pages and $K_1+P_4$ is the gem. They concluded that among the connected $K_4$-free $5$-vertex graphs containing a triangle, only two cases remained open: the wheel $W_5=K_1+C_4$ and its subgraph $\Hb$ (Problem~4.1(a),(b) of~\cite{XLR2018}). The question was repeated as Problem~3 in~\cite{HJNRX2023} (arXiv version). Recently, Hassan, Radziszowski and Van Overberghe~\cite{HRV2026} showed that $F_e(3,3;W_5)\le 64$. They also proved structural properties of a hypothetical minimal witness for $\Hb$, and they closed with:
+
+\begin{quote}
+\textbf{Problem 1} (\cite{HRV2026}). Does $F_e(3,3;\Hb)$ exist?
+\end{quote}
+
+Label the vertices of $\Hb$ so that
+\[
+\Hb = K_5-\{ab,cd,de\},\qquad E(\Hb)=\{ac,ad,ae,bc,bd,be,ce\}.
+\]
+Thus $\Hb$ is $K_{2,3}$ (with parts $\{a,b\}$ and $\{c,d,e\}$) plus the edge $ce$. Equivalently, it is $K_4$ on $\{a,b,c,e\}$ with the edge $ab$ subdivided by $d$.
+
+\begin{theorem}\label{thm:main}
+For every $r\ge 2$ there is a finite $K_4$-free, $\Hb$-free graph $G$ with $G\arr(3^r)^e$. In particular $F_e(3,3;\Hb)$ exists, so the answer to Problem~1 of~\cite{HRV2026}, to Problem~4.1(a) of~\cite{XLR2018} and to Problem~3(b) of~\cite{HJNRX2023} is \emph{yes}.
+\end{theorem}
+
+\begin{corollary}\label{cor:five}
+Let $H$ be a graph on five vertices. Then $F_e(3,3;H)$ exists if and only if $H$ contains $K_4$ or the once-subdivided $K_4$ (that is, $\Hb$) as a subgraph; equivalently, if and only if $H$ has a $K_4$ minor.
+\end{corollary}
+
+Since $\Hb\subseteq W_5$, Theorem~\ref{thm:main} also re-proves, non-constructively, that $F_e(3,3;W_5)$ exists. That case was settled explicitly in~\cite{HRV2026}.
+
+\subsection*{Credit and scope} Theorem~\ref{thm:main} is a direct application of the girth Ramsey theorem of Reiher and R\"odl~\cite[Theorem~1.6]{ReiherRodl2023}, quoted as Theorem~\ref{thm:RR} below. All of the depth lies there. More is already known. Wigderson's PCMI 2025 lecture notes~\cite[Theorem~17.10]{Wigderson2025} state, with attribution to Reiher and R\"odl, that a graph $F$ is \emph{Ramsey obligatory} for $K_3$ (contained in every $q$-colour Ramsey graph for $K_3$ when $q$ is large) if and only if $F$ is a subgraph of a triangle tree. The notes add that for any other $F$ one can construct, for every $q$, an $F$-free $q$-colour Ramsey graph for $K_3$. Reiher, R\"odl and Schacht~\cite[Theorem~1.3]{RRS2025} prove the ``obligatory'' direction in a general form. Subgraphs of triangle trees are exactly the graphs with no $K_4$ minor. Since $\Hb$ is a subdivision of $K_4$, Problem~1 is an instance of this known statement.
+
+As far as we could find, this connection has not been made in the Folkman-number literature. In particular, \cite{HRV2026} lists the problem as open and does not cite~\cite{ReiherRodl2023}. Our contribution is therefore limited to: (i)~the observation that settles the problem, with a short self-contained deduction from~\cite[Theorem~1.6]{ReiherRodl2023} (Section~\ref{sec:proof}); (ii)~the resulting complete five-vertex table (Section~\ref{sec:five}); (iii)~a few quantitative remarks and certified negative results on explicit candidates (Section~\ref{sec:explicit}); and (iv)~a Lean formalisation of the combinatorial core.
+
+%=====================================================================
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of Theorem 1}}\label{sec:proof}
+
+We specialise~\cite[Definition~1.5]{ReiherRodl2023} to $F=K_3$.
+
+\begin{definition}
+A \emph{forest of triangles} is a sequence of triangles $T_1,\dots,T_m$ (copies of $K_3$) satisfying the following condition for every $j\ge 2$. Let
+\[
+z_j=V(T_j)\cap\bigcup_{i<j}V(T_i).
+\]
+Then either $|z_j|\le 1$, or $z_j$ is an edge of $T_j$ that is also an edge of some $T_i$ with $i<j$. The \emph{union} $\bigcup_j T_j$ is the graph with vertex set $\bigcup_j V(T_j)$ and edge set $\bigcup_j E(T_j)$. A graph is a \emph{partial $K_3$-forest} if it is an induced subgraph of the union of some forest of triangles.
+\end{definition}
+
+\begin{theorem}[Reiher--R\"odl~{\cite[Theorem~1.6]{ReiherRodl2023}}, case $F=K_3$]\label{thm:RR}
+For all $r,n\in\mathbb N$ there is a finite graph $G$ with $G\arr(3^r)^e$ such that every set of at most $n$ vertices of $G$ induces a partial $K_3$-forest.
+\end{theorem}
+
+In~\cite{ReiherRodl2023} the theorem is stated for linear hypergraphs $F$ and edge colourings. A graph is a linear $2$-uniform hypergraph, and for $F=K_3$ the arrow relation $G\arr(F)_r$ is exactly $G\arr(3^r)^e$.
+
+\begin{lemma}\label{lem:key}
+Let $G$ be a $K_4$-free graph in which every $4$-cycle has a chord. Then $G$ is $\Hb$-free.
+\end{lemma}
+
+\begin{proof}
+Suppose that $G$ contains a copy of $\Hb$ on $a,b,c,d,e$, labelled as above. The cycle $a\,c\,b\,d\,a$ has a chord, so $ab$ or $cd$ is an edge of $G$.
+\begin{itemize}
+\item If $ab\in E(G)$, then $\{a,b,c,e\}$ spans a $K_4$, using the edges $ab,ac,ae,bc,be,ce$.
+\item Otherwise $cd\in E(G)$. The cycle $a\,d\,b\,e\,a$ has a chord, so $ab$ or $de$ is an edge. The first gives the same $K_4$ as before. The second gives a $K_4$ on $\{a,c,d,e\}$, using the edges $ac,ad,ae,cd,ce,de$.
+\end{itemize}
+Each case contradicts $K_4$-freeness.
+\end{proof}
+
+\begin{lemma}\label{lem:forest}
+The union of a forest of triangles is $K_4$-free and chordal. In particular, every partial $K_3$-forest is $K_4$-free and every $4$-cycle in it has a chord.
+\end{lemma}
+
+\begin{proof}
+We induct on the number $m$ of triangles. Add $T_m$ to the union $U'$ of $T_1,\dots,T_{m-1}$. The connector $z_m$ is empty, a single vertex, or an edge of $U'$. So the new triangle creates no new edge between two old vertices. Moreover, every new vertex $v$ has exactly two neighbours, namely the other two vertices of $T_m$, and these are adjacent.
+
+Hence $v$ lies in no $K_4$, since a $K_4$ would need three neighbours of $v$. A cycle of length at least $4$ through $v$ passes through both neighbours of $v$, and they are joined by a chord. Cycles and $K_4$'s on old vertices only are handled by induction.
+
+Both properties forbid an induced configuration, so they pass to induced subgraphs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $r\ge2$ and apply Theorem~\ref{thm:RR} with $n=4$. We obtain $G\arr(3^r)^e$ in which every set of at most four vertices induces a partial $K_3$-forest. By Lemma~\ref{lem:forest}, no four vertices of $G$ span a $K_4$, and every $4$-cycle of $G$ has a chord: indeed, the four vertices of a $4$-cycle induce a partial $K_3$-forest, in which that cycle has a chord. By Lemma~\ref{lem:key}, $G$ is $\Hb$-free.
+\end{proof}
+
+The argument needs remarkably little from~\cite{ReiherRodl2023}: only that $4$-vertex sets are locally forest-like. It does not depend on whether ``partial forest'' is read as an induced or as a non-induced subgraph of a union. Already $\Hb$ is not a subgraph of any $K_4$-free chordal graph, by Lemma~\ref{lem:key}.
+
+%=====================================================================
+\section{Five-vertex graphs, and the many-colour criterion}\label{sec:five}
+
+\begin{proof}[Proof of Corollary~\ref{cor:five}]
+First, the equivalence of the two conditions. $K_4$ has maximum degree $3$, so a graph has a $K_4$ minor if and only if it contains a subdivision of $K_4$ as a subgraph~\cite[\S1.7]{Diestel2017}. On at most five vertices, the only subdivisions of $K_4$ are $K_4$ itself and $K_4$ with one edge subdivided, which is $\Hb$.
+
+\emph{If.} Suppose $H\supseteq K_4$. Then every $K_4$-free graph is $H$-free, so Folkman's theorem~\cite{Folkman1970} gives the result. Suppose $H\supseteq\Hb$. Then every $\Hb$-free graph is $H$-free, and Theorem~\ref{thm:main} applies.
+
+\emph{Only if.} Suppose $H$ has no $K_4$ minor. Then $H$ has treewidth at most $2$, so it is a spanning subgraph of a $2$-tree on the same five vertices~\cite{Bodlaender1998}. Up to isomorphism, there are exactly two $2$-trees on five vertices. To see this, start from a triangle $xyz$ and glue a triangle $xyw$ to it. The fifth vertex is glued either to $xy$, giving $B_3$, or to one of the four equivalent edges $xz,yz,xw,yw$, giving the gem $K_1+P_4$. Neither $F_e(3,3;B_3)$ nor $F_e(3,3;K_1+P_4)$ exists~\cite[Theorems~6 and~8]{XLR2018}. Non-existence passes to subgraphs: if $H'\subseteq H''$ and every $G\arr(3,3)^e$ contains $H''$, then every such $G$ also contains $H'$.
+\end{proof}
+
+We also checked Corollary~\ref{cor:five} by computer over all $34$ graphs on five vertices. Exactly seven of them have a $K_4$ minor: $K_4\cup K_1$, $K_4$ with a pendant edge, $K_4$ plus a vertex of degree $2$, $J_5=K_5-e$, $K_5$, $W_5$ and $\Hb$. Each of the remaining $27$ is a subgraph of $B_3$ or of the gem. Two independently written programs agree on this.
+
+\begin{remark}[The criterion for many colours]\label{rem:many}
+Suppose $H$ is not a subgraph of any $K_4$-free chordal graph; this is equivalent to $H$ having a $K_4$ minor. Apply Theorem~\ref{thm:RR} with $n=|V(H)|$. By Lemma~\ref{lem:forest}, every $n$-set of the resulting $G$ induces a $K_4$-free chordal graph, so $G$ is $H$-free. Hence $F_e(3^r;H)$ exists for every $r$.
+
+Conversely, suppose $H$ has no $K_4$ minor, so that $H$ is a subgraph of a $K_4$-free chordal graph $C$. Fix a perfect elimination ordering of $C$, read so that each vertex $v$ has a set $B(v)$ of earlier neighbours forming a clique, necessarily with $|B(v)|\le 2$. Process the vertices in order. For each $v$, add a triangle $T_v$ consisting of $v$, the vertices of $B(v)$, and $2-|B(v)|$ fresh vertices. The connector of $T_v$ is $B(v)$. If $B(v)=\{x,y\}$, this is an edge of an \emph{earlier} triangle: the edge $xy$, say with $x$ before $y$, was created inside $T_y$, because $x\in B(y)$. Hence the $T_v$ form a forest of triangles. Since fresh vertices are adjacent only within their own triangle, $C$ is an induced subgraph of the union. Theorem~1.3 of~\cite{RRS2025} (with $F=C_3=K_3$) then gives an $r$ such that every $G\arr(3^r)^e$ contains this union, and hence contains $H$; so $F_e(3^r;H)$ does not exist. (Reiher and R\"odl remark~\cite[\S1]{ReiherRodl2023} that this direction is ``not difficult to see''.)
+
+Thus $F_e(3^r;H)$ exists for all $r$ if and only if $H$ has a $K_4$ minor. This is the criterion of~\cite[Theorem~17.10]{Wigderson2025}, which is due to Reiher and R\"odl; we do not claim it. For $r=2$ alone the criterion is sufficient but not necessary. For example, $F_e(3,3;H)$ exists for every $H$ on at least seven vertices, because $K_6\arr(3,3)^e$. On five vertices, Corollary~\ref{cor:five} shows that the two notions coincide. On six vertices this is open: for instance, the existence of $F_e(3,3;B_4)$, where $B_4$ is the book with four pages and has no $K_4$ minor, is Problem~3.1 of~\cite{XLR2018}.
+\end{remark}
+
+%=====================================================================
+\section{Quantitative remarks and explicit graphs}\label{sec:explicit}
+
+Our proof gives no usable upper bound on $F_e(3,3;\Hb)$, since the construction behind Theorem~\ref{thm:RR} is astronomically large. For the lower bound, Hassan, Radziszowski and Van Overberghe show that a minimal witness for $F_e(3,3;\Hb)$ is $K_4$-free~\cite[Theorem~3, Corollary~4]{HRV2026}. Combined with~\cite{BikovNenov2020}, this gives
+\[
+21\le F_e(3,3;4)\le F_e(3,3;\Hb)<\infty .
+\]
+In particular, an explicit $\Hb$-free graph on $N<786$ vertices with $G\arr(3,3)^e$ would improve the upper bound of~\cite{LRX2014} for $F_e(3,3;4)$. Finding any explicit witness, or any explicit upper bound, remains open. We record what we found.
+
+The following observation makes $\Hb$-freeness easy to test. In $\Hb$, the common neighbourhood of $a$ and $b$ is $\{c,d,e\}$, and it contains the edge $ce$. Hence:
+
+\begin{lemma}\label{lem:test}
+A graph $G$ contains $\Hb$ if and only if there are distinct vertices $x,y$ whose common neighbourhood $N(x)\cap N(y)$ has at least three vertices and contains an edge.
+\end{lemma}
+
+\subsection*{\texorpdfstring{Known Folkman candidates contain $\Hb$}{Known Folkman candidates contain H}}
+Let $L(n,s)$ denote the circulant graph on $\mathbb Z_n$ in which $i\sim j$ whenever $i-j$ is a power of $s$ modulo $n$. Let $G(n,k)$ denote the circulant graph on $\mathbb Z_n$ in which $i\sim j$ whenever $i-j$ is a non-zero $k$-th power residue modulo $n$. We checked four graphs: Exoo's graph $G_{127}=L(127,5)$, conjectured to arrow $(3,3)^e$~\cite{XuRadziszowski2016}; $L(785,53)$; the graph $G_{786}$, obtained from $L(785,53)$ by adding one vertex, which witnesses $F_e(3,3;4)\le 786$~\cite{LRX2014}; and the Dudek--R\"odl graph $G(941,5)$~\cite{DudekRodl2008}. Using Lemma~\ref{lem:test}, a short search finds an explicit copy of $\Hb$ in each of them. For example, in $G_{127}$ the vertices $(a,b,c,d,e)=(0,3,1,2,126)$ span a copy, because all seven differences involved are $\pm1$, $\pm2$ or $\pm4$, and $1,2,4,-1$ are powers of $5$ modulo $127$. So none of them helps with Problem~1. Dense circulants tend to contain many pairs whose common neighbourhood spans an edge.
+
+\subsection*{\texorpdfstring{Natural $\Hb$-free candidates do not arrow}{Natural H-free candidates do not arrow}}
+Let $\Gamma$ be a locally Petersen graph, meaning that every vertex neighbourhood induces the Petersen graph. Then $\Gamma$ is $K_4$-free, since the Petersen graph is triangle-free; every edge lies in exactly three triangles; every link is triangle-free and $C_4$-free; and every vertex has degree $10\ge 8$. So $\Gamma$ meets conditions~1, 2, 3 and~5 of~\cite[Theorem~3]{HRV2026} on a minimal witness.
+
+If $x\sim y$, then $N(x)\cap N(y)$ is the neighbourhood of $y$ inside the Petersen graph $\Gamma(x)$, which is an independent $3$-set. If $x\not\sim y$ and $\Gamma$ is distance-regular, then $|N(x)\cap N(y)|\in\{0,c_2\}$, where $c_2$ is the usual intersection number. By Lemma~\ref{lem:test}, $\Gamma$ is therefore $\Hb$-free whenever $c_2\le 2$.
+
+By Hall's classification~\cite{Hall1980}, there are three connected locally Petersen graphs, on $21$, $63$ and $65$ vertices~\cite{BCN1989}:
+\begin{itemize}
+\item The Kneser graph $K(7,2)$, on $21$ vertices, has $c_2=6$ and contains $\Hb$.
+\item The Conway--Smith graph, on $63$ vertices, has intersection array $\{10,6,4,1;1,2,6,10\}$. We built it as a $\mathbb Z_3$-voltage cover of $K(7,2)$.
+\item The Hall graph, on $65$ vertices (called the Doro graph in some sources), has intersection array $\{10,6,4;1,2,5\}$. We built it on Baer sublines $\mathrm{PG}(1,5)\subset\mathrm{PG}(1,25)$ in one $\mathrm{PSL}(2,25)$-orbit, with two sublines adjacent when they are disjoint.
+\end{itemize}
+The last two have $c_2=2$, so both are $\Hb$-free and $K_4$-free. We verified the intersection arrays and local graphs by computer.
+
+Neither graph arrows $(3,3)^e$. The SAT solver Kissat~\cite{Kissat2024} found red/blue colourings of the $315$ edges of the Conway--Smith graph and the $325$ edges of the Hall graph with no monochromatic triangle. An independent checker, sharing no code with the encoder, confirms that the colourings are proper, covering all $315$ (respectively $325$) triangles. The colourings are included with the data (see below).
+
+Heuristically, a vertex $u$ of an $\Hb$-free, $K_4$-free graph has a link of girth at least $5$, and distinct link edges must use distinct outer apexes. This suggests that explicit witnesses have at least several hundred vertices. Certifying arrowing at that size, by an UNSAT proof, appears out of reach of current SAT methods. Even $G_{127}\arr(3,3)^e$ is open.
+
+%=====================================================================
+\section{Formal verification}
+
+The combinatorial core is formalised in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib2020} (Lean v4.36.0), in the file \texttt{formal/Formal/Folkman/CoP2P3.lean}. It contains a check by \texttt{decide} that the formal $\Hb$ is the complement of $P_2\cup P_3$; Lemma~\ref{lem:key}, for graphs on an arbitrary vertex type; Lemma~\ref{lem:forest}, for unions of forests of triangles (under a slightly more permissive notion of forest); and the statement of Theorem~\ref{thm:main} for $r=2$. The last of these is \emph{conditional}. It is proved under an explicit hypothesis \texttt{GirthRamseyK3}, which states the case $F=K_3$, $r=2$, $n=5$ of Theorem~\ref{thm:RR}. The girth Ramsey theorem itself is not formalised; it remains the only unverified mathematical input. The file uses only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with no \texttt{sorry} and no \texttt{native\_decide}.
+
+%=====================================================================
+\section*{Acknowledgements}
+We thank Christian Reiher and Vojt\v{e}ch R\"odl, whose girth Ramsey theorem does all the work here, and Yuval Wigderson, whose lecture notes record the general criterion.
+
+\emph{Use of AI tools.} Most of the work behind this note was carried out by an AI system (Claude, Anthropic) working under the author's direction. This includes the literature search, the proofs, the computer searches and checks, the Lean formalisation, an independent adversarial audit of the argument and of its novelty, and the drafting of this text. The audit identified the prior statement in~\cite{Wigderson2025}, and the framing above reflects it. The author takes responsibility for the content.
+
+\section*{Data and code availability}
+Scripts (for $\Hb$- and $K_4$-detection, the five-vertex classification, the constructions of the locally Petersen graphs, the CNF encoding of $G\arr(3,3)^e$, and the colouring checker), the edge lists and certified good colourings of the Conway--Smith and Hall graphs (files \texttt{ConwaySmith.*} and \texttt{Doro.*}), and the Lean file are available at \url{https://github.com/BhavJain07/open-problems-results}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

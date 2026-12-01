@@ -1,0 +1,11 @@
+{"m":7,"tree":0,"cnf_sha256":"acf75cde068d6ea72fbf45ae5f6a26b3a17367b6ccc5ffcad9a52d526e930858","kissat":"s UNSATISFIABLE real 0.06 ","drat_bytes":62486,"drat_trim":"s VERIFIED real 0.05 "}
+{"m":7,"tree":1,"cnf_sha256":"94f1abfcd93cbac75b4aceec3729d65b8129a65e397774848d63651f5900a9c0","kissat":"s UNSATISFIABLE real 0.05 ","drat_bytes":61625,"drat_trim":"s VERIFIED real 0.05 "}
+{"m":7,"tree":2,"cnf_sha256":"791e47d613982b59f273c51cffdaa596c3db59d4750c9c96dbcb18424143bc2d","kissat":"s UNSATISFIABLE real 0.06 ","drat_bytes":68641,"drat_trim":"s VERIFIED real 0.06 "}
+{"m":7,"tree":4,"cnf_sha256":"9d5f78a8f4aa9936325002591e8b39320142cb49ffbdcd7e511a04d0f5fe704f","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":7622,"drat_trim":"s VERIFIED real 0.08 "}
+{"m":7,"tree":5,"cnf_sha256":"ea05845ca3f5f46bbc1eeb4ebdc66e73e4c104fa51b1e6a2cb0d1ad9f5e854ec","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":1785,"drat_trim":"s VERIFIED real 0.08 "}
+{"m":7,"tree":3,"cnf_sha256":"6c8c76a55207a0869a924e9b6a09a3c70d87a39ac602aa2683a7995823bb2806","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":1785,"drat_trim":"s VERIFIED real 0.09 "}
+{"m":7,"tree":6,"cnf_sha256":"9d5f78a8f4aa9936325002591e8b39320142cb49ffbdcd7e511a04d0f5fe704f","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":7622,"drat_trim":"s VERIFIED real 0.08 "}
+{"m":7,"tree":8,"cnf_sha256":"358dfd128a2d7a6b95f8a65414f1300ccb383eaa86fb4db290598b4310c7c3b2","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":27228,"drat_trim":"s VERIFIED real 0.07 "}
+{"m":7,"tree":7,"cnf_sha256":"17d78312f2c8aa237b1d96edf28ccaec3effb00421ec9e89008c9c33c237558d","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":33348,"drat_trim":"s VERIFIED real 0.08 "}
+{"m":7,"tree":10,"cnf_sha256":"433d5dfb34a9aac32f58d72cfb497ee6ee6b670383cb8107cf85f8ceec8d96a7","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":58,"drat_trim":"s VERIFIED real 0.02 "}
+{"m":7,"tree":9,"cnf_sha256":"efc5faf72c269fe52f9128e457e77ec62f1304c7c3a8028283efb347d6160deb","kissat":"s UNSATISFIABLE real 0.00 ","drat_bytes":26621,"drat_trim":"s VERIFIED real 0.03 "}

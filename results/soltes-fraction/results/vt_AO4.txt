@@ -1,0 +1,14 @@
+# AO4 n=140 |Aut|=0 vertex-orbits=[140] orbitals(<= 9)=12
+evaluated 299
+#  orbital 0: edge dist=1 size=70
+#  orbital 1: edge dist=1 size=210
+#  orbital 2: nonedge dist=2 size=420
+#  orbital 3: nonedge dist=3 size=210
+#  orbital 4: nonedge dist=3 size=630
+#  orbital 5: nonedge dist=4 size=1260
+#  orbital 6: nonedge dist=5 size=630
+#  orbital 7: nonedge dist=5 size=630
+#  orbital 8: nonedge dist=5 size=1260
+#  orbital 9: nonedge dist=6 size=630
+#  orbital 10: nonedge dist=6 size=2520
+#  orbital 11: nonedge dist=7 size=1260

@@ -1,0 +1,11 @@
+# Explicit split tree reconstructed from retained logs; leaves embed in G_k.
+4:4 @3 --[2:1]-->
+  2:1 @2 [embedded G_2]
+  3:2,2:1 @2 --[1:1,2:1]-->
+    2:1,1:1 @1 [embedded G_1]
+    2:1,1:1 @1 [embedded G_1]
+    2:1 @1 [embedded G_1]
+  3:2 @2 --[1:1]-->
+    1:1 @1 [embedded G_1]
+    2:1,1:1 @1 [embedded G_1]
+    2:1 @1 [embedded G_1]

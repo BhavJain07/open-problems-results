@@ -1,0 +1,34 @@
+[
+ {
+  "graph": "K2+JQhTUjT^dV?",
+  "k": 2,
+  "n": 13,
+  "m": 53,
+  "kplanar": false,
+  "time_s": 149.5
+ },
+ {
+  "graph": "K2+JQhTUjT^b{_",
+  "k": 2,
+  "n": 13,
+  "m": 54,
+  "kplanar": false,
+  "time_s": 71.2
+ },
+ {
+  "graph": "K2+JQjUjqm]Ul?",
+  "k": 2,
+  "n": 13,
+  "m": 54,
+  "kplanar": false,
+  "time_s": 70.6
+ },
+ {
+  "graph": "K2+JQhVUm{^NU?",
+  "k": 2,
+  "n": 13,
+  "m": 55,
+  "kplanar": false,
+  "time_s": 69.9
+ }
+]

@@ -1,0 +1,20 @@
+# PG2(4) all unions cap 8000 n=252 |Aut|=0 vertex-orbits=[210, 42] orbitals(<= 99)=18
+evaluated 25136
+#  orbital 0: edge dist=1 size=105
+#  orbital 1: edge dist=1 size=210
+#  orbital 2: edge dist=1 size=420
+#  orbital 3: nonedge dist=2 size=210
+#  orbital 4: nonedge dist=2 size=840
+#  orbital 5: nonedge dist=3 size=105
+#  orbital 6: nonedge dist=3 size=420
+#  orbital 7: nonedge dist=3 size=840
+#  orbital 8: nonedge dist=3 size=1680
+#  orbital 9: nonedge dist=4 size=840
+#  orbital 10: nonedge dist=4 size=3360
+#  orbital 11: nonedge dist=5 size=420
+#  orbital 12: nonedge dist=5 size=1680
+#  orbital 13: nonedge dist=5 size=3360
+#  orbital 14: nonedge dist=5 size=6720
+#  orbital 15: nonedge dist=6 size=3360
+#  orbital 16: nonedge dist=6 size=6720
+#  orbital 17: nonedge dist=7 size=336

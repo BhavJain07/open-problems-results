@@ -1,0 +1,49 @@
+base=F31 k=2 lam=None trans=False hol=None fail=0 solve=8.9s status=UNSATISFIABLE 
+base=F31 k=2 lam=None trans=False hol=None fail=None solve=7.5s status=UNSATISFIABLE 
+base=F31 k=3 lam=None trans=False hol=None fail=0 solve=30.9s status=UNSATISFIABLE 
+base=F31 k=3 lam=None trans=True hol=1,1,1 fail=0 solve=3.0s status=UNSATISFIABLE 
+base=F31 k=3 lam=None trans=True hol=2,1 fail=0 solve=0.4s status=UNSATISFIABLE 
+base=F31 k=3 lam=None trans=True hol=2,1 fail=2 solve=0.3s status=UNSATISFIABLE 
+base=F31 k=3 lam=None trans=True hol=3 fail=0 solve=0.2s status=UNSATISFIABLE 
+base=F31 k=4 lam=None trans=True hol=1,1,1,1 fail=0 solve=1505.0s status=UNSATISFIABLE 
+base=F31 k=4 lam=None trans=True hol=2,1,1 fail=0 solve=1.6s status=UNSATISFIABLE 
+base=F31 k=4 lam=None trans=True hol=2,1,1 fail=2 solve=1.8s status=UNSATISFIABLE 
+base=F31 k=4 lam=None trans=True hol=2,2 fail=0 solve=4.2s status=UNSATISFIABLE 
+base=F31 k=4 lam=None trans=True hol=3,1 fail=0 solve=3.9s status=UNSATISFIABLE 
+base=F31 k=4 lam=None trans=True hol=3,1 fail=3 solve=1.2s status=UNSATISFIABLE 
+base=F31 k=4 lam=None trans=True hol=4 fail=0 solve=0.8s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=1,1,1,1,1 fail=0 solve=1800.1s status=UNKNOWN 
+base=F31 k=5 lam=None trans=True hol=2,1,1,1 fail=0 solve=5.7s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=2,1,1,1 fail=2 solve=3.3s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=2,2,1 fail=0 solve=746.3s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=2,2,1 fail=4 solve=6.2s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=3,1,1 fail=0 solve=1.6s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=3,1,1 fail=3 solve=2.3s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=3,2 fail=0 solve=4.7s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=3,2 fail=3 solve=1.0s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=4,1 fail=0 solve=12.2s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=4,1 fail=4 solve=1.5s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=5 fail=0 solve=6.9s status=UNSATISFIABLE 
+base=F31 k=5 lam=None trans=True hol=5 fail=None solve=1200.1s status=UNKNOWN 
+base=F31 k=6 lam=None trans=True hol=2,1,1,1,1 fail=0 solve=9.5s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=2,1,1,1,1 fail=2 solve=9.6s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=2,2,1,1 fail=0 solve=19.7s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=2,2,1,1 fail=4 solve=10.6s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=3,1,1,1 fail=0 solve=3.3s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=3,1,1,1 fail=3 solve=3.5s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=3,2,1 fail=0 solve=1.2s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=3,2,1 fail=3 solve=0.9s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=3,2,1 fail=5 solve=0.9s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=3,3 fail=0 solve=1800.1s status=UNKNOWN 
+base=F31 k=6 lam=None trans=True hol=4,1,1 fail=0 solve=2.4s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=4,1,1 fail=4 solve=3.9s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=4,2 fail=0 solve=2.4s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=4,2 fail=4 solve=3.0s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=5,1 fail=0 solve=1800.1s status=UNKNOWN 
+base=F31 k=6 lam=None trans=True hol=5,1 fail=5 solve=1.2s status=UNSATISFIABLE 
+base=F31 k=6 lam=None trans=True hol=6 fail=0 solve=1800.1s status=UNKNOWN 
+base=F7a k=5 lam=3 fail=5 solve=3600.1s status=UNKNOWN 
+base=F7a k=5 lam=None fail=5 solve=1800.0s status=UNKNOWN 
+base=F7a k=5 lam=None fail=None solve=600.0s status=UNKNOWN 
+base=F7b k=5 lam=3 fail=5 solve=3600.1s status=UNKNOWN 
+base=F7b k=5 lam=None fail=5 solve=1800.1s status=UNKNOWN 
