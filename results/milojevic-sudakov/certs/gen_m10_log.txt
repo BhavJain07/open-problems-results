@@ -1,0 +1,3 @@
+m=10 tasks=1 top=29 t=0s
+task 1/1 nodes=195647 total=195647 t=2115s
+10 {'branch': 97837, 'poly': 89726, 'third': 7432, 'inf': 680} total 195675 time 2117s

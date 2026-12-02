@@ -70,6 +70,37 @@ All runs used at most 3 threads.
    - Caution: sub-instances where this count is large (interior-only, ≈ e^28) are still hard for local search, so the instance is strongly structured, not random-like.
 5. **Plain search estimates.** A depth-first search with a greedy view order and pair checks needs 2.17·10^7 nodes for 5R2E, which matches its Knuth estimate. For 5R3E the Knuth estimate is about 7·10^20 nodes. So a Lean-kernel case split without CDCL-style learning is out of reach.
 
+## 3b. Round 2 (2026-12-01): cube-and-conquer feasibility, and a proof-producing portfolio
+
+- **Regeneration.** `d53.cnf` and `dlex53.cnf` were regenerated, and their hashes match `work/HASHES.sha256`.
+- **Lex-leader check.** `scripts/check_lexleader.py` takes random protocols, including highly symmetric ones, and maps each to the lex-maximal element of its orbit. In every trial, that element together with the prefix-equality chain values satisfies all symmetry-breaking clauses. Together with `check_symmetry.py`, this supports the claim that d53 is SAT ⇔ dlex53 is SAT.
+- **Cuber.** Building march_cu from a downloaded copy was refused by the environment's permission check, so I wrote my own: `scripts/cuber.c`. It is a lookahead cuber that runs clause-level unit propagation on dlex53 and branches ternarily on views.
+- **Cube counts.** Knuth estimates of the number of live cubes, where "fixed" means the number of views fixed:
+
+  | Views fixed | Estimated live cubes |
+  |---|---|
+  | 15 | 1.2·10^5 |
+  | 20 | 2.5·10^7 |
+  | 25 | 4.6·10^9 |
+  | 30 | 9.9·10^11 |
+
+  The tree grows by about ×2.9 per view, so unit propagation prunes almost nothing. Constraints compare multisets of 3–4 values and only fire once nearly everything is assigned.
+- **Cube hardness.** I timed kissat on sample cubes:
+  - 12 or 20 fixed views: 5 of 6 time out at 300 s and 200 s respectively.
+  - 25 fixed views: all 6 time out at 200 s.
+  - 30 fixed views: 49–129 s each.
+
+  Total cube-and-conquer work is therefore about 10^13 to 10^14 CPU-seconds, so it is **infeasible**.
+- **Portfolio.** I then ran a 6-thread portfolio on dlex53, all with 7.5–8 h limits:
+  - cadical with seeds 1–3, each streaming binary LRAT through a FIFO into cake_lpr, so no proof is stored and any UNSAT is checked as it is produced;
+  - kissat with the default and `--unsat` configurations;
+  - kissat on the reversal-invariant subclass.
+
+  I tested the streaming pipeline on 5R2E (VERIFIED UNSAT). I also confirmed that cake_lpr rejects a corrupted proof.
+- **Result: every run hit its time limit with no answer** (exit 124 at 2026-12-02 04:00–04:42). That is about 45 CPU-hours in total.
+  - cake_lpr reported "failed to parse line" at lines 17–18 million. This is just the LRAT stream being cut off mid-line when the solver was killed; it does not point to a bad proof.
+  - The reversal-invariant subclass also stayed open after 7.5 h.
+
 ## 4. What would be needed to finish
 
 - **If the answer is NO** (expected): a CDCL refutation of `dlex53.cnf`, or of `d53.cnf` plus a verified symmetry-breaking argument. These CNFs were deleted to save space; their hashes are in `work/HASHES.sha256`. Regenerate them with `cd scripts; python3 gendirect.py 5 3 ../work/d53.cnf; python3 symbreak.py ../work/d53.cnf ../work/dlex53.cnf 5 3`. It should come with an LRAT proof checked by cake_lpr.

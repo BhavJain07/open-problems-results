@@ -1,0 +1,91 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BFW21}
+Robert Baillie, Andrew Fiori, and Samuel~S. Wagstaff, Jr., \emph{Strengthening
+  the {B}aillie--{PSW} primality test}, Math. Comp. \textbf{90} (2021),
+  no.~330, 1931--1955.
+
+\bibitem{BW80}
+Robert Baillie and Samuel~S. Wagstaff, Jr., \emph{Lucas pseudoprimes}, Math.
+  Comp. \textbf{35} (1980), no.~152, 1391--1417.
+
+\bibitem{BH62}
+Paul~T. Bateman and Roger~A. Horn, \emph{A heuristic asymptotic formula
+  concerning the distribution of prime numbers}, Math. Comp. \textbf{16}
+  (1962), 363--367.
+
+\bibitem{BM13}
+Stephen~M. Buckley and Desmond MacHale, \emph{Conjugate deficiency in finite
+  groups}, Irish Math. Soc. Bull. (2013), no.~71, 13--19.
+
+\bibitem{Burnside}
+W.~Burnside, \emph{Theory of groups of finite order}, 2nd ed., Cambridge
+  University Press, 1911, Reprinted by Dover, New York, 1955.
+
+\bibitem{FG}
+Jan Feitsma and William Galway, \emph{Tables of pseudoprimes and related data},
+  \url{https://www.cecm.sfu.ca/Pseudoprimes/}, Base-$2$ Fermat pseudoprimes
+  below $2^{64}$.
+
+\bibitem{FHRSS25}
+Elena Fuchs, Catherine Hsu, James Rickards, Damaris Schindler, and Katherine~E.
+  Stange, \emph{Primes represented by shifted quadratic forms: on primitivity
+  and congruence classes},
+  \href{https://arxiv.org/abs/2504.20289}{arXiv:2504.20289}, 2025.
+
+\bibitem{FC}
+{Google DeepMind}, \emph{Formal conjectures},
+  \url{https://github.com/google-deepmind/formal-conjectures}, 2026, File
+  \texttt{FormalConjectures/Kourovka/20\_51.lean}, commit \texttt{7efc6d1}.
+
+\bibitem{Gustafson73}
+W.~H. Gustafson, \emph{What is the probability that two group elements
+  commute?}, Amer. Math. Monthly \textbf{80} (1973), 1031--1034.
+
+\bibitem{HL23}
+G.~H. Hardy and J.~E. Littlewood, \emph{Some problems of `{P}artitio
+  numerorum'; {III}: {O}n the expression of a number as a sum of primes}, Acta
+  Math. \textbf{44} (1923), 1--70.
+
+\bibitem{Iwaniec74}
+H.~Iwaniec, \emph{Primes represented by quadratic polynomials in two
+  variables}, Acta Arith. \textbf{24} (1974), 435--459.
+
+\bibitem{Jaeschke93}
+Gerhard Jaeschke, \emph{On strong pseudoprimes to several bases}, Math. Comp.
+  \textbf{61} (1993), no.~204, 915--926.
+
+\bibitem{repo}
+Bhav Jain, \emph{open-problems-results},
+  \url{https://github.com/BhavJain07/open-problems-results}, 2026.
+
+\bibitem{Kourovka}
+E.~I. Khukhro and V.~D.~(eds.) Mazurov, \emph{Unsolved problems in group
+  theory. {T}he {K}ourovka notebook},
+  \href{https://arxiv.org/abs/1401.0300v50}{arXiv:1401.0300v50}, 2026, No.~20
+  (2022); arXiv version~50, 2 November 2026.
+
+\bibitem{LTS}
+{Left to Solve contributors}, \emph{open-math-agents: Lean reductions for
+  {K}ourovka problem 20.51},
+  \url{https://github.com/lefttosolve2/open-math-agents}, 2026, Files
+  \texttt{reductions/Kourovka.20.51.kourovka\_20\_51.R1.lean} (27 November
+  2026) and \texttt{R2} (29 November 2026); accessed 29 November 2026.
+
+\bibitem{SW17}
+Jonathan Sorenson and Jonathan Webster, \emph{Strong pseudoprimes to twelve
+  prime bases}, Math. Comp. \textbf{86} (2017), no.~304, 985--1003.
+
+\bibitem{mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020), 2020, pp.~367--381.
+
+\end{thebibliography}

@@ -18,3 +18,16 @@ Bernoulli(p), then P[Σ w_i v_i ≥ p] ≥ p for every 0 ≤ p ≤ 1/3.
 - Džavoronok, MMS in hypergraphs, arXiv:2605.22708.
 
 **Verdict:** OPEN. Proceed; the race risk is real (First Proof batch 2).
+
+## Update 2026-12-02 (round 2)
+- **First Proof batch 2, Submission 3A** (System A, IMProofBench/ProofCouncil). Source: github.com/1stproof/batch-2, batch-2-AI-solutions/problem-03/submission-A.tex; local copy in dl/sub3A.tex. It already contains:
+  - the colouring criterion (pointwise MMS(n,k) ⇒ k/n good);
+  - 2/b for b ≥ 6;
+  - 1/2 good;
+  - multiplicative closure, and G closed (both one-sided limits);
+  - the reduction to [1/6, 1/3];
+  - the pivot/unit-gap reformulation and the pivot-plus-dust sharpness example;
+  - enumeration of down-sets on ≤ 5 coordinates.
+  It does **not** give the quantitative supermultiplicativity, any MMS values with k ≥ 3, or certificates.
+- **Barritz**, Zenodo 10.5281/zenodo.23779015 (29 Oct 2026; AI-assisted; "candidate" status). Surplus F ≥ p + 3/256 for m ≤ 7 when all wᵢ < p, sharp for m = 4..7. Hence the conjecture holds for m ≤ 7 (Corollary 2 there).
+- No newer arXiv or Zenodo item resolving the conjecture was found.

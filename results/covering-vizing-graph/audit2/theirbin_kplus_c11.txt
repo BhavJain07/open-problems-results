@@ -1,0 +1,1 @@
+0 n=11 gamma=3 K=6 multisets=1078 search_nodes=438255 full_configs=55 (distfail=0 eccfail=55) INCONCLUSIVE

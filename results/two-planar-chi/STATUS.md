@@ -1,33 +1,46 @@
-PARTIAL (audited 2026-11-30: Thm A CONFIRMED w/ caveats (generation stage not re-run), Thm B CONFIRMED f≤28, Thm C + P13 CONFIRMED; P13 Plummer–Toft tightness not found in literature)
+# 8-chromatic 2-planar graph? STATUS (updated 2026-12-02, round 2)
 
-**PARTIAL. The question stays open (7 ≤ χ₂ ≤ 9).** Details are in `WRITEUP.md`.
+**PARTIAL. The question stays open (7 ≤ χ₂ ≤ 9).** Details are in `WRITEUP.md`; the paper draft is `paper/paper.pdf`.
 
-**Theorem A.** No 8-chromatic 2-planar graph has ≤ **14** vertices.
-- Method: Gallai's join structure plus edge counting reduces this to 8 cases. Each case is enumerated with nauty, filtered for criticality and K₈ − e, and the survivors are tested exactly for 2-planarity.
-- 38 graphs were tested; none is 2-planar.
-- The hardest case (n = 14, K₁ ∨ H) used a pruned geng run of 60 slices. Every slice was re-counted and matched.
+**Theorem A.** No 8-chromatic 2-planar graph has ≤ 14 vertices.
+- Gallai join structure plus edge counting reduces this to 8 cases (plus G = K₈).
+- 38 graphs K_a ∨ H were tested; none is 2-planar.
+- The 38 were decided by **both** enumerators (`scripts/draw_enum.py`, and `audit/kp_edgeins.py`, written independently).
 
-**Theorem B.** All optimal 2-planar graphs (5n − 10 edges) with ≤ 30 faces (n ≤ 47) have χ ≤ 6.
+**Theorem A′ (new).** No 2-planar graph on ≥ 15 vertices has independence number ≤ 2. So every 2-planar graph with α ≤ 2 is 7-colourable.
+- n ≥ 17 is excluded by counting.
+- n = 16: 42 candidates, all killed by non-2-planar 9-vertex subgraphs (both enumerators agree).
+- n = 15: 35,714 candidates; 9-vertex obstructions leave 1,818; learning resolves all of them (174 direct tests, 1,644 eliminated by learned obstructions). None is 2-planar.
+- n = 15 rests on `audit/kp_edgeins.py`, with a draw_enum spot check: all 22 bad 9-vertex classes and a random 20 of the 174 learned obstructions agree. A full re-run of all 174 (~2.5 h) is still to do.
 
-**Theorem C and Corollary.** Among all 3-connected plane graphs with maximum face size ≤ 5 on ≤ 13 vertices:
-- the cyclic chromatic number is ≤ 6 for n ≤ 12;
-- at n = 13 it is ≤ 7, with equality for exactly one graph P₁₃ (out of 80,495,824).
+**n = 15, general (new, partial).**
+- Disconnected-complement configurations: a = 3 is impossible (5n − 11 bound); a = 2 is done (2 candidates, neither 2-planar).
+- Open: a = 1 and connected complement. The estimated cost (~7·10² and ~10⁵ CPU-hours) is out of reach, so a new idea is needed.
 
-Consequences of P₁₃:
-- Its face-clique graph G(P₁₃) is a 2-planar graph with 13 vertices, 50 edges, α = 2, **ω = 5** and χ = 7: a K₆-free 7-chromatic 2-planar graph.
-- P₁₃ attains the Plummer–Toft bound Δ* + 2 = 7 for Δ* = 5. Dvořák–Hebdige–Hlásek–Kráľ–Noel say they know no such tight example for Δ* > 4. **Novelty is unchecked beyond that remark.**
+**Theorem B.** All optimal 2-planar graphs with ≤ 32 faces (n ≤ 50) have χ ≤ 6.
+- f = 32: 240,430 maps.
+- f = 34 was not attempted: ~10⁶ CPU-seconds, far over the 3-thread / 6 h budget.
 
-**Lemma.** K₈ − e is not 2-planar. K₈ − P₃ and K₈ − 2K₂ are 2-planar.
+**Theorem C and Corollary.** P₁₃ is the unique 3-connected plane graph with Δ* ≤ 5 and ≤ 13 vertices having χ_c = 7.
+- Its face-clique graph is 2-planar, K₆-free, with α = 2 and χ = 7.
+- It attains Plummer–Toft at Δ* = 5.
+- Literature re-searched 2026-12-02 (DHHKN, Hebdige–Kráľ, Czap–Horňák–Jendrol' survey, Jendrol'–Soták, MathWorld): no such example found. Ask an expert before claiming novelty.
 
-**Certificates.** `certs/` holds the 2-planar drawings of K₇ (both), K₈ − P₃, K₈ − 2K₂ and G(P₁₃), plus a 7-colouring of G(P₁₃) and the rotation system of P₁₃. All drawings pass the independent checker `scripts/check_drawing.py`.
+**Lemma.** K₈ − e is not 2-planar (both enumerators).
+
+**Lemma (new).** For 3 ≤ n ≤ 19, a 2-planar graph has ≤ 5n − 11 edges.
+- Proof: BKR + FKR (3-connected pentangulation skeleton), and a 5-regular planar dual needs ≥ 12 faces.
+
+**Audit fixes done.**
+- FKR is cited for 3-connectivity.
+- The K₈ row is added to the case table.
+- The PRTT simple-drawing assumption is stated as a shared trust item.
+- The 14 dead subgraphs are recorded in `results/obstructions/`. The draw_enum re-run of them was dropped, because both tools already decide the 38 full graphs.
 
 **Trust base.**
-- Cited theorems: Gallai, Kostochka–Yancey, Pach–Tóth, Pach–Radoičić–Tardos–Tóth (simple drawings suffice), Bekos–Kaufmann–Raftopoulou.
-- The exhaustive drawing enumerator `scripts/draw_enum.py`, validated on 10 published facts. Every non-2-planarity claim rests on it alone: an attempted SAT cross-check did not finish.
-- nauty and plantri.
-- `kcol.c` and `pentcolor.py` (these agree).
-- The geng PRUNE hook, soundness-tested on n = 11: the hook's output equals the brute-force predicate set on n = 10 and n = 11.
+- Cited theorems: Gallai; Kostochka–Yancey; Pach–Tóth; PRTT; BKR; FKR.
+- Two exhaustive drawing enumerators from one paradigm, sharing PRTT and the disc-face routing principle.
+- nauty and plantri; `kcol` (plus the audit's `cyc_chi`).
+- geng PRUNE hooks, soundness-tested against brute force.
 
-**Still running:** the f = 32 pentangulations (n = 50; about 16 CPU-hours, ~70% done at 13:20 on 2026-11-30). The result lands in `logs/pent_kcol.log`; `results/pent_f32_chi7plus.txt` is non-empty iff some map has χ ≥ 7.
-
-**Not public. Needs an adversarial audit** of `draw_enum.py` before any outward step.
+**Paper:** `paper/` (amsart, pdflatex + bibtex, builds with no undefined references). **Not public. No git writes were made.**

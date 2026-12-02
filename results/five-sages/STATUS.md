@@ -22,4 +22,8 @@
   - a positive control `solvable_four : Solvable 4` from the paper's table (`Control4.lean`).
 
   Any 3-symbol table found later becomes a Lean proof of `Question12` immediately.
+- **Round 2 (2026-12-01/02), about 10 h on 6 threads:** still undetermined.
+  - **Cube-and-conquer is infeasible.** My own lookahead cuber (`scripts/cuber.c`) estimates about 10^12 cubes at 30 fixed views. Each of those takes 50–130 s with kissat, so the total is about 10^13–10^14 CPU-seconds.
+  - **No cubes were solved.** The coordinator mentioned solved-cube logs, but there are none: because of the estimate above I never ran cube-and-conquer and ran a portfolio instead.
+  - **Portfolio timed out.** Full symmetry-broken instance: cadical ×3 with streamed LRAT checked by cake_lpr, kissat ×2, for 7.5–8 h each. Reversal-invariant subclass: kissat, 7.5 h. Every run timed out.
 - **Next step if resumed:** cube-and-conquer with a lookahead cuber on `dlex53.cnf` on many cores. Then LRAT and cake_lpr for NO. A Lean-native NO looks infeasible: plain case splitting needs about 7·10^20 nodes.

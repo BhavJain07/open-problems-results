@@ -1,0 +1,242 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+% ---- computational results (filled in from results/) ----
+\newcommand{\Ybound}{3.2\cdot 10^{11}}
+\newcommand{\Yprimes}{12{,}574{,}308{,}378}
+\newcommand{\Ymaxn}{629}
+\newcommand{\Ymaxt}{107{,}947{,}166{,}969}
+\newcommand{\Hmaxp}{1741}
+\newcommand{\Hmaxt}{1{,}053{,}511{,}961}
+\newcommand{\Dprod}{0.0635825}
+\newcommand{\Dlow}{0.9434}
+
+\title[Odd class numbers of non-abelian groups of odd order]{On MacHale's question about the class numbers of non-abelian groups of odd order}
+\author{Bhav Jain}
+\date{December 2, 2026}
+\subjclass[2020]{Primary 20D60; Secondary 20E45, 11N32, 11Y11}
+\keywords{conjugacy classes, groups of odd order, Frobenius groups, Kourovka Notebook, primes represented by polynomials}
+
+\begin{document}
+
+\begin{abstract}
+D.~MacHale asked (Kourovka Notebook, Problem~20.51) whether every odd integer $t>3$ is the number of conjugacy classes $k(G)$ of a non-abelian group $G$ of odd order. Buckley and MacHale had already observed that $k(C_q\rtimes C_p)=p+(q-1)/p$ for primes $p\mid q-1$, and reported a computer verification up to $10^7$ for the arithmetic version of the question. We record the reduction of the problem to prime values of $t$, using $k(G\times C_s)=s\,k(G)$ and $9=k(C_{19}\rtimes C_3)$, and an elementary class-number formula for split metabelian groups. With it we prove the following.
+\begin{enumerate}
+\item Every odd $t$ with $3<t\le \Ybound$ is $k(G)$ for some non-abelian $G$ of odd order. The computation was done twice, by two independently written programs that use different primality tests.
+\item $\gg N/(\log N)^{3/2}$ primes $t\le N$ are such class numbers. The proof uses a norm-form family and Iwaniec's theorem on primes represented by quadratic polynomials in two variables.
+\item Such class numbers have lower asymptotic density at least $\Dlow$ among the odd integers.
+\end{enumerate}
+We also point out that Buckley and MacHale's arithmetic Problem~7, taken literally, has infinitely many counterexamples, the smallest being $n=21$. Its restriction to prime $n$, which is the case that matters for Problem~20.51, holds for all $n\le 10^{10}$. The reduction and the conditional answer are formalised in Lean~4 with Mathlib. The full problem remains open: it reduces to a uniform statement about prime values of quadratic polynomials, in the spirit of Hardy and Littlewood's Conjecture~F.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite group $G$ let $k(G)$ be the number of its conjugacy classes. Burnside's congruence~\cite{Burnside} says that $|G|\equiv k(G)\pmod{16}$ when $|G|$ is odd, so $k(G)$ is odd for every group of odd order. MacHale asked whether the obvious necessary conditions are sufficient.
+
+\begin{quote}
+\textbf{Kourovka Problem 20.51} (D.~MacHale~\cite{Kourovka}). Is it true that for every odd integer $t>3$ there exists a finite non-abelian group $G$ of odd order with exactly $t$ conjugacy classes?
+\end{quote}
+
+The bound $t>3$ is needed because the only groups with at most three classes are $1$, $C_2$, $C_3$ and $S_3$. The problem is unsolved in the latest version of the Notebook~\cite{Kourovka} (arXiv version~50, November 2026), and it appears in the Formal Conjectures repository~\cite{FC}. Write
+\[
+\K=\{k(G): G \text{ finite, non-abelian, of odd order}\}.
+\]
+
+\subsection*{Prior work}
+\begin{itemize}
+\item Buckley and MacHale~\cite[pp.~17--18]{BM13} note that the non-abelian group of order $pq$ ($p\mid q-1$ primes) has $p+(q-1)/p$ classes. Their Problem~7 asks whether every odd $n>3$ has the form $p+(q-1)/p$ with primes $2<p<q$ and $p\mid q-1$. They report, citing a personal communication of Ch.~van den Bosch, that computer results confirm this for $3<n<10^7$. A positive answer would settle Problem~20.51; the problem is stated there with reference to the 17th edition of the Notebook.
+\item In November 2026 the ``Left to Solve'' project~\cite{LTS} posted a Lean reduction of the Formal Conjectures statement to the hypothesis that every prime $t>3$ equals $p+(q-1)/p$ as above, together with a proof of the corresponding class count.
+\end{itemize}
+The reduction of Section~\ref{sec:reduction} and the Frobenius family are therefore not new. We include them, with proofs, so that the paper is self-contained.
+
+\subsection*{Results}
+\begin{theorem}\label{thm:main}
+\leavevmode
+\begin{enumerate}
+\item[(a)] Every odd integer $t$ with $3<t\le \Ybound$ lies in $\K$. More precisely, for every prime $t$ with $5\le t\le\Ybound$ there is an odd $n$ with $3\le n\le \Ymaxn$ such that $P=n(t-n)+1$ is prime, and then $t=k(C_P\rtimes C_n)$.
+\item[(b)] For every prime $t$ with $5\le t\le 10^{10}$ there is a \emph{prime} $p\le\Hmaxp$ such that $q=p(t-p)+1$ is prime. Hence $t=p+(q-1)/p$, and Problem~7 of~\cite{BM13} holds for all prime $n\le 10^{10}$.
+\item[(c)] The number of primes $t\le N$ with $t\in\K$ is $\gg N/(\log N)^{3/2}$.
+\item[(d)] The set $\K$ has lower asymptotic density at least $\Dlow$ in the set of odd positive integers.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}\label{prop:p7}
+Problem~7 of~\cite{BM13}, read literally, is false. Let $n$ be odd with $3\mid n$. Then there are primes $2<p<q$ with $p\mid q-1$ and $n=p+(q-1)/p$ if and only if $3n-8$ is prime. In particular every $n\equiv 21\pmod{30}$ is a counterexample, and $n=21$ is the smallest one. Among the odd $n$ with $5\le n\le 10^7$ there are exactly $1{,}357{,}075$ counterexamples. All of them are divisible by~$3$, so the statement holds for every odd $n\le 10^7$ coprime to~$3$.
+\end{proposition}
+
+Proposition~\ref{prop:p7} does not affect Problem~20.51. For instance $21=k\big((C_{13}\rtimes C_3)\times C_3\big)=k(C_{109}\rtimes C_9)$. It does show that the arithmetic reformulation has to be restricted to prime $n$, or to allow composite $p$, as in Theorem~\ref{thm:main}(a). The computation reported in~\cite{BM13} presumably used one of these variants.
+
+\section{A class-number formula}\label{sec:formula}
+
+We use the standard fact that the number of commuting pairs in $G$ equals $k(G)\,|G|$; see, e.g.,~\cite{Gustafson73}.
+
+\begin{lemma}\label{lem:metabelian}
+Let $G=A\rtimes H$ with $A$ and $H$ abelian. Write $A$ additively and let $H$ act on it. Then
+\[
+k(G)=\frac{1}{|H|}\sum_{h,h'\in H}\bigl|A/\bigl((h-1)A+(h'-1)A\bigr)\bigr|.
+\]
+\end{lemma}
+\begin{proof}
+Write the elements of $G$ as pairs $(a,h)$. Since $H$ is abelian, $(a,h)$ and $(a',h')$ commute if and only if $(h'-1)a=(h-1)a'$. For fixed $(h,h')$ these pairs $(a,a')$ form the kernel of the homomorphism $A^2\to A$, $(a,a')\mapsto (h'-1)a-(h-1)a'$, whose image is $(h-1)A+(h'-1)A$. Summing $|A|^2/|(h-1)A+(h'-1)A|$ over all $(h,h')$ and dividing by $|G|=|A||H|$ gives the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:fpf}
+Let $C_n$ act on a finite abelian group $A$ so that every non-identity element fixes only $0$. Then $n\,k(A\rtimes C_n)=|A|+n^2-1$, that is,
+\[
+k(A\rtimes C_n)=n+\frac{|A|-1}{n}.
+\]
+In particular $k(C_P\rtimes C_n)=n+(P-1)/n$ whenever $P$ is prime and $n\mid P-1$.
+\end{corollary}
+\begin{proof}
+Let $(h,h')\neq(1,1)$. The subgroup $\langle h,h'\rangle$ is cyclic and non-trivial, say equal to $\langle g\rangle$. Then $(h-1)A+(h'-1)A=(g-1)A$. This equals $A$, because $g-1$ is injective by hypothesis. So each of the $n^2-1$ such pairs contributes~$1$, and the pair $(1,1)$ contributes $|A|$.
+\end{proof}
+
+\begin{corollary}\label{cor:q}
+If $q$ is prime and $\sigma$ generates $C_q$ acting on an abelian group $A$, then $q\,k(A\rtimes C_q)=|A|+(q^2-1)\,|C_A(\sigma)|$.
+\end{corollary}
+\begin{proof}
+Every pair $(h,h')\ne(1,1)$ generates $C_q$, and $|A/(\sigma-1)A|=|\ker(\sigma-1)|=|C_A(\sigma)|$.
+\end{proof}
+
+\begin{remark}
+Fixed-point-free modules come from cyclotomic integers. Let $n$ be odd and let $\alpha\in\Z[\zeta_n]$ have norm $N$ coprime to~$n$. Then $A=\Z[\zeta_n]/(\alpha)$ has order $|N|$. Multiplication by $\zeta_n$ acts fixed-point-freely on $A$, because each $1-\zeta_n^j$ ($0<j<n$) divides~$n$ and $n$ is invertible on $A$. Hence $n+(|N|-1)/n\in\K$ whenever $|N|>1$ is odd. This set is much larger than the set of Frobenius values $n+(P-1)/n$ with $P$ prime. For $n=3$ the norm form is $x^2+xy+y^2$, which gives the following.
+\end{remark}
+
+\begin{corollary}\label{cor:eisenstein}
+If $t\ge5$ is odd and $3t-8=x^2+xy+y^2$ for some integers $x,y$, then $t\in\K$.
+\end{corollary}
+\begin{proof}
+Let $\omega=e^{2\pi i/3}$ and $\alpha=x-y\omega\in\Z[\omega]$, so that $N(\alpha)=x^2+xy+y^2=3t-8$. This norm is odd and $\equiv1\pmod 3$, hence coprime to~$3$. Apply the Remark with $n=3$. The group $\Z[\omega]/(\alpha)\rtimes C_3$ has odd order $3(3t-8)$ and is non-abelian because $3t-8>1$. It has $3+(3t-8-1)/3=t$ classes.
+\end{proof}
+
+We checked all of these formulas against brute-force class counts in a few hundred explicitly constructed groups, including non-cyclic kernels such as $\mathbb{F}_{25}$ and $\mathbb{F}_{121}$ and actions with non-trivial fixed points.
+
+\section{Reduction to prime \texorpdfstring{$t$}{t}}\label{sec:reduction}
+
+\begin{lemma}\label{lem:reduction}
+If $d\in\K$ and $s\ge1$ is odd, then $ds\in\K$. Consequently, $\K$ contains every odd $t>3$ if and only if it contains every prime $t\ge5$.
+\end{lemma}
+\begin{proof}
+Conjugacy classes of a direct product are products of classes, so $k(G\times C_s)=s\,k(G)$. If $G$ is non-abelian of odd order, so is $G\times C_s$. Now let $t>3$ be odd. If a prime $p\ge5$ divides $t$, then $t=p\cdot(t/p)$ with $t/p$ odd. Otherwise $t=3^a$ with $a\ge2$, and $t=9\cdot 3^{a-2}$ with $9=k(C_{19}\rtimes C_3)$ by Corollary~\ref{cor:fpf}.
+\end{proof}
+
+By Corollary~\ref{cor:fpf}, a prime $t\ge5$ lies in $\K$ as soon as
+\begin{equation}\label{eq:H}
+\text{there is an odd } n,\ 3\le n<t, \text{ such that } n(t-n)+1 \text{ is prime.}
+\end{equation}
+Indeed, $P=n(t-n)+1$ is odd because $t-n$ is even. Also $n\mid P-1$, and $t=n+(P-1)/n$. The group $C_P\rtimes C_n$ is non-abelian of odd order $nP$.
+
+\section{Proof of Proposition~\ref{prop:p7}}
+
+Let $3\mid n$ and let $p\neq 3$ be prime. Then $p^2\equiv1\pmod 3$, so
+\[
+p(n-p)+1=pn-p^2+1\equiv 0\pmod 3.
+\]
+Moreover $p(n-p)+1>3$, so this number is composite. Hence only $p=3$ can work, and $p=3$ works exactly when $q=3(n-3)+1=3n-8$ is prime. If $n\equiv21\pmod{30}$, then $3n-8\equiv55\pmod{90}$. So $5\mid 3n-8$, and since $3n-8>5$ it is composite. For $n=9$ and $n=15$ the numbers $3n-8=19$ and $37$ are prime. For $n<21$ coprime to~$3$ a direct check finds a witness, so $21$ is the smallest counterexample. The count up to $10^7$ is a direct computation (program \texttt{p7literal.c} in~\cite{repo}).
+
+\section{Computations}\label{sec:computation}
+
+\subsection*{Method}
+For each prime $t$ in the range we determine the least odd $n\ge3$ such that $P=n(t-n)+1$ is prime. For Theorem~\ref{thm:main}(b) we determine the least odd prime $n$ instead. Two programs were written independently.
+\begin{enumerate}
+\item The first program (\texttt{cover2.c}) enumerates the primes $t$ with a segmented sieve. It removes candidates $P$ with a prime factor at most $113$, using residues of $t$, and decides the primality of the remaining $P$ with the strong probable-prime test to the first $6$, $7$ or $12$ prime bases. This is deterministic below $3.47\cdot10^{12}$, $3.41\cdot10^{14}$ and $3.31\cdot10^{24}$ respectively, by~\cite{Jaeschke93,SW17}. All $P$ that occur are below $629\cdot 3.2\cdot10^{11}<3.41\cdot 10^{14}$.
+\item The second program (\texttt{check2.c}) uses an odd-only bit sieve for $t$, trial division of $P$ itself, and the Baillie--PSW test~\cite{BW80} (a strong base-$2$ test followed by a strong Lucas test with Selfridge's parameters), in Montgomery arithmetic. Baillie--PSW has no counterexample below $2^{64}$; this rests on the Feitsma--Galway enumeration of base-$2$ pseudoprimes~\cite{FG}, see~\cite{BFW21}. The second program is a cross-check; the rigour of the result rests on the first.
+\end{enumerate}
+Both programs output the number of primes processed, a histogram of the least $n$, and an order-dependent hash of the sequence of pairs $(t,n)$. The range up to $10^{10}$ was in addition covered by an earlier pair of programs (plain Miller--Rabin with twelve bases, and Baillie--PSW with plain modular arithmetic) and by an independently written third program from an audit. Random samples of stored records (all pairs with least $n\ge 61$ below $10^{10}$, and $n\ge151$ above) were rechecked with SymPy: $6100$ records, no failures. The work was split into chunks of $10^{10}$, each run by both programs.
+
+\subsection*{Results}
+For every chunk of the range, the two programs agree exactly: same counts, same histograms, same hashes. No prime $t$ is without a witness. In total \Yprimes{} primes $t$ with $5\le t\le\Ybound$ were processed. The largest least $n$ is $\Ymaxn$, attained at $t=\Ymaxt$. The least $n$ is $3$ for about $10\%$ of the primes and at most $15$ for about $61\%$ of them. In the prime-$n$ version on $[5,10^{10}]$, the largest least prime $p$ is $\Hmaxp$, attained at $t=\Hmaxt$. Lemma~\ref{lem:reduction} turns part~(a) into the statement for all odd $t\le\Ybound$, because every prime factor of such a $t$ is at most $\Ybound$.
+
+\section{Infinitely many prime class numbers}
+
+\begin{theorem}[Iwaniec~{\cite[Theorem~1]{Iwaniec74}}]
+Let $F(x,y)=ax^2+bxy+cy^2+ex+fy+g\in\Z[x,y]$ have degree $2$ and coprime coefficients. Suppose $F$ is irreducible over $\Q$, represents arbitrarily large odd numbers, and depends essentially on two variables. Suppose further that $D=af^2-bef+ce^2+(b^2-4ac)g\ne0$ and that $\Delta=b^2-4ac$ is not a perfect square. Then $\#\{p\le N \text{ prime}: p=F(x,y)\}\gg N(\log N)^{-3/2}$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+Put $x=3u+1$ and $y=3v$. Then $x^2+xy+y^2=3F(u,v)-8$, where
+\[
+F(u,v)=3u^2+3uv+3v^2+2u+v+3.
+\]
+We check the hypotheses of Iwaniec's theorem.
+\begin{itemize}
+\item The coefficients $(3,3,3,2,1,3)$ are coprime.
+\item $D=3-6+12-27\cdot3=-72\neq0$, so the conic is non-degenerate and $F$ is irreducible.
+\item $\Delta=-27$ is not a square.
+\item The partial derivatives $6u+3v+2$ and $3u+6v+1$ are linearly independent, so $F$ depends essentially on two variables.
+\item $F(2j,0)=12j^2+4j+3$ is odd and unbounded.
+\end{itemize}
+So $F$ represents $\gg N(\log N)^{-3/2}$ primes $t\le N$. Every such prime $t\ge5$ is odd and lies in $\K$ by Corollary~\ref{cor:eisenstein}.
+\end{proof}
+
+\begin{remark}
+Odd values of $F$ lie in $\K$; even values do not arise from this construction. Primitivity of the representation, which can fail for related shifted forms~\cite{FHRSS25}, is not needed here. The primes produced have a convergent reciprocal sum, so part~(c) does not imply part~(d).
+\end{remark}
+
+\section{Density}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(d)]
+By part~(a) and Lemma~\ref{lem:reduction}, an odd $t$ lies in $\K$ if $9\mid t$ or if some prime $5\le p\le Y:=\Ybound$ divides $t$. The set of odd $t$ satisfying neither condition is periodic modulo $18\prod_{5\le p\le Y}p$. By the Chinese remainder theorem its density among odd integers is
+\[
+\frac89\prod_{5\le p\le Y}\Bigl(1-\frac1p\Bigr).
+\]
+We evaluated the product exactly over all primes up to $Y$, summing $\log(1-1/p)$ in extended precision with an explicit allowance for rounding. The result is $\prod_{5\le p\le Y}(1-1/p)\le\Dprod$, in agreement with Mertens' theorem. Hence the lower density of $\K$ is at least $\Dlow$.
+\end{proof}
+
+Improving (d) to density~$1$ would require, for example, that the primes in~$\K$ have a divergent reciprocal sum. Part~(c) is far too weak for this. Further families, such as the norm forms for $n=5,7,9,\dots$, cover more primes, but we cannot prove lower bounds for them that are explicit enough to improve the constant in~(d) beyond what the verified range gives.
+
+\section{What a full answer needs}
+
+By Lemma~\ref{lem:reduction}, a positive answer to Problem~20.51 follows from~\eqref{eq:H} for every prime $t\ge5$. For fixed $t$, \eqref{eq:H} asks for a prime value of the quadratic polynomial $n\mapsto -n^2+tn+1$ in a range of length about~$t$. Hardy and Littlewood's Conjecture~F~\cite{HL23}, or the Bateman--Horn heuristic~\cite{BH62}, predicts about $c\,t/\log t$ such $n$, with $c$ bounded below. Making such a prediction rigorous, uniformly in~$t$, is far beyond current sieve methods. We therefore state the conditional result in the following form.
+
+\begin{theorem}\label{thm:cond}
+If every prime $t\ge5$ satisfies~\eqref{eq:H}, then the answer to Kourovka Problem~20.51 is yes.
+\end{theorem}
+
+Note that~\eqref{eq:H} with $n$ restricted to primes is the hypothesis of~\cite{LTS}, and it is what Theorem~\ref{thm:main}(b) verifies up to $10^{10}$. Allowing composite $n$ and the norm-form kernels of Corollary~\ref{cor:fpf} only gives more chances, and it makes the least witness much smaller in practice.
+
+\section{Formalisation}
+
+The Lean~4 file \texttt{formal/Formal/Kourovka/K2051.lean} in~\cite{repo} uses Mathlib~\cite{mathlib}. It is sorry-free and depends only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It proves the following.
+\begin{itemize}
+\item The class-number formula $n\,k+1=p+n^2$ for an explicit affine group $\Z/p\rtimes U$ with $|U|=n$.
+\item Multiplicativity under $\times C_s$.
+\item Lemma~\ref{lem:reduction}.
+\item Theorem~\ref{thm:cond}, stated against the verbatim Formal Conjectures proposition~\cite{FC}.
+\item The unconditional statement for all odd $t\le200$.
+\item The counterexample $n=21$ to Problem~7 of~\cite{BM13}, and the divisibility $3\mid p(n-p)+1$ for $3\mid n$ and primes $p\ne3$ that underlies Proposition~\ref{prop:p7}.
+\end{itemize}
+The large computations are not formalised.
+
+\section*{Data availability}
+All programs, outputs, histograms, hashes, witness lists and the Lean file are available at \url{https://github.com/BhavJain07/open-problems-results}.
+
+\section*{Acknowledgements}
+The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author. All claims were re-verified by separately written code, and the prior-work survey was checked by an independent audit. We thank the editors of the Kourovka Notebook and the maintainers of the Formal Conjectures repository.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

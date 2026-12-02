@@ -1,0 +1,365 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\repo}{\url{https://github.com/BhavJain07/open-problems-results}}
+
+\title[Small 2-planar graphs and 8-colourability]{\texorpdfstring{Small 2-planar graphs are $7$-colourable,\\ and a $3$-connected plane graph with face size $5$\\ attaining the Plummer--Toft bound}{Small 2-planar graphs are 7-colourable, and a 3-connected plane graph with face size 5 attaining the Plummer-Toft bound}}
+\author{Bhav Jain}
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+A graph is $2$-planar if it can be drawn in the plane so that every edge is crossed at most twice.
+The maximum chromatic number of $2$-planar graphs is known to lie between $7$ and $9$, and it is open
+whether an $8$-chromatic $2$-planar graph exists. We report computer-assisted progress.
+(i) Every $2$-planar graph on at most $14$ vertices is $7$-colourable.
+(ii) No $2$-planar graph on $15$ or more vertices has independence number at most $2$; hence every
+$2$-planar graph with independence number at most $2$ is $7$-colourable.
+(iii) Every optimal $2$-planar graph ($5n-10$ edges) on at most $50$ vertices is $6$-colourable.
+(iv) Among all $3$-connected plane graphs with maximum face size at most $5$ and at most $13$
+vertices there is exactly one, on $13$ vertices, whose cyclic chromatic number is $7$. It attains
+the Plummer--Toft bound $\Delta^*+2$ for $\Delta^*=5$, a case in which no tight example appears to
+have been known, and its face-clique graph is a $K_6$-free $2$-planar graph with independence number $2$
+and chromatic number $7$.
+We also show that $K_8-e$ is not $2$-planar. The computations rest on two independently written
+exhaustive enumerators of $2$-planar drawings, together with nauty and plantri; all code and data
+are public.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A drawing of a graph is \emph{$k$-planar} if each edge is crossed at most $k$ times, and a graph is
+$k$-planar if it has such a drawing. Let $\chi_2$ denote the maximum chromatic number of a $2$-planar
+graph. Pach and T\'oth~\cite{PachToth1997} showed that a $2$-planar graph on $n\ge 3$ vertices has at most
+$5n-10$ edges, so $2$-planar graphs are $9$-degenerate and $\chi_2\le 10$. Karpov~\cite{Karpov2023}
+proved $\chi_2\le 9$. On the other side, $K_7$ is $2$-planar~\cite{BKR2017} while $K_8$ is
+not~\cite{ABKS2020}, so
+\[ 7\le \chi_2\le 9 .\]
+Karpov remarks that he is not sure that his bound is tight, and the existence of an $8$-chromatic
+$2$-planar graph is open. This note collects computational evidence and some exact small results.
+
+\begin{theorem}\label{thm:small}
+Every $2$-planar graph on at most $14$ vertices is $7$-colourable.
+\end{theorem}
+
+\begin{theorem}\label{thm:alpha}
+No $2$-planar graph on $15$ or more vertices has independence number at most $2$. Consequently every
+$2$-planar graph $G$ with $\alpha(G)\le 2$ has at most $14$ vertices and is $7$-colourable.
+\end{theorem}
+
+A graph on $n$ vertices with $\alpha=2$ has chromatic number at least $\lceil n/2\rceil$, and our
+example $F(P_{13})$ below shows that this gives $\chi=7$ at $n=13$. Theorem~\ref{thm:alpha} shows that
+this route cannot reach $\chi=8$. The second sentence follows from the first and
+Theorem~\ref{thm:small}.
+
+\begin{theorem}\label{thm:optimal}
+Every optimal $2$-planar graph (that is, a $2$-planar graph with exactly $5n-10$ edges) on at most $50$
+vertices is $6$-colourable, and $6$ colours are needed for some of them.
+\end{theorem}
+
+Let $P$ be a plane graph. Its \emph{cyclic chromatic number} $\chi_c(P)$ is the least number of
+colours in a vertex colouring in which any two vertices on a common face receive distinct colours.
+Equivalently $\chi_c(P)=\chi(F(P))$, where the \emph{face-clique graph} $F(P)$ is obtained from $P$ by
+joining every two vertices sharing a face. If every face of $P$ has size at most $5$ then $F(P)$ is
+$2$-planar: draw the chords of each face inside it, as the diagonals of a convex polygon; a chord of a
+pentagon crosses exactly two other chords and a chord of a quadrilateral crosses one. Plummer and
+Toft~\cite{PlummerToft1987} conjectured that $\chi_c(P)\le\Delta^*+2$ for every $3$-connected plane
+graph with maximum face size $\Delta^*$. For $\Delta^*=5$ this, and Borodin's cyclic colouring
+conjecture $\chi_c\le\lfloor 3\Delta^*/2\rfloor$, both predict $\chi_c\le 7$; the best proven bound for
+$\Delta^*=5$ is $8$ (see~\cite{HebdigeKral2016,CzapHornakJendrol2021}). Dvo\v{r}\'ak, Hebdige,
+Hl\'asek, Kr\'al' and Noel write that they ``do not know of any tight example with maximum face size
+greater than four''~\cite{DHHKN}.
+
+\begin{theorem}\label{thm:p13}
+Let $P$ range over the $3$-connected plane graphs with maximum face size at most $5$ and at most $13$
+vertices. Then $\chi_c(P)\le 6$ if $P$ has at most $12$ vertices, and $\chi_c(P)\le 7$ if $P$ has $13$
+vertices, with equality for exactly one graph $P_{13}$ (out of $80{,}495{,}824$). The face-clique graph
+$F(P_{13})$ has $13$ vertices, $50$ edges, $\alpha=2$, $\omega=5$ and $\chi=7$.
+\end{theorem}
+
+Thus $P_{13}$ is a $3$-connected plane graph with $\Delta^*=5$ attaining the Plummer--Toft bound
+$\Delta^*+2$ with equality. The certificate is short: $\alpha(F(P_{13}))=2$ gives
+$\chi\ge\lceil 13/2\rceil=7$. We could not find such an example in the
+literature~\cite{PlummerToft1987,Borodin2013,HebdigeKral2016,DHHKN,CzapHornakJendrol2021}, but we
+make no claim of priority. $P_{13}$ is described in Section~\ref{sec:p13}.
+
+\begin{lemma}\label{lem:k8e}
+$K_8-e$ is not $2$-planar, while $K_8-P_3$ and $K_8-2K_2$ are $2$-planar.
+\end{lemma}
+
+\section{Preliminaries}
+
+\subsection*{Simple drawings} A drawing is \emph{simple} if adjacent edges do not cross and two edges
+cross at most once. For $k\le 3$, every $k$-planar graph has a simple $k$-planar drawing
+(Pach, Radoi\v{c}i\'c, Tardos and T\'oth~\cite[Lemma~1.1]{PRTT2006}). All non-$2$-planarity
+statements in this paper are obtained by exhaustively enumerating simple $2$-planar drawings, and
+therefore use this lemma.
+
+\subsection*{Edge bounds}
+\begin{lemma}\label{lem:edges}
+A $2$-planar graph on $n$ vertices, $3\le n\le 19$, has at most $5n-11$ edges.
+\end{lemma}
+\begin{proof}
+By~\cite{PachToth1997} it has at most $5n-10$ edges. A simple $2$-planar graph with exactly $5n-10$
+edges is \emph{optimal}; by Bekos, Kaufmann and Raftopoulou~\cite{BKR2017}, together with the
+$3$-connectivity statement of F\"orster, Kaufmann and Raftopoulou~\cite{FKR2021}, its uncrossed edges
+form a $3$-connected spanning pentangulation $Q$ (every face a pentagon). If $Q$ has $f$ faces then
+$|E(Q)|=5f/2$ and Euler's formula gives $n=3f/2+2$. The dual $Q^*$ is a simple $5$-regular planar graph
+on $f$ vertices, so $5f/2\le 3f-6$, i.e.\ $f\ge 12$ and $n\ge 20$.
+\end{proof}
+
+\subsection*{Critical graphs} A graph is \emph{$k$-critical} if it has chromatic number $k$ and every
+proper subgraph is $(k-1)$-colourable. Every $k$-chromatic graph contains a $k$-critical subgraph, and
+subgraphs of $2$-planar graphs are $2$-planar. We use:
+\begin{itemize}
+\item (Gallai~\cite{Gallai1963}) A $k$-critical graph whose complement is connected has at least
+$2k-1$ vertices.
+\item The join $G_1\vee G_2$ is critical if and only if $G_1$ and $G_2$ are, and
+$\chi(G_1\vee G_2)=\chi(G_1)+\chi(G_2)$.
+\item (Kostochka and Yancey~\cite{KostochkaYancey2014}) A $k$-critical graph with $k\ge 4$ on $h$
+vertices has at least $\lceil((k+1)(k-2)h-k(k-3))/(2(k-1))\rceil$ edges; $3$-critical graphs are odd
+cycles.
+\item Minimum degree of a $k$-critical graph is at least $k-1$.
+\end{itemize}
+
+\section{Exhaustive enumeration of 2-planar drawings}\label{sec:enum}
+
+Both enumerators represent a drawing by its \emph{planarization}: a rotation system in which each
+crossing is a vertex of degree $4$. Since every face of a connected plane map is an open disc, a new
+edge $uv$ is determined up to isotopy by its starting corner at $u$, the ordered sequence of edge
+pieces it crosses, and its final corner at $v$ (or the face in which a new vertex $v$ is placed). All
+such choices with at most two crossings per edge, no crossing between adjacent edges and at most one
+crossing between two edges are enumerated. Drawings are deduplicated by a canonical form of the
+labelled planarization after each step. A graph is declared not $2$-planar when no drawing of the
+whole graph survives.
+
+\begin{itemize}
+\item \texttt{draw\_enum.py} inserts \emph{vertices} one at a time (with all their back-edges), starting
+from an uncrossed triangle (which is without loss of generality in a simple drawing).
+\item \texttt{kp\_edgeins.py} was written independently, in a separate code base and without
+reading the first, as part of an adversarial audit. It inserts \emph{edges} one at a time with
+memoisation at every edge level, and does not use a starting triangle.
+\end{itemize}
+
+The two programs are independent implementations of one paradigm; both rely on the lemma of
+Pach et al.\ and on the disc-face routing principle. An attempted independent method by SAT with lazy
+Kuratowski constraints did not scale even to $K_8$. Both enumerators reproduce the known facts
+listed in Table~\ref{tab:valid}. Every positive answer used in this paper is accompanied by an
+explicit drawing, which a third, stand-alone checker verifies (genus $0$ planarization, genuine
+crossings, at most two crossings per edge, simplicity, correct edge set).
+
+\begin{table}[ht]
+\caption{Validation of the drawing enumerators against known results.}\label{tab:valid}
+\begin{tabular}{lll}
+\toprule
+graph & $k$ & known \\
+\midrule
+$K_6$; $K_7$ & $1$ & yes; no \\
+$K_{3,6}$; $K_{3,7}$ & $1$ & yes; no \\
+$K_{4,4}$; $K_{4,5}$ & $1$ & yes; no \\
+$K_{4,6}$; $K_{4,7}$; $K_{5,5}$ & $2$ & yes; no; no~\cite{ABKS2020}\\
+$K_7$ & $2$ & exactly $2$ simple drawings up to isomorphism~\cite{ABKS2020}\\
+$K_8$ & $2$ & no~\cite{ABKS2020}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Proof of Lemma~\ref{lem:k8e}.} Both enumerators find no $2$-planar drawing of $K_8-e$. As a
+further check, extending each of the two $2$-planar drawings of $K_7$ by a vertex adjacent to six of
+its vertices is impossible. Explicit drawings of $K_8-P_3$ and $K_8-2K_2$ are in the repository. \qed
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:small}}{Proof of Theorem 1}}\label{sec:small}
+
+Suppose $G$ is an $8$-critical $2$-planar graph on $n\le 14$ vertices. Since $n<2\cdot 8-1$, the
+complement of $G$ is disconnected (Gallai), so $G=K_a\vee G_1\vee\dots\vee G_r$, where $a$ is the
+number of universal vertices and each $G_i$ is $k_i$-critical with connected complement, $k_i\ge 3$,
+$|V(G_i)|\ge 2k_i-1$ and $a+\sum k_i=8$. Combining the Kostochka--Yancey bound on each $e(G_i)$ with
+$e(G)\le 5n-10$ leaves, besides $G=K_8$, only the eight configurations of Table~\ref{tab:cases}; in
+each of them $G=K_a\vee H$ with $H$ an $(8-a)$-critical graph. If $H$ contains $K_{8-a}-e$ then
+$G\supseteq K_8-e$, contradicting Lemma~\ref{lem:k8e}.
+
+For $a\ge 2$ the graphs $H$ were generated with nauty's \texttt{geng}~\cite{McKayPiperno2014} with the
+appropriate order, minimum degree $7-a$ and edge range, filtered by an exact colouring program for
+$\chi(H)\ge 8-a$, then for edge-criticality, and then for containing $K_{8-a}-e$; each remaining graph
+$K_a\vee H$ was tested exactly for $2$-planarity.
+
+For $a=1$, $n=14$ we generated the complement $T$ of $H$ (13 vertices, $31$--$37$ edges, maximum
+degree at most $6$, connected) with a pruning hook inside \texttt{geng}. An intermediate graph $T_s$ is
+an induced subgraph of the final $T$, and it is rejected if (P1) some $7$-set spans at most one edge
+of $T_s$ (so $H\supseteq K_7-e$), (P2) the complement of $T_s$ is $(s-7)$-colourable (so $\chi(H)\le 6$),
+or (P3) $K_1\vee \overline{T_s}$ has more than $5(s+1)-10$ edges. The hook was tested against an
+unpruned brute-force run on smaller orders. The search was split into $60$ slices, each recounted
+independently.
+
+\begin{table}[ht]
+\caption{The configurations of an $8$-critical $2$-planar graph $G=K_a\vee H$ on $n\le 14$ vertices.}\label{tab:cases}
+\begin{tabular}{rrlll}
+\toprule
+$n$ & $a$ & $H$ & $e(H)$ & outcome \\
+\midrule
+$8$ & -- & $G=K_8$ & -- & not $2$-planar \\
+$10$ & $5$ & $C_5$ & $5$ & contains $K_3-e$ \\
+$11$ & $4$ & $4$-critical, $7$ vertices & $11$ & unique $H$, contains $K_4-e$ \\
+$12$ & $3$ & $5$-critical, $9$ vertices & $19$--$20$ & $3$ graphs; $2$ contain $K_5-e$, $1$ tested \\
+$13$ & $2$ & $6$-critical, $11$ vertices & $29$--$32$ & $22$ graphs; $18$ contain $K_6-e$, $4$ tested \\
+$13$ & $3$ & $5$-critical, $10$ vertices & $22$ & $1$ graph, contains $K_5-e$ \\
+$14$ & $1$ & $7$-critical, $13$ vertices & $41$--$47$ & $33$ graphs, all tested \\
+$14$ & $2$ & $6$-critical, $12$ vertices & $32$--$35$ & $9$ graphs, all contain $K_6-e$ \\
+$14$ & $3$ & $5$-critical, $11$ vertices & $24$ & none exist \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In total $38$ graphs $K_a\vee H$ needed a $2$-planarity test, and both enumerators report that none of
+them is $2$-planar. In every case the edge-insertion search already fails on a prefix subgraph with at
+most $12$ vertices; the $38$ graphs contain, between them, only $14$ non-isomorphic such non-$2$-planar
+prefix subgraphs (not necessarily minimal) (eleven of them on $9$ vertices with $29$--$31$ edges), which are listed
+in the repository. This makes the final step checkable on graphs with at most $12$ vertices. \qed
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:alpha}}{Proof of Theorem 2}}\label{sec:alpha}
+
+Let $G$ be $2$-planar with $\alpha(G)\le 2$ on $n$ vertices, and let $T=\overline{G}$, which is
+triangle-free. For a vertex $v$, its $T$-neighbourhood is independent in $T$, hence a clique in $G$;
+since $K_8$ is not $2$-planar, $\Delta(T)\le 7$, so $e(T)\le 7n/2$. Hence
+$e(G)\ge \binom n2-7n/2$, and Lemma~\ref{lem:edges} (or $5n-10$ for $n\ge 20$) forces $n\le 16$.
+It remains to treat $n\in\{15,16\}$. For these we generated all triangle-free $T$ with $\Delta(T)\le 7$ and
+$e(T)\ge\binom n2-(5n-11)$, pruning (inside \texttt{geng}) every intermediate graph that violates the
+hereditary conditions ``no $8$-set spans at most one edge of $T$'' (Lemma~\ref{lem:k8e}) and
+``$e(\overline{T_s})\le 5s-11$'' (Lemma~\ref{lem:edges}). This leaves $42$ graphs for $n=16$ and
+$35{,}714$ for $n=15$.
+
+\emph{Local obstructions.} For each remaining $G$ we listed the induced $9$-vertex subgraphs with at
+least $30$ edges; they fall into $47$ isomorphism classes (canonical forms by nauty's \texttt{labelg}),
+of which $17$ are not $2$-planar. Every one of the $42$ graphs with $n=16$ contains one of these $17$
+graphs, which settles $n=16$. For $n=15$ this eliminates $30{,}705$ graphs; repeating
+the step with induced $9$-vertex subgraphs with $29$ edges ($44$ further classes, $5$ not $2$-planar)
+eliminates $3{,}191$ more, leaving $1{,}818$ candidates. All $47+44$ classes were decided by the
+edge-insertion enumerator of Section~\ref{sec:enum}. All $22$ non-$2$-planar ones were re-decided
+by the vertex-insertion enumerator with the same answer; so the case $n=16$ (and this filtering step
+for $n=15$) is confirmed by both programs.
+
+\emph{The last $1{,}818$ candidates ($n=15$)} were processed with obstruction learning. A candidate $G$
+is first checked for an induced subgraph isomorphic to a recorded obstruction; if there is none it is
+tested directly with the edge-insertion enumerator. When that test fails, the search has died on a
+prefix subgraph $D$ with vertex set $S$, and $G[S]\supseteq D$ is recorded as an obstruction (it is
+not $2$-planar, since it contains $D$). In this way $174$ candidates were tested directly and $1{,}644$
+were eliminated by one of the resulting $174$ obstructions, which have $10$--$12$ vertices. No
+candidate is $2$-planar. This step rests on the edge-insertion enumerator; as a spot check, all $22$ non-$2$-planar $9$-vertex classes and a random sample of $20$ of the $174$
+learned obstructions were re-decided by the vertex-insertion enumerator, which agreed in every case.
+\qed
+
+\section{Optimal 2-planar graphs}\label{sec:optimal}
+
+By~\cite{BKR2017,FKR2021}, the optimal $2$-planar graphs are exactly the graphs obtained from a
+$3$-connected pentangulation $Q$ by adding the five chords (a pentagram) in every face; their chromatic
+number is $\chi_c(Q)$. The duals of these pentangulations are the $3$-connected $5$-regular planar
+graphs, generated with plantri~\cite{BrinkmannMcKay2007} as \texttt{plantri -pm5 -e$5f/2$ -d $f$}. With
+$f$ faces the graph has $n=3f/2+2$ vertices. Table~\ref{tab:opt} gives the results (for $f\le 30$ the counts agree
+with the known numbers of $3$-connected $5$-regular planar graphs, OEIS A308489). The colourings for $f\le 28$ were
+computed by two independent programs with identical results.
+
+\begin{table}[ht]
+\caption{Optimal $2$-planar graphs with $f$ pentagonal faces ($n=3f/2+2$).}\label{tab:opt}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+$f$ & 12 & 16 & 18 & 20 & 22 & 24 & 26 & 28 & 30 & 32\\
+$n$ & 20 & 26 & 29 & 32 & 35 & 38 & 41 & 44 & 47 & 50\\
+graphs & 1 & 1 & 1 & 6 & 14 & 96 & 518 & 3917 & 29821 & 240430\\
+$\chi=5$ & 1 & 0 & 1 & 0 & 1 & 8 & 0 & 5 & 77 & 19 \\
+$\chi=6$ & 0 & 1 & 0 & 6 & 13 & 88 & 518 & 3912 & 29744 & 240411\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+($f=14$ does not occur: no $5$-regular planar graph has $14$ vertices.) Extending to $f=34$ would need
+roughly $10^6$ CPU-seconds of generation at the observed growth rate, which we did not attempt.
+
+\section{\texorpdfstring{The graph $P_{13}$}{The graph P13}}\label{sec:p13}
+
+We generated all $3$-connected plane graphs with maximum face size at most $5$ and $n\le 13$ vertices
+with \texttt{plantri -pc3 -f5 $n$} and computed $\chi(F(P))$ exactly for each.
+
+\begin{table}[ht]
+\caption{$3$-connected plane graphs with maximum face size $\le 5$.}\label{tab:f5}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $4$--$7$ & 8 & 9 & 10 & 11 & 12 & 13 \\
+graphs & 43 & 249 & 2473 & 29846 & 394498 & 5528006 & 80495824 \\
+max $\chi_c$ & 6 & 6 & 6 & 6 & 6 & 6 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unique graph with $\chi_c=7$ is $P_{13}$ with vertex set $\{0,\dots,12\}$ and, in planar code
+order, rotations
+\[
+\begin{array}{llll}
+0: 1,2,3 & 1: 0,4,5 & 2: 0,6,7 & 3: 0,7,8\\
+4: 1,8,9 & 5: 1,9,6 & 6: 2,5,10 & 7: 2,11,3\\
+8: 3,12,4 & 9: 4,12,10,5 & 10: 6,9,11 & 11: 7,10,12\\
+12: 8,11,9. & & &
+\end{array}
+\]
+It has $20$ edges, twelve vertices of degree $3$ and one of degree $4$, and $9$ faces: the pentagons
+$01483$, $02651$, $27\,11\,10\,6$, $38\,12\,11\,7$ and the quadrilaterals $0372$, $1594$, $49\,12\,8$,
+$56\,10\,9$, $9\,10\,11\,12$. The face-clique graph $F(P_{13})$ has $20+4\cdot 5+5\cdot 2=50$ edges.
+Its independence number is $2$ and its clique number is $5$, so $\chi(F(P_{13}))\ge 7$; a
+$7$-colouring and a $2$-planar drawing with $25$ crossings are in the repository. The histograms in
+Table~\ref{tab:f5} were reproduced exactly by an independent colouring program written during the
+audit, which also found $P_{13}$ at the same position of the plantri output. The counts of $3$-connected
+plane graphs for $n\le 12$ were checked against the known totals (OEIS A000944) after filtering by
+face size.
+
+\section{Concluding remarks}\label{sec:concl}
+
+\emph{Toward $n=15$.} For $n=15$ the Gallai decomposition still applies to $8$-critical graphs with
+disconnected complement. With Lemma~\ref{lem:edges} the only such configurations are $G=K_a\vee H$
+with $a\in\{1,2\}$ ($a=3$ would need $65>64$ edges). We settled $a=2$: here $H$ is $6$-critical on
+$13$ vertices with $35$--$37$ edges, and the pruned search (complements with $41$--$43$ edges, maximum
+degree $7$; about $3.5$ CPU-hours in $60$ slices) leaves exactly two edge-critical $H$, for which
+$K_2\vee H$ is not $2$-planar. The case of a connected complement
+(and $a=1$) would require enumerating graphs on $15$ (resp.\ $14$) vertices with $55$--$64$ edges
+whose complement has maximum degree at most $7$; our pruned search for these is estimated at
+$10^5$ (resp.\ $7\cdot 10^2$) CPU-hours, and a new idea seems necessary. Theorem~\ref{thm:alpha}
+handles the subcase $\alpha(G)\le 2$.
+
+\emph{Small obstructions.} The non-$2$-planarity in all our cases is caused by small dense subgraphs:
+$K_8-e$ and a handful of graphs on $9$--$12$ vertices. A complete list of the minimal
+non-$2$-planar graphs on $9$ vertices would be a useful tool for further searches.
+
+\section*{Data and code availability}
+All programs, logs, certificates (drawings and colourings) and the audit report are available at
+\repo{} in the directory \texttt{two-planar-chi}.
+
+\section*{Use of AI assistance}
+The computations, the code (except nauty and plantri), and a first draft of this paper were produced
+with substantial assistance from an AI system (Anthropic's Claude), working under the direction of the
+author. This included the literature search, the design of the case analysis, the drawing
+enumerators, and the colouring programs. An independent AI-run audit re-implemented the key
+non-$2$-planarity test and the colouring of the plane graphs in separate code and re-checked the
+case analysis; its report is in the repository. The author takes responsibility for the content. All
+cited references were checked against their published versions or arXiv listings.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

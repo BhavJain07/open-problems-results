@@ -1,0 +1,4 @@
+0 n=11 gamma=3 K=5 multisets=77 search_nodes=6510 full_configs=0 (distfail=0 eccfail=0) PROVEN
+1 n=12 gamma=3 K=5 multisets=12 search_nodes=899 full_configs=0 (distfail=0 eccfail=0) PROVEN
+2 n=13 gamma=3 K=5 multisets=0 search_nodes=0 full_configs=0 (distfail=0 eccfail=0) PROVEN
+3 n=14 gamma=3 K=5 multisets=0 search_nodes=0 full_configs=0 (distfail=0 eccfail=0) PROVEN

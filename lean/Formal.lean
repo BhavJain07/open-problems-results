@@ -1,6 +1,8 @@
 import Formal.AllEven.HalfTurn
 import Formal.Berndt.S
+import Formal.CoveringVizingGraph.Averaging
 import Formal.CoveringVizingGraph.Packing
+import Formal.CoveringVizingGraph.Path
 import Formal.ETP.E677
 import Formal.Erdos.E103
 import Formal.Erdos.E1073
@@ -11,6 +13,7 @@ import Formal.FiveSages.Check
 import Formal.FiveSages.Control4
 import Formal.FiveSages.Defs
 import Formal.Folkman.CoP2P3
+import Formal.Fresh72h.PCHP
 import Formal.GroupTesting.Defs
 import Formal.Kotzig.AutBound
 import Formal.Kourovka.K2051

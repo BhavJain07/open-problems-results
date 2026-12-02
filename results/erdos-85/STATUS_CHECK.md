@@ -35,3 +35,12 @@ So each open case is a potential small non-monotonicity:
 - f(53)=7 would give f(52) > f(53).
 
 All values known so far are monotone.
+
+## Re-check, 2026-12-02 (round 2)
+- erdosproblems.com/85 and its forum thread are unchanged. The page was last edited 06 Dec 2025, there are still 2 comments (Woett, StijnC), and posting is suspended.
+- arXiv 2409.12770 (Boza) is still at v2. An arXiv API search (C4, star, Ramsey; newest first) shows no new paper on R(C4,K_{1,n}).
+- GitHub code search for "erdos 85" turned up `rjwalters/lean-genius`, whose `erdos-85-wip-01` only formalises small rungs f(14)…f(16). Searches for "C4-free minimum degree", "R(C4,K_{1,42})" and "f(49)" find nothing relevant beyond this repo.
+- The lefttosolve repos (`phildroid27/lefttosolve-runs`, `queelius/lefttosolve-ledger`, `sergus2008/lts-snapshot`) have no files mentioning #85 or C4.
+- erdos-tasks.vercel.app lists #85 as open, with one "under review" claim of greedy checks for n ≤ 25.
+- Web search found no 2026 result on f(46), f(49), f(51), f(53) or R(C4,K_{1,39/42/44/46}).
+- **Verdict: all four cases are still open.**

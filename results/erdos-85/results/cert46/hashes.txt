@@ -1,0 +1,12 @@
+# sha256 of the n = 46 inputs, recomputed 2026-12-02. Check with: grep -v '^#' results/cert46/hashes.txt | shasum -a 256 -c
+# Supersedes earlier entries (gen46.py 4a44488f... and gen.py 3f898c91... were stale); the current generators
+# reproduce both CNFs byte-for-byte:
+#   results/n46v2s.cnf = scripts/gen46.py --sym                                   (p cnf 118106 815586)
+#   results/n46_t2.cnf = scripts/gen.py 46 7 --s1 --extra results/extra46_t2.txt  (p cnf 25241 538289)
+9931f1edf5ac6385579fe305d4a19e8f6d9d3f0e115187430699991c4b8a67ba  results/n46v2s.cnf
+34cb008542126899c16bfbc49903dab782a6554a657d7fa162ae4860d816026a  results/n46_t2.cnf
+c600bb87a5e956ac8b5d067ae1645000dc8ee39298bdccd47c834c188cbba281  scripts/gen46.py
+40bcc041c8fb2d20a7fff5f0f47533b4599cae9d711433103e390faf5b8c9484  scripts/gen.py
+f78727e81fce60ddfa9a81bbc74429267b6af9de0371d9d98d0ed8cd5e999cf8  results/extra46_t2.txt
+1666e6a3d31741f29e2d764ec6494a928412a682a3e41b3dfd46a4b1fca912ea  scripts/test46_sym.py
+dc462eff01d8ea7fd7bf52a9017e8dd9ae55669c1e9f68533d65e00a8c806716  scripts/gen49.py

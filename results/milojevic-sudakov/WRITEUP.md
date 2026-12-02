@@ -151,3 +151,37 @@ This compares the relative upper tails of Bern(p)- and Bern(1−p)-weighted sums
   - Theorem 6 for m = 8, 9. Barritz (Zenodo 23779015, Oct 2026; AI-assisted, candidate status) did m ≤ 7.
 - **Lean covers less than the earlier wording said:** only that G is closed under products, not the quantitative α(qr) ≥ α(q)α(r) nor Theorem 4(c).
 - **Checker fix:** poly_ok now adds a midpoint test for the zero-at-both-endpoints case. All certificates m4–m9 still pass.
+
+## Round 2 (2026-12-02)
+
+### (1) m = 10 certified
+- New parallel generator `scripts/gen_cert_par.py`, which writes the same certificate format.
+  - Branching order "C" (by size, then reverse index sum) halves the tree: m = 9 has 2941 nodes instead of 5811.
+  - The generator's `nonneg_on` in `common.py` now has the same midpoint patch as the checker.
+- **m = 10:** 97,837 branch nodes, 89,726 poly leaves, 7,432 p = 1/3 leaves and 680 empty leaves (195,675 nodes in total, 24 MB). Generation took 35 min on one core.
+  - The independent checker `scripts/check_cert.py` (patched `poly_ok` with the midpoint test) verifies it: see `certs/check_m10_log.txt`.
+- m = 4..9 were regenerated with the new order (`certs/v2/`), and both the v1 and v2 certificates pass the patched checker.
+- **Theorem 6 now covers ≤ 10 weights.**
+- m = 11 is not attempted. Extrapolating the tree growth (×66 from m = 9 to m = 10) gives roughly 40 core-hours in Python.
+
+### (2) New good parameters / intervals
+- **Theorem 5 (MMS values) in full.** The known good set in (1/6, 1/3] is now exactly a finite list:
+  - 1/3, 1/4, 1/5;
+  - 2/7, 2/9, 2/11 (First Proof 3A);
+  - **44 new values** k/n with 3 ≤ k ≤ 7 and n ≥ f(k), listed in `paper/main.tex`, Table 1.
+- 21 of the 44 have a representation with k ≤ 5, so they rest only on exact proofs (Chowdhury f(3) = 11; Hartke–Stolee exact GLPK runs for k = 4, 5). The other 23, including 3/10 and 7/23, need k ∈ {6, 7}, which rests on Hartke–Stolee's floating-point CPLEX runs.
+- Products of two values ≤ 1/3 are ≤ 1/9, so no product lands in (1/6, 1/3] except 1/4.
+- **3/10 is good** (3/10 = 6/20 and MMS(20,6) holds). First Proof 3A had explicitly flagged 3/10 as needing "genuinely averaged information", because pointwise MMS(10,3) fails.
+- **Intervals near 1/3: not achievable by local arguments.** By the pivot-plus-dust example (3A), inf{F_w(p) − p : all wᵢ < p} = 0 for every p ∈ (0, 1/3]. So no slack exists at any good point, and continuity or perturbation cannot produce an interval.
+- By density ⇔ conjecture, intervals need MMS-type information for unboundedly many k at ratios n/k ∈ [3, 6). Exact MMS(n,8) verification (C(26,8) ≈ 1.6M k-sets) was judged out of reach for this round.
+
+### (3) Audit caveats addressed
+- Prior work is credited throughout: First Proof Submission 3A (colouring criterion, 2/b, product closure, closedness, reduction to [1/6, 1/3], pivot form, pivot-dust sharpness, ≤ 5-coordinate enumeration) and Barritz (m ≤ 7, surplus 3/256).
+- The HS CPLEX caveat is stated. f(3) = 11 is credited to Chowdhury.
+- Checker gap: patched in both the checker and the generator.
+- **Lean extended:** `holdsWith_mul` (quantitative α(qr) ≥ α(q)α(r)) and `ratio_of_sixth_third` (Theorem 4(c): a bound α ≥ c·p on (1/6, 1/3] propagates to (0, 1/3]).
+  - Axioms are standard only.
+  - Still not in Lean: the bounded-m version, Theorem 5 and Theorem 6.
+
+### Paper
+`paper/main.tex` (amsart) with `paper/refs.bib`, compiled to `paper/main.pdf` (pdflatex + bibtex, no undefined references).

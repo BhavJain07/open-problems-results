@@ -1,0 +1,10 @@
+0 n=11 gamma_file=3 gamma_mine=3 K=5 multisets=126 nodes=9400 full=0 PROVEN
+1 n=11 gamma_file=3 gamma_mine=3 K=5 multisets=48 nodes=3277 full=0 PROVEN
+2 n=11 gamma_file=3 gamma_mine=3 K=5 multisets=24 nodes=1480 full=0 PROVEN
+4 n=11 gamma_file=3 gamma_mine=3 K=5 multisets=24 nodes=1488 full=0 PROVEN
+50 n=12 gamma_file=3 gamma_mine=3 K=5 multisets=24 nodes=1488 full=0 PROVEN
+100 n=13 gamma_file=3 gamma_mine=3 K=5 multisets=473 nodes=33324 full=0 PROVEN
+200 n=13 gamma_file=3 gamma_mine=3 K=5 multisets=240 nodes=16438 full=0 PROVEN
+300 n=13 gamma_file=3 gamma_mine=3 K=5 multisets=90 nodes=6004 full=0 PROVEN
+400 n=13 gamma_file=3 gamma_mine=3 K=5 multisets=114 nodes=7766 full=0 PROVEN
+456 n=13 gamma_file=3 gamma_mine=3 K=5 multisets=24 nodes=1488 full=0 PROVEN

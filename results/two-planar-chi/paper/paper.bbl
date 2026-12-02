@@ -1,0 +1,84 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ABKS2020}
+Patrizio Angelini, Michael~A. Bekos, Michael Kaufmann, and Thomas Schneck,
+  \emph{Efficient generation of different topological representations of graphs
+  beyond-planarity}, Journal of Graph Algorithms and Applications \textbf{24}
+  (2020), no.~4, 573--601.
+
+\bibitem{BKR2017}
+Michael~A. Bekos, Michael Kaufmann, and Chrysanthi~N. Raftopoulou, \emph{On
+  optimal 2- and 3-planar graphs}, 33rd International Symposium on
+  Computational Geometry (SoCG 2017), LIPIcs, vol.~77, 2017, arXiv:1703.06526,
+  pp.~16:1--16:16.
+
+\bibitem{Borodin2013}
+Oleg~V. Borodin, \emph{Colorings of plane graphs: A survey}, Discrete
+  Mathematics \textbf{313} (2013), no.~4, 517--539.
+
+\bibitem{BrinkmannMcKay2007}
+Gunnar Brinkmann and Brendan~D. McKay, \emph{Fast generation of planar graphs},
+  MATCH Communications in Mathematical and in Computer Chemistry \textbf{58}
+  (2007), no.~2, 323--357.
+
+\bibitem{CzapHornakJendrol2021}
+J{\'u}lius Czap, Mirko Hor{\v n}{\'a}k, and Stanislav Jendro{\v l}, \emph{A
+  survey on the cyclic coloring and its relaxations}, Discussiones Mathematicae
+  Graph Theory \textbf{41} (2021), no.~1, 5--38.
+
+\bibitem{DHHKN}
+Zden{\v e}k Dvo{\v r}{\'a}k, Michael Hebdige, Filip Hl{\'a}sek, Daniel
+  Kr{\'a}l', and Jonathan~A. Noel, \emph{Cyclic coloring of plane graphs with
+  maximum face size 16 and 17}, 2016.
+
+\bibitem{FKR2021}
+Henry F{\"o}rster, Michael Kaufmann, and Chrysanthi~N. Raftopoulou,
+  \emph{Recognizing and embedding simple optimal 2-planar graphs}, Graph
+  Drawing and Network Visualization (GD 2021), Lecture Notes in Computer
+  Science, vol. 12868, Springer, 2021, arXiv:2108.00665, pp.~87--100.
+
+\bibitem{Gallai1963}
+Tibor Gallai, \emph{Kritische {G}raphen {II}}, Magyar Tud. Akad. Mat.
+  Kutat{\'o} Int. K{\"o}zl. \textbf{8} (1963), 373--395.
+
+\bibitem{HebdigeKral2016}
+Michael Hebdige and Daniel Kr{\'a}l', \emph{Third case of the cyclic coloring
+  conjecture}, SIAM Journal on Discrete Mathematics \textbf{30} (2016), no.~1,
+  525--548.
+
+\bibitem{Karpov2023}
+Dmitri~V. Karpov, \emph{An upper bound on the chromatic number of 2-planar
+  graphs}, Discussiones Mathematicae Graph Theory \textbf{43} (2023), no.~3,
+  703--720.
+
+\bibitem{KostochkaYancey2014}
+Alexandr Kostochka and Matthew Yancey, \emph{Ore's conjecture on color-critical
+  graphs is almost true}, Journal of Combinatorial Theory, Series B
+  \textbf{109} (2014), 73--101.
+
+\bibitem{McKayPiperno2014}
+Brendan~D. McKay and Adolfo Piperno, \emph{Practical graph isomorphism, {II}},
+  Journal of Symbolic Computation \textbf{60} (2014), 94--112.
+
+\bibitem{PRTT2006}
+J{\'a}nos Pach, Rado{\v s} Radoi{\v c}i{\'c}, G{\'a}bor Tardos, and G{\'e}za
+  T{\'o}th, \emph{Improving the crossing lemma by finding more crossings in
+  sparse graphs}, Discrete \& Computational Geometry \textbf{36} (2006), no.~4,
+  527--552.
+
+\bibitem{PachToth1997}
+J{\'a}nos Pach and G{\'e}za T{\'o}th, \emph{Graphs drawn with few crossings per
+  edge}, Combinatorica \textbf{17} (1997), no.~3, 427--439.
+
+\bibitem{PlummerToft1987}
+Michael~D. Plummer and Bjarne Toft, \emph{Cyclic coloration of 3-polytopes},
+  Journal of Graph Theory \textbf{11} (1987), no.~4, 507--515.
+
+\end{thebibliography}

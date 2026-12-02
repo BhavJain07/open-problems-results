@@ -1,0 +1,4 @@
+[main] contiguous verified range [0,3.2e+11) = [0,320000000000); primes>=5: 12574308378; max least n = 629 at t = 107947166969; chunks = 33
+   n=3 share 0.0996; n<=15 share 0.6112
+[p7] contiguous verified range [0,1e+10) = [0,10000000000); primes>=5: 455052509; max least n = 1741 at t = 1053511961; chunks = 5
+   n=3 share 0.1147; n<=15 share 0.5249

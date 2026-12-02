@@ -15,10 +15,19 @@ What is proved here (standard axioms, no `native_decide`):
   (delete the last vertex);
 * `statement_le_three`: the cases `n ≤ 3`.
 
-The computational result of `open-problems/erdos-580/` (all `n ≤ 25 (n = 24, 25 use Bazgan–Li–Woźniak Thm 4 for P12)`) is a SAT certificate +
-independent checker result for the even cases `n = 2m`, `m ≤ 11`, resting on two pen-and-paper
-lemmas (edge-minimal reduction, leaf re-attachment) written out in `WRITEUP.md`; it is not
-formalised here.
+The computational result of `open-problems/erdos-580/` is not formalised here. It covers the even
+cases `n = 2m` (odd `n` then follow from `statement_odd_of_even`):
+* `m ≤ 11` (`n ≤ 23`): SAT certificates for every tree on `m` vertices (CaDiCaL LRAT checked by
+  cake_lpr, kissat DRAT checked by drat-trim, avoidance clauses checked independently);
+* `m = 12` (`n = 24, 25`): the same for all 550 trees except the path `P₁₂`, which is covered by
+  Bazgan–Li–Woźniak (J. Graph Theory 34 (2000), Thm 4: at least `n/2` vertices of degree `≥ k`
+  imply a path with `≥ k` edges);
+* `m = 13` (`n = 26, 27`): attempted and stopped; only 71 of 1301 trees certified (listed in
+  `open-problems/erdos-580/STATUS.md`), so `n = 26, 27` are **not** claimed. (`P₁₃` would again
+  follow from Bazgan–Li–Woźniak with `n = 26`, `k = 13`.)
+So the claimed range is `n ≤ 25` (`n ≤ 23` SAT-only).
+The SAT side rests on pen-and-paper lemmas (edge-minimal reduction, leaf re-attachment, lex
+symmetry breaking) written out in `WRITEUP.md`.
 -/
 import Mathlib
 

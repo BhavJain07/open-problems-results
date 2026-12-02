@@ -1,0 +1,3 @@
+7 n=15 gamma_file=3 gamma_mine=3 K=5 multisets=40 nodes=4099 full=0 PROVEN
+119 n=16 gamma_file=3 gamma_mine=3 K=5 multisets=40 nodes=4099 full=0 PROVEN
+0 n=15 gamma_file=3 gamma_mine=3 K=5 multisets=782 nodes=139945 full=0 PROVEN

@@ -1,0 +1,1 @@
+2 n=14 gamma=4 K=7 multisets=144 search_nodes=93582 full_configs=0 (distfail=0 eccfail=0) PROVEN

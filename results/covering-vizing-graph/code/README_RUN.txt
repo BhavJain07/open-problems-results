@@ -7,3 +7,7 @@ pairs3.c: same with reduction solver setcover.h ; pairs2.c reruns "i j" lines (A
 sat.c   : r k n samples seed -> sampled edge-maximal graphs (random tree + random saturation)
 mu.c    : multiset k-fold r-domination numbers (filter; not used in final claims)
 rnd.c   : random sparse pairs
+profile2.c : r list [index]  (env M=m, default 2; KPLUS=1 control run with one extra centre)
+          profile criterion (paper Thm 3.2): certifies gamma_r(G x H) >= m*gamma_r(G) for ALL connected H
+          with gamma_r(H) >= m. Output PROVEN iff full_configs=0. Worklist gfp cross-checked against naive gfp.
+ilp_pairs.py : r A B pairs out [timelimit]  exact gamma_r(G x H) with HiGHS (pip install highspy in a venv)

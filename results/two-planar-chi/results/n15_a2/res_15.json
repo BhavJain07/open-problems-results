@@ -1,0 +1,1 @@
+{"a": 2, "slice_file": "results/n15_a2/T_15.g6", "candidates": 2, "edge_critical": ["L?B@~rw}FwW}p{", "L?B@~rw}Fq^K}I"], "two_planar": [], "tested": [{"T": "L?B@~rw}FwW}p{", "edges_G": 64, "two_planar": false, "time_s": 95.8}, {"T": "L?B@~rw}Fq^K}I", "edges_G": 64, "two_planar": false, "time_s": 147.7}]}

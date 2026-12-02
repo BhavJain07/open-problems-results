@@ -1,0 +1,4 @@
+0 n=6 gamma_file=2 gamma_mine=2 K=5 multisets=126 nodes=31160 full=0 PROVEN
+1 n=7 gamma_file=2 gamma_mine=2 K=5 multisets=70 nodes=13244 full=0 PROVEN
+2 n=8 gamma_file=2 gamma_mine=2 K=5 multisets=8 nodes=1464 full=0 PROVEN
+3 n=9 gamma_file=2 gamma_mine=2 K=5 multisets=0 nodes=0 full=0 PROVEN

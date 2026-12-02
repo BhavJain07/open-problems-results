@@ -1,0 +1,7 @@
+0 n=14 gamma=4 K=7 multisets=756 search_nodes=635862 full_configs=0 (distfail=0 eccfail=0) PROVEN
+1 n=14 gamma=4 K=7 multisets=288 search_nodes=222234 full_configs=0 (distfail=0 eccfail=0) PROVEN
+2 n=14 gamma=4 K=7 multisets=144 search_nodes=93582 full_configs=0 (distfail=0 eccfail=0) PROVEN
+3 n=14 gamma=4 K=7 multisets=1168 search_nodes=1059462 full_configs=0 (distfail=0 eccfail=0) PROVEN
+4 n=14 gamma=4 K=7 multisets=936 search_nodes=841090 full_configs=0 (distfail=0 eccfail=0) PROVEN
+5 n=14 gamma=4 K=7 multisets=612 search_nodes=482111 full_configs=0 (distfail=0 eccfail=0) PROVEN
+6 n=14 gamma=4 K=7 multisets=144 search_nodes=96892 full_configs=0 (distfail=0 eccfail=0) PROVEN

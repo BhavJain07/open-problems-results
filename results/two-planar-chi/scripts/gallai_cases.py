@@ -35,7 +35,7 @@ for n in range(9, NMAX + 1):
                 if any(hs[i] > hs[i + 1] for i in range(len(hs) - 1) if ks[i] == ks[i + 1]): continue
                 m = comb(a, 2) + a * sum(hs) + sum(hs[i] * hs[j] for i in range(len(hs)) for j in range(i + 1, len(hs))) \
                     + sum(ky(k, h) for k, h in zip(ks, hs))
-                if n > 2 * 8 - 2 and len(ks) + a < 2: continue
+                if len(ks) + a < 2: continue  # connected complement (n >= 15) handled separately
                 ok = m <= 5 * n - 10
                 rec = {'n': n, 'a': a, 'factors': [{'k': k, 'h': h} for k, h in zip(ks, hs)], 'min_edges': m, 'max_edges': 5 * n - 10, 'survives': ok}
                 out.append(rec)

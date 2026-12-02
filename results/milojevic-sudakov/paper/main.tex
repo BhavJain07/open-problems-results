@@ -1,0 +1,284 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ber}{\mathrm{Ber}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cG}{\mathcal{G}}
+\input{numbers}
+
+\title[Weighted Bernoulli sums exceeding their mean]{Weighted Bernoulli sums exceeding their mean:\\ supermultiplicativity, new good parameters, and an exact verification for at most \MMAX{} weights}
+\author{Bhav Jain}
+\date{\today}
+
+\begin{document}
+\begin{abstract}
+Milojevi\'c and Sudakov conjectured that if $w_1,\dots,w_m>0$ sum to $1$ and $v_1,\dots,v_m$ are i.i.d.\ $\Ber(p)$, then $\PP[\sum_i w_iv_i\ge p]\ge p$ for every $0\le p\le 1/3$.
+We record three contributions.
+(i)~The worst-case probability $\alpha(p)$ is supermultiplicative, $\alpha(qr)\ge\alpha(q)\alpha(r)$; consequently the worst ratio $\alpha(p)/p$ over $(0,1/3]$ is already attained on $(1/6,1/3]$. This sharpens the multiplicative closure of the set of good parameters found in the First Proof challenge.
+(ii)~Combining the colouring criterion with the solved cases of the Manickam--Mikl\'os--Singhi conjecture for $k\le 7$ (Chowdhury; Hartke--Stolee) gives $44$ new good parameters in $(1/6,1/3)$, among them $3/11$, $5/17$, $3/10$ and $7/23$; the value $3/10$ had been singled out as out of reach of pointwise counting.
+(iii)~An exact, independently checked branch-and-bound certificate proves the conjecture for every weight vector with at most \MMAX{} nonzero entries.
+The structural statements are formalised in Lean~4 with Mathlib.
+We also explain why no perturbative argument can produce an interval of good parameters.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a probability vector $w=(w_1,\dots,w_m)$ with positive entries and $p\in[0,1]$ put
+\[
+F_w(p)=\PP_p\Big[\sum_{i=1}^m w_iv_i\ge p\Big],\qquad v_1,\dots,v_m\ \text{i.i.d. } \Ber(p).
+\]
+Since $\mathbb{E}\sum_iw_iv_i=p$, this is the probability that the weighted sum reaches its mean.
+
+\begin{conjecture}[Milojevi\'c--Sudakov \cite{MS26}]\label{conj:MS}
+$F_w(p)\ge p$ for every $w$ and every $0\le p\le1/3$.
+\end{conjecture}
+
+Let $\alpha(p)=\inf_w F_w(p)$, the infimum over all finite positive probability vectors, and let $\cG=\{p\in[0,1]:\alpha(p)\ge p\}$ be the set of \emph{good} parameters.
+Taking $w=(1)$ gives $\alpha(p)\le p$, so $p\in\cG$ if and only if $\alpha(p)=p$.
+
+\subsection*{What was known}
+\begin{itemize}
+\item $1/n\in\cG$ for all $n\ge1$, by a random-colouring coupling of Alon, Emek, Feldman and Tennenholtz \cite{AEFT}.
+\item $[0,10^{-46}]\subseteq\cG$. Milojevi\'c and Sudakov \cite{MS26} reduce the conjecture to a restricted form of the Manickam--Mikl\'os--Singhi (MMS) conjecture and apply Pokrovskiy's linear bound \cite{Pokrovskiy}. Under the full MMS conjecture this would give $[0,1/4]\subseteq\cG$.
+\item The conjecture fails for every $p\in(1/3,1)\setminus\{1/2\}$ \cite[Prop.~7]{MS26}.
+\item The question was Problem~3 of the second First Proof batch \cite{FP2}. The submission rated ``minor revisions'' (System~A, IMProofBench/ProofCouncil \cite{FP2A,ProofCouncil}) proved the following:
+  \begin{itemize}
+  \item a colouring criterion: the pointwise MMS property for $(n,k)$ implies $k/n\in\cG$;
+  \item $2/b\in\cG$ for $b\ge6$;
+  \item $1/2\in\cG$;
+  \item $\cG$ is closed under products and closed as a set;
+  \item hence Conjecture~\ref{conj:MS} on $[1/6,1/3]$ implies it on $[0,1/3]$;
+  \item the ``pivot plus dust'' mechanism showing that the bound $p$ is sharp even when every $w_i<p$.
+  \end{itemize}
+\item Barritz \cite{Barritz} gives a candidate exact computer-assisted proof that $F_w(p)\ge p+3/256$ whenever $m\le7$, $p\le1/3$ and every $w_i<p$. In particular the conjecture holds for at most seven weights.
+\end{itemize}
+
+\subsection*{Contributions}
+\begin{enumerate}
+\item \emph{Supermultiplicativity} (Theorem~\ref{thm:super}): $\alpha(qr)\ge\alpha(q)\alpha(r)$, and the same holds for bounded support. Hence $\inf_{0<p\le1/3}\alpha(p)/p=\inf_{1/6<p\le1/3}\alpha(p)/p$ (Corollary~\ref{cor:ratio}). Any constant-factor bound $\alpha(p)\ge c\,p$ proved on $(1/6,1/3]$ therefore holds on all of $(0,1/3]$. The multiplicative closure of $\cG$ is the special case $\alpha(q)=q$, $\alpha(r)=r$, due to \cite{FP2A}.
+\item \emph{New good parameters} (Theorem~\ref{thm:mms}): $k/n\in\cG$ whenever $3\le k\le7$ and $n\ge f(k)$, where $f(3),\dots,f(7)=11,14,17,20,23$. This yields $44$ new values in $(1/6,1/3)$ (Table~\ref{tab:values}).
+\item \emph{Exact verification} (Theorem~\ref{thm:small}): Conjecture~\ref{conj:MS} holds for all $w$ with at most \MMAX{} nonzero weights. The proof is a rational certificate, re-verified by an independent checker.
+\item \emph{Formalisation}: the product and limit statements, including Theorem~\ref{thm:super} and Corollary~\ref{cor:ratio}, are proved in Lean~4/Mathlib \cite{mathlib} using only the standard axioms.
+\end{enumerate}
+
+\section{Supermultiplicativity}
+
+For a finite set $U$, a function $f$ on subsets of $U$, and $p\in[0,1]$, write
+\[
+\mu_{U,p}(f)=\sum_{S\subseteq U}f(S)\,p^{|S|}(1-p)^{|U\setminus S|}.
+\]
+This is $\mathbb{E}f(S)$ for the random set $S$ that contains each element of $U$ independently with probability~$p$.
+The basic identity is \emph{thinning}: for all $q,r$,
+\begin{equation}\label{eq:thin}
+\mu_{U,qr}(f)=\mu_{U,r}\big(T\mapsto \mu_{T,q}(f)\big),
+\end{equation}
+which is proved by induction on $|U|$.
+
+\begin{theorem}\label{thm:super}
+Let $q\in[0,1]$, $r\in(0,1]$, and let $a\ge0$ and $b$ be real.
+\begin{enumerate}
+\item If $F_w(q)\ge a$ and $F_w(r)\ge b$ for all $w$, then $F_w(qr)\ge ab$ for all $w$. In particular $\alpha(qr)\ge\alpha(q)\alpha(r)$.
+\item The same holds with ``all $w$'' replaced by ``all $w$ with at most $m$ nonzero entries''.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $w$ supported on $U$, and write $w(S)=\sum_{i\in S}w_i$.
+
+Let $T\subseteq U$ with $w(T)\ge r$. Then $w(T)>0$, and $(w_i/w(T))_{i\in T}$ is a positive probability vector with at most $|U|$ entries. Applying the $q$-hypothesis to it gives
+\[
+\mu_{T,q}\big(\mathbf 1[w(S)\ge q\,w(T)]\big)\ge a.
+\]
+Since $q\,w(T)\ge qr$, it follows that $\mu_{T,q}(\mathbf 1[w(S)\ge qr])\ge a\cdot\mathbf 1[w(T)\ge r]$.
+This inequality also holds trivially when $w(T)<r$.
+
+Now apply \eqref{eq:thin} to $f=\mathbf 1[w(\cdot)\ge qr]$, then the bound just proved, then the $r$-hypothesis:
+\[
+F_w(qr)=\mu_{U,r}\big(T\mapsto\mu_{T,q}(f)\big)\ \ge\ a\,\mu_{U,r}\big(\mathbf 1[w(T)\ge r]\big)\ \ge\ ab. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:ratio}
+Let $\beta(p)=\alpha(p)/p$. Then $\beta(qr)\ge\beta(q)\beta(r)$ and $\beta(1/2)=1$. Consequently
+\[
+\inf_{0<p\le 1/3}\beta(p)=\inf_{1/6<p\le1/3}\beta(p).
+\]
+More precisely, if $\alpha(p)\ge c\,p$ for all $p\in(1/6,1/3]$, then $\alpha(p)\ge c\,p$ for all $p\in(0,1/3]$.
+\end{corollary}
+
+\begin{proof}
+The value $\beta(1/2)=1$ comes from complementation: $w(S)+w(U\setminus S)=1$, so for every $S$ at least one of $S$ and $U\setminus S$ is counted in $F_w(1/2)$.
+
+Now let $p\in(0,1/6]$. Write $p=2^{-k}p'$ with $p'\in(1/6,1/3]$ and apply Theorem~\ref{thm:super} $k$ times with $q=1/2$.
+\end{proof}
+
+With $a=q$ and $b=r$, Theorem~\ref{thm:super} recovers the multiplicative closure of $\cG$ from \cite{FP2A}.
+Together with the closedness of $\cG$ (also in \cite{FP2A}; the left-limit half is the limiting argument of \cite{MS26}), it gives:
+
+\begin{corollary}[\cite{FP2A}]\label{cor:dense}
+Conjecture~\ref{conj:MS} holds if and only if $\cG\cap(1/6,1/3]$ is dense in $(1/6,1/3]$.
+\end{corollary}
+
+\begin{remark}[{Products cannot reach $(1/6,1/3]$}]
+By \cite[Prop.~7]{MS26}, $\cG\cap(1/3,1)=\{1/2\}$. A product of two good parameters in $(0,1)$ therefore lies in $(1/6,1/3]$ only when it equals $1/4=\frac12\cdot\frac12$. Every other point of $(1/6,1/3]$ must be proved good directly.
+\end{remark}
+
+\section{Good parameters from solved cases of MMS}
+
+Let $\mathrm{MMS}(n,k)$ denote the statement: every $x\in\mathbb R^n$ with $\sum_jx_j\ge0$ has at least $\binom{n-1}{k-1}$ $k$-subsets with nonnegative sum.
+Let $f(k)$ be the least integer such that $\mathrm{MMS}(n,k)$ holds for all $n\ge f(k)$.
+
+The colouring criterion states that $\mathrm{MMS}(n,k)$ implies $k/n\in\cG$ (\cite[Prop.~1]{FP2A}; it is also the un-scaled form of the coupling in \cite{MS26}).
+To see this, colour $[m]$ uniformly at random with $n$ colours and choose a uniform $k$-set $J$ of colours. Then the indicators $v_i=\mathbf 1[\mathrm{colour}(i)\in J]$ are i.i.d.\ $\Ber(k/n)$. For every colouring, $\mathrm{MMS}(n,k)$ applied to $x_j=y_j-1/n$, where $y_j$ is the weight of colour class $j$, gives $\PP_J[\sum_{j\in J}y_j\ge k/n]\ge\binom{n-1}{k-1}/\binom nk=k/n$.
+
+The following values of $f$ are known:
+\begin{itemize}
+\item $f(3)=11$, due to Chowdhury \cite{Chowdhury}. Marino and Chiaselotti \cite{MarinoChiaselotti} proved $k=3$ for $n\ge12$, and \cite[App.~B]{HS} gives a computer proof of $f(3)\le 11$.
+\item $f(4)=14$, $f(5)=17$, $f(6)=20$ and $f(7)=23$, due to Hartke and Stolee \cite{HS}. Their verification is in exact arithmetic for $k\in\{4,5\}$ and uses the floating-point LP solver CPLEX for $k\in\{6,7\}$ \cite[\S4.2]{HS}.
+\end{itemize}
+
+\begin{theorem}\label{thm:mms}
+$k/n\in\cG$ whenever $3\le k\le 7$ and $n\ge f(k)$.
+\end{theorem}
+
+The values of this form in $(1/6,1/3)$ that are not of the form $1/b$ or $2/b$ (which were already known) are listed in Table~\ref{tab:values}.
+There are $44$ of them; $21$ admit a representation with $k\le5$, and so rest only on exact arguments.
+Together with $1/3,1/4,1/5$ and $2/7,2/9,2/11$, these are all the good parameters in $(1/6,1/3]$ currently known.
+
+\begin{remark}
+In \cite{FP2A} it is observed that the pointwise criterion fails for $(n,k)=(10,3)$: seven loads $1/7$ and three loads $0$ give only $\binom73=35<36$ heavy triples. From this the authors conclude that $3/10$ needs ``genuinely averaged information''.
+However, $3/10=6/20$ and $\mathrm{MMS}(20,6)$ holds \cite{HS}, so $3/10\in\cG$. Likewise $3/11$ is good by Chowdhury's $f(3)=11$, the smallest $n$ for $k=3$.
+\end{remark}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{p{0.16\textwidth}p{0.74\textwidth}}
+\toprule
+exact ($k\le5$) & $5/29$, $4/23$, $3/17$, $5/28$, $5/27$, $3/16$, $4/21$, $5/26$, $5/24$, $4/19$, $3/14$, $5/23$, $5/22$, $3/13$, $4/17$, $5/21$, $5/19$, $4/15$, $3/11$, $5/18$, $5/17$\\
+\midrule
+via $k\in\{6,7\}$ & $7/41$, $6/35$, $7/40$, $7/39$, $7/38$, $7/37$, $6/31$, $7/36$, $7/34$, $6/29$, $7/33$, $7/32$, $7/31$, $7/30$, $6/25$, $7/29$, $7/27$, $6/23$, $7/26$, $7/25$, $7/24$, $3/10$, $7/23$\\
+\bottomrule
+\end{tabular}
+\caption{New good parameters in $(1/6,1/3)$ from Theorem~\ref{thm:mms}, in increasing order within each row. The largest is $7/23\approx0.3043$.}\label{tab:values}
+\end{table}
+
+\section{Exact verification for at most \MMAX{} weights}
+
+\begin{theorem}\label{thm:small}
+Conjecture~\ref{conj:MS} holds for every positive probability vector with at most \MMAX{} entries and every $p\in[0,1/3]$.
+\end{theorem}
+
+\subsection*{Reduction to a finite search}
+\begin{itemize}
+\item If some $w_i\ge p$, then $F_w(p)\ge\PP[v_i=1]=p$. So we may assume every $w_i<p$.
+\item Sort $w_1\ge\dots\ge w_m\ge0$ and pad with zeros to length $m=\MMAX$; zero weights do not change the sum.
+\item Work in the closed polytope $R_0\subset\mathbb R^{m+1}$ in the variables $(w,p)$ given by
+\[
+\sum_i w_i=1,\qquad w_1\ge\dots\ge w_m\ge0,\qquad w_1\le p\le 1/3.
+\]
+\item The family $\mathcal F=\{S:w(S)\ge p\}$ is an up-set. It is also closed under the dominance order: if $|T|\ge|S|$ and the $j$-th smallest element of $T$ is at most that of $S$ for every $j\le|S|$, then $w(T)\ge w(S)$ for every sorted $w$.
+\end{itemize}
+
+\subsection*{The branch-and-bound tree}
+Each node is a polytope $R\subseteq R_0$. A node branches on an undecided set $S$ into the two closed children $R\cap\{w(S)\ge p\}$ (``in'') and $R\cap\{w(S)\le p\}$ (``out''); these cover $R$.
+Let $I$ be the dominance-closure of the in-sets along the path to a node. For any point of the node's region with all $w_i<p$, the true family $\mathcal F$ contains $I$, so $F_w(p)\ge\mu_p(I)$.
+
+Every leaf carries one of three exact rational certificates:
+\begin{itemize}
+\item a Farkas certificate that the region is empty;
+\item a dual certificate that $p\ge1/3$ on the region, so $p=1/3\in\cG$ \cite{AEFT};
+\item dual certificates $a\le p\le b$ on the region, together with an exact proof that the polynomial $g_I(p)=\mu_p(I)-p$ is nonnegative on $[a,b]$.
+\end{itemize}
+
+The dual bounds are verified for arbitrary rational multipliers $y\ge0$ and $\lambda$.
+Write the target as $\sum_jy_jc_j+\lambda\mathbf 1_w+\rho$, where the $c_j$ are the constraint vectors and $\rho$ is a residual. The residual is absorbed through the box $0\le(w,p)\le1$, which is implied by the constraints.
+Nonnegativity of $g_I$ on $[a,b]$ is checked by Sturm root counting together with an endpoint and midpoint test.
+
+\subsection*{Computation and checking}
+Floating-point LPs (HiGHS \cite{HiGHS}) only guide the search. All certificates are rational and are re-verified by a separate checker, which shares no code with the generator. The checker has its own prefix-count dominance test, its own bound arithmetic in exact rationals, and uses exact real-root counting in SymPy.
+Table~\ref{tab:cert} lists the certificate sizes.
+
+As a sanity check, raising the upper limit on $p$ to $0.4$ makes the same search find the known counterexample $w=(\frac13,\frac13,\frac13)$ on $(1/3,0.4]$. Tampered certificates are rejected.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & branch nodes & polynomial leaves & $p=1/3$ leaves & empty leaves & checker time\\
+\midrule
+\CERTROWS
+\bottomrule
+\end{tabular}
+\caption{Certificate sizes (branching order: by size, then reverse index sum).}\label{tab:cert}
+\end{table}
+
+For $m\le7$ the result is also claimed, in a stronger quantitative form, by Barritz \cite{Barritz}.
+An earlier exhaustive enumeration of down-sets on at most five coordinates is reported in \cite{FP2A}.
+
+\section{Why intervals are hard}
+
+\begin{remark}[No uniform slack]\label{rem:noslack}
+By the pivot-plus-dust example of \cite{FP2A}, for every fixed $p\in(0,1/3]$,
+\[
+\inf\{F_w(p)-p:\ \text{all } w_i<p\}=0.
+\]
+The example takes one weight $a=p-\varepsilon$ together with $N\to\infty$ equal weights $(1-a)/N$.
+Consequently, knowing $\alpha(p_0)=p_0$ at a single point leaves no margin to absorb a change of parameter. A perturbative or continuity argument, or a finite computation with an error term, cannot produce an interval of good parameters.
+
+By Corollary~\ref{cor:dense}, producing a dense set of good parameters in $(1/6,1/3]$ is equivalent to the whole conjecture.
+Through the colouring criterion this would require MMS-type information for unboundedly many $k$ at ratios $n/k\in[3,6)$. Only $n\ge 10^{46}k$ is presently known \cite{Pokrovskiy}, with a quadratic bound in \cite{AHS}.
+\end{remark}
+
+For bounded support the picture is different. If $m$ is fixed, the pivot-plus-dust family is unavailable and a positive surplus appears: $3/256$ for $4\le m\le 7$ by \cite{Barritz}. Our certificates prove only the non-strict inequality.
+
+\section{Formalisation}
+
+The file \texttt{Formal/MilojevicSudakov/Product.lean} in the repository below defines $\mu_{U,p}$ as the finite sum above and proves the following:
+\begin{itemize}
+\item the thinning identity \eqref{eq:thin};
+\item monotonicity of $\mu_{U,p}$ in $p$ for monotone $f$;
+\item Theorem~\ref{thm:super}(1) (\texttt{holdsWith\_mul});
+\item multiplicative closure of $\cG$ (\texttt{holds\_mul});
+\item $1/2\in\cG$ (\texttt{holds\_half});
+\item closure under left limits (\texttt{holds\_of\_approx});
+\item the reduction to $(1/6,1/3]$ (\texttt{holds\_of\_sixth\_third});
+\item Corollary~\ref{cor:ratio} (\texttt{ratio\_of\_sixth\_third});
+\item the density criterion (\texttt{holds\_of\_dense}).
+\end{itemize}
+The proofs use no \texttt{sorry} and no \texttt{native\_decide}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Theorems~\ref{thm:mms} and~\ref{thm:small} are not formalised.
+
+\section*{Data availability}
+Certificates, generator, checker, exploration scripts and Lean sources are available at
+\url{https://github.com/BhavJain07/open-problems-results}.
+
+\section*{Use of AI assistance}
+This work was carried out with substantial assistance from an AI system (Claude, Anthropic). The system performed the following tasks:
+\begin{itemize}
+\item the literature and prior-work search;
+\item the computations and the writing of the certificate generator and checker;
+\item drafting the Lean proofs;
+\item drafting this manuscript.
+\end{itemize}
+A separate AI-run adversarial audit re-derived the mathematics and independently re-proved Theorem~\ref{thm:small} for $m\le7$.
+All certificates are machine-checkable, and the structural results are checked in Lean.
+The author takes responsibility for the content. Errors should be reported via the repository.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

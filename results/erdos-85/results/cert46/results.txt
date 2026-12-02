@@ -1,0 +1,4 @@
+n46v2s kissat_exit=20 solve=216s proof=279552KB proof_sha256=d3458ebb1e6844985a6b19d7d5a5703fa9531bef19dd16dba2cd840edb44d861 check=369s s VERIFIED
+c 71803 of 815586 clauses in core                            
+c 1690279 of 3104637 lemmas in core using 97996123 resolution steps
+c verification time: 369.182 seconds

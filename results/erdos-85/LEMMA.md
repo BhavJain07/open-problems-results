@@ -67,8 +67,136 @@ Let G be C4-free on 46 vertices with δ ≥ 7. Write t_v for the number of edges
 **(b) t_v ≥ 2 for every v.** For d = 7 the count gives 42 − 2t_v ≤ 38.
 
 **(c) The case t_v = 2 is rigid.** The count is then tight: v = 0, N(0) = {1..7} with matching 1–2, 3–4, and the blocks A_i (sizes 5,5,5,5,6,6,6) partition the other 38 vertices. This is `results/n46_t2.cnf`, built by `gen.py 46 7 --s1 --extra results/extra46_t2.txt`.
-It is **UNSAT**, with a 3.3 MB DRAT proof that drat-trim VERIFIED in 2.2 s. Since any vertex with t_v = 2 can be relabelled as vertex 0, no vertex has t_v = 2.
+It is **UNSAT**. The certified run (`results/cert46/results_t2.txt`) produced a 4.1 MB (4,096 KB) DRAT proof, `s VERIFIED` by drat-trim; an earlier, unrecorded kissat run gave a 3.3 MB proof (verified in 2.2 s). Since any vertex with t_v = 2 can be relabelled as vertex 0, no vertex has t_v = 2. This case also has a short hand proof, which makes the certificate redundant (see Lemma 2c below).
 
 **(d) Consequence: every vertex has t_v = 3.** Each vertex then lies in exactly 3 triangles and has exactly one edge that is in no triangle. Triangles are edge-disjoint, since two triangles sharing an edge would form a C4. So G is the edge-disjoint union of 46 triangles, which form a (46_3) configuration, plus a perfect matching. The triangle part is the collinearity graph of a (46_3) configuration whose Levi graph has girth ≥ 10. Every vertex has exactly 2 vertices at distance 3.
 
 The t = 3 case is encoded as `results/n46_t3tri.cnf` (`--trimin 3`, structure from `results/extra46_t3.txt`). It did not finish in 90 minutes.
+
+---------------------------------------------------------------------------------------------
+## Round 2: complete hand argument for n = 46 (what the SAT certificates must be combined with)
+
+Notation. G is a graph on 46 vertices that is C4-free (any two distinct vertices have at most one common neighbour) and has δ(G) ≥ 7.
+For a vertex v, t_v = e(G[N(v)]) is the number of edges inside N(v).
+
+**Fact 0.** For every v:
+- (i) N(v) induces a matching, i.e. every vertex of N(v) has at most one neighbour in N(v).
+- (ii) Every vertex outside N[v] has at most one neighbour in N(v).
+- (iii) t_v equals the number of triangles containing v.
+- (iv) No edge lies in two triangles.
+
+Each claim follows because the alternative gives two vertices with two common neighbours:
+- (i) if y has neighbours z, z' in N(v), then v and y share z and z';
+- (ii) if w ∉ N[v] has neighbours y, y' in N(v), then v and w share y and y';
+- (iv) if ab lies in triangles abc and abd, then c and d share a and b.
+
+**Lemma 2a (7-regular).** Let d = deg v ≥ 7.
+Each u ∈ N(v) has at least deg u − 1 − [u matched in N(v)] ≥ 6 − [u matched] neighbours outside N[v]. By (ii) these sets are pairwise disjoint, and they lie in the 45 − d vertices outside N[v].
+The number of matched vertices of N(v) is 2t_v ≤ d. Hence 6d − 2t_v ≤ 45 − d, so 7d − 45 ≤ 2t_v ≤ d, i.e. d ≤ 7.5.
+So d = 7 and G is 7-regular.
+
+**Lemma 2b (t_v ≥ 2).** With d = 7 the same count reads 42 − 2t_v ≤ 38, so t_v ≥ 2. Also t_v ≤ 3 by (i).
+
+**Lemma 2c (structure when t_v = 2).** Every inequality in the count is now an equality:
+- every u ∈ N(v) has exactly 6 − [u matched] neighbours outside N[v];
+- these sets partition V \ N[v] (38 vertices).
+
+Relabel so that v = 0, N(0) = {1,…,7}, the matched pairs are 1–2 and 3–4, and A_u = N(u) \ N[0] are the consecutive blocks 8–12, 13–17, 18–22, 23–27 (size 5) and 28–33, 34–39, 40–45 (size 6).
+This fixes every adjacency involving 0,…,7, which is exactly the fixed part of `results/n46_t2.cnf` (`gen.py 46 7 --s1 --extra results/extra46_t2.txt`). That CNF also contains every C4 clause, deg ≥ 7 for all vertices and deg ≤ 7 for vertices 1..45.
+**It is UNSAT (DRAT, drat-trim verified; 4.1 MB proof, `results/cert46/results_t2.txt`).** Hence no vertex has t_v = 2.
+
+**Hand proof of Lemma 2c (no SAT needed; audit2/AUDIT.md §1).** Keep the labelling above, and take any w ∈ A_1 (recall 1 is matched with 2 in N(0)). We list where w's neighbours can be:
+- In N[0] = {0,…,7}: only 1. Indeed w ∉ N[0], so w is not adjacent to 0, and by Fact 0(ii) w has at most one neighbour in N(0); since w ∈ A_1 ⊆ N(1), that neighbour is 1.
+- Outside N[0]: since the count is tight, V \ N[0] = A_1 ∪ … ∪ A_7 (there is no leftover set D).
+  - In A_1: at most one neighbour, since two neighbours y, y' ∈ A_1 of w would be two common neighbours of w and 1.
+  - In A_2: none. If y ∈ A_2 and w ~ y, then w–1–2–y–w is a C4 (the four vertices are distinct: w, y lie outside N[0]).
+  - In A_j, j = 3,…,7: at most one each, since two would be two common neighbours of w and j.
+
+So deg w ≤ 1 + 1 + 0 + 5 = 7, with equality only if w has a neighbour inside A_1. Since deg w ≥ 7, every vertex of A_1 has exactly one neighbour in A_1, i.e. G[A_1] is a perfect matching. But |A_1| = 5 is odd. Contradiction. (Only δ ≥ 7, C4-freeness and the tight count are used.) This agrees with the SAT core: the drat-trim core of `n46_t2.cnf` uses no C4 clause on four H-vertices, and the instance stays UNSAT when all such clauses are dropped.
+
+**Lemma 2d (structure when every t_v = 3).** Fix any v. N(v) = {three matched pairs} ∪ {one vertex v*}.
+- The edge vv* is in no triangle, because v* has no neighbour in N(v) (it is the unmatched vertex).
+- Every other edge at v is in a triangle.
+
+So every vertex has exactly one non-triangle edge, and the non-triangle edges form a perfect matching M.
+
+The count from Lemma 2a now gives 36 = 6·5 + 6 neighbours outside N[v], against 38 outside vertices. So exactly 2 vertices (call them D) have no neighbour in N(v).
+
+Relabel: v = 0, N(0) = {1,…,7}, triangles 0-1-2, 0-3-4, 0-5-6, and 7 = v*.
+- For u ∈ {1..6}, A_u = N(u) \ {0, partner(u)} has 5 vertices. For u = 7, A_7 = N(7) \ {0} has 6.
+- These sets are disjoint by (ii) and lie outside N[0]. Label them A_1 = 8..12, …, A_6 = 33..37, A_7 = 38..43, and D = {44, 45}.
+
+Inside each block:
+- **u ≤ 6.** t_u = 3. One triangle is 0-u-partner(u). Neither 0 nor partner(u) has a neighbour in A_u:
+  - 0 has no neighbours outside N(0) other than itself;
+  - partner(u) shares 0 with u, so a neighbour of partner(u) in A_u would be a second common neighbour of u and partner(u).
+
+  Hence A_u spans exactly 2 edges, forming a matching. Relabel inside A_u so these are (A[0],A[1]) and (A[2],A[3]). Then A[4] is the unmatched neighbour of u, i.e. M(u) = A[4].
+- **u = 7.** N(7) = {0} ∪ A_7, and 0 has no neighbour in A_7. So t_7 = 3 means A_7 spans a perfect matching; relabel to (0,1),(2,3),(4,5). Also M(7) = 0.
+
+These are exactly the fixed facts of `scripts/gen46.py`. That CNF also contains:
+- all C4 clauses;
+- every degree exactly 7;
+- variables m(a,b) for M, with: m → edge; exactly one m per vertex; m-edges have no common neighbour; every edge that is not an m-edge lies in a triangle.
+
+Every one of these holds in G by the above.
+
+**Symmetry breaking (gen46 --sym).** Let Γ be the group generated by:
+- permutations of the three pairs {A_1,A_2}, {A_3,A_4}, {A_5,A_6}, and swaps inside a pair (moving u's with blocks and keeping 0, 7, A_7 fixed);
+- the swap of 44 and 45;
+- permutations inside A_u that preserve its fixed matching and fix A[4];
+- permutations of A_7 preserving its matching.
+
+Every g ∈ Γ maps the fixed part to itself and maps every constraint family to itself. Hence g maps solutions to solutions.
+Fix a variable order and let G* be the lexicographically smallest relabelled graph in the Γ-orbit of a solution. Then G* ≤lex g⁻¹·G* for every g ∈ Γ, and so in particular on any prefix of the order. The CNF imposes exactly these constraints for 110 elements g (all non-identity elements of the 96-element pair/swap group, plus 15 matching automorphisms inside blocks: 2 for each A_u, u = 1..6, and 3 for A_7; 95 + 15 = 110). They are therefore satisfied by G*. (Alternative argument, from audit2/AUDIT.md §3, which needs no group-theoretic minimum: each listed g maps solutions to solutions; starting from any solution, while some listed g has x∘g <lex x on the prefix, replace the solution by its relabelling by g. The prefix vector strictly decreases, so this stops, at a solution satisfying all 110 constraints.)
+
+The implementation was tested on the satisfiable Γ-invariant relaxation (`--weaken`, which drops the C4 clauses on vertices of H = 8..45). Random solutions were descended to local lex-minima using the listed elements. Every step stayed a solution of the relaxed base CNF, and every end point satisfied the relaxed symmetry-broken CNF (17/17, 156 descent steps; `scripts/test46_sym.py`).
+
+**Theorem (n = 46).** `results/n46v2s.cnf` is UNSAT (DRAT, drat-trim verified; hashes in `results/cert46/`).
+Combined with 2a–2d: no C4-free graph on 46 vertices has minimum degree ≥ 7.
+Hence **f(46) = 7**, and equivalently **R(C4, K_{1,39}) = 46** (the lower bound 46 is known).
+
+---------------------------------------------------------------------------------------------
+## Round 2: complete argument for n = 49
+
+Let G be C4-free on 49 vertices with δ(G) ≥ 7. Fact 0 (above) applies.
+
+**Lemma 1 (proved above).** Δ(G) = 8, and some vertex has degree 8. For any vertex v of degree 8:
+- N(v) is a perfect matching;
+- each u ∈ N(v) has degree exactly 7;
+- the sets A_u = N(u) \ N[v] (size 5) partition the 40 vertices outside N[v].
+
+Let s = number of degree-8 vertices; s is odd because 49·7 + s is even. The degree-8 vertices are pairwise non-adjacent, since neighbours of a degree-8 vertex have degree 7.
+
+**Consequences used for every v of degree 8.** Label v = 0, N(0) = 1..8 with matching 1-2, 3-4, 5-6, 7-8, and blocks A_b = {9+5b,…,13+5b} = A_{u_{b+1}}. Then:
+- (C1) no edge joins partner blocks A_b, A_{b^1}: if x ∈ A_b, y ∈ A_{b^1} and x ~ y, then u_{b+1}-x-y-u_{b^1+1} closes a C4 with the edge u_{b+1}u_{b^1+1};
+- (C2) a vertex outside A_c has at most one neighbour in A_c, since two would share u_{c+1};
+- (C3) A_b spans a matching, with m_b ≤ 2 edges;
+- (C4) a vertex w ∈ A_b is adjacent among {0..8} only to u_{b+1}.
+
+So w has at most 1 neighbour in each of its 7 *slots* (its own block and the 6 non-partner blocks), and no other neighbours. Since deg w ≥ 7 means at least 6 neighbours in the slots, **at most one slot is empty**.
+
+**Case s ≥ 3** (round 1, certified). A second degree-8 vertex w lies outside N[0] (non-adjacent to 0), so w is in some block. Relabel so that:
+- w's block is A_0 (block-pair moves);
+- w = A_0[0], with its mate A_0[1] (w is matched inside its block, because all 7 slots of w are full);
+- A_0's matching is (0,1)[,(2,3)];
+- S3, S4, S5 of the round-1 symmetry breaking hold.
+
+The resulting CNF `results/r49_s3.cnf` was split into 26 cubes. The cube coverage proof and all 26 cube refutations were DRAT-verified (`results/cert/`).
+
+**Case s = 1.** Every vertex other than 0 has degree exactly 7. Let m = (m_0..m_7) be the block matching sizes.
+- The block-pair group P (order 384) acts on m. Choose a relabelling in P so that m is the lexicographically largest vector in its P-orbit; there are 126 such representatives (`results/mvec_reps.txt`).
+- Relabel inside each block so that its internal edges are (A[0],A[1]) when m_b ≥ 1 and (A[2],A[3]) when m_b = 2.
+- The CNF `gen49.py --mvec m --sym` contains: all C4 clauses on 49 vertices; degree exactly 7 for vertices 1..48; the fixed rows of 0..8; the fixed block internals; the slot clauses ("at most one empty slot"); and lex-leader constraints x ≤lex g⁻¹x on a 400-variable prefix.
+- The g used are: every non-identity element of P that fixes m, and every non-identity permutation inside a block that preserves that block's canonical matching (all of them for m_b = 1, 2; the 10 transpositions for m_b = 0).
+- All of these g preserve every fixed fact and constraint family. So the lexicographic minimum of the orbit of any solution, under the group they generate, satisfies the CNF.
+
+Tested on satisfiable invariant relaxations (`--weaken`) with `scripts/test46_sym.py` (n=49 mode): 9/9 and 13/13 random solutions descended correctly, for m = 22222222 and 21102021.
+
+**Certification of each case.**
+- Either kissat refutes the case directly with a DRAT proof checked by drat-trim (DIRECT),
+- or a lookahead decision tree (`scripts/lacube.py`) splits it into leaves (CNC). Then:
+  - CNF ∧ ¬(all leaves) is refuted with a checked DRAT proof (coverage);
+  - every leaf (CNF + leaf units) is refuted with a checked DRAT proof.
+
+All verdicts, CNF sha256 and proof sha256 are in `results/cert49/summary.txt` and `results/cert49/<m>/`.

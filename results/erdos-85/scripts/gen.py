@@ -36,6 +36,8 @@ ap.add_argument('--s2min', action='store_true', help='symbreak: S2 picks A_1 wit
 ap.add_argument('--allm', type=int, default=None, help='CASE: every block has exactly this many internal edges')
 ap.add_argument('--cn', action='store_true', help='CORE (s=1, H 6-regular): implied counting: each H vertex shares an H-neighbour with exactly 30 vertices of other blocks')
 ap.add_argument('--trimin', type=int, default=0, help='every vertex lies in at least this many triangles (used for n=46 after the t=2 case is refuted)')
+ap.add_argument('--emin', type=int, default=0, help='CASE (core split by max missing-slot multiplicity): every pair of non-partner blocks spans >= emin edges')
+ap.add_argument('--aut', default=None, help='WITNESS SEARCH ONLY: p:f  impose the automorphism with f fixed points 0..f-1 and (n-f)/p cycles of length p')
 ap.add_argument('--relax', type=int, default=0, help='TEST ONLY (rigid): vertices > k+1 need degree >= k-relax')
 ap.add_argument('--extra', default=None, help='TEST ONLY: file of extra clauses (DIMACS lines, adjacency vars only)')
 ap.add_argument('-o', default='-')
@@ -233,6 +235,24 @@ if a.trimin:
     for w in range(n):
         lits = [tri3(w, y, z) for y, z in itertools.combinations([u for u in range(n) if u != w], 2)]
         clauses.extend(CardEnc.atleast(lits=lits, bound=a.trimin, vpool=pool, encoding=EncType.seqcounter).clauses)
+
+if a.mode == 'rigid' and a.emin:
+    for bi, Bi in enumerate(blocks):
+        for bj in range(bi + 1, len(blocks)):
+            if bj == (bi ^ 1): continue
+            E = [x(p, q) for p in Bi for q in blocks[bj]]
+            clauses.extend(CardEnc.atleast(lits=E, bound=a.emin, vpool=pool, encoding=EncType.seqcounter).clauses)
+
+if a.aut:
+    pp, ff = map(int, a.aut.split(':')); assert (n - ff) % pp == 0
+    sig = list(range(n))
+    for c in range((n - ff) // pp):
+        base_ = ff + c * pp
+        for t in range(pp): sig[base_ + t] = base_ + (t + 1) % pp
+    for i in range(n):
+        for j in range(i + 1, n):
+            u_, w_ = x(i, j), x(sig[i], sig[j])
+            if u_ != w_: clauses.extend([[-u_, w_], [u_, -w_]])
 
 if a.mode == 'free' and a.lex0:
     for j in range(1, k + 1): fix(0, j, True)

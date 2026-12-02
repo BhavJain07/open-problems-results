@@ -1,0 +1,1 @@
+results/erdos-580/src/certify_s.sh: line 29: 10935 Terminated: 15          ( { /usr/bin/time -p $T/cadical/build/cadical -q --lrat=true --binary=true <(mkcnf) $F/l1; } > $F/s1 2>&1 )

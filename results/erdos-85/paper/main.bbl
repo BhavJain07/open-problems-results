@@ -1,0 +1,55 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{CaDiCaL2}
+Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
+  Florian Pollitt, \emph{{CaDiCaL} 2.0}, Computer Aided Verification ({CAV}
+  2024), Lecture Notes in Comput. Sci., Springer, 2024,
+  \doi{10.1007/978-3-031-65627-9_7}, pp.~133--152.
+
+\bibitem{Kissat20}
+Armin Biere, Katalin Fazekas, Mathias Fleury, and Maximillian Heisinger,
+  \emph{{CaDiCaL}, {K}issat, {P}aracooba, {P}lingeling and {T}reengeling
+  entering the {SAT} {C}ompetition 2020}, Proc. of {SAT} {C}ompetition 2020 --
+  Solver and Benchmark Descriptions, Department of Computer Science Report
+  Series B, vol. B-2020-1, University of Helsinki, 2020, pp.~51--53.
+
+\bibitem{EP85}
+Thomas~F. Bloom, \emph{Erd{\H{o}}s {P}roblem \#85},
+  \url{https://www.erdosproblems.com/85}, Including the forum thread; accessed
+  2026-12-02.
+
+\bibitem{Boza24}
+Luis Boza, \emph{Exact values and bounds for {R}amsey numbers of ${C}_4$ versus
+  a star graph}, arXiv:2409.12770v2 [math.CO], 2026, Version~2, June 2026;
+  version~1 September 2024.
+
+\bibitem{CGLR96}
+James~M. Crawford, Matthew~L. Ginsberg, Eugene~M. Luks, and Amitabha Roy,
+  \emph{Symmetry-breaking predicates for search problems}, Proc. 5th Int. Conf.
+  on Principles of Knowledge Representation and Reasoning ({KR}'96), Morgan
+  Kaufmann, 1996, pp.~148--159.
+
+\bibitem{Parsons75}
+T.~D. Parsons, \emph{Ramsey graphs and block designs. {I}}, Trans. Amer. Math.
+  Soc. \textbf{209} (1975), 33--44, \doi{10.1090/S0002-9947-1975-0396317-X}.
+
+\bibitem{Radz}
+Stanis{\l}aw~P. Radziszowski, \emph{Small {R}amsey numbers}, Electron. J.
+  Combin., Dynamic Survey DS1.18, 2026, Revision of April 24, 2026,
+  \doi{10.37236/21}.
+
+\bibitem{DRATtrim}
+Nathan Wetzler, Marijn J.~H. Heule, and Warren~A. Hunt, Jr., \emph{{DRAT-trim}:
+  efficient checking and trimming using expressive clausal proofs}, Theory and
+  Applications of Satisfiability Testing ({SAT} 2014), Lecture Notes in Comput.
+  Sci., vol. 8561, Springer, 2014, \doi{10.1007/978-3-319-09284-3_31},
+  pp.~422--429.
+
+\end{thebibliography}

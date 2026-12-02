@@ -213,6 +213,76 @@ theorem holds_half : Holds (1 / 2) := by
   have hpos2 : (0 : ℝ) < (1 / 2) ^ U.card := by positivity
   nlinarith
 
+
+/-! ### Quantitative form: supermultiplicativity of the worst-case probability -/
+
+/-- `HoldsWith p c`: for every finite positive weight vector summing to one,
+`P_p[∑ wᵢ vᵢ ≥ p] ≥ c`.  Thus `α(p) ≥ c`, and `Holds p` is `HoldsWith p p`. -/
+def HoldsWith (p c : ℝ) : Prop :=
+  ∀ (U : Finset ℕ) (w : ℕ → ℝ), (∀ i ∈ U, 0 < w i) → ∑ i ∈ U, w i = 1 → c ≤ bmeas U p (ind w p)
+
+lemma holds_iff_holdsWith (p : ℝ) : Holds p ↔ HoldsWith p p := Iff.rfl
+
+/-- **Supermultiplicativity.** `α(q r) ≥ α(q) α(r)`. -/
+theorem holdsWith_mul {q r a b : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hrpos : 0 < r) (hr1 : r ≤ 1)
+    (ha : 0 ≤ a) (hq : HoldsWith q a) (hr : HoldsWith r b) : HoldsWith (q * r) (a * b) := by
+  intro U w hpos hsum
+  rw [bmeas_thin]
+  have key : ∀ T ⊆ U, a * ind w r T ≤ bmeas T q (ind w (q * r)) := by
+    intro T hTU
+    unfold ind
+    split_ifs with hT
+    · set W := ∑ i ∈ T, w i with hW
+      have hWpos : 0 < W := lt_of_lt_of_le hrpos hT
+      have h1 := hq T (fun i => w i / W) (fun i hi => div_pos (hpos i (hTU hi)) hWpos)
+        (by rw [← sum_div, div_self hWpos.ne'])
+      rw [mul_one]
+      refine h1.trans (bmeas_mono hq0 hq1 ?_)
+      intro S _
+      unfold ind
+      split_ifs with hS hS'
+      · exact le_rfl
+      · exfalso; apply hS'
+        rw [← sum_div, le_div_iff₀ hWpos] at hS
+        nlinarith
+      · exact zero_le_one
+      · exact le_rfl
+    · rw [mul_zero]
+      exact bmeas_nonneg hq0 hq1 (fun S _ => ind_nonneg _ _ S)
+  calc a * b ≤ a * bmeas U r (ind w r) := mul_le_mul_of_nonneg_left (hr U w hpos hsum) ha
+    _ = bmeas U r (fun T => a * ind w r T) := (bmeas_const_mul U r a _).symm
+    _ ≤ bmeas U r (fun T => bmeas T q (ind w (q * r))) := bmeas_mono hrpos.le hr1 key
+
+/-- **Ratio reduction (Theorem 4(c)).** A bound `α(p) ≥ c p` on `(1/6, 1/3]` propagates to
+all of `(0, 1/3]`. -/
+theorem ratio_of_sixth_third {c : ℝ}
+    (h : ∀ p : ℝ, 1 / 6 < p → p ≤ 1 / 3 → HoldsWith p (c * p)) :
+    ∀ p : ℝ, 0 < p → p ≤ 1 / 3 → HoldsWith p (c * p) := by
+  have step : ∀ n : ℕ, ∀ p : ℝ, 1 / (6 * 2 ^ n) < p → p ≤ 1 / 3 → HoldsWith p (c * p) := by
+    intro n
+    induction n with
+    | zero => intro p hp1 hp2; exact h p (by simpa using hp1) hp2
+    | succ n ih =>
+      intro p hp1 hp2
+      by_cases hp : 1 / 6 < p
+      · exact h p hp hp2
+      · have hp0 : 0 < p := lt_of_le_of_lt (by positivity) hp1
+        have h2p : HoldsWith (2 * p) (c * (2 * p)) := ih (2 * p) (by
+            rw [pow_succ] at hp1
+            have : (0 : ℝ) < 6 * 2 ^ n := by positivity
+            rw [div_lt_iff₀ (by positivity)] at hp1
+            rw [div_lt_iff₀ this]; nlinarith) (by linarith)
+        have := holdsWith_mul (by norm_num) (by norm_num) (by linarith) (by linarith)
+          (by norm_num) ((holds_iff_holdsWith _).1 holds_half) h2p
+        rwa [show (1 : ℝ) / 2 * (2 * p) = p by ring,
+          show (1 : ℝ) / 2 * (c * (2 * p)) = c * p by ring] at this
+  intro p hpos hp1
+  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (show 0 < 6 * p by linarith) (show (1 : ℝ) / 2 < 1 by norm_num)
+  refine step n p ?_ hp1
+  rw [div_lt_iff₀ (by positivity)]
+  have : (1 / 2 : ℝ) ^ n * 2 ^ n = 1 := by rw [← mul_pow]; norm_num
+  nlinarith [pow_pos (show (0 : ℝ) < 2 by norm_num) n]
+
 /-- **Left limits.** If good parameters approach `p` from below, `p` is good. -/
 theorem holds_of_approx {p : ℝ} (hp1 : p ≤ 1)
     (h : ∀ ε > 0, ∃ q, p - ε < q ∧ q ≤ p ∧ 0 ≤ q ∧ Holds q) : Holds p := by
@@ -302,3 +372,5 @@ end MilojevicSudakov
 
 #print axioms MilojevicSudakov.holds_of_dense
 #print axioms MilojevicSudakov.holds_mul
+#print axioms MilojevicSudakov.holdsWith_mul
+#print axioms MilojevicSudakov.ratio_of_sixth_third

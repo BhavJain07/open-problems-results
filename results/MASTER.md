@@ -61,3 +61,37 @@ Queue: L5 (Robinson's Ψ conjecture, GAP sweep), L6 (RP⁵ minimum vertices: 24?
 - **Distance-r Vizing (graph follow-up): PARTIAL.** Certified small ranges; packing bound plus monotonicity in Lean; any counterexample needs a large factor. Single implementation, not audited.
 - **Group testing 329: NO PROGRESS** on the open question. Side result: a Lean kernel proof of A(11) ≥ 328 (first machine-checked; about 45 min).
 - **Five sages: NO PROGRESS** (unresolved; heuristics lean NO). Lean statement, checker and the 4-symbol control.
+- **#580 m = 13: stopped as infeasible** (71/1301 trees dual-certified; claim stays n ≤ 25). New streaming certification pipeline plus build provenance. INCIDENT: the first watchdog version paused the user's blocks.py job for about 8 min; now restricted to our own binaries.
+- **Five sages round 2: unsettled.** The cube tree is about 10^13–10^14 CPU-seconds; a 45 CPU-hour portfolio found no answer. Needs a cluster or new maths. Parked.
+- **Fresh-72h sweep: no full answer.** PCHP (2611.38955): no counterexample up to n ≤ 9 (exhaustive) and structured families to n = 24; YES for ≤ 2 cycles; Lean statement plus the n = 3 case. Side checks negative. New racers: incrediblecrab/armchair-mathematics, WSGMReallyAi, tomato414941. (The 'public repo' warning was a false alarm: authenticated code search shows the owner's private repos.)
+- **Milojević–Sudakov ROUND 2 (2026-12-02): still PARTIAL.**
+  - m = 10 is certified: 195,675 nodes, and the patched independent checker accepts it in 24 minutes.
+  - 44 good p in (1/6, 1/3) from the colouring criterion plus the MMS cases for k ≤ 7. 21 of them are exact; 23 rely on Hartke–Stolee's CPLEX runs.
+  - No interval: local arguments are ruled out by the zero-slack example.
+  - Lean: holdsWith_mul and ratio_of_sixth_third. Paper: milojevic-sudakov/paper/main.pdf (6 pp).
+- **Distance-r Vizing ROUND 2 (2026-12-02): PARTIAL.**
+  - The 87 r = 3 pairs are solved by integer programming at zero gap; all have optimum 9.
+  - New "profile method": certifies the inequality for a fixed G against ALL partners H with γ_r(H) ≥ m.
+  - Counterexample needs |factor| ≥ 14 (r = 2) or ≥ 17 (r = 3, 4).
+  - Cycle results.
+  - Lean: distVizing_path (path factor, all n, r) and the averaging bound; standard axioms only, verified.
+  - Paper: covering-vizing-graph/paper/paper.pdf (6 pp).
+  - AUDIT CONFIRMED (audit2/AUDIT.md): independent Python re-implementation agrees on 24 cases; the reduction is valid; 5 ILP pairs re-solved by SAT. Fixed a use-after-free on the inconclusive path and softened the control wording.
+- **Erdős #85 ROUND 2 (2026-12-02): NEW VALUE, AUDIT CONFIRMED (audit2/AUDIT.md; CaDiCaL re-solve, symmetry breaking proved sound, positive controls).**
+  - Claim: f(46) = 7, i.e. R(C4, K_{1,39}) = 46. It was 46 or 47 in DS1.18 and Boza v2.
+  - Proof: hand lemmas, then two SAT cases with DRAT checked by drat-trim; the 3-triangle case relies on symmetry breaking.
+  - f(49): 52 of 126 sub-cases certified UNSAT (about 50–100 CPU-hours left).
+  - f(51) and f(53): no witness found.
+- **Kourovka 20.51 ROUND 2 (2026-12-02): PARTIAL.**
+  - Verified to 3.2·10^11 with two independent programs, byte-identical in all 31 chunks.
+  - Density ≥ 0.9434.
+  - The prime-n version (H1) holds to 10^10.
+  - Buckley–MacHale Problem 7, read literally, is false (n = 21; every n ≡ 21 mod 30). Hand-checked; in Lean.
+  - Paper: kourovka-20.51/paper/main.pdf.
+- **2-planar χ ROUND 2 (2026-12-02): PARTIAL.**
+  - Theorem B: f ≤ 32 done; f = 34 needs about 10^6 CPU-s.
+  - New edge lemma: at most 5n−11 edges for n ≤ 19 (pentangulation dual argument; hand-checked).
+  - New Theorem A′: no 2-planar graph with α ≤ 2 on n ≥ 15.
+  - n = 15: the a = 2 case is done; a = 1 and the connected-complement case are open.
+  - Paper: two-planar-chi/paper/paper.pdf (7 pp).
+  - Full re-check of the 174 learned obstructions with the second enumerator is running.

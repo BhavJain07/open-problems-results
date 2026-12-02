@@ -1,0 +1,70 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{FP2}
+Mohammed Abouzaid, Nikhil Srivastava, Rachel Ward, and Lauren Williams,
+  \emph{First proof second batch}, arXiv:2606.18119, 2026.
+
+\bibitem{AEFT}
+Noga Alon, Yuval Emek, Michal Feldman, and Moshe Tennenholtz, \emph{Adversarial
+  leakage in games}, SIAM J. Discrete Math. \textbf{27} (2013), 363--385.
+
+\bibitem{AHS}
+Noga Alon, Hao Huang, and Benny Sudakov, \emph{Nonnegative $k$-sums, fractional
+  covers, and probability of small deviations}, J. Combin. Theory Ser. B
+  \textbf{102} (2012), 784--796.
+
+\bibitem{Barritz}
+Robert Barritz, \emph{A sharp surplus bound for weighted {B}ernoulli sums with
+  at most seven terms}, Zenodo preprint,
+  \url{https://doi.org/10.5281/zenodo.23779015}, 2026.
+
+\bibitem{Chowdhury}
+A.~N. Chowdhury, \emph{Shadows and intersections}, Ph.D. thesis, University of
+  California, San Diego, 2012.
+
+\bibitem{FP2A}
+{First Proof, System A (IMProofBench / ProofCouncil)}, \emph{Submission {A} to
+  {P}roblem 3 of the {F}irst {P}roof second batch},
+  \url{https://github.com/1stproof/batch-2/tree/main/batch-2-AI-solutions/problem-03},
+  2026.
+
+\bibitem{HS}
+Stephen~G. Hartke and Derrick Stolee, \emph{A linear programming approach to
+  the {M}anickam--{M}ikl\'os--{S}inghi conjecture}, European J. Combin.
+  \textbf{36} (2014), 53--70.
+
+\bibitem{HiGHS}
+Q.~Huangfu and J.~A.~J. Hall, \emph{Parallelizing the dual revised simplex
+  method}, Math. Program. Comput. \textbf{10} (2018), 119--142.
+
+\bibitem{MarinoChiaselotti}
+G.~Marino and G.~Chiaselotti, \emph{A method to count the positive 3-subsets in
+  a set of real numbers with non-negative sum}, European J. Combin. \textbf{23}
+  (2002), 619--629.
+
+\bibitem{MS26}
+Aleksa Milojevi\'c and Benny Sudakov, \emph{On the probability a weighted
+  {B}ernoulli sum exceeds its mean}, arXiv:2606.30287, 2026.
+
+\bibitem{Pokrovskiy}
+Alexey Pokrovskiy, \emph{A linear bound on the {M}anickam--{M}ikl\'os--{S}inghi
+  conjecture}, J. Combin. Theory Ser. A \textbf{133} (2015), 280--306.
+
+\bibitem{ProofCouncil}
+Johannes Schmitt, Tim Gehrunger, Jasper Dekoninck, Gergely B\'erczi, Uri
+  Kreitner, Liam Price, and David Holmes, \emph{{ProofCouncil}: An {LLM} agent
+  for solving open mathematical problems}, arXiv:2607.09474, 2026.
+
+\bibitem{mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020), 2020, pp.~367--381.
+
+\end{thebibliography}

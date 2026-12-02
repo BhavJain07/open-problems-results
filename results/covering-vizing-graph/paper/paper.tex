@@ -1,0 +1,332 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\gr}{\gamma_r}
+\newcommand{\cart}{\mathbin{\square}}
+\newcommand{\DV}{\mathrm{DV}}
+
+\begin{document}
+
+\title[Distance-$r$ Vizing inequalities]{Distance-$r$ domination of Cartesian products:\\ a Vizing-type inequality for graph metrics}
+\author{Bhav Jain}
+\date{December 2026}
+
+\begin{abstract}
+Cieliebak and Cieliebak conjectured that for all metric spaces $X,Y$ and $r>0$ the covering number of
+$X\times Y$ with the sum metric is at least the product of the covering numbers; for graph metrics
+and $r=1$ this is Vizing's conjecture. The general conjecture was quickly disproved with subsets of
+circles. We study the case of graph metrics with integer radius $r\ge 2$, i.e.\ the inequality
+$\gr(G\cart H)\ge \gr(G)\gr(H)$ for the distance-$r$ domination number of the Cartesian product of
+connected graphs. We prove a fibre bound and a packing bound, which give the inequality whenever one
+factor is a path (formalised in Lean~4) or a tree. We reduce the search for counterexamples to pairs
+of edge-maximal graphs, and introduce a \emph{profile method} that certifies the inequality for a
+fixed graph $G$ against \emph{all} graphs $H$ with $\gr(H)=2$ (or $\gr(H)=3$), of any size. Combining
+these with exhaustive enumeration and exact integer programming, we verify the inequality for all
+pairs of connected graphs with at most $13$ vertices for $r=2$ and at most $16$ vertices for $r=3,4$,
+together with several families in which one factor is arbitrary. No counterexample is known.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite connected graph $G$ and an integer $r\ge1$, a set $D\subseteq V(G)$ is
+\emph{distance-$r$ dominating} if every vertex is at distance at most $r$ from $D$; the least size of
+such a set is the distance-$r$ domination number $\gr(G)$. Equivalently, $\gr(G)$ is the covering
+number of the metric space $(V(G),d_G)$ by closed $r$-balls centred at points of the space. The
+Cartesian product $G\cart H$ has distance $d_{G\cart H}((g,h),(g',h'))=d_G(g,g')+d_H(h,h')$.
+
+Vizing's conjecture~\cite{Vizing68} asserts $\gamma(G\cart H)\ge\gamma(G)\gamma(H)$ for the ordinary
+domination number $\gamma=\gamma_1$; it is open, with the best general bound
+$\gamma(G\cart H)\ge\frac12\gamma(G)\gamma(H)$ due to Clark and Suen~\cite{ClarkSuen}, and it is known
+for instance when one factor has domination number $2$~\cite{BG79}; see the survey~\cite{BresarSurvey}.
+Cieliebak and Cieliebak~\cite{CC26} proposed the far-reaching generalisation
+\begin{equation}\label{eq:CC}
+\operatorname{cov}(X\times Y,d_X+d_Y,r)\ \ge\ \operatorname{cov}(X,r)\operatorname{cov}(Y,r)
+\end{equation}
+for all metric spaces and all $r>0$, proved it when one factor is a subset of a metric tree, and
+proved infinitesimal versions on manifolds. Within days, the repository~\cite{lavidal} disproved
+\eqref{eq:CC} with a $4$-point subset of $\mathbb R/12\mathbb Z$ and a $7$-point subset of
+$\mathbb R/23\mathbb Z$ at $r=5$ (covering numbers $2$, $3$ and $5<6$), with a Lean proof, and also
+proved in general that $\operatorname{cov}(X),\operatorname{cov}(Y)\ge2$ implies
+$\operatorname{cov}(X\times Y)\ge4$.
+
+The counterexample uses \emph{subsets} of circles; in a graph every vertex must be covered and the
+metric is geodesic. This leaves the following natural question, whose case $r=1$ is Vizing's
+conjecture.
+
+\begin{question}[$\DV_r$]\label{q:DV}
+Is $\gr(G\cart H)\ge\gr(G)\gr(H)$ for all finite connected graphs $G,H$?
+\end{question}
+
+We found no prior work on Question~\ref{q:DV} for $r\ge2$. Our results:
+\begin{enumerate}
+\item a fibre bound and the packing bound $\gr(G\cart H)\ge\rho_{2r}(G)\gr(H)$
+  (Section~\ref{sec:bounds}), giving $\DV_r$ whenever one factor is a path or a tree; the bounds and
+  the path case are formalised in Lean~4 with Mathlib;
+\item a reduction of counterexample search to edge-maximal graphs (Lemma~\ref{lem:mono});
+\item the \emph{profile method} (Theorem~\ref{thm:profile}), which reduces the statement
+  ``$\gr(G\cart H)\ge m\,\gr(G)$ for every connected $H$ with $\gr(H)\ge m$'' for a fixed $G$ to a
+  finite computation independent of $H$;
+\item computer-assisted verification (Section~\ref{sec:comp}): $\DV_2$ for all pairs with at most
+  $13$ vertices each, $\DV_3$ and $\DV_4$ for all pairs with at most $16$ vertices each, plus
+  families with one arbitrary factor (Theorem~\ref{thm:main}).
+\end{enumerate}
+
+\section{Fibre and packing bounds}\label{sec:bounds}
+
+Throughout, $G$ and $H$ are finite connected graphs and $r\ge1$. For $P\subseteq V(G)$ we say $P$
+is a \emph{$2r$-packing} if distinct vertices of $P$ are at distance $>2r$; $\rho_{2r}(G)$ denotes
+the maximum size of a $2r$-packing. Clearly $\rho_{2r}(G)\le\gr(G)$.
+
+\begin{lemma}[fibre bound]\label{lem:fibre}
+Let $D$ be a distance-$r$ dominating set of $G\cart H$ and $g\in V(G)$. Then
+$|\{(x,y)\in D: d_G(x,g)\le r\}|\ \ge\ \gr(H)$.
+\end{lemma}
+\begin{proof}
+For $h\in V(H)$ some $(x,y)\in D$ satisfies $d_G(x,g)+d_H(y,h)\le r$; hence $d_G(x,g)\le r$ and
+$d_H(y,h)\le r$. So the projection to $H$ of the centres with $d_G(x,g)\le r$ is distance-$r$
+dominating in $H$.
+\end{proof}
+
+\begin{theorem}[packing bound]\label{thm:packing}
+$\gr(G\cart H)\ge\rho_{2r}(G)\,\gr(H)$. Consequently $\DV_r$ holds for $(G,H)$ whenever
+$\rho_{2r}(G)=\gr(G)$, for every $H$.
+\end{theorem}
+\begin{proof}
+Let $P$ be a $2r$-packing and $D$ a dominating set of $G\cart H$. The sets
+$D_p=\{(x,y)\in D: d_G(x,p)\le r\}$, $p\in P$, are pairwise disjoint, since $(x,y)\in D_p\cap D_q$
+would give $d_G(p,q)\le 2r$. By Lemma~\ref{lem:fibre}, $|D|\ge\sum_{p\in P}|D_p|\ge|P|\gr(H)$.
+\end{proof}
+
+For $r=1$ this is the classical bound $\gamma(G\cart H)\ge\rho(G)\gamma(H)$; see~\cite{BresarSurvey}.
+
+\begin{corollary}\label{cor:trees}
+$\DV_r$ holds whenever one factor is a tree; in particular whenever one factor is a path.
+\end{corollary}
+\begin{proof}
+For trees $\rho_{2r}(T)=\gr(T)$ by Meir and Moon~\cite{MeirMoon}. For the path $P_n$ the vertices
+with index divisible by $2r+1$ form a $2r$-packing $P$, and shifting each by $r$ (capped at $n-1$)
+gives a distance-$r$ dominating set of size at most $|P|$, so $\gr(P_n)\le|P|$.
+\end{proof}
+
+The tree case also follows from the extremal-pair theorem of~\cite{CC26}.
+
+\begin{lemma}[monotonicity]\label{lem:mono}
+If $G\le G'$ is a spanning supergraph then $\gr(G'\cart H)\le\gr(G\cart H)$. Hence if $(G,H)$
+violates $\DV_r$, so does $(G^*,H^*)$ for any edge-maximal graphs $G^*\ge G$ and $H^*\ge H$ in the
+classes $\{\gr\ge\gr(G)\}$ and $\{\gr\ge\gr(H)\}$ (on the same vertex sets), and then
+$\rho_{2r}(G^*)<\gr(G^*)=\gr(G)$ and $\rho_{2r}(H^*)<\gr(H^*)=\gr(H)$.
+\end{lemma}
+\begin{proof}
+Distances in $G'\cart H$ are at most those in $G\cart H$, so dominating sets remain dominating.
+Adding edges does not increase $\gr$, so $\gr(G^*)=\gr(G)$ by maximality and minimality, and
+$\gr(G^*\cart H^*)\le\gr(G\cart H)<\gr(G)\gr(H)=\gr(G^*)\gr(H^*)$. The last claim follows from
+Theorem~\ref{thm:packing}.
+\end{proof}
+
+\section{The profile method}\label{sec:profile}
+
+Fix $G$ with $\gr(G)=k$, an integer $m\ge2$, and put $K=mk-1$ and $c=r+1$. Suppose that
+$D=\{(a_i,b_i)\}_{i=1}^K$ dominates $G\cart H$ for some connected $H$ with $\gr(H)\ge m$. To each
+$h\in V(H)$ assign its \emph{profile} $\pi(h)\in\{0,\dots,c\}^K$, $\pi(h)_i=\min(d_H(b_i,h),c)$. Let
+$S=\pi(V(H))$. For $p,q\in\{0,\dots,c\}^K$ write $p\sim q$ if $\|p-q\|_\infty\le1$.
+
+\begin{lemma}\label{lem:profile}
+With this notation:
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}\renewcommand{\theenumi}{\roman{enumi}}
+\item (Fibres) every $g\in V(G)$ satisfies $|\{i: d_G(a_i,g)\le r\}|\ge m$;
+\item (Good) every $p\in S$ satisfies: for all $g\in V(G)$ there is $i$ with $p_i\le r$ and
+  $d_G(a_i,g)+p_i\le r$;
+\item (Closure) if $p\in S$ and $1\le p_i\le r$ then some $q\in S$ has $q\sim p$ and $q_i=p_i-1$;
+\item (Connectivity) $S$ is connected under $\sim$;
+\item (Centres) for each $i$ there is exactly one $z^i\in S$ with $z^i_i=0$, and $z^i_j=z^j_i$;
+\item (Non-domination) for each $I\subseteq\{1,\dots,K\}$ with $|I|\le m-1$ some $p\in S$ has
+  $p_i=c$ for all $i\in I$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) is Lemma~\ref{lem:fibre} with $\gr(H)\ge m$ (the projected centres must contain at least $m$
+distinct vertices). (ii) is domination of the points $(g,h)$, since $p_i\le r$ means
+$p_i=d_H(b_i,h)$. (iii): take the neighbour of $h$ on a geodesic to $b_i$. (iv): adjacent vertices
+have $\sim$-related profiles. (v): $\pi(h)_i=0$ iff $h=b_i$, and $d_H(b_i,b_j)=d_H(b_j,b_i)$.
+(vi): the at most $m-1$ vertices $\{b_i:i\in I\}$ do not dominate $H$.
+\end{proof}
+
+Call $S\subseteq\{0,\dots,c\}^K$ \emph{admissible for} $a=(a_1,\dots,a_K)$ if it satisfies
+(ii)--(vi). Conversely, an admissible $S$ is realised by the graph on $S$ with edge relation $\sim$:
+by (iii) and (v), $d(z^i,p)=p_i$ for $p_i\le r$, and $d(z^i,p)\ge c$ when $p_i=c$, so $D$ dominates
+$G\cart S$, although the realising graph need not satisfy $\gr\ge m$. We only need the forward
+direction.
+
+\begin{theorem}[profile criterion]\label{thm:profile}
+If for every $K$-tuple $a\in V(G)^K$ satisfying (i) there is no admissible set, then
+$\gr(G\cart H)\ge m\,\gr(G)$ for every connected graph $H$ with $\gr(H)\ge m$. In particular, if
+$\gr(H)=m$ then $\DV_r$ holds for $(G,H)$.
+\end{theorem}
+\begin{proof}
+Immediate from Lemma~\ref{lem:profile}: a dominating set of size at most $K$ (pad it to exactly $K$
+centres by repetition) yields an admissible set.
+\end{proof}
+
+\emph{Deciding the hypothesis.} Since $D$ is a set, we may order it so that $a$ is non-decreasing
+in a fixed order of $V(G)$; so it suffices to range over multisets. For fixed $a$, the conditions
+(ii)--(iii) are preserved under unions, so every admissible $S$ lies in the greatest set
+$T\subseteq\mathrm{Good}(a)$ closed under (iii), computed by deleting violators until stable, and,
+by (iv), in a single $\sim$-component $C$ of $T$. If $C$ violates the existence parts of (v) or
+(vi) it is discarded. Otherwise we branch on the choice of $z^i\in C$ for a coordinate with several
+zero entries, delete the other profiles with $i$-th entry $0$ and every profile violating the
+symmetry in (v), and recurse. A branch ends with no admissible set, or with a component satisfying
+all conditions, which is reported as inconclusive. In all runs reported below no branch was
+inconclusive. As a control, with one extra centre ($K=mk$) the same program does find admissible sets
+(for example for $C_{11}$), so the search is not vacuous; since conditions (i)--(vi) are only
+necessary, the graphs realising them need not have $\gr(H)\ge m$, and such runs are reported as
+inconclusive rather than as counterexamples.
+
+The profile space has $(r+2)^K$ elements, independent of $|V(H)|$, so the criterion is practical for
+$m\in\{2,3\}$ and small $k$.
+
+\section{Computations}\label{sec:comp}
+
+\subsection*{Enumeration}
+For fixed $r$ and $k$, the class $\mathcal C_{r,k}(n)$ of connected graphs on $n$ vertices with
+$\gr\ge k$ is closed under deleting edges while staying connected. So every member is reached from
+one of its spanning trees, which also lies in the class, by adding edges through members of the
+class. We generate trees by leaf addition and close under edge addition, removing isomorphs with an
+individualisation--refinement canonical form. The program reproduces the numbers of connected
+graphs on $n\le9$ vertices and of trees on $n\le15$ vertices. By Lemma~\ref{lem:mono} only
+edge-maximal members with $\rho_{2r}<\gr$ matter. These are few:
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$r$ & $k$ & $n$: $|\mathcal C_{r,k}(n)|$ / edge-maximal / edge-maximal with $\rho_{2r}<\gr$\\
+\midrule
+2&2& 6: 2/1/1;\ 7: 15/1/1;\ 8: 209/7/7;\ 9: 3216/20/20;\ 10: 74942/83/83;\ 11: 2757319/340/340\\
+2&3& $\le8$: none;\ 9: 2/1/0;\ 10: 40/2/0;\ 11: 1010/11/5;\ 12: 32326/66/52;\ 13: 1479940/456/428\\
+2&4& $\le11$: none;\ 12: 6/1/0;\ 13: 203/2/0;\ 14: 10010/13/7\\
+2&5& none for $n\le14$\\
+3&2& 8: 2/1/1;\ 9: 19/1/1;\ 10: 328/5/5;\ 11: 5808/18/18;\ 12: 130838/111/111\\
+3&3& $\le11$: none;\ 12: 2/1/0;\ 13: 52/3/0;\ 14: 1487/12/0;\ 15: 48113/48/10;\ 16: 2024445/239/137\\
+3&4& $\le15$: none;\ 16: 6/1/0\\
+3&5& none for $n\le16$\\
+4&3& $\le14$: none;\ 15: 2/1/0;\ 16: 64/4/0\\
+4&4& none for $n\le16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Products}
+For each relevant pair of edge-maximal graphs we decided exactly whether $G\cart H$ has a dominating
+set of size $\gr(G)\gr(H)-1$. We used a branch-and-bound set-cover solver with dominance reductions
+and packing bounds, and, for the $87$ hardest instances, the MIP solver HiGHS~\cite{HiGHS} with zero
+optimality gap. On random samples (about $1100$ pairs) HiGHS independently confirmed the
+branch-and-bound answers. Pair counts: for $r=2$, $219{,}220$ pairs of type $(2,3)$ and
+$117{,}855$ unordered pairs of type $(3,3)$; for $r=3$, $19{,}992$ pairs of type $(2,3)$ and
+$10{,}878$ of type $(3,3)$. No violation occurred. We also checked tori $C_m\cart C_n$ for
+$2\le r\le8$ and $mn\le1024$, including the lengths $12,23$ at $r=5$ of the circle counterexample:
+no violation.
+
+\subsection*{Profile method}
+We applied Theorem~\ref{thm:profile} with $m=2$ to all edge-maximal graphs with $\rho_{2r}<\gr=3$
+listed above ($485$ graphs for $r=2$, $147$ for $r=3$), and to the $7$ graphs with $\gamma_2=4$ on
+$14$ vertices. With $m=3$ we applied it to the $112$ edge-maximal graphs with $\gamma_2=2$ on at most
+$10$ vertices. Every instance was certified: for every multiset $a$ satisfying (i), no admissible set
+exists. The search visits between $10^3$ and $10^6$ branches per graph.
+
+\begin{theorem}\label{thm:main}
+Let $G,H$ be finite connected graphs.
+\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}\renewcommand{\theenumi}{\alph{enumi}}
+\item ($r=2$) $\DV_2$ holds if $|V(G)|,|V(H)|\le13$. It holds for every $H$ if
+  $\gamma_2(G)=3$ and $|V(G)|\le13$ and $\gamma_2(H)=2$; and for every $H$ if $\gamma_2(G)\ge4$ and
+  $|V(G)|\le13$. Moreover $\DV_2$ holds for $(G,H)$ whenever $\gamma_2(G)=4$, $|V(G)|\le14$ and
+  $\gamma_2(H)=2$, and whenever $\gamma_2(G)=2$, $|V(G)|\le10$ and $\gamma_2(H)=3$, with $H$
+  arbitrary in both cases.
+\item ($r=3$) $\DV_3$ holds if $|V(G)|,|V(H)|\le16$. It holds for every $H$ if $\gamma_3(G)\ge3$
+  and $|V(G)|\le14$, or $\gamma_3(G)\ge4$ and $|V(G)|\le16$, or $\gamma_3(G)=3$, $|V(G)|\le16$ and $\gamma_3(H)=2$.
+\item ($r=4$) $\DV_4$ holds if $|V(G)|,|V(H)|\le16$, and for every $H$ if $\gamma_4(G)\ge3$ and
+  $|V(G)|\le16$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof sketch]
+If a factor has $\gr=1$ the inequality is trivial. The case $\gr(G)=\gr(H)=2$ is the
+$(2,2)\to4$ theorem of~\cite{lavidal}, which holds for all metric spaces. Otherwise apply
+Lemma~\ref{lem:mono}: in each listed situation, every edge-maximal supergraph of a factor with
+$\gr\ge3$ either has $\rho_{2r}=\gr$ (Theorem~\ref{thm:packing}), or is certified against all
+partners of the relevant domination number by Theorem~\ref{thm:profile}, or forms with the other
+factor one of the pairs decided above.
+\end{proof}
+
+Consequently every counterexample to $\DV_r$ has a factor with $\gr\ge3$ and at least $14$, $17$,
+$17$ vertices for $r=2,3,4$ respectively.
+
+\subsection*{Cycles}
+Double counting in Lemma~\ref{lem:fibre} gives, for any $G$ whose $r$-balls have at most $\beta$
+vertices, $|V(G)|\,\gr(H)\le\beta\,\gr(G\cart H)$. For $C_n$ ($\beta=2r+1$, $n\ge 2r+1$) this
+is $\gr(C_n\cart H)\ge\lceil n\gr(H)/(2r+1)\rceil$. Writing $n=(k-1)(2r+1)+s$ with
+$1\le s\le 2r+1$, so that $k=\gr(C_n)$, it yields $\DV_r$ for $(C_n,H)$ whenever $\gr(H)=m$ and
+$s>(m-1)(2r+1)/m$. The profile method handles the remaining small cases:
+
+\begin{proposition}\label{prop:cycles}
+$\DV_r$ holds for $(C_n,H)$, with $H$ an arbitrary connected graph, in each of the following
+cases: (a) $\gr(H)=2$ and $n\not\equiv1,\dots,r\pmod{2r+1}$ (any $r$); (b) $\gr(H)=2$,
+$\gr(C_n)\le3$ and $r\in\{2,3,4\}$; (c) $\gr(H)=3$, $\gr(C_n)=2$ and $r\in\{2,3\}$.
+\end{proposition}
+\begin{proof}
+(a) is the averaging bound. In (b) and (c), the case $\gr(C_n)=1$ is trivial, the case $(2,2)$ is
+the theorem of~\cite{lavidal}, the case $(2r+1)\mid n$ follows from Theorem~\ref{thm:packing}, and
+the remaining cycles ($4$, $6$, $8$ values of $n$ for $r=2,3,4$ in (b); $4$ and $6$ values for
+$r=2,3$ in (c)) were certified by Theorem~\ref{thm:profile}.
+\end{proof}
+
+\section{Formalisation}
+\begin{sloppypar}
+
+The Lean~4~\cite{lean4} files \texttt{Formal/CoveringVizingGraph/Packing.lean},
+\texttt{Path.lean} and \texttt{Averaging.lean} (Mathlib~\cite{mathlib}) define $\gr$ through Mathlib's extended graph distance
+and Cartesian product \texttt{G}~$\square$~\texttt{H}, and state Question~\ref{q:DV} as \texttt{DistVizing r}. They
+prove Lemma~\ref{lem:fibre}, Theorem~\ref{thm:packing} (\texttt{packing\_mul\_le\_distDomNum},
+\texttt{distVizing\_of\_packing}), the monotonicity of Lemma~\ref{lem:mono}
+(\texttt{distDomNum\_boxProd\_anti}), and $\DV_r$ for a path factor
+(\texttt{distVizing\_path}: $\gr(P_n)\gr(H)\le\gr(P_n\cart H)$ for all $n,r$ and all finite $H$),
+and the averaging bound (\texttt{card\_mul\_le\_ball\_mul}).
+They use only the standard axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}), with no \texttt{sorry} and no \texttt{native\_decide}. The computer-assisted
+parts of Theorem~\ref{thm:main} are not formalised.
+\end{sloppypar}
+
+\section{Questions}
+
+The circle counterexample to~\eqref{eq:CC} has $\operatorname{cov}=2$ in one factor. For graphs we
+could not settle:
+\begin{question}
+Does $\gr(H)=2$ imply $\gr(G\cart H)\ge2\gr(G)$ for all connected $G$ and all $r\ge2$? (For $r=1$
+this is the Barcalkin--German theorem~\cite{BG79}.)
+\end{question}
+For $G=C_n$ and $\gr(H)=2$ the averaging bound settles all $n\not\equiv1,\dots,r\pmod{2r+1}$. Proposition~\ref{prop:cycles} settles some
+small cases of the remaining residues.
+
+\section*{Code, data and AI assistance}
+All code, enumerated graph lists, logs and Lean sources are available at~\cite{repo}. The
+computations, the Lean formalisation and a first draft of this text were produced with substantial
+assistance from an AI system (Anthropic's Claude), under the author's direction. The author takes
+responsibility for the content. The mathematical arguments are short and
+are given in full above. The computational claims rely on the published code, whose components
+were cross-validated as described in Section~\ref{sec:comp}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

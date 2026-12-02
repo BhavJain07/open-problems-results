@@ -16,12 +16,12 @@ Since |G| − k(G) ≡ 0 (mod 16) when |G| is odd (Burnside), every element of �
 |---|---|---|
 | Thm 1 | k(G × C_s) = s·k(G). Hence 𝒦·(odd) ⊆ 𝒦, and **20.51 is equivalent to: every prime t ≥ 5 lies in 𝒦** | proved, Lean |
 | Thm 2 | k(C_p ⋊ C_n) = n + (p−1)/n for a Frobenius group with prime p and n ∣ p−1. More generally, n·k = \|A\| + n² − 1 for any fixed-point-free C_n acting on an abelian A, and q·k = \|A\| + (q²−1)\|C_A(σ)\| for any C_q (q prime) acting on an abelian A | proved; Frobenius case in Lean |
-| Thm 3 | **Every odd t with 5 ≤ t ≤ 10^10 lies in 𝒦.** Witness: C_P ⋊ C_n with P = n(t′−n)+1 prime, where t′ is a prime factor ≥ 5 of t, and C_19 ⋊ C_3 when t is a power of 3 | computation, independently re-checked |
+| Thm 3 | **Every odd t with 5 ≤ t ≤ 3.2·10^11 lies in 𝒦** (10^10 in round 1; extended in round 2, §9). Witness: C_P ⋊ C_n with P = n(t′−n)+1 prime, where t′ is a prime factor ≥ 5 of t, and C_19 ⋊ C_3 when t is a power of 3 | computation, independently re-checked |
 | Thm 4 | #{prime t ≤ N : t ∈ 𝒦} ≫ N/(log N)^{3/2}, unconditionally (from the C_3 family and Iwaniec's theorem) | proved (uses Iwaniec 1974) |
-| Cor 5 | 𝒦 has lower asymptotic density ≥ 0.9349 among the odd integers | proved (from Thm 1 + Thm 3) |
+| Cor 5 | 𝒦 has lower asymptotic density ≥ 0.9434 among the odd integers (0.93497 from 10^10; 0.9434 from 3.2·10^11) | proved (from Thm 1 + Thm 3) |
 | Thm 6 | Conditional: if every prime t ≥ 5 has an odd n, 3 ≤ n < t, with n(t−n)+1 prime (true for t ≤ 10^10), then 20.51 has answer YES | proved, **Lean** (`kourovka_20_51_of_primes`) |
 
-**Verdict: PARTIAL.** The answer is YES for all t ≤ 10^10 and for a lower-density ≥ 93.49% set of
+**Verdict: PARTIAL.** The answer is YES for all t ≤ 3.2·10^11 and for a lower-density ≥ 94.34% set of
 odd t. Heuristically it is YES with overwhelming margin: a prime t has about c·t/log t
 admissible n. A full unconditional proof would need, for every prime t, a prime value of
 the quadratic polynomial n ↦ n(t−n)+1 or of one of its norm-form analogues. This is a
@@ -152,7 +152,11 @@ Put x = 3u + 1 and y = 3v in x² + xy + y². This gives the family
 
   t = F(u, v) = 3u² + 3uv + 3v² + 2u + v + 3,
 
-with 3t − 8 = (3u+1)² + (3u+1)(3v) + (3v)². By §2, every t = F(u, v) ≥ 5 lies in 𝒦.
+with 3t − 8 = (3u+1)² + (3u+1)(3v) + (3v)². By §2, every **odd** t = F(u, v) ≥ 5 lies in 𝒦.
+(This was corrected after the audit. F also takes even values, for example F(1,0) = 8; then
+3t − 8 is even and the group has even order. Primes t ≥ 5 are odd, so Theorem 4 is unaffected.
+Primitivity of the representation, which can fail for shifted forms [Fuchs–Hsu–Rickards–
+Schindler–Stange, arXiv:2504.20289], is not needed.)
 
 F meets the hypotheses of Iwaniec, *Primes represented by quadratic polynomials in two
 variables*, Acta Arith. 24 (1974), Theorem 1(ii):
@@ -224,20 +228,78 @@ Quot.sound.
 
 The 10^10 computation is not formalised; its certificate is the two independent programs.
 
-## 8. Prior work and novelty
+## 8. Prior work and novelty (rewritten after the audit, `audit/AUDIT.md` §7)
 
-- The Frobenius count k(C_p ⋊ C_n) = n + (p−1)/n and the product rule are classical.
-- The reduction of 20.51 to prime t, the verification to 10^10, the norm-form family with
-  Iwaniec's theorem, the density bound, and the conditional Lean theorem are not in the
-  literature we found. See `STATUS_CHECK.md`.
-- None of this is deep. A group theorist would find the reduction and the Frobenius family
-  quickly, so the main new content is the large-scale verification and the clean statement of
-  what remains (Theorem 6).
+Prior work, not ours:
+- **Buckley–MacHale, Irish Math. Soc. Bull. 71 (2013) 13–19, pp. 17–18.**
+  - They state k(C_q ⋊ C_p) = p + (q−1)/p.
+  - Their Problem 7 asks: is every odd n > 3 of the form p + (q−1)/p with primes 2 < p < q,
+    p | q−1?
+  - They report computer verification for 3 < n < 10^7 (Ch. van den Bosch).
+  - They observe that a positive answer settles MacHale's question.
+  - So the Frobenius family, the arithmetic reformulation and a 10^7 verification are theirs.
+- **Left to Solve** (github.com/lefttosolve2/open-math-agents, 27 Nov 2026). This has the Lean
+  reduction R1 of the FC statement to "every prime t > 3 is p + (q−1)/p", plus the class-count
+  proof. R2 (29 Nov) handles fixed-point-free units of odd order on cyclic Z/N. Our Lean
+  reduction is the same idea and came later.
 
-## Audit corrections (2026-11-29, see audit/AUDIT.md)
-- **All mathematical claims CONFIRMED:** reduction, formulas, the full 1e10 re-run (independent code; histograms and lists match exactly), the Iwaniec application (hypotheses checked against the 1974 scan; only t needs to be prime), the density bound 0.9349764 (also via Dusart), and Lean.
-- **Novelty corrected:**
-  - Buckley–MacHale (Irish Math. Soc. Bull. 71, 2013, pp. 17–18) already give k = p + (q−1)/p, pose Problem 7 (every odd n > 3 equals p + (q−1)/p with primes p | q−1), and report a computer check to 10^7 (van den Bosch).
-  - The direct-product reduction (with 9 from C_19 ⋊ C_3) was posted in Lean by "Left to Solve" (github lefttosolve2/open-math-agents, R1, 2026-11-27); R2 (2026-11-29) allows composite n.
-  - **New here:** verification to 10^10 (1000× beyond 10^7), infinitely many prime t via Iwaniec (Thm 4), and the lower density ≥ 0.93497.
-- **Wording fix:** in §4, "every t = F(u,v)" should read "every ODD t = F(u,v)" (F(1,0) = 8 is even). Theorem 4 is unaffected.
+Our contributions:
+- **Verification:** every odd t ≤ 10^10 (and beyond, see §9) via two independent programs. This
+  is three or more orders of magnitude past 10^7.
+- **Problem 7 taken literally is false.** For 3 | n, only p = 3 can work, so Problem 7 holds iff
+  3n − 8 is prime.
+  - Every n ≡ 21 (mod 30) is a counterexample, and n = 21 is the smallest.
+  - Up to 10^7 there are 1,357,075 counterexamples, all multiples of 3
+    (`results/p7literal_1e7.out`).
+  - Problem 7 holds for every odd n ≤ 10^7 coprime to 3.
+  - So the 10^7 computation reported in BM13 must have used a variant.
+  - The prime-n restriction (the version relevant to 20.51) is verified to 10^10 (§9).
+- **Theorem 4:** infinitely many prime t, via the Eisenstein norm-form family with non-cyclic
+  kernels and Iwaniec 1974.
+- **Corollary 5:** the explicit density bound.
+- **Lean:** the class formula for an explicit affine group, the conditional theorem with
+  composite n allowed, kpred_le_200, and the Problem-7 counterexample lemmas.
+
+## 9. Round 2 (2026-12-02): extension, H1, and Problem 7
+
+**Main search extended to 3.2·10^11.**
+- Programs:
+  - `src/cover2.c`: Montgomery Miller–Rabin. Bases 2..13 below 3.47e12 and 2..17 below
+    3.41e14 (Jaeschke), 12 bases otherwise (Sorenson–Webster). It uses a trial-division
+    prefilter from residues of t.
+  - `src/check2.c`: odd-only bit sieve, trial division of P, and BPSW in Montgomery form.
+- Both programs were run on 31 chunks of 10^10 covering [10^10, 3.2·10^11).
+  - Their outputs are **byte-identical in every chunk**: count, max n, hash and histogram.
+  - Merged by `src/merge_ext.py` → `results/ext2/MERGED_SUMMARY.txt`.
+- In total 12,574,308,378 primes 5 ≤ t ≤ 3.2·10^11 were processed. This equals the count from the
+  separate sieve in `density.c`. There was no NOWITNESS.
+- Max least n = 629, at t = 107,947,166,969. n = 3 suffices for 9.96% of the primes and n ≤ 15
+  for 61.1%.
+- SymPy re-check of 3100 random stored records (n ≥ 151) from all 31 chunks: 0 failures
+  (`results/spotcheck_ext.out`).
+- The run was stopped at 3.2·10^11 because of the time budget. Reaching 10^12 needs about 20 more
+  hours on this machine.
+
+**Density.**
+- `src/density.c` to Y = 3.2·10^11 gives ∏_{5≤p≤Y}(1−1/p) ≤ 0.0635825. The Mertens value is
+  3e^{−γ}/log Y ≈ 0.063582.
+- So the complement has upper density ≤ 0.0565178, and **𝒦 has lower density ≥ 0.94348**.
+- More families (norm forms for n = 5, 7, 9, …) cannot improve this bound without explicit,
+  effective lower bounds for the primes they cover beyond Y, and those are not available. The bound
+  is therefore set by the verified range.
+
+**H1 (prime n only; this is BM13 Problem 7 for prime t, and the Left to Solve hypothesis).** For
+every prime 5 ≤ t ≤ 10^10 there is a prime p ≤ 1741 with p(t−p)+1 prime.
+- The maximum p = 1741 occurs at t = 1,053,511,961.
+- Both programs agree in all 5 chunks.
+
+**BM13 Problem 7 taken literally is false** (`src/p7literal.c`, `results/p7literal_1e7.out`, Lean
+`bm_problem7_counterexample_21`, `three_dvd_of_three_dvd`).
+- If 3 | n, only p = 3 can work, so Problem 7 holds iff 3n − 8 is prime.
+- The smallest counterexample is n = 21, and every n ≡ 21 (mod 30) is one.
+- Below 10^7 there are 1,357,075 counterexamples, all of them multiples of 3. Problem 7 holds for
+  all odd n ≤ 10^7 coprime to 3.
+- This does not affect 20.51. For example, 21 = k(C_109 ⋊ C_9) = k((C_13 ⋊ C_3) × C_3).
+
+**Paper.** `paper/main.tex` (amsart; pdflatex + bibtex; no undefined references) and `paper/main.pdf`.
+DOIs were checked against Crossref.

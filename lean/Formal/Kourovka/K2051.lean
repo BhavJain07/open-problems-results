@@ -24,6 +24,8 @@ We do NOT settle it unconditionally. This file proves (sorry-free, standard axio
   (Verified numerically for all primes q ≤ 10^10 in `open-problems/kourovka-20.51/`.)
 * Small cases `kpred_5`, `kpred_7`, `kpred_9`, and `kpred_le_200`: the statement holds
   unconditionally for every odd `t` with `3 < t ≤ 200`.
+* `three_dvd_of_three_dvd`, `bm_problem7_counterexample_21`: Buckley–MacHale (2013) Problem 7,
+  read literally (prime `p`), fails at `n = 21` (and whenever `3 ∣ n` and `3n - 8` is composite).
 
 Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
 -/
@@ -376,6 +378,34 @@ theorem kpred_le_200 : ∀ t, 3 < t → t ≤ 200 → Odd t → KPred t := by
     | (refine kpred_of_witness _ 5 (by decide) (by norm_num) (by norm_num) ?_; norm_num; done)
     | (refine kpred_of_witness _ 7 (by decide) (by norm_num) (by norm_num) ?_; norm_num; done)
     | (refine kpred_of_witness _ 9 (by decide) (by norm_num) (by norm_num) ?_; norm_num; done)
+
+/-! ### Buckley–MacHale (2013), Problem 7, read literally, fails -/
+
+/-- If `3 ∣ n` and `p ≠ 3` is prime, then `3 ∣ p * (n - p) + 1` (for `p < n`). -/
+theorem three_dvd_of_three_dvd (n p : ℕ) (hn : 3 ∣ n) (hp : p.Prime) (hp3 : p ≠ 3) (hpn : p < n) :
+    3 ∣ p * (n - p) + 1 := by
+  have hp3' : ¬ 3 ∣ p := by
+    intro h
+    exact hp3 ((Nat.prime_dvd_prime_iff_eq (by norm_num) hp).1 h).symm
+  obtain ⟨m, rfl⟩ := hn
+  have hmod : p % 3 = 1 ∨ p % 3 = 2 := by omega
+  have key : (p * (3 * m - p) + 1) + p * p = 3 * (p * m) + 1 := by
+    have : p ≤ 3 * m := hpn.le
+    zify [this]
+    ring
+  have hsq : (p * p) % 3 = 1 := by
+    rcases hmod with h | h <;> rw [Nat.mul_mod, h]
+  generalize p * (3 * m - p) = a at key ⊢
+  generalize p * p = b at key hsq
+  generalize p * m = c at key
+  omega
+
+/-- `n = 21` is not of the form `p + (q-1)/p` with primes `2 < p < q`, `p ∣ q - 1`:
+no odd prime `p < 21` makes `p * (21 - p) + 1` prime. -/
+theorem bm_problem7_counterexample_21 :
+    ∀ p, p < 21 → p.Prime → p ≠ 2 → ¬ (p * (21 - p) + 1).Prime := by
+  intro p hp hpp hp2
+  interval_cases p <;> revert hpp hp2 <;> norm_num
 
 end
 

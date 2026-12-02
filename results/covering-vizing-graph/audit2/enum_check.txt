@@ -1,0 +1,15 @@
+results/covering-vizing-graph/audit2/.venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+r=2 k=3 n=11: class=1010 maximal=11 maximal_rho<gamma=5 | theirs(n)=5 theirs_matched=5 mine_found_in_theirs=5
+results/covering-vizing-graph/audit2/.venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+r=2 k=3 n=12: class=32326 maximal=66 maximal_rho<gamma=52 | theirs(n)=52 theirs_matched=52 mine_found_in_theirs=52
+results/covering-vizing-graph/audit2/.venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+r=2 k=4 n=14: class=10010 maximal=13 maximal_rho<gamma=7 | theirs(n)=7 theirs_matched=7 mine_found_in_theirs=7
+results/covering-vizing-graph/audit2/.venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+r=2 k=2 n=9: class=3216 maximal=20 maximal_rho<gamma=20 | theirs(n)=20 theirs_matched=20 mine_found_in_theirs=20
+results/covering-vizing-graph/audit2/.venv/lib/python3.12/site-packages/networkx/algorithms/graph_hashing.py:211: UserWarning: The hashes produced for graphs without node or edge attributes changed in v3.5 due to a bugfix (see documentation).
+  node_labels = _init_node_labels(G, edge_attr, node_attr)
+r=3 k=3 n=15: class=48113 maximal=48 maximal_rho<gamma=10 | theirs(n)=10 theirs_matched=10 mine_found_in_theirs=10

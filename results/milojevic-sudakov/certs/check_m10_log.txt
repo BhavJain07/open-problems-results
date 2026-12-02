@@ -1,0 +1,4 @@
+certs/m10.json m = 10 OK {'branch': 97837, 'poly': 89726, 'third': 7432, 'inf': 680}
+real 1442.86
+user 869.05
+sys 14.82

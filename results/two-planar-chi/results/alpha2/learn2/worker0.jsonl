@@ -1,0 +1,607 @@
+{"idx": 0, "T": "N???EBo{FoFwNo~_^o?", "result": false, "by": "search", "time_s": 58.9, "obstruction": "K~~~x{NBwNwF", "dead_n": 12, "dead_m": 44}
+{"idx": 3, "T": "N???EBo{FwFwNoNo^o?", "result": false, "by": "search", "time_s": 107.2, "obstruction": "K~~~x{NBwFwF", "dead_n": 12, "dead_m": 43}
+{"idx": 6, "T": "N???EBo{F[\\oNoNo^o?", "result": false, "by": "search", "time_s": 92.5, "obstruction": "J~~~x{NBwb_", "dead_n": 11, "dead_m": 39}
+{"idx": 9, "result": false, "by": "obstruction", "obstruction": "J~~~x{NBwb_", "time_s": 0.3}
+{"idx": 12, "T": "N???EBo{D{FwNo~_^o?", "result": false, "by": "search", "time_s": 76.9, "obstruction": "J~~~x{NByB_", "dead_n": 11, "dead_m": 39}
+{"idx": 15, "result": false, "by": "obstruction", "obstruction": "J~~~x{NBwb_", "time_s": 0.2}
+{"idx": 18, "T": "N???EBoyFwFwNo}_^o?", "result": false, "by": "search", "time_s": 39.7, "obstruction": "I~~~x{NDw", "dead_n": 10, "dead_m": 33}
+{"idx": 21, "result": false, "by": "obstruction", "obstruction": "I~~~x{NDw", "time_s": 0.3}
+{"idx": 24, "result": false, "by": "obstruction", "obstruction": "I~~~x{NDw", "time_s": 0.3}
+{"idx": 27, "result": false, "by": "obstruction", "obstruction": "I~~~x{NDw", "time_s": 0.3}
+{"idx": 30, "result": false, "by": "obstruction", "obstruction": "I~~~x{NDw", "time_s": 0.3}
+{"idx": 33, "result": false, "by": "obstruction", "obstruction": "I~~~x{NDw", "time_s": 0.3}
+{"idx": 36, "result": false, "by": "obstruction", "obstruction": "I~~~x{NDw", "time_s": 0.3}
+{"idx": 39, "result": false, "by": "obstruction", "obstruction": "J~~~x{NB}@_", "time_s": 0.7}
+{"idx": 42, "result": false, "by": "obstruction", "obstruction": "I~~~x{NDw", "time_s": 0.6}
+{"idx": 45, "T": "N???EBo}FgFwNo~_^o?", "result": false, "by": "search", "time_s": 78.4, "obstruction": "K~~~x{N@wVwF", "dead_n": 12, "dead_m": 43}
+{"idx": 48, "T": "N???EBo}FwFwNo|_^o?", "result": false, "by": "search", "time_s": 87.3, "obstruction": "J~|xw[Nfw~_", "dead_n": 11, "dead_m": 36}
+{"idx": 51, "T": "N???EBo}F[^_NoNo^o?", "result": false, "by": "search", "time_s": 112.7, "obstruction": "J~~~x{N@wb_", "dead_n": 11, "dead_m": 38}
+{"idx": 54, "result": false, "by": "obstruction", "obstruction": "J~~~x{N@wb_", "time_s": 0.6}
+{"idx": 57, "result": false, "by": "obstruction", "obstruction": "J~~~x{N@wb_", "time_s": 0.6}
+{"idx": 60, "T": "N???EBo}D{FwNo|_^o?", "result": false, "by": "search", "time_s": 172.7, "obstruction": "K~\\x{]F`y^`~", "dead_n": 12, "dead_m": 42}
+{"idx": 63, "T": "N???EBo}@}Fw|_~_^o?", "result": false, "by": "search", "time_s": 147.5, "obstruction": "K~~~x{N@}@`N", "dead_n": 12, "dead_m": 42}
+{"idx": 66, "result": false, "by": "obstruction", "obstruction": "K~~~x{N@}@`N", "time_s": 0.9}
+{"idx": 69, "T": "N???EBorFs^ONoNo^o?", "result": false, "by": "search", "time_s": 35.0, "obstruction": "I~~~x{NKw", "dead_n": 10, "dead_m": 34}
+{"idx": 72, "result": false, "by": "obstruction", "obstruction": "I~~~x{NKw", "time_s": 0.3}
+{"idx": 75, "result": false, "by": "obstruction", "obstruction": "I~~~x{NKw", "time_s": 0.2}
+{"idx": 78, "result": false, "by": "obstruction", "obstruction": "I~~~x{NKw", "time_s": 0.2}
+{"idx": 81, "result": false, "by": "obstruction", "obstruction": "I~~~x{NKw", "time_s": 0.3}
+{"idx": 84, "result": false, "by": "obstruction", "obstruction": "I~~~x{NKw", "time_s": 0.2}
+{"idx": 87, "result": false, "by": "obstruction", "obstruction": "J~~~x{N@wb_", "time_s": 0.5}
+{"idx": 90, "result": false, "by": "obstruction", "obstruction": "K~~~x{N@}@`N", "time_s": 0.9}
+{"idx": 93, "T": "N???EBozFWFwNoNo^o?", "result": false, "by": "search", "time_s": 68.7, "obstruction": "J~~~x{NCwf_", "dead_n": 11, "dead_m": 37}
+{"idx": 96, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 99, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 102, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 105, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 108, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 111, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 114, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 117, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 120, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 123, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 126, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 129, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 132, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 135, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 138, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 141, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 144, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.0}
+{"idx": 147, "result": false, "by": "obstruction", "obstruction": "J~~~x{N@wb_", "time_s": 0.5}
+{"idx": 150, "T": "N???EBorfoFwNoNo^o?", "result": false, "by": "search", "time_s": 86.3, "obstruction": "J~~~x{NKWN_", "dead_n": 11, "dead_m": 38}
+{"idx": 153, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.5}
+{"idx": 156, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.5}
+{"idx": 159, "result": false, "by": "obstruction", "obstruction": "J~~~x{N@wb_", "time_s": 1.1}
+{"idx": 162, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 165, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 168, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 171, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 174, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.8}
+{"idx": 177, "T": "N???EBor`}Fw~?z_^_?", "result": false, "by": "search", "time_s": 42.5, "obstruction": "I~~~x{NKW", "dead_n": 10, "dead_m": 33}
+{"idx": 180, "result": false, "by": "obstruction", "obstruction": "I~~~x{NKW", "time_s": 0.5}
+{"idx": 183, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 186, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.3}
+{"idx": 189, "result": false, "by": "obstruction", "obstruction": "I~~~x{NKW", "time_s": 0.5}
+{"idx": 192, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 195, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 198, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.3}
+{"idx": 201, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.3}
+{"idx": 204, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 207, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 210, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 213, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 216, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 219, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 222, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 225, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 228, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 231, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 234, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 237, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 240, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 243, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 246, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 249, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.2}
+{"idx": 252, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.3}
+{"idx": 255, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.3}
+{"idx": 258, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 261, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 264, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 267, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.3}
+{"idx": 270, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.2}
+{"idx": 273, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 276, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 279, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 282, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 285, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 288, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 291, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 294, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 297, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.3}
+{"idx": 300, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 303, "T": "N???EBoJo}^_~?~_^o?", "result": false, "by": "search", "time_s": 42.3, "obstruction": "I~~~x{NsG", "dead_n": 10, "dead_m": 32}
+{"idx": 306, "result": false, "by": "obstruction", "obstruction": "I~~~x{NsG", "time_s": 0.5}
+{"idx": 309, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 312, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 315, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.5}
+{"idx": 318, "result": false, "by": "obstruction", "obstruction": "I~~~x{NsG", "time_s": 0.5}
+{"idx": 321, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 324, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 327, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.3}
+{"idx": 330, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 333, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 336, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.2}
+{"idx": 339, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.5}
+{"idx": 342, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.3}
+{"idx": 345, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCW", "time_s": 0.3}
+{"idx": 348, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 351, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 354, "result": false, "by": "obstruction", "obstruction": "I~~~x{NCw", "time_s": 0.7}
+{"idx": 357, "T": "N???EBoNp}^_}_|_^o?", "result": false, "by": "search", "time_s": 41.5, "obstruction": "I~~~x{NoG", "dead_n": 10, "dead_m": 32}
+{"idx": 360, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.2}
+{"idx": 363, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.2}
+{"idx": 366, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.2}
+{"idx": 369, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 372, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.4}
+{"idx": 375, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 378, "T": "N???EBw}Fk\\oNoNoZo?", "result": false, "by": "search", "time_s": 232.7, "obstruction": "K~~~x{F@wRaN", "dead_n": 12, "dead_m": 41}
+{"idx": 381, "T": "N???EBw}FkFwNo~_^o?", "result": false, "by": "search", "time_s": 197.3, "obstruction": "K~~~x{F@wRwF", "dead_n": 12, "dead_m": 41}
+{"idx": 384, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.4}
+{"idx": 387, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 390, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.4}
+{"idx": 393, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 396, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.5}
+{"idx": 399, "result": false, "by": "obstruction", "obstruction": "K~~~x{FAwZwF", "time_s": 1.5}
+{"idx": 402, "result": false, "by": "obstruction", "obstruction": "K~~~x{FAwZwF", "time_s": 1.3}
+{"idx": 405, "T": "N???EBw|Fs]oNoNo^o?", "result": false, "by": "search", "time_s": 45.2, "obstruction": "L~~~x{FAwJ`NoN", "dead_n": 13, "dead_m": 45}
+{"idx": 408, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.5}
+{"idx": 411, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.4}
+{"idx": 414, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.5}
+{"idx": 417, "T": "N???EBwxfo[oNoNo^o?", "result": false, "by": "search", "time_s": 28.0, "obstruction": "I~~~x{FEW", "dead_n": 10, "dead_m": 32}
+{"idx": 420, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.2}
+{"idx": 423, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.4}
+{"idx": 426, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.3}
+{"idx": 429, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.3}
+{"idx": 432, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.6}
+{"idx": 435, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.2}
+{"idx": 438, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.3}
+{"idx": 441, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.3}
+{"idx": 444, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.3}
+{"idx": 447, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 450, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.3}
+{"idx": 453, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.3}
+{"idx": 456, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.4}
+{"idx": 459, "result": false, "by": "obstruction", "obstruction": "I~~~x{FEW", "time_s": 0.4}
+{"idx": 462, "T": "N???EBw|fk\\oNoNo^o?", "result": false, "by": "search", "time_s": 53.5, "obstruction": "K~~~x{FAWRaN", "dead_n": 12, "dead_m": 38}
+{"idx": 465, "result": false, "by": "obstruction", "obstruction": "J~~~x{FAWb_", "time_s": 1.1}
+{"idx": 468, "result": false, "by": "obstruction", "obstruction": "J~~~x{FAWb_", "time_s": 1.1}
+{"idx": 471, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.5}
+{"idx": 474, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.4}
+{"idx": 477, "T": "N???EBwNp}^_}_~_^o?", "result": false, "by": "search", "time_s": 146.5, "obstruction": "Jz]KX|^Fw~_", "dead_n": 11, "dead_m": 36}
+{"idx": 480, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.5}
+{"idx": 483, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.4}
+{"idx": 486, "T": "N???EBwNp}Vo~_~_^o?", "result": false, "by": "search", "time_s": 85.9, "obstruction": "I~~~x{FoG", "dead_n": 10, "dead_m": 31}
+{"idx": 489, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 492, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 495, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 498, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 501, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 504, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 507, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 510, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 513, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 516, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 519, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 522, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 525, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 528, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 531, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 534, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 537, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 540, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 543, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 546, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 549, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 552, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 555, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 558, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 561, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 564, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 567, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 570, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 573, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 576, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 579, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 582, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 585, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 588, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 591, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 594, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 597, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 600, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 603, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 606, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 609, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 612, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.2}
+{"idx": 615, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.2}
+{"idx": 618, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 621, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 624, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 627, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 630, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 633, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 636, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 639, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 642, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 645, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 648, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 651, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 654, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 657, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 660, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 663, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 666, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.3}
+{"idx": 669, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 672, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 675, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 678, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 681, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 684, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.3}
+{"idx": 687, "result": false, "by": "obstruction", "obstruction": "Ih\\|{}^Nw", "time_s": 0.3}
+{"idx": 690, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 693, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 696, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 699, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 702, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.5}
+{"idx": 705, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 708, "T": "N???E?|Mvk\\ov_~_^o?", "result": false, "by": "search", "time_s": 24.9, "obstruction": "I~~~x~ApG", "dead_n": 10, "dead_m": 32}
+{"idx": 711, "result": false, "by": "obstruction", "obstruction": "I~~~x~ApG", "time_s": 0.2}
+{"idx": 714, "result": false, "by": "obstruction", "obstruction": "I~~~x~ApG", "time_s": 0.3}
+{"idx": 717, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 720, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 723, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 726, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 729, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 732, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 735, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 738, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 741, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 744, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.4}
+{"idx": 747, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 750, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 753, "T": "N???E?|Nvs]oz_v_Vo?", "result": false, "by": "search", "time_s": 25.2, "obstruction": "J~~~x~AoGJ_", "dead_n": 11, "dead_m": 35}
+{"idx": 756, "result": false, "by": "obstruction", "obstruction": "J~~~x~AoGJ_", "time_s": 1.0}
+{"idx": 759, "result": false, "by": "obstruction", "obstruction": "I~~~x~ApG", "time_s": 0.4}
+{"idx": 762, "T": "N???E?|Nt{^o~_~_^o?", "result": false, "by": "search", "time_s": 23.5, "obstruction": "J~~~x~AoIB_", "dead_n": 11, "dead_m": 34}
+{"idx": 765, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 768, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 771, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 774, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.1}
+{"idx": 777, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.2}
+{"idx": 780, "T": "N???E?~Nvw^O|_~_^o?", "result": false, "by": "search", "time_s": 48.2, "obstruction": "J~~~x~?oGF_", "dead_n": 11, "dead_m": 34}
+{"idx": 783, "result": false, "by": "obstruction", "obstruction": "I~~~x{NoG", "time_s": 0.4}
+{"idx": 786, "result": false, "by": "obstruction", "obstruction": "J~~~x~?oGF_", "time_s": 0.9}
+{"idx": 789, "result": false, "by": "obstruction", "obstruction": "I~~~x~ApG", "time_s": 0.3}
+{"idx": 792, "result": false, "by": "obstruction", "obstruction": "I~~~x~ApG", "time_s": 0.4}
+{"idx": 795, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 798, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 801, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 804, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 807, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 810, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 813, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 816, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 819, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 822, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 825, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 828, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 831, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 834, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 837, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 840, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 843, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 846, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 849, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 852, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 855, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 858, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 861, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 864, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 867, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 870, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 873, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 876, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 879, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 882, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 885, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 888, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 891, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 894, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 897, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 900, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 903, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 906, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 909, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 912, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 915, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 918, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 921, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 924, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 927, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 930, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 933, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 936, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 939, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 942, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 945, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 948, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 951, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 954, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 957, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 960, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 963, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 966, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 969, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 972, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 975, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 978, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 981, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 984, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 987, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 990, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 993, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 996, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 999, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1002, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1005, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1008, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1011, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1014, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1017, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1020, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1023, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1026, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1029, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1032, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1035, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1038, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1041, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1044, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1047, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1050, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1053, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1056, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1059, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1062, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1065, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1068, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1071, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1074, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1077, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1080, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1083, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1086, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1089, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1092, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1095, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1098, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1101, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1104, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1107, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1110, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1113, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1116, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1119, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1122, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1125, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1128, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1131, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1134, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1137, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1140, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1143, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1146, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1149, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1152, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1155, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1158, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1161, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1164, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1167, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1170, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1173, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1176, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1179, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1182, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1185, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1188, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1191, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1194, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1197, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1200, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1203, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1206, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1209, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1212, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1215, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1218, "T": "N??CAB_Fw~NonONoB{?", "result": false, "by": "search", "time_s": 28.7, "obstruction": "K~~z|{^wF?oN", "dead_n": 12, "dead_m": 40}
+{"idx": 1221, "T": "N??CABoB~wFw~?~?No?", "result": false, "by": "search", "time_s": 44.0, "obstruction": "J~~z|{N{?F_", "dead_n": 11, "dead_m": 38}
+{"idx": 1224, "T": "N??CEB_}FwNoFwNo^_?", "result": false, "by": "search", "time_s": 39.1, "obstruction": "K~~zx{^@wFoN", "dead_n": 12, "dead_m": 42}
+{"idx": 1227, "T": "N??CEB_v?~B{No~?B{?", "result": false, "by": "search", "time_s": 20.0, "obstruction": "J~~zx{^G~?_", "dead_n": 11, "dead_m": 37}
+{"idx": 1230, "result": false, "by": "obstruction", "obstruction": "I~~zx{^Ow", "time_s": 0.3}
+{"idx": 1233, "result": false, "by": "obstruction", "obstruction": "I~~zx{^Ow", "time_s": 0.3}
+{"idx": 1236, "T": "N??CEB_^?~No~?NoNo?", "result": false, "by": "search", "time_s": 18.7, "obstruction": "JhM}K{~r{~_", "dead_n": 11, "dead_m": 38}
+{"idx": 1239, "T": "N??CEB_~?~No^_NoNo?", "result": false, "by": "search", "time_s": 19.3, "obstruction": "J~~zx{^?~?_", "dead_n": 11, "dead_m": 37}
+{"idx": 1242, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.0}
+{"idx": 1245, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.1}
+{"idx": 1248, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.0}
+{"idx": 1251, "T": "N??CE@oBx}No~?~?No?", "result": false, "by": "search", "time_s": 24.7, "obstruction": "I~~zx}N{?", "dead_n": 10, "dead_m": 33}
+{"idx": 1254, "T": "N??CEBo{?^noNo~?^_?", "result": false, "by": "search", "time_s": 41.1, "obstruction": "K~~zx{NB~_ON", "dead_n": 12, "dead_m": 42}
+{"idx": 1257, "result": false, "by": "obstruction", "obstruction": "K~~zx{N{?NoN", "time_s": 1.5}
+{"idx": 1260, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.2}
+{"idx": 1263, "result": false, "by": "obstruction", "obstruction": "I~~zx{^gW", "time_s": 0.6}
+{"idx": 1266, "result": false, "by": "obstruction", "obstruction": "J~~zx{N{?f_", "time_s": 1.5}
+{"idx": 1269, "T": "N??CEBoB|wFwNo~?No?", "result": false, "by": "search", "time_s": 34.5, "obstruction": "J~~zx{N{AF_", "dead_n": 11, "dead_m": 37}
+{"idx": 1272, "result": false, "by": "obstruction", "obstruction": "J~~zx{N{AF_", "time_s": 1.2}
+{"idx": 1275, "result": false, "by": "obstruction", "obstruction": "I~~zx{^_w", "time_s": 0.5}
+{"idx": 1278, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.1}
+{"idx": 1281, "result": false, "by": "obstruction", "obstruction": "Iz}Gz{~^w", "time_s": 0.4}
+{"idx": 1284, "result": false, "by": "obstruction", "obstruction": "I~~zx}\\Wo", "time_s": 0.3}
+{"idx": 1287, "T": "N??CB@_~Cz^_fW^_^_?", "result": false, "by": "search", "time_s": 17.0, "obstruction": "I~~z{}^?w", "dead_n": 10, "dead_m": 34}
+{"idx": 1290, "T": "N??CBB_]b{^_FwFwNo?", "result": false, "by": "search", "time_s": 37.1, "obstruction": "J~~z{{^`[B_", "dead_n": 11, "dead_m": 38}
+{"idx": 1293, "T": "N??CBB_fO~^_~?^_No?", "result": false, "by": "search", "time_s": 24.8, "obstruction": "I~~z{{^Wg", "dead_n": 10, "dead_m": 34}
+{"idx": 1296, "result": false, "by": "obstruction", "obstruction": "I~~z{{^Wg", "time_s": 0.4}
+{"idx": 1299, "result": false, "by": "obstruction", "obstruction": "J~~zx{^G~?_", "time_s": 1.3}
+{"idx": 1302, "result": false, "by": "obstruction", "obstruction": "I~~z{{^w_", "time_s": 0.3}
+{"idx": 1305, "T": "N??CBB_Fw~No^_~?No?", "result": false, "by": "search", "time_s": 32.5, "obstruction": "K~~z{{^wF?oN", "dead_n": 12, "dead_m": 39}
+{"idx": 1308, "result": false, "by": "obstruction", "obstruction": "I~~z{|mwG", "time_s": 0.4}
+{"idx": 1311, "result": false, "by": "obstruction", "obstruction": "I~~zx{^Ow", "time_s": 0.5}
+{"idx": 1314, "result": false, "by": "obstruction", "obstruction": "J~~z|{^wCB_", "time_s": 1.3}
+{"idx": 1317, "result": false, "by": "obstruction", "obstruction": "K~~zx{N{?FwF", "time_s": 1.7}
+{"idx": 1320, "T": "N??CFB_}BwNoFwFwNo?", "result": false, "by": "search", "time_s": 33.0, "obstruction": "L~~zw{^@{FoNwF", "dead_n": 13, "dead_m": 46}
+{"idx": 1323, "T": "N??CFB_vEw^_FwFwB{?", "result": false, "by": "search", "time_s": 26.5, "obstruction": "J~~zw{^GxF_", "dead_n": 11, "dead_m": 35}
+{"idx": 1326, "result": false, "by": "obstruction", "obstruction": "I~~z{{^Wg", "time_s": 0.4}
+{"idx": 1329, "T": "N??CFB_vBwNoFwFwB{?", "result": false, "by": "search", "time_s": 28.3, "obstruction": "J~~zw{^G{F_", "dead_n": 11, "dead_m": 35}
+{"idx": 1332, "result": false, "by": "obstruction", "obstruction": "K~~z{{^wF?oN", "time_s": 1.6}
+{"idx": 1335, "T": "N??CFB_^?~B{~?~?No?", "result": false, "by": "search", "time_s": 36.3, "obstruction": "L~[W{^`wW^`~`~", "dead_n": 13, "dead_m": 45}
+{"idx": 1338, "T": "N??CFB_^?~B{^_~?B{?", "result": false, "by": "search", "time_s": 30.3, "obstruction": "J~~zw{^_~?_", "dead_n": 11, "dead_m": 37}
+{"idx": 1341, "result": false, "by": "obstruction", "obstruction": "L~[W{^`wW^`~`~", "time_s": 2.0}
+{"idx": 1344, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.4}
+{"idx": 1347, "T": "N??CFB_]ew^_FwFwB{?", "result": false, "by": "search", "time_s": 32.9, "obstruction": "J~~zw{^`XF_", "dead_n": 11, "dead_m": 37}
+{"idx": 1350, "T": "N??CFB_]bs^_FwFwNo?", "result": false, "by": "search", "time_s": 46.0, "obstruction": "JxM|w~Fp{~_", "dead_n": 11, "dead_m": 38}
+{"idx": 1353, "result": false, "by": "obstruction", "obstruction": "J~~zw{^G{B_", "time_s": 1.2}
+{"idx": 1356, "result": false, "by": "obstruction", "obstruction": "I~~z{{^w_", "time_s": 0.5}
+{"idx": 1359, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.4}
+{"idx": 1362, "T": "N??CFB_Vew^_FwFw^_?", "result": false, "by": "search", "time_s": 54.3, "obstruction": "L~[W|KnB~B{NB~", "dead_n": 13, "dead_m": 45}
+{"idx": 1365, "result": false, "by": "obstruction", "obstruction": "J~~zw{^G{B_", "time_s": 1.5}
+{"idx": 1368, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.5}
+{"idx": 1371, "T": "N??CFB_Vfw^_FwFwB{?", "result": false, "by": "search", "time_s": 33.2, "obstruction": "K~~zw{^gWF_^", "dead_n": 12, "dead_m": 40}
+{"idx": 1374, "result": false, "by": "obstruction", "obstruction": "I~~zx{^Ow", "time_s": 0.5}
+{"idx": 1377, "T": "N??CFB_V`{B{~?^_B{?", "result": false, "by": "search", "time_s": 34.0, "obstruction": "J~~zw{^g]B_", "dead_n": 11, "dead_m": 36}
+{"idx": 1380, "result": false, "by": "obstruction", "obstruction": "K~~zw{^gWF_^", "time_s": 1.8}
+{"idx": 1383, "result": false, "by": "obstruction", "obstruction": "Iz}Gz{~^w", "time_s": 0.4}
+{"idx": 1386, "result": false, "by": "obstruction", "obstruction": "I~~zx{^_w", "time_s": 0.6}
+{"idx": 1389, "result": false, "by": "obstruction", "obstruction": "J~~zw{^G{B_", "time_s": 1.3}
+{"idx": 1392, "T": "N??CFB_FuwB{Fw~?^_?", "result": false, "by": "search", "time_s": 29.5, "obstruction": "J~~zw{^wHF_", "dead_n": 11, "dead_m": 35}
+{"idx": 1395, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.2}
+{"idx": 1398, "result": false, "by": "obstruction", "obstruction": "J~~zx{N{?f_", "time_s": 1.3}
+{"idx": 1401, "result": false, "by": "obstruction", "obstruction": "K~~zw{^gWF_^", "time_s": 1.7}
+{"idx": 1404, "T": "N??CFB_Fo}^_~?~?B{?", "result": false, "by": "search", "time_s": 40.8, "obstruction": "J~~zw{^wN@_", "dead_n": 11, "dead_m": 35}
+{"idx": 1407, "result": false, "by": "obstruction", "obstruction": "J~~zw{^wNA_", "time_s": 1.3}
+{"idx": 1410, "result": false, "by": "obstruction", "obstruction": "J~~zw{^wNA_", "time_s": 1.6}
+{"idx": 1413, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.2}
+{"idx": 1416, "result": false, "by": "obstruction", "obstruction": "K~~zw{^@wF{B", "time_s": 1.6}
+{"idx": 1419, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.3}
+{"idx": 1422, "result": false, "by": "obstruction", "obstruction": "J~~zw{^G{B_", "time_s": 1.3}
+{"idx": 1425, "result": false, "by": "obstruction", "obstruction": "J~~zw{^G{B_", "time_s": 1.3}
+{"idx": 1428, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.2}
+{"idx": 1431, "result": false, "by": "obstruction", "obstruction": "I~~zx}N{?", "time_s": 0.5}
+{"idx": 1434, "result": false, "by": "obstruction", "obstruction": "K~~z{{^wF?oN", "time_s": 1.8}
+{"idx": 1437, "result": false, "by": "obstruction", "obstruction": "K~~z{{^wF?oN", "time_s": 1.8}
+{"idx": 1440, "result": false, "by": "obstruction", "obstruction": "K~~zw{^@wF{B", "time_s": 1.8}
+{"idx": 1443, "result": false, "by": "obstruction", "obstruction": "J~~zw{^gwF_", "time_s": 1.5}
+{"idx": 1446, "T": "N??CFB_E}w^_~?FwB{?", "result": false, "by": "search", "time_s": 31.9, "obstruction": "J~~zw{^x@F_", "dead_n": 11, "dead_m": 37}
+{"idx": 1449, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.2}
+{"idx": 1452, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.8}
+{"idx": 1455, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.7}
+{"idx": 1458, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.7}
+{"idx": 1461, "result": false, "by": "obstruction", "obstruction": "K~~zx{N{?FwF", "time_s": 1.7}
+{"idx": 1464, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.9}
+{"idx": 1467, "T": "N??CFB_Fw~No^_~?No?", "result": false, "by": "search", "time_s": 68.4, "obstruction": "K~~zw{^wF?oN", "dead_n": 12, "dead_m": 40}
+{"idx": 1470, "result": false, "by": "obstruction", "obstruction": "J~~z|{^wCB_", "time_s": 1.4}
+{"idx": 1473, "result": false, "by": "obstruction", "obstruction": "K~~zx{N{?FwF", "time_s": 1.7}
+{"idx": 1476, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.6}
+{"idx": 1479, "result": false, "by": "obstruction", "obstruction": "J~~z|{^wCB_", "time_s": 1.4}
+{"idx": 1482, "result": false, "by": "obstruction", "obstruction": "I~~zx}\\Wo", "time_s": 0.5}
+{"idx": 1485, "result": false, "by": "obstruction", "obstruction": "J~~z|{^wCB_", "time_s": 1.4}
+{"idx": 1488, "result": false, "by": "obstruction", "obstruction": "J~~z|{^wCB_", "time_s": 1.5}
+{"idx": 1491, "result": false, "by": "obstruction", "obstruction": "J~~zx{N{CJ_", "time_s": 1.4}
+{"idx": 1494, "result": false, "by": "obstruction", "obstruction": "K~~zx{N{?FwF", "time_s": 1.8}
+{"idx": 1497, "result": false, "by": "obstruction", "obstruction": "J~~zx{N{?f_", "time_s": 1.4}
+{"idx": 1500, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.3}
+{"idx": 1503, "result": false, "by": "obstruction", "obstruction": "JlNUK}^Nx~_", "time_s": 1.4}
+{"idx": 1506, "result": false, "by": "obstruction", "obstruction": "I~~z{}^?w", "time_s": 0.5}
+{"idx": 1509, "result": false, "by": "obstruction", "obstruction": "I~~zw{^Ww", "time_s": 0.5}
+{"idx": 1512, "T": "N??CB`obW^^_~?^_No?", "result": false, "by": "search", "time_s": 44.1, "obstruction": "I~~z{]N[_", "dead_n": 10, "dead_m": 33}
+{"idx": 1515, "result": false, "by": "obstruction", "obstruction": "J~~zx{^G~?_", "time_s": 1.4}
+{"idx": 1518, "result": false, "by": "obstruction", "obstruction": "K~~zx{N{?FwF", "time_s": 1.6}
+{"idx": 1521, "result": false, "by": "obstruction", "obstruction": "K~~zw{^wF?oN", "time_s": 1.7}
+{"idx": 1524, "result": false, "by": "obstruction", "obstruction": "K~~zw{^wF?oN", "time_s": 1.8}
+{"idx": 1527, "result": false, "by": "obstruction", "obstruction": "J~~zw{^g]B_", "time_s": 1.2}
+{"idx": 1530, "result": false, "by": "obstruction", "obstruction": "J~~zw{^G{B_", "time_s": 1.1}
+{"idx": 1533, "result": false, "by": "obstruction", "obstruction": "K~~zw{^`[R_^", "time_s": 1.6}
+{"idx": 1536, "result": false, "by": "obstruction", "obstruction": "I~~zx{^Ow", "time_s": 0.4}
+{"idx": 1539, "result": false, "by": "obstruction", "obstruction": "K~~zx{NB~_ON", "time_s": 1.6}
+{"idx": 1542, "result": false, "by": "obstruction", "obstruction": "K~~zx{NB~_ON", "time_s": 1.7}
+{"idx": 1545, "result": false, "by": "obstruction", "obstruction": "JlM}MK~N{~_", "time_s": 1.4}
+{"idx": 1548, "result": false, "by": "obstruction", "obstruction": "K~~zw{^gWF_^", "time_s": 1.6}
+{"idx": 1551, "result": false, "by": "obstruction", "obstruction": "J~~zw{^G{B_", "time_s": 1.1}
+{"idx": 1554, "T": "N??EEBoB|wN_NoNoFw?", "result": false, "by": "search", "time_s": 76.9, "obstruction": "K~~xx{N{AFo^", "dead_n": 12, "dead_m": 40}
+{"idx": 1557, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.2}
+{"idx": 1560, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.5}
+{"idx": 1563, "result": false, "by": "obstruction", "obstruction": "I~~zw{^Ww", "time_s": 0.4}
+{"idx": 1566, "result": false, "by": "obstruction", "obstruction": "I~~zx{^gW", "time_s": 0.4}
+{"idx": 1569, "T": "N??EDB_vDwB{FwFw^_?", "result": false, "by": "search", "time_s": 27.4, "obstruction": "J~~xy{^GyF_", "dead_n": 11, "dead_m": 36}
+{"idx": 1572, "result": false, "by": "obstruction", "obstruction": "JlM}MK~N{~_", "time_s": 1.3}
+{"idx": 1575, "T": "N??EDB_v?z^_~?FwB{?", "result": false, "by": "search", "time_s": 29.7, "obstruction": "JxS~g{^x~N_", "dead_n": 11, "dead_m": 37}
+{"idx": 1578, "result": false, "by": "obstruction", "obstruction": "I~~zx{^Ow", "time_s": 0.4}
+{"idx": 1581, "result": false, "by": "obstruction", "obstruction": "J~~z|{^wCB_", "time_s": 1.3}
+{"idx": 1584, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.6}
+{"idx": 1587, "T": "N??EFB_mBw^_FwFwB{?", "result": false, "by": "search", "time_s": 63.9, "obstruction": "J~~xw{^P{F_", "dead_n": 11, "dead_m": 38}
+{"idx": 1590, "T": "N??EFB_}DwN_FwFwB{?", "result": false, "by": "search", "time_s": 70.7, "obstruction": "K~~xw{^@yFo^", "dead_n": 12, "dead_m": 40}
+{"idx": 1593, "T": "N??EFB_}DwBwFwFw^_?", "result": false, "by": "search", "time_s": 73.3, "obstruction": "K~~xw{^@yF{F", "dead_n": 12, "dead_m": 41}
+{"idx": 1596, "result": false, "by": "obstruction", "obstruction": "K~~zw{^wF?oN", "time_s": 1.5}
+{"idx": 1599, "result": false, "by": "obstruction", "obstruction": "K~C\\W^bw{^p~", "time_s": 1.7}
+{"idx": 1602, "result": false, "by": "obstruction", "obstruction": "J~~z|{^wCB_", "time_s": 1.3}
+{"idx": 1605, "result": false, "by": "obstruction", "obstruction": "J~~xw{^GyF_", "time_s": 1.1}
+{"idx": 1608, "result": false, "by": "obstruction", "obstruction": "J~~xw{^GyF_", "time_s": 1.3}
+{"idx": 1611, "T": "N??EFB_v@{FoFw~?B{?", "result": false, "by": "search", "time_s": 59.6, "obstruction": "K~~xw{^G}BwN", "dead_n": 12, "dead_m": 40}
+{"idx": 1614, "T": "N??EFB_v?}Bs~?Fw^_?", "result": false, "by": "search", "time_s": 43.7, "obstruction": "J~~xw{^G~@_", "dead_n": 11, "dead_m": 36}
+{"idx": 1617, "result": false, "by": "obstruction", "obstruction": "K~~xw{^G}B_^", "time_s": 1.5}
+{"idx": 1620, "T": "N??EFB_v?~B{Fw~?^_?", "result": false, "by": "search", "time_s": 45.5, "obstruction": "J~~xw{^G~?_", "dead_n": 11, "dead_m": 36}
+{"idx": 1623, "result": false, "by": "obstruction", "obstruction": "K~~zw{^wF?oN", "time_s": 1.4}
+{"idx": 1626, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 1629, "result": false, "by": "obstruction", "obstruction": "J~~zw{^_~?_", "time_s": 1.1}
+{"idx": 1632, "result": false, "by": "obstruction", "obstruction": "J~~xw{^OyF_", "time_s": 1.1}
+{"idx": 1635, "result": false, "by": "obstruction", "obstruction": "J~~xw{^OyF_", "time_s": 1.0}
+{"idx": 1638, "T": "N??EFB_nBwFoFwFwB{?", "result": false, "by": "search", "time_s": 49.7, "obstruction": "J~~xw{^O{F_", "dead_n": 11, "dead_m": 36}
+{"idx": 1641, "T": "N??EFB_nFw^_FwFwB{?", "result": false, "by": "search", "time_s": 50.5, "obstruction": "K~~xw{^OwF_^", "dead_n": 12, "dead_m": 39}
+{"idx": 1644, "result": false, "by": "obstruction", "obstruction": "K~~zx{N{?FwF", "time_s": 1.4}
+{"idx": 1647, "result": false, "by": "obstruction", "obstruction": "K~~xw{^OwF_^", "time_s": 1.3}
+{"idx": 1650, "result": false, "by": "obstruction", "obstruction": "K~~zw{^wF?oN", "time_s": 1.4}
+{"idx": 1653, "result": false, "by": "obstruction", "obstruction": "I~~z{{^w_", "time_s": 0.4}
+{"idx": 1656, "result": false, "by": "obstruction", "obstruction": "L~~xx{NBwF}@oN", "time_s": 1.4}
+{"idx": 1659, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1662, "result": false, "by": "obstruction", "obstruction": "I~~zx{^gW", "time_s": 0.5}
+{"idx": 1665, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 1668, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1671, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1674, "result": false, "by": "obstruction", "obstruction": "K~~xw{^OwF_^", "time_s": 1.3}
+{"idx": 1677, "result": false, "by": "obstruction", "obstruction": "K~c\\[[Nw~Fp~", "time_s": 1.5}
+{"idx": 1680, "result": false, "by": "obstruction", "obstruction": "K~~xx{NB}H_^", "time_s": 1.5}
+{"idx": 1683, "result": false, "by": "obstruction", "obstruction": "J~~z{|eXgF_", "time_s": 1.2}
+{"idx": 1686, "result": false, "by": "obstruction", "obstruction": "K~~z{{^wF?oN", "time_s": 1.4}
+{"idx": 1689, "result": false, "by": "obstruction", "obstruction": "J~~xw{^G~?_", "time_s": 1.0}
+{"idx": 1692, "T": "N??E@_NBp{]E~?~?]E?", "result": false, "by": "search", "time_s": 25.5, "obstruction": "J~~x}^o{MB_", "dead_n": 11, "dead_m": 36}
+{"idx": 1695, "result": false, "by": "obstruction", "obstruction": "I~~z{}^?w", "time_s": 0.4}
+{"idx": 1698, "result": false, "by": "obstruction", "obstruction": "I~~z{{^w_", "time_s": 0.5}
+{"idx": 1701, "result": false, "by": "obstruction", "obstruction": "I~~z{}^?w", "time_s": 0.4}
+{"idx": 1704, "result": false, "by": "obstruction", "obstruction": "J~~xw{^G~?_", "time_s": 0.9}
+{"idx": 1707, "result": false, "by": "obstruction", "obstruction": "J~~xw{^G~?_", "time_s": 0.9}
+{"idx": 1710, "result": false, "by": "obstruction", "obstruction": "J~~xw{^G~?_", "time_s": 0.9}
+{"idx": 1713, "result": false, "by": "obstruction", "obstruction": "J~~xw{^G~?_", "time_s": 1.0}
+{"idx": 1716, "result": false, "by": "obstruction", "obstruction": "J~~zx{^?~?_", "time_s": 1.1}
+{"idx": 1719, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 1722, "T": "N??FFB_vDw^_FwFwB{?", "result": false, "by": "search", "time_s": 127.5, "obstruction": "J~~ww{^GyF_", "dead_n": 11, "dead_m": 35}
+{"idx": 1725, "T": "N??FFB_vFw^_FwFwB{?", "result": false, "by": "search", "time_s": 258.4, "obstruction": "L~~wxCB?~B{Nw^", "dead_n": 13, "dead_m": 44}
+{"idx": 1728, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1731, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1734, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1737, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1740, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1743, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1746, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.2}
+{"idx": 1749, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1752, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1755, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.2}
+{"idx": 1758, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1761, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.2}
+{"idx": 1764, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 1767, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 1770, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1773, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1776, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 1779, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1782, "result": false, "by": "obstruction", "obstruction": "L~~wxCB?~B{Nw^", "time_s": 1.3}
+{"idx": 1785, "result": false, "by": "obstruction", "obstruction": "J~~ww{^GyF_", "time_s": 0.8}
+{"idx": 1788, "result": false, "by": "obstruction", "obstruction": "J~~ww{^GyF_", "time_s": 0.8}
+{"idx": 1791, "T": "N??F?z_wO|bu~?~?^_?", "result": false, "by": "search", "time_s": 63.5, "obstruction": "L~FgwvcxG^`~B~", "dead_n": 13, "dead_m": 45}
+{"idx": 1794, "result": false, "by": "obstruction", "obstruction": "I~~~x{FoG", "time_s": 0.0}
+{"idx": 1797, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1800, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.1}
+{"idx": 1803, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1806, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1809, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1812, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": 1815, "result": false, "by": "obstruction", "obstruction": "I`NX}~^Nw", "time_s": 0.0}
+{"idx": -1, "done": true}

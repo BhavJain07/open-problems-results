@@ -1,0 +1,5 @@
+0 123 |G|=15 |H|=16 K=8 size<=K:UNSAT size<=K+1:SAT opt=9 t=151.8s
+12 133 |G|=16 |H|=16 K=8 size<=K:UNSAT size<=K+1:SAT opt=9 t=210.6s
+25 125 |G|=16 |H|=16 K=8 size<=K:UNSAT size<=K+1:SAT opt=9 t=73.7s
+123 138 |G|=16 |H|=16 K=8 size<=K:UNSAT size<=K+1:SAT opt=9 t=428.2s
+138 138 |G|=16 |H|=16 K=8 size<=K:UNSAT size<=K+1:SAT opt=9 t=1952.2s

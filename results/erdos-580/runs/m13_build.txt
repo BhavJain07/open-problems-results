@@ -1,0 +1,26 @@
+# m = 13 build/provenance record, Tue Dec  1 18:35:05 EST 2026
+# src/cegar mtime Nov 29 19:15:47 2026: predates the m = 12 relaunch (~19:48) and all m = 13 runs; a few m = 12 rows from the first launch (~19:00) may predate it
+85e4b833e2cb39789734a80179413b466c8482723002e8fa9bea48740b98a5d0  src/cegar
+74354f72e4773f2fac4cdbc8d4b8da7e730ee2aa44ffbf2627100a70006bc979  src/cegar.cpp
+391a2ea1b63b0d43673ca281f39bbd211fe89b870128c1a44ac9fca79e9cb6f6  src/gen.py
+c8af9d1d4f960c446d98ba233b2ce2035c1e5834c0a8fc164205bceced031496  src/check_avoid.py
+adb191c8d04d2a5a103032ffa40a987752e2b70f62d39c2ba7e27c00b5ed2095  src/certify_s.sh
+8caaea7151b69cfac881f041c9608244d2d282090dcd5b128bea0b96e2e550a2  src/pipeline_s.sh
+28c2f06062a5acef19151a349a1fec50e21ff75fa7a400a6743d5fcc0fc9c780  src/todo.sh
+5cbaf6c37a10df68de8346075fe5ae3545b42721b351cd44f4a2c195ca8c59f3  src/certify.sh
+c2801f4dfab9969bae022c44d9775e13593c9c9987aad7a77abacd105c7f2f87  src/pipeline.sh
+405f9850f7040e5da3751fe7be91a2961860cb84f7a9a755c22a7c4bf68eab89  tools/cadical/build/cadical
+711c9386d48cc07ad1314a43af08fa28c9c006296a876b15566c09d07123bf7c  tools/kissat/build/kissat
+03ce8117e0ff30f40ef67aa71fbfd114f355b54ffb36160e7d4b986601ae86c3  tools/drat-trim/drat-trim
+7c8ca34e3fdcdb6b6d9e18a78f3dc92e9a9284a58ebc3337c327512d446daa0e  tools/cake_lpr/cake_lpr
+f42a8cb8fec8b35f1f7d174e8ec147c94cd64ce90f48ad035d0924e804ab34bd  runs/base12.cnf
+3ef79731b86409460128bf631329c065a197975983a4cc7a734c4149eb9db62d  runs/trees12.txt
+ccab1f431a861dc40ba51d570c08854251457c2cbe52d6c4d4a7d4a8367b583e  runs/base13.cnf
+d823157e9d42d1c76a0ae4dfe6e09d8826f68b505ce3056ec09a467a57f74b8b  runs/trees13.txt
+# tool versions
+cadical 3.1.0
+kissat 4.0.4
+# source<->binary check (2026-12-01): src/cegar.cpp rebuilt with
+#   clang++ -O2 -std=c++17 -I tools/cadical/src -o /tmp/cegar src/cegar.cpp tools/cadical/build/libcadical.a
+# (binary hash differs, macOS builds are not bit-reproducible: a9028697a54b9d49...), but its clause
+# files are byte-identical to src/cegar's on m = 13 trees 1200, 900, 600 (K = 5000, seed 1).

@@ -73,7 +73,8 @@ def nonneg_on(g, a, b):
     if a == b: return True
     n = sturm_count(g, a, b)          # roots in (a,b]
     if gb == 0: n -= 1
-    return n == 0
+    if n != 0: return False
+    return pev(g, (a + b) / 2) >= 0   # no interior root: constant sign inside (closes g(a)=g(b)=0 case)
 
 # constraints: each is (coef list of length m+1 over x=(w_0..w_{m-1},p), const) meaning coef.x + const >= 0
 def base_constraints(m):

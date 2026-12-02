@@ -193,6 +193,51 @@ At m = 12 the one tree without a certificate is P12 (tree 0). It is handled in �
     sound.
   - Statement(25) follows by Lemma 0.
 
+### 4.2 m = 13 (n = 26, 27): attempted, stopped, partial (2026-12-01)
+
+**Status:** 71 of the 1301 trees are fully certified: trees 1227–1290, 1292–1294 and 1297–1300 in
+`runs/trees13.txt`. Each has check_avoid OK, cake_lpr VERIFIED UNSAT and drat-trim VERIFIED. The
+other 1229 non-path trees are not certified. **This does not extend the claim:** n ≤ 25 stands.
+
+**P13 by the cited theorem.** P13 is tree 5 at m = 13; the generator's ordering differs for odd m.
+Bazgan–Li–Woźniak Thm 4 applies with n = 26 and k = 13. At least 13 vertices of degree ≥ 13 give a
+path with ≥ 13 edges, i.e. ≥ 14 vertices, and that contains P13, which has 12 edges.
+
+**Pipeline changes for m = 13.** The checks are the same; only the plumbing changed.
+- `src/pipeline_s.sh` has CEGAR write its clauses straight into `runs/m13/t<i>.avoid.gz`, the kept
+  reference copy.
+- `src/certify_s.sh` regenerates the CNF on the fly for each consumer. CaDiCaL's binary LRAT goes
+  through a FIFO into cake_lpr, and kissat's binary DRAT goes through a FIFO into drat-trim's stdin
+  (`-i`).
+- Sizes and sha256 of both proof streams are recorded, so no proof or CNF touches the disk.
+- On m = 12 tree 300 this reproduces the stored CNF, avoid, LRAT and DRAT hashes and sizes exactly.
+  A truncated clause file is correctly reported as SAT and NOT VERIFIED.
+- Every row records K, which was 5000 throughout, and the sha256 of the cegar binary.
+- `src/diskwatch.sh` pauses our own workers below 4.3 GB free.
+- `src/todo.sh` detects the path automatically rather than assuming it is tree 0.
+
+**Why stopped.** The run was not feasible within about 12 h on this shared machine.
+- Even the most star-like trees reached 479k avoidance clauses (tree 1227), about 5× comparable
+  m = 12 trees. The hard m = 12 trees already needed 1.3–1.5M clauses, so the long-legged m = 13
+  trees would plausibly need several million. That is the range where P12's CEGAR stopped
+  converging.
+- Load from other workloads reached 136 on 11 cores. The machine also rebooted once mid-run.
+- Swap growth from other workloads pushed free disk to 1.9 GB. While that lasted, the watchdog kept
+  our workers paused.
+
+**Provenance (fixing an earlier documentation gap).** `runs/m13_build.txt` records the sha256 values
+used for the m = 12 and m = 13 runs:
+- src/cegar `85e4b833e2cb3978…` and cegar.cpp `74354f72e4773f2f…`;
+- gen.py, check_avoid.py, the pipeline scripts, the CaDiCaL 3.1.0, kissat 4.0.4, drat-trim and
+  cake_lpr binaries, and the base and tree files.
+
+The binary's mtime is 2026-11-29 19:15. It predates the m = 12 relaunch (about 19:48) and all of
+m = 13. A few m = 12 rows from the first launch, at about 19:00, may predate it and are tied to
+their CNFs only by hashes. macOS builds are not bit-reproducible. We therefore tied the binary to the
+source behaviourally: rebuilding cegar.cpp gives byte-identical clause files on m = 13 trees 1200,
+900 and 600. The m ≤ 11 runs predate this record. Their outputs are tied to the checked CNFs only by
+the hashes in `cert_m*.jsonl`, which is all soundness needs, since CEGAR output is fully re-checked.
+
 ## 5. Validation of the encoding (`src/validate.py`, `src/independent.py`, `src/check_trees.py`)
 
 - **Trees:** our AHU-based lists for k = 3 to 12 are in bijection with
@@ -247,6 +292,7 @@ work. For n = 24, 25 the dependence is exactly one theorem, applied to one tree,
 ## 7. Caveats
 
 - This is the vertex form only (see §1).
+- m = 13 is only partially done (71 of 1301 trees, §4.2) and is not part of the claim.
 - The result is n ≤ 25 (n ≤ 23 SAT-only), nowhere near Zhao's ineffective n0. It does not prove
   the conjecture.
 - At m = 12 the path P12 rests on a cited theorem, not on our certificates. A SAT certificate for
@@ -289,9 +335,9 @@ Next targets:
 
 - A SAT-only certificate for P12, which would remove the citation. This needs a path-specific
   reduction, since plain CEGAR did not converge at 5.7M clauses.
-- m = 13 (n = 26, 27; 1301 trees). At m = 12 the non-path trees cost about 3 CPU-h of CEGAR and
-  about 9 CPU-h of proof generation and checking, plus 12 GB of transient LRAT. m = 13 is plausible
-  except for the path-like trees.
+- m = 13 (n = 26, 27; 1301 trees). This was attempted (§4.2) and stopped at 71 trees. It needs
+  either a stronger reduction for the long-legged trees or a dedicated machine, likely days of CPU
+  time. The streaming pipeline removes the disk bottleneck.
 
 ## Audit (2026-11-30): CONFIRMED for n ≤ 25 (vertex form). See audit/AUDIT.md.
 Independent encodings, lemma brute force, all 84.7M avoidance clauses re-checked, sample re-solves with CaDiCaL+DRAT, and BLW Thm 4 checked in the authors' PDF. Scope: vertex form only (trees on ≤ n/2 vertices), not the edge form. DRAT verdicts for m ≤ 11 are in drat_m*.jsonl. The statement equals formal-conjectures PR #7133.

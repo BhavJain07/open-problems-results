@@ -1,0 +1,10 @@
+50 7 aut=5:0 exit=10 19s
+OK C4-free, n=50, edges=175, min degree=7, max degree=7
+48 7 aut=3:0 exit=10 7s
+OK C4-free, n=48, edges=168, min degree=7, max degree=7
+48 7 aut=2:0 exit=10 283s
+OK C4-free, n=48, edges=168, min degree=7, max degree=7
+51 7 aut=17:0 exit=20 408s
+51 7 aut=3:0 exit=0 900s
+51 7 aut=5:1 exit=20 5s
+51 7 aut=7:2 exit=0 900s

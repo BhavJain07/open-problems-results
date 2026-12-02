@@ -123,3 +123,61 @@ These claims rest on the correctness of the C code; it was validated as describe
   - pair outputs `pairs_*.txt`;
   - sampled runs in `sat/`;
   - undecided pairs in `ab_r3_33_left.txt` (indices into `max_r3_k3.txt`).
+
+
+## Round 2 (2026-12-02): completed ranges, profile method, cycles, paper
+
+### What changed
+1. **The 87 undecided r = 3 (3,3) pairs are resolved.**
+   - HiGHS MIP (`code/ilp_pairs.py`, zero gap) gives optimum 9 = γγ for all 87, so none is a violation (`results/ilp_r3_33_left.txt`).
+   - HiGHS also re-checked 1,100 random pairs from all four pair lists: all OK (`results/xcheck_ilp_*.txt`).
+2. **Profile method (`code/profile2.c`; paper Thm 3.2).**
+   - **What it proves:** for a fixed G with γ_r(G) = k, the bound γ_r(G□H) ≥ m·k for *every* connected H with γ_r(H) ≥ m, of any size.
+   - **How:** a putative cover with K = mk−1 centres maps each vertex h of H to its capped distance profile to the H-coordinates of the centres. The profile set must satisfy finitely many conditions: good, closed, connected, unique centre zeros, and non-domination. The program enumerates centre multisets in G, takes the greatest closed set of good profiles, and branches on the zero profiles. "PROVEN" means no admissible profile set exists.
+   - **Controls:**
+     - With one extra centre (KPLUS=1) it finds admissible profile sets, so the search is not vacuous. The audit found that on C11 all 55 are realised only by H with γ_r = 1, so this control does not exhibit an H with γ_r ≥ 2.
+     - The fast worklist fixpoint was checked against the naive fixpoint. A first worklist version had an initialisation bug that over-deleted profiles; it was caught by this check and fixed before any reported run.
+   - **Results, all PROVEN, none inconclusive:**
+     - m = 2: all 485 (r=2, γ=3, n ≤ 13) and all 147 (r=3, γ=3, n ≤ 16) edge-maximal graphs with ρ<γ, plus the 7 (r=2, γ=4, n=14) graphs;
+     - m = 3: the 112 (r=2, γ=2, n ≤ 10) edge-maximal graphs;
+     - cycles: m=2 for γ_r(C_n)=3 with r = 2, 3, 4, and m=3 for γ_r(C_n)=2 with r = 2, 3.
+     - Two runs were stopped unfinished and are not claimed: r=4 cycles with m=3, and r=5 cycles.
+3. **Averaging bound** (Lean `card_mul_le_ball_mul`): |V(G)|·γ_r(H) ≤ β·γ_r(G□H) when all r-balls of G have ≤ β vertices. Hence γ_r(C_n□H) ≥ ⌈nγ_r(H)/(2r+1)⌉, which settles (C_n, H) with γ_r(H)=2 unless n ≡ 1..r (mod 2r+1).
+4. **Lean.** Three files under `formal/Formal/CoveringVizingGraph/`, all on standard axioms with no sorry or native_decide:
+   - `Path.lean`: `distVizing_path`, i.e. DV_r for P_n □ H for all n, r and finite H;
+   - `Averaging.lean`: the averaging bound;
+   - `Packing.lean`: unchanged.
+
+### Certified statements now (paper Thm 4.1, Prop 4.2)
+- **r=2:**
+  - DV_2 holds for all pairs with |G|,|H| ≤ 13.
+  - It holds for all H when:
+    - γ_2(G)=3, |G| ≤ 13 and γ_2(H)=2;
+    - γ_2(G) ≥ 4 and |G| ≤ 13;
+    - γ_2(G)=4, |G| ≤ 14 and γ_2(H)=2;
+    - γ_2(G)=2, |G| ≤ 10 and γ_2(H)=3.
+- **r=3:**
+  - DV_3 holds for all pairs with |G|,|H| ≤ 16. This range is now complete.
+  - It holds for all H when:
+    - γ_3(G) ≥ 3 and |G| ≤ 14;
+    - γ_3(G) ≥ 4 and |G| ≤ 16;
+    - γ_3(G)=3, |G| ≤ 16 and γ_3(H)=2.
+- **r=4:**
+  - DV_4 holds for all pairs with |G|,|H| ≤ 16.
+  - It holds for all H when γ_4(G) ≥ 3 and |G| ≤ 16.
+- **Size bound:** every counterexample has a factor with γ_r ≥ 3 and at least 14 / 17 / 17 vertices (r = 2 / 3 / 4).
+- **Cycles (C_n, H), H arbitrary:**
+  - γ_r(H)=2 and n ≢ 1..r (mod 2r+1), for any r;
+  - γ_r(H)=2 and γ_r(C_n) ≤ 3, for r ≤ 4;
+  - γ_r(H)=3 and γ_r(C_n)=2, for r ≤ 3.
+- The previously sampled r=2 sub-case (|G|=11, γ=3 vs |H| = 12–13, γ=2) is now closed by the profile method.
+
+### Not done
+- A general proof that γ_r(H)=2 implies DV_r for r ≥ 2. For r=1 this is Barcalkin–German.
+- Cycles in general.
+- Formalising the profile method or any of the computer-assisted results.
+- Enumeration beyond n = 13 (r=2, γ ≥ 3) or n = 16 (r=3, 4). The canonical form is limited to n ≤ 16 and the class sizes grow quickly.
+
+### Paper
+- `paper/paper.tex` + `refs.bib` (amsart). pdflatex+bibtex gives 6 pages with no warnings or undefined references; `paper.pdf` and `paper.bbl` are included.
+- Every DOI was resolved against doi.org metadata. Clark–Suen's exact title is "Inequality related to Vizing's conjecture".
