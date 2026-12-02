@@ -1,5 +1,7 @@
 # Open problems: attempted, audited, and machine-checked where possible
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24763264.svg)](https://doi.org/10.5281/zenodo.24763264)
+
 Results of a systematic attempt (Nov–Dec 2026) on recognised open problems: Erdős problems, the Kourovka notebook, Tao's Equational Theories Project, and questions posed in recent arXiv papers. Every attempt began with a novelty search. Every claimed result was re-checked by an **independent adversarial audit**: separately written code plus a literature search. Outcomes are reported honestly, including the many problems that turned out to have been solved first by someone else.
 
 **Author:** Bhav Jain. This work was carried out with substantial assistance from AI systems (Anthropic Claude) under the author's direction. All claims were independently re-verified, and the author is responsible for any errors.
@@ -66,6 +68,10 @@ lake build
 ## Large data
 
 Clause files, certificates and term lists are attached to GitHub releases: **data-v1** (`open-problems-data-v1.tar.gz`) and **data-v2** (`open-problems-data-v2.tar.gz`, additions from the Dec 2 round). SHA-256 sums for the latest are in `DATA_SHA256SUMS.txt`. The tarball keeps the same paths as `results/`.
+
+## Citation
+
+Please cite the archived version: Bhav Jain, *Open problems: attempted, audited, and machine-checked results*, Zenodo, [doi:10.5281/zenodo.24763264](https://doi.org/10.5281/zenodo.24763264) (this DOI always resolves to the latest version). See also `CITATION.cff`.
 
 ## Licence
 

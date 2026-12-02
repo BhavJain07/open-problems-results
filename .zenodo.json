@@ -1,0 +1,9 @@
+{
+  "title": "Open problems: attempted, audited, and machine-checked results (Erdős problems, Kourovka notebook, and recent arXiv questions)",
+  "upload_type": "software",
+  "creators": [{"name": "Jain, Bhav"}],
+  "license": "cc-by-4.0",
+  "description": "<p>Results of a systematic, audited attempt on recognised open problems in combinatorics, group theory and number theory. Headline results: every signed graph on 8 vertices is switching-reconstructible (Bondy–Mercier); R(C<sub>4</sub>, K<sub>1,39</sub>) = 46, i.e. f(46) = 7 in Erdős problem #85; the vertex form of the Erdős–Füredi–Loebl–Sós conjecture (Erdős #580) holds for all n ≤ 25; the edge Folkman number F<sub>e</sub>(3,3; K<sub>4</sub> with one edge subdivided) exists. Also partial results on Milojević–Sudakov, distance-r Vizing, Kourovka 20.51, 2-planar chromatic number and others. Contains papers (LaTeX + PDF), code, SAT certificates (LRAT/DRAT), independent audit reports and a Lean 4 + Mathlib library (standard axioms only). Large data are attached to the GitHub releases data-v1 and data-v2.</p><p>Produced with substantial AI assistance (Anthropic Claude) under the author's direction; every claim was re-verified by an independent adversarial audit. Not yet peer-reviewed.</p>",
+  "keywords": ["Erdős problems", "Ramsey numbers", "signed graphs", "graph reconstruction", "Folkman numbers", "SAT", "computer-assisted proof", "Lean 4", "formal verification"],
+  "related_identifiers": [{"identifier": "https://github.com/BhavJain07/open-problems-results", "relation": "isSupplementTo", "resource_type": "software"}]
+}
