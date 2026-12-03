@@ -17,3 +17,10 @@ n5_T7.lrat.gz sha256(uncompressed)=0b51e6f8c62515f3cc686b57384a3a57373a6ce3d9713
 n6_T14.lrat.gz sha256(uncompressed)=7027df210d41a3ecfc65ab54149f36257598bcff6c40241a45bc4dca0c32cf23 bytes=11282
 n7_T23.lrat.gz sha256(uncompressed)=f86e7c3d328e0d6b914f38b3810aa1e80987944b61b5bc0330c285f362233722 bytes=531250
 n8_T36.lrat.gz sha256(uncompressed)=02bd4f2ffbdc98a138577634a0b0d2febdc247a496973f8aa977944b74675621 bytes=118003356
+n=8 m=46 k=4 k4max=-1 | cadical: s UNSATISFIABLE | lrat-check(stream): c VERIFIED | proof_sha256=c253904c56f6141686ea40c2cc3afe5a6b7031c6286f5501dcb785b5414a0cac | 2s | cnf_sha256=5b2e4407139b6e9befdc746bbc9e5d36151c02852325f45aa2b728b9983bf844
+n=8 m=52 k=6 k4max=-1 | cadical: s UNSATISFIABLE | lrat-check(stream): c VERIFIED | proof_sha256=f40cb380bef798ff0bf2a1d511e749ad7ea78e14e47e058b20392a1c1baa45e3 | 0s | cnf_sha256=91dd8737cac2d62d1a8a43b97db6775b97c091a6cb21e4ab1ba3e5327066f041
+n=8 m=37 k=1 k4max=-1 | cadical: s UNSATISFIABLE | lrat-check(stream): c VERIFIED | proof_sha256=ba34a8aef8e1579a5ff4abd826af995e3fa224f43335aa2d12cf0b57795b5856 | 1s | cnf_sha256=163fdd815089f0951ea0364cbf9fa4d0497a6dc28e9a6dee7935a7ce06d2e751
+n=8 m=40 k=2 k4max=-1 | cadical: s UNSATISFIABLE | lrat-check(stream): c VERIFIED | proof_sha256=39aa9b9412261d0a78830b2025dc2668554b7e98309f00b5462fa9d38948a9f9 | 10s | cnf_sha256=d1060de0c942effc4e325c352f5ab16edba4d582ca483ccebd23c957c37cef39
+n=8 m=43 k=3 k4max=-1 | cadical: s UNSATISFIABLE | lrat-check(stream): c VERIFIED | proof_sha256=205dada805c8e673d9356de82848c4c3dc7017db43ca3997f26094885c9bfe25 | 10s | cnf_sha256=5960239f6157f90fa863b8f82345e77e56e9a22de6eb6a629762c673fc2c58f6
+n=8 m=49 k=5 k4max=-1 | cadical: s UNSATISFIABLE | lrat-check(stream): c VERIFIED | proof_sha256=02d30c04bc9e04d4ec40fee49f8dcc7fc317cbacd2f70ab9437c3432e4edbbf1 | 0s | cnf_sha256=8d35ba0390e682238575479a9e48f83de5202075efbad8e256a46a1119399c7d
+n=8 m=55 k=7 k4max=-1 | cadical: s UNSATISFIABLE | lrat-check(stream): c VERIFIED | proof_sha256=06dd2c8646eb75e503c5868e87ea86795512ae0536a81090cfac1a6f622d1114 | 0s | cnf_sha256=e8d1bb36ed3173934c0800783503492d4c4ec1810a360eef7d0d8ce52808ae71

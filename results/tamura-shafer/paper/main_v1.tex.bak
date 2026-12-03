@@ -1,0 +1,173 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\providecommand{\doi}{}\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\op}{\mathrm{op}}
+
+\title[Tamura--Shafer for semigroups of order at most seven]{Semigroups of order at most seven are determined by their power semigroups}
+\author{Bhav Jain}
+\date{December 3, 2026}
+\subjclass[2020]{Primary 20M10; Secondary 20M14, 68V05}
+\keywords{power semigroup, global semigroup, globally determined, Tamura--Shafer problem, small semigroups, computer-assisted proof, graph isomorphism}
+
+\begin{document}
+
+\begin{abstract}
+For a semigroup $S$, the power semigroup $\Pow(S)$ is the set of nonempty subsets of $S$ under the setwise product. The Tamura--Shafer problem asks whether $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for finite semigroups $S$ and $T$. It goes back to the 1960s and is still open; it is known to fail for infinite semigroups. We show by an exhaustive, certified computation that the answer is yes whenever $|S|\le 7$. Starting from the Distler--Mitchell library of semigroups of order at most $7$ up to isomorphism and anti-isomorphism ($836{,}021$ of order $7$), we adjoin the opposites of the non-self-dual ones. This gives all $1{,}627{,}672$ semigroups of order $7$ up to isomorphism. We then show that their $127$-element power semigroups are pairwise non-isomorphic. Two independently written programs carry out the computation. The first separates the power semigroups by colour-refinement invariants and decides the remaining $43{,}727$ cases with canonical forms computed by \texttt{nauty}. The second uses different invariants and an exact backtracking isomorphism search of its own. Of the semigroups of order $7$, $97\%$ are neither monoids, completely regular nor inverse, and $74\%$ are $3$-nilpotent. So the result goes well beyond the classes previously known to be globally determined.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $S$ be a semigroup. Its \emph{power semigroup} (or \emph{global semigroup}) $\Pow(S)$ is the set of all nonempty subsets of $S$ with the product $XY=\{xy: x\in X,\ y\in Y\}$. An isomorphism $S\to T$ induces an isomorphism $\Pow(S)\to\Pow(T)$. A class $\mathcal C$ of semigroups is \emph{globally determined} if $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for all $S,T\in\mathcal C$.
+
+Tamura and Shafer~\cite{TS67} asked whether the class of all semigroups is globally determined; Schein raised the question independently. Mogiljanskaja~\cite{Mog73} showed that it is not. For finite semigroups the question remains open; it is Problem~5.1 of the Lyapin notebook~\cite{Lyapin}. Tamura announced a positive answer for finite semigroups~\cite{Tam87}, but no proof appeared. The question is recorded as open in~\cite{HN09} and in the recent papers~\cite{Tri24,LT26inv,DL26}.
+
+Many classes of finite semigroups are known to be globally determined:
+\begin{itemize}
+\item groups (Shafer~\cite{Sha67});
+\item semilattices (Kobayashi~\cite{Kob84}; Gould, Iskra and Tsinakis~\cite{GIT84});
+\item completely $0$-simple semigroups (Tamura~\cite{Tam86});
+\item Clifford semigroups (Gan and Zhao~\cite{GZ14});
+\item completely regular semigroups (Yu and Zhao~\cite{YZ25});
+\item inverse semigroups (Liu and Tringali~\cite{LT26inv});
+\item monoids, even against arbitrary semigroups (Damele and Loi~\cite{DL26}).
+\end{itemize}
+See also~\cite{Tri24,LT25,LT26grp,LTW26} for the cancellative and infinite settings.
+
+Asymptotically almost all finite semigroups, however, are $3$-nilpotent, i.e.\ satisfy $xyz=z'$ for a fixed zero $z'$ and all $x,y,z$~\cite{KRS76,Dis10}. None of the classes above contains them. We prove the following.
+
+\begin{theorem}\label{thm:main}
+Let $S$ and $T$ be semigroups with $|S|\le 7$. If $\Pow(S)\cong\Pow(T)$, then $S\cong T$.
+\end{theorem}
+
+The proof reduces the theorem to a finite computation (Section~\ref{sec:reduction}), which we carry out twice with independently written programs (Section~\ref{sec:computation}). As far as we know, no exhaustive computation of this kind has been reported before. Damele and Loi~\cite[Remark~9.4]{DL26} computed a related kernel for monoids of order at most~$5$.
+
+\section{Reduction to a finite computation}\label{sec:reduction}
+
+\begin{lemma}\label{lem:basic}
+Let $S$ and $T$ be finite semigroups.
+\begin{enumerate}
+\item $|\Pow(S)|=2^{|S|}-1$. Hence $\Pow(S)\cong\Pow(T)$ implies $|S|=|T|$.
+\item $\Pow(S^{\op})=\Pow(S)^{\op}$ as semigroups on the same underlying set.
+\item If $S\cong T$ then $\Pow(S)\cong\Pow(T)$; if $S$ is anti-isomorphic to $T$ then $\Pow(S)$ is anti-isomorphic to $\Pow(T)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) is clear. For (2), the product of $X$ and $Y$ in $\Pow(S^\op)$ is $\{y x: x\in X, y\in Y\}=YX$. For (3), a map $\varphi$ induces $X\mapsto\varphi(X)$.
+\end{proof}
+
+Fix $n$, and let $L_n$ be a set of representatives of the semigroups of order~$n$ up to isomorphism and anti-isomorphism. Call $S$ \emph{self-dual} if $S\cong S^\op$. Then
+\[
+R_n \;=\; L_n\ \cup\ \{S^{\op}: S\in L_n \text{ not self-dual}\}
+\]
+is a set of representatives up to isomorphism. By Lemma~\ref{lem:basic}(1), Theorem~\ref{thm:main} for order~$n$ is equivalent to the following statement:
+\begin{equation}\label{eq:claim}
+\text{the semigroups $\Pow(R)$, $R\in R_n$, are pairwise non-isomorphic.}
+\end{equation}
+By Lemma~\ref{lem:basic}(2), the claim covers both the case $\Pow(S)\cong\Pow(T)$ and the case where $\Pow(S)$ is anti-isomorphic to $\Pow(T)$ for $S,T\in L_n$. We take $L_n$ from the \textsf{Smallsemi} library of Distler and Mitchell~\cite{smallsemi,Dis10}, which is complete for $n\le 8$. The data files store each multiplication table explicitly for $n\le 7$, and we decode them directly, without GAP. As a consistency check, both of our programs recompute self-duality and recover the known numbers $|R_n|$ of semigroups up to isomorphism (OEIS A027851):
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$|L_n|$ & 4 & 18 & 126 & 1{,}160 & 15{,}973 & 836{,}021\\
+self-dual & 3 & 12 & 64 & 405 & 3{,}312 & 44{,}370\\
+$|R_n|$ & 5 & 24 & 188 & 1{,}915 & 28{,}634 & 1{,}627{,}672\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Invariants.} An \emph{invariant} is a function $f$ on finite magmas with $f(Q)=f(Q')$ whenever $Q\cong Q'$. If $f(\Pow(S))\ne f(\Pow(T))$ then $\Pow(S)\not\cong\Pow(T)$. To prove~\eqref{eq:claim} it therefore suffices to group $R_n$ by an invariant and to decide isomorphism exactly within each group of size at least two. Hash collisions do no harm: they only enlarge the groups that are tested exactly.
+
+\section{The computation}\label{sec:computation}
+
+We index $\Pow(S)$ by bitmasks $1,\dots,2^n-1$ and compute its Cayley table, of at most $127\times127$ entries.
+
+\subsection{Program A}
+\begin{enumerate}
+\item \emph{Colour refinement.} Start from a colouring by the local properties $X^2=X$ and $X^3=X^2$, together with, for each $X$, the multiset over $Y$ of the equality pattern of $(X,Y,XY,YX)$. Refine with
+\[
+c'(X)=h\bigl(c(X),\ \{\!\{(c(Y),c(XY),c(YX),\text{pattern}(X,Y)) : Y\}\!\}\bigr)
+\]
+until the number of colour classes stops growing. The invariant $f_1$ is a hash of the final multiset of colours and the number of rounds. Every step commutes with relabelling, so $f_1$ is an invariant.
+\item \emph{One level of individualisation.} For pairs not separated by $f_1$, let $C$ be the smallest non-singleton colour class, with ties broken by the colour value. For each $x\in C$, individualise $x$, refine again, and hash the result. The invariant $f_2$ is the multiset of these hashes.
+\item \emph{Canonical forms.} The remaining pairs are decided by \texttt{nauty}~2.8.9~\cite{nauty} (sparse mode). A magma $(Q,\cdot)$ with $m$ elements is encoded as a graph with vertex classes $E_x,L_x,R_x,O_x$ ($x\in Q$) and $Q_{x,y}$ ($x,y\in Q$), in five fixed colours. The edges are $E_x L_x$, $E_x R_x$, $E_x O_x$, and $Q_{x,y}L_x$, $Q_{x,y}R_y$, $Q_{x,y}O_{x\cdot y}$. Colour-preserving isomorphisms of these graphs correspond exactly to isomorphisms of the magmas. We compare the canonically labelled graphs.
+\end{enumerate}
+
+\subsection{Program B (independent)}
+Program B was written separately, shares no code with Program A, and does not use \texttt{nauty}.
+\begin{enumerate}
+\item It rebuilds $\Pow(S)$ directly from the definition, and decides self-duality of each $S$ by brute force over all $n!$ bijections.
+\item \emph{Profiles.} Each $X\in\Pow(S)$ gets an exact profile: whether $X$ is idempotent, the index and period of $X$, the sizes $|X\Pow|$, $|\Pow X|$ and $|X\Pow X|$, the numbers of $Y$ with $XY=Y$, $YX=Y$, $XY=X$, $YX=X$, $Y^2=X$ and $XY=YX$, and the number of factorisations $X=YZ$. Note that $|X\Pow|$ is not a colour-refinement invariant. The profiles are refined three times, using sorted multisets of triples, and the invariant $g$ is a $128$-bit hash of the sorted final profile list.
+\item \emph{Exact search.} Each pair with equal $g$ is decided by a backtracking search for an isomorphism $\Pow(S)\to\Pow(T)$. The search uses joint refinement and individualisation: it always branches on the first element of the smallest non-singleton cell of $\Pow(S)$, and tries every element of the matching cell of $\Pow(T)$. Every isomorphism found is verified entry by entry. The only pruning is the twin rule of Lemma~\ref{lem:twin}.
+\end{enumerate}
+
+\begin{lemma}\label{lem:twin}
+Let $Q$ be a finite magma. Suppose $y\ne y'$ in $Q$ have the same row and the same column of the Cayley table, and neither occurs as an entry of the table. Then the transposition $(y\ y')$ is an automorphism of~$Q$.
+\end{lemma}
+\begin{proof}
+Let $\tau=(y\ y')$. Since $y$ and $y'$ have equal rows and columns, $\tau(a)\tau(b)=ab$ for all $a,b$. Since $ab\notin\{y,y'\}$, also $\tau(ab)=ab$.
+\end{proof}
+
+In the search, a candidate image $y'$ is skipped only if an earlier candidate $y$ in the same cell is such a twin of $y'$ and neither has been individualised on the current branch. The automorphism $(y\ y')$ then fixes the branch and the colouring, which is computed equivariantly. So it maps the subtree for $y'$ onto the subtree for $y$, which has already been searched. Hence the search is complete.
+
+\subsection{Controls}
+Both exact tests were run on positive controls, namely pairs $(S,S^\op)$ with $S$ self-dual. Here $\Pow(S)\cong\Pow(S^\op)$ holds by Lemma~\ref{lem:basic}. All $12$ controls at order~$6$ and all $22$ at order~$7$ were found isomorphic, the latter including $15$ $3$-nilpotent semigroups. Program B's search was also run on all pairs that Program A could only separate with \texttt{nauty}.
+
+\section{Results}
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$n$ & $|R_n|$ & A: groups after $f_1$ & A: objects after $f_2$ & A: \texttt{nauty} isomorphic & B: pairs left by $g$\\
+\midrule
+$\le 4$ & $217$ & $0$ & $0$ & -- & $0$\\
+$5$ & $1{,}915$ & $5$ & $0$ & -- & $0$\\
+$6$ & $28{,}634$ & $321$ & $206$ & $0$ & $0$\\
+$7$ & $1{,}627{,}672$ & $54{,}718$ & $43{,}727$ & \textbf{0} & \textbf{12}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both programs confirm~\eqref{eq:claim} for every $n\le 7$, which proves Theorem~\ref{thm:main}. At order~$7$, the invariant $g$ of Program~B leaves only $12$ pairs. Each is a pair $(\Pow(S),\Pow(S)^{\op})$ with $S$ not self-dual, and both programs show that the two semigroups in each pair are not isomorphic. Program~B's exact search also re-decided all $34{,}792$ pairs inside the $19{,}658$ groups that Program~A passed to \texttt{nauty}, and found no isomorphism (at most $11$ search nodes per pair).
+
+\begin{remark}
+Among the $1{,}627{,}672$ semigroups of order $7$, there are $1{,}199{,}990$ ($73.7\%$) $3$-nilpotent ones and $1{,}580{,}086$ ($97.1\%$) that are neither monoids, completely regular nor inverse (a negligible number of these are completely $0$-simple, a class covered by Tamura). So most of the cases covered here were not covered by the general theorems listed in the introduction. Collisions of invariants concentrate on $3$-nilpotent semigroups; at order~$6$, $670$ of the $770$ semigroups in groups left by $f_1$ are $3$-nilpotent. For such $S$, $\Pow(S)$ is again $3$-nilpotent, and its many twin elements make it highly symmetric.
+\end{remark}
+
+\begin{remark}
+Order $8$ is beyond the present computation. \textsf{Smallsemi} contains $1{,}843{,}120{,}128$ semigroups of order~$8$ up to isomorphism and anti-isomorphism. Of these, $11{,}433{,}106$ are stored explicitly, and the remaining $1{,}831{,}687{,}022$ are $3$-nilpotent semigroups generated on demand. A proof that finite $3$-nilpotent semigroups are globally determined would reduce order~$8$ to the explicitly stored ones; this would still be a large computation, since each power semigroup has $255$ elements. Note that if $S$ is $3$-nilpotent and $\Pow(S)\cong\Pow(T)$, then $T$ is $3$-nilpotent, because $\Pow(T)$ is $3$-nilpotent exactly when $T$ is.
+\end{remark}
+
+\section*{Data and code availability}
+\sloppy The C sources, the decoder for the \textsf{Smallsemi} data files, logs and result files are in the folder \texttt{results/tamura-shafer} of the repository
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results} (archived at \url{https://doi.org/10.5281/zenodo.24763264}).\end{center}
+The whole computation takes about four CPU-hours on a laptop.
+
+\section*{Acknowledgements}
+The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author; all claims were independently re-verified by separately written code. We thank Andreas Distler and James D.~Mitchell for the \textsf{Smallsemi} library, and Brendan McKay and Adolfo Piperno for \texttt{nauty}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

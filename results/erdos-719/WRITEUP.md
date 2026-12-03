@@ -66,7 +66,11 @@ So n ≤ 9 is proved, conditional on Parker's theorem and ex(9) = 54.
 - Σ x = m exactly. This is WLOG because ν is monotone.
 - For every packing P in the cut list: at most k−1 blocks of P lie in G. This is a single clause when |P| = k.
 - Lex-leader symmetry breaking.
-- For n = 8, S(8, 3k+34, k) for k = 1..7 are all UNSAT and LRAT-VERIFIED by cake_lpr. Proofs are 13 KB–94 MB; cert/CERTLOG.txt has timings.
+- For n = 8, S(8, 3k+34, k) for k = 1..7 are all UNSAT and certified twice:
+  - by cake_lpr, on the first CNF version (≥ m edges);
+  - by streamed lrat-check, on the current version (= m edges, via `src/certify.sh`).
+  
+  Proofs are 13 KB–94 MB uncompressed. Proofs are now streamed through a FIFO, so none is stored. cert/CERTLOG.txt records the CNF and proof sha256 and the timings. The older gzipped proofs kept in cert/ are all under 30 MB.
 - Controls with genuine witnesses: cegar2 finds actual graphs with ν < k for S(8,36,1) (the Turán graph) and S(8,40,3), with and without the k4 cap. So the encoding does not over-constrain.
 
 The two encodings were written independently: C++ search with sequential counters, and Python certificate generation with totalizers. The only shared trust is in the cut lists, which are checked data.
@@ -114,7 +118,7 @@ This is evidence only. The landscape is dominated by K₄³-free graphs with ν 
 - `results/cuts_n*.txt`, `results/thr/*.txt`: cut lists (certificate data). `results/thr/summary.txt`, `results/anneal.log`.
 - `cert/*.cnf`, `cert/*.lrat.gz`, `cert/CERTLOG.txt`.
 
-Reproduce a threshold certificate with `src/certify.sh 8 43 3`. For encoding A, run `python3 src/mkcert.py 8 36 results/cuts_n8.txt x.cnf`, then `cadical --lrat=true --binary=false x.cnf x.lrat`, then `cake_lpr x.cnf x.lrat`.
+Reproduce a threshold certificate with `src/certify.sh 8 43 3`; the proof is streamed and not stored. For encoding A, run `python3 src/mkcert.py 8 36 results/cuts_n8.txt x.cnf`, then `cadical --lrat=true --binary=false x.cnf x.lrat`, then `cake_lpr x.cnf x.lrat`.
 
 **Trust base for the n ≤ 8 certificates:**
 - mkcert.py / mkcert2.py (about 150 lines each);

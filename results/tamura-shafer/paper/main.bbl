@@ -71,6 +71,11 @@ Brendan~D. McKay and Adolfo Piperno, \emph{Practical graph isomorphism, {II}},
 E.~M. Mogiljanskaja, \emph{Non-isomorphic semigroups with isomorphic semigroups
   of subsets}, Semigroup Forum \textbf{6} (1973), 330--333.
 
+\bibitem{OEIS}
+{OEIS Foundation Inc.}, \emph{The {O}n-{L}ine {E}ncyclopedia of {I}nteger
+  {S}equences}, \url{https://oeis.org}, 2026, Sequences A027851, A058133,
+  A383885.
+
 \bibitem{Sha67}
 Jean Shafer, \emph{Note on power semigroups}, Math. Japon. \textbf{12} (1967),
   32.

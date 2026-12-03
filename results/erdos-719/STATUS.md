@@ -24,8 +24,11 @@ Erdős #719 (Erdős–Sauer) is still open as of 2026-12-03. Nobody has solved i
 
 **No paper**: not a full solution and not a counterexample.
 
-## Runs (nohup; cut files are checkpoints, and cegar2 reloads them on restart)
-- `src/cegar2 10 88 5 results/thr/n10_m88_k5.txt 40 1 28`: k4 cap 28. Log: logs/thr_n10_k5cap.log.
-- `src/cegar2 10 91 6 results/thr/n10_m91_k6.txt 40 1 35`: k4 cap 35. Log: logs/thr_n10_k6cap.log.
-- `src/cegar2b 10 88 5 results/thr/n10_m88_k5_del.txt 40 1 28 75 54 36`: adds deg(v) ≥ 22 and pair-degree ≥ 40, valid given Erdős–Sauer at n = 9 and 8. Log: logs/thr_n10_k5del.log.
-- When a run ends, "UNSAT n=10 …" is appended to results/thr/summary*.txt. Then certify with `src/certify.sh`. The k4max and deletion options must be passed through to mkcert2.py; the deletion option is not yet supported there.
+## Runs still going at report time (nohup; `src/deadline.sh` stops them at 16:00 on 2026-12-03)
+None of them had finished the first master SAT call after 65–80 CPU-minutes.
+- `src/cegar2 10 88 5 results/thr/n10_m88_k5.txt 40 1 28`: S(10,88,5) with k4 cap 28. Log: logs/thr_n10_k5cap.log.
+- `src/cegar2b 10 88 5 results/thr/n10_m88_k5_del.txt 40 1 28 75 54 36`: the same, plus deg(v) ≥ 22 and pair-degree ≥ 40. These are valid given Erdős–Sauer at n = 9 (Zeraoulia + Parker) and n = 8 (ours). Log: logs/thr_n10_k5del.log.
+- `kissat cert/thr_n10_m91_k6_cap35.cnf` (no proof output): the static mkcert2 CNF for S(10,91,6) with cap 35 and 56 cuts. Log: logs/kissat_n10_m91_k6.out.
+- The CEGAR runs append "UNSAT n=10 …" to results/thr/summary*.txt. A kissat UNSAT must then be re-proved with a streamed certificate: `src/certify.sh 10 91 6 35`, which runs CaDiCaL → FIFO → lrat-check and stores no proof.
+- An earlier kissat run on this CNF wrote a DRAT proof that reached 1.2 GB in 10 min on a disk that is 98% full. We stopped it and deleted the proof.
+- Proof storage policy: every proof in cert/ is under 30 MB gzipped. From now on proofs are streamed, and only their sha256 is kept (cert/CERTLOG.txt).

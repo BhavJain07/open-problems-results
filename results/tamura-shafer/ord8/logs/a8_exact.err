@@ -1,0 +1,35 @@
+groups done 20000 / 359645, P-pairs 56
+groups done 40000 / 359645, P-pairs 122
+groups done 60000 / 359645, P-pairs 176
+groups done 80000 / 359645, P-pairs 236
+groups done 100000 / 359645, P-pairs 296
+groups done 120000 / 359645, P-pairs 363
+groups done 140000 / 359645, P-pairs 431
+groups done 160000 / 359645, P-pairs 494
+groups done 180000 / 359645, P-pairs 551
+groups done 200000 / 359645, P-pairs 611
+groups done 220000 / 359645, P-pairs 675
+groups done 240000 / 359645, P-pairs 730
+groups done 260000 / 359645, P-pairs 796
+groups done 280000 / 359645, P-pairs 848
+groups done 300000 / 359645, P-pairs 897
+groups done 320000 / 359645, P-pairs 939
+groups done 340000 / 359645, P-pairs 1005
+     5136.57 real      3481.05 user        23.66 sys
+           651182080  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              802474  page reclaims
+                1654  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               28727  voluntary context switches
+             3720802  involuntary context switches
+      36890725213916  instructions retired
+      10894999595693  cycles elapsed
+           741084800  peak memory footprint

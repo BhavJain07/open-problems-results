@@ -116,3 +116,13 @@ Queue: L5 (Robinson's Ψ conjecture, GAP sweep), L6 (RP⁵ minimum vertices: 24?
 - **Tamura–Shafer (2026-12-03): NEW, AUDIT CONFIRMED.**
   - P(S) ≅ P(T) implies S ≅ T for all |S| ≤ 7. Two independent C programs plus an independent auditor's code; self-duality brute-forced; invariants tested for equivariance.
   - Paper: tamura-shafer/paper. Race: kogaion lists it as a candidate; a Zenodo user is working through Lyapin's list.
+- **Erdős #719 (Erdős–Sauer, r = 3), 2026-12-03: PARTIAL / REPLICATION.**
+  - Independent LRAT-certified proof for n ≤ 8 (no Turán tables or Parker needed); Zeraoulia's n ≤ 9 re-derived.
+  - n = 10 reduced to S(10,88,5) and S(10,91,6); SAT runs unfinished (stop at 16:00).
+  - Annealing found no counterexample at n = 10, 11. Still open; no paper.
+- **Tamura–Shafer round 2 (2026-12-03): AUDIT CONFIRMED (audit/AUDIT2.md, all 7 claims); paper v2 written.**
+  - Order 8 settled for all non-3-nilpotent S: 22.5M classes, two independent programs, counts match OEIS.
+  - Theorem (all orders): 3-nilpotent S with row/column-monochromatic tables are globally determined.
+  - Negative: singletons are not intrinsic in P(S) (order-5 example).
+  - Frame certificate independently re-proves the order-7 3-nilpotent part.
+  - Order 8 remains open only for 3-nilpotent, non-monochromatic S.
