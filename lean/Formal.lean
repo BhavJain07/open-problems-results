@@ -18,6 +18,9 @@ import Formal.GroupTesting.Defs
 import Formal.Kotzig.AutBound
 import Formal.Kourovka.K2051
 import Formal.MilojevicSudakov.Product
+import Formal.Parrondo.Bellman
+import Formal.Parrondo.Instance
+import Formal.Parrondo.Reduction
 import Formal.SignedRecon.Defs
 import Formal.SignedRecon.Examples
 import Formal.Soltes.Basic

@@ -1,0 +1,26 @@
+{
+ "written": "before any simulation was run",
+ "seed": 20261128,
+ "players": 10000,
+ "burn_in": 400,
+ "steps": 4000,
+ "estimator": "mean over players of (capital gain over the measured steps / steps); players are independent, so the CI is mean +/- z * sd/sqrt(players)",
+ "confidence": "99.9% per strategy (z = 3.2905), i.e. family-wise >= 99.1% over 9 strategies (Bonferroni)",
+ "tests": [
+  "T1: every interval contains the exact drift computed by verify (all 9)",
+  "T2: the intervals for A, B (capital) and B' (history) lie entirely below 0",
+  "T3: the intervals for mix 1/2, mix gamma*, ABB, AABB, ABABB and the history mix lie entirely above 0"
+ ],
+ "strategies": [
+  "A",
+  "B",
+  "mix_1/2",
+  "mix_gamma*",
+  "ABB",
+  "AABB",
+  "ABABB",
+  "history_Bprime",
+  "history_mix_1/2"
+ ],
+ "parameters": "capital games: eps = 1/200 (Harmer-Abbott); history games: eps = 3/1000 (PHA 2000); gamma* = 0.40816 (rounded drift-maximising mixing probability)"
+}

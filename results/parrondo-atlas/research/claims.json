@@ -1,0 +1,123 @@
+[
+ {
+  "id": "baseline_harmer_abbott",
+  "statement": "Reproduction. Exact rational drifts of the Harmer-Abbott games (eps=1/200, M=3): A = -1/100, B = -73443/8446300 (-0.008695), 50/50 random mix = +223/14200 (+0.015704); ABB, AABB, ABABB win. At eps=0 the stationary laws are 5/13 (B) and 245/709 (mix) with win probability 727/1418, as published. History game (PHA 2000, eps=3/1000): B' = -2/301, 50/50 mix = +4/693.",
+  "status": "PROVED",
+  "certificate_path": "certs/baseline.json",
+  "checker": "parrondo.check (baseline_harmer_abbott)",
+  "runtime_s": 0.0,
+  "passed": true,
+  "detail": "eps_0.005: B -0.008695, mix +0.015704, pi0(B) 0.38361; eps_0: B +0.000000, mix +0.025388, pi0(B) 0.38462; literature 5/13, 245/709, 727/1418: True; lab 38.36%: True; signs: True; history: True",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "ring_current_region",
+  "statement": "Classical (Harmer-Abbott-Taylor 2000; Pyke 2003, eq. 4.9). For a capital-dependent game with modulus M and coins w_i in (0,1), the probability current across every edge equals prod w - prod l (telescoping proof, all M), so the drift is M(prod w - prod l)/Z with Z a positive polynomial; machine-checked symbolically for M=2..10. Hence, for B with coin p1 at residue 0 and p2 elsewhere, the paradox region of the gamma-mixture is {a<1/2} & {f_M(p1,p2) < 0} & {f_M(q0,q) > 0}, f_M(x,y) = x y^(M-1) - (1-x)(1-y)^(M-1), q_i = gamma a + (1-gamma) p_i.",
+  "status": "PROVED",
+  "certificate_path": "certs/ring_identity.json",
+  "checker": "parrondo.check (ring_current_region)",
+  "runtime_s": 0.38,
+  "passed": true,
+  "detail": "edge-current lemma, balance, drift identity and Z>0 verified symbolically for M = [2, 3, 4, 5, 6, 7, 8, 9, 10] (all M: telescoping proof)",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "eps_thresholds",
+  "statement": "On the Harmer-Abbott family (a=1/2-e, p1=1/10-e, p2=3/4-e) A and B lose for every e in (0,1/10); the 50/50 mix wins iff e < 0.0131093 (unique real root of 320e^3-16e^2+229e-3, the numerator of Pyke's exact drift (2003, eqs. 5.11-5.12)); periodic AAB, AABB, ABB, ABABB win iff e < 0.0092925, 0.0124076, 0.0326764, 0.0363944 (Sturm-certified algebraic numbers; drift identities checked at degree-bound + 2 points); strict alternation AB loses for every e>0; the best random mixture (gamma ~ 0.3967) wins iff e < sqrt((37 sqrt(185) - 503)/1352) = 0.0137176 (root of 114244e^4+85007e^2-16).",
+  "status": "PROVED",
+  "certificate_path": "certs/eps_thresholds.json",
+  "checker": "parrondo.check (eps_thresholds)",
+  "runtime_s": 0.05,
+  "passed": true,
+  "detail": "random 50/50 mixture: wins iff 0<eps<0.0131093 (root width 9.8e-31); AAB: wins iff 0<eps<0.0092925 (root width 7.9e-31); ABB: wins iff 0<eps<0.0326764 (root width 8.1e-31); AABB: wins iff 0<eps<0.0124076 (root width 6.5e-31); ABABB: wins iff 0<eps<0.0363944 (root width 7.7e-31); AB: loses for every 0<eps<1/10 (fair at eps=0); any gamma: some mixture wins iff eps < 0.013717587 (+2e-12); gamma* ~ 0.39674",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "optimal_gamma",
+  "statement": "Corollary of the Ethier-Lee (2009) closed form for the mixture drift: at e=0, D(gamma) = 12 gamma(1-gamma)(2-gamma)/(169+22gamma-11gamma^2), odd in h = gamma-1, so D' is a biquadratic in h and the maximiser is gamma* = 1 - sqrt(11638 - 286 sqrt(1609))/22 = 0.4145883 (max drift 0.026201 vs 18/709 = 0.025388 at gamma=1/2); at e=1/200, gamma* = 0.4081615 (max drift 0.016641).",
+  "status": "PROVED",
+  "certificate_path": "certs/optimal_gamma.json",
+  "checker": "parrondo.check (optimal_gamma)",
+  "runtime_s": 0.3,
+  "passed": true,
+  "detail": "eps_0.005: gamma* = 0.4081614541 (root of 55000000/-220800000/-2312695500/5034789900/-1656234399), max drift 0.016641; eps_0: gamma* = 0.4145883004 (root of 11/-44/-463/1014/-338), max drift 0.026201; D(gamma) = Ethier-Lee 2009 closed form at rho=1/3, odd in gamma-1: True",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "fair_plus_fair_wins",
+  "statement": "Known (Pyke 2003, Thm 4.1, in greater generality; restated by Ethier-Lee 2009, Thm 2). If A is fair (a=1/2) and B is fair with p1 < 1/2, every random mixture (0<gamma<1) strictly wins, for every M >= 3; if p1 > 1/2 every mixture strictly loses. We give an alternative short proof (strict subadditivity of z -> artanh(t tanh z)) and SMT verifications (z3 unsat) for M=3..8. For M=2 random mixtures are never paradoxical (the mixture drift is a convex combination).",
+  "status": "PROVED",
+  "certificate_path": "certs/z3_fairmix.json",
+  "checker": "parrondo.check (fair_plus_fair_wins)",
+  "runtime_s": 0.56,
+  "passed": true,
+  "detail": "z3 binary returns unsat for all 12 saved negated statements and an independent checker-side encoding is unsat in 12/12 (M=3..8, both signs); M=2 mixture drift = convex combination: True",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "periodic_optimum",
+  "statement": "Exact-arithmetic confirmation of the Velleman-Wagon (2000/01) search: among all 747 primitive periodic patterns of length <= 12, ABABB has the largest drift, both at e=1/200 (+0.065247) and at e=0 (+3613392/47747645). 707 of the 747 patterns win at e=1/200.",
+  "status": "CERTIFIED",
+  "certificate_path": "certs/periodic.json",
+  "checker": "parrondo.check (periodic_optimum)",
+  "runtime_s": 0.96,
+  "passed": true,
+  "detail": "eps_0.005: 747 primitive sequences, best ABABB drift 0.065247, 707 win; eps_0: 747 primitive sequences, best ABABB drift 0.075677, 744 win",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "openloop_optimum",
+  "statement": "First rigorous proof (exact certificate) of Dinis's (2008) numerical finding that ABABB is the best open-loop sequence, extended in e. For the Harmer-Abbott games (e = amount subtracted from every coin's win probability) with e in [0, 0.0936067181] (including Dinis's e=0 and Velleman-Wagon's e=0.005), no infinite open-loop strategy (any sequence S_1, S_2, ... of A/B chosen in advance, deterministic or randomised independently of the outcomes, any initial capital) has long-run expected gain per game larger than ABABB's: for the capital process, E[X_T - X_0] <= T g_ABABB(e) + K(e) for all T (K = osc h), so limsup E[X_T - X_0]/T <= g_ABABB, attained by ABABB. ABABB wins only for e < 0.0363944; on (0.0363944, 0.0936067181] it is the least-losing open-loop strategy. ABABB ceases to be optimal beyond the crossover e_x = 0.09360671814 (unique root in [0,1/10] of a degree-24 polynomial; Sturm-checked, denominator root-free); ABABABB is the certified optimum on [0.0936067182, 1/10]. Exact average-reward Bellman certificates on the belief simplex (h = max of 7-19 linear functions), parametric in e on 72 intervals; the 1e-10 gap carries the bound g <= g_ABABB + 1e-6 (identity checked exactly). Corollary (from optimality on [0,1/10], g_ABABB < 0 on (0.0363944, e_x] and g_ABABABB < 0 on [e_x, 1/10], all sign-checked): for e > 0.0363944 no open-loop strategy wins. The e = 1/200 case is formalised in Lean 4 (decide +kernel; axioms propext, Classical.choice, Quot.sound).",
+  "status": "CERTIFIED",
+  "certificate_path": "certs/openloop.json + certs/openloop_param.json",
+  "checker": "parrondo.check (openloop_optimum)",
+  "runtime_s": 1.35,
+  "passed": true,
+  "detail": "eps=1/200: ABABB optimal, g*=0.0652471, |C|=7: True; eps=0/1: ABABB optimal, g*=0.0756769, |C|=7: True; crossover in (0.0936067181, 0.0936067182): True; gap bound (g <= drift(ABABB)+1e-6 < 0): True; g_ABABABB < 0 on all of [0.0936067182, 0.1]: True; crossover: identity at 57 points True; numerator (deg 24) has 1 root in [0,1/10] with a sign change True, inside the gap True; denominator roots 0; gap bound = g_ABABB + 1/1000000 exactly: True; ABABB optimal on [0, 0.0936067181] (40 intervals); ABABABB optimal on [0.0936067182, 0.1] (32 intervals)",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "region_volume",
+  "statement": "Volume of the paradox region in (a,p1,p2)-space for the 50/50 mixture, Arb ball quadrature (radius < 1e-18): V3 = 3.06155139901436e-4, V4 = 3.18507014898210e-4, V5 = 2.55515995326782e-4, V6 = 1.97579432269411e-4, V7 = 1.53889995404158e-4, V8 = 1.21957744698349e-4, V9 = 9.8466163744683e-5, V10 = 8.0891600553105e-5; V2 = 0. So V3 < V4 > V5 > ... > V10: the volume is not monotone in M, it peaks at M = 4 among 2..10. For M=3, 4*V3 = 0.12246% of the (A loses, B loses) triples.",
+  "status": "CERTIFIED",
+  "certificate_path": "certs/volumes_arb.json",
+  "checker": "parrondo.check (region_volume)",
+  "runtime_s": 35.55,
+  "passed": true,
+  "detail": "V3=3.061551399014e-04, V4=3.185070148982e-04, V5=2.555159953268e-04, V6=1.975794322694e-04, V7=1.538899954042e-04, V8=1.219577446983e-04, V9=9.846616374468e-05, V10=8.089160055311e-05; radius < 1e-18; re-run overlaps: True; independent quadrature agrees to 1e-10: True; inside box brackets: True; V3 < V4 > V5 > ... > V10: True",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "region_volume_any_gamma",
+  "statement": "Exact integer box subdivision (independent of the quadrature): V3 in [3.0457e-4, 3.0778e-4], V4 in [3.1474e-4, 3.2295e-4], V5 in [2.4210e-4, 2.7898e-4] (all containing the Arb values), and allowing any mixing probability gamma, M=3: V3_any in [5.584e-4, 8.456e-4] (a loose bracket).",
+  "status": "CERTIFIED",
+  "certificate_path": "certs/volumes.json",
+  "checker": "parrondo.check (region_volume_any_gamma)",
+  "runtime_s": 13.28,
+  "passed": true,
+  "detail": "M=3: [3.04570e-04, 3.07776e-04]; M=4: [3.14741e-04, 3.22947e-04]; M=5: [2.42102e-04, 2.78983e-04]; M=3 any gamma: [5.5840e-04, 8.4563e-04]; V4 > V3 > V5: True",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "no_paradox_cases",
+  "statement": "Where the paradox cannot happen: (i) modulus M=2 with random mixtures (any gamma): the mixture drift is a convex combination of A's and B's. This is false for periodic play: at M=2 parity alternates deterministically, and for a=0.49, p1=0.05, p2=0.9 A loses (-0.02) and B loses (-0.05) while AB started from even capital wins (+0.39 per game); (ii) strict alternation ABAB... on the Harmer-Abbott family: exactly fair at e=0 and losing for every e in (0,1/10); (iii) rarity: for M=3 and a 50/50 mix, 0.12246% of the (A loses, B loses) volume is paradoxical.",
+  "status": "NEGATIVE",
+  "certificate_path": "certs/eps_thresholds.json + certs/z3_fairmix.json + certs/volumes_arb.json",
+  "checker": "parrondo.check (no_paradox_cases)",
+  "runtime_s": 0.65,
+  "passed": true,
+  "detail": "M=2 random-mixture identity + z3: True; M=2 periodic counterexample a=0.49,p1=0.05,p2=0.9: A -0.02, B -0.05, AB from even +0.39, from odd -0.46; AB: loses for every 0<eps<1/10 (fair at eps=0); paradox share of losing pairs 0.122462%",
+  "command": "cd research && uv run python -m parrondo.verify"
+ },
+ {
+  "id": "monte_carlo",
+  "statement": "Pre-specified simulation (10,000 players x 4,000 games, seed fixed in prereg.json; the file was committed together with the results, so its priority is not independently verifiable): all 9 exact drifts lie inside the 99.9% confidence intervals; A, B, B' are significantly losing and all 6 combined strategies significantly winning.",
+  "status": "MEASURED",
+  "certificate_path": "certs/mc.json",
+  "checker": "parrondo.check (monte_carlo)",
+  "runtime_s": 4.47,
+  "passed": true,
+  "detail": "re-run identical: True; pre-registered tests {'T1': True, 'T2': True, 'T3': True}",
+  "command": "cd research && uv run python -m parrondo.verify"
+ }
+]

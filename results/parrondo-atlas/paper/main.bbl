@@ -1,0 +1,118 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Berresford and Rockett(2003)]{BerresfordRockett2003}
+Geoffrey~C. Berresford and Andrew~M. Rockett.
+\newblock {Parrondo's} paradox.
+\newblock \emph{International Journal of Mathematics and Mathematical
+  Sciences}, 2003\penalty0 (62):\penalty0 3957--3962, 2003.
+\newblock \doi{10.1155/S0161171203301425}.
+
+\bibitem[Costa et~al.(2005)Costa, Fackrell, and
+  Taylor]{CostaFackrellTaylor2005}
+Andre Costa, Mark Fackrell, and Peter~G. Taylor.
+\newblock Two issues surrounding {Parrondo's} paradox.
+\newblock In \emph{Advances in Dynamic Games}. Birkh{\"a}user, 2005.
+\newblock \doi{10.1007/0-8176-4429-6_31}.
+
+\bibitem[de~Moura and Bj{\o}rner(2008)]{deMouraBjorner2008}
+Leonardo de~Moura and Nikolaj Bj{\o}rner.
+\newblock {Z3}: an efficient {SMT} solver.
+\newblock In \emph{TACAS}, volume 4963 of \emph{LNCS}, pages 337--340, 2008.
+
+\bibitem[Dinis(2008)]{Dinis2008}
+Luis Dinis.
+\newblock Optimal sequence for {Parrondo} games.
+\newblock \emph{Physical Review E}, 77:\penalty0 021124, 2008.
+\newblock \doi{10.1103/PhysRevE.77.021124}.
+\newblock arXiv:1409.6497.
+
+\bibitem[Ethier and Lee(2009)]{EthierLee2009}
+Stewart~N. Ethier and Jiyeon Lee.
+\newblock Limit theorems for {Parrondo's} paradox.
+\newblock \emph{Electronic Journal of Probability}, 14:\penalty0 1827--1862,
+  2009.
+\newblock \doi{10.1214/EJP.v14-684}.
+
+\bibitem[Ethier and Lee(2012)]{EthierLee2012}
+Stewart~N. Ethier and Jiyeon Lee.
+\newblock {Parrondo's} paradox via redistribution of wealth, 2012.
+\newblock arXiv:1202.2609.
+
+\bibitem[Ethier and Lee(2019)]{EthierLee2019}
+Stewart~N. Ethier and Jiyeon Lee.
+\newblock How strong can the {Parrondo} effect be?
+\newblock \emph{Journal of Applied Probability}, 56, 2019.
+\newblock arXiv:1901.08257.
+
+\bibitem[Harmer and Abbott(1999{\natexlab{a}})]{HarmerAbbott1999Nature}
+Gregory~P. Harmer and Derek Abbott.
+\newblock Losing strategies can win by {Parrondo's} paradox.
+\newblock \emph{Nature}, 402:\penalty0 864, 1999{\natexlab{a}}.
+\newblock \doi{10.1038/47220}.
+
+\bibitem[Harmer and Abbott(1999{\natexlab{b}})]{HarmerAbbott1999StatSci}
+Gregory~P. Harmer and Derek Abbott.
+\newblock {Parrondo's} paradox.
+\newblock \emph{Statistical Science}, 14\penalty0 (2):\penalty0 206--213,
+  1999{\natexlab{b}}.
+
+\bibitem[Harmer et~al.(2000)Harmer, Abbott, and Taylor]{HAT2000}
+Gregory~P. Harmer, Derek Abbott, and Peter~G. Taylor.
+\newblock The paradox of {Parrondo's} games.
+\newblock \emph{Proceedings of the Royal Society A}, 456:\penalty0 247--259,
+  2000.
+\newblock \doi{10.1098/rspa.2000.0516}.
+
+\bibitem[Johansson(2017)]{Johansson2017}
+Fredrik Johansson.
+\newblock Arb: efficient arbitrary-precision midpoint-radius interval
+  arithmetic.
+\newblock \emph{IEEE Transactions on Computers}, 66\penalty0 (8):\penalty0
+  1281--1292, 2017.
+
+\bibitem[Key et~al.(2006)Key, K{\l}osek, and Abbott]{KeyKlosekAbbott2006}
+Eric~S. Key, Ma{\l}gorzata~M. K{\l}osek, and Derek Abbott.
+\newblock On {Parrondo's} paradox: how to construct unfair games by composing
+  fair games.
+\newblock \emph{ANZIAM Journal}, 47, 2006.
+
+\bibitem[Luck(2019)]{Luck2019}
+Jean-Marc Luck.
+\newblock A classification of {Parrondo's} paradoxes and winning strategies in
+  a family of games.
+\newblock \emph{European Physical Journal B}, 92:\penalty0 180, 2019.
+\newblock arXiv:1905.04140.
+
+\bibitem[Parrondo et~al.(2000)Parrondo, Harmer, and Abbott]{PHA2000}
+Juan M.~R. Parrondo, Gregory~P. Harmer, and Derek Abbott.
+\newblock New paradoxical games based on {Brownian} ratchets.
+\newblock \emph{Physical Review Letters}, 85:\penalty0 5226, 2000.
+\newblock arXiv:cond-mat/0003386.
+
+\bibitem[Puterman(1994)]{Puterman1994}
+Martin~L. Puterman.
+\newblock \emph{Markov Decision Processes: Discrete Stochastic Dynamic
+  Programming}.
+\newblock Wiley, 1994.
+
+\bibitem[Pyke(2003)]{Pyke2003}
+Ronald Pyke.
+\newblock On random walks and diffusions related to {Parrondo's} games.
+\newblock In \emph{Mathematical Statistics and Applications: Festschrift for
+  Constance van Eeden}, volume~42 of \emph{IMS Lecture Notes--Monograph
+  Series}, pages 185--216. 2003.
+\newblock arXiv:math/0206150.
+
+\bibitem[Velleman and Wagon(2000/2001)]{VellemanWagon2001}
+Dan Velleman and Stan Wagon.
+\newblock {Parrondo's} paradox.
+\newblock \emph{Mathematica in Education and Research}, 9\penalty0 (3--4),
+  2000/2001.
+\newblock library.wolfram.com/infocenter/Articles/4073.
+
+\end{thebibliography}

@@ -1,0 +1,9 @@
+[project]
+name = "audit2"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2.6",
+    "python-flint>=0.9.0",
+    "sympy>=1.14.0",
+]

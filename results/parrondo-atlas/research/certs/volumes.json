@@ -1,0 +1,294 @@
+{
+ "M3_gamma_half": {
+  "lower": "1339512475/4398046511104",
+  "upper": "1353613405/4398046511104",
+  "depth": 14,
+  "levels": [
+   {
+    "level": 1,
+    "inside": 0,
+    "undecided": 2
+   },
+   {
+    "level": 2,
+    "inside": 0,
+    "undecided": 6
+   },
+   {
+    "level": 3,
+    "inside": 0,
+    "undecided": 14
+   },
+   {
+    "level": 4,
+    "inside": 0,
+    "undecided": 33
+   },
+   {
+    "level": 5,
+    "inside": 0,
+    "undecided": 89
+   },
+   {
+    "level": 6,
+    "inside": 17,
+    "undecided": 264
+   },
+   {
+    "level": 7,
+    "inside": 183,
+    "undecided": 935
+   },
+   {
+    "level": 8,
+    "inside": 1155,
+    "undecided": 3568
+   },
+   {
+    "level": 9,
+    "inside": 5251,
+    "undecided": 13966
+   },
+   {
+    "level": 10,
+    "inside": 23596,
+    "undecided": 55377
+   },
+   {
+    "level": 11,
+    "inside": 100335,
+    "undecided": 220717
+   },
+   {
+    "level": 12,
+    "inside": 423287,
+    "undecided": 881885
+   },
+   {
+    "level": 13,
+    "inside": 1714387,
+    "undecided": 3525870
+   },
+   {
+    "level": 14,
+    "inside": 6853699,
+    "undecided": 14100930
+   }
+  ],
+  "lower_float": 0.0003045698747428105,
+  "upper_float": 0.00030777605502407823,
+  "seconds": 2.4
+ },
+ "M4_gamma_half": {
+  "lower": "173030887/549755813888",
+  "upper": "177541989/549755813888",
+  "depth": 13,
+  "levels": [
+   {
+    "level": 1,
+    "inside": 0,
+    "undecided": 2
+   },
+   {
+    "level": 2,
+    "inside": 0,
+    "undecided": 6
+   },
+   {
+    "level": 3,
+    "inside": 0,
+    "undecided": 15
+   },
+   {
+    "level": 4,
+    "inside": 0,
+    "undecided": 36
+   },
+   {
+    "level": 5,
+    "inside": 0,
+    "undecided": 101
+   },
+   {
+    "level": 6,
+    "inside": 19,
+    "undecided": 329
+   },
+   {
+    "level": 7,
+    "inside": 187,
+    "undecided": 1183
+   },
+   {
+    "level": 8,
+    "inside": 1108,
+    "undecided": 4543
+   },
+   {
+    "level": 9,
+    "inside": 5261,
+    "undecided": 17793
+   },
+   {
+    "level": 10,
+    "inside": 26158,
+    "undecided": 70777
+   },
+   {
+    "level": 11,
+    "inside": 112532,
+    "undecided": 282319
+   },
+   {
+    "level": 12,
+    "inside": 469146,
+    "undecided": 1128196
+   },
+   {
+    "level": 13,
+    "inside": 1959959,
+    "undecided": 4511102
+   }
+  ],
+  "lower_float": 0.0003147413499391405,
+  "upper_float": 0.000322946996675455,
+  "seconds": 0.7
+ },
+ "M5_gamma_half": {
+  "lower": "2079641/8589934592",
+  "upper": "1198221/4294967296",
+  "depth": 11,
+  "levels": [
+   {
+    "level": 1,
+    "inside": 0,
+    "undecided": 2
+   },
+   {
+    "level": 2,
+    "inside": 0,
+    "undecided": 6
+   },
+   {
+    "level": 3,
+    "inside": 0,
+    "undecided": 15
+   },
+   {
+    "level": 4,
+    "inside": 0,
+    "undecided": 39
+   },
+   {
+    "level": 5,
+    "inside": 0,
+    "undecided": 109
+   },
+   {
+    "level": 6,
+    "inside": 12,
+    "undecided": 363
+   },
+   {
+    "level": 7,
+    "inside": 148,
+    "undecided": 1324
+   },
+   {
+    "level": 8,
+    "inside": 966,
+    "undecided": 5085
+   },
+   {
+    "level": 9,
+    "inside": 4784,
+    "undecided": 19989
+   },
+   {
+    "level": 10,
+    "inside": 22245,
+    "undecided": 79411
+   },
+   {
+    "level": 11,
+    "inside": 101489,
+    "undecided": 316801
+   }
+  ],
+  "lower_float": 0.00024210207629948854,
+  "upper_float": 0.0002789825666695833,
+  "seconds": 0.1
+ },
+ "M3_any_gamma": {
+  "lower": "19186381/34359738368",
+  "upper": "58111503/68719476736",
+  "depth": 12,
+  "levels": [
+   {
+    "level": 1,
+    "inside": 0,
+    "undecided": 2
+   },
+   {
+    "level": 2,
+    "inside": 0,
+    "undecided": 12
+   },
+   {
+    "level": 3,
+    "inside": 0,
+    "undecided": 56
+   },
+   {
+    "level": 4,
+    "inside": 0,
+    "undecided": 241
+   },
+   {
+    "level": 5,
+    "inside": 0,
+    "undecided": 1011
+   },
+   {
+    "level": 6,
+    "inside": 24,
+    "undecided": 4137
+   },
+   {
+    "level": 7,
+    "inside": 310,
+    "undecided": 16865
+   },
+   {
+    "level": 8,
+    "inside": 2235,
+    "undecided": 68575
+   },
+   {
+    "level": 9,
+    "inside": 11707,
+    "undecided": 278444
+   },
+   {
+    "level": 10,
+    "inside": 56301,
+    "undecided": 1134403
+   },
+   {
+    "level": 11,
+    "inside": 256734,
+    "undecided": 4675115
+   },
+   {
+    "level": 12,
+    "inside": 1117546,
+    "undecided": 19738741
+   }
+  ],
+  "lower_float": 0.0005583971797022969,
+  "upper_float": 0.000845633665448986,
+  "seconds": 23.7
+ },
+ "domain": "(a, p1, p2) in [0,1/2] x [0,1] x [0,1] (A loses <=> a < 1/2); volumes are absolute",
+ "losing_pairs_volume": "1/4"
+}

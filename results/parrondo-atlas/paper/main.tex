@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{3em}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\st}[1]{\textsf{#1}}
+
+\title{A rigorous proof that ABABB is the optimal open-loop strategy\\for Parrondo's games, where it stops being optimal,\\and exact thresholds and certified volumes}
+\author{Bhav Jain}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the capital-dependent Parrondo games of Harmer and Abbott with modulus~3. In them, a parameter $\eps\ge0$ is subtracted from every coin's win probability: $a=\tfrac12-\eps$, $p_1=\tfrac1{10}-\eps$, $p_2=\tfrac34-\eps$. Following the literature we call $\eps$ the \emph{house edge}; it is a probability shift, not a percentage. Velleman and Wagon found by search that ABABB has the largest drift among all periodic patterns of period at most~12 at $\eps=0.005$. Dinis (2008) reduced open-loop play to control of the belief distribution on a simplex and found numerically, at $\eps=0$, that ABABB is best over all sequences.
+We give the first rigorous proof of this optimality, as an exact certificate. For every $\eps\in[0,\,0.0936067181]$, a range that contains both $\eps=0$ and Velleman--Wagon's $\eps=0.005$, no \emph{open-loop} strategy has a larger long-run expected gain than ABABB. Here an open-loop strategy is any sequence of games fixed in advance or randomised independently of the outcomes, from any initial capital.
+The certificate is an exact average-reward Bellman inequality on the belief simplex. The relative value function is the maximum of 7 to 19 explicit linear functions, whose coefficients are rational functions of $\eps$ checked on 40 intervals.
+ABABB has positive drift only for $\eps<0.0363944\ldots$. On $(0.0363944,\,0.0936067181]$ it is therefore the \emph{least-losing} open-loop strategy. It ceases to be optimal beyond $\eps_\times=0.09360671814\ldots$, where its drift crosses that of ABABABB (a crossover between two losing strategies), and ABABABB is certified optimal on $[0.0936067182,\,1/10]$.
+As a corollary, for $\eps>0.0363944\ldots$ every open-loop strategy loses.
+We also give exact winning thresholds for the 50/50 mixture and for several patterns, together with a closed form $\sqrt{(37\sqrt{185}-503)/1352}=0.0137176\ldots$ for the largest edge that some random mixture survives.
+We certify the volume $V_M$ of the paradox region for $M=3,\dots,10$ to 15 significant digits with Arb ball quadrature; it is not monotone ($V_3<V_4>V_5>\dots>V_{10}$).
+Several further statements are known results, and we credit them as such: the drift formula, the fair-plus-fair theorem (Pyke 2003, for which we give a short alternative proof) and the optimal mixing probability (a corollary of Ethier--Lee 2009).
+A single command re-verifies every claim from saved certificates in about 40 seconds.
+\end{abstract}
+
+\section{Introduction}
+
+Parrondo's paradox~\citep{HarmerAbbott1999Nature,HarmerAbbott1999StatSci} is the observation that two games, each losing on average, can be combined into a winning game. In the capital-dependent version:
+\begin{itemize}
+\item game~A is a coin with win probability $a$;
+\item game~B uses a ``bad'' coin $p_1$ when the capital $X$ is divisible by $M$ and a ``good'' coin $p_2$ otherwise;
+\item the classic choice is $M=3$, $a=\tfrac12-\eps$, $p_1=\tfrac1{10}-\eps$, $p_2=\tfrac34-\eps$.
+\end{itemize}
+Thus $\eps$ is the amount by which \emph{every} coin's win probability is reduced. We call it the house edge, always as a number in $[0,1/10]$, never as a percentage.
+A and B both lose for $0<\eps<1/10$. Yet the random mixture (play A with probability $\gamma$) and patterns such as ABB and ABABB win for small $\eps$.
+
+The qualitative picture is classical~\citep{HAT2000,PHA2000,Pyke2003,EthierLee2009}. This note asks three exact, quantitative questions, and every answer comes with a machine-checkable certificate:
+\begin{enumerate}
+\item What is the best way to combine the games without looking at the capital?
+\item Up to which house edge does each strategy win?
+\item How large is the set of parameters where the paradox occurs?
+\end{enumerate}
+
+\paragraph{Main new result (Section~\ref{sec:openloop}).} Velleman and Wagon~\citep{VellemanWagon2001} enumerated all patterns of period $\le 12$ at $\eps=0.005$ and found ABABB best, with $0.0652471$ per game. We could not read their paper, so we cannot quote whether or how they stated a conjecture about longer periods. Dinis~\citep{Dinis2008} formulated open-loop play exactly as we do: as control of the distribution $(\pi_0,\pi_1,\pi_2)$ of the capital mod~3, solved as a closed-loop problem on the simplex. Using backward induction on a discretised grid at $\eps=0$, he concluded that ABABB is the best sequence of all. Later work cites this as settled~\citep{Luck2019,EthierLee2019}. His argument is numerical, with no error control.
+
+Our contributions here are four:
+\begin{itemize}
+\item the first rigorous proof, an exact-arithmetic Bellman certificate;
+\item validity on a whole range $\eps\in[0,0.0936067181]$, which includes Velleman--Wagon's $\eps=0.005$ and Dinis's $\eps=0$;
+\item the observation that ABABB \emph{ceases to be optimal} beyond $\eps_\times=0.0936067181\ldots$, where ABABABB takes over (we found no prior mention of this crossover);
+\item the corollary that no open-loop strategy wins for $\eps>0.0363944$ (Theorem~\ref{thm:openloop}).
+\end{itemize}
+
+\paragraph{Other new items.}
+\begin{itemize}
+\item The exact winning thresholds of the patterns AAB, AABB, ABB and ABABB along the classic family.
+\item The closed form for the largest edge that some random mixture survives.
+\item Volumes of the paradox region certified to 15 digits, for $M=3,\dots,10$.
+\end{itemize}
+
+\paragraph{Reproductions and known results, credited.} These are not contributions of this note:
+\begin{itemize}
+\item the drift formula (Lemma~\ref{lem:ring});
+\item the 50/50 mixture's cubic, which is implicit in Pyke~\citep{Pyke2003};
+\item the optimal mixing probability, a corollary of Ethier--Lee~\citep{EthierLee2009};
+\item the fair-plus-fair theorem~\citep[Thm~4.1]{Pyke2003};
+\item the exact confirmation of the period-$\le12$ search~\citep{VellemanWagon2001}.
+\end{itemize}
+
+\paragraph{Further prior work.} Costa, Fackrell and Taylor~\citep{CostaFackrellTaylor2005} studied the geometry of the winning and losing regions. Parrondo, Harmer and Abbott~\citep{PHA2000} compared parameter-space regions on a mesh. Ethier and Lee~\citep{EthierLee2012} computed exact paradox volumes for a different (spatial) model. Berresford and Rockett~\citep{BerresfordRockett2003} optimised mixtures over another family, and Key, K{\l}osek and Abbott~\citep{KeyKlosekAbbott2006} composed fair games into unfair ones. As far as we know, absolute volumes $V_M$ for the capital-dependent games, the pattern thresholds of Table~\ref{tab:thr} and a rigorous proof of ABABB's open-loop optimality, with its range of validity in $\eps$, have not appeared before.
+
+\section{Setup and the ring-current formula}
+
+A capital-dependent game with modulus $M$ and coins $w_0,\dots,w_{M-1}\in(0,1)$ (write $l_i=1-w_i$) makes $X\bmod M$ a nearest-neighbour Markov chain on $\mathbb Z_M$: from $i$ it moves to $i+1$ with probability $w_i$ and to $i-1$ with probability $l_i$. We restrict to open coins $w_i\in(0,1)$, so that the chain is irreducible. Coins at $0$ or $1$ only matter on the boundary of the parameter box, a set of measure zero.
+
+\begin{lemma}[ring current; classical~\citep{HAT2000},\,{\citep[eq.~4.9]{Pyke2003}}]\label{lem:ring}
+Let $\tilde\pi_i=\sum_{k=0}^{M-1}\big(\prod_{j=1}^{k}w_{i-j}\big)\big(\prod_{j=1}^{M-1-k}l_{i+j}\big)$ (indices mod $M$). Then for every $i$
+\[ \tilde\pi_i w_i-\tilde\pi_{i+1}l_{i+1}=\textstyle\prod_j w_j-\prod_j l_j .\]
+Consequently $\tilde\pi$ is stationary, and the long-run gain per game is $\mu=M(\prod w-\prod l)/Z$ with $Z=\sum_i\tilde\pi_i>0$.
+\end{lemma}
+\begin{proof}
+In $\tilde\pi_iw_i$, term $k$ is the run $w_{i-k}\cdots w_i$ of $k+1$ consecutive $w$'s ending at $i$, times $l_{i+1}\cdots l_{i+M-1-k}$.
+Term $k'$ of $\tilde\pi_{i+1}l_{i+1}$ is the run $w_{i+1-k'}\cdots w_i$ of $k'$ $w$'s ending at $i$, times $l_{i+1}\cdots l_{i+M-k'}$.
+For $k'=k+1$ the two terms coincide. Everything therefore cancels except the term $k=M-1$ of the first sum, which is $\prod w$, and the term $k'=0$ of the second, which is $\prod l$.
+Since the current $J=\prod w-\prod l$ is the same on every edge, $\tilde\pi_i(w_i+l_i)=\tilde\pi_{i-1}w_{i-1}+\tilde\pi_{i+1}l_{i+1}$, which is stationarity. Finally $\sum_i\tilde\pi_i(w_i-l_i)=\sum_i(\tilde\pi_iw_i-\tilde\pi_{i+1}l_{i+1})=MJ$.
+\end{proof}
+The identity holds for all $M$ by the proof above. As a sanity check, the checker also verifies it, together with balance and the positivity of the coefficients of $Z$, symbolically for $M=2,\dots,10$, treating $w$ and $l$ as independent indeterminates.
+
+Write $f_M(x,y)=xy^{M-1}-(1-x)(1-y)^{M-1}$. The mixture is the capital-dependent game with coins $q_0=\gamma a+(1-\gamma)p_1$ and $q=\gamma a+(1-\gamma)p_2$, so the region where the paradox occurs is
+\begin{equation}\label{eq:region}
+a<\tfrac12,\qquad f_M(p_1,p_2)<0,\qquad f_M(q_0,q)>0 .
+\end{equation}
+This is the standard fairness criterion. $f_M$ is strictly increasing in both arguments on $(0,1)^2$, and $q_0,q$ are nondecreasing in $(a,p_1,p_2)$.
+
+\section{Exact thresholds along the classic family}\label{sec:thr}
+
+All coins decrease with $\eps$, so $\eps\mapsto f_3(q_0,q)$ is decreasing and each random mixture has a single winning threshold. B's drift is $-2\eps(147-24\eps+240\eps^2)/(169-16\eps+240\eps^2)$~\citep[eqs.~5.11--5.12]{Pyke2003}. The numerator of the 50/50 mixture's drift is $-6(320\eps^3-16\eps^2+229\eps-3)$. This cubic is implicit in Pyke's exact formula, although he states only the linearisation $0.0254-1.9368\eps$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.6cm}}\toprule
+strategy & wins iff $0\le\eps<\ldots$ & certificate\\\midrule
+50/50 random mixture & $0.0131092957927\ldots$ & unique real root of $320\eps^3-16\eps^2+229\eps-3$\\
+best random mixture & $\sqrt{(37\sqrt{185}-503)/1352}=0.0137175874889\ldots$ & root of $114244\eps^4+85007\eps^2-16$; $\gamma\approx0.39674$\\
+AAB & $0.00929248932944\ldots$ & Sturm\\
+AABB & $0.0124075942045\ldots$ & Sturm\\
+ABB & $0.0326763599002\ldots$ & Sturm\\
+ABABB & $0.0363943594550\ldots$ & Sturm\\
+AB & never ($\eps>0$); fair at $\eps=0$ & no root in $(0,1/10]$\\\bottomrule
+\end{tabular}
+\caption{Winning thresholds on the Harmer--Abbott family ($M=3$). Every root is isolated to width $<10^{-30}$ with exact rational Sturm sequences.}
+\label{tab:thr}
+\end{table}
+
+For a pattern $s_1\cdots s_L$, the drift is a rational function of $\eps$. The finder computes it symbolically and stores its numerator and denominator. The checker confirms the stored identity by evaluating the drift at finitely many rational points with its own cofactor solver. That is a proof once the degrees are bounded:
+
+\begin{lemma}[degree bound]\label{lem:deg}
+Compute the stationary law of $P_{s_1}\cdots P_{s_L}$ from the principal $2\times2$ minors of $I-P$. Then the drift is $N/D_t$ with $\deg D_t\le 2L$ and $\deg N\le 3L$.
+Hence a claimed identity $\text{drift}=k\cdot\text{poly}/\text{den}$ holds identically once it holds, with the same $k$, at $\max(3L+\deg\text{den},\,\deg\text{poly}+2L)+2$ points where $D_t\neq0$.
+\end{lemma}
+\begin{proof}
+Each entry of $P_A$ and $P_B$ is affine in $\eps$, so the entries of the product have degree $\le L$ and the minors have degree $\le 2L$.
+The belief after $k$ steps has numerator degree $\le 2L+k$ over the common denominator $D_t$. The reward vector has degree $1$, and $k\le L-1$.
+The difference $N\cdot\text{den}-k\,\text{poly}\cdot D_t$ is a polynomial of the stated degree, and one extra point fixes $k$.
+Finally, $D_t>0$ for an irreducible chain.
+\end{proof}
+This closes the gap noted by the referee (the original checker used fewer points than this bound requires). The stored polynomials were also confirmed symbolically by the audit.
+
+\paragraph{Best random mixture.} Some $\gamma\in[0,1]$ wins iff $\max_\gamma F(\eps,\gamma)>0$, where $F=f_3(q_0,q)$. The threshold is a double root in $\gamma$. Eliminating $\gamma$ gives $\mathrm{Res}_\gamma(F,\partial_\gamma F)\propto 114244\eps^4+85007\eps^2-16$. The checker certifies it with two witnesses:
+\begin{itemize}
+\item a rational $(\eps_{\rm lo},\gamma_w)$ with $F>0$;
+\item a rational $\eps_{\rm hi}=\eps_{\rm lo}+2\cdot10^{-12}$ at which the cubic $\gamma\mapsto F(\eps_{\rm hi},\gamma)$ has no root in $[0,1]$ (Sturm) and is negative.
+\end{itemize}
+
+\section{Optimal mixing probability (a corollary of Ethier--Lee)}
+
+Ethier and Lee~\citep{EthierLee2009} give the mean profit of the $\gamma$-mixture in closed form, in their parametrisation $\rho$ of fair B games. At $\rho=1/3$ ($\eps=0$) it equals
+\[ D(\gamma)=\frac{12\gamma(1-\gamma)(2-\gamma)}{169+22\gamma-11\gamma^2}=\frac{-12h(1-h^2)}{180-11h^2},\qquad h=\gamma-1, \]
+and the checker verifies this identity symbolically. Because $D$ is odd in $h$, $D'$ is even, and its numerator is the biquadratic $11h^4-529h^2+180$. The maximiser on $[0,1]$ is therefore
+\[ \gamma^\ast=1-\tfrac1{22}\sqrt{11638-286\sqrt{1609}}=0.4145883004\ldots, \]
+with $D(\gamma^\ast)=0.0262012\ldots$, compared with $18/709=0.025388$ at $\gamma=\tfrac12$. At $\eps=0.005$ the relevant quartic is irreducible and not biquadratic. Its root $\gamma^\ast=0.4081614541\ldots$ gives drift $0.0166414$. We claim no novelty here beyond writing the corollary out.
+
+\section{Fair plus fair (Pyke's theorem): an alternative proof}
+
+\begin{proposition}[{\citep[Thm~4.1]{Pyke2003}}; {\citep[Thm~2]{EthierLee2009}}]
+Let A be fair ($a=\tfrac12$) and let B be fair with $p_1<\tfrac12$ ($M\ge3$). Then every mixture with $0<\gamma<1$ strictly wins. If instead $p_1>\tfrac12$, every mixture strictly loses.
+\end{proposition}
+Pyke proves the winning direction in greater generality: A may be any fair capital-dependent game with coin $\beta\ge\tfrac12$. We give a short alternative proof for $a=\tfrac12$.
+\begin{proof}
+Let $\phi(x)=\log\frac{x}{1-x}$ and $t=1-\gamma$. Then $\phi(\tfrac12+t(x-\tfrac12))=2\artanh(t\tanh(\phi(x)/2))$. Put $g(z)=\artanh(t\tanh z)$. It is odd, $g(0)=0$, and $g'(z)=t/(1+(1-t^2)\sinh^2z)$ is strictly decreasing on $[0,\infty)$. So $g$ is strictly concave there, and hence strictly subadditive:
+\[ n\,g(z)>g(nz)\qquad (z>0,\ n\ge2). \]
+B fair means $\phi(p_1)=-(M-1)\phi(p_2)$. With $z=\phi(p_2)/2>0$, the mixture wins iff $\phi(q_0)+(M-1)\phi(q)>0$, that is, iff $(M-1)g(z)>g((M-1)z)$. For $p_1>\tfrac12$ all signs flip.
+\end{proof}
+For $M=2$ the mixture's drift is $\gamma(2a-1)+(1-\gamma)(p_1+p_2-1)$, a convex combination of A's and B's, so no random mixture is paradoxical. We also have SMT verifications (z3~\citep{deMouraBjorner2008} returns \texttt{unsat} for the negations) for $M=3,\dots,8$, with two encodings: the finder's saved SMT-LIB files and an independent checker-side encoding.
+
+\section{Open-loop optimality of ABABB: a rigorous proof}\label{sec:openloop}
+
+\begin{definition}
+An \emph{open-loop strategy} is a sequence $S_1,S_2,\ldots\in\{\mathrm A,\mathrm B\}$ of random variables that are independent of all coin flips. Deterministic sequences, periodic patterns and $\gamma$-mixtures are all open-loop. Strategies that look at the capital are not.
+\end{definition}
+
+Let $\pi_t\in\Delta^2$ be the law of $X_t\bmod 3$, conditional on the realised sequence $S$. Then
+\[ \pi_{t+1}=\pi_tP_{S_t}, \qquad \mathbb E[X_{t+1}-X_t\mid S]=\pi_t\cdot r_{S_t},\qquad r_s(i)=2w_s(i)-1. \]
+So maximising the long-run gain is a \emph{deterministic} average-reward control problem on the belief simplex, with linear dynamics and linear rewards. This reduction is due to Dinis~\citep{Dinis2008}, who solved the problem numerically on a grid at $\eps=0$. Its finite-horizon value functions are maxima of finitely many linear functions of $\pi$, one for each action sequence, and hence convex and piecewise linear. This suggests looking for a relative value function of the same form.
+
+\begin{lemma}[Bellman certificate]\label{lem:cert}
+Let $C\subset\mathbb R^3$ be finite and $g\in\mathbb R$. Suppose that for each $s\in\{\mathrm A,\mathrm B\}$ and each $c\in C$ there are convex weights $(\lambda_j)$ on $C$ with
+\begin{equation}\label{eq:dom}
+r_s+P_sc-g\mathbf 1\ \le\ \textstyle\sum_j\lambda_jc_j\qquad\text{componentwise.}
+\end{equation}
+Put $h(\pi)=\max_{c\in C}\pi\cdot c$. Then $\pi\cdot r_s+h(\pi P_s)\le g+h(\pi)$ for all $\pi\in\Delta^2$ and all $s$. Consequently, for every open-loop strategy and every law of $X_0$,
+\[ \mathbb E[X_T-X_0]\le Tg+\max_{\Delta}h-\min_\Delta h\qquad\text{for all }T. \]
+\end{lemma}
+\begin{proof}
+Fix $\pi$ and $s$, and choose $c$ attaining $h(\pi P_s)$. Since $\pi\ge0$, \eqref{eq:dom} gives
+\[ \pi\cdot r_s+\pi P_sc-g\le\sum_j\lambda_j\,\pi\cdot c_j\le h(\pi). \]
+Summing along the belief path telescopes, and taking the expectation over $S$ preserves the bound.
+\end{proof}
+By LP duality (minimax), a certificate of this form exists exactly when $\max_{\pi\in\Delta}\big(\pi\cdot v-h(\pi)\big)\le0$ for each $v=r_s+P_sc-g\mathbf 1$. The weights $\lambda$ are the dual certificate. If in addition $C$ contains vectors $c_0,\dots,c_{L-1}$ with $c_k=r_{s_k}+P_{s_k}c_{k+1}-g\mathbf1$ around a cycle $s_0\cdots s_{L-1}$, then the same telescoping shows that playing that cycle has long-run gain exactly $g$. So the cycle is optimal. This is the standard average-reward optimality inequality~\citep{Puterman1994}, applied to the belief process.
+
+\paragraph{Construction.} Take $g$ to be the exact ABABB drift and $c_0,\dots,c_4$ its relative values. These solve $(I-P_{\rm cyc})c_0=R-5g\mathbf1$, normalised by $c_0(0)=0$. Then repeatedly add any vector $r_s+P_sc-g\mathbf1$ that the current set does not yet dominate; a floating-point LP is used only to \emph{find} it. At $\eps=0.005$ and at $\eps=0$ this closes after two additions. The extra vectors are ``play A, then follow ABABB from phase~4'' and ``play BA, then the same''. Every strict inequality has slack at least $8\times10^{-3}$. The resulting $h$ is drawn in Figure~\ref{fig:simplex}.
+
+\paragraph{Parametric certificate.} Every vector above is a rational function of $\eps$. On an interval $[\eps_0,\eps_1]$ we fix the set $C$ (described by its prefix words) and constant rational weights $\lambda$. Each component of~\eqref{eq:dom} then becomes the statement that a polynomial is positive on $[\eps_0,\eps_1]$, after multiplying by a common denominator $Q(\eps)$ of degree at most $14$ whose sign is also checked. Bisection in $\eps$ produced:
+\begin{itemize}
+\item 40 intervals covering $[0,\,0.0936067181]$ for ABABB, with $8\le|C|\le19$ and $|C|$ growing near the crossover;
+\item 32 intervals covering $[0.0936067182,\,1/10]$ for ABABABB, with $10\le|C|\le13$.
+\end{itemize}
+The finder certifies positivity by exact root counting (SymPy). The checker re-proves it with its own exact polynomial arithmetic and Arb interval evaluation with bisection. It also re-checks every cycle relation exactly, and confirms that the endpoints chain together. The whole certificate (1~MB) checks in under a second.
+
+\begin{theorem}\label{thm:openloop}
+Consider the Harmer--Abbott games with $M=3$ and $a=\tfrac12-\eps$, $p_1=\tfrac1{10}-\eps$, $p_2=\tfrac34-\eps$. Let $(U_t)_{t\ge0}$ be i.i.d.\ uniform on $[0,1]$ (the coin flips). Let $S=(S_0,S_1,\ldots)$ be any \emph{infinite open-loop strategy}: a $\{\mathrm A,\mathrm B\}$-valued sequence, deterministic or random, independent of $(U_t)$. Let $X_0\in\mathbb Z$ be arbitrary, and let $X_{t+1}=X_t+1$ if $U_t<w_{S_t}(X_t\bmod3)$ and $X_{t+1}=X_t-1$ otherwise (the actual capital process).
+\begin{enumerate}
+\item For every $\eps\in[0,\,0.0936067181]$, every such $S$, every $X_0$ and every $T\ge0$,
+\[ \mathbb E[X_T-X_0]\le T\,g_{\rm ABABB}(\eps)+K(\eps),\qquad\text{hence}\qquad \limsup_{T\to\infty}\tfrac1T\,\mathbb E[X_T-X_0]\le g^\ast(\eps):=g_{\rm ABABB}(\eps). \]
+Here $K(\eps)=\operatorname{osc}_\Delta h=\max_{j,i}c_j(i)-\min_{\pi\in\Delta}\max_j\pi\cdot c_j$ for the certificate's vectors $c_j(\eps)$. $K$ is bounded on each certified interval, because there the $c_j$ are rational functions with a root-free denominator; for example $K(1/200)\approx0.677$ and $K(0)\approx0.680$.
+The bound is attained: for the deterministic $S=$ ABABBABABB$\ldots$, $\tfrac1T\mathbb E[X_T-X_0]\to g^\ast(\eps)$. In particular:
+\begin{itemize}
+\item ABABB maximises the long-run gain among all periodic patterns, of any period, and all random mixtures;
+\item at $\eps=1/200$ the optimum is \[g^\ast=\tfrac{779810053265279380514829}{11951648050262561194762300}=0.0652470730\ldots;\]
+\item at $\eps=0$ it is $3613392/47747645$.
+\end{itemize}
+\item For every $\eps\in[0.0936067182,\,1/10]$ the same holds with ABABABB in place of ABABB.
+\item The difference $g_{\rm ABABB}-g_{\rm ABABABB}$ changes sign exactly once in the interval $[0,1/10]$, at $\eps_\times\in(0.0936067181,\,0.0936067182)$, the unique root there of a degree-24 integer polynomial. The denominator has no root in $[0,1/10]$, which the checker verifies with its own Sturm sequences. Hence ABABB is the optimal open-loop strategy for $\eps\le0.0936067181$ (in particular at Velleman--Wagon's $\eps=0.005$), and it ceases to be optimal for $\eps>\eps_\times$. Both drifts are negative there, so this is a crossover between two losing strategies.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of part 1 from Lemma~\ref{lem:cert}]
+Condition on $S=s$. By independence, $X_t\bmod3$ is then a time-inhomogeneous Markov chain with kernels $P_{s_t}$, and $\mathbb E[X_T-X_0\mid S=s]=\sum_{t<T}\pi_t\cdot r_{s_t}\le Tg+K$, uniformly in $s$ and $\pi_0$. Taking the expectation over $S$ gives the bound. Attainment follows from the cycle relations.
+\end{proof}
+
+The gap between the two ranges in parts 1 and 2 has width $10^{-10}$. On it we have the non-tight certificate $g\le g_{\rm ABABB}+10^{-6}$, and the checker verifies the identity $g_{\rm bound}=g_{\rm ABABB}+10^{-6}$ exactly. We did not close the gap. The number of linear pieces grows from 8 to 19 as $\eps\uparrow\eps_\times$. This suggests that a certificate valid exactly at $\eps_\times$, where both cycles are optimal, must combine the ABABB and ABABABB families, and we leave that open.
+
+\begin{corollary}
+For every $\eps\in(0.0363943594550\ldots,\,1/10]$, every open-loop strategy has negative long-run expected gain: $\limsup_T\frac1T\mathbb E[X_T-X_0]<0$. For such $\eps$ only a strategy that looks at the capital can win. On $(0.0363944,\,0.0936067181]$, ABABB is the least-losing open-loop strategy.
+\end{corollary}
+\begin{proof}
+The proof combines three facts, each certified by the checker.
+\begin{enumerate}
+\item \emph{Optimality over all of $[0,1/10]$.} The optimum is $g_{\rm ABABB}$ on $[0,0.0936067181]$ and $g_{\rm ABABABB}$ on $[0.0936067182,1/10]$ (Theorem~\ref{thm:openloop}). On the $10^{-10}$ gap every open-loop strategy has long-run gain at most $g_{\rm ABABB}+10^{-6}$, and this identity is checked exactly.
+\item \emph{$g_{\rm ABABB}<0$ on $(0.0363944,\,0.0936067182]$.} The numerator of $g_{\rm ABABB}$ has exactly one root in $(0,1/10]$, at the threshold $0.0363943594550\ldots$ of Table~\ref{tab:thr}, and is negative after it; the denominator is root-free (Sturm). The gap bound $g_{\rm ABABB}+10^{-6}$ is also negative on the gap (exact sign check).
+\item \emph{$g_{\rm ABABABB}<0$ on $[0.0936067182,\,1/10]$.} On each of the 32 certified intervals, $g=g_{\rm num}/Q$ has an exactly certified negative sign (Arb bisection on the polynomials $g_{\rm num}$ and $Q$).
+\end{enumerate}
+\end{proof}
+
+\begin{remark}
+The restriction to open-loop play is essential. At $\eps=1/200$, the feedback rule ``play A when $X\equiv0\pmod 3$, B otherwise'' has drift $2902797/9230300\approx0.3145$, nearly five times ABABB's.
+\end{remark}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figures/fig_openloop.pdf}
+\caption{Left: long-run gain along the classic family, computed from the exact formulas. The dotted line marks the ABABB threshold $0.0363944$. Right: $g_{\rm ABABB}-g_{\rm ABABABB}$, which crosses zero at $\eps_\times$. By Theorem~\ref{thm:openloop}, the upper envelope of these two curves is the exact open-loop optimum.}
+\label{fig:openloop}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_simplex.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{figures/fig_volume.pdf}
+\caption{Left: the certificate at $\eps=1/200$. Each colour is the region of the belief simplex (law of $X\bmod3$) where one of the 7 linear pieces of $h$ is maximal. The polygon is the 5-periodic belief orbit of ABABB, labelled by phase. Right: Arb-certified volumes $V_M$ of the paradox region (50/50 mixture), with $V_2=0$.}
+\label{fig:simplex}
+\end{figure}
+
+\section{Volume of the paradox region}
+
+Let $V_M$ be the volume of~\eqref{eq:region} for $\gamma=\tfrac12$ in $(a,p_1,p_2)\in[0,\tfrac12]\times[0,1]^2$. For context, the volume where both A and B lose is exactly $1/4$. Write
+\[ \beta(y)=\frac{(1-y)^{n}}{y^{n}+(1-y)^{n}},\qquad n=M-1, \]
+so that $f_M(x,y)<0\iff x<\beta(y)$. For fixed $(a,p_2=y)$ the admissible $p_1$ form an interval $\big(\max(0,u(a)),\,\beta(y)\big)$ with $u(a)=2\beta(\frac{a+y}2)-a$ strictly decreasing. Let $A_1$ and $A_0$ be the solutions of $u=\beta(y)$ and $u=0$, clipped to $[0,\tfrac12]$. Then, with $B'=\beta$,
+\[ V_M=\int_0^1\Big[\beta(y)(\tfrac12-A_1)-4\big(B(\tfrac{A_0+y}2)-B(\tfrac{A_1+y}2)\big)+\tfrac12(A_0^2-A_1^2)\Big]dy. \]
+$B$ is a polynomial plus $\sum_kc_k\log(s-s_k)$, where the poles $s_k=\tfrac12+\tfrac i2\tan\frac{(2k+1)\pi}{2n}$ lie off $[0,1]$.
+
+\paragraph{Rigorous evaluation.} The clip pattern of $(A_1,A_0)$ changes only at zeros of four explicit functions of $y$. We enclose these zeros in rational brackets of width $<10^{-24}$, using a second-order Taylor form in Arb, which also handles the triple zero at $y=\tfrac12$ forced by $\beta(1-s)=1-\beta(s)$.
+\begin{itemize}
+\item Between brackets the integrand is analytic. The implicit roots $A_i(y)$ are enclosed for complex balls $y$ by a parametric interval Newton step, and we integrate with \texttt{acb\_calc\_integrate} from Arb~\citep{Johansson2017} (via python-flint).
+\item Each bracket contributes at most $\tfrac12\times$ its width.
+\end{itemize}
+An independent cross-check integrates in the other order ($p_2$ innermost, via $Y(x)=1/(1+(x/(1-x))^{1/n})$) with adaptive quadrature and explicit kink breakpoints. It agrees to $10^{-14}$ relative, and the earlier exact box brackets contain every ball.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{cl@{\qquad}cl}\toprule
+$M$ & $V_M$ (radius $<10^{-18}$) & $M$ & $V_M$\\\midrule
+2 & $0$ (exact) & 7 & $1.53889995404158\times10^{-4}$\\
+3 & $3.06155139901436\times10^{-4}$ & 8 & $1.21957744698349\times10^{-4}$\\
+4 & $3.18507014898210\times10^{-4}$ & 9 & $9.8466163744683\times10^{-5}$\\
+5 & $2.55515995326782\times10^{-4}$ & 10 & $8.0891600553105\times10^{-5}$\\
+6 & $1.97579432269411\times10^{-4}$ & & \\\bottomrule
+\end{tabular}
+\caption{Certified volumes of the paradox region for the 50/50 mixture.}
+\label{tab:vol}
+\end{table}
+
+So $V_2=0<V_3<V_4$ and $V_4>V_5>\dots>V_{10}$. The volume is unimodal on $2\le M\le10$ and peaks at $M=4$. We make no claim beyond $M=10$. For $M=3$, the paradox occupies $4V_3=0.122462\%$ of the (A loses, B loses) volume, about 1 pair in 817. If any mixing probability is allowed, the exact box subdivision gives only the loose bracket $V_3^{\exists}\in[5.584,\,8.456]\times10^{-4}$.
+
+\begin{remark}[$M=2$ and periodic play]
+The statement ``$M=2$ never'' holds only for random mixtures. For $M=2$ the parity of the capital alternates deterministically, so periodic play can lock onto it. Take $a=0.49$, $p_1=0.05$, $p_2=0.9$:
+\begin{itemize}
+\item A drifts $-0.02$ and B drifts $-0.05$;
+\item AB started from even capital drifts $+0.39$, and from odd capital $-0.46$.
+\end{itemize}
+The checker verifies all of these exactly.
+\end{remark}
+
+\section{Verification}\label{sec:verify}
+
+\begin{verbatim}
+cd research
+uv run python -m parrondo.derive   # finder: writes certs/ (~12 min)
+uv run python -m parrondo.verify   # checker: PASS/FAIL per claim (~40 s)
+uv run pytest                      # baseline test + full verification
+\end{verbatim}
+The checker (\texttt{check.py}) shares no code with the finders (\texttt{derive.py}, \texttt{volume.py}, \texttt{openloop.py}, \texttt{arbvol.py}), with one exception noted below. It has its own:
+\begin{itemize}
+\item tree-formula and cofactor stationary solvers;
+\item exact Fraction polynomial arithmetic and Sturm sequences;
+\item construction of the game matrices.
+\end{itemize}
+It runs the external z3 binary plus an independent z3 encoding, and a column-count algorithm for the box volumes. For the Bellman certificates it uses only the stored vectors and weights. The exception: the Arb volume claim re-runs the ball quadrature, which is self-validating, and adds the independent quadrature cross-check.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{p{4.3cm}lp{7.7cm}}\toprule
+claim & status & content\\\midrule
+baseline\_harmer\_abbott & PROVED & reproduction of the published drifts and fractions (5/13, 245/709, 727/1418; PHA history game)\\
+ring\_current\_region & PROVED & Lemma~\ref{lem:ring} (classical), symbolic $M\le10$\\
+eps\_thresholds & PROVED & Table~\ref{tab:thr}\\
+optimal\_gamma & PROVED & $\gamma^\ast$, corollary of Ethier--Lee\\
+fair\_plus\_fair\_wins & PROVED & Pyke's theorem, alternative proof, SMT verifications\\
+periodic\_optimum & CERTIFIED & exact confirmation of the Velleman--Wagon period-$\le12$ search (747 words)\\
+\textbf{openloop\_optimum} & \textbf{CERTIFIED} & \textbf{Theorem~\ref{thm:openloop} and its corollary (first rigorous proof of Dinis's numerical finding, extended in $\eps$)}\\
+region\_volume & CERTIFIED & Table~\ref{tab:vol}\\
+region\_volume\_any\_gamma & CERTIFIED & box brackets, incl.\ $V_3^\exists$\\
+no\_paradox\_cases & NEGATIVE & $M=2$ random mixtures; AB never; rarity; $M=2$ periodic counterexample\\
+monte\_carlo & MEASURED & 9 exact drifts inside pre-specified 99.9\% CIs\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Monte Carlo.} The simulation protocol (\texttt{prereg.json}: seed, $10^4$ players $\times$ 4000 games, the tests) was written before the simulation was run. However, it was first committed together with the results, so its priority cannot be verified independently. We therefore call it \emph{pre-specified}. It adds no information beyond the exact results and is kept only as an end-to-end sanity check.
+
+\subsection*{Formal verification (Lean 4)}\label{sec:lean}
+The $\eps=1/200$ case of Theorem~\ref{thm:openloop}, part~1, is machine-checked in Lean~4 with Mathlib (toolchain v4.36.0, Mathlib rev.\ \texttt{fc4f59e}). It uses exact rationals throughout. The files are in \texttt{lean/Formal/Parrondo/} of the repository cited in the data-availability section.
+\begin{enumerate}
+\item \textbf{Bellman-certificate lemma} (\texttt{Bellman.lean}). This is Lemma~\ref{lem:cert} over any linearly ordered field. Let the states form a finite type $\iota$, and let the actions be $a$, with nonnegative row-stochastic $P_a$ and rewards $r_a$. Suppose $C:\mathrm{Fin}(m{+}1)\to(\iota\to\Bbbk)$ satisfies \eqref{eq:dom} (\texttt{Dominates}). Put $\pi_{t+1}=\pi_tP_{s_t}$ (\texttt{traj}). Then \texttt{bellman\_step} gives $\pi\cdot r_a+h(\pi P_a)\le g+h(\pi)$ on the simplex. \texttt{bellman\_telescope} gives $\sum_{t<T}\pi_t\cdot r_{s_t}\le Tg+h(\pi_0)-h(\pi_T)$ for every sequence $s$ and every probability vector $\pi_0$. \texttt{bellman\_bound} replaces $h(\pi_0)-h(\pi_T)$ by $U-L$ for explicit entry bounds. \texttt{cycle\_telescope} is the equality version: if $d_t=r_{s_t}+P_{s_t}d_{t+1}-g\mathbf1$, then $\sum_{t<T}\pi_t\cdot r_{s_t}=Tg+\pi_0\cdot d_0-\pi_T\cdot d_T$.
+\item \textbf{Open-loop reduction} (\texttt{Reduction.lean}). The model is the capital walk on $\mathbb Z$ driven by a deterministic sequence $s$, for any modulus $M$. Its law up to time $T$ is given on the finite path space $\{\text{win},\text{lose}\}^T$. The probability of a path (\texttt{pathProb}) is the product of the one-step probabilities $w_{s_u}(X_u\bmod M)$ or $1-w_{s_u}(X_u\bmod M)$. We set $\mathbb E[X_T-X_0]=\sum_\omega P(\omega)(X_T(\omega)-x_0)$ (\texttt{expectedGain}). Three results connect this model to the beliefs. \texttt{dist\_eq\_prob} and \texttt{marginal\_eq}: $\pi_T=\delta_{x_0}P_{s_0}\cdots P_{s_{T-1}}$ is exactly the law of $X_T\bmod M$. \texttt{expectedGain\_eq}: $\mathbb E[X_T-X_0]=\sum_{t<T}\pi_t\cdot r_{s_t}$ with $r_a=2w_a-1$. \texttt{dist\_isProb}: each $\pi_t$ is a probability vector.
+\item \textbf{The instance $\eps=1/200$} (\texttt{Instance.lean}). It contains the two games, $g^\ast$, the 7 vectors and the 14 weight vectors $\lambda$, copied verbatim from \texttt{openloop.json}. The kernel checks all of the following by exact rational evaluation (\texttt{decide +kernel}): the convexity of $\lambda$; the 14 vector inequalities (\texttt{dom\_ineq}, 42 scalar inequalities); the 5 cycle identities (\texttt{cycle\_eq}); and the entry bounds $c_j(i)\le 3/10$ and $c_0(i)\ge-7/10$. We checked that perturbing $g^\ast$ by $10^{-40}$ in a tight row makes the check fail. The main theorem is \texttt{Parrondo.Eps200.ababb\_optimal}. For every deterministic open-loop sequence $s$, every initial capital $x_0\in\mathbb Z$ and every $T\in\mathbb N$,
+\[ \mathbb E_s[X_T-X_0]\le T g^\ast+1,\qquad Tg^\ast-1\le\mathbb E_{\rm ABABB}[X_T-X_0]. \]
+In addition, for every $s$ and $\delta>0$, eventually $\mathbb E_s[X_T-X_0]/T\le g^\ast+\delta$, and $\mathbb E_{\rm ABABB}[X_T-X_0]/T\to g^\ast$. The constant $1$ is a crude upper bound for $K(1/200)\approx0.677$. \texttt{openLoop\_upper\_mixture} extends the upper bound to any finite mixture over (sequence, initial capital), which covers randomised open-loop strategies at a fixed horizon $T$.
+\end{enumerate}
+\paragraph{Trust base.} The concrete certificate facts are checked with \texttt{decide +kernel}, i.e.\ by kernel reduction, not \texttt{native\_decide}. No file uses \texttt{sorry} or \texttt{native\_decide}. \texttt{\#print axioms} for \texttt{ababb\_optimal}, \texttt{openLoop\_upper\_mixture}, \texttt{bellman\_telescope} and \texttt{expectedGain\_eq} reports exactly \texttt{[propext, Classical.choice, Quot.sound]}. We re-ran \texttt{lake env lean Formal/Parrondo/Instance.lean} for this revision and obtained that output. Where this paper says ``kernel-verified'', it means exactly this.
+
+\paragraph{What the Lean theorem covers.} It covers, for $\eps=1/200$ only:
+\begin{itemize}
+\item all deterministic infinite sequences $s:\mathbb N\to\texttt{Game}$;
+\item the actual capital process, through sums over the $2^T$ win/loss paths;
+\item the finite-$T$ bound with $K=1$, and the eventual (limsup) form;
+\item attainment by ABABB;
+\item randomised strategies only as finite mixtures at a fixed $T$.
+\end{itemize}
+
+\paragraph{Not formalised (informal).} General randomised strategies, i.e.\ an arbitrary law of $S$ independent of the flips, are not formalised; this needs the measure-theoretic conditioning step of the proof above. Nor are the following: the parametric certificate on $\eps\in[0,0.0936067181]$ (polynomial positivity on 40 intervals) and part~2 for ABABABB; the crossover $\eps_\times$ and the corollary; the $\eps=0$ instance (same proof, different data); the ring-current identity, artanh subadditivity and the best-mixture resultant; and the other claims of Section~\ref{sec:verify}. The reduction works on the finite path space, and mixtures are finite sums. We did not build a measure-theoretic construction of the infinite-horizon process.
+
+\section{Limitations}
+\begin{itemize}
+\item Theorem~\ref{thm:openloop} covers the classic one-parameter family, $M=3$, and open-loop play only. It does not cover the open gap of width $10^{-10}$ around $\eps_\times$ (where only $g\le g_{\rm ABABB}+10^{-6}$ is certified), general $(a,p_1,p_2)$, or other $M$.
+\item We do not prove that ABABB is the \emph{unique} optimal pattern.
+\item The volumes are certified only for $M\le10$ and $\gamma=\tfrac12$. The any-$\gamma$ volume is only bracketed (loosely).
+\item The checker for the Arb volumes re-runs the producer's ball quadrature. Its independence rests on the separate floating-point cross-check and the exact box brackets.
+\item Our literature search may have missed sources we could not read in full (for example, Harmer--Abbott 2002, and Ethier's book \emph{The Doctrine of Chances}).
+\end{itemize}
+
+\section*{Code, data and AI assistance}
+All code, saved certificates, the one-command verifier, the independent audit reports and the Lean sources are available at \url{https://github.com/BhavJain07/open-problems-results} (folder \texttt{results/parrondo-atlas/}),\newline archived at \href{https://doi.org/10.5281/zenodo.24763264}{doi:10.5281/zenodo.24763264}.
+The computations, the Lean formalisation and a first draft of this text were produced with substantial assistance from an AI system (Anthropic's Claude), under the author's direction, and every claim was re-checked by an independent adversarial audit. The author takes responsibility for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,119 @@
+[
+ {
+  "M": 2,
+  "pi_unnormalised": [
+   "l1 + w1",
+   "l0 + w0"
+  ],
+  "Z": "l0 + l1 + w0 + w1",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 3,
+  "pi_unnormalised": [
+   "l1*l2 + l1*w2 + w1*w2",
+   "l0*l2 + l2*w0 + w0*w2",
+   "l0*l1 + l0*w1 + w0*w1"
+  ],
+  "Z": "l0*l1 + l0*l2 + l0*w1 + l1*l2 + l1*w2 + l2*w0 + w0*w1 + w0*w2 + w1*w2",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 4,
+  "pi_unnormalised": [
+   "l1*l2*l3 + l1*l2*w3 + l1*w2*w3 + w1*w2*w3",
+   "l0*l2*l3 + l2*l3*w0 + l2*w0*w3 + w0*w2*w3",
+   "l0*l1*l3 + l0*l3*w1 + l3*w0*w1 + w0*w1*w3",
+   "l0*l1*l2 + l0*l1*w2 + l0*w1*w2 + w0*w1*w2"
+  ],
+  "Z": "l0*l1*l2 + l0*l1*l3 + l0*l1*w2 + l0*l2*l3 + l0*l3*w1 + l0*w1*w2 + l1*l2*l3 + l1*l2*w3 + l1*w2*w3 + l2*l3*w0 + l2*w0*w3 + l3*w0*w1 + w0*w1*w2 + w0*w1*w3 + w0*w2*w3 + w1*w2*w3",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 5,
+  "pi_unnormalised": [
+   "l1*l2*l3*l4 + l1*l2*l3*w4 + l1*l2*w3*w4 + l1*w2*w3*w4 + w1*w2*w3*w4",
+   "l0*l2*l3*l4 + l2*l3*l4*w0 + l2*l3*w0*w4 + l2*w0*w3*w4 + w0*w2*w3*w4",
+   "l0*l1*l3*l4 + l0*l3*l4*w1 + l3*l4*w0*w1 + l3*w0*w1*w4 + w0*w1*w3*w4",
+   "l0*l1*l2*l4 + l0*l1*l4*w2 + l0*l4*w1*w2 + l4*w0*w1*w2 + w0*w1*w2*w4",
+   "l0*l1*l2*l3 + l0*l1*l2*w3 + l0*l1*w2*w3 + l0*w1*w2*w3 + w0*w1*w2*w3"
+  ],
+  "Z": "l0*l1*l2*l3 + l0*l1*l2*l4 + l0*l1*l2*w3 + l0*l1*l3*l4 + l0*l1*l4*w2 + l0*l1*w2*w3 + l0*l2*l3*l4 + l0*l3*l4*w1 + l0*l4*w1*w2 + l0*w1*w2*w3 + l1*l2*l3*l4 + l1*l2*l3*w4 + l1*l2*w3*w4 + l1*w2*w3*w4 + l2*l3*l4*w0 + l2*l3*w0*w4 + l2*w0*w3*w4 + l3*l4*w0*w1 + l3*w0*w1*w4 + l4*w0*w1*w2 + w0*w1*w2*w3 + w0*w1*w2*w4 + w0*w1*w3*w4 + w0*w2*w3*w4 + w1*w2*w3*w4",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 6,
+  "pi_unnormalised": [
+   "l1*l2*l3*l4*l5 + l1*l2*l3*l4*w5 + l1*l2*l3*w4*w5 + l1*l2*w3*w4*w5 + l1*w2*w3*w4*w5 + w1*w2*w3*w4*w5",
+   "l0*l2*l3*l4*l5 + l2*l3*l4*l5*w0 + l2*l3*l4*w0*w5 + l2*l3*w0*w4*w5 + l2*w0*w3*w4*w5 + w0*w2*w3*w4*w5",
+   "l0*l1*l3*l4*l5 + l0*l3*l4*l5*w1 + l3*l4*l5*w0*w1 + l3*l4*w0*w1*w5 + l3*w0*w1*w4*w5 + w0*w1*w3*w4*w5",
+   "l0*l1*l2*l4*l5 + l0*l1*l4*l5*w2 + l0*l4*l5*w1*w2 + l4*l5*w0*w1*w2 + l4*w0*w1*w2*w5 + w0*w1*w2*w4*w5",
+   "l0*l1*l2*l3*l5 + l0*l1*l2*l5*w3 + l0*l1*l5*w2*w3 + l0*l5*w1*w2*w3 + l5*w0*w1*w2*w3 + w0*w1*w2*w3*w5",
+   "l0*l1*l2*l3*l4 + l0*l1*l2*l3*w4 + l0*l1*l2*w3*w4 + l0*l1*w2*w3*w4 + l0*w1*w2*w3*w4 + w0*w1*w2*w3*w4"
+  ],
+  "Z": "l0*l1*l2*l3*l4 + l0*l1*l2*l3*l5 + l0*l1*l2*l3*w4 + l0*l1*l2*l4*l5 + l0*l1*l2*l5*w3 + l0*l1*l2*w3*w4 + l0*l1*l3*l4*l5 + l0*l1*l4*l5*w2 + l0*l1*l5*w2*w3 + l0*l1*w2*w3*w4 + l0*l2*l3*l4*l5 + l0*l3*l4*l5*w1 + l0*l4*l5*w1*w2 + l0*l5*w1*w2*w3 + l0*w1*w2*w3*w4 + l1*l2*l3*l4*l5 + l1*l2*l3*l4*w5 + l1*l2*l3*w4*w5 + l1*l2*w3*w4*w5 + l1*w2*w3*w4*w5 + l2*l3*l4*l5*w0 + l2*l3*l4*w0*w5 + l2*l3*w0*w4*w5 + l2*w0*w3*w4*w5 + l3*l4*l5*w0*w1 + l3*l4*w0*w1*w5 + l3*w0*w1*w4*w5 + l4*l5*w0*w1*w2 + l4*w0*w1*w2*w5 + l5*w0*w1*w2*w3 + w0*w1*w2*w3*w4 + w0*w1*w2*w3*w5 + w0*w1*w2*w4*w5 + w0*w1*w3*w4*w5 + w0*w2*w3*w4*w5 + w1*w2*w3*w4*w5",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 7,
+  "pi_unnormalised": [
+   "l1*l2*l3*l4*l5*l6 + l1*l2*l3*l4*l5*w6 + l1*l2*l3*l4*w5*w6 + l1*l2*l3*w4*w5*w6 + l1*l2*w3*w4*w5*w6 + l1*w2*w3*w4*w5*w6 + w1*w2*w3*w4*w5*w6",
+   "l0*l2*l3*l4*l5*l6 + l2*l3*l4*l5*l6*w0 + l2*l3*l4*l5*w0*w6 + l2*l3*l4*w0*w5*w6 + l2*l3*w0*w4*w5*w6 + l2*w0*w3*w4*w5*w6 + w0*w2*w3*w4*w5*w6",
+   "l0*l1*l3*l4*l5*l6 + l0*l3*l4*l5*l6*w1 + l3*l4*l5*l6*w0*w1 + l3*l4*l5*w0*w1*w6 + l3*l4*w0*w1*w5*w6 + l3*w0*w1*w4*w5*w6 + w0*w1*w3*w4*w5*w6",
+   "l0*l1*l2*l4*l5*l6 + l0*l1*l4*l5*l6*w2 + l0*l4*l5*l6*w1*w2 + l4*l5*l6*w0*w1*w2 + l4*l5*w0*w1*w2*w6 + l4*w0*w1*w2*w5*w6 + w0*w1*w2*w4*w5*w6",
+   "l0*l1*l2*l3*l5*l6 + l0*l1*l2*l5*l6*w3 + l0*l1*l5*l6*w2*w3 + l0*l5*l6*w1*w2*w3 + l5*l6*w0*w1*w2*w3 + l5*w0*w1*w2*w3*w6 + w0*w1*w2*w3*w5*w6",
+   "l0*l1*l2*l3*l4*l6 + l0*l1*l2*l3*l6*w4 + l0*l1*l2*l6*w3*w4 + l0*l1*l6*w2*w3*w4 + l0*l6*w1*w2*w3*w4 + l6*w0*w1*w2*w3*w4 + w0*w1*w2*w3*w4*w6",
+   "l0*l1*l2*l3*l4*l5 + l0*l1*l2*l3*l4*w5 + l0*l1*l2*l3*w4*w5 + l0*l1*l2*w3*w4*w5 + l0*l1*w2*w3*w4*w5 + l0*w1*w2*w3*w4*w5 + w0*w1*w2*w3*w4*w5"
+  ],
+  "Z": "l0*l1*l2*l3*l4*l5 + l0*l1*l2*l3*l4*l6 + l0*l1*l2*l3*l4*w5 + l0*l1*l2*l3*l5*l6 + l0*l1*l2*l3*l6*w4 + l0*l1*l2*l3*w4*w5 + l0*l1*l2*l4*l5*l6 + l0*l1*l2*l5*l6*w3 + l0*l1*l2*l6*w3*w4 + l0*l1*l2*w3*w4*w5 + l0*l1*l3*l4*l5*l6 + l0*l1*l4*l5*l6*w2 + l0*l1*l5*l6*w2*w3 + l0*l1*l6*w2*w3*w4 + l0*l1*w2*w3*w4*w5 + l0*l2*l3*l4*l5*l6 + l0*l3*l4*l5*l6*w1 + l0*l4*l5*l6*w1*w2 + l0*l5*l6*w1*w2*w3 + l0*l6*w1*w2*w3*w4 + l0*w1*w2*w3*w4*w5 + l1*l2*l3*l4*l5*l6 + l1*l2*l3*l4*l5*w6 + l1*l2*l3*l4*w5*w6 + l1*l2*l3*w4*w5*w6 + l1*l2*w3*w4*w5*w6 + l1*w2*w3*w4*w5*w6 + l2*l3*l4*l5*l6*w0 + l2*l3*l4*l5*w0*w6 + l2*l3*l4*w0*w5*w6 + l2*l3*w0*w4*w5*w6 + l2*w0*w3*w4*w5*w6 + l3*l4*l5*l6*w0*w1 + l3*l4*l5*w0*w1*w6 + l3*l4*w0*w1*w5*w6 + l3*w0*w1*w4*w5*w6 + l4*l5*l6*w0*w1*w2 + l4*l5*w0*w1*w2*w6 + l4*w0*w1*w2*w5*w6 + l5*l6*w0*w1*w2*w3 + l5*w0*w1*w2*w3*w6 + l6*w0*w1*w2*w3*w4 + w0*w1*w2*w3*w4*w5 + w0*w1*w2*w3*w4*w6 + w0*w1*w2*w3*w5*w6 + w0*w1*w2*w4*w5*w6 + w0*w1*w3*w4*w5*w6 + w0*w2*w3*w4*w5*w6 + w1*w2*w3*w4*w5*w6",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 8,
+  "pi_unnormalised": [
+   "l1*l2*l3*l4*l5*l6*l7 + l1*l2*l3*l4*l5*l6*w7 + l1*l2*l3*l4*l5*w6*w7 + l1*l2*l3*l4*w5*w6*w7 + l1*l2*l3*w4*w5*w6*w7 + l1*l2*w3*w4*w5*w6*w7 + l1*w2*w3*w4*w5*w6*w7 + w1*w2*w3*w4*w5*w6*w7",
+   "l0*l2*l3*l4*l5*l6*l7 + l2*l3*l4*l5*l6*l7*w0 + l2*l3*l4*l5*l6*w0*w7 + l2*l3*l4*l5*w0*w6*w7 + l2*l3*l4*w0*w5*w6*w7 + l2*l3*w0*w4*w5*w6*w7 + l2*w0*w3*w4*w5*w6*w7 + w0*w2*w3*w4*w5*w6*w7",
+   "l0*l1*l3*l4*l5*l6*l7 + l0*l3*l4*l5*l6*l7*w1 + l3*l4*l5*l6*l7*w0*w1 + l3*l4*l5*l6*w0*w1*w7 + l3*l4*l5*w0*w1*w6*w7 + l3*l4*w0*w1*w5*w6*w7 + l3*w0*w1*w4*w5*w6*w7 + w0*w1*w3*w4*w5*w6*w7",
+   "l0*l1*l2*l4*l5*l6*l7 + l0*l1*l4*l5*l6*l7*w2 + l0*l4*l5*l6*l7*w1*w2 + l4*l5*l6*l7*w0*w1*w2 + l4*l5*l6*w0*w1*w2*w7 + l4*l5*w0*w1*w2*w6*w7 + l4*w0*w1*w2*w5*w6*w7 + w0*w1*w2*w4*w5*w6*w7",
+   "l0*l1*l2*l3*l5*l6*l7 + l0*l1*l2*l5*l6*l7*w3 + l0*l1*l5*l6*l7*w2*w3 + l0*l5*l6*l7*w1*w2*w3 + l5*l6*l7*w0*w1*w2*w3 + l5*l6*w0*w1*w2*w3*w7 + l5*w0*w1*w2*w3*w6*w7 + w0*w1*w2*w3*w5*w6*w7",
+   "l0*l1*l2*l3*l4*l6*l7 + l0*l1*l2*l3*l6*l7*w4 + l0*l1*l2*l6*l7*w3*w4 + l0*l1*l6*l7*w2*w3*w4 + l0*l6*l7*w1*w2*w3*w4 + l6*l7*w0*w1*w2*w3*w4 + l6*w0*w1*w2*w3*w4*w7 + w0*w1*w2*w3*w4*w6*w7",
+   "l0*l1*l2*l3*l4*l5*l7 + l0*l1*l2*l3*l4*l7*w5 + l0*l1*l2*l3*l7*w4*w5 + l0*l1*l2*l7*w3*w4*w5 + l0*l1*l7*w2*w3*w4*w5 + l0*l7*w1*w2*w3*w4*w5 + l7*w0*w1*w2*w3*w4*w5 + w0*w1*w2*w3*w4*w5*w7",
+   "l0*l1*l2*l3*l4*l5*l6 + l0*l1*l2*l3*l4*l5*w6 + l0*l1*l2*l3*l4*w5*w6 + l0*l1*l2*l3*w4*w5*w6 + l0*l1*l2*w3*w4*w5*w6 + l0*l1*w2*w3*w4*w5*w6 + l0*w1*w2*w3*w4*w5*w6 + w0*w1*w2*w3*w4*w5*w6"
+  ],
+  "Z": "l0*l1*l2*l3*l4*l5*l6 + l0*l1*l2*l3*l4*l5*l7 + l0*l1*l2*l3*l4*l5*w6 + l0*l1*l2*l3*l4*l6*l7 + l0*l1*l2*l3*l4*l7*w5 + l0*l1*l2*l3*l4*w5*w6 + l0*l1*l2*l3*l5*l6*l7 + l0*l1*l2*l3*l6*l7*w4 + l0*l1*l2*l3*l7*w4*w5 + l0*l1*l2*l3*w4*w5*w6 + l0*l1*l2*l4*l5*l6*l7 + l0*l1*l2*l5*l6*l7*w3 + l0*l1*l2*l6*l7*w3*w4 + l0*l1*l2*l7*w3*w4*w5 + l0*l1*l2*w3*w4*w5*w6 + l0*l1*l3*l4*l5*l6*l7 + l0*l1*l4*l5*l6*l7*w2 + l0*l1*l5*l6*l7*w2*w3 + l0*l1*l6*l7*w2*w3*w4 + l0*l1*l7*w2*w3*w4*w5 + l0*l1*w2*w3*w4*w5*w6 + l0*l2*l3*l4*l5*l6*l7 + l0*l3*l4*l5*l6*l7*w1 + l0*l4*l5*l6*l7*w1*w2 + l0*l5*l6*l7*w1*w2*w3 + l0*l6*l7*w1*w2*w3*w4 + l0*l7*w1*w2*w3*w4*w5 + l0*w1*w2*w3*w4*w5*w6 + l1*l2*l3*l4*l5*l6*l7 + l1*l2*l3*l4*l5*l6*w7 + l1*l2*l3*l4*l5*w6*w7 + l1*l2*l3*l4*w5*w6*w7 + l1*l2*l3*w4*w5*w6*w7 + l1*l2*w3*w4*w5*w6*w7 + l1*w2*w3*w4*w5*w6*w7 + l2*l3*l4*l5*l6*l7*w0 + l2*l3*l4*l5*l6*w0*w7 + l2*l3*l4*l5*w0*w6*w7 + l2*l3*l4*w0*w5*w6*w7 + l2*l3*w0*w4*w5*w6*w7 + l2*w0*w3*w4*w5*w6*w7 + l3*l4*l5*l6*l7*w0*w1 + l3*l4*l5*l6*w0*w1*w7 + l3*l4*l5*w0*w1*w6*w7 + l3*l4*w0*w1*w5*w6*w7 + l3*w0*w1*w4*w5*w6*w7 + l4*l5*l6*l7*w0*w1*w2 + l4*l5*l6*w0*w1*w2*w7 + l4*l5*w0*w1*w2*w6*w7 + l4*w0*w1*w2*w5*w6*w7 + l5*l6*l7*w0*w1*w2*w3 + l5*l6*w0*w1*w2*w3*w7 + l5*w0*w1*w2*w3*w6*w7 + l6*l7*w0*w1*w2*w3*w4 + l6*w0*w1*w2*w3*w4*w7 + l7*w0*w1*w2*w3*w4*w5 + w0*w1*w2*w3*w4*w5*w6 + w0*w1*w2*w3*w4*w5*w7 + w0*w1*w2*w3*w4*w6*w7 + w0*w1*w2*w3*w5*w6*w7 + w0*w1*w2*w4*w5*w6*w7 + w0*w1*w3*w4*w5*w6*w7 + w0*w2*w3*w4*w5*w6*w7 + w1*w2*w3*w4*w5*w6*w7",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 9,
+  "pi_unnormalised": [
+   "l1*l2*l3*l4*l5*l6*l7*l8 + l1*l2*l3*l4*l5*l6*l7*w8 + l1*l2*l3*l4*l5*l6*w7*w8 + l1*l2*l3*l4*l5*w6*w7*w8 + l1*l2*l3*l4*w5*w6*w7*w8 + l1*l2*l3*w4*w5*w6*w7*w8 + l1*l2*w3*w4*w5*w6*w7*w8 + l1*w2*w3*w4*w5*w6*w7*w8 + w1*w2*w3*w4*w5*w6*w7*w8",
+   "l0*l2*l3*l4*l5*l6*l7*l8 + l2*l3*l4*l5*l6*l7*l8*w0 + l2*l3*l4*l5*l6*l7*w0*w8 + l2*l3*l4*l5*l6*w0*w7*w8 + l2*l3*l4*l5*w0*w6*w7*w8 + l2*l3*l4*w0*w5*w6*w7*w8 + l2*l3*w0*w4*w5*w6*w7*w8 + l2*w0*w3*w4*w5*w6*w7*w8 + w0*w2*w3*w4*w5*w6*w7*w8",
+   "l0*l1*l3*l4*l5*l6*l7*l8 + l0*l3*l4*l5*l6*l7*l8*w1 + l3*l4*l5*l6*l7*l8*w0*w1 + l3*l4*l5*l6*l7*w0*w1*w8 + l3*l4*l5*l6*w0*w1*w7*w8 + l3*l4*l5*w0*w1*w6*w7*w8 + l3*l4*w0*w1*w5*w6*w7*w8 + l3*w0*w1*w4*w5*w6*w7*w8 + w0*w1*w3*w4*w5*w6*w7*w8",
+   "l0*l1*l2*l4*l5*l6*l7*l8 + l0*l1*l4*l5*l6*l7*l8*w2 + l0*l4*l5*l6*l7*l8*w1*w2 + l4*l5*l6*l7*l8*w0*w1*w2 + l4*l5*l6*l7*w0*w1*w2*w8 + l4*l5*l6*w0*w1*w2*w7*w8 + l4*l5*w0*w1*w2*w6*w7*w8 + l4*w0*w1*w2*w5*w6*w7*w8 + w0*w1*w2*w4*w5*w6*w7*w8",
+   "l0*l1*l2*l3*l5*l6*l7*l8 + l0*l1*l2*l5*l6*l7*l8*w3 + l0*l1*l5*l6*l7*l8*w2*w3 + l0*l5*l6*l7*l8*w1*w2*w3 + l5*l6*l7*l8*w0*w1*w2*w3 + l5*l6*l7*w0*w1*w2*w3*w8 + l5*l6*w0*w1*w2*w3*w7*w8 + l5*w0*w1*w2*w3*w6*w7*w8 + w0*w1*w2*w3*w5*w6*w7*w8",
+   "l0*l1*l2*l3*l4*l6*l7*l8 + l0*l1*l2*l3*l6*l7*l8*w4 + l0*l1*l2*l6*l7*l8*w3*w4 + l0*l1*l6*l7*l8*w2*w3*w4 + l0*l6*l7*l8*w1*w2*w3*w4 + l6*l7*l8*w0*w1*w2*w3*w4 + l6*l7*w0*w1*w2*w3*w4*w8 + l6*w0*w1*w2*w3*w4*w7*w8 + w0*w1*w2*w3*w4*w6*w7*w8",
+   "l0*l1*l2*l3*l4*l5*l7*l8 + l0*l1*l2*l3*l4*l7*l8*w5 + l0*l1*l2*l3*l7*l8*w4*w5 + l0*l1*l2*l7*l8*w3*w4*w5 + l0*l1*l7*l8*w2*w3*w4*w5 + l0*l7*l8*w1*w2*w3*w4*w5 + l7*l8*w0*w1*w2*w3*w4*w5 + l7*w0*w1*w2*w3*w4*w5*w8 + w0*w1*w2*w3*w4*w5*w7*w8",
+   "l0*l1*l2*l3*l4*l5*l6*l8 + l0*l1*l2*l3*l4*l5*l8*w6 + l0*l1*l2*l3*l4*l8*w5*w6 + l0*l1*l2*l3*l8*w4*w5*w6 + l0*l1*l2*l8*w3*w4*w5*w6 + l0*l1*l8*w2*w3*w4*w5*w6 + l0*l8*w1*w2*w3*w4*w5*w6 + l8*w0*w1*w2*w3*w4*w5*w6 + w0*w1*w2*w3*w4*w5*w6*w8",
+   "l0*l1*l2*l3*l4*l5*l6*l7 + l0*l1*l2*l3*l4*l5*l6*w7 + l0*l1*l2*l3*l4*l5*w6*w7 + l0*l1*l2*l3*l4*w5*w6*w7 + l0*l1*l2*l3*w4*w5*w6*w7 + l0*l1*l2*w3*w4*w5*w6*w7 + l0*l1*w2*w3*w4*w5*w6*w7 + l0*w1*w2*w3*w4*w5*w6*w7 + w0*w1*w2*w3*w4*w5*w6*w7"
+  ],
+  "Z": "l0*l1*l2*l3*l4*l5*l6*l7 + l0*l1*l2*l3*l4*l5*l6*l8 + l0*l1*l2*l3*l4*l5*l6*w7 + l0*l1*l2*l3*l4*l5*l7*l8 + l0*l1*l2*l3*l4*l5*l8*w6 + l0*l1*l2*l3*l4*l5*w6*w7 + l0*l1*l2*l3*l4*l6*l7*l8 + l0*l1*l2*l3*l4*l7*l8*w5 + l0*l1*l2*l3*l4*l8*w5*w6 + l0*l1*l2*l3*l4*w5*w6*w7 + l0*l1*l2*l3*l5*l6*l7*l8 + l0*l1*l2*l3*l6*l7*l8*w4 + l0*l1*l2*l3*l7*l8*w4*w5 + l0*l1*l2*l3*l8*w4*w5*w6 + l0*l1*l2*l3*w4*w5*w6*w7 + l0*l1*l2*l4*l5*l6*l7*l8 + l0*l1*l2*l5*l6*l7*l8*w3 + l0*l1*l2*l6*l7*l8*w3*w4 + l0*l1*l2*l7*l8*w3*w4*w5 + l0*l1*l2*l8*w3*w4*w5*w6 + l0*l1*l2*w3*w4*w5*w6*w7 + l0*l1*l3*l4*l5*l6*l7*l8 + l0*l1*l4*l5*l6*l7*l8*w2 + l0*l1*l5*l6*l7*l8*w2*w3 + l0*l1*l6*l7*l8*w2*w3*w4 + l0*l1*l7*l8*w2*w3*w4*w5 + l0*l1*l8*w2*w3*w4*w5*w6 + l0*l1*w2*w3*w4*w5*w6*w7 + l0*l2*l3*l4*l5*l6*l7*l8 + l0*l3*l4*l5*l6*l7*l8*w1 + l0*l4*l5*l6*l7*l8*w1*w2 + l0*l5*l6*l7*l8*w1*w2*w3 + l0*l6*l7*l8*w1*w2*w3*w4 + l0*l7*l8*w1*w2*w3*w4*w5 + l0*l8*w1*w2*w3*w4*w5*w6 + l0*w1*w2*w3*w4*w5*w6*w7 + l1*l2*l3*l4*l5*l6*l7*l8 + l1*l2*l3*l4*l5*l6*l7*w8 + l1*l2*l3*l4*l5*l6*w7*w8 + l1*l2*l3*l4*l5*w6*w7*w8 + l1*l2*l3*l4*w5*w6*w7*w8 + l1*l2*l3*w4*w5*w6*w7*w8 + l1*l2*w3*w4*w5*w6*w7*w8 + l1*w2*w3*w4*w5*w6*w7*w8 + l2*l3*l4*l5*l6*l7*l8*w0 + l2*l3*l4*l5*l6*l7*w0*w8 + l2*l3*l4*l5*l6*w0*w7*w8 + l2*l3*l4*l5*w0*w6*w7*w8 + l2*l3*l4*w0*w5*w6*w7*w8 + l2*l3*w0*w4*w5*w6*w7*w8 + l2*w0*w3*w4*w5*w6*w7*w8 + l3*l4*l5*l6*l7*l8*w0*w1 + l3*l4*l5*l6*l7*w0*w1*w8 + l3*l4*l5*l6*w0*w1*w7*w8 + l3*l4*l5*w0*w1*w6*w7*w8 + l3*l4*w0*w1*w5*w6*w7*w8 + l3*w0*w1*w4*w5*w6*w7*w8 + l4*l5*l6*l7*l8*w0*w1*w2 + l4*l5*l6*l7*w0*w1*w2*w8 + l4*l5*l6*w0*w1*w2*w7*w8 + l4*l5*w0*w1*w2*w6*w7*w8 + l4*w0*w1*w2*w5*w6*w7*w8 + l5*l6*l7*l8*w0*w1*w2*w3 + l5*l6*l7*w0*w1*w2*w3*w8 + l5*l6*w0*w1*w2*w3*w7*w8 + l5*w0*w1*w2*w3*w6*w7*w8 + l6*l7*l8*w0*w1*w2*w3*w4 + l6*l7*w0*w1*w2*w3*w4*w8 + l6*w0*w1*w2*w3*w4*w7*w8 + l7*l8*w0*w1*w2*w3*w4*w5 + l7*w0*w1*w2*w3*w4*w5*w8 + l8*w0*w1*w2*w3*w4*w5*w6 + w0*w1*w2*w3*w4*w5*w6*w7 + w0*w1*w2*w3*w4*w5*w6*w8 + w0*w1*w2*w3*w4*w5*w7*w8 + w0*w1*w2*w3*w4*w6*w7*w8 + w0*w1*w2*w3*w5*w6*w7*w8 + w0*w1*w2*w4*w5*w6*w7*w8 + w0*w1*w3*w4*w5*w6*w7*w8 + w0*w2*w3*w4*w5*w6*w7*w8 + w1*w2*w3*w4*w5*w6*w7*w8",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ },
+ {
+  "M": 10,
+  "pi_unnormalised": [
+   "l1*l2*l3*l4*l5*l6*l7*l8*l9 + l1*l2*l3*l4*l5*l6*l7*l8*w9 + l1*l2*l3*l4*l5*l6*l7*w8*w9 + l1*l2*l3*l4*l5*l6*w7*w8*w9 + l1*l2*l3*l4*l5*w6*w7*w8*w9 + l1*l2*l3*l4*w5*w6*w7*w8*w9 + l1*l2*l3*w4*w5*w6*w7*w8*w9 + l1*l2*w3*w4*w5*w6*w7*w8*w9 + l1*w2*w3*w4*w5*w6*w7*w8*w9 + w1*w2*w3*w4*w5*w6*w7*w8*w9",
+   "l0*l2*l3*l4*l5*l6*l7*l8*l9 + l2*l3*l4*l5*l6*l7*l8*l9*w0 + l2*l3*l4*l5*l6*l7*l8*w0*w9 + l2*l3*l4*l5*l6*l7*w0*w8*w9 + l2*l3*l4*l5*l6*w0*w7*w8*w9 + l2*l3*l4*l5*w0*w6*w7*w8*w9 + l2*l3*l4*w0*w5*w6*w7*w8*w9 + l2*l3*w0*w4*w5*w6*w7*w8*w9 + l2*w0*w3*w4*w5*w6*w7*w8*w9 + w0*w2*w3*w4*w5*w6*w7*w8*w9",
+   "l0*l1*l3*l4*l5*l6*l7*l8*l9 + l0*l3*l4*l5*l6*l7*l8*l9*w1 + l3*l4*l5*l6*l7*l8*l9*w0*w1 + l3*l4*l5*l6*l7*l8*w0*w1*w9 + l3*l4*l5*l6*l7*w0*w1*w8*w9 + l3*l4*l5*l6*w0*w1*w7*w8*w9 + l3*l4*l5*w0*w1*w6*w7*w8*w9 + l3*l4*w0*w1*w5*w6*w7*w8*w9 + l3*w0*w1*w4*w5*w6*w7*w8*w9 + w0*w1*w3*w4*w5*w6*w7*w8*w9",
+   "l0*l1*l2*l4*l5*l6*l7*l8*l9 + l0*l1*l4*l5*l6*l7*l8*l9*w2 + l0*l4*l5*l6*l7*l8*l9*w1*w2 + l4*l5*l6*l7*l8*l9*w0*w1*w2 + l4*l5*l6*l7*l8*w0*w1*w2*w9 + l4*l5*l6*l7*w0*w1*w2*w8*w9 + l4*l5*l6*w0*w1*w2*w7*w8*w9 + l4*l5*w0*w1*w2*w6*w7*w8*w9 + l4*w0*w1*w2*w5*w6*w7*w8*w9 + w0*w1*w2*w4*w5*w6*w7*w8*w9",
+   "l0*l1*l2*l3*l5*l6*l7*l8*l9 + l0*l1*l2*l5*l6*l7*l8*l9*w3 + l0*l1*l5*l6*l7*l8*l9*w2*w3 + l0*l5*l6*l7*l8*l9*w1*w2*w3 + l5*l6*l7*l8*l9*w0*w1*w2*w3 + l5*l6*l7*l8*w0*w1*w2*w3*w9 + l5*l6*l7*w0*w1*w2*w3*w8*w9 + l5*l6*w0*w1*w2*w3*w7*w8*w9 + l5*w0*w1*w2*w3*w6*w7*w8*w9 + w0*w1*w2*w3*w5*w6*w7*w8*w9",
+   "l0*l1*l2*l3*l4*l6*l7*l8*l9 + l0*l1*l2*l3*l6*l7*l8*l9*w4 + l0*l1*l2*l6*l7*l8*l9*w3*w4 + l0*l1*l6*l7*l8*l9*w2*w3*w4 + l0*l6*l7*l8*l9*w1*w2*w3*w4 + l6*l7*l8*l9*w0*w1*w2*w3*w4 + l6*l7*l8*w0*w1*w2*w3*w4*w9 + l6*l7*w0*w1*w2*w3*w4*w8*w9 + l6*w0*w1*w2*w3*w4*w7*w8*w9 + w0*w1*w2*w3*w4*w6*w7*w8*w9",
+   "l0*l1*l2*l3*l4*l5*l7*l8*l9 + l0*l1*l2*l3*l4*l7*l8*l9*w5 + l0*l1*l2*l3*l7*l8*l9*w4*w5 + l0*l1*l2*l7*l8*l9*w3*w4*w5 + l0*l1*l7*l8*l9*w2*w3*w4*w5 + l0*l7*l8*l9*w1*w2*w3*w4*w5 + l7*l8*l9*w0*w1*w2*w3*w4*w5 + l7*l8*w0*w1*w2*w3*w4*w5*w9 + l7*w0*w1*w2*w3*w4*w5*w8*w9 + w0*w1*w2*w3*w4*w5*w7*w8*w9",
+   "l0*l1*l2*l3*l4*l5*l6*l8*l9 + l0*l1*l2*l3*l4*l5*l8*l9*w6 + l0*l1*l2*l3*l4*l8*l9*w5*w6 + l0*l1*l2*l3*l8*l9*w4*w5*w6 + l0*l1*l2*l8*l9*w3*w4*w5*w6 + l0*l1*l8*l9*w2*w3*w4*w5*w6 + l0*l8*l9*w1*w2*w3*w4*w5*w6 + l8*l9*w0*w1*w2*w3*w4*w5*w6 + l8*w0*w1*w2*w3*w4*w5*w6*w9 + w0*w1*w2*w3*w4*w5*w6*w8*w9",
+   "l0*l1*l2*l3*l4*l5*l6*l7*l9 + l0*l1*l2*l3*l4*l5*l6*l9*w7 + l0*l1*l2*l3*l4*l5*l9*w6*w7 + l0*l1*l2*l3*l4*l9*w5*w6*w7 + l0*l1*l2*l3*l9*w4*w5*w6*w7 + l0*l1*l2*l9*w3*w4*w5*w6*w7 + l0*l1*l9*w2*w3*w4*w5*w6*w7 + l0*l9*w1*w2*w3*w4*w5*w6*w7 + l9*w0*w1*w2*w3*w4*w5*w6*w7 + w0*w1*w2*w3*w4*w5*w6*w7*w9",
+   "l0*l1*l2*l3*l4*l5*l6*l7*l8 + l0*l1*l2*l3*l4*l5*l6*l7*w8 + l0*l1*l2*l3*l4*l5*l6*w7*w8 + l0*l1*l2*l3*l4*l5*w6*w7*w8 + l0*l1*l2*l3*l4*w5*w6*w7*w8 + l0*l1*l2*l3*w4*w5*w6*w7*w8 + l0*l1*l2*w3*w4*w5*w6*w7*w8 + l0*l1*w2*w3*w4*w5*w6*w7*w8 + l0*w1*w2*w3*w4*w5*w6*w7*w8 + w0*w1*w2*w3*w4*w5*w6*w7*w8"
+  ],
+  "Z": "l0*l1*l2*l3*l4*l5*l6*l7*l8 + l0*l1*l2*l3*l4*l5*l6*l7*l9 + l0*l1*l2*l3*l4*l5*l6*l7*w8 + l0*l1*l2*l3*l4*l5*l6*l8*l9 + l0*l1*l2*l3*l4*l5*l6*l9*w7 + l0*l1*l2*l3*l4*l5*l6*w7*w8 + l0*l1*l2*l3*l4*l5*l7*l8*l9 + l0*l1*l2*l3*l4*l5*l8*l9*w6 + l0*l1*l2*l3*l4*l5*l9*w6*w7 + l0*l1*l2*l3*l4*l5*w6*w7*w8 + l0*l1*l2*l3*l4*l6*l7*l8*l9 + l0*l1*l2*l3*l4*l7*l8*l9*w5 + l0*l1*l2*l3*l4*l8*l9*w5*w6 + l0*l1*l2*l3*l4*l9*w5*w6*w7 + l0*l1*l2*l3*l4*w5*w6*w7*w8 + l0*l1*l2*l3*l5*l6*l7*l8*l9 + l0*l1*l2*l3*l6*l7*l8*l9*w4 + l0*l1*l2*l3*l7*l8*l9*w4*w5 + l0*l1*l2*l3*l8*l9*w4*w5*w6 + l0*l1*l2*l3*l9*w4*w5*w6*w7 + l0*l1*l2*l3*w4*w5*w6*w7*w8 + l0*l1*l2*l4*l5*l6*l7*l8*l9 + l0*l1*l2*l5*l6*l7*l8*l9*w3 + l0*l1*l2*l6*l7*l8*l9*w3*w4 + l0*l1*l2*l7*l8*l9*w3*w4*w5 + l0*l1*l2*l8*l9*w3*w4*w5*w6 + l0*l1*l2*l9*w3*w4*w5*w6*w7 + l0*l1*l2*w3*w4*w5*w6*w7*w8 + l0*l1*l3*l4*l5*l6*l7*l8*l9 + l0*l1*l4*l5*l6*l7*l8*l9*w2 + l0*l1*l5*l6*l7*l8*l9*w2*w3 + l0*l1*l6*l7*l8*l9*w2*w3*w4 + l0*l1*l7*l8*l9*w2*w3*w4*w5 + l0*l1*l8*l9*w2*w3*w4*w5*w6 + l0*l1*l9*w2*w3*w4*w5*w6*w7 + l0*l1*w2*w3*w4*w5*w6*w7*w8 + l0*l2*l3*l4*l5*l6*l7*l8*l9 + l0*l3*l4*l5*l6*l7*l8*l9*w1 + l0*l4*l5*l6*l7*l8*l9*w1*w2 + l0*l5*l6*l7*l8*l9*w1*w2*w3 + l0*l6*l7*l8*l9*w1*w2*w3*w4 + l0*l7*l8*l9*w1*w2*w3*w4*w5 + l0*l8*l9*w1*w2*w3*w4*w5*w6 + l0*l9*w1*w2*w3*w4*w5*w6*w7 + l0*w1*w2*w3*w4*w5*w6*w7*w8 + l1*l2*l3*l4*l5*l6*l7*l8*l9 + l1*l2*l3*l4*l5*l6*l7*l8*w9 + l1*l2*l3*l4*l5*l6*l7*w8*w9 + l1*l2*l3*l4*l5*l6*w7*w8*w9 + l1*l2*l3*l4*l5*w6*w7*w8*w9 + l1*l2*l3*l4*w5*w6*w7*w8*w9 + l1*l2*l3*w4*w5*w6*w7*w8*w9 + l1*l2*w3*w4*w5*w6*w7*w8*w9 + l1*w2*w3*w4*w5*w6*w7*w8*w9 + l2*l3*l4*l5*l6*l7*l8*l9*w0 + l2*l3*l4*l5*l6*l7*l8*w0*w9 + l2*l3*l4*l5*l6*l7*w0*w8*w9 + l2*l3*l4*l5*l6*w0*w7*w8*w9 + l2*l3*l4*l5*w0*w6*w7*w8*w9 + l2*l3*l4*w0*w5*w6*w7*w8*w9 + l2*l3*w0*w4*w5*w6*w7*w8*w9 + l2*w0*w3*w4*w5*w6*w7*w8*w9 + l3*l4*l5*l6*l7*l8*l9*w0*w1 + l3*l4*l5*l6*l7*l8*w0*w1*w9 + l3*l4*l5*l6*l7*w0*w1*w8*w9 + l3*l4*l5*l6*w0*w1*w7*w8*w9 + l3*l4*l5*w0*w1*w6*w7*w8*w9 + l3*l4*w0*w1*w5*w6*w7*w8*w9 + l3*w0*w1*w4*w5*w6*w7*w8*w9 + l4*l5*l6*l7*l8*l9*w0*w1*w2 + l4*l5*l6*l7*l8*w0*w1*w2*w9 + l4*l5*l6*l7*w0*w1*w2*w8*w9 + l4*l5*l6*w0*w1*w2*w7*w8*w9 + l4*l5*w0*w1*w2*w6*w7*w8*w9 + l4*w0*w1*w2*w5*w6*w7*w8*w9 + l5*l6*l7*l8*l9*w0*w1*w2*w3 + l5*l6*l7*l8*w0*w1*w2*w3*w9 + l5*l6*l7*w0*w1*w2*w3*w8*w9 + l5*l6*w0*w1*w2*w3*w7*w8*w9 + l5*w0*w1*w2*w3*w6*w7*w8*w9 + l6*l7*l8*l9*w0*w1*w2*w3*w4 + l6*l7*l8*w0*w1*w2*w3*w4*w9 + l6*l7*w0*w1*w2*w3*w4*w8*w9 + l6*w0*w1*w2*w3*w4*w7*w8*w9 + l7*l8*l9*w0*w1*w2*w3*w4*w5 + l7*l8*w0*w1*w2*w3*w4*w5*w9 + l7*w0*w1*w2*w3*w4*w5*w8*w9 + l8*l9*w0*w1*w2*w3*w4*w5*w6 + l8*w0*w1*w2*w3*w4*w5*w6*w9 + l9*w0*w1*w2*w3*w4*w5*w6*w7 + w0*w1*w2*w3*w4*w5*w6*w7*w8 + w0*w1*w2*w3*w4*w5*w6*w7*w9 + w0*w1*w2*w3*w4*w5*w6*w8*w9 + w0*w1*w2*w3*w4*w5*w7*w8*w9 + w0*w1*w2*w3*w4*w6*w7*w8*w9 + w0*w1*w2*w3*w5*w6*w7*w8*w9 + w0*w1*w2*w4*w5*w6*w7*w8*w9 + w0*w1*w3*w4*w5*w6*w7*w8*w9 + w0*w2*w3*w4*w5*w6*w7*w8*w9 + w1*w2*w3*w4*w5*w6*w7*w8*w9",
+  "claim": "drift = M*(prod w - prod l)/Z when w_i + l_i = 1"
+ }
+]
