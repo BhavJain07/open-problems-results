@@ -94,4 +94,4 @@ Queue: L5 (Robinson's Ψ conjecture, GAP sweep), L6 (RP⁵ minimum vertices: 24?
   - New Theorem A′: no 2-planar graph with α ≤ 2 on n ≥ 15.
   - n = 15: the a = 2 case is done; a = 1 and the connected-complement case are open.
   - Paper: two-planar-chi/paper/paper.pdf (7 pp).
-  - Full re-check of the 174 learned obstructions with the second enumerator is running.
+  - Full re-check DONE: all 156 distinct obstructions agree under the second enumerator (155 Python, 1 C port; the C port matches Python on 182 graphs).

@@ -1,0 +1,12 @@
+L~~ww{^?wF_^wF n=13 m=45
+  order: 0 1 2 3 4 5 6 7 8 9 10 11 12
+  after vertex 4/13 (v=3, back-degree 3): 4 labelled drawings
+  after vertex 5/13 (v=4, back-degree 4): 147 labelled drawings
+  after vertex 6/13 (v=5, back-degree 5): 1332 labelled drawings
+  after vertex 7/13 (v=6, back-degree 3): 5904 labelled drawings
+  after vertex 8/13 (v=7, back-degree 4): 16380 labelled drawings
+  after vertex 9/13 (v=8, back-degree 5): 20124 labelled drawings
+  after vertex 10/13 (v=9, back-degree 3): 70452 labelled drawings
+  after vertex 11/13 (v=10, back-degree 4): 94392 labelled drawings
+  after vertex 12/13 (v=11, back-degree 5): 77976 labelled drawings
+  after vertex 13/13 (v=12, back-degree 6): 0 labelled drawings

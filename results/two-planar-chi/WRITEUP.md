@@ -19,7 +19,7 @@ All results are computer-assisted. The trust base is listed in Section 6.
 
 **Theorem A′ (independence number 2, round 2).** No 2-planar graph on ≥ 15 vertices has α ≤ 2 (Section 4.6). Hence every 2-planar graph with α ≤ 2 has ≤ 14 vertices and is 7-colourable (Theorem A). The naive route to χ ≥ 8 via α = 2, which gives χ = 7 at n = 13 (P₁₃), is closed.
 - n = 16 is confirmed by both enumerators.
-- n = 15 rests on the edge-insertion enumerator, with a draw_enum spot check (Section 4.6).
+- n = 15 is confirmed by both enumerators (full draw_enum re-check of all 156 learned obstructions; Section 4.6).
 
 **n = 15, partial (round 2).** Configurations with disconnected complement: a = 3 is impossible by edge count (Lemma 5n − 11 below), and a = 2 is done (no example). Still open: a = 1 and connected complement (Section 4.7).
 
@@ -224,7 +224,7 @@ for c in certs/*drawing*.json; do ./tools/venv/bin/python scripts/check_drawing.
 - K₈ minus 3 or 4 edges: all 16 are 2-planar, so 8-vertex subgraphs give no filter.
 
 **Remaining n = 15 candidates.** `scripts/learn2.py` tests them directly with induced-obstruction learning. The search's dead prefix D lives on a vertex set S; G[S] ⊇ D is not 2-planar, and later candidates containing an induced copy of G[S] are eliminated. It is resumable. **Finished 2026-12-02:** all 1,818 resolved, none 2-planar.
-- 174 were tested directly (`kp_edgeins`), each yielding an obstruction on 10–12 vertices (`results/alpha2/learn2/obstructions.jsonl`).
+- 174 were tested directly (`kp_edgeins`), each yielding an obstruction on 10–13 vertices (156 distinct) (`results/alpha2/learn2/obstructions.jsonl`).
 - 1,644 were eliminated by containing an induced copy of one of these obstructions (worker logs `results/alpha2/learn2/worker*.jsonl`).
 - Spot check with draw_enum: all 22 non-2-planar 9-vertex classes (`results/obstructions/bad9_drawenum.jsonl`) and a random sample of 20 of the 174 learned obstructions (`results/obstructions/learned_sample_drawenum_*.jsonl`, seed 20261202) were re-decided by draw_enum, which agreed every time. A full draw_enum re-run of all 174 (~2.5 h) was not done.
 
@@ -245,3 +245,7 @@ for c in certs/*drawing*.json; do ./tools/venv/bin/python scripts/check_drawing.
 - **Citation fix:** pentangulation 3-connectivity is Förster–Kaufmann–Raftopoulou 2021 (arXiv 2108.00665).
 
 ## f = 32 run finished (2026-11-30 15:05): all 240,430 optimal 2-planar maps with 32 faces (n = 50) have χ ≤ 6 (χ=5: 19, χ=6: 240,411). This extends Theorem B to f ≤ 32. Single implementation; f = 30 and f = 32 have not been re-run by the audit.
+
+
+### 4.8 Full re-check (2026-12-02)
+All 156 distinct learned obstructions were re-decided by draw_enum: 155 by the Python implementation (`results/obstructions/learned_*_drawenum_*.jsonl`, `extra/`) and the last one, `L~~ww{^?wF_^wF`, by a C port (`scripts/draw_enum.c`, `results/obstructions/c_port/`). The C port agrees with Python on all 182 graphs where both were run. Every verdict is 'not 2-planar', so Theorem A′ is confirmed by both enumerators.

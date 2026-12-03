@@ -11,7 +11,7 @@
 - n ≥ 17 is excluded by counting.
 - n = 16: 42 candidates, all killed by non-2-planar 9-vertex subgraphs (both enumerators agree).
 - n = 15: 35,714 candidates; 9-vertex obstructions leave 1,818; learning resolves all of them (174 direct tests, 1,644 eliminated by learned obstructions). None is 2-planar.
-- n = 15 rests on `audit/kp_edgeins.py`, with a draw_enum spot check: all 22 bad 9-vertex classes and a random 20 of the 174 learned obstructions agree. A full re-run of all 174 (~2.5 h) is still to do.
+- n = 15 is confirmed by both enumerators: all 156 distinct learned obstructions and all 22 bad 9-vertex classes were re-decided by draw_enum (155 in Python, 1 by the C port `scripts/draw_enum.c`, which agrees with Python on all 182 shared graphs). See `results/obstructions/`.
 
 **n = 15, general (new, partial).**
 - Disconnected-complement configurations: a = 3 is impossible (5n − 11 bound); a = 2 is done (2 candidates, neither 2-planar).

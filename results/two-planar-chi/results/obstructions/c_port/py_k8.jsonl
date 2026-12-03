@@ -1,0 +1,18 @@
+  after vertex 4/8 (v=3, back-degree 3): 4 labelled drawings
+  after vertex 5/8 (v=4, back-degree 4): 147 labelled drawings
+  after vertex 6/8 (v=5, back-degree 5): 1332 labelled drawings
+  after vertex 7/8 (v=6, back-degree 6): 4200 labelled drawings
+  after vertex 8/8 (v=7, back-degree 7): 0 labelled drawings
+{"g6": "G~~~~{", "n": 8, "m": 28, "tool": "drawenum", "two_planar": false, "time_s": 81.55, "order": [0, 1, 2, 3, 4, 5, 6, 7]}
+  after vertex 4/8 (v=4, back-degree 3): 4 labelled drawings
+  after vertex 5/8 (v=5, back-degree 4): 147 labelled drawings
+  after vertex 6/8 (v=6, back-degree 5): 1332 labelled drawings
+  after vertex 7/8 (v=7, back-degree 6): 4200 labelled drawings
+  after vertex 8/8 (v=1, back-degree 6): 0 labelled drawings
+{"g6": "G^~~~{", "n": 8, "m": 27, "tool": "drawenum", "two_planar": false, "time_s": 78.754, "order": [0, 2, 3, 4, 5, 6, 7, 1]}
+  after vertex 4/8 (v=3, back-degree 3): 4 labelled drawings
+  after vertex 5/8 (v=4, back-degree 4): 147 labelled drawings
+  after vertex 6/8 (v=5, back-degree 5): 1332 labelled drawings
+  after vertex 7/8 (v=6, back-degree 6): 4200 labelled drawings
+  after vertex 8/8 (v=7, back-degree 6): 0 labelled drawings
+{"g6": "G~~~~w", "n": 8, "m": 27, "tool": "drawenum", "two_planar": false, "time_s": 74.87, "order": [0, 1, 2, 3, 4, 5, 6, 7]}

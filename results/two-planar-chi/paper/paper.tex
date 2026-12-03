@@ -17,7 +17,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\repo}{\url{https://github.com/BhavJain07/open-problems-results}}
+\newcommand{\repo}{\url{https://github.com/BhavJain07/open-problems-results},\newline archived at \href{https://doi.org/10.5281/zenodo.24763264}{doi:10.5281/zenodo.24763264}}
 
 \title[Small 2-planar graphs and 8-colourability]{\texorpdfstring{Small 2-planar graphs are $7$-colourable,\\ and a $3$-connected plane graph with face size $5$\\ attaining the Plummer--Toft bound}{Small 2-planar graphs are 7-colourable, and a 3-connected plane graph with face size 5 attaining the Plummer-Toft bound}}
 \author{Bhav Jain}
@@ -262,9 +262,11 @@ is first checked for an induced subgraph isomorphic to a recorded obstruction; i
 tested directly with the edge-insertion enumerator. When that test fails, the search has died on a
 prefix subgraph $D$ with vertex set $S$, and $G[S]\supseteq D$ is recorded as an obstruction (it is
 not $2$-planar, since it contains $D$). In this way $174$ candidates were tested directly and $1{,}644$
-were eliminated by one of the resulting $174$ obstructions, which have $10$--$12$ vertices. No
-candidate is $2$-planar. This step rests on the edge-insertion enumerator; as a spot check, all $22$ non-$2$-planar $9$-vertex classes and a random sample of $20$ of the $174$
-learned obstructions were re-decided by the vertex-insertion enumerator, which agreed in every case.
+were eliminated by one of the resulting $174$ obstructions ($156$ distinct labelled graphs on $10$--$13$ vertices). No
+candidate is $2$-planar. Every one of the $156$ obstructions, and all $22$ non-$2$-planar $9$-vertex classes, was
+re-decided independently by the vertex-insertion enumerator: $155$ by its Python implementation and the last one by a
+C port, which agrees with the Python version on all $182$ graphs on which both were run. All verdicts agree, so this step,
+like the rest of the proof, is confirmed by both programs.
 \qed
 
 \section{Optimal 2-planar graphs}\label{sec:optimal}

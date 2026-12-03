@@ -233,7 +233,7 @@ For $n=51$ and $n=53$ we found no $C_4$-free graph with $\delta\ge 7$. Deleting 
 
 \section*{Data and code availability}
 All scripts, certificate records and the audit are available in the folder \texttt{results/erdos-85} of the repository
-\begin{center}\url{https://github.com/BhavJain07/open-problems-results}.\end{center} The file \texttt{results/cert46/hashes.txt} lists SHA-256 hashes of both $n=46$ formulas and of their generators, and \texttt{results/cert46/results.txt} records the solver and checker output. DRAT proofs were not kept because of their size, but they regenerate deterministically:
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results} (archived at \url{https://doi.org/10.5281/zenodo.24763264}).\end{center} The file \texttt{results/cert46/hashes.txt} lists SHA-256 hashes of both $n=46$ formulas and of their generators, and \texttt{results/cert46/results.txt} records the solver and checker output. DRAT proofs were not kept because of their size, but they regenerate deterministically:
 \begin{verbatim}
 python scripts/gen46.py --sym -o n46v2s.cnf     # sha256 9931f1ed...67ba
 kissat n46v2s.cnf p.drat
