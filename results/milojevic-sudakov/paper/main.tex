@@ -25,10 +25,12 @@
 \begin{document}
 \begin{abstract}
 Milojevi\'c and Sudakov conjectured that if $w_1,\dots,w_m>0$ sum to $1$ and $v_1,\dots,v_m$ are i.i.d.\ $\Ber(p)$, then $\PP[\sum_i w_iv_i\ge p]\ge p$ for every $0\le p\le 1/3$.
-We record three contributions.
+By an observation of Milojevi\'c and Sudakov, the recent proof of the Manickam--Mikl\'os--Singhi (MMS) conjecture announced by Fan and Chen settles the range $p\le1/4$; conditional on that proof, the conjecture is open exactly on $(1/4,1/3)$.
+We record the following contributions.
 (i)~The worst-case probability $\alpha(p)$ is supermultiplicative, $\alpha(qr)\ge\alpha(q)\alpha(r)$; consequently the worst ratio $\alpha(p)/p$ over $(0,1/3]$ is already attained on $(1/6,1/3]$. This sharpens the multiplicative closure of the set of good parameters found in the First Proof challenge.
-(ii)~Combining the colouring criterion with the solved cases of the Manickam--Mikl\'os--Singhi conjecture for $k\le 7$ (Chowdhury; Hartke--Stolee) gives $44$ new good parameters in $(1/6,1/3)$, among them $3/11$, $5/17$, $3/10$ and $7/23$; the value $3/10$ had been singled out as out of reach of pointwise counting.
+(ii)~Combining the colouring criterion with the solved cases of the MMS conjecture for $k\le 7$ (Chowdhury; Hartke--Stolee) gives $12$ good parameters in $(1/4,1/3)$, among them $3/11$, $5/17$, $3/10$ and $7/23$. Together with $2/7$ and $1/3$, these are the only good parameters known in that range.
 (iii)~An exact, independently checked branch-and-bound certificate proves the conjecture for every weight vector with at most \MMAX{} nonzero entries.
+(iv)~The colouring route through pointwise MMS can never certify any $p\in(1/\alpha_0,1/3)$, where $\alpha_0\approx3.1479$. We also give numerical evidence that Fan--Chen-type moment arguments stall near $p\approx0.27$.
 The structural statements are formalised in Lean~4 with Mathlib.
 We also explain why no perturbative argument can produce an interval of good parameters.
 \end{abstract}
@@ -53,7 +55,8 @@ Taking $w=(1)$ gives $\alpha(p)\le p$, so $p\in\cG$ if and only if $\alpha(p)=p$
 \subsection*{What was known}
 \begin{itemize}
 \item $1/n\in\cG$ for all $n\ge1$, by a random-colouring coupling of Alon, Emek, Feldman and Tennenholtz \cite{AEFT}.
-\item $[0,10^{-46}]\subseteq\cG$. Milojevi\'c and Sudakov \cite{MS26} reduce the conjecture to a restricted form of the Manickam--Mikl\'os--Singhi (MMS) conjecture and apply Pokrovskiy's linear bound \cite{Pokrovskiy}. Under the full MMS conjecture this would give $[0,1/4]\subseteq\cG$.
+\item $[0,10^{-46}]\subseteq\cG$. Milojevi\'c and Sudakov \cite{MS26} reduce the conjecture to a restricted form of the Manickam--Mikl\'os--Singhi (MMS) conjecture and apply Pokrovskiy's linear bound \cite{Pokrovskiy}. They observe that the full MMS conjecture would give $[0,1/4]\subseteq\cG$.
+\item Fan and Chen \cite{FanChen} (November 2026) announce a proof of the MMS conjecture for all $n\ge4k$, and derive $\PP[\sum_iw_iv_i\ge p]\ge p$ for $0<p\le1/4$ \cite[Cor.~5.2]{FanChen}. Hence, \emph{conditional on \cite{FanChen}}, $(0,1/4]\subseteq\cG$; see Corollary~\ref{cor:quarter}. This consequence is due to Milojevi\'c--Sudakov and Fan--Chen, not to us.
 \item The conjecture fails for every $p\in(1/3,1)\setminus\{1/2\}$ \cite[Prop.~7]{MS26}.
 \item The question was Problem~3 of the second First Proof batch \cite{FP2}. The submission rated ``minor revisions'' (System~A, IMProofBench/ProofCouncil \cite{FP2A,ProofCouncil}) proved the following:
   \begin{itemize}
@@ -70,8 +73,9 @@ Taking $w=(1)$ gives $\alpha(p)\le p$, so $p\in\cG$ if and only if $\alpha(p)=p$
 \subsection*{Contributions}
 \begin{enumerate}
 \item \emph{Supermultiplicativity} (Theorem~\ref{thm:super}): $\alpha(qr)\ge\alpha(q)\alpha(r)$, and the same holds for bounded support. Hence $\inf_{0<p\le1/3}\alpha(p)/p=\inf_{1/6<p\le1/3}\alpha(p)/p$ (Corollary~\ref{cor:ratio}). Any constant-factor bound $\alpha(p)\ge c\,p$ proved on $(1/6,1/3]$ therefore holds on all of $(0,1/3]$. The multiplicative closure of $\cG$ is the special case $\alpha(q)=q$, $\alpha(r)=r$, due to \cite{FP2A}.
-\item \emph{New good parameters} (Theorem~\ref{thm:mms}): $k/n\in\cG$ whenever $3\le k\le7$ and $n\ge f(k)$, where $f(3),\dots,f(7)=11,14,17,20,23$. This yields $44$ new values in $(1/6,1/3)$ (Table~\ref{tab:values}).
+\item \emph{New good parameters} (Theorem~\ref{thm:mms}): $k/n\in\cG$ whenever $3\le k\le7$ and $n\ge f(k)$, where $f(3),\dots,f(7)=11,14,17,20,23$. This yields $12$ new values in $(1/4,1/3)$ (Table~\ref{tab:values}); a further $32$ values in $(1/6,1/4)$ are superseded by Corollary~\ref{cor:quarter}, conditional on \cite{FanChen}.
 \item \emph{Exact verification} (Theorem~\ref{thm:small}): Conjecture~\ref{conj:MS} holds for all $w$ with at most \MMAX{} nonzero weights. The proof is a rational certificate, re-verified by an independent checker.
+\item \emph{Limits of the MMS route} (Section~\ref{sec:mmsroute}): pointwise MMS fails for every $(n,k)$ with $3k<n<\alpha_0k$, so the colouring criterion certifies no $p\in(1/\alpha_0,1/3)$. Numerically, Fan--Chen's moment method does not appear to extend past $p\approx0.27$ (evidence only).
 \item \emph{Formalisation}: the product and limit statements, including Theorem~\ref{thm:super} and Corollary~\ref{cor:ratio}, are proved in Lean~4/Mathlib \cite{mathlib} using only the standard axioms.
 \end{enumerate}
 
@@ -145,6 +149,18 @@ Let $f(k)$ be the least integer such that $\mathrm{MMS}(n,k)$ holds for all $n\g
 The colouring criterion states that $\mathrm{MMS}(n,k)$ implies $k/n\in\cG$ (\cite[Prop.~1]{FP2A}; it is also the un-scaled form of the coupling in \cite{MS26}).
 To see this, colour $[m]$ uniformly at random with $n$ colours and choose a uniform $k$-set $J$ of colours. Then the indicators $v_i=\mathbf 1[\mathrm{colour}(i)\in J]$ are i.i.d.\ $\Ber(k/n)$. For every colouring, $\mathrm{MMS}(n,k)$ applied to $x_j=y_j-1/n$, where $y_j$ is the weight of colour class $j$, gives $\PP_J[\sum_{j\in J}y_j\ge k/n]\ge\binom{n-1}{k-1}/\binom nk=k/n$.
 
+\begin{corollary}[{Milojevi\'c--Sudakov \cite{MS26}; Fan--Chen \cite[Cor.~5.2]{FanChen}}]\label{cor:quarter}
+If $\mathrm{MMS}(n,k)$ holds for all $n\ge4k$ and all $k\ge8$, as claimed in \cite{FanChen}, then $(0,1/4]\subseteq\cG$. Consequently, conditional on \cite{FanChen}, Conjecture~\ref{conj:MS} holds if and only if $\cG\cap(1/4,1/3]$ is dense from the left in $(1/4,1/3]$.
+\end{corollary}
+
+\begin{proof}
+Fix $p\in(0,1/4]$ and, for $k\ge8$, put $n_k=\lceil k/p\rceil$ and $q_k=k/n_k$. Then $n_k\ge 4k$, so $q_k\in\cG$ by the colouring criterion. Moreover $q_k\le p$ and $q_k\ge k/(k/p+1)\to p$. If $q_k=p$ for some $k$ we are done; otherwise a subsequence increases strictly to $p$, and $p\in\cG$ because $\cG$ is closed under left limits \cite{MS26,FP2A}. The second statement follows in the same way as Corollary~\ref{cor:dense}.
+\end{proof}
+
+\begin{remark}
+The statement is the conditional corollary of \cite{MS26}, which \cite{FanChen} state unconditionally via a stability theorem. We include the short derivation only to record that it uses \cite{FanChen} for $k\ge8$ alone. For $k\ge8$, their proof does not rely on the floating-point computations of \cite{HS}; those enter only for $k\le7$. We have checked parts of \cite{FanChen} (all explicit algebraic and computer-assisted inequalities, and randomized exact tests of their general moment and spectral lemmas), but we have not independently verified the whole argument.
+\end{remark}
+
 The following values of $f$ are known:
 \begin{itemize}
 \item $f(3)=11$, due to Chowdhury \cite{Chowdhury}. Marino and Chiaselotti \cite{MarinoChiaselotti} proved $k=3$ for $n\ge12$, and \cite[App.~B]{HS} gives a computer proof of $f(3)\le 11$.
@@ -157,7 +173,13 @@ $k/n\in\cG$ whenever $3\le k\le 7$ and $n\ge f(k)$.
 
 The values of this form in $(1/6,1/3)$ that are not of the form $1/b$ or $2/b$ (which were already known) are listed in Table~\ref{tab:values}.
 There are $44$ of them; $21$ admit a representation with $k\le5$, and so rest only on exact arguments.
-Together with $1/3,1/4,1/5$ and $2/7,2/9,2/11$, these are all the good parameters in $(1/6,1/3]$ currently known.
+Conditional on \cite{FanChen}, the $32$ values below $1/4$ are superseded by Corollary~\ref{cor:quarter}.
+The $12$ values in $(1/4,1/3)$, namely
+\[
+\tfrac{7}{27},\ \tfrac{6}{23},\ \tfrac{5}{19},\ \tfrac{4}{15},\ \tfrac{7}{26},\ \tfrac{3}{11},\ \tfrac{5}{18},\ \tfrac{7}{25},\ \tfrac{7}{24},\ \tfrac{5}{17},\ \tfrac{3}{10},\ \tfrac{7}{23},
+\]
+together with $2/7$ \cite{FP2A} and $1/3$ \cite{AEFT}, are all the good parameters in $(1/4,1/3]$ currently known.
+By Corollary~\ref{cor:quarter}, (conditionally) the whole conjecture is now equivalent to making this set dense from the left in $(1/4,1/3]$.
 
 \begin{remark}
 In \cite{FP2A} it is observed that the pointwise criterion fails for $(n,k)=(10,3)$: seven loads $1/7$ and three loads $0$ give only $\binom73=35<36$ heavy triples. From this the authors conclude that $3/10$ needs ``genuinely averaged information''.
@@ -166,14 +188,20 @@ However, $3/10=6/20$ and $\mathrm{MMS}(20,6)$ holds \cite{HS}, so $3/10\in\cG$. 
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{p{0.16\textwidth}p{0.74\textwidth}}
+\begin{tabular}{p{0.24\textwidth}p{0.66\textwidth}}
 \toprule
-exact ($k\le5$) & $5/29$, $4/23$, $3/17$, $5/28$, $5/27$, $3/16$, $4/21$, $5/26$, $5/24$, $4/19$, $3/14$, $5/23$, $5/22$, $3/13$, $4/17$, $5/21$, $5/19$, $4/15$, $3/11$, $5/18$, $5/17$\\
+\multicolumn{2}{l}{\emph{In $(1/4,1/3)$: still new}}\\
 \midrule
-via $k\in\{6,7\}$ & $7/41$, $6/35$, $7/40$, $7/39$, $7/38$, $7/37$, $6/31$, $7/36$, $7/34$, $6/29$, $7/33$, $7/32$, $7/31$, $7/30$, $6/25$, $7/29$, $7/27$, $6/23$, $7/26$, $7/25$, $7/24$, $3/10$, $7/23$\\
+exact ($k\le5$) & $5/19$, $4/15$, $3/11$, $5/18$, $5/17$\\
+via $k\in\{6,7\}$ & $7/27$, $6/23$, $7/26$, $7/25$, $7/24$, $3/10$, $7/23$\\
+\midrule
+\multicolumn{2}{l}{\emph{In $(1/6,1/4)$: superseded by Corollary~\ref{cor:quarter}, conditional on \cite{FanChen}}}\\
+\midrule
+exact ($k\le5$) & $5/29$, $4/23$, $3/17$, $5/28$, $5/27$, $3/16$, $4/21$, $5/26$, $5/24$, $4/19$, $3/14$, $5/23$, $5/22$, $3/13$, $4/17$, $5/21$\\
+via $k\in\{6,7\}$ & $7/41$, $6/35$, $7/40$, $7/39$, $7/38$, $7/37$, $6/31$, $7/36$, $7/34$, $6/29$, $7/33$, $7/32$, $7/31$, $7/30$, $6/25$, $7/29$\\
 \bottomrule
 \end{tabular}
-\caption{New good parameters in $(1/6,1/3)$ from Theorem~\ref{thm:mms}, in increasing order within each row. The largest is $7/23\approx0.3043$.}\label{tab:values}
+\caption{Good parameters in $(1/6,1/3)$ from Theorem~\ref{thm:mms}, not of the form $1/b$ or $2/b$, in increasing order within each row. The largest is $7/23\approx0.3043$.}\label{tab:values}
 \end{table}
 
 \section{Exact verification for at most \MMAX{} weights}
@@ -239,11 +267,42 @@ By the pivot-plus-dust example of \cite{FP2A}, for every fixed $p\in(0,1/3]$,
 The example takes one weight $a=p-\varepsilon$ together with $N\to\infty$ equal weights $(1-a)/N$.
 Consequently, knowing $\alpha(p_0)=p_0$ at a single point leaves no margin to absorb a change of parameter. A perturbative or continuity argument, or a finite computation with an error term, cannot produce an interval of good parameters.
 
-By Corollary~\ref{cor:dense}, producing a dense set of good parameters in $(1/6,1/3]$ is equivalent to the whole conjecture.
-Through the colouring criterion this would require MMS-type information for unboundedly many $k$ at ratios $n/k\in[3,6)$. Only $n\ge 10^{46}k$ is presently known \cite{Pokrovskiy}, with a quadratic bound in \cite{AHS}.
+By Corollary~\ref{cor:dense}, producing a dense set of good parameters in $(1/6,1/3]$ is equivalent to the whole conjecture; conditional on \cite{FanChen}, density in $(1/4,1/3]$ suffices (Corollary~\ref{cor:quarter}).
+Through the colouring criterion this would require MMS-type information for unboundedly many $k$ at ratios $n/k\in(3,4)$, below the range $n\ge4k$ of \cite{FanChen}. Section~\ref{sec:mmsroute} shows that pointwise MMS cannot supply this near $n/k=3$.
 \end{remark}
 
 For bounded support the picture is different. If $m$ is fixed, the pivot-plus-dust family is unavailable and a positive surplus appears: $3/256$ for $4\le m\le 7$ by \cite{Barritz}. Our certificates prove only the non-strict inequality.
+
+\section{Limits of the MMS route above \texorpdfstring{$1/4$}{1/4}}\label{sec:mmsroute}
+
+Let $\alpha_0\approx3.14790$ be the real root of $(\alpha-1)^3=\alpha^2$.
+
+\begin{proposition}\label{prop:nogo}
+If $3k<n<\alpha_0k$, then $\mathrm{MMS}(n,k)$ fails. Consequently, no $p=k/n\in(1/\alpha_0,1/3)$, in any representation, can be certified good by the colouring criterion.
+\end{proposition}
+
+\begin{proof}
+The construction is that of Bier and Manickam as presented in \cite{MS26}, and the threshold $\alpha_0$ appears in \cite{MS26} and in Conjecture~2 of \cite{HS}. Both sources state the failure for $n/k$ fixed in $(3,\alpha_0)$ and $k$ large; we check that it holds for every such pair $(n,k)$.
+Set $x_1=x_2=x_3=-(n-3)$ and $x_j=3$ for $j\ge4$, so $\sum_jx_j=0$. A $k$-set meeting $\{1,2,3\}$ has sum at most $3(k-1)-(n-3)<0$, since $n>3k$. Hence exactly $\binom{n-3}{k}$ of the $k$-sums are nonnegative.
+Put $u=n-k<n$. The inequality $\binom{n-3}{k}<\binom{n-1}{k-1}$ is equivalent to $u(u-1)(u-2)<k(n-1)(n-2)$. Since $n<\alpha_0k$ we have $(n/k-1)^3<(n/k)^2$, that is, $u^3<kn^2$. Since $u<n$ we also have $(1-1/u)(1-2/u)<(1-1/n)(1-2/n)$. Multiplying these two inequalities gives the claim.
+For the second statement: if $k/n\in(1/\alpha_0,1/3)$, then $3k<n<\alpha_0k$.
+\end{proof}
+
+The same vector also fails at some ratios above $\alpha_0$ when $k$ is small. For instance, at $n=3k+2$ the criterion $u(u-1)(u-2)<k(n-1)(n-2)$ reads $k^2-9k-4>0$. So $\mathrm{MMS}(3k+2,k)$ is false for every $k\ge10$ (e.g.\ $\binom{29}{10}<\binom{31}{9}$). By contrast, $\mathrm{MMS}(3k+2,k)$ holds for $4\le k\le7$ \cite{HS}. Thus even the conjecture $f(k)=N_k$ of \cite{HS} would make $\cG$ dense only in $(0,1/\alpha_0]$, leaving $(1/\alpha_0,1/3)\approx(0.3177,0.3333)$ untouched.
+
+\begin{remark}[The class $y\ge0$ is the whole MMS class]
+In the colouring criterion, MMS is applied to $x_j=y_j-1/n$ with $y\ge0$ and $\sum_jy_j=1$. This is not a genuine restriction. If $\sum_jx_j=0$, then $y=\frac1n\mathbf 1+t x$ is admissible for all small $t>0$, and $y(S)\ge k/n$ if and only if $x(S)\ge0$. In particular, the vector in the proof of Proposition~\ref{prop:nogo} is the colour-class vector of $n-3$ equal weights coloured injectively. Averaging over colourings, on the other hand, recovers Conjecture~\ref{conj:MS} at $p=k/n$ exactly. The genuinely restricted pointwise statement is Conjecture~3 of \cite{MS26}: at most $C$ nonnegative entries, all negative entries equal, and $n\ge(3+\varepsilon)k$. By \cite[Thm.~4]{MS26}, that conjecture for $n\ge ck$ implies Conjecture~\ref{conj:MS} for $p<1/c$.
+\end{remark}
+
+\begin{remark}[Fan--Chen-type arguments; numerical evidence only]
+For $4k<n<5k$, the argument of \cite{FanChen} combines a spectral counting step with first-, second- and fourth-moment exchange inequalities and H\"older's inequality. The counting step needs $g(n-k,k)\ge\frac{41}{54}\binom{n-k-1}{k-1}$. We encoded these inequalities in the limit $k\to\infty$ as a finite system in $(x_1,d_+,d_-)$ and solved it on a grid at $T=n/k\in(3,4)$. This is not a proof. The results are as follows.
+\begin{itemize}
+\item For $T<2+2\cos(\pi/7)\approx3.802$, the second-moment inequalities no longer exclude a small largest weight, whatever input the counting step provides. The vectors of Proposition~\ref{prop:nogo} satisfy all of these inequalities for $T<\alpha_0$.
+\item For $T\in[3.80,4)$, the system closes provided the counting step at ratio $T-1\in(2.8,3)$ has constant about $0.74$--$0.78$. This is below the value $3/\tau-2/\tau^2$ ($\tau=T-1$) of the extremal examples, but it is unproved.
+\item In the sparse setting of \cite[Conj.~3]{MS26}, adding a Berry--Esseen bound moves the threshold only to $T\approx3.65$. Even an ideal counting input fails below $T\approx3.45$.
+\end{itemize}
+So, as far as this evidence goes, arguments of this type reach at most $p\approx0.27$, and new ideas are needed near $p=1/3$.
+\end{remark}
 
 \section{Formalisation}
 

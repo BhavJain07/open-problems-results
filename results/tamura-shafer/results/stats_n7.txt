@@ -1,0 +1,1 @@
+n=7 total=1627672 3-nilpotent=1199990 nilpotent=1212898 monoids=31559 completely_regular=19106 inverse=911 bands=13213 commutative=17291 not_monoid_CR_or_inverse=1580086

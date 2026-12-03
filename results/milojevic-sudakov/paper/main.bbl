@@ -15,11 +15,6 @@ Mohammed Abouzaid, Nikhil Srivastava, Rachel Ward, and Lauren Williams,
 Noga Alon, Yuval Emek, Michal Feldman, and Moshe Tennenholtz, \emph{Adversarial
   leakage in games}, SIAM J. Discrete Math. \textbf{27} (2013), 363--385.
 
-\bibitem{AHS}
-Noga Alon, Hao Huang, and Benny Sudakov, \emph{Nonnegative $k$-sums, fractional
-  covers, and probability of small deviations}, J. Combin. Theory Ser. B
-  \textbf{102} (2012), 784--796.
-
 \bibitem{Barritz}
 Robert Barritz, \emph{A sharp surplus bound for weighted {B}ernoulli sums with
   at most seven terms}, Zenodo preprint,
@@ -28,6 +23,10 @@ Robert Barritz, \emph{A sharp surplus bound for weighted {B}ernoulli sums with
 \bibitem{Chowdhury}
 A.~N. Chowdhury, \emph{Shadows and intersections}, Ph.D. thesis, University of
   California, San Diego, 2012.
+
+\bibitem{FanChen}
+Liangdong Fan and Yaojun Chen, \emph{A proof of the
+  {M}anickam--{M}ikl\'os--{S}inghi conjecture}, arXiv:2611.41040, 2026.
 
 \bibitem{FP2A}
 {First Proof, System A (IMProofBench / ProofCouncil)}, \emph{Submission {A} to

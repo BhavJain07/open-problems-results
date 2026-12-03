@@ -1,0 +1,2 @@
+VERIFIED VERIFIED(lrat-stream) solve+check=23s | 
+DONE sat=False

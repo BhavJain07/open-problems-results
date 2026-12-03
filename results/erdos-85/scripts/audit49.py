@@ -1,41 +1,66 @@
 #!/usr/bin/env python3
-"""Summarise the certification state of the 126 s=1 m-vector cases of n=49 plus the s>=3 case.
+"""Certification state of the 126 s=1 m-vector cases of n=49 (case s>=3: results/cert/s3).
 A case is CERTIFIED if
-  (a) DIRECT: results/cert49/summary.txt has a DIRECT ... s VERIFIED line, or
-  (b) adapt run from the whole case (root ' 0') logged DONE with no SAT/NOTVERIFIED/FAILED lines, or
-  (c) CNC tree (case49.sh, kissat+drat-trim leaves, coverage VERIFIED) where every leaf is VERIFIED
-      either in results.txt or by an adapt run over remaining_roots.txt that logged DONE cleanly."""
-import os, glob
+ (a) DIRECT: summary.txt has '<m> DIRECT ... s VERIFIED'; or
+ (b) its root cube (empty cube) is RESOLVED in <m>/adapt (adapt2 rules: VERIFIED record, or SPLIT
+     with coverage=VERIFIED and all recorded children RESOLVED; adapt.py runs that logged DONE with
+     no SAT/NOTVERIFIED/FAILED lines also count, since that program only stops when every queued
+     node was refuted or split with verified coverage); or
+ (c) CNC (case49.sh): coverage of leaves.txt VERIFIED (complement.txt) and every leaf either VERIFIED
+     in results.txt (kissat+drat-trim) or RESOLVED in <m>/adapt.
+usage: audit49.py [--case m]"""
+import os, sys
 R = 'results/cert49'
 reps = [l.strip() for l in open('results/mvec_reps.txt') if l.strip()]
-summ = open(R + '/summary.txt').read() if os.path.exists(R + '/summary.txt') else ''
-def adapt_ok(d):
+summ = open(R + '/summary.txt').read().split('\n') if os.path.exists(R + '/summary.txt') else []
+def P(s): return [int(t) for t in s.split()]
+def load(d):
+    VER, SPL, KIDS, lines = set(), set(), {}, []
     f = d + '/adapt/nodes.txt'
-    if not os.path.exists(f): return None
-    L = open(f).read().split('\n')
-    skip = 19 if os.path.exists(d + '/adapt/nodes_aborted_run1.txt') else 0
-    L = [l for l in L[skip:] if l]
-    done = any(l.startswith('DONE') for l in L)
-    bad = [l for l in L if ' SAT ' in l or 'NOTVERIFIED' in l or 'FAILED' in l]
-    ver = sum(1 for l in L if ' VERIFIED VERIFIED' in l)
-    return done and not bad, ver, len(bad)
-cert, partial, todo = [], [], []
-for m in reps:
+    if os.path.exists(f):
+        lines = [l.rstrip('\n') for l in open(f)]
+        for l in lines:
+            if '|' not in l: continue
+            head, cube = l.rsplit('|', 1); tok = head.split()
+            st = tok[1] if tok[0].isdigit() and len(tok) > 1 else tok[0]
+            k = frozenset(P(cube))
+            if st == 'VERIFIED': VER.add(k)
+            elif st == 'SPLIT' and 'coverage=VERIFIED' in head: SPL.add(k)
+    c = d + '/adapt/children.txt'
+    if os.path.exists(c):
+        for l in open(c):
+            if '||' in l:
+                p, ch = l.split('||'); KIDS.setdefault(frozenset(P(p)), []).append(P(ch))
+    return VER, SPL, KIDS, lines
+def resolved(c, VER, SPL, KIDS, depth=0):
+    k = frozenset(c)
+    if k in VER: return True
+    if k in SPL and k in KIDS: return all(resolved(x, VER, SPL, KIDS, depth + 1) for x in KIDS[k])
+    return False
+def status(m):
     d = R + '/' + m
-    if ('%s DIRECT' % m) in summ and 's VERIFIED' in [x for x in summ.split('\n') if x.startswith(m + ' DIRECT')][0]:
-        cert.append((m, 'direct')); continue
+    if any(l.startswith(m + ' DIRECT') and 's VERIFIED' in l for l in summ): return 'CERTIFIED direct'
+    if not os.path.isdir(d): return 'TODO'
+    VER, SPL, KIDS, lines = load(d)
+    bad = [l for l in lines if (' SAT ' in l or l.startswith('SAT') or 'NOTVERIFIED' in l)]
+    if bad: return 'PROBLEM ' + bad[0][:80]
     if os.path.exists(d + '/leaves.txt'):
         comp = open(d + '/complement.txt').read() if os.path.exists(d + '/complement.txt') else ''
-        nleaves = sum(1 for l in open(d + '/leaves.txt') if not l.startswith('c'))
-        nver = sum(1 for l in open(d + '/results.txt') if ' VERIFIED' in l) if os.path.exists(d + '/results.txt') else 0
-        a = adapt_ok(d)
-        if 'VERIFIED' in comp and (nver == nleaves or (a and a[0])):
-            cert.append((m, 'cnc')); continue
-        partial.append((m, 'cnc leaves %d/%d by drat-trim, + adapt %s' % (nver, nleaves, a))); continue
-    a = adapt_ok(d) if os.path.isdir(d) else None
-    if a and a[0]: cert.append((m, 'adapt')); continue
-    if a: partial.append((m, 'adapt running/incomplete %s' % (a,))); continue
-    todo.append(m)
-print('certified %d / %d' % (len(cert), len(reps)))
-print('partial:', partial)
-print('not started (%d):' % len(todo), ' '.join(todo))
+        leaves = [P(l)[:-1] for l in open(d + '/leaves.txt') if not l.startswith('c')]
+        done = set(int(l.split()[0]) for l in open(d + '/results.txt') if ' VERIFIED' in l) if os.path.exists(d + '/results.txt') else set()
+        left = [i for i in range(len(leaves)) if i not in done and not resolved(leaves[i], VER, SPL, KIDS)]
+        if 'VERIFIED' in comp and not left: return 'CERTIFIED cnc'
+        return 'PARTIAL cnc %d/%d leaves left' % (len(left), len(leaves))
+    if resolved([], VER, SPL, KIDS): return 'CERTIFIED adapt'
+    # legacy adapt.py run from the root that finished cleanly
+    if any(l.startswith('DONE') for l in lines) and not any('FAILED' in l for l in lines) and os.path.exists(d + '/root.txt'):
+        return 'CERTIFIED adapt(legacy DONE)'
+    nv = sum(1 for l in lines if 'VERIFIED' in l.split('|')[0][:30])
+    return 'PARTIAL adapt %d verified nodes' % nv
+if '--case' in sys.argv:
+    print(status(sys.argv[sys.argv.index('--case') + 1])); sys.exit(0)
+st = {m: status(m) for m in reps}
+c = [m for m in reps if st[m].startswith('CERTIFIED')]
+print('certified %d / %d' % (len(c), len(reps)))
+for m in reps:
+    if not st[m].startswith('CERTIFIED'): print(m, st[m])

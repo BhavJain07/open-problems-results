@@ -1,0 +1,245 @@
+q=  2 full-plane             n=     7 blocks=      7 PBD=ok id=11 Var=0.000 mu=3.000 VarLEmu=1 maxmult=     7 (size   3) max/sqrt(n)=   2.65
+q=  2 random-0.25            n=     2 blocks=      1 PBD=ok id=11 Var=0.408 mu=0.857 VarLEmu=1 maxmult=     1 (size   2) max/sqrt(n)=   0.71
+q=  2 random-0.50            n=     6 blocks=      7 PBD=ok id=11 Var=0.245 mu=2.571 VarLEmu=1 maxmult=     4 (size   3) max/sqrt(n)=   1.63
+q=  2 random-0.75            n=     5 blocks=      6 PBD=ok id=11 Var=0.408 mu=2.143 VarLEmu=1 maxmult=     4 (size   2) max/sqrt(n)=   1.79
+q=  2 triangle               n=     1 blocks=      0 PBD=ok id=11 Var=0.245 mu=0.429 VarLEmu=1 maxmult=     0 (size   0) max/sqrt(n)=   0.00
+q=  2 minus-q/2-lines        n=     2 blocks=      1 PBD=ok id=11 Var=0.408 mu=0.857 VarLEmu=1 maxmult=     1 (size   2) max/sqrt(n)=   0.71
+q=  2 graded-random          n=     2 blocks=      1 PBD=ok id=11 Var=0.408 mu=0.857 VarLEmu=1 maxmult=     1 (size   2) max/sqrt(n)=   0.71
+q=  3 full-plane             n=    13 blocks=     13 PBD=ok id=11 Var=0.000 mu=4.000 VarLEmu=1 maxmult=    13 (size   4) max/sqrt(n)=   3.61
+q=  3 random-0.25            n=     7 blocks=     10 PBD=ok id=11 Var=0.746 mu=2.154 VarLEmu=1 maxmult=     6 (size   2) max/sqrt(n)=   2.27
+q=  3 random-0.50            n=     7 blocks=     10 PBD=ok id=11 Var=0.746 mu=2.154 VarLEmu=1 maxmult=     6 (size   2) max/sqrt(n)=   2.27
+q=  3 random-0.75            n=     9 blocks=     13 PBD=ok id=11 Var=0.639 mu=2.769 VarLEmu=1 maxmult=     6 (size   2) max/sqrt(n)=   2.00
+q=  3 triangle               n=     3 blocks=      3 PBD=ok id=11 Var=0.533 mu=0.923 VarLEmu=1 maxmult=     3 (size   2) max/sqrt(n)=   1.73
+q=  3 minus-q/2-lines        n=     6 blocks=     11 PBD=ok id=11 Var=0.746 mu=1.846 VarLEmu=1 maxmult=     9 (size   2) max/sqrt(n)=   3.67
+q=  3 graded-random          n=     4 blocks=      4 PBD=ok id=11 Var=0.639 mu=1.231 VarLEmu=1 maxmult=     3 (size   2) max/sqrt(n)=   1.50
+q=  4 full-plane             n=    21 blocks=     21 PBD=ok id=11 Var=0.000 mu=5.000 VarLEmu=1 maxmult=    21 (size   5) max/sqrt(n)=   4.58
+q=  4 random-0.25            n=     4 blocks=      4 PBD=ok id=11 Var=0.617 mu=0.952 VarLEmu=1 maxmult=     3 (size   2) max/sqrt(n)=   1.50
+q=  4 random-0.50            n=     8 blocks=     15 PBD=ok id=11 Var=0.943 mu=1.905 VarLEmu=1 maxmult=    10 (size   2) max/sqrt(n)=   3.54
+q=  4 random-0.75            n=    20 blocks=     21 PBD=ok id=11 Var=0.181 mu=4.762 VarLEmu=1 maxmult=    16 (size   5) max/sqrt(n)=   3.58
+q=  4 triangle               n=     6 blocks=     11 PBD=ok id=11 Var=0.816 mu=1.429 VarLEmu=1 maxmult=     9 (size   2) max/sqrt(n)=   3.67
+q=  4 minus-q/2-lines        n=     9 blocks=     18 PBD=ok id=11 Var=0.980 mu=2.143 VarLEmu=1 maxmult=     9 (size   2) max/sqrt(n)=   3.00
+q=  4 graded-random          n=     6 blocks=      9 PBD=ok id=11 Var=0.816 mu=1.429 VarLEmu=1 maxmult=     6 (size   2) max/sqrt(n)=   2.45
+q=  5 full-plane             n=    31 blocks=     31 PBD=ok id=11 Var=0.000 mu=6.000 VarLEmu=1 maxmult=    31 (size   6) max/sqrt(n)=   5.57
+q=  5 random-0.25            n=     7 blocks=     12 PBD=ok id=11 Var=0.874 mu=1.355 VarLEmu=1 maxmult=     9 (size   2) max/sqrt(n)=   3.40
+q=  5 random-0.50            n=    17 blocks=     30 PBD=ok id=11 Var=1.238 mu=3.290 VarLEmu=1 maxmult=    10 (size   3) max/sqrt(n)=   2.43
+q=  5 random-0.75            n=    28 blocks=     31 PBD=ok id=11 Var=0.437 mu=5.419 VarLEmu=1 maxmult=    16 (size   6) max/sqrt(n)=   3.02
+q=  5 triangle               n=    10 blocks=     24 PBD=ok id=11 Var=1.093 mu=1.935 VarLEmu=1 maxmult=    18 (size   2) max/sqrt(n)=   5.69
+q=  5 minus-q/2-lines        n=    16 blocks=     28 PBD=ok id=11 Var=1.249 mu=3.097 VarLEmu=1 maxmult=    16 (size   3) max/sqrt(n)=   4.00
+q=  5 graded-random          n=     8 blocks=     15 PBD=ok id=11 Var=0.957 mu=1.548 VarLEmu=1 maxmult=    12 (size   2) max/sqrt(n)=   4.24
+q=  7 full-plane             n=    57 blocks=     57 PBD=ok id=11 Var=0.000 mu=8.000 VarLEmu=1 maxmult=    57 (size   8) max/sqrt(n)=   7.55 LB=3.5 LBok=1
+q=  7 random-0.25            n=    13 blocks=     35 PBD=ok id=11 Var=1.232 mu=1.825 VarLEmu=1 maxmult=    18 (size   2) max/sqrt(n)=   4.99
+q=  7 random-0.50            n=    32 blocks=     57 PBD=ok id=11 Var=1.724 mu=4.491 VarLEmu=1 maxmult=    18 (size   5) max/sqrt(n)=   3.18
+q=  7 random-0.75            n=    41 blocks=     57 PBD=ok id=11 Var=1.413 mu=5.754 VarLEmu=1 maxmult=    21 (size   6) max/sqrt(n)=   3.28
+q=  7 triangle               n=    21 blocks=     50 PBD=ok id=11 Var=1.629 mu=2.947 VarLEmu=1 maxmult=    38 (size   3) max/sqrt(n)=   8.29
+q=  7 minus-q/2-lines        n=    36 blocks=     54 PBD=ok id=11 Var=1.629 mu=5.053 VarLEmu=1 maxmult=    36 (size   5) max/sqrt(n)=   6.00
+q=  7 graded-random          n=    19 blocks=     46 PBD=ok id=11 Var=1.556 mu=2.667 VarLEmu=1 maxmult=    22 (size   3) max/sqrt(n)=   5.05
+q=  8 full-plane             n=    73 blocks=     73 PBD=ok id=11 Var=0.000 mu=9.000 VarLEmu=1 maxmult=    73 (size   9) max/sqrt(n)=   8.54 LB=4.2 LBok=1
+q=  8 random-0.25            n=    16 blocks=     50 PBD=ok id=11 Var=1.369 mu=1.973 VarLEmu=1 maxmult=    28 (size   2) max/sqrt(n)=   7.00
+q=  8 random-0.50            n=    41 blocks=     72 PBD=ok id=11 Var=1.970 mu=5.055 VarLEmu=1 maxmult=    23 (size   5) max/sqrt(n)=   3.59
+q=  8 random-0.75            n=    54 blocks=     73 PBD=ok id=11 Var=1.540 mu=6.658 VarLEmu=1 maxmult=    22 (size   7) max/sqrt(n)=   2.99
+q=  8 triangle               n=    28 blocks=     67 PBD=ok id=11 Var=1.892 mu=3.452 VarLEmu=1 maxmult=    29 (size   4) max/sqrt(n)=   5.48
+q=  8 minus-q/2-lines        n=    37 blocks=     68 PBD=ok id=11 Var=2.000 mu=4.562 VarLEmu=1 maxmult=    36 (size   5) max/sqrt(n)=   5.92
+q=  8 graded-random          n=    24 blocks=     67 PBD=ok id=11 Var=1.765 mu=2.959 VarLEmu=1 maxmult=    25 (size   3) max/sqrt(n)=   5.10
+q=  9 full-plane             n=    91 blocks=     91 PBD=ok id=11 Var=0.000 mu=10.000 VarLEmu=1 maxmult=    91 (size  10) max/sqrt(n)=   9.54 LB=5.0 LBok=1
+q=  9 random-0.25            n=    23 blocks=     68 PBD=ok id=11 Var=1.700 mu=2.527 VarLEmu=1 maxmult=    25 (size   3) max/sqrt(n)=   5.21
+q=  9 random-0.50            n=    42 blocks=     88 PBD=ok id=11 Var=2.237 mu=4.615 VarLEmu=1 maxmult=    26 (size   5) max/sqrt(n)=   4.01
+q=  9 random-0.75            n=    74 blocks=     91 PBD=ok id=11 Var=1.367 mu=8.132 VarLEmu=1 maxmult=    30 (size   9) max/sqrt(n)=   3.49 LB=5.5 LBok=1
+q=  9 triangle               n=    36 blocks=     85 PBD=ok id=11 Var=2.152 mu=3.956 VarLEmu=1 maxmult=    41 (size   4) max/sqrt(n)=   6.83
+q=  9 minus-q/2-lines        n=    50 blocks=     86 PBD=ok id=11 Var=2.228 mu=5.495 VarLEmu=1 maxmult=    43 (size   6) max/sqrt(n)=   6.08
+q=  9 graded-random          n=    33 blocks=     85 PBD=ok id=11 Var=2.080 mu=3.626 VarLEmu=1 maxmult=    31 (size   4) max/sqrt(n)=   5.40
+q= 11 full-plane             n=   133 blocks=    133 PBD=ok id=11 Var=0.000 mu=12.000 VarLEmu=1 maxmult=   133 (size  12) max/sqrt(n)=  11.53 LB=6.7 LBok=1
+q= 11 random-0.25            n=    34 blocks=    113 PBD=ok id=11 Var=2.093 mu=3.068 VarLEmu=1 maxmult=    34 (size   4) max/sqrt(n)=   5.83
+q= 11 random-0.50            n=    64 blocks=    133 PBD=ok id=11 Var=2.746 mu=5.774 VarLEmu=1 maxmult=    31 (size   6) max/sqrt(n)=   3.88
+q= 11 random-0.75            n=    96 blocks=    133 PBD=ok id=11 Var=2.209 mu=8.662 VarLEmu=1 maxmult=    32 (size   9) max/sqrt(n)=   3.27 LB=7.8 LBok=1
+q= 11 triangle               n=    55 blocks=    126 PBD=ok id=11 Var=2.668 mu=4.962 VarLEmu=1 maxmult=   102 (size   5) max/sqrt(n)=  13.75
+q= 11 minus-q/2-lines        n=    74 blocks=    127 PBD=ok id=11 Var=2.715 mu=6.677 VarLEmu=1 maxmult=    58 (size   7) max/sqrt(n)=   6.74
+q= 11 graded-random          n=    50 blocks=    128 PBD=ok id=11 Var=2.581 mu=4.511 VarLEmu=1 maxmult=    39 (size   4) max/sqrt(n)=   5.52
+q= 13 full-plane             n=   183 blocks=    183 PBD=ok id=11 Var=0.000 mu=14.000 VarLEmu=1 maxmult=   183 (size  14) max/sqrt(n)=  13.53 LB=8.6 LBok=1
+q= 13 random-0.25            n=    44 blocks=    163 PBD=ok id=11 Var=2.374 mu=3.366 VarLEmu=1 maxmult=    48 (size   3) max/sqrt(n)=   7.24
+q= 13 random-0.50            n=    89 blocks=    182 PBD=ok id=11 Var=3.248 mu=6.809 VarLEmu=1 maxmult=    43 (size   7) max/sqrt(n)=   4.56
+q= 13 random-0.75            n=   143 blocks=    183 PBD=ok id=11 Var=2.220 mu=10.940 VarLEmu=1 maxmult=    44 (size  12) max/sqrt(n)=   3.68 LB=9.6 LBok=1
+q= 13 triangle               n=    78 blocks=    176 PBD=ok id=11 Var=3.179 mu=5.967 VarLEmu=1 maxmult=   146 (size   6) max/sqrt(n)=  16.53
+q= 13 minus-q/2-lines        n=   103 blocks=    176 PBD=ok id=11 Var=3.199 mu=7.880 VarLEmu=1 maxmult=    74 (size   8) max/sqrt(n)=   7.29 LB=11.2 LBok=1
+q= 13 graded-random          n=    75 blocks=    179 PBD=ok id=11 Var=3.144 mu=5.738 VarLEmu=1 maxmult=    52 (size   6) max/sqrt(n)=   6.00
+q= 16 full-plane             n=   273 blocks=    273 PBD=ok id=11 Var=0.000 mu=17.000 VarLEmu=1 maxmult=   273 (size  17) max/sqrt(n)=  16.52 LB=11.7 LBok=1
+q= 16 random-0.25            n=    66 blocks=    261 PBD=ok id=11 Var=2.933 mu=4.110 VarLEmu=1 maxmult=    64 (size   4) max/sqrt(n)=   7.88
+q= 16 random-0.50            n=   138 blocks=    273 PBD=ok id=11 Var=4.000 mu=8.593 VarLEmu=1 maxmult=    61 (size   8) max/sqrt(n)=   5.19 LB=16.1 LBok=1
+q= 16 random-0.75            n=   210 blocks=    273 PBD=ok id=11 Var=2.840 mu=13.077 VarLEmu=1 maxmult=    63 (size  13) max/sqrt(n)=   4.35 LB=13.2 LBok=1
+q= 16 triangle               n=   120 blocks=    267 PBD=ok id=11 Var=3.942 mu=7.473 VarLEmu=1 maxmult=   101 (size   8) max/sqrt(n)=   9.22 LB=17.2 LBok=1
+q= 16 minus-q/2-lines        n=   151 blocks=    264 PBD=ok id=11 Var=3.955 mu=9.403 VarLEmu=1 maxmult=   103 (size  10) max/sqrt(n)=   8.38 LB=15.4 LBok=1
+q= 16 graded-random          n=   118 blocks=    271 PBD=ok id=11 Var=3.927 mu=7.348 VarLEmu=1 maxmult=    63 (size   8) max/sqrt(n)=   5.80
+q= 17 full-plane             n=   307 blocks=    307 PBD=ok id=11 Var=0.000 mu=18.000 VarLEmu=1 maxmult=   307 (size  18) max/sqrt(n)=  17.52 LB=12.8 LBok=1
+q= 17 random-0.25            n=    92 blocks=    306 PBD=ok id=11 Var=3.568 mu=5.394 VarLEmu=1 maxmult=    65 (size   5) max/sqrt(n)=   6.78
+q= 17 random-0.50            n=   159 blocks=    307 PBD=ok id=11 Var=4.245 mu=9.322 VarLEmu=1 maxmult=    70 (size  10) max/sqrt(n)=   5.55 LB=17.4 LBok=1
+q= 17 random-0.75            n=   241 blocks=    307 PBD=ok id=11 Var=2.869 mu=14.130 VarLEmu=1 maxmult=    73 (size  15) max/sqrt(n)=   4.70 LB=14.4 LBok=1
+q= 17 triangle               n=   136 blocks=    300 PBD=ok id=11 Var=4.195 mu=7.974 VarLEmu=1 maxmult=   258 (size   8) max/sqrt(n)=  22.12 LB=18.7 LBok=1
+q= 17 minus-q/2-lines        n=   174 blocks=    298 PBD=ok id=11 Var=4.174 mu=10.202 VarLEmu=1 maxmult=   119 (size  10) max/sqrt(n)=   9.02 LB=16.7 LBok=1
+q= 17 graded-random          n=   135 blocks=    304 PBD=ok id=11 Var=4.188 mu=7.915 VarLEmu=1 maxmult=    75 (size   8) max/sqrt(n)=   6.45 LB=18.8 LBok=1
+q= 19 full-plane             n=   381 blocks=    381 PBD=ok id=11 Var=0.000 mu=20.000 VarLEmu=1 maxmult=   381 (size  20) max/sqrt(n)=  19.52 LB=15.1 LBok=1
+q= 19 random-0.25            n=   100 blocks=    377 PBD=ok id=11 Var=3.678 mu=5.249 VarLEmu=1 maxmult=    83 (size   5) max/sqrt(n)=   8.30
+q= 19 random-0.50            n=   189 blocks=    381 PBD=ok id=11 Var=4.750 mu=9.921 VarLEmu=1 maxmult=    69 (size  10) max/sqrt(n)=   5.02 LB=21.0 LBok=1
+q= 19 random-0.75            n=   302 blocks=    381 PBD=ok id=11 Var=3.123 mu=15.853 VarLEmu=1 maxmult=    81 (size  16) max/sqrt(n)=   4.66 LB=16.9 LBok=1
+q= 19 triangle               n=   171 blocks=    374 PBD=ok id=11 Var=4.700 mu=8.976 VarLEmu=1 maxmult=   326 (size   9) max/sqrt(n)=  24.93 LB=22.0 LBok=1
+q= 19 minus-q/2-lines        n=   222 blocks=    371 PBD=ok id=11 Var=4.620 mu=11.654 VarLEmu=1 maxmult=   134 (size  12) max/sqrt(n)=   8.99 LB=19.5 LBok=1
+q= 19 graded-random          n=   168 blocks=    378 PBD=ok id=11 Var=4.684 mu=8.819 VarLEmu=1 maxmult=    84 (size  10) max/sqrt(n)=   6.48 LB=22.2 LBok=1
+q= 23 full-plane             n=   553 blocks=    553 PBD=ok id=11 Var=0.000 mu=24.000 VarLEmu=1 maxmult=   553 (size  24) max/sqrt(n)=  23.52 LB=20.1 LBok=1
+q= 23 random-0.25            n=   135 blocks=    550 PBD=ok id=11 Var=4.244 mu=5.859 VarLEmu=1 maxmult=   108 (size   6) max/sqrt(n)=   9.30
+q= 23 random-0.50            n=   262 blocks=    553 PBD=ok id=11 Var=5.734 mu=11.371 VarLEmu=1 maxmult=   105 (size  11) max/sqrt(n)=   6.49 LB=28.6 LBok=1
+q= 23 random-0.75            n=   413 blocks=    553 PBD=ok id=11 Var=4.349 mu=17.924 VarLEmu=1 maxmult=   114 (size  19) max/sqrt(n)=   5.61 LB=23.1 LBok=1
+q= 23 triangle               n=   253 blocks=    546 PBD=ok id=11 Var=5.708 mu=10.980 VarLEmu=1 maxmult=   486 (size  11) max/sqrt(n)=  30.55 LB=29.1 LBok=1
+q= 23 minus-q/2-lines        n=   323 blocks=    541 PBD=ok id=11 Var=5.587 mu=14.018 VarLEmu=1 maxmult=   180 (size  14) max/sqrt(n)=  10.02 LB=26.0 LBok=1
+q= 23 graded-random          n=   254 blocks=    549 PBD=ok id=11 Var=5.712 mu=11.024 VarLEmu=1 maxmult=   119 (size  11) max/sqrt(n)=   7.47 LB=29.0 LBok=1
+q= 25 full-plane             n=   651 blocks=    651 PBD=ok id=11 Var=0.000 mu=26.000 VarLEmu=1 maxmult=   651 (size  26) max/sqrt(n)=  25.51 LB=22.8 LBok=1
+q= 25 random-0.25            n=   157 blocks=    645 PBD=ok id=11 Var=4.575 mu=6.270 VarLEmu=1 maxmult=   124 (size   6) max/sqrt(n)=   9.90
+q= 25 random-0.50            n=   322 blocks=    651 PBD=ok id=11 Var=6.249 mu=12.860 VarLEmu=1 maxmult=   112 (size  13) max/sqrt(n)=   6.24 LB=31.8 LBok=1
+q= 25 random-0.75            n=   489 blocks=    651 PBD=ok id=11 Var=4.673 mu=19.530 VarLEmu=1 maxmult=   118 (size  19) max/sqrt(n)=   5.34 LB=26.1 LBok=1
+q= 25 triangle               n=   300 blocks=    645 PBD=ok id=11 Var=6.212 mu=11.982 VarLEmu=1 maxmult=   417 (size  12) max/sqrt(n)=  24.08 LB=32.9 LBok=1
+q= 25 minus-q/2-lines        n=   385 blocks=    638 PBD=ok id=11 Var=6.041 mu=15.376 VarLEmu=1 maxmult=   206 (size  15) max/sqrt(n)=  10.50 LB=29.3 LBok=1
+q= 25 graded-random          n=   312 blocks=    647 PBD=ok id=11 Var=6.239 mu=12.461 VarLEmu=1 maxmult=   135 (size  13) max/sqrt(n)=   7.64 LB=32.3 LBok=1
+q= 27 full-plane             n=   757 blocks=    757 PBD=ok id=11 Var=0.000 mu=28.000 VarLEmu=1 maxmult=   757 (size  28) max/sqrt(n)=  27.51 LB=25.6 LBok=1
+q= 27 random-0.25            n=   200 blocks=    755 PBD=ok id=11 Var=5.249 mu=7.398 VarLEmu=1 maxmult=   125 (size   6) max/sqrt(n)=   8.84
+q= 27 random-0.50            n=   367 blocks=    757 PBD=ok id=11 Var=6.744 mu=13.575 VarLEmu=1 maxmult=   121 (size  14) max/sqrt(n)=   6.32 LB=36.1 LBok=1
+q= 27 random-0.75            n=   569 blocks=    757 PBD=ok id=11 Var=5.040 mu=21.046 VarLEmu=1 maxmult=   132 (size  22) max/sqrt(n)=   5.53 LB=29.3 LBok=1
+q= 27 triangle               n=   351 blocks=    751 PBD=ok id=11 Var=6.714 mu=12.983 VarLEmu=1 maxmult=   341 (size  13) max/sqrt(n)=  18.20 LB=36.8 LBok=1
+q= 27 minus-q/2-lines        n=   445 blocks=    743 PBD=ok id=11 Var=6.542 mu=16.460 VarLEmu=1 maxmult=   225 (size  17) max/sqrt(n)=  10.67 LB=33.0 LBok=1
+q= 27 graded-random          n=   359 blocks=    753 PBD=ok id=11 Var=6.732 mu=13.279 VarLEmu=1 maxmult=   139 (size  14) max/sqrt(n)=   7.34 LB=36.5 LBok=1
+q= 29 full-plane             n=   871 blocks=    871 PBD=ok id=11 Var=0.000 mu=30.000 VarLEmu=1 maxmult=   871 (size  30) max/sqrt(n)=  29.51 LB=28.5 LBok=1
+q= 29 random-0.25            n=   219 blocks=    869 PBD=ok id=11 Var=5.458 mu=7.543 VarLEmu=1 maxmult=   153 (size   7) max/sqrt(n)=  10.34 LB=54.5 LBok=1
+q= 29 random-0.50            n=   434 blocks=    871 PBD=ok id=11 Var=7.250 mu=14.948 VarLEmu=1 maxmult=   134 (size  15) max/sqrt(n)=   6.43 LB=39.7 LBok=1
+q= 29 random-0.75            n=   646 blocks=    871 PBD=ok id=11 Var=5.556 mu=22.250 VarLEmu=1 maxmult=   140 (size  22) max/sqrt(n)=   5.51 LB=32.9 LBok=1
+q= 29 triangle               n=   406 blocks=    864 PBD=ok id=11 Var=7.217 mu=13.984 VarLEmu=1 maxmult=   786 (size  14) max/sqrt(n)=  39.01 LB=40.9 LBok=1
+q= 29 minus-q/2-lines        n=   510 blocks=    856 PBD=ok id=11 Var=7.038 mu=17.566 VarLEmu=1 maxmult=   268 (size  18) max/sqrt(n)=  11.87 LB=36.8 LBok=1
+q= 29 graded-random          n=   406 blocks=    867 PBD=ok id=11 Var=7.217 mu=13.984 VarLEmu=1 maxmult=   155 (size  14) max/sqrt(n)=   7.69 LB=40.9 LBok=1
+q= 31 full-plane             n=   993 blocks=    993 PBD=ok id=11 Var=0.000 mu=32.000 VarLEmu=1 maxmult=   993 (size  32) max/sqrt(n)=  31.51 LB=31.5 LBok=1
+q= 31 random-0.25            n=   256 blocks=    989 PBD=ok id=11 Var=5.932 mu=8.250 VarLEmu=1 maxmult=   166 (size   9) max/sqrt(n)=  10.38 LB=59.6 LBok=1
+q= 31 random-0.50            n=   507 blocks=    993 PBD=ok id=11 Var=7.747 mu=16.338 VarLEmu=1 maxmult=   150 (size  16) max/sqrt(n)=   6.66 LB=43.4 LBok=1
+q= 31 random-0.75            n=   744 blocks=    993 PBD=ok id=11 Var=5.824 mu=23.976 VarLEmu=1 maxmult=   159 (size  24) max/sqrt(n)=   5.83 LB=36.2 LBok=1
+q= 31 triangle               n=   465 blocks=    986 PBD=ok id=11 Var=7.719 mu=14.985 VarLEmu=1 maxmult=   902 (size  15) max/sqrt(n)=  41.83 LB=45.2 LBok=1
+q= 31 minus-q/2-lines        n=   606 blocks=    978 PBD=ok id=11 Var=7.373 mu=19.529 VarLEmu=1 maxmult=   301 (size  20) max/sqrt(n)=  12.23 LB=39.9 LBok=1
+q= 31 graded-random          n=   511 blocks=    988 PBD=ok id=11 Var=7.743 mu=16.467 VarLEmu=1 maxmult=   174 (size  17) max/sqrt(n)=   7.70 LB=43.2 LBok=1
+q= 32 full-plane             n=  1057 blocks=   1057 PBD=ok id=11 Var=0.000 mu=33.000 VarLEmu=1 maxmult=  1057 (size  33) max/sqrt(n)=  32.51 LB=33.1 LBok=1
+q= 32 random-0.25            n=   248 blocks=   1056 PBD=ok id=11 Var=5.746 mu=7.743 VarLEmu=1 maxmult=   179 (size   7) max/sqrt(n)=  11.37 LB=65.4 LBok=1
+q= 32 random-0.50            n=   549 blocks=   1057 PBD=ok id=11 Var=7.988 mu=17.140 VarLEmu=1 maxmult=   162 (size  18) max/sqrt(n)=   6.91 LB=45.1 LBok=1
+q= 32 random-0.75            n=   795 blocks=   1057 PBD=ok id=11 Var=5.966 mu=24.820 VarLEmu=1 maxmult=   166 (size  24) max/sqrt(n)=   5.89 LB=37.9 LBok=1
+q= 32 triangle               n=   496 blocks=   1051 PBD=ok id=11 Var=7.970 mu=15.485 VarLEmu=1 maxmult=   329 (size  16) max/sqrt(n)=  14.77 LB=47.4 LBok=1
+q= 32 minus-q/2-lines        n=   615 blocks=   1040 PBD=ok id=11 Var=7.786 mu=19.201 VarLEmu=1 maxmult=   282 (size  19) max/sqrt(n)=  11.37 LB=42.8 LBok=1
+q= 32 graded-random          n=   466 blocks=   1054 PBD=ok id=11 Var=7.888 mu=14.549 VarLEmu=1 maxmult=   193 (size  15) max/sqrt(n)=   8.94 LB=48.8 LBok=1
+q= 37 full-plane             n=  1407 blocks=   1407 PBD=ok id=11 Var=0.000 mu=38.000 VarLEmu=1 maxmult=  1407 (size  38) max/sqrt(n)=  37.51 LB=41.1 LBok=1
+q= 37 random-0.25            n=   346 blocks=   1407 PBD=ok id=11 Var=6.861 mu=9.345 VarLEmu=1 maxmult=   211 (size   9) max/sqrt(n)=  11.34 LB=79.8 LBok=1
+q= 37 random-0.50            n=   727 blocks=   1407 PBD=ok id=11 Var=9.240 mu=19.635 VarLEmu=1 maxmult=   194 (size  20) max/sqrt(n)=   7.20 LB=56.4 LBok=1
+q= 37 random-0.75            n=  1061 blocks=   1407 PBD=ok id=11 Var=6.861 mu=28.655 VarLEmu=1 maxmult=   220 (size  29) max/sqrt(n)=   6.75 LB=47.1 LBok=1
+q= 37 triangle               n=   666 blocks=   1400 PBD=ok id=11 Var=9.224 mu=17.987 VarLEmu=1 maxmult=  1298 (size  18) max/sqrt(n)=  50.30 LB=58.7 LBok=1
+q= 37 minus-q/2-lines        n=   832 blocks=   1388 PBD=ok id=11 Var=8.941 mu=22.471 VarLEmu=1 maxmult=   361 (size  23) max/sqrt(n)=  12.52 LB=52.9 LBok=1
+q= 37 graded-random          n=   676 blocks=   1404 PBD=ok id=11 Var=9.236 mu=18.257 VarLEmu=1 maxmult=   226 (size  18) max/sqrt(n)=   8.69 LB=58.3 LBok=1
+q= 41 full-plane             n=  1723 blocks=   1723 PBD=ok id=11 Var=0.000 mu=42.000 VarLEmu=1 maxmult=  1723 (size  42) max/sqrt(n)=  41.51 LB=48.0 LBok=1
+q= 41 random-0.25            n=   424 blocks=   1723 PBD=ok id=11 Var=7.607 mu=10.335 VarLEmu=1 maxmult=   252 (size  10) max/sqrt(n)=  12.24 LB=93.2 LBok=1
+q= 41 random-0.50            n=   862 blocks=   1723 PBD=ok id=11 Var=10.250 mu=21.012 VarLEmu=1 maxmult=   210 (size  21) max/sqrt(n)=   7.15 LB=66.8 LBok=1
+q= 41 random-0.75            n=  1306 blocks=   1723 PBD=ok id=11 Var=7.521 mu=31.835 VarLEmu=1 maxmult=   263 (size  32) max/sqrt(n)=   7.28 LB=54.8 LBok=1
+q= 41 triangle               n=   820 blocks=   1716 PBD=ok id=11 Var=10.226 mu=19.988 VarLEmu=1 maxmult=  1602 (size  20) max/sqrt(n)=  55.94 LB=68.4 LBok=1
+q= 41 minus-q/2-lines        n=  1021 blocks=   1702 PBD=ok id=11 Var=9.899 mu=24.888 VarLEmu=1 maxmult=   442 (size  25) max/sqrt(n)=  13.83 LB=61.7 LBok=1
+q= 41 graded-random          n=   822 blocks=   1719 PBD=ok id=11 Var=10.228 mu=20.037 VarLEmu=1 maxmult=   247 (size  20) max/sqrt(n)=   8.62 LB=68.4 LBok=1
+q= 43 full-plane             n=  1893 blocks=   1893 PBD=ok id=11 Var=0.000 mu=44.000 VarLEmu=1 maxmult=  1893 (size  44) max/sqrt(n)=  43.51 LB=51.6 LBok=1
+q= 43 random-0.25            n=   476 blocks=   1893 PBD=ok id=11 Var=8.094 mu=11.064 VarLEmu=1 maxmult=   278 (size  11) max/sqrt(n)=  12.74 LB=99.2 LBok=1
+q= 43 random-0.50            n=   947 blocks=   1893 PBD=ok id=11 Var=10.750 mu=22.012 VarLEmu=1 maxmult=   226 (size  22) max/sqrt(n)=   7.34 LB=71.8 LBok=1
+q= 43 random-0.75            n=  1421 blocks=   1893 PBD=ok id=11 Var=8.048 mu=33.029 VarLEmu=1 maxmult=   271 (size  33) max/sqrt(n)=   7.19 LB=59.2 LBok=1
+q= 43 triangle               n=   903 blocks=   1886 PBD=ok id=11 Var=10.727 mu=20.989 VarLEmu=1 maxmult=  1766 (size  21) max/sqrt(n)=  58.77 LB=73.5 LBok=1
+q= 43 minus-q/2-lines        n=  1147 blocks=   1872 PBD=ok id=11 Var=10.268 mu=26.660 VarLEmu=1 maxmult=   472 (size  27) max/sqrt(n)=  13.94 LB=65.6 LBok=1
+q= 43 graded-random          n=   884 blocks=   1889 PBD=ok id=11 Var=10.703 mu=20.547 VarLEmu=1 maxmult=   291 (size  20) max/sqrt(n)=   9.79 LB=74.2 LBok=1
+q= 47 full-plane             n=  2257 blocks=   2257 PBD=ok id=11 Var=0.000 mu=48.000 VarLEmu=1 maxmult=  2257 (size  48) max/sqrt(n)=  47.51 LB=59.0 LBok=1
+q= 47 random-0.25            n=   569 blocks=   2257 PBD=ok id=11 Var=8.862 mu=12.101 VarLEmu=1 maxmult=   312 (size  11) max/sqrt(n)=  13.08 LB=113.5 LBok=1
+q= 47 random-0.50            n=  1124 blocks=   2257 PBD=ok id=11 Var=11.750 mu=23.904 VarLEmu=1 maxmult=   268 (size  24) max/sqrt(n)=   7.99 LB=82.3 LBok=1
+q= 47 random-0.75            n=  1706 blocks=   2257 PBD=ok id=11 Var=8.673 mu=36.282 VarLEmu=1 maxmult=   312 (size  37) max/sqrt(n)=   7.55 LB=67.5 LBok=1
+q= 47 triangle               n=  1081 blocks=   2250 PBD=ok id=11 Var=11.729 mu=22.990 VarLEmu=1 maxmult=  2118 (size  23) max/sqrt(n)=  64.42 LB=83.9 LBok=1
+q= 47 minus-q/2-lines        n=  1349 blocks=   2233 PBD=ok id=11 Var=11.301 mu=28.689 VarLEmu=1 maxmult=   547 (size  29) max/sqrt(n)=  14.89 LB=75.5 LBok=1
+q= 47 graded-random          n=  1083 blocks=   2252 PBD=ok id=11 Var=11.731 mu=23.032 VarLEmu=1 maxmult=   325 (size  23) max/sqrt(n)=   9.88 LB=83.8 LBok=1
+q= 49 full-plane             n=  2451 blocks=   2451 PBD=ok id=11 Var=0.000 mu=50.000 VarLEmu=1 maxmult=  2451 (size  50) max/sqrt(n)=  49.51 LB=62.8 LBok=1
+q= 49 random-0.25            n=   574 blocks=   2451 PBD=ok id=11 Var=8.788 mu=11.710 VarLEmu=1 maxmult=   327 (size  12) max/sqrt(n)=  13.65 LB=125.2 LBok=1
+q= 49 random-0.50            n=  1217 blocks=   2451 PBD=ok id=11 Var=12.249 mu=24.827 VarLEmu=1 maxmult=   309 (size  25) max/sqrt(n)=   8.86 LB=87.8 LBok=1
+q= 49 random-0.75            n=  1855 blocks=   2451 PBD=ok id=11 Var=9.018 mu=37.842 VarLEmu=1 maxmult=   338 (size  38) max/sqrt(n)=   7.85 LB=71.8 LBok=1
+q= 49 triangle               n=  1176 blocks=   2445 PBD=ok id=11 Var=12.230 mu=23.990 VarLEmu=1 maxmult=  1801 (size  24) max/sqrt(n)=  52.52 LB=89.3 LBok=1
+q= 49 minus-q/2-lines        n=  1464 blocks=   2426 PBD=ok id=11 Var=11.786 mu=29.865 VarLEmu=1 maxmult=   567 (size  30) max/sqrt(n)=  14.82 LB=80.4 LBok=1
+q= 49 graded-random          n=  1186 blocks=   2447 PBD=ok id=11 Var=12.237 mu=24.194 VarLEmu=1 maxmult=   339 (size  25) max/sqrt(n)=   9.84 LB=88.9 LBok=1
+q= 53 full-plane             n=  2863 blocks=   2863 PBD=ok id=11 Var=0.000 mu=54.000 VarLEmu=1 maxmult=  2863 (size  54) max/sqrt(n)=  53.51 LB=70.6 LBok=1
+q= 53 random-0.25            n=   687 blocks=   2863 PBD=ok id=11 Var=9.666 mu=12.958 VarLEmu=1 maxmult=   369 (size  14) max/sqrt(n)=  14.08 LB=139.4 LBok=1
+q= 53 random-0.50            n=  1431 blocks=   2863 PBD=ok id=11 Var=13.250 mu=26.991 VarLEmu=1 maxmult=   310 (size  27) max/sqrt(n)=   8.19 LB=98.6 LBok=1
+q= 53 random-0.75            n=  2145 blocks=   2863 PBD=ok id=11 Var=9.958 mu=40.458 VarLEmu=1 maxmult=   366 (size  41) max/sqrt(n)=   7.90 LB=81.2 LBok=1
+q= 53 triangle               n=  1378 blocks=   2856 PBD=ok id=11 Var=13.231 mu=25.991 VarLEmu=1 maxmult=  2706 (size  26) max/sqrt(n)=  72.90 LB=100.4 LBok=1
+q= 53 minus-q/2-lines        n=  1744 blocks=   2837 PBD=ok id=11 Var=12.619 mu=32.894 VarLEmu=1 maxmult=   685 (size  33) max/sqrt(n)=  16.40 LB=89.7 LBok=1
+q= 53 graded-random          n=  1382 blocks=   2860 PBD=ok id=11 Var=13.234 mu=26.066 VarLEmu=1 maxmult=   399 (size  27) max/sqrt(n)=  10.73 LB=100.2 LBok=1
+q= 59 full-plane             n=  3541 blocks=   3541 PBD=ok id=11 Var=0.000 mu=60.000 VarLEmu=1 maxmult=  3541 (size  60) max/sqrt(n)=  59.51 LB=83.0 LBok=1
+q= 59 random-0.25            n=   913 blocks=   3541 PBD=ok id=11 Var=11.290 mu=15.470 VarLEmu=1 maxmult=   405 (size  16) max/sqrt(n)=  13.40 LB=158.7 LBok=1
+q= 59 random-0.50            n=  1806 blocks=   3541 PBD=ok id=11 Var=14.744 mu=30.602 VarLEmu=1 maxmult=   367 (size  30) max/sqrt(n)=   8.64 LB=114.8 LBok=1
+q= 59 random-0.75            n=  2652 blocks=   3541 PBD=ok id=11 Var=11.094 mu=44.936 VarLEmu=1 maxmult=   440 (size  45) max/sqrt(n)=   8.54 LB=95.5 LBok=1
+q= 59 triangle               n=  1711 blocks=   3534 PBD=ok id=11 Var=14.733 mu=28.992 VarLEmu=1 maxmult=  3366 (size  29) max/sqrt(n)=  81.37 LB=117.8 LBok=1
+q= 59 minus-q/2-lines        n=  2114 blocks=   3511 PBD=ok id=11 Var=14.195 mu=35.820 VarLEmu=1 maxmult=   777 (size  36) max/sqrt(n)=  16.90 LB=106.5 LBok=1
+q= 59 graded-random          n=  1659 blocks=   3538 PBD=ok id=11 Var=14.692 mu=28.111 VarLEmu=1 maxmult=   431 (size  29) max/sqrt(n)=  10.58 LB=119.6 LBok=1
+q= 61 full-plane             n=  3783 blocks=   3783 PBD=ok id=11 Var=0.000 mu=62.000 VarLEmu=1 maxmult=  3783 (size  62) max/sqrt(n)=  61.51 LB=87.3 LBok=1
+q= 61 random-0.25            n=   957 blocks=   3783 PBD=ok id=11 Var=11.528 mu=15.684 VarLEmu=1 maxmult=   422 (size  15) max/sqrt(n)=  13.64 LB=168.5 LBok=1
+q= 61 random-0.50            n=  1873 blocks=   3783 PBD=ok id=11 Var=15.249 mu=30.697 VarLEmu=1 maxmult=   398 (size  30) max/sqrt(n)=   9.20 LB=122.5 LBok=1
+q= 61 random-0.75            n=  2841 blocks=   3783 PBD=ok id=11 Var=11.407 mu=46.561 VarLEmu=1 maxmult=   451 (size  47) max/sqrt(n)=   8.46 LB=100.3 LBok=1
+q= 61 triangle               n=  1830 blocks=   3776 PBD=ok id=11 Var=15.234 mu=29.992 VarLEmu=1 maxmult=  3602 (size  30) max/sqrt(n)=  84.20 LB=123.9 LBok=1
+q= 61 minus-q/2-lines        n=  2258 blocks=   3752 PBD=ok id=11 Var=14.677 mu=37.007 VarLEmu=1 maxmult=   844 (size  37) max/sqrt(n)=  17.76 LB=112.0 LBok=1
+q= 61 graded-random          n=  1806 blocks=   3778 PBD=ok id=11 Var=15.219 mu=29.599 VarLEmu=1 maxmult=   490 (size  30) max/sqrt(n)=  11.53 LB=124.6 LBok=1
+q= 64 full-plane             n=  4161 blocks=   4161 PBD=ok id=11 Var=0.000 mu=65.000 VarLEmu=1 maxmult=  4161 (size  65) max/sqrt(n)=  64.51 LB=93.9 LBok=1
+q= 64 random-0.25            n=  1044 blocks=   4161 PBD=ok id=11 Var=12.029 mu=16.309 VarLEmu=1 maxmult=   489 (size  16) max/sqrt(n)=  15.13 LB=181.9 LBok=1
+q= 64 random-0.50            n=  2022 blocks=   4161 PBD=ok id=11 Var=15.987 mu=31.586 VarLEmu=1 maxmult=   420 (size  31) max/sqrt(n)=   9.34 LB=132.9 LBok=1
+q= 64 random-0.75            n=  3134 blocks=   4161 PBD=ok id=11 Var=11.897 mu=48.957 VarLEmu=1 maxmult=   501 (size  48) max/sqrt(n)=   8.95 LB=107.7 LBok=1
+q= 64 triangle               n=  2016 blocks=   4155 PBD=ok id=11 Var=15.985 mu=31.492 VarLEmu=1 maxmult=  1429 (size  32) max/sqrt(n)=  31.83 LB=133.1 LBok=1
+q= 64 minus-q/2-lines        n=  2511 blocks=   4129 PBD=ok id=11 Var=15.315 mu=39.225 VarLEmu=1 maxmult=   849 (size  40) max/sqrt(n)=  16.94 LB=119.8 LBok=1
+q= 64 graded-random          n=  2044 blocks=   4158 PBD=ok id=11 Var=15.995 mu=31.930 VarLEmu=1 maxmult=   519 (size  33) max/sqrt(n)=  11.48 LB=132.2 LBok=1
+q= 67 full-plane             n=  4557 blocks=   4557 PBD=ok id=11 Var=0.000 mu=68.000 VarLEmu=1 maxmult=  4557 (size  68) max/sqrt(n)=  67.51 LB=100.6 LBok=1
+q= 67 random-0.25            n=  1057 blocks=   4557 PBD=ok id=11 Var=11.936 mu=15.773 VarLEmu=1 maxmult=   525 (size  15) max/sqrt(n)=  16.15 LB=202.4 LBok=1
+q= 67 random-0.50            n=  2259 blocks=   4557 PBD=ok id=11 Var=16.749 mu=33.709 VarLEmu=1 maxmult=   472 (size  33) max/sqrt(n)=   9.93 LB=141.1 LBok=1
+q= 67 random-0.75            n=  3373 blocks=   4557 PBD=ok id=11 Var=12.885 mu=50.332 VarLEmu=1 maxmult=   498 (size  51) max/sqrt(n)=   8.57 LB=116.3 LBok=1
+q= 67 triangle               n=  2211 blocks=   4550 PBD=ok id=11 Var=16.735 mu=32.993 VarLEmu=1 maxmult=  4358 (size  33) max/sqrt(n)=  92.68 LB=142.6 LBok=1
+q= 67 minus-q/2-lines        n=  2732 blocks=   4523 PBD=ok id=11 Var=16.086 mu=40.767 VarLEmu=1 maxmult=   962 (size  41) max/sqrt(n)=  18.40 LB=128.8 LBok=1
+q= 67 graded-random          n=  2220 blocks=   4553 PBD=ok id=11 Var=16.739 mu=33.127 VarLEmu=1 maxmult=   558 (size  33) max/sqrt(n)=  11.84 LB=142.3 LBok=1
+q= 71 full-plane             n=  5113 blocks=   5113 PBD=ok id=11 Var=0.000 mu=72.000 VarLEmu=1 maxmult=  5113 (size  72) max/sqrt(n)=  71.51 LB=109.7 LBok=1
+q= 71 random-0.25            n=  1249 blocks=   5113 PBD=ok id=11 Var=13.107 mu=17.588 VarLEmu=1 maxmult=   557 (size  18) max/sqrt(n)=  15.76 LB=215.7 LBok=1
+q= 71 random-0.50            n=  2528 blocks=   5113 PBD=ok id=11 Var=17.748 mu=35.599 VarLEmu=1 maxmult=   479 (size  36) max/sqrt(n)=   9.53 LB=154.2 LBok=1
+q= 71 random-0.75            n=  3895 blocks=   5113 PBD=ok id=11 Var=12.884 mu=54.848 VarLEmu=1 maxmult=   578 (size  56) max/sqrt(n)=   9.26 LB=125.2 LBok=1
+q= 71 triangle               n=  2485 blocks=   5106 PBD=ok id=11 Var=17.736 mu=34.993 VarLEmu=1 maxmult=  4902 (size  35) max/sqrt(n)=  98.34 LB=155.5 LBok=1
+q= 71 minus-q/2-lines        n=  3103 blocks=   5078 PBD=ok id=11 Var=16.939 mu=43.696 VarLEmu=1 maxmult=  1001 (size  44) max/sqrt(n)=  17.97 LB=139.7 LBok=1
+q= 71 graded-random          n=  2523 blocks=   5109 PBD=ok id=11 Var=17.747 mu=35.528 VarLEmu=1 maxmult=   590 (size  35) max/sqrt(n)=  11.75 LB=154.4 LBok=1
+q= 73 full-plane             n=  5403 blocks=   5403 PBD=ok id=11 Var=0.000 mu=74.000 VarLEmu=1 maxmult=  5403 (size  74) max/sqrt(n)=  73.51 LB=114.4 LBok=1
+q= 73 random-0.25            n=  1334 blocks=   5403 PBD=ok id=11 Var=13.574 mu=18.271 VarLEmu=1 maxmult=   583 (size  17) max/sqrt(n)=  15.96 LB=223.9 LBok=1
+q= 73 random-0.50            n=  2723 blocks=   5403 PBD=ok id=11 Var=18.249 mu=37.294 VarLEmu=1 maxmult=   524 (size  36) max/sqrt(n)=  10.04 LB=159.4 LBok=1
+q= 73 random-0.75            n=  4050 blocks=   5403 PBD=ok id=11 Var=13.703 mu=55.469 VarLEmu=1 maxmult=   610 (size  56) max/sqrt(n)=   9.59 LB=131.6 LBok=1
+q= 73 triangle               n=  2628 blocks=   5396 PBD=ok id=11 Var=18.236 mu=35.993 VarLEmu=1 maxmult=  5186 (size  36) max/sqrt(n)= 101.16 LB=162.1 LBok=1
+q= 73 minus-q/2-lines        n=  3247 blocks=   5366 PBD=ok id=11 Var=17.506 mu=44.471 VarLEmu=1 maxmult=  1084 (size  45) max/sqrt(n)=  19.02 LB=146.4 LBok=1
+q= 73 graded-random          n=  2552 blocks=   5401 PBD=ok id=11 Var=18.194 mu=34.952 VarLEmu=1 maxmult=   600 (size  35) max/sqrt(n)=  11.88 LB=164.4 LBok=1
+q= 79 full-plane             n=  6321 blocks=   6321 PBD=ok id=11 Var=0.000 mu=80.000 VarLEmu=1 maxmult=  6321 (size  80) max/sqrt(n)=  79.50 LB=128.9 LBok=1
+q= 79 random-0.25            n=  1564 blocks=   6321 PBD=ok id=11 Var=14.710 mu=19.794 VarLEmu=1 maxmult=   638 (size  20) max/sqrt(n)=  16.13 LB=252.2 LBok=1
+q= 79 random-0.50            n=  3179 blocks=   6321 PBD=ok id=11 Var=19.749 mu=40.234 VarLEmu=1 maxmult=   565 (size  41) max/sqrt(n)=  10.02 LB=179.8 LBok=1
+q= 79 random-0.75            n=  4741 blocks=   6321 PBD=ok id=11 Var=14.811 mu=60.003 VarLEmu=1 maxmult=   633 (size  60) max/sqrt(n)=   9.19 LB=148.2 LBok=1
+q= 79 triangle               n=  3081 blocks=   6314 PBD=ok id=11 Var=19.738 mu=38.994 VarLEmu=1 maxmult=  6086 (size  39) max/sqrt(n)= 109.64 LB=182.5 LBok=1
+q= 79 minus-q/2-lines        n=  3795 blocks=   6281 PBD=ok id=11 Var=18.954 mu=48.030 VarLEmu=1 maxmult=  1197 (size  49) max/sqrt(n)=  19.43 LB=165.1 LBok=1
+q= 79 graded-random          n=  3104 blocks=   6318 PBD=ok id=11 Var=19.744 mu=39.285 VarLEmu=1 maxmult=   683 (size  40) max/sqrt(n)=  12.26 LB=181.8 LBok=1
+q= 81 full-plane             n=  6643 blocks=   6643 PBD=ok id=11 Var=0.000 mu=82.000 VarLEmu=1 maxmult=  6643 (size  82) max/sqrt(n)=  81.50 LB=133.9 LBok=1
+q= 81 random-0.25            n=  1683 blocks=   6643 PBD=ok id=11 Var=15.322 mu=20.775 VarLEmu=1 maxmult=   677 (size  21) max/sqrt(n)=  16.50 LB=259.1 LBok=1
+q= 81 random-0.50            n=  3330 blocks=   6643 PBD=ok id=11 Var=20.250 mu=41.105 VarLEmu=1 maxmult=   592 (size  41) max/sqrt(n)=  10.26 LB=187.0 LBok=1
+q= 81 random-0.75            n=  5027 blocks=   6643 PBD=ok id=11 Var=14.911 mu=62.052 VarLEmu=1 maxmult=   694 (size  62) max/sqrt(n)=   9.79 LB=153.3 LBok=1
+q= 81 triangle               n=  3240 blocks=   6637 PBD=ok id=11 Var=20.238 mu=39.994 VarLEmu=1 maxmult=  3041 (size  40) max/sqrt(n)=  53.42 LB=189.5 LBok=1
+q= 81 minus-q/2-lines        n=  3988 blocks=   6602 PBD=ok id=11 Var=19.435 mu=49.227 VarLEmu=1 maxmult=  1213 (size  49) max/sqrt(n)=  19.21 LB=171.4 LBok=1
+q= 81 graded-random          n=  3257 blocks=   6640 PBD=ok id=11 Var=20.242 mu=40.204 VarLEmu=1 maxmult=   718 (size  41) max/sqrt(n)=  12.58 LB=189.0 LBok=1
+q= 83 full-plane             n=  6973 blocks=   6973 PBD=ok id=11 Var=0.000 mu=84.000 VarLEmu=1 maxmult=  6973 (size  84) max/sqrt(n)=  83.50 LB=138.9 LBok=1
+q= 83 random-0.25            n=  1821 blocks=   6973 PBD=ok id=11 Var=16.015 mu=21.937 VarLEmu=1 maxmult=   691 (size  22) max/sqrt(n)=  16.19 LB=265.0 LBok=1
+q= 83 random-0.50            n=  3497 blocks=   6973 PBD=ok id=11 Var=20.750 mu=42.126 VarLEmu=1 maxmult=   607 (size  42) max/sqrt(n)=  10.26 LB=194.0 LBok=1
+q= 83 random-0.75            n=  5193 blocks=   6973 PBD=ok id=11 Var=15.779 mu=62.557 VarLEmu=1 maxmult=   710 (size  63) max/sqrt(n)=   9.85 LB=160.2 LBok=1
+q= 83 triangle               n=  3403 blocks=   6966 PBD=ok id=11 Var=20.738 mu=40.994 VarLEmu=1 maxmult=  6726 (size  41) max/sqrt(n)= 115.30 LB=196.5 LBok=1
+q= 83 minus-q/2-lines        n=  4195 blocks=   6931 PBD=ok id=11 Var=19.893 mu=50.535 VarLEmu=1 maxmult=  1301 (size  51) max/sqrt(n)=  20.09 LB=177.7 LBok=1
+q= 83 graded-random          n=  3439 blocks=   6970 PBD=ok id=11 Var=20.746 mu=41.428 VarLEmu=1 maxmult=   737 (size  42) max/sqrt(n)=  12.57 LB=195.5 LBok=1
+q= 89 full-plane             n=  8011 blocks=   8011 PBD=ok id=11 Var=0.000 mu=90.000 VarLEmu=1 maxmult=  8011 (size  90) max/sqrt(n)=  89.50 LB=154.3 LBok=1
+q= 89 random-0.25            n=  1935 blocks=   8011 PBD=ok id=11 Var=16.305 mu=21.739 VarLEmu=1 maxmult=   803 (size  21) max/sqrt(n)=  18.25 LB=305.8 LBok=1
+q= 89 random-0.50            n=  4035 blocks=   8011 PBD=ok id=11 Var=22.249 mu=45.331 VarLEmu=1 maxmult=   694 (size  45) max/sqrt(n)=  10.93 LB=215.1 LBok=1
+q= 89 random-0.75            n=  5960 blocks=   8011 PBD=ok id=11 Var=16.952 mu=66.958 VarLEmu=1 maxmult=   783 (size  67) max/sqrt(n)=  10.14 LB=178.1 LBok=1
+q= 89 triangle               n=  3916 blocks=   8004 PBD=ok id=11 Var=22.239 mu=43.995 VarLEmu=1 maxmult=  7746 (size  44) max/sqrt(n)= 123.78 LB=218.2 LBok=1
+q= 89 minus-q/2-lines        n=  4821 blocks=   7966 PBD=ok id=11 Var=21.328 mu=54.162 VarLEmu=1 maxmult=  1395 (size  55) max/sqrt(n)=  20.09 LB=197.4 LBok=1
+q= 89 graded-random          n=  3970 blocks=   8006 PBD=ok id=11 Var=22.248 mu=44.601 VarLEmu=1 maxmult=   826 (size  45) max/sqrt(n)=  13.11 LB=216.8 LBok=1
+q= 97 full-plane             n=  9507 blocks=   9507 PBD=ok id=11 Var=0.000 mu=98.000 VarLEmu=1 maxmult=  9507 (size  98) max/sqrt(n)=  97.50 LB=175.6 LBok=1
+q= 97 random-0.25            n=  2373 blocks=   9507 PBD=ok id=11 Var=18.168 mu=24.461 VarLEmu=1 maxmult=   864 (size  24) max/sqrt(n)=  17.74 LB=343.1 LBok=1
+q= 97 random-0.50            n=  4749 blocks=   9507 PBD=ok id=11 Var=24.250 mu=48.954 VarLEmu=1 maxmult=   804 (size  49) max/sqrt(n)=  11.67 LB=246.0 LBok=1
+q= 97 random-0.75            n=  7206 blocks=   9507 PBD=ok id=11 Var=17.795 mu=74.281 VarLEmu=1 maxmult=   933 (size  74) max/sqrt(n)=  10.99 LB=201.0 LBok=1
+q= 97 triangle               n=  4656 blocks=   9500 PBD=ok id=11 Var=24.240 mu=47.995 VarLEmu=1 maxmult=  9218 (size  48) max/sqrt(n)= 135.09 LB=248.3 LBok=1
+q= 97 minus-q/2-lines        n=  5701 blocks=   9458 PBD=ok id=11 Var=23.287 mu=58.767 VarLEmu=1 maxmult=  1606 (size  59) max/sqrt(n)=  21.27 LB=225.2 LBok=1
+q= 97 graded-random          n=  4648 blocks=   9503 PBD=ok id=11 Var=24.238 mu=47.912 VarLEmu=1 maxmult=   926 (size  48) max/sqrt(n)=  13.58 LB=248.5 LBok=1

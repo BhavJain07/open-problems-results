@@ -95,3 +95,24 @@ Queue: L5 (Robinson's Ψ conjecture, GAP sweep), L6 (RP⁵ minimum vertices: 24?
   - n = 15: the a = 2 case is done; a = 1 and the connected-complement case are open.
   - Paper: two-planar-chi/paper/paper.pdf (7 pp).
   - Full re-check DONE: all 156 distinct obstructions agree under the second enumerator (155 Python, 1 C port; the C port matches Python on 182 graphs).
+- **M–S × MMS bridge (2026-12-03): NEGATIVE.**
+  - Fan–Chen (2611.41040) claims MMS for n ≥ 4k, which gives (0, 1/4] ⊂ G. That is MS's own corollary (and FC Cor. 5.2); Fan–Chen is plausible, no gap found, unrefereed.
+  - Extension to (1/4, 1/3] fails as posed: restricted MMS = MMS, and pointwise MMS fails for 3k < n < N_k (N_k/k → 3.148), so the colouring route caps at about 0.318. Fan–Chen-type moments cap near 0.27 (numerical).
+  - The paper is being updated to cite Fan–Chen and reframe around (1/4, 1/3]. Details: milojevic-sudakov/MMS_BRIDGE.md.
+- **Erdős #734 (Erdős–Purdy PBD) 2026-12-03: NO PROGRESS.**
+  - No construction or impossibility proof; our obstructions are subsumed by Davis (itsdavis.com, Nov 2026) and Blokhuis–Szőnyi–Wilbrink.
+  - Heavily raced. Lean basics and a C checker remain in erdos-734/. No paper.
+- **Erdős #195 (2026-12-03): PARTIAL (obstruction).**
+  - Ho's ℕ method proves a stronger "symmetric-centre" (SC) property. No listing of ℤ satisfies SC for any binary designation, so Ho-type constructions cannot work for ℤ.
+  - Lean: Erdos195.Designation.no_SC_listing, standard axioms only.
+  - Still open; unclaimed as of 2026-12-03. No paper.
+- **#85 f(49) progress (2026-12-03 08:40):** 100/126 one-degree-8 cases certified UNSAT (streamed LRAT), plus the ≥2-degree-8 case.
+  - If all are UNSAT: f(49) = 7 (and f(48) = 8, so f is non-monotone at 48→49), R(C4,K1,42) = 49. A witness would instead give f(49) = 8.
+  - Scheduler PID 70968 running at ≤3 threads; ETA 3–6 days, or much less with more cores.
+- **Soltész MO 210811 (2026-12-03): PARTIAL (evidence).**
+  - No minimally t-tough graph with t ≤ 1/2 and δ ≥ 2 on n ≤ 12 vertices. n ≤ 11 by two independent methods with exact count agreement; n = 12 by one method (110.6M graphs).
+  - Lemmas: witness-set components; leaf blocks have ≥ 7 vertices, so any counterexample with a cut vertex needs n ≥ 13.
+  - Lean statement plus the ε = 1/2 reduction. Open, unclaimed. No paper.
+- **Tamura–Shafer (2026-12-03): NEW, AUDIT CONFIRMED.**
+  - P(S) ≅ P(T) implies S ≅ T for all |S| ≤ 7. Two independent C programs plus an independent auditor's code; self-duality brute-forced; invariants tested for equivariance.
+  - Paper: tamura-shafer/paper. Race: kogaion lists it as a candidate; a Zenodo user is working through Lyapin's list.

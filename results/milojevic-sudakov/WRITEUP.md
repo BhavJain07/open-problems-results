@@ -185,3 +185,34 @@ This compares the relative upper tails of Bern(p)- and Bern(1−p)-weighted sums
 
 ### Paper
 `paper/main.tex` (amsart) with `paper/refs.bib`, compiled to `paper/main.pdf` (pdflatex + bibtex, no undefined references).
+
+## Round 3 (2026-12-03): Fan–Chen and the MMS route — see MMS_BRIDGE.md
+
+### (1) p ≤ 1/4: settled conditional on Fan–Chen (not our result)
+- **Source.** Fan and Chen, arXiv:2611.41040 (30 Nov 2026), claim MMS for all n ≥ 4k.
+- **Consequence.** MS already noted that MMS ⇒ Conjecture 1 for p ≤ 1/4, and Fan–Chen state this as their Cor. 5.2. Conditional on Fan–Chen, (0, 1/4] ⊂ G.
+- **Our derivation.** Colouring criterion with n_k = ⌈k/p⌉, plus closure under left limits (paper, Corollary 3.1).
+  - It uses Fan–Chen only for k ≥ 8, and that part is free of HS's CPLEX runs.
+- **Reframing.** Conditionally, Conjecture 1 ⇔ G is dense from the left in (1/4, 1/3].
+- **Known good values in (1/4, 1/3]:**
+  - 1/3 (AEFT) and 2/7 (3A);
+  - our 12 Table-1 values: 7/27, 6/23, 5/19, 4/15, 7/26, 3/11, 5/18, 7/25, 7/24, 5/17, 3/10, 7/23.
+  - The 32 Table-1 values below 1/4 are superseded (conditionally).
+- **Fan–Chen spot checks.** No gap found. All explicit and computer-assisted inequalities re-verify (sympy and grid), and ~15.5k random exact tests of their general lemmas pass. Not independently verified in full.
+
+### (2) Limits of the MMS route (paper §6)
+- **Proved (Prop. 6.1).** MMS(n,k) fails whenever 3k < n < α₀k, where α₀ ≈ 3.1479 is the root of (α−1)³ = α².
+  - Witness: the Bier–Manickam/MS 3-negatives vector. MS and HS state it asymptotically; we check every pair (n,k).
+  - Hence the colouring criterion certifies no p ∈ (1/α₀, 1/3).
+  - Also MMS(3k+2, k) fails for all k ≥ 10, so the hoped-for c = 2 is impossible.
+- **Observation.** The class y ≥ 0 (x_j ≥ −1/n) is projectively the whole MMS class. The genuinely restricted statement is MS's Conjecture 3.
+- **Evidence only.** A k → ∞ feasibility study of Fan–Chen's inequalities shows:
+  - a small-x₁ hole for T = n/k < 2 + 2cos(π/7) ≈ 3.802;
+  - closure on [3.80, 4) only if an unproved counting lemma holds at ratio (2.8, 3);
+  - with Berry–Esseen (sparse class), ≈ 3.65; with an ideal counting input, ≈ 3.45.
+  - So Fan–Chen-type methods appear capped near p ≈ 0.27.
+
+### (3) Computations
+- **Exact exhaustive ≤3-valued search:** no MMS counterexample for k = 8 (n = 26..31) or k = 9 (n = 29..35). Positive control: k = 10 is refuted at n = 31 and 32.
+- **Randomized 4–5-valued search:** no counterexample found.
+- **Not done:** exact HS-style verification of MMS(n,8) for 26 ≤ n ≤ 31. Estimated at weeks to months; it would need a C/C++ + HiGHS implementation.

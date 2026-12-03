@@ -1,0 +1,99 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Lyapin}
+S.~Bershadsky, S.~Kublanovsky, and G.~Mashevitzky, \emph{The {L}yapin's
+  notebook: a collection of unsolved problems in semigroup theory},
+  arXiv:2604.04763, 2026.
+
+\bibitem{DL26}
+Marco Damele and Andrea Loi, \emph{The {T}amura--{S}hafer problem for monoids},
+  arXiv:2611.27457, 2026.
+
+\bibitem{Dis10}
+Andreas Distler, \emph{Classification and enumeration of finite semigroups},
+  Ph.D. thesis, University of St Andrews, 2010.
+
+\bibitem{smallsemi}
+Andreas Distler and James~D. Mitchell, \emph{Smallsemi -- a library of small
+  semigroups}, GAP package, version 0.7.4,
+  \url{https://github.com/gap-packages/smallsemi}, 2024.
+
+\bibitem{GZ14}
+Aiping Gan and Xianzhong Zhao, \emph{Global determinism of {C}lifford
+  semigroups}, J. Aust. Math. Soc. \textbf{97} (2014), 63--77.
+
+\bibitem{GIT84}
+Matthew Gould, Judith~A. Iskra, and Constantine Tsinakis, \emph{Globally
+  determined lattices and semilattices}, Algebra Universalis \textbf{19}
+  (1984), 137--141.
+
+\bibitem{HN09}
+Howard Hamilton and Thomas Nordahl, \emph{Tribute for {T}akayuki {T}amura on
+  his 90th birthday}, Semigroup Forum \textbf{79} (2009), 2--14.
+
+\bibitem{KRS76}
+Daniel~J. Kleitman, Bruce~R. Rothschild, and Joel~H. Spencer, \emph{The number
+  of semigroups of order $n$}, Proc. Amer. Math. Soc. \textbf{55} (1976),
+  227--232.
+
+\bibitem{Kob84}
+Yuji Kobayashi, \emph{Semilattices are globally determined}, Semigroup Forum
+  \textbf{29} (1984), 217--222.
+
+\bibitem{LT25}
+Lingxi Li and Salvatore Tringali, \emph{On global isomorphisms and a closure
+  property of semigroups}, arXiv:2510.00772, 2025.
+
+\bibitem{LTW26}
+Lingxi Li, Salvatore Tringali, and Chen Wang, \emph{On cancellativity and power
+  semigroups}, arXiv:2611.40845, 2026.
+
+\bibitem{LT26inv}
+Shuolin Liu and Salvatore Tringali, \emph{Kobayashi's problem for power
+  semigroups of inverse semigroups}, arXiv:2610.29525, 2026.
+
+\bibitem{LT26grp}
+\bysame, \emph{Power semigroups and two rigidity theorems for groups},
+  arXiv:2606.01917, 2026.
+
+\bibitem{nauty}
+Brendan~D. McKay and Adolfo Piperno, \emph{Practical graph isomorphism, {II}},
+  J. Symbolic Comput. \textbf{60} (2014), 94--112.
+
+\bibitem{Mog73}
+E.~M. Mogiljanskaja, \emph{Non-isomorphic semigroups with isomorphic semigroups
+  of subsets}, Semigroup Forum \textbf{6} (1973), 330--333.
+
+\bibitem{Sha67}
+Jean Shafer, \emph{Note on power semigroups}, Math. Japon. \textbf{12} (1967),
+  32.
+
+\bibitem{Tam86}
+Takayuki Tamura, \emph{Isomorphism problem of power semigroups of completely
+  $0$-simple semigroups}, J. Algebra \textbf{98} (1986), 319--361.
+
+\bibitem{Tam87}
+\bysame, \emph{On the recent results in the study of power semigroups},
+  Semigroups and Their Applications (Chico, 1986), Reidel, Dordrecht, 1987,
+  pp.~191--200.
+
+\bibitem{TS67}
+Takayuki Tamura and Jean Shafer, \emph{Power semigroups}, Math. Japon.
+  \textbf{12} (1967), 25--32.
+
+\bibitem{Tri24}
+Salvatore Tringali, \emph{On the isomorphism problem for power semigroups},
+  arXiv:2402.11475, 2024.
+
+\bibitem{YZ25}
+Baomin Yu and Xianzhong Zhao, \emph{Global determinism of completely regular
+  semigroups}, arXiv:2502.05746, 2025.
+
+\end{thebibliography}

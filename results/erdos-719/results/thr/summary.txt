@@ -1,0 +1,7 @@
+UNSAT n=8 m=37 k=1 (run 1, see cut file)
+UNSAT n=8 m=40 k=2 (run 1, see cut file)
+UNSAT n=8 m=43 k=3 (run 1, see cut file)
+UNSAT n=8 m=46 k=4 (run 1, see cut file)
+UNSAT n=8 m=49 k=5 (run 1, see cut file)
+UNSAT n=8 m=52 k=6 (run 1, see cut file)
+UNSAT n=8 m=55 k=7 (run 1, see cut file)

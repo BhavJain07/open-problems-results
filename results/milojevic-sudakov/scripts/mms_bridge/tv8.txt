@@ -1,0 +1,6 @@
+k=8 n=26: min over <=3-valued = 480700, star C(n-1,k-1) = 480700, ratio 1.00000, OK  at (n1,n2,n3,B)=(1, 1, 24),-1/25
+k=8 n=27: min over <=3-valued = 657800, star C(n-1,k-1) = 657800, ratio 1.00000, OK  at (n1,n2,n3,B)=(1, 1, 25),-1/26
+k=8 n=28: min over <=3-valued = 888030, star C(n-1,k-1) = 888030, ratio 1.00000, OK  at (n1,n2,n3,B)=(1, 1, 26),-1/27
+k=8 n=29: min over <=3-valued = 1184040, star C(n-1,k-1) = 1184040, ratio 1.00000, OK  at (n1,n2,n3,B)=(1, 1, 27),-1/28
+k=8 n=30: min over <=3-valued = 1560780, star C(n-1,k-1) = 1560780, ratio 1.00000, OK  at (n1,n2,n3,B)=(1, 1, 28),-1/29
+k=8 n=31: min over <=3-valued = 2035800, star C(n-1,k-1) = 2035800, ratio 1.00000, OK  at (n1,n2,n3,B)=(1, 1, 29),-1/30

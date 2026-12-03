@@ -1,0 +1,19 @@
+n=8 m=37 k=1 | cadical: s UNSATISFIABLE real 0.33  | cake_lpr: s VERIFIED UNSAT real 0.14  | lrat_bytes=4108626
+n=8 m=40 k=2 | cadical: s UNSATISFIABLE real 10.82  | cake_lpr: s VERIFIED UNSAT real 3.23  | lrat_bytes=69144810
+n=8 m=43 k=3 | cadical: s UNSATISFIABLE real 12.33  | cake_lpr: s VERIFIED UNSAT real 4.34  | lrat_bytes=93992808
+n=8 m=46 k=4 | cadical: s UNSATISFIABLE real 3.53  | cake_lpr: s VERIFIED UNSAT real 1.21  | lrat_bytes=31868310
+n=8 m=49 k=5 | cadical: s UNSATISFIABLE real 0.12  | cake_lpr: s VERIFIED UNSAT real 0.07  | lrat_bytes=2152975
+n=8 m=52 k=6 | cadical: s UNSATISFIABLE real 0.01  | cake_lpr: s VERIFIED UNSAT real 0.01  | lrat_bytes=89685
+n=8 m=55 k=7 | cadical: s UNSATISFIABLE real 0.01  | cake_lpr: s VERIFIED UNSAT real 0.00  | lrat_bytes=13339
+fmax n=5 T=7 | cnf: mkcert.py (no deletion constraints, no mmin) | cadical UNSAT | cake_lpr: s VERIFIED UNSAT (checked 2026-12-03 01:12)
+fmax n=6 T=14 | cnf: mkcert.py (no deletion constraints, no mmin) | cadical UNSAT | cake_lpr: s VERIFIED UNSAT (checked 2026-12-03 01:12)
+fmax n=7 T=23 | cnf: mkcert.py (no deletion constraints, no mmin) | cadical UNSAT | cake_lpr: s VERIFIED UNSAT (checked 2026-12-03 01:12)
+fmax n=8 T=36 | cnf: mkcert.py (no deletion constraints, no mmin) | cadical UNSAT | cake_lpr: s VERIFIED UNSAT (checked 2026-12-03 01:12)
+control fmax n=5 T=6 (= t(n)-1) | cadical: SATISFIABLE (as expected: Turan construction)
+control fmax n=6 T=13 (= t(n)-1) | cadical: SATISFIABLE (as expected: Turan construction)
+control fmax n=7 T=22 (= t(n)-1) | cadical: SATISFIABLE (as expected: Turan construction)
+control fmax n=8 T=35 (= t(n)-1) | cadical: SATISFIABLE (as expected: Turan construction)
+n5_T7.lrat.gz sha256(uncompressed)=0b51e6f8c62515f3cc686b57384a3a57373a6ce3d9713ba1108f896061ef5c30 bytes=1162
+n6_T14.lrat.gz sha256(uncompressed)=7027df210d41a3ecfc65ab54149f36257598bcff6c40241a45bc4dca0c32cf23 bytes=11282
+n7_T23.lrat.gz sha256(uncompressed)=f86e7c3d328e0d6b914f38b3810aa1e80987944b61b5bc0330c285f362233722 bytes=531250
+n8_T36.lrat.gz sha256(uncompressed)=02bd4f2ffbdc98a138577634a0b0d2febdc247a496973f8aa977944b74675621 bytes=118003356

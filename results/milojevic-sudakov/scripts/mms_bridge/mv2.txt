@@ -1,0 +1,1 @@
+k=8 n=27: 11317200 evals; best ratio count/star = 1.000000 (NO counterexample found) mults=(np.int64(1), np.int64(6), np.int64(5), np.int64(10), np.int64(5))

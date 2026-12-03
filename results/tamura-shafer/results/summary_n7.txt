@@ -1,0 +1,38 @@
+# Tamura-Shafer order<=7 run summary (2026-12-03)
+b08fdd3330a0aa59ba7bf638169eed393a24ba921298b3ce4b17de48e98f5b5d  tools/dl/smallsemi.tar.gz
+a3dd79c68460fef98bf6ed7b9f84766319ef24eb254a420df2f87751a117d5e7  tools/dl/smallsemi-0.7.4/data/data2to7/data2.gl.gz
+03676f7332ac839a8319e9777117fca922387d64d4418ea849fd3154682e7a91  tools/dl/smallsemi-0.7.4/data/data2to7/data3.gl.gz
+135159af2fd930b5afc0ed6cdde18056b450d4776c912cb2a2a18787bacb591b  tools/dl/smallsemi-0.7.4/data/data2to7/data4.gl.gz
+68431b999a571e224d8c643eedc1dd50a60ff91e834a8754a8a1905d3e66fccf  tools/dl/smallsemi-0.7.4/data/data2to7/data5.gl.gz
+ca09ee1709dc9f1a8833514a0594e7dc81eb1e3dc8d63ae7417238d342140629  tools/dl/smallsemi-0.7.4/data/data2to7/data6.gl.gz
+f9e542cc529d3403983e43671c42713a33f453ede822c37564fe4427b036d77b  tools/dl/smallsemi-0.7.4/data/data2to7/data7.gl.gz
+3c1909122291f19f483bf5a5dd5cdbd3b2586f95941d0734db532736c0c839c8  tools/work/tables_n2.bin
+1c498c24605b340c58b8188fe038b01d52682d68f745bae9d40151798c5d7758  tools/work/tables_n3.bin
+b9100f968e583ae085e92c867bf486f1a77ccca03fc105812249add358d2a76d  tools/work/tables_n4.bin
+59d774f6bc953bacf1469cfcde983b580b006472c5c4d772606df4fe101fb291  tools/work/tables_n5.bin
+26c981a11d1993a4df142f24b4de0fb8b9ced48ff15a225bdb088c278d006c2e  tools/work/tables_n6.bin
+5367837ec85306980dbc39b635de9182911caf25981e814183ab5ea5453cccb9  tools/work/tables_n7.bin
+
+n=7 library=836021 selfdual=44370 objects(up to iso)=1627672
+distinct invariants=1559432 collision_groups=54718 objects_in_groups=122958
+real 133.72
+user 344.08
+sys 7.21
+input_groups=54718 remaining_groups=19658 remaining_members=43727
+real 133.54
+user 256.85
+sys 2.56
+groups=9829 members=21895 isomorphic_pairs=0
+groups=9829 members=21832 isomorphic_pairs=0
+groups=12 members=24 isomorphic_pairs=0
+n=7 library=836021 selfdual=44370 semigroups_up_to_iso=1627672 expected=1627672 OK
+distinct J=1627660 groups=12 pairs_for_exact_test=12
+exact tests done: pairs=12 isomorphic=0 total_nodes=53 max_nodes=11
+RESULT n=7: all P(S) pairwise non-isomorphic
+real 4710.76
+user 4044.62
+sys 50.93
+control: 11600 pairs, 0 isomorphic
+control: 11600 pairs, 0 isomorphic
+control: 11592 pairs, 0 isomorphic
+n=7 total=1627672 3-nilpotent=1199990 nilpotent=1212898 monoids=31559 completely_regular=19106 inverse=911 bands=13213 commutative=17291 not_monoid_CR_or_inverse=1580086

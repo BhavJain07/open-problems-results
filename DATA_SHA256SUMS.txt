@@ -42,6 +42,10 @@ d99a7f15082e2056e40c72345af00257afd88cdd4ed482d7ba7d55aabe88e712  ./results/kour
 554123f4669c5fce69a6b3ddc460ad5c12765ed43989dcfc76f418284719de60  ./results/kourovka-20.51/results/list_b.txt.gz
 bbeefc10917b66af8b4c0699971b7ca63d51af81f7de7603433e85bfea45745e  ./results/kourovka-20.51/audit/alist_b.txt.gz
 1756d64a30dd801ec4df3a5fec9a24d34cfeb3afdd18c13839cc22f376207bb2  ./results/kourovka-20.51/audit/alist_a.txt.gz
+ac1e4e139ad5f8ff6446cc2a681f330df3445bfba1bb27e8a05d3f8f4c095d8d  ./results/erdos-719/cert/n8_T36.lrat.gz
+c05a8c06a3b897afc008e1e619680b45ce7a4d81679013c599b44b131e0afd3c  ./results/erdos-719/cert/thr_n8_m46_k4.lrat.gz
+dd9c003f29d4d84b9b8a8b66ec83d01cb71b29861357039994f99a721f68ccf0  ./results/erdos-719/cert/thr_n8_m40_k2.lrat.gz
+8154ebc2a747a372d819081e071731886af7e9fffe1eeb84b26f6dffcd420879  ./results/erdos-719/cert/thr_n8_m43_k3.lrat.gz
 1f3ee567ff25697c1c1954ef32e638c04f66400a20f64ef666bc58bae58369b4  ./results/milojevic-sudakov/certs/m10.json
 b4a002fbe83772a1aa6d153b9e1b5aca7170900512c253d0f385131160466089  ./results/erdos-580/runs/m8/t2.avoid.gz
 06fcd086847fe905e3619e761b06142c8a283f640979305a92693d31192e3b43  ./results/erdos-580/runs/m8/t3.avoid.gz

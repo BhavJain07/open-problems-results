@@ -17,3 +17,6 @@ Erdős #85 is still open; this is a partial result.
 **f(51), f(53): still open.** No witness was found in the symmetric and polarity-graph searches.
 
 Status check on 2026-12-02: all of these values were still open before this work (STATUS_CHECK.md).
+
+Progress update 2026-12-03 08:40: f(49) s=1 cases certified 100/126 (resumable scheduler `scripts/sched49.sh` + `scripts/adapt2.py`, checkpointed in results/cert49/<m>/adapt/; audit: `scripts/audit49.py` -> results/cert49/AUDIT.txt).
+Note on direction: if ALL remaining cases are UNSAT then there is no C4-free 49-vertex graph with delta>=7, i.e. f(49)=7 and R(C4,K_{1,42})=49 (and f(48)=8 > f(49)=7, a small non-monotonicity); a SAT witness would give f(49)=8, R(C4,K_{1,42})=50.

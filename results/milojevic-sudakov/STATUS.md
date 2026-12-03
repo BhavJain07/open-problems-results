@@ -1,6 +1,10 @@
-# STATUS: PARTIAL (round 2, 2026-12-02)
+# STATUS: PARTIAL (round 3, 2026-12-03)
 
-The Milojević–Sudakov Conjecture 1 (arXiv:2606.30287) is **still open**. It was First Proof batch-2 Problem 3, so it is raced.
+The Milojević–Sudakov Conjecture 1 (arXiv:2606.30287) is **still open on (1/4, 1/3)**.
+
+**New external input.** Fan–Chen (arXiv:2611.41040, Nov 2026) claim MMS for n ≥ 4k. Via MS's own observation (also Fan–Chen Cor. 5.2), this gives **(0, 1/4] ⊂ G, conditional on Fan–Chen**. This is not our result.
+- Our spot checks found no gap. Fan–Chen is not independently verified in full.
+- Conditionally, the conjecture ⇔ G is dense from the left in (1/4, 1/3].
 
 **Prior work (credited):**
 - First Proof Submission 3A (ProofCouncil):
@@ -9,26 +13,29 @@ The Milojević–Sudakov Conjecture 1 (arXiv:2606.30287) is **still open**. It w
   - 1/2 is good;
   - closure under products and limits;
   - reduction to [1/6, 1/3];
-  - pivot form and pivot-dust sharpness.
-- Barritz (Zenodo 23779015): m ≤ 7, with surplus 3/256.
+  - pivot-dust sharpness.
+- Barritz: m ≤ 7.
 - AEFT: 1/n.
-- MS: p ≤ 10⁻⁴⁶.
+- MS: p ≤ 10⁻⁴⁶; MMS ⇒ p ≤ 1/4; Conjecture 3; the α₀ ≈ 3.1479 construction.
+- Fan–Chen: MMS for n ≥ 4k.
 
-**Ours (audited in round 1; extended in round 2):**
-1. **Quantitative supermultiplicativity** α(qr) ≥ α(q)α(r), and the ratio reduction: a bound α ≥ c·p on (1/6, 1/3] propagates to (0, 1/3]. Both are in Lean (`holdsWith_mul`, `ratio_of_sixth_third`), alongside 3A's closure facts. Axioms are standard only.
-2. **44 new good parameters** in (1/6, 1/3), from MMS solved for k ≤ 7 (Chowdhury f(3) = 11; Hartke–Stolee f(4..7)).
-   - Includes 3/11, 5/17, 3/10 and 7/23 ≈ 0.304.
-   - 21 rest on exact proofs; 23 (k = 6, 7) rest on HS's floating-point CPLEX runs.
-   - 3/10 was flagged by 3A as needing averaged information.
-3. **Conjecture verified for ≤ 10 weights.**
-   - The exact certificate for m = 10 has 195,675 nodes and passes the independent checker in 24 min.
-   - m ≤ 9 were also regenerated in `certs/v2`.
-   - The checker gap is patched in both the generator and the checker.
-4. **Obstruction.** No interval is obtainable by perturbation, because the pivot-dust example gives zero slack at every p. Density of good values in (1/6, 1/3] is equivalent to the full conjecture.
+**Ours:**
+1. **Quantitative supermultiplicativity** α(qr) ≥ α(q)α(r), and the ratio reduction to (1/6, 1/3]. Both are in Lean, with standard axioms only.
+2. **12 good values in (1/4, 1/3):** 7/27, 6/23, 5/19, 4/15, 7/26, 3/11, 5/18, 7/25, 7/24, 5/17, 3/10, 7/23.
+   - Together with 2/7 and 1/3, these are the only good values known there.
+   - The 7 with k ∈ {6, 7} rest on HS's CPLEX runs.
+   - The 32 values below 1/4 are superseded (conditionally).
+3. **Conjecture verified for ≤ 10 weights.** Exact certificates, independently checked.
+4. **Limits of the MMS route.**
+   - Proved: pointwise MMS fails for 3k < n < α₀k, so the colouring criterion can never certify p ∈ (1/α₀, 1/3).
+   - Proved: MMS(3k+2, k) fails for k ≥ 10.
+   - Observation: the class y ≥ 0 is the whole MMS class.
+   - Evidence only: Fan–Chen-type arguments are capped near p ≈ 0.27.
+5. **Obstruction:** no interval is obtainable by perturbation (pivot-dust).
 
-**Paper:** `paper/main.pdf` (amsart, 6 pp).
+**Docs:** `paper/main.pdf` (amsart, 8 pp), `MMS_BRIDGE.md`.
 
 **Not achieved:**
-- any interval of good p;
-- m = 11 (about 40 core-hours projected);
-- removing the CPLEX caveat (would need an exact MMS(n,6/7) re-verification).
+- any good value above 7/23 other than 1/3;
+- exact MMS(n,8) for 26 ≤ n ≤ 31;
+- m = 11.

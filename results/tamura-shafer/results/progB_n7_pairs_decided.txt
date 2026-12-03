@@ -1,0 +1,13 @@
+680959:0 680959:1 J_equal=1 iso=0 nodes=11
+680957:0 680957:1 J_equal=1 iso=0 nodes=3
+680962:0 680962:1 J_equal=1 iso=0 nodes=3
+680964:0 680964:1 J_equal=1 iso=0 nodes=3
+681138:0 681138:1 J_equal=1 iso=0 nodes=7
+680951:0 680951:1 J_equal=1 iso=0 nodes=3
+81037:0 81037:1 J_equal=1 iso=0 nodes=3
+680710:0 680710:1 J_equal=1 iso=0 nodes=3
+680941:0 680941:1 J_equal=1 iso=0 nodes=7
+681136:0 681136:1 J_equal=1 iso=0 nodes=3
+527200:0 527200:1 J_equal=1 iso=0 nodes=4
+680704:0 680704:1 J_equal=1 iso=0 nodes=3
+control: 12 pairs, 0 isomorphic

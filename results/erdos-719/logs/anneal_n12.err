@@ -1,0 +1,11 @@
+it=200000 t=0 m=117 f=117 best=136 exact_calls=1
+it=400000 t=0 m=119 f=119 best=136 exact_calls=1
+it=600000 t=1 m=120 f=117 best=136 exact_calls=1
+it=800000 t=1 m=121 f=115 best=136 exact_calls=1
+it=1000000 t=1 m=119 f=116 best=136 exact_calls=1
+it=1200000 t=1 m=115 f=115 best=136 exact_calls=1
+it=1400000 t=1 m=116 f=116 best=136 exact_calls=1
+it=1600000 t=1 m=121 f=121 best=136 exact_calls=1
+it=1800000 t=2 m=121 f=121 best=136 exact_calls=1
+it=2000000 t=2 m=118 f=118 best=136 exact_calls=1
+it=2200000 t=2 m=121 f=121 best=136 exact_calls=1
