@@ -39,13 +39,9 @@
 \begin{document}
 
 \begin{abstract}
-For a semigroup $S$, the power semigroup $\Pow(S)$ is the set of nonempty subsets of $S$ under the setwise product. The Tamura--Shafer problem asks whether $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for finite semigroups $S$ and $T$. It goes back to the 1960s and is still open; it is known to fail for infinite semigroups. We prove that the answer is yes whenever $|S|\le 8$.
+For a semigroup $S$, the power semigroup $\Pow(S)$ is the set of nonempty subsets of $S$ under the setwise product. The Tamura--Shafer problem asks whether $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for finite semigroups $S$ and $T$. It goes back to the 1960s and is still open. We prove that the answer is yes whenever $|S|\le 8$.
 
-For $|S|\le 7$ the proof is an exhaustive computation, carried out by two independently written programs: the $127$-element power semigroups of all $1{,}627{,}672$ semigroups of order $7$ are pairwise non-isomorphic. A semigroup has a $3$-nilpotent power semigroup if and only if it is $3$-nilpotent, and a similar computation settles the $22{,}507{,}624$ non-$3$-nilpotent semigroups of order $8$ (up to isomorphism).
-
-The $3$-nilpotent semigroups make up $99.4\%$ of the $3{,}684{,}030{,}417$ semigroups of order $8$ (up to isomorphism). For them we prove, at every order, that an isomorphism of power semigroups preserves the colours that avoid the zero. From this we derive a localisation theorem and the \emph{support-twin theorem}: a $3$-nilpotent semigroup in which any two non-annihilators with the same zero pattern have the same row and column is determined by its power semigroup. This covers $94.6\%$ of the $3$-nilpotent semigroups of order $8$. For the remaining ones we prove two per-semigroup certificates. An orderly generator, validated stratum by stratum against the exact formula of Distler and Mitchell, produces the $99{,}210{,}645$ remaining classes (up to isomorphism and anti-isomorphism). Two independently written certifiers check every class and agree exactly on every stratum. The $19$ residual cases are settled by an exact invariant or, in one case, by commutativity.
-
-We also show that singletons are not intrinsic: some $3$-nilpotent semigroups of order $5$ have a power semigroup with an automorphism that maps a singleton to a two-element set.
+For $|S|\le 7$, and for the $22{,}507{,}624$ non-$3$-nilpotent semigroups of order $8$, the proof is an exhaustive comparison of power semigroups. Each comparison was carried out by two separately written programs. The $3$-nilpotent semigroups, $99.4\%$ of all semigroups of order $8$, need new theory. We prove, at every order, that isomorphisms of power semigroups preserve the colours that avoid the zero. From this we derive a localisation theorem and a support-twin theorem: a $3$-nilpotent semigroup in which non-annihilators with the same zero pattern have the same row and column is determined by its power semigroup. This covers $94.6\%$ of the $3$-nilpotent semigroups of order $8$. For the rest we prove two certificates that can be checked semigroup by semigroup. An orderly generator, validated against the exact formula of Distler and Mitchell, produces the remaining $99{,}210{,}645$ classes up to isomorphism and anti-isomorphism. Two separately written certifiers agree on every stratum. The $19$ residual cases are settled by an exact invariant or by commutativity. We also show that singletons are not intrinsic in power semigroups.
 \end{abstract}
 
 \maketitle
@@ -68,13 +64,13 @@ Many classes of finite semigroups are known to be globally determined:
 \end{itemize}
 See also~\cite{Tri24,LT25,LT26grp,LTW26} for the cancellative and infinite settings.
 
-Asymptotically almost all finite semigroups, however, are $3$-nilpotent, i.e.\ satisfy $xyw=z$ for a fixed zero $z$ and all $x,y,w$~\cite{KRS76,Dis10}. Already at order $8$ they are $99.4\%$ of all semigroups up to isomorphism. None of the classes above contains them. Our main result is the following.
+Almost all labelled finite semigroups, however, are $3$-nilpotent~\cite{KRS76}, i.e.\ satisfy $xyw=z$ for a fixed zero $z$ and all $x,y,w$; the same is expected up to isomorphism (see~\cite{Dis10}). Already at order $8$ they are $99.4\%$ of all semigroups up to isomorphism. None of the classes above contains a non-trivial $3$-nilpotent semigroup. Our main result is the following.
 
 \begin{theorem}\label{thm:main8}
 Let $S$ and $T$ be semigroups with $|S|\le 8$. If $\Pow(S)\cong\Pow(T)$, then $S\cong T$.
 \end{theorem}
 
-The proof has several parts. The first is an exhaustive pairwise computation, which we carry out twice with independently written programs (Sections~\ref{sec:reduction}--\ref{sec:results}).
+The proof has several parts. The first is an exhaustive pairwise computation, which we carry out twice with separately written programs (Sections~\ref{sec:reduction}--\ref{sec:results}). All programs in this paper, including the second implementations and the reviews used as checks, were written with AI assistance (see Section~\ref{sec:trust}). Throughout, ``separately written'' and ``independent'' mean separate code written in separate sessions, without shared logic; they do not mean written by different people.
 
 \begin{theorem}\label{thm:main}
 Let $S$ and $T$ be semigroups with $|S|\le 7$. If $\Pow(S)\cong\Pow(T)$, then $S\cong T$.
@@ -91,7 +87,7 @@ Let $S$ and $T$ be semigroups with $|S|=8$, and suppose that $S$ is not $3$-nilp
 For $3$-nilpotent semigroups we prove the following two theorems at every order (Sections~\ref{sec:nil3} and~\ref{sec:local}). Let $S$ be $3$-nilpotent with zero $z$, and let $A_1$ be the set of elements whose row or column in the Cayley table contains an entry different from~$z$.
 
 \begin{theorem}\label{thm:mono-intro}
-Let $S$ be a finite $3$-nilpotent semigroup with zero $z$ in which every row and every column of the Cayley table contains at most one element different from $z$. Then $\Pow(S)\cong\Pow(T)$ implies $S\cong T$, for every semigroup $T$.
+Let $S$ be a finite $3$-nilpotent semigroup with zero $z$ in which every row and every column of the Cayley table contains at most one value different from $z$. Then $\Pow(S)\cong\Pow(T)$ implies $S\cong T$, for every semigroup $T$.
 \end{theorem}
 
 \begin{theorem}[support-twin theorem]\label{thm:twin-intro}
@@ -102,7 +98,7 @@ Theorem~\ref{thm:twin-intro} contains Theorem~\ref{thm:mono-intro}, strictly. At
 
 The natural route to a full proof for $3$-nilpotent semigroups would be to show that isomorphisms of power semigroups map singletons to singletons. Example~\ref{ex:exotic} shows that this is false. For the semigroups not covered by Theorem~\ref{thm:twin-intro} we prove two sufficient conditions that can be checked separately for each $S$: Criterion~C (Theorem~\ref{thm:critC}) and the localised frame certificate (Theorem~\ref{thm:lfc}). Section~\ref{sec:nil8} verifies them for all $3$-nilpotent semigroups of order~$8$, using an orderly generator and two independent certifiers. This completes the proof of Theorem~\ref{thm:main8}. Section~\ref{sec:trust} lists exactly which parts of the proof are computer-assisted.
 
-\emph{Counting conventions.} We say explicitly whether a count is \emph{up to isomorphism} or \emph{up to isomorphism and anti-isomorphism}. The null semigroup ($S^2=\{z\}$) is $3$-nilpotent in our sense. The OEIS sequences A383885 and A383886 exclude it, so our counts of $3$-nilpotent semigroups exceed them by one.
+\emph{Counting conventions.} We say explicitly whether a count is \emph{up to isomorphism} or \emph{up to isomorphism and anti-isomorphism}. The null semigroup ($S^2=\{z\}$) is $3$-nilpotent in our sense. The OEIS sequences A383885 and A383886 count semigroups of nilpotency degree exactly $3$ and so exclude it (e.g.\ A383885$(2)=0$); our counts of $3$-nilpotent semigroups therefore exceed them by one.
 
 \section{Reduction to a finite computation}\label{sec:reduction}
 
@@ -159,7 +155,7 @@ until the number of colour classes stops growing. The invariant $f_1$ is a hash 
 \item \emph{Canonical forms.} The remaining pairs are decided by \texttt{nauty}~2.8.9~\cite{nauty} (sparse mode). A magma $(Q,\cdot)$ with $m$ elements is encoded as a graph with vertex classes $E_x,L_x,R_x,O_x$ ($x\in Q$) and $Q_{x,y}$ ($x,y\in Q$), in five fixed colours. The edges are $E_x L_x$, $E_x R_x$, $E_x O_x$, and $Q_{x,y}L_x$, $Q_{x,y}R_y$, $Q_{x,y}O_{x\cdot y}$. Colour-preserving isomorphisms of these graphs correspond exactly to isomorphisms of the magmas. We compare the canonically labelled graphs.
 \end{enumerate}
 
-\subsection{Program B (independent)}
+\subsection{Program B (separately written)}
 Program B was written separately, shares no code with Program A, and does not use \texttt{nauty}.
 \begin{enumerate}
 \item It rebuilds $\Pow(S)$ directly from the definition, and decides self-duality of each $S$ by brute force over all $n!$ bijections.
@@ -312,7 +308,7 @@ Let $S=\{0,1,2,a,b\}$ with $aa=ab=1$, $ba=bb=2$, and all other products $0$. Wri
 There is also a commutative example of order~$6$: $aa=1$, $ab=ba=3$, $bb=2$, all other products~$0$. It admits an automorphism of $\Pow(S)$ with $\{a\}\mapsto\{a,b\}$ and $\{1\}\mapsto\{1,2,3\}$.
 \end{example}
 
-We call $S$ \emph{exotic} if some automorphism of $\Pow(S)$ maps an atomic colour to a non-singleton. Exact automorphism orbits computed with \texttt{nauty} show that the numbers of exotic $3$-nilpotent semigroups of orders $3,4,5,6,7$ are $0,0,2,11,66$, out of $2,10,119,4{,}672,1{,}199{,}990$ (up to isomorphism, including the null semigroup). At order~$7$, only the $155$ semigroups with a non-atomic frame (see below) need to be examined: an exotic automorphism~$\alpha$ yields the frame $\alpha(\At_S)$. So singletons, $\Sigma_S$ and $\At_S$ cannot in general be characterised intrinsically in $\Pow(S)$, and any proof for all $3$-nilpotent semigroups must be non-canonical. Lemma~\ref{lem:parity} shows that only colours not containing $z$ can play the role of atomic colours, and Theorem~\ref{thm:mono} is exactly the class in which no such colour exists.
+We call $S$ \emph{exotic} if some automorphism of $\Pow(S)$ maps an atomic colour to a non-singleton. Exact automorphism orbits computed with \texttt{nauty} show that the numbers of exotic $3$-nilpotent semigroups of orders $3,4,5,6,7$ are $0,0,2,11,66$, out of $2,10,119,4{,}672,1{,}199{,}990$ (up to isomorphism, including the null semigroup). At order~$7$, only the $155$ semigroups with a non-atomic frame (see below) need to be examined: an exotic automorphism~$\alpha$ yields the frame $\alpha(\At_S)$. So singletons, $\Sigma_S$ and $\At_S$ cannot in general be characterised intrinsically in $\Pow(S)$, and singletons cannot serve as an intrinsic anchor for a proof covering all $3$-nilpotent semigroups. Lemma~\ref{lem:parity} shows that only colours not containing $z$ can play the role of atomic colours, and Theorem~\ref{thm:mono} is exactly the class in which no such colour exists.
 
 \subsection{A per-semigroup certificate}
 
@@ -509,7 +505,7 @@ Let $S$ be a finite $3$-nilpotent semigroup, not null, of order $n$. Suppose tha
 \begin{enumerate}
 \item[(a)] $|F_\Sigma|>|N|$;
 \item[(b)] $S_\Sigma\cong S$;
-\item[(c)] $F_\Sigma$ violates one of the following conditions:
+\item[(c)] $(F_\Sigma,\Sigma)$ violates one of the following conditions:
 \begin{description}
 \item[(A1)] for every $P\in F_\Sigma$ and $X\in Q$, $|N_P(X)|$ and $|N'_P(X)|$ have the form $2^k-1$ ($k\ge0$);
 \item[(A2)] $\lambda_F(X)\le n$ and $\rho_F(X)\le n$ for every $X\in Q$;
@@ -539,8 +535,9 @@ Let $Q$ be a finite magma.
 \item For every semigroup $S$, $\Pow(S)$ is commutative if and only if $S$ is.
 \item Let $I_0(Q)$ be the multiset, over $X\in Q$, of the tuples
 \[
-\bigl(\,[X\in\Ann(Q)],\ \text{size of the twin class of $X$},\ \{\!\{|N_P(X)|\ne0\}\!\}_{P\in Q},\ \{\!\{|N'_P(X)|\ne0\}\!\}_{P\in Q}\bigr).
+\bigl(\,[X\in\Ann(Q)],\ \text{size of the twin class of $X$},\ \nu(X),\ \nu'(X)\bigr),
 \]
+where $\nu(X)$ is the multiset of the non-zero values $|N_P(X)|$, $P\in Q$, and $\nu'(X)$ is defined in the same way from $N'_P(X)$.
 Then $I_0$ is an isomorphism invariant.
 \end{enumerate}
 In particular, if $S_\Sigma$ and $S$ differ in commutativity, or $I_0(\Pow(S_\Sigma))\ne I_0(\Pow(S))$, then (d) holds.
@@ -550,7 +547,7 @@ In particular, if $S_\Sigma$ and $S$ differ in commutativity, or $I_0(\Pow(S_\Si
 \end{proof}
 
 \begin{remark}\label{rem:lfc}
-Theorem~\ref{thm:lfc} is a localised form of Theorem~\ref{thm:frames}. Only the split support classes contribute choices, and only through twin classes passing (S1)--(S3). In the implementations below, each candidate system is first tested against (a), then against (b) by an exact isomorphism search, then against (c). The tests (S1)--(S3) and (A1)--(A3) are necessary conditions, so an implementation that enumerates too many candidates remains sound. It only risks reporting more residuals.
+Theorem~\ref{thm:lfc} is a localised form of Theorem~\ref{thm:frames}. Only the split support classes contribute choices, and only through twin classes passing (S1)--(S3). In the implementations below, each candidate system is first tested against (a), then against (b) by an exact isomorphism search, then against (c). The tests (S1)--(S3) and (A1)--(A3) are necessary conditions, so an implementation that enumerates too many candidates remains sound. It only risks reporting more residuals. The dangerous direction is the opposite one: a bug that wrongly rejects a genuine twin class could make an implementation certify $S$ wrongly, even vacuously. Section~\ref{sec:nil8} describes the guards against this.
 \end{remark}
 
 \emph{Order $\le7$.} Both certifiers described in Section~\ref{sec:nil8} were run on all $3$-nilpotent semigroups of order at most $7$: the \textsf{Smallsemi} tables plus the opposites of the non-self-dual ones, i.e.\ up to isomorphism. They give identical counts:
@@ -591,7 +588,7 @@ So $22{,}866{,}210-22{,}507{,}624=358{,}586$ entries should be self-dual.
 \item The remaining $1{,}063$ pairs were decided by exact joint colour refinement or by \texttt{nauty}. For the latter, the initial ordered partition is the joint stable colouring, which is isomorphism-invariant and comparable between the two members. None of the pairs is isomorphic.
 \end{itemize}
 
-\emph{Program B8.} This program is written independently. It has its own decoder (a literal transcription of the library's indexing, reading through zlib), a different construction of $\Pow(S)$, and different invariants, including $|XQ|$, $|QX|$, $|XQX|$ and regularity counts. Its exact decisions use its own complete backtracking search: joint refinement seeded with exact element profiles, the twin pruning of Lemma~\ref{lem:twin}, and verification of every isomorphism found. It does not use \texttt{nauty}.
+\emph{Program B8.} This program was written separately. It has its own decoder (a literal transcription of the library's indexing, reading through zlib), a different construction of $\Pow(S)$, and different invariants, including $|XQ|$, $|QX|$, $|XQX|$ and regularity counts. Its exact decisions use its own complete backtracking search: joint refinement seeded with exact element profiles, the twin pruning of Lemma~\ref{lem:twin}, and verification of every isomorphism found. It does not use \texttt{nauty}.
 \begin{itemize}
 \item It leaves $99$ pairs beyond the $358{,}586$ self-dual pairs, and finds all $99$ non-isomorphic, with at most $21$ search nodes.
 \item It also re-decided all $1{,}063$ pairs of Program~A8: none is isomorphic.
@@ -628,10 +625,10 @@ The generator \texttt{gen8} is an orderly algorithm, written in C, with its own 
 The generator was validated as follows.
 \begin{enumerate}
 \item \emph{Exact counts.} Distler and Mitchell~\cite{DM12} give exact formulas for the number of $3$-nilpotent semigroups of order $n$, up to isomorphism and up to isomorphism and anti-isomorphism. We implemented them as printed, in exact integer arithmetic, together with an independent direct Burnside count over explicit permutations. The two implementations agree for every order $n\le10$, parameter by parameter, and they reproduce A383885$(n)$, A383886$(n)$ and the self-dual counts for $n=3,\dots,10$. Removing unused values and isolated annihilators gives exact counts for each stratum.
-\item \emph{Order $\le7$, as sets.} For $n=3,\dots,7$ the generator output coincides, stratum by stratum, with the $3$-nilpotent part of the decoded \textsf{Smallsemi} library: equal sets of canonical forms, with no element in only one of them. At $n=7$ this is $609{,}797$ classes. The self-duality flags agree as well.
+\item \emph{Order $\le7$, as sets.} For $n=3,\dots,7$ the generator output coincides, stratum by stratum, with the $3$-nilpotent part of the decoded \textsf{Smallsemi} library: equal sets of canonical forms, with no element in only one of them. At $n=7$ this is $609{,}797$ non-null classes (A383886$(7)$). The self-duality flags agree as well.
 \item \emph{Order $8$, counts.} In every stratum the number of tables output equals the exact formula. This holds up to isomorphism and anti-isomorphism, for the self-dual classes, and hence up to isomorphism (Table~\ref{tab:strata}). The total is $1{,}831{,}687{,}022=\text{A383886}(8)$, and $3{,}661{,}522{,}792=\text{A383885}(8)$ up to isomorphism.
-\item \emph{Order $8$, every record.} A separate brute-force verifier re-checked every one of the $1{,}831{,}687{,}022$ output tables. It checked associativity on all $512$ triples, $S^3=\{z\}$, $S^2$, $\Ann(S)$ and canonicity, the last by explicit enumeration of $\mathrm{Sym}(a)\times\mathrm{Sym}(s-1)\times C_2$. It also recomputed the split predicate with a second implementation, and self-duality. There were no failures. Outside stratum $(5,3,3)$ it also sorted each stream and found no duplicates. In $(5,3,3)$ the absence of duplicates rests on the construction, since each table has a unique generation path, together with the exact count.
-\item \emph{Canonicity test.} The incremental canonicity test was compared with explicit enumeration of the group on $200{,}000$ random tables per stratum, in both modes. Verdicts, automorphism counts and anti-automorphism counts agreed in all $15$ strata tested.
+\item \emph{Order $8$, every record.} A separate brute-force verifier re-checked every one of the $1{,}831{,}687{,}022$ output tables. It checked associativity on all $512$ triples, $S^3=\{z\}$, $S^2$, $\Ann(S)$ and canonicity, the last by explicit enumeration of $\mathrm{Sym}(a)\times\mathrm{Sym}(s-1)\times C_2$. It also recomputed the split predicate with a second implementation, and self-duality. There were no failures. Outside stratum $(5,3,3)$ it also sorted each full stream and found no duplicates. In $(5,3,3)$ the full stream ($1.77\cdot10^9$ codes) was not sorted. There, the absence of duplicates rests on the construction, since each table has a unique generation path. In addition, the $96{,}102{,}560$ split codes of the eight parts of $(5,3,3)$ were loaded together and sorted. All of them are distinct, so the parts are pairwise disjoint and contain no duplicates.
+\item \emph{Canonicity test.} The incremental canonicity test was compared with explicit enumeration of the group on random tables, in both modes: $200{,}000$ tables per stratum ($5{,}000$ for $(a,s)=(6,2)$ and $(7,2)$), in $15$ strata. These are every order-$8$ stratum except $(2,6,4)$, plus $(7,2)$. Verdicts, automorphism counts and anti-automorphism counts always agreed. This test is only a check of the search; canonicity of every output record was verified by brute force in item~(4).
 \end{enumerate}
 Since every output table is canonical, the outputs are pairwise non-isomorphic and not anti-isomorphic. Together with the exact counts, this shows that the output contains exactly one representative of each class.
 
@@ -661,18 +658,24 @@ total & $3{,}661{,}522{,}792$ & $1{,}831{,}687{,}022$ & $99{,}210{,}645$ & $98{,
 
 \subsection{The two certifiers}
 
-The split classes were streamed directly from the generator, without being written to disk, into two independently written certifiers.
+The split classes were streamed directly from the generator, without being written to disk, into two separately written certifiers.
 \begin{itemize}
-\item \texttt{lfc3} was written in round~3 of this project. It implements Theorem~\ref{thm:twin}, Criterion~C and Theorem~\ref{thm:lfc}. An independent referee reviewed it and ran an instrumented copy at orders $5$--$7$. For every split $S$, the true singleton classes were never rejected by the filters, and some enumerated candidate always reconstructed~$S$. The referee also re-implemented Criterion~C from scratch and reproduced the order-$7$ counts above.
-\item \texttt{tscert} is a clean-room re-implementation, written only from the mathematics of Section~\ref{sec:local} (in the form of the project notes and the referee's report), without access to the code of \texttt{lfc3} or of the referee. It checks $3$-nilpotency of every input table itself. It computes the fibre sizes $|N_C(X)|$ by Möbius inversion over subsets of $S^2$, and a reference variant that uses the full $255\times255$ table of $\Pow(S)$ agrees with it record by record on all $n\le7$. For residual candidates it computes $I_0$ of Lemma~\ref{lem:inv}(2), and further rounds of exact colour refinement that were not needed.
+\item \texttt{lfc3} was the first implementation. It implements Theorem~\ref{thm:twin}, Criterion~C and Theorem~\ref{thm:lfc}, but not alternative~(d): residual candidates are only reported. A separate AI-assisted review session examined its code and ran an instrumented copy at orders $5$--$7$. For every split $S$, the true singleton classes were never rejected by the filters, and some enumerated candidate always reconstructed~$S$. The same review re-implemented Criterion~C and reproduced the order-$7$ counts above (\texttt{round3/AUDIT\_R3.md}).
+\item \texttt{tscert} is a second implementation, written in a separate AI-assisted session from the mathematics of Section~\ref{sec:local} (the project notes and the review). It shares no logic with \texttt{lfc3}. The two programs share only the small routine \texttt{ts3\_expand}, which decodes a generator record into a Cayley table. The brute-force verifier of Section~\ref{sec:nil8} uses the same routine. It checks $3$-nilpotency of every input table itself. It computes the fibre sizes $|N_C(X)|$ by Möbius inversion over subsets of $S^2$, and a reference variant that uses the full $255\times255$ table of $\Pow(S)$ agrees with it record by record on all $n\le7$. For residual candidates it computes $I_0$ of Lemma~\ref{lem:inv}(2), and further rounds of exact colour refinement that were not needed.
 \end{itemize}
-At order $\le7$ the two programs give the counts in Section~\ref{sec:local}. In addition, the $3{,}746$ order-$7$ semigroups that are not certified by Theorem~\ref{thm:twin} or Criterion~C form the same set in \texttt{tscert} and in the referee's independent implementation. \texttt{tscert} also passed further tests at order $\le7$: $S$ and $S^\op$ always receive the same verdict; random relabellings do not change any verdict; and in a sanity mode, the true twin classes pass (S1)--(S3), and the genuine candidate system passes (A1)--(A3) and reconstructs~$S$.
+At order $\le7$ the two programs give the counts in Section~\ref{sec:local}. In addition, the $3{,}746$ order-$7$ semigroups that are not certified by Theorem~\ref{thm:twin} or Criterion~C form the same set in \texttt{tscert} and in the review's own implementation. \texttt{tscert} also passed further tests at order $\le7$: $S$ and $S^\op$ always receive the same verdict; random relabellings do not change any verdict; and in a sanity mode, the true twin classes pass (S1)--(S3), and the genuine candidate system passes (A1)--(A3) and reconstructs~$S$.
 
 \subsection{Results}
 
-The run covered all $99{,}210{,}645$ split classes: the stratum $(5,3,3)$ in $8$ parts of the generator's search tree, the stratum $(4,4,4)$, and the small strata. For every stratum and every part, the two certifiers processed the same number of tables and reported identical numbers of classes certified by Criterion~C, certified by Theorem~\ref{thm:lfc}, and residual (Table~\ref{tab:strata}). Both flagged exactly the same $19$ residual classes. We regenerated the streams and matched \texttt{tscert}'s record numbers with the generator codes reported by \texttt{lfc3}. Every residual class has between one and six residual candidates, $33$ in total.
+The run covered all $99{,}210{,}645$ split classes: the stratum $(5,3,3)$ in $8$ parts of the generator's search tree, the stratum $(4,4,4)$, and the small strata. For every stratum and every part, the two certifiers processed the same number of tables and reported identical numbers of classes certified by Criterion~C, certified by Theorem~\ref{thm:lfc}, and residual (Table~\ref{tab:strata}). Both flagged exactly the same $19$ residual classes. We regenerated the streams and matched \texttt{tscert}'s record numbers with the generator codes reported by \texttt{lfc3}. Every residual class has between one and six residual candidates, $33$ in total. Up to isomorphism, the split classes number $2\cdot 99{,}210{,}645-248{,}268=198{,}173{,}022$, where $248{,}268$ split classes are self-dual. These are the classes not covered by Theorem~\ref{thm:twin} (Remark~\ref{rem:twincov}).
 
-\emph{$18$ residual classes.} For every residual candidate of these classes, $I_0(\Pow(S_\Sigma))\ne I_0(\Pow(S))$, so (d) holds by Lemma~\ref{lem:inv}(2). This was found by \texttt{tscert}. We confirmed it with a separate short script, written for this version, that recomputes $\Pow(S)$, $\Pow(S_\Sigma)$ and $I_0$ from scratch for all $32$ candidates. The candidates also pass a stronger intersection form of (A1); that test was a diagnostic and played no role in the certification.
+\emph{Guards against wrong rejection} (Remark~\ref{rem:lfc}). For every LFC-certified class, some enumerated candidate system should reconstruct~$S$, since the genuine $\Sigma$ of $T=S$ is always a candidate. In aggregate this holds in every stratum and part: \texttt{lfc3}'s number of candidates with $S_\Sigma\cong S$ is at least the number of classes that reach the LFC enumeration. Per class it was checked as follows.
+\begin{itemize}
+\item \texttt{tscert} in sanity mode checks, for every split class, that each subset of a twin class passes (S1)--(S3), and that the genuine candidate system passes (A1)--(A3) and reconstructs~$S$. It was run on all $3$-nilpotent semigroups of order $\le7$ and, at order $8$, on all $3{,}059{,}636$ split classes of $(4,4,4)$ and on all $11{,}955{,}285$ split classes of part~$0$ of $(5,3,3)$. There were no failures, and the category counts were identical to those of the certification run.
+\item A separate AI-assisted review of this version wrote its own decoder, certifier and implementation of $I_0$ (\texttt{round3/audit\_v3\_scripts}). It agreed record by record with \texttt{tscert} on every split class of the strata $(2,6,\cdot)$ and $(3,5,\cdot)$, and on samples of $(4,4,3)$, $(4,4,4)$ and $(5,3,3)$, about $26{,}000$ classes in all. It found no LFC-certified class without a reconstructing candidate.
+\end{itemize}
+
+\emph{$18$ residual classes.} For every residual candidate of these classes, $I_0(\Pow(S_\Sigma))\ne I_0(\Pow(S))$, so (d) holds by Lemma~\ref{lem:inv}(2). This was found by \texttt{tscert}. It was confirmed by a separate short script that recomputes $\Pow(S)$, $\Pow(S_\Sigma)$ and $I_0$ from scratch for all $32$ candidates (\texttt{paper/v3\_support/pinv0.py}). The review's own code (\texttt{round3/audit\_v3\_scripts}) reproduced all $33$ verdicts. \texttt{lfc3} does not test alternative~(d), so it gives no evidence here. The candidates also pass a stronger intersection form of (A1); that test was a diagnostic and played no role in the certification.
 
 \emph{The remaining class.} It lies in stratum $(4,4,4)$, and $I_0$ does not separate it from its residual candidate. Here $A_1=\{0,1,2,3\}$, $z=4$, $S^2=\{4,5,6,7\}$, and the non-zero products are
 \[
@@ -696,25 +699,28 @@ Let $|S|\le8$ and $\Pow(S)\cong\Pow(T)$. Then $|T|=|S|$ by Lemma~\ref{lem:basic}
 
 \section{Trust base}\label{sec:trust}
 \begin{itemize}
-\item \emph{Proved in the text.} Lemmas~\ref{lem:basic}, \ref{lem:twin}, \ref{lem:detect}--\ref{lem:parity}, \ref{lem:evenodd}, \ref{lem:S123}, \ref{lem:inv} and~\ref{lem:core}; Proposition~\ref{prop:zfree}; Theorems~\ref{thm:reduction}, \ref{thm:mono}, \ref{thm:frames}, \ref{thm:shadow}, \ref{thm:local}, \ref{thm:twin}, \ref{thm:critC} and~\ref{thm:lfc}; and Example~\ref{ex:exotic}. These hold at every order. Their computer checks are corroboration only. An independent referee checked every proof of Section~\ref{sec:local} line by line. The referee also tested Proposition~\ref{prop:zfree} and Theorems~\ref{thm:shadow} and~\ref{thm:local} against exact automorphism groups of $\Pow(S)$: all $3$-nilpotent $S$ of order $\le6$, and all $3{,}746$ order-$7$ semigroups not covered by Criterion~C. There were no failures.
+\item \emph{Proved in the text.} Lemmas~\ref{lem:basic}, \ref{lem:twin}, \ref{lem:detect}--\ref{lem:parity}, \ref{lem:evenodd}, \ref{lem:S123}, \ref{lem:inv} and~\ref{lem:core}; Proposition~\ref{prop:zfree}; Theorems~\ref{thm:reduction}, \ref{thm:mono}, \ref{thm:frames}, \ref{thm:shadow}, \ref{thm:local}, \ref{thm:twin}, \ref{thm:critC} and~\ref{thm:lfc}; and Example~\ref{ex:exotic}. These hold at every order. Their computer checks are corroboration only. The proofs of Section~\ref{sec:local} were checked line by line in a separate AI-assisted review (\texttt{round3/AUDIT\_R3.md}), and all proofs of this version in a second one (\texttt{paper/AUDIT\_V3.md}). These reviews are not independent human refereeing. The first review also tested Proposition~\ref{prop:zfree} and Theorems~\ref{thm:shadow} and~\ref{thm:local} against exact automorphism groups of $\Pow(S)$. It covered all $3$-nilpotent $S$ of order $\le6$ and all $3{,}746$ order-$7$ semigroups not covered by Criterion~C, and found no failures.
 \item \emph{Computer-assisted.} The following steps are computer-assisted:
   \begin{itemize}
   \item Theorem~\ref{thm:main}, by the pairwise comparison of Sections~\ref{sec:computation}--\ref{sec:results};
   \item Theorem~\ref{thm:order8}, by the computation of Section~\ref{sec:order8};
   \item the $3$-nilpotent case of order $8$, by the generator (Section~\ref{sec:nil8}) and the verification of the hypotheses of Theorems~\ref{thm:critC} and~\ref{thm:lfc} for each split class.
   \end{itemize}
-  The pairwise comparisons and the per-class certification were each carried out by two independently written programs. The one exception is the separation of the $18$ residual classes by $I_0$: it was done by \texttt{tscert} and rechecked by a short independent script. The remaining residual class is settled by hand (commutativity). The order-$8$ generation was done by a single program. Its output was checked by an independent brute-force verifier, record by record, and against the exact counts.
-\item \emph{Completeness of the input.} For orders $\le7$ and for the non-$3$-nilpotent semigroups of order $8$ we rely on the \textsf{Smallsemi} data~\cite{smallsemi,Dis10}. We checked irredundancy and agreement with OEIS counts, but we did not re-derive completeness. For the $3$-nilpotent semigroups of order $8$, completeness rests on the generator. It was validated against the exact Distler--Mitchell formulas, stratum by stratum, with two implementations of the formulas, and against \textsf{Smallsemi} as sets at orders $\le7$.
+  The pairwise comparisons and the per-class certification (Criterion~C and alternatives (a)--(c) of the LFC) were each carried out by two separately written programs, which agree exactly. Alternative~(d) for the residual candidates is tested only by \texttt{tscert}, not by \texttt{lfc3}. For the $18$ classes settled by $I_0$ it was rechecked by the short script \texttt{pinv0.py} and by the code of the second review. The remaining residual class is settled by hand (commutativity). The order-$8$ generation was done by a single program. Its output was checked by a separately written brute-force verifier, record by record, and against the exact counts.
+
+All of this code, the reviews included, was written with AI assistance in separate sessions of the same project (see the Acknowledgements). ``Separately written'' means separate code without shared logic. The certifiers and the brute-force verifier do share one small routine, \texttt{ts3\_expand}, which decodes generator records; the second review's own decoder reproduced the same tables and verdicts. In stratum $(5,3,3)$, freedom from duplicates was checked by sorting only for the split codes (Section~\ref{sec:nil8}); for the full stratum it rests on the construction.
+\item \emph{Completeness of the input.} For orders $\le7$ and for the non-$3$-nilpotent semigroups of order $8$ we rely on the \textsf{Smallsemi} data~\cite{smallsemi,Dis10}. We checked irredundancy (no two entries isomorphic or anti-isomorphic) and agreement with the published totals A001423 and A027851. Together these imply completeness relative to those totals, which we did not re-derive. For the $3$-nilpotent semigroups of order $8$, completeness rests on the generator. It was validated against the exact Distler--Mitchell formulas, stratum by stratum, with two implementations of the formulas, and against \textsf{Smallsemi} as sets at orders $\le7$.
 \item \emph{Software.} The C compiler, and \texttt{nauty} for Programs~A and~A8 and for the corroborating check of the commutative residual. The generator and both certifiers do not use \texttt{nauty}.
 \end{itemize}
 
 \section*{Data and code availability}
 \sloppy The C sources, the decoder for the \textsf{Smallsemi} data files, logs and result files are in the folder \texttt{results/tamura-shafer} of the repository
-\begin{center}\url{https://github.com/BhavJain07/open-problems-results} (a snapshot is archived at \url{https://doi.org/10.5281/zenodo.24763264}).\end{center}
-The order-$\le 7$ computation takes about four CPU-hours on a laptop, and the non-$3$-nilpotent order-$8$ computation about seven. The sources for Sections~\ref{sec:nil3} and~\ref{sec:order8} are in the subfolders \texttt{nil3} and \texttt{ord8}. Those for Sections~\ref{sec:local} and~\ref{sec:nil8} are in \texttt{round3}: the generator in \texttt{gen8}, \texttt{tscert} in \texttt{lfc\_indep}, \texttt{lfc3} in \texttt{src}, the run scripts and logs in \texttt{run8}, and the commutative residual in \texttt{open8}.
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results}\end{center}
+An earlier snapshot of the repository, from before the order-$8$ $3$-nilpotent computation, is archived at \url{https://doi.org/10.5281/zenodo.24763264}.
+The order-$\le 7$ computation takes about four CPU-hours on a laptop, and the non-$3$-nilpotent order-$8$ computation about seven. The sources for Sections~\ref{sec:nil3} and~\ref{sec:order8} are in the subfolders \texttt{nil3} and \texttt{ord8}. Those for Sections~\ref{sec:local} and~\ref{sec:nil8} are in \texttt{round3}: the generator in \texttt{gen8}, \texttt{tscert} in \texttt{lfc\_indep}, \texttt{lfc3} in \texttt{src}, the run scripts and logs in \texttt{run8}, the commutative residual in \texttt{open8}, and the review's reproduction scripts in \texttt{audit\_v3\_scripts}. The residual recheck is in \texttt{paper/v3\_support}.
 
 \section*{Acknowledgements}
-The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author. All claims were re-verified by separately written code; the only exception, the invariant $I_0$ on the $18$ residual classes, is noted in Section~\ref{sec:trust}. We thank Andreas Distler and James D.~Mitchell for the \textsf{Smallsemi} library and the enumeration formulas, and Brendan McKay and Adolfo Piperno for \texttt{nauty}.
+The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author. The second implementations, the recheck scripts and the reviews cited in Section~\ref{sec:trust} were also produced with AI assistance, in separate sessions of the same project. They are separate code, not separate people. Section~\ref{sec:trust} states exactly which steps were checked by two programs. The proofs are given in full in the text. We thank Andreas Distler and James D.~Mitchell for the \textsf{Smallsemi} library and the enumeration formulas, and Brendan McKay and Adolfo Piperno for \texttt{nauty}.
 
 \section*{Changes from version 2}
 \begin{itemize}
@@ -731,6 +737,12 @@ The computations, proofs and this manuscript were produced with substantial assi
 \item The counting conventions are made explicit. Counts of $3$-nilpotent semigroups include the null semigroup, and the OEIS sequences A383885 and A383886 exclude it. Remark~\ref{rem:counts8} reconciles the order-$8$ totals.
 \item The abstract of version~2 said the $22{,}507{,}624$ non-$3$-nilpotent semigroups of order $8$ (up to isomorphism) were ``stored explicitly''. In fact \textsf{Smallsemi} stores $11{,}433{,}105$ of them, one per class up to isomorphism and anti-isomorphism, and the others are their opposites.
 \item Theorems~\ref{thm:main}, \ref{thm:order8}, \ref{thm:mono} and~\ref{thm:frames}, Example~\ref{ex:exotic} and the order-$\le7$ computations are unchanged.
+\item After a review of the first draft of this version (\texttt{paper/AUDIT\_V3.md}), the following changes were made:
+  \begin{itemize}
+  \item the role of AI assistance in the second implementations and the reviews is stated plainly (Section~\ref{sec:trust}, Acknowledgements);
+  \item the guards against wrong rejection and the duplicate check of the $(5,3,3)$ split codes were added (Section~\ref{sec:nil8});
+  \item several statements were made more precise.
+  \end{itemize}
 \end{itemize}
 
 \bibliographystyle{amsplain}

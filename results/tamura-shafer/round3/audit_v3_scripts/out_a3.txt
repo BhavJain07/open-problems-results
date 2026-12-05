@@ -1,0 +1,15 @@
+RES rec=0 code=55312 cands=1 how=['I0']
+RES rec=28 code=177472 cands=1 how=['I0']
+RES rec=334 code=182529 cands=2 how=['I0', 'I0']
+RES rec=335 code=183553 cands=1 how=['I0']
+RES rec=436 code=193877 cands=1 how=['I0']
+a=3 s=4 records=807 {'RESIDUAL': 5, 'LFC': 272, 'CRITC': 530} resid_cands=6 unsettled=0 LFC_without_iso_candidate=0
+RES rec=19 code=763375 cands=2 how=['I0', 'I0']
+RES rec=324 code=763435 cands=1 how=['I0']
+RES rec=327 code=763460 cands=2 how=['I0', 'I0']
+RES rec=522 code=763376 cands=2 how=['I0', 'I0']
+RES rec=753 code=763436 cands=1 how=['I0']
+RES rec=754 code=763461 cands=6 how=['I0', 'I0', 'I0', 'I0', 'I0', 'I0']
+RES rec=1207 code=1539031 cands=1 how=['I0']
+RES rec=1214 code=1554656 cands=1 how=['I0']
+a=3 s=5 records=1422 {'LFC': 546, 'CRITC': 868, 'RESIDUAL': 8} resid_cands=16 unsettled=0 LFC_without_iso_candidate=0

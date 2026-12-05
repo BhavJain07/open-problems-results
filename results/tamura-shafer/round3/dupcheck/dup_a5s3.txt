@@ -1,0 +1,11 @@
+/tmp/ts_dup/p0.bin: 11955285 codes
+/tmp/ts_dup/p1.bin: 12135562 codes
+/tmp/ts_dup/p2.bin: 12109779 codes
+/tmp/ts_dup/p3.bin: 11994568 codes
+/tmp/ts_dup/p4.bin: 12068846 codes
+/tmp/ts_dup/p5.bin: 12069451 codes
+/tmp/ts_dup/p6.bin: 11881108 codes
+/tmp/ts_dup/p7.bin: 11887961 codes
+total=96102560 distinct=96102560 duplicates=0
+exit=0
+ALL DONE

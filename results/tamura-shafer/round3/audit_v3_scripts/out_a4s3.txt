@@ -1,0 +1,1 @@
+a=4 s=3 records=9214 {'LFC': 353, 'CRITC': 8861} resid_cands=0 unsettled=0 LFC_without_iso_candidate=0

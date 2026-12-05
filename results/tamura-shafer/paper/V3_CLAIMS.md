@@ -1,6 +1,6 @@
 # V3_CLAIMS: numbered statements and numerical claims in paper/main.tex (version 3)
 
-All paths are relative to `open-problems/tamura-shafer/`. Numbering follows the compiled `paper/main.pdf` (16 pages). "v2" means the claim is unchanged from version 2 (`paper/main_v2.tex`), which was audited in `audit/AUDIT.md` (orders ≤ 7) and `audit/AUDIT2.md` (order 8 non-3-nil, §5). "AUDIT_R3" refers to `round3/AUDIT_R3.md`.
+All paths are relative to `open-problems/tamura-shafer/`. Numbering follows the compiled `paper/main.pdf` (17 pages, after the AUDIT_V3 fixes; see the last section). The journal copy (`publish/journals/tamura-shafer/main.tex`) has the same numbering, except for the extra subsection 3.4 (Use of AI tools). "v2" means the claim is unchanged from version 2 (`paper/main_v2.tex`), which was audited in `audit/AUDIT.md` (orders ≤ 7) and `audit/AUDIT2.md` (order 8 non-3-nil, §5). "AUDIT_R3" refers to `round3/AUDIT_R3.md`.
 
 Conventions: "iso" = up to isomorphism; "iso+anti" = up to isomorphism and anti-isomorphism. Counts of 3-nilpotent semigroups in the paper include the null semigroup. OEIS A383885/A383886 exclude it.
 
@@ -8,7 +8,7 @@ Conventions: "iso" = up to isomorphism; "iso+anti" = up to isomorphism and anti-
 
 | # | Statement | Proof / support |
 |---|---|---|
-| Thm 1.1 | Every S with \|S\| ≤ 8 is globally determined | §8.5 (proof assembling Thms 1.2, 1.3, 5.6, 6.5, 6.8, 6.10, Lemmas 2.1(4), 6.11, 8.1 and the computation of §8) |
+| Thm 1.1 | Every S with \|S\| ≤ 8 is globally determined | §8.6 (proof assembling Thms 1.2, 1.3, 5.6, 6.5, 6.8, 6.10, Lemmas 2.1(4), 6.11, 8.1 and the computation of §8) |
 | Thm 1.2 | \|S\| ≤ 7 | v2; §§2–4; `results/summary_n7.txt`, `logs/`, `audit/AUDIT.md` |
 | Thm 1.3 | order 8, non-3-nilpotent | v2; §7; `ord8/logs/`, `audit/AUDIT2.md` |
 | Thm 1.4 | row/column-monochromatic 3-nil S | v2; proved as Thm 5.6 |
@@ -54,10 +54,10 @@ Conventions: "iso" = up to isomorphism; "iso+anti" = up to isomorphism and anti-
 - Thm 5.6 class: 106 / 3,068 / 292,523 at orders 5/6/7: `round3/lfc_indep/logs/lib_n{5,6,7}.sum` ("Thm6(mono)"); AUDIT_R3 §2.
 
 ### Order-7 (and 5, 6) certificate table in §6 (iso, incl. null)
-- n = 5: 119 / 114 / 2 / 3 / 0; n = 6: 4,672 / 4,422 / 184 / 66 / 0; n = 7: 1,199,990 / 1,108,392 / 87,852 / 3,744 / 2: `round3/lfc_indep/logs/lib_n{5,6,7}.sum` (tscert); NOTES §4 (lfc3); AUDIT_R3 §2 (independent Criterion C: 1,196,244 = 1,108,392 + 87,852).
+- n = 5: 119 / 114 / 2 / 3 / 0; n = 6: 4,672 / 4,422 / 184 / 66 / 0; n = 7: 1,199,990 / 1,108,392 / 87,852 / 3,744 / 2: `round3/lfc_indep/logs/lib_n{5,6,7}.sum` (tscert); NOTES §4 (lfc3); AUDIT_R3 §2 (the review's own Criterion C: 1,196,244 = 1,108,392 + 87,852).
 - 92.4 % = 1,108,392 / 1,199,990: arithmetic.
 - The two order-7 residuals are {S, S^op}, library k = 203398, each with one residual candidate separated by I_0: `round3/lfc_indep/README.md` "Cross-checks"; same as the v2 fake frames (NOTES §4).
-- 3,746 non-CritC order-7 S form the same set in tscert and in the referee's list: `round3/lfc_indep/README.md`; `round3/audit_r3/logs/notC_n7.txt`.
+- 3,746 non-CritC order-7 S form the same set in tscert and in the AUDIT_R3 review's list: `round3/lfc_indep/README.md`; `round3/audit_r3/logs/notC_n7.txt`.
 - S vs S^op same verdict (590,192 pairs), relabelling (113,773 tables), sanity mode 0 failures: `round3/lfc_indep/README.md`, `round3/lfc_indep/logs/relabel_n7.sum`, `lib_n*.sum` ("SANITY failures=0").
 - lfc3 instrumented copy: true classes never rejected, identity candidate always found (n = 5..7): `round3/audit_r3/logs/lfc3_harness.txt`.
 
@@ -97,5 +97,32 @@ Conventions: "iso" = up to isomorphism; "iso+anti" = up to isomorphism and anti-
 - lfc3 ≈ 2 h 40 min wall per (5,3,3) part and 48 min for (4,4,4): "done" timestamps in `run_all8.log`, matched against job start times (start 02:06 for the first four jobs, later jobs start when an earlier one finishes). The CPU time of lfc3 was not logged. "≈ 17 CPU-hours" is the sample-based estimate in `round3/gen8/README.md` §7–8 (0.62–0.68 ms/class).
 
 ### Trust base (§9)
-- The referee's checks of §6 proofs and the automorphism tests (all 3-nil S of order ≤ 6; all 3,746 order-7 S not covered by Criterion C): AUDIT_R3 §§1–2; `round3/audit_r3/logs/aut_n6.txt`, `aut_n7_notC.txt`.
-- "tscert written without access to lfc3/referee code": statement in `round3/lfc_indep/README.md` (first paragraph). Not independently verifiable.
+- The AI-assisted review's checks of §6 proofs (AUDIT_R3; the paper no longer calls it an independent referee) and the automorphism tests (all 3-nil S of order ≤ 6; all 3,746 order-7 S not covered by Criterion C): AUDIT_R3 §§1–2; `round3/audit_r3/logs/aut_n6.txt`, `aut_n7_notC.txt`.
+- tscert "shares no logic with lfc3 except ts3_expand": `round3/lfc_indep/README.md` (first paragraph) and code inspection in AUDIT_V3 Part D / m7. The paper no longer claims "clean-room" or "without access".
+
+## Changes and additions after AUDIT_V3 (`paper/AUDIT_V3.md`)
+
+- **M1 (independence wording).** §1 now defines "separately written" / "independent" as separate code from separate AI-assisted sessions, not different people. §8.3, §9 and the Acknowledgements say this explicitly. "Clean-room" and "independent referee" are removed. Support: `round3/AUDIT_R3.md`, `round3/lfc_indep/README.md`, `paper/AUDIT_V3.md` (all AI-assisted sessions of the same project).
+- **m7 (shared decoder).** The only shared code between lfc3, tscert and the brute verifier is `ts3_expand` (`round3/gen8/src/gen8fmt.h`); the stream pipelines are in `round3/run8/check_stratum.sh` and `round3/gen8/src/lfc3_stream.c`. The second review's own decoder (`round3/audit_v3_scripts/mycert.py`) reproduced the same tables and verdicts (AUDIT_V3, "Independent reproduction").
+- **m1 (who tests (d)).** lfc3 never tests (d): `round3/src/lfc3.c` reports residuals only (AUDIT_V3 Part D). (d) for the 18 I_0 classes rests on tscert + `paper/v3_support/pinv0.py` + `round3/audit_v3_scripts/mycert.py` (all 33 verdicts reproduced; AUDIT_V3); the 19th class rests on Lemma 6.11(1).
+- **m2.** 198,173,022 split classes (iso) = 2·99,210,645 − 248,268 (now stated in §8.4). The per-stratum split self-dual counts 3+45+2,285+223,278+2+120+22,364+1+170 = 248,268 are in `round3/run8/logs/run_all8.log` / `round3/gen8/logs/ord8_*.txt` (AUDIT_V3 Part C).
+- **m3.** 609,797 non-null classes = A383886(7) (`round3/gen8/logs/lib_check.txt`; OEIS).
+- **m4 (duplicates).** The full (5,3,3) stream was not sorted. The split codes of all 8 parts (96,102,560) were sorted together: `round3/dupcheck/dup_a5s3.txt` (script `round3/dupcheck/run.sh`, `dupcheck.c`). Result: per-part counts 11,955,285 / 12,135,562 / 12,109,779 / 11,994,568 / 12,068,846 / 12,069,451 / 11,881,108 / 11,887,961, giving total=96102560 distinct=96102560 duplicates=0 and exit=0. Stated in §8.2 item 4.
+- **m5 (guards against wrong rejection).**
+  - Aggregate: in every `round3/run8/logs/lfc3_*.txt`, candidates − invalid − axiom-fail − residual-candidates (= candidates with S_Σ ≅ S) ≥ LFC-enum + residual. E.g. (4,4,4) 125,295 ≥ 115,731 and (5,3,3) p0 31,905 ≥ 30,389. Rechecked for v3 on all 16 logs.
+  - tscert sanity mode at order 8 (stated in §8.4), with 0 failures and categories identical to the run:
+    - `round3/dupcheck/sanity_a4s4.txt`: records=3059636, CritC=2943905, LFC=115727, RESIDUAL=4, SANITY failures=0;
+    - `round3/dupcheck/sanity_a5s3_p0.txt`: records=11955285, CritC=11924896, LFC=30389, RESIDUAL=0, SANITY failures=0.
+  - At order ≤ 7: `round3/lfc_indep/logs/lib_n*.sum` (SANITY failures=0).
+  - Second review: per-record agreement on every split class of (2,6,·) and (3,5,·) (2,380 classes), plus samples of (4,4,3) (9,214), (4,4,4) (10,199) and (5,3,3) (4,084), about 26,000 in all, with no vacuous certificate: AUDIT_V3 "Independent reproduction"; `round3/audit_v3_scripts/` (`out_a3*.txt`, `out_a4s3.txt`, `tscert_sub_a4s4.*`, `tscert_samp_a5s3.*`, `cmp*.py`).
+- **m6.** dfstest: 200,000 tables per stratum, 5,000 for (6,2) and (7,2), in 15 strata; every order-8 stratum except (2,6,4), plus (7,2): `round3/gen8/logs/dfstest.txt`.
+- **m8.** A383885(2) = 0 (oeis.org).
+- **m9.** Completeness of Smallsemi input relative to the published totals A001423 and A027851: irredundancy (v2 runs) plus count agreement.
+- **m10, m11, T1–T3.** Wording only. (c) now reads "(F_Σ, Σ) violates"; "singletons cannot serve as an intrinsic anchor"; Thm 1.4 says "value"; "a non-trivial 3-nilpotent semigroup"; I_0 is written with ν(X), ν'(X).
+- **m12.** KRS76 is now cited for labelled semigroups only.
+- **m13.** "Round 3" is removed from the text; folder names remain in Data availability.
+- **m14.** On 2026-12-05 (curl):
+  - https://github.com/BhavJain07/open-problems-results returns 200, and the subfolders `results/tamura-shafer/round3/{gen8,lfc_indep,src,run8,open8}` and `results/tamura-shafer/paper/v3_support` return 200;
+  - `round3/audit_v3_scripts`, `round3/dupcheck` and `paper/AUDIT_V3.md` returned 404 (not yet pushed);
+  - doi:10.5281/zenodo.24787883 resolves to record 24801639 (paper, v2), and doi:10.5281/zenodo.24763264 resolves to record 24801640 (repository snapshot v1.4, dated 2026-12-03, which predates round 3; the paper now calls it an "earlier snapshot").
+- Abstract shortened to 228 words (journal limit 150–250).
