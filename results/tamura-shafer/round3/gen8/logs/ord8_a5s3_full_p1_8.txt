@@ -1,0 +1,12 @@
+verify n=8 a=5 s=3 iso+anti filter=all part=1/8: records=221099248 checked=221099248 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=n/a | selfdual=192468 split=12135562 split_selfdual=28120 => iso=442006028 iso-split=24243004  OK
+gen8 a=5 s=3 n=8 mode=iso+anti part=1/8 lev=4 rate=1 seed=0
+  parents seen=458865 used=57358
+  level 1: candidates=2 canonical=2
+  level 2: candidates=41 canonical=20
+  level 3: candidates=4739 canonical=990
+  level 4: candidates=2164037 canonical=458865
+  level 5: candidates=1128977514 canonical=221175964
+  classes=221099248 selfdual=192468 split=12135562 split_selfdual=28120  => iso-classes=442006028 iso-split=24243004
+  rejected leaves: nonsurjective=16266 isolated=60450   written=221099248
+  |Aut| buckets [1,2-3,4-7,...]: 220403240 691708 4211 78 10 0 1 0
+  cpu=215.19s

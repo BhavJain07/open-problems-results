@@ -1,0 +1,3 @@
+SUMMARY records=2000 3nil=2000 Thm6(mono)=0 Cor5=0 CritC=0 LFC=2000 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+CUMULATIVE Cor5=0 Cor5+CritC=0 +LFC=2000
+TIME total=0.29s (7005 tables/s) split-S=2000 in 0.28s (140.4 us each)

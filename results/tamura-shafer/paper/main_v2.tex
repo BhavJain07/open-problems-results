@@ -1,0 +1,383 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\providecommand{\doi}{}\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Pp}{\mathcal{P}^{+}}
+\newcommand{\At}{\mathcal{A}}
+\newcommand{\Ann}{\mathrm{Ann}}
+
+\title[Tamura--Shafer for small and for $3$-nilpotent semigroups]{The Tamura--Shafer problem for small semigroups: order at most seven, non-\texorpdfstring{$3$}{3}-nilpotent semigroups of order eight, and a class of \texorpdfstring{$3$}{3}-nilpotent semigroups}
+\author{Bhav Jain}
+\date{December 3, 2026 (version 2)}
+\subjclass[2020]{Primary 20M10; Secondary 20M14, 68V05}
+\keywords{power semigroup, global semigroup, globally determined, Tamura--Shafer problem, small semigroups, computer-assisted proof, graph isomorphism}
+
+\begin{document}
+
+\begin{abstract}
+For a semigroup $S$, the power semigroup $\Pow(S)$ is the set of nonempty subsets of $S$ under the setwise product. The Tamura--Shafer problem asks whether $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for finite semigroups $S$ and $T$. It goes back to the 1960s and is still open; it is known to fail for infinite semigroups.
+
+We show by an exhaustive computation that the answer is yes whenever $|S|\le 7$: the $127$-element power semigroups of all $1{,}627{,}672$ semigroups of order $7$ are pairwise non-isomorphic. Two independently written programs carry out the computation, one based on \texttt{nauty} canonical forms and one on an exact backtracking search.
+
+We then extend the result in three directions.
+(1) A semigroup $T$ has a $3$-nilpotent power semigroup if and only if $T$ is $3$-nilpotent. Using this, we settle order $8$ for every non-$3$-nilpotent $S$. These are $22{,}507{,}624$ semigroups up to isomorphism, stored explicitly in the \textsf{Smallsemi} library, and again two independent programs agree.
+(2) We prove that every $3$-nilpotent semigroup in which each row and each column of the Cayley table has at most one non-zero entry is determined by its power semigroup, at every order. The proof uses a reduction theorem and a parity lemma.
+(3) We show that singletons are not intrinsic. There are $3$-nilpotent semigroups of order $5$ whose power semigroup has an automorphism mapping a singleton to a two-element set. Such semigroups number $0,0,2,11,66$ at orders $3$ to $7$. So any proof for $3$-nilpotent semigroups must be non-canonical.
+We also give a per-semigroup certificate that re-proves the $3$-nilpotent part of the order-$7$ result without \texttt{nauty} and without pairwise comparison. At order $8$ the problem remains open only for the $3$-nilpotent semigroups outside the class in~(2).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $S$ be a semigroup. Its \emph{power semigroup} (or \emph{global semigroup}) $\Pow(S)$ is the set of all nonempty subsets of $S$ with the product $XY=\{xy: x\in X,\ y\in Y\}$. An isomorphism $S\to T$ induces an isomorphism $\Pow(S)\to\Pow(T)$. A class $\mathcal C$ of semigroups is \emph{globally determined} if $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for all $S,T\in\mathcal C$.
+
+Tamura and Shafer~\cite{TS67} asked whether the class of all semigroups is globally determined.  Mogiljanskaja~\cite{Mog73} showed that it is not. For finite semigroups the question remains open; it is Problem~5.1 of the Lyapin notebook~\cite{Lyapin}. Tamura announced a positive answer for finite semigroups~\cite{Tam87}, but no proof appeared. The question is recorded as open in~\cite{HN09} and in the recent papers~\cite{Tri24,LT26inv,DL26}.
+
+Many classes of finite semigroups are known to be globally determined:
+\begin{itemize}
+\item groups (Shafer~\cite{Sha67});
+\item semilattices (Kobayashi~\cite{Kob84}; Gould, Iskra and Tsinakis~\cite{GIT84});
+\item completely $0$-simple semigroups (Tamura~\cite{Tam86});
+\item Clifford semigroups (Gan and Zhao~\cite{GZ14});
+\item completely regular semigroups (Yu and Zhao~\cite{YZ25});
+\item inverse semigroups (Liu and Tringali~\cite{LT26inv});
+\item monoids, even against arbitrary semigroups (Damele and Loi~\cite{DL26}).
+\end{itemize}
+See also~\cite{Tri24,LT25,LT26grp,LTW26} for the cancellative and infinite settings.
+
+Asymptotically almost all finite semigroups, however, are $3$-nilpotent, i.e.\ satisfy $xyz=z'$ for a fixed zero $z'$ and all $x,y,z$~\cite{KRS76,Dis10}. None of the classes above contains them. We prove the following.
+
+\begin{theorem}\label{thm:main}
+Let $S$ and $T$ be semigroups with $|S|\le 7$. If $\Pow(S)\cong\Pow(T)$, then $S\cong T$.
+\end{theorem}
+
+The proof reduces the theorem to a finite computation (Section~\ref{sec:reduction}), which we carry out twice with independently written programs (Section~\ref{sec:computation}). As far as we know, no exhaustive computation of this kind has been reported before. Damele and Loi~\cite[Remark~9.4]{DL26} computed a related kernel for monoids of order at most~$5$.
+
+In Sections~\ref{sec:nil3} and~\ref{sec:order8} we go further. A semigroup $T$ has a $3$-nilpotent power semigroup if and only if $T$ is $3$-nilpotent (Lemma~\ref{lem:detect}), so the non-$3$-nilpotent semigroups of a given order form a self-contained case. We settle it at order~$8$.
+
+\begin{theorem}\label{thm:order8}
+Let $S$ and $T$ be semigroups with $|S|=8$, and suppose that $S$ is not $3$-nilpotent. If $\Pow(S)\cong\Pow(T)$, then $S\cong T$.
+\end{theorem}
+
+For $3$-nilpotent semigroups we prove the following, at every order.
+
+\begin{theorem}\label{thm:mono-intro}
+Let $S$ be a finite $3$-nilpotent semigroup with zero $z$ in which every row and every column of the Cayley table contains at most one element different from $z$. Then $\Pow(S)\cong\Pow(T)$ implies $S\cong T$, for every semigroup $T$.
+\end{theorem}
+
+This class contains every $3$-nilpotent $S$ with $|S^2|\le 2$, and $106$, $3{,}068$ and $292{,}523$ of the $3$-nilpotent semigroups of orders $5$, $6$ and $7$. Its share decreases with the order.
+
+The natural route to a full proof for $3$-nilpotent semigroups is to show that isomorphisms of power semigroups map singletons to singletons. Example~\ref{ex:exotic} shows that this is false. Theorem~\ref{thm:frames} replaces it by a finite certificate that is checked separately for each~$S$. Together, Theorems~\ref{thm:order8} and~\ref{thm:mono-intro} leave order~$8$ open only for $3$-nilpotent semigroups that are not row/column-monochromatic in the above sense.
+
+\section{Reduction to a finite computation}\label{sec:reduction}
+
+\begin{lemma}\label{lem:basic}
+Let $S$ and $T$ be finite semigroups.
+\begin{enumerate}
+\item $|\Pow(S)|=2^{|S|}-1$. Hence $\Pow(S)\cong\Pow(T)$ implies $|S|=|T|$.
+\item $\Pow(S^{\op})=\Pow(S)^{\op}$ as semigroups on the same underlying set.
+\item If $S\cong T$ then $\Pow(S)\cong\Pow(T)$; if $S$ is anti-isomorphic to $T$ then $\Pow(S)$ is anti-isomorphic to $\Pow(T)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) is clear. For (2), the product of $X$ and $Y$ in $\Pow(S^\op)$ is $\{y x: x\in X, y\in Y\}=YX$. For (3), a map $\varphi$ induces $X\mapsto\varphi(X)$.
+\end{proof}
+
+Fix $n$, and let $L_n$ be a set of representatives of the semigroups of order~$n$ up to isomorphism and anti-isomorphism. Call $S$ \emph{self-dual} if $S\cong S^\op$. Then
+\[
+R_n \;=\; L_n\ \cup\ \{S^{\op}: S\in L_n \text{ not self-dual}\}
+\]
+is a set of representatives up to isomorphism. By Lemma~\ref{lem:basic}(1), Theorem~\ref{thm:main} for order~$n$ is equivalent to the following statement:
+\begin{equation}\label{eq:claim}
+\text{the semigroups $\Pow(R)$, $R\in R_n$, are pairwise non-isomorphic.}
+\end{equation}
+By Lemma~\ref{lem:basic}(2), the claim covers both the case $\Pow(S)\cong\Pow(T)$ and the case where $\Pow(S)$ is anti-isomorphic to $\Pow(T)$ for $S,T\in L_n$. We take $L_n$ from the \textsf{Smallsemi} library of Distler and Mitchell~\cite{smallsemi,Dis10}, which is complete for $n\le 8$. The data files store each multiplication table explicitly for $n\le 7$, and we decode them directly, without GAP. As a consistency check, both of our programs recompute self-duality and recover the known numbers $|R_n|$ of semigroups up to isomorphism (OEIS A027851):
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$|L_n|$ & 4 & 18 & 126 & 1{,}160 & 15{,}973 & 836{,}021\\
+self-dual & 3 & 12 & 64 & 405 & 3{,}312 & 44{,}370\\
+$|R_n|$ & 5 & 24 & 188 & 1{,}915 & 28{,}634 & 1{,}627{,}672\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Invariants.} An \emph{invariant} is a function $f$ on finite magmas with $f(Q)=f(Q')$ whenever $Q\cong Q'$. If $f(\Pow(S))\ne f(\Pow(T))$ then $\Pow(S)\not\cong\Pow(T)$. To prove~\eqref{eq:claim} it therefore suffices to group $R_n$ by an invariant and to decide isomorphism exactly within each group of size at least two. Hash collisions do no harm: they only enlarge the groups that are tested exactly.
+
+\section{The computation}\label{sec:computation}
+
+We index $\Pow(S)$ by bitmasks $1,\dots,2^n-1$ and compute its Cayley table, of at most $127\times127$ entries.
+
+\subsection{Program A}
+\begin{enumerate}
+\item \emph{Colour refinement.} Start from a colouring by the local properties $X^2=X$ and $X^3=X^2$, together with, for each $X$, the multiset over $Y$ of the equality pattern of $(X,Y,XY,YX)$. Refine with
+\[
+c'(X)=h\bigl(c(X),\ \{\!\{(c(Y),c(XY),c(YX),\text{pattern}(X,Y)) : Y\}\!\}\bigr)
+\]
+until the number of colour classes stops growing. The invariant $f_1$ is a hash of the final multiset of colours and the number of rounds. Every step commutes with relabelling, so $f_1$ is an invariant.
+\item \emph{One level of individualisation.} For pairs not separated by $f_1$, let $C$ be the smallest non-singleton colour class, with ties broken by the colour value. For each $x\in C$, individualise $x$, refine again, and hash the result. The invariant $f_2$ is the multiset of these hashes.
+\item \emph{Canonical forms.} The remaining pairs are decided by \texttt{nauty}~2.8.9~\cite{nauty} (sparse mode). A magma $(Q,\cdot)$ with $m$ elements is encoded as a graph with vertex classes $E_x,L_x,R_x,O_x$ ($x\in Q$) and $Q_{x,y}$ ($x,y\in Q$), in five fixed colours. The edges are $E_x L_x$, $E_x R_x$, $E_x O_x$, and $Q_{x,y}L_x$, $Q_{x,y}R_y$, $Q_{x,y}O_{x\cdot y}$. Colour-preserving isomorphisms of these graphs correspond exactly to isomorphisms of the magmas. We compare the canonically labelled graphs.
+\end{enumerate}
+
+\subsection{Program B (independent)}
+Program B was written separately, shares no code with Program A, and does not use \texttt{nauty}.
+\begin{enumerate}
+\item It rebuilds $\Pow(S)$ directly from the definition, and decides self-duality of each $S$ by brute force over all $n!$ bijections.
+\item \emph{Profiles.} Each $X\in\Pow(S)$ gets an exact profile: whether $X$ is idempotent, the index and period of $X$, the sizes $|X\Pow|$, $|\Pow X|$ and $|X\Pow X|$, the numbers of $Y$ with $XY=Y$, $YX=Y$, $XY=X$, $YX=X$, $Y^2=X$ and $XY=YX$, and the number of factorisations $X=YZ$. Note that $|X\Pow|$ is not a colour-refinement invariant. The profiles are refined three times, using sorted multisets of triples, and the invariant $g$ is a $128$-bit hash of the sorted final profile list.
+\item \emph{Exact search.} Each pair with equal $g$ is decided by a backtracking search for an isomorphism $\Pow(S)\to\Pow(T)$. The search uses joint refinement and individualisation: it always branches on the first element of the smallest non-singleton cell of $\Pow(S)$, and tries every element of the matching cell of $\Pow(T)$. Every isomorphism found is verified entry by entry. The only pruning is the twin rule of Lemma~\ref{lem:twin}.
+\end{enumerate}
+
+\begin{lemma}\label{lem:twin}
+Let $Q$ be a finite magma. Suppose $y\ne y'$ in $Q$ have the same row and the same column of the Cayley table, and neither occurs as an entry of the table. Then the transposition $(y\ y')$ is an automorphism of~$Q$.
+\end{lemma}
+\begin{proof}
+Let $\tau=(y\ y')$. Since $y$ and $y'$ have equal rows and columns, $\tau(a)\tau(b)=ab$ for all $a,b$. Since $ab\notin\{y,y'\}$, also $\tau(ab)=ab$.
+\end{proof}
+
+In the search, a candidate image $y'$ is skipped only if an earlier candidate $y$ in the same cell is such a twin of $y'$ and neither has been individualised on the current branch. The automorphism $(y\ y')$ then fixes the branch and the colouring, which is computed equivariantly. So it maps the subtree for $y'$ onto the subtree for $y$, which has already been searched. Hence the search is complete.
+
+\subsection{Controls}
+Positive controls were run, namely pairs $(S,S^\op)$ with $S$ self-dual. Here $\Pow(S)\cong\Pow(S^\op)$ holds by Lemma~\ref{lem:basic}. All $12$ controls at order~$6$ and all $22$ at order~$7$ were found isomorphic, the latter including $15$ $3$-nilpotent semigroups. Program B's search was also run on all pairs that Program A could only separate with \texttt{nauty}.
+
+\section{Results}
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$n$ & $|R_n|$ & A: groups after $f_1$ & A: objects after $f_2$ & A: \texttt{nauty} isomorphic & B: pairs left by $g$\\
+\midrule
+$2$--$4$ & $217$ & $0$ & $0$ & -- & $0$\\
+$5$ & $1{,}915$ & $5$ & $0$ & -- & $0$\\
+$6$ & $28{,}634$ & $321$ & $206$ & $0$ & $0$\\
+$7$ & $1{,}627{,}672$ & $54{,}718$ & $43{,}727$ & \textbf{0} & \textbf{12}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both programs confirm~\eqref{eq:claim} for every $n\le 7$, which proves Theorem~\ref{thm:main}. At order~$7$, the invariant $g$ of Program~B leaves only $12$ pairs. Each is a pair $(\Pow(S),\Pow(S)^{\op})$ with $S$ not self-dual, and both programs show that the two semigroups in each pair are not isomorphic. Program~B's exact search also re-decided all $34{,}792$ pairs inside the $19{,}658$ groups that Program~A passed to \texttt{nauty}, and found no isomorphism (at most $11$ search nodes per pair).
+
+\begin{remark}
+Among the $1{,}627{,}672$ semigroups of order $7$, there are $1{,}199{,}990$ ($73.7\%$) $3$-nilpotent ones and $1{,}580{,}086$ ($97.1\%$) that are neither monoids, completely regular nor inverse (a negligible number of these are completely $0$-simple, a class covered by Tamura). So most of the cases covered here were not covered by the general theorems listed in the introduction. Collisions of invariants concentrate on $3$-nilpotent semigroups; at order~$6$, $670$ of the $770$ semigroups in groups left by $f_1$ are $3$-nilpotent. For such $S$, $\Pow(S)$ is again $3$-nilpotent, and its many twin elements make it highly symmetric.
+\end{remark}
+
+\begin{remark}
+Up to isomorphism and anti-isomorphism there are $1{,}843{,}120{,}128$ semigroups of order~$8$, all contained in \textsf{Smallsemi}. Of these, $11{,}433{,}106$ are stored explicitly: all non-$3$-nilpotent ones, plus the null semigroup. The remaining $1{,}831{,}687{,}022$ are $3$-nilpotent and are generated on demand. Section~\ref{sec:order8} treats the stored ones. The $3$-nilpotent ones are only partly covered, by Theorem~\ref{thm:mono-intro}.
+\end{remark}
+
+
+\section{\texorpdfstring{$3$}{3}-nilpotent semigroups}\label{sec:nil3}
+
+A semigroup $S$ is \emph{$3$-nilpotent} if $S^3=\{xyw : x,y,w\in S\}$ is a single element $z$. Then $z$ is a zero: $zx=(aaa)x=aa(ax)\in S^3$, and similarly $xz=z$. We use the following notation.
+\begin{itemize}
+\item $N=\Ann(S)=\{x: xS=Sx=\{z\}\}$. Since $(xy)w\in S^3$, we have $S^2\subseteq N$.
+\item $A_1=S\setminus N$.
+\item Two elements are \emph{twins} if they have the same row and the same column in the Cayley table. $N$ is a single twin class, and $[a]$ denotes the twin class of $a\in A_1$.
+\item $\Pp(C)$ is the set of nonempty subsets of $C$. In $Q=\Pow(S)$ we write $Z=\{z\}$.
+\item For $P,X\in Q$, let $N_P(X)=\{Y: XY=P\}$ and $N'_P(X)=\{Y: YX=P\}$.
+\item The elements of $Q^2$ are called \emph{colours}, and $\At_S=\{\{\beta\}:\beta\in S^2\}$ is the set of \emph{atomic colours}.
+\end{itemize}
+
+\begin{lemma}[detection]\label{lem:detect}
+For every semigroup $T$, $\Pow(T)$ is $3$-nilpotent if and only if $T$ is. Hence if $S$ is $3$-nilpotent and $\Pow(S)\cong\Pow(T)$, then $T$ is $3$-nilpotent and $|T|=|S|$.
+\end{lemma}
+\begin{proof}
+If $T^3=\{z\}$, then $XYW=\{z\}$ for all $X,Y,W$. Conversely, the products $\{x\}\{y\}\{w\}=\{xyw\}$ all equal the single element of $\Pow(T)^3$, so all $xyw$ coincide. Finally, $|\Pow(T)|=2^{|T|}-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:structure}
+Let $S$ be $3$-nilpotent.
+\begin{enumerate}
+\item $Q$ is $3$-nilpotent with zero $Z$, and $\Ann(Q)=\Pp(N)$.
+\item $Q^2\subseteq\Pp(S^2)$, and $\{\beta\}\in Q^2$ if and only if $\beta\in S^2$.
+\end{enumerate}
+Moreover, in an arbitrary semigroup $S$ the following holds.
+\begin{enumerate}\setcounter{enumi}{2}
+\item For $\beta\in S$ and $X\in\Pow(S)$, put $C_\beta(X)=\{y: xy=\beta \text{ for all } x\in X\}$. Then $N_{\{\beta\}}(X)=\Pp(C_\beta(X))$, and dually for $N'$. For fixed $X$, the sets $C_\beta(X)$ are pairwise disjoint, and their union is $\{y:|Xy|=1\}$.
+\end{enumerate}
+In particular, if $P$ is a singleton, then every $N_P(X)$, every $N'_P(X)$, and every intersection of two such sets has $2^k-1$ elements for some $k\ge 0$.
+\end{lemma}
+\begin{proof}
+(1) Products of elements of $N$ equal $z$. If $x\in X\setminus N$, there is a $w$ with $xw\ne z$ or $wx\neq z$, so $X\{w\}\ne Z$ or $\{w\}X\ne Z$.
+(2) $XY\subseteq S^2$, and $\{\beta\}=\{x\}\{y\}$ when $\beta=xy$.
+(3) $XY=\{\beta\}$ if and only if $xy=\beta$ for all $x\in X$, $y\in Y$, i.e.\ $Y\subseteq C_\beta(X)$. If $y\in C_\beta(X)\cap C_\gamma(X)$, then $\beta=xy=\gamma$. The last statement follows from $\Pp(C)\cap\Pp(C')=\Pp(C\cap C')$.
+\end{proof}
+
+\begin{lemma}[functional elements]\label{lem:functional}
+Let $S$ be $3$-nilpotent of order $n$, and put $\lambda(X)=\sum_{P\in\At_S}\log_2(|N_P(X)|+1)$, with $\rho$ defined dually.
+\begin{enumerate}
+\item $\lambda(X)=|\{y:|Xy|=1\}|\le n$, with equality if and only if all elements of $X$ have the same row.
+\item Consequently $\Sigma_S:=\{X\notin\Ann(Q):\lambda(X)=\rho(X)=n\}$ equals $\bigcup_{a\in A_1}\Pp([a])$.
+\item The twin class in $Q$ of each $X\in\Pp([a])$ is exactly $\Pp([a])$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The formula for $\lambda$ is Lemma~\ref{lem:structure}(3), since $Xy\subseteq S^2$. The value $n$ is attained if and only if $|Xy|=1$ for all $y$, i.e.\ all elements of $X$ have one row. The same holds for columns. An $X\not\subseteq N$ whose elements all have the same row and column lies in some $[a]$ with $a\in A_1$. If $X'$ is a twin of $X\subseteq[a]$ in $Q$, then $X'\{y\}=\{ay\}$ and $\{y\}X'=\{ya\}$ for all $y$, so $X'\subseteq[a]$. Conversely, all elements of $\Pp([a])$ have the same rows and columns in $Q$.
+\end{proof}
+
+\begin{theorem}[one-sided reduction]\label{thm:reduction}
+Let $S$ and $T$ be $3$-nilpotent, and let $\psi:\Pow(T)\to\Pow(S)$ be an isomorphism with $\psi(\At_T)\subseteq\At_S$. Then $T\cong S$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1.} Isomorphisms preserve annihilators, twins and the zero, so $|N_T|=|N_S|$.
+
+\emph{Step 2.} Let $X\in\Sigma_T$. Since $|N^T_P(X)|=|N^S_{\psi P}(\psi X)|$, we have
+\[
+\textstyle\sum_{P'\in\psi(\At_T)}\log_2(|N_{P'}(\psi X)|+1)=n .
+\]
+All terms of $\lambda_S$ are non-negative and $\lambda_S\le n$, so $\lambda_S(\psi X)=n$. Dually $\rho_S(\psi X)=n$, so $\psi(\Sigma_T)\subseteq\Sigma_S$.
+
+\emph{Step 3.} By Lemma~\ref{lem:functional}, $\psi$ maps each class $\Pp([t])$ ($t\in A_1(T)$) onto a twin class $\Pp([s])$ with $|[s]|=|[t]|$, and distinct classes to distinct classes. The class sizes on each side sum to $n-|N|$, so this is a bijection between the twin classes of $A_1(T)$ and those of $A_1(S)$. Choose bijections $\theta:[t]\to[s]$.
+
+\emph{Step 4.} Twins have equal products, so $\psi(\{tt'\})=\psi(\{t\})\psi(\{t'\})=\{\theta t\}\{\theta t'\}=\{\theta(t)\theta(t')\}$ for $t,t'\in A_1(T)$.
+
+\emph{Step 5.} For $\gamma\in T^2$, $\psi(\{\gamma\})\in\At_S$ is a singleton $\{\theta\gamma\}$. This defines $\theta$ injectively on $T^2$. Since $T^2=\{z_T\}\cup A_1(T)A_1(T)$, its image is $\{z_S\}\cup A_1(S)A_1(S)=S^2$. Extend $\theta$ by any bijection $N_T\setminus T^2\to N_S\setminus S^2$.
+
+\emph{Step 6.} The resulting bijection $\theta:T\to S$ is multiplicative on $A_1(T)\times A_1(T)$ by Step~4. All other products are zero on both sides, and $\theta(N_T)=N_S$.
+\end{proof}
+
+\begin{lemma}[parity]\label{lem:parity}
+Let $S$ be $3$-nilpotent, and let $P\in Q^2$ with $z\in P$ and $|P|\ge 2$. Then $|N_P(X)|$ is even and positive for some $X\in Q$. Hence no isomorphism $\Pow(T)\to\Pow(S)$ maps an atomic colour of $\Pow(T)$ to $P$.
+\end{lemma}
+\begin{proof}
+Write $P=X_0Y_0$ and $U=X_0\setminus N$. Then $U\ne\varnothing$, since otherwise $P=\{z\}$. Put $X=U\cup\{z\}$, so that $XY=UY\cup\{z\}$ for all $Y$.
+
+Since $z\in P$, either $z\in UY_0$ or $X_0\cap N\ne\varnothing$; in both cases $XY_0=P$. The map $Y\mapsto Y\triangle\{z\}$ preserves $UY\cup\{z\}$, because $Uz=\{z\}$. It never produces $\varnothing$, because $X\{z\}=Z\ne P$. So it is a fixed-point-free involution of $N_P(X)$, and $|N_P(X)|$ is even and positive.
+
+For the consequence: by Lemma~\ref{lem:structure}(3), applied in $T$, the corresponding counts for an atomic colour of $\Pow(T)$ are of the form $2^k-1$, which is odd or zero.
+\end{proof}
+
+\begin{theorem}\label{thm:mono}
+Theorem~\ref{thm:mono-intro} holds.
+\end{theorem}
+\begin{proof}
+Let $\psi:\Pow(T)\to\Pow(S)$ be an isomorphism. By Lemma~\ref{lem:detect}, $T$ is $3$-nilpotent. Let $\gamma\in T^2$ and $P=\psi(\{\gamma\})$.
+\begin{itemize}
+\item If $z\in P$, then $|P|=1$ by Lemma~\ref{lem:parity}.
+\item If $z\notin P$, write $P=X_0Y_0$; all products $xy$ ($x\in X_0$, $y\in Y_0$) are non-zero. By hypothesis $xy$ depends only on $x$ (one non-zero value per row) and only on $y$ (one per column), so it is constant and $|P|=1$.
+\end{itemize}
+Thus $\psi(\At_T)\subseteq\At_S$, and Theorem~\ref{thm:reduction} gives $T\cong S$. The hypothesis on $S$ is never transferred to $T$.
+\end{proof}
+
+The hypothesis is exactly the condition that every colour not containing $z$ is atomic: if a row $x$ has two non-zero values $xy\ne xy'$, then $\{x\}\{y,y'\}$ is a two-element colour not containing~$z$.
+
+\subsection{Singletons are not intrinsic}
+
+\begin{example}\label{ex:exotic}
+Let $S=\{0,1,2,a,b\}$ with $aa=ab=1$, $ba=bb=2$, and all other products $0$. Write $X=U\cup W$ with $U\subseteq\{a,b\}$ and $W\subseteq\{0,1,2\}$, and put $f(U)=\{1 : a\in U\}\cup\{2 : b\in U\}$. Let $\pi$ swap $\{a\}$ and $\{a,b\}$ and fix $\{b\}$. Define $\Phi(U\cup W)=\pi(U)\cup W$ if $U\ne\varnothing$. On subsets $W$ of $\{0,1,2\}$, define $\Phi(W)=f(\pi f^{-1}(W\setminus\{0\}))\cup(W\cap\{0\})$, with $\Phi(\{0\})=\{0\}$. Then $\Phi$ is an automorphism of $\Pow(S)$, checked on all $961$ products, with $\Phi(\{a\})=\{a,b\}$ and $\Phi(\{1\})=\{1,2\}$.
+
+There is also a commutative example of order~$6$: $aa=1$, $ab=ba=3$, $bb=2$, all other products~$0$. It admits an automorphism of $\Pow(S)$ with $\{a\}\mapsto\{a,b\}$ and $\{1\}\mapsto\{1,2,3\}$.
+\end{example}
+
+We call $S$ \emph{exotic} if some automorphism of $\Pow(S)$ maps an atomic colour to a non-singleton. Exact automorphism orbits computed with \texttt{nauty} show that the numbers of exotic $3$-nilpotent semigroups of orders $3,4,5,6,7$ are $0,0,2,11,66$, out of $2,10,119,4{,}672,1{,}199{,}990$. At order~$7$, only the $155$ semigroups with a non-atomic frame (see below) need to be examined: an exotic automorphism~$\alpha$ yields the frame $\alpha(\At_S)$. So singletons, $\Sigma_S$ and $\At_S$ cannot in general be characterised intrinsically in $\Pow(S)$, and any proof for all $3$-nilpotent semigroups must be non-canonical. Lemma~\ref{lem:parity} shows that only colours not containing $z$ can play the role of atomic colours, and Theorem~\ref{thm:mono} is exactly the class in which no such colour exists.
+
+\subsection{A per-semigroup certificate}
+
+Let $\psi:\Pow(T)\to\Pow(S)$ be an isomorphism, and put $F=\psi(\At_T)$. By Lemmas~\ref{lem:structure} and~\ref{lem:functional} applied in $\Pow(T)$, $F$ satisfies the following conditions, all of which are invariant under isomorphism. Here $\lambda_F$ and $\rho_F$ are defined like $\lambda$ and $\rho$ in Lemma~\ref{lem:functional}, with $\At_S$ replaced by $F$.
+\begin{description}
+\item[(F0)] $Z\in F$.
+\item[(F1)] For $P\in F$ and all $X,W$, the sets $N_P(X)$ and $N'_P(X)$ have $2^k-1$ elements. Their intersections with $N_P(W)$, $N'_P(W)$, $N_Z(W)$ and $N'_Z(W)$ have odd or zero size.
+\item[(F2)] $\lambda_F(X)\le n$ and $\rho_F(X)\le n$ for all $X$.
+\item[(F3)] Let $\Sigma_F=\{X\notin\Ann(Q):\lambda_F(X)=\rho_F(X)=n\}$. Each twin class of $Q$ contained in $\Sigma_F$ has size $2^k-1$, and these exponents $k$ sum to $n-|N|$.
+\item[(F4)] $|F|\le|N|$.
+\item[(F5)] $\Sigma_F\Sigma_F\subseteq F$ and $F=\{Z\}\cup\Sigma_F\Sigma_F$.
+\end{description}
+Such an $F$ is called a \emph{frame}. From a frame we build a semigroup $S_F$ as follows.
+\begin{itemize}
+\item Take $k$ points for each twin class of size $2^k-1$ in $\Sigma_F$, one point for each colour in $F$, and $|N|-|F|$ further annihilators.
+\item The product of two points from classes $C$ and $C'$ is the colour $X_CX_{C'}$, for any $X_C\in C$ and $X_{C'}\in C'$. All other products are $Z$.
+\end{itemize}
+The proof of Theorem~\ref{thm:reduction} shows that $S_F\cong T$ when $F=\psi(\At_T)$.
+
+\begin{theorem}[frame certificate]\label{thm:frames}
+Let $S$ be $3$-nilpotent. Suppose that every frame $F$ of $\Pow(S)$ containing a non-atomic colour satisfies $S_F\cong S$ or $\Pow(S_F)\not\cong\Pow(S)$. Then $\Pow(S)\cong\Pow(T)$ implies $S\cong T$, for every semigroup $T$.
+\end{theorem}
+\begin{proof}
+$T$ is $3$-nilpotent by Lemma~\ref{lem:detect}. Let $F=\psi(\At_T)$. If $F\subseteq\At_S$, apply Theorem~\ref{thm:reduction}. Otherwise $S_F\cong T$, so $\Pow(S_F)\cong\Pow(T)\cong\Pow(S)$, and the hypothesis forces $S_F\cong S$.
+\end{proof}
+
+We checked the hypothesis of Theorem~\ref{thm:frames} for every $3$-nilpotent semigroup of order at most~$7$.
+\begin{itemize}
+\item At order~$7$, $1{,}199{,}835$ of the $1{,}199{,}990$ have no non-atomic frame.
+\item The remaining $155$ have $286$ non-atomic frames. All of them reconstruct~$S$, except $8$ ``fake'' frames, for which $\Pow(S_F)\not\cong\Pow(S)$ by an exact invariant.
+\end{itemize}
+This re-proves the $3$-nilpotent part of Theorem~\ref{thm:main}, semigroup by semigroup and against arbitrary $T$. It is independent of \texttt{nauty} and of any pairwise comparison of library entries. It does, however, share the \textsf{Smallsemi} data and their decoding with Sections~\ref{sec:reduction}--\ref{sec:computation}.
+
+All lemmas of this section were also checked by computer on every semigroup of order at most~$7$, with no failure. At order $8$ the frame certificate would cost an estimated 1--3\,ms per semigroup, i.e.\ CPU-weeks for the $3.66\cdot10^{9}$ $3$-nilpotent semigroups; we have not run it.
+
+\section{Order eight outside the \texorpdfstring{$3$}{3}-nilpotent case}\label{sec:order8}
+
+By Lemma~\ref{lem:detect}, Theorem~\ref{thm:order8} is equivalent to the following statement: the power semigroups of the non-$3$-nilpotent semigroups of order~$8$, taken up to isomorphism, are pairwise non-isomorphic.
+
+\emph{Data.} \textsf{Smallsemi}~0.7.4~\cite{smallsemi} stores these semigroups explicitly in $319$ files indexed by diagonal. We decode them following the library's \texttt{RecoverMultiplicationTableNC}.
+\begin{itemize}
+\item All $11{,}433{,}106$ tables are associative.
+\item Exactly one, the null semigroup, is $3$-nilpotent; it is excluded.
+\item The decoded monoids number $858{,}977$, which is OEIS A058133$(8)$~\cite{OEIS}.
+\end{itemize}
+We form $S$ and $S^\op$ for every entry, giving $22{,}866{,}210$ objects; self-duality is not assumed. The expected number of isomorphism classes is
+\[
+\text{A027851}(8)-\text{A383885}(8)-1=3{,}684{,}030{,}417-3{,}661{,}522{,}792-1=22{,}507{,}624,
+\]
+where the $-1$ accounts for the null semigroup, which is $3$-nilpotent but not counted in A383885;
+so $358{,}586$ entries should be self-dual.
+
+\emph{Program A8.} For each object it builds $\Pow(S)$, with $255$ elements, and computes a $128$-bit invariant. The invariant uses abstract element features (idempotency, index and period, fixer, commuting, factorisation and square-root counts) and one refinement round. Hash values are only ever summed over multisets, so the invariant is exactly isomorphism-invariant. The results are as follows.
+\begin{itemize}
+\item The invariant leaves $359{,}645$ groups.
+\item Inside the groups, an exact test of isomorphism of the $8$-element semigroups finds exactly $358{,}586$ pairs $(S,S^\op)$ and no other isomorphism. This gives exactly $22{,}507{,}624$ classes.
+\item The remaining $1{,}063$ pairs were decided by exact joint colour refinement or by \texttt{nauty}. For the latter, the initial ordered partition is the joint stable colouring, which is isomorphism-invariant and comparable between the two members. None of the pairs is isomorphic.
+\end{itemize}
+
+\emph{Program B8.} This program is written independently. It has its own decoder (a literal transcription of the library's indexing, reading through zlib), a different construction of $\Pow(S)$, and different invariants, including $|XQ|$, $|QX|$, $|XQX|$ and regularity counts. Its exact decisions use its own complete backtracking search: joint refinement seeded with exact element profiles, the twin pruning of Lemma~\ref{lem:twin}, and verification of every isomorphism found. It does not use \texttt{nauty}.
+\begin{itemize}
+\item It leaves $99$ pairs beyond the $358{,}586$ self-dual pairs, and finds all $99$ non-isomorphic, with at most $21$ search nodes.
+\item It also re-decided all $1{,}063$ pairs of Program~A8: none is isomorphic.
+\end{itemize}
+
+\emph{Controls.} We built a separate data set of $300$ semigroups in the library's format, using a third decoder written in Python. It contains $100$ random entries, a random relabelling of each, and $100$ further entries. With the merging of isomorphic $8$-element semigroups switched off, both programs report exactly the $214$ expected isomorphic pairs of power semigroups, and no others.
+
+\emph{Run history.} The first run of A8's exact stage used \texttt{nauty} without the seeded partition. It was too slow and was aborted. The second run was stopped by a time limit after $100{,}000$ of the $359{,}645$ groups ($296$ pairs decided, none isomorphic). The third run decided the remaining groups and took the first $296$ decisions from the logged second run; those pairs are also covered by Program~B8. The total computation took about $7$ CPU-hours.
+
+\section{Trust base}\label{sec:trust}
+\begin{itemize}
+\item \emph{Completeness of the \textsf{Smallsemi} data.} For $n\le 7$ this is the classical enumeration~\cite{Dis10}. For the non-$3$-nilpotent semigroups of order~$8$ it is the \texttt{data8} files~\cite{smallsemi}. We checked irredundancy and agreement with OEIS counts, but we did not re-derive completeness.
+\item \emph{Software.} The C compiler, and \texttt{nauty} for Programs~A and~A8 only.
+\item \emph{Proofs.} Lemmas~\ref{lem:detect}--\ref{lem:parity}, Theorems~\ref{thm:reduction}, \ref{thm:mono} and~\ref{thm:frames}, and Example~\ref{ex:exotic} are proved in the text. Their computer checks are corroboration only.
+\item \emph{Audits.} The results were checked by independently written audit code: the order~$\le7$ computation in full; at order~$8$, all of Program~A8's collision groups were re-decided without \texttt{nauty}.
+\end{itemize}
+
+\section*{Data and code availability}
+\sloppy The C sources, the decoder for the \textsf{Smallsemi} data files, logs and result files are in the folder \texttt{results/tamura-shafer} of the repository
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results} (archived at \url{https://doi.org/10.5281/zenodo.24763264}).\end{center}
+The order-$\le 7$ computation takes about four CPU-hours on a laptop, and the order-$8$ computation about seven. The sources for Sections~\ref{sec:nil3} and~\ref{sec:order8} are in the subfolders \texttt{nil3} and \texttt{ord8}.
+
+\section*{Acknowledgements}
+The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author; all claims were independently re-verified by separately written code. We thank Andreas Distler and James D.~Mitchell for the \textsf{Smallsemi} library, and Brendan McKay and Adolfo Piperno for \texttt{nauty}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

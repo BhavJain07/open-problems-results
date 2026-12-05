@@ -1,0 +1,2 @@
+verify n=8 a=5 s=3 iso+anti filter=all part=0/1: records=3296293 checked=3296293 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=2912 split=176236 split_selfdual=303 => iso=6589674 iso-split=352169  OK
+( nice -n 10 ./bin/gen8 -n 8 -a 5 -s 3 -sample 0.002 1 -out all 2> /dev/null )  8.97s user 0.07s system 153% cpu 5.905 total

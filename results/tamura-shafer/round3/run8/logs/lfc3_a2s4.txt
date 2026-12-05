@@ -1,0 +1,2 @@
+RESIDUAL code=181 a=2 s=4
+lfc3_stream n=8 a=2 s=4 filter=split: classes=3 no-split=0 criterionC=0 LFC-enum=2 residual=1 | candidates=9 invalid=0 axiom-fail=2 residual-candidates=1

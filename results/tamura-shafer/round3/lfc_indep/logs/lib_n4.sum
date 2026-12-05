@@ -1,0 +1,4 @@
+SUMMARY records=10 3nil=10 Thm6(mono)=10 Cor5=10 CritC=0 LFC=0 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+CUMULATIVE Cor5=10 Cor5+CritC=10 +LFC=10
+TIME total=0.00s (370370 tables/s) split-S=0 in 0.00s (0.0 us each) [check mode]
+SANITY failures=0

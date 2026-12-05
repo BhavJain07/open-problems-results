@@ -1,0 +1,1014 @@
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3333333 3333333 4533333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 3333333 3333333 4533333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=3 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000000 0000120
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3343333 3353333 3333333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 3343333 3353333 3333333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=3 op=1 S: 0000000 0000000 0000000 0000000 0000001 0000002 0000000
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4444444 4444444 4444444 5664444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [28 size 3] [40 size 1]
+NONATOMIC-FRAME k=5 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000000 0001120
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4445444 4446444 4446444 4444444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [28 size 3] [40 size 1]
+NONATOMIC-FRAME k=5 op=1 S: 0000000 0000000 0000000 0000001 0000001 0000002 0000000
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4444444 4445444 5644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=19 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000001 0001200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4446444 4444444 4454444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=19 op=1 S: 0000000 0000000 0000000 0000001 0000002 0000000 0000010
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4444444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4444444 4444444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=102 op=0 S: 0000000 0000000 0000000 0000000 0000000 0001100 0002200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4456444 4444444 4444444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4456444 4456444 4444444 4444444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=102 op=1 S: 0000000 0000000 0000000 0000012 0000012 0000000 0000000
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3343333 3343333 4533333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=135 op=0 S: 0000000 0000000 0000000 0000000 0000001 0000001 0000120
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3343333 3353333 4433333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=135 op=1 S: 0000000 0000000 0000000 0000000 0000001 0000002 0000110
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3343333 3343333 5633333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3343333 3343333 5633333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=137 op=0 S: 0000000 0000000 0000000 0000000 0000001 0000001 0000230
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3353333 3363333 4433333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3353333 3363333 4433333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=137 op=1 S: 0000000 0000000 0000000 0000000 0000002 0000003 0000110
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3343333 3353333 4533333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 3343333 3353333 4533333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=151 op=0 S: 0000000 0000000 0000000 0000000 0000001 0000002 0000120
+  FRAME F={ 1 2 6 a }  iso=1
+   S_F: 3343333 3353333 4633333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=152 op=0 S: 0000000 0000000 0000000 0000000 0000001 0000002 0000130
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4445444 4446444 5554444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=156 op=0 S: 0000000 0000000 0000000 0000000 0000001 0000002 0001110
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4445444 4445444 4564444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=156 op=1 S: 0000000 0000000 0000000 0000001 0000001 0000001 0000120
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4455444 5444444 6444444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=834 op=0 S: 0000000 0000000 0000000 0000000 0000011 0001000 0002000
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4444444 4544444 4544444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=834 op=1 S: 0000000 0000000 0000000 0000012 0000000 0000100 0000100
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4455444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=903 op=0 S: 0000000 0000000 0000000 0000000 0000011 0001100 0002200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4456444 4544444 4544444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=903 op=1 S: 0000000 0000000 0000000 0000012 0000012 0000100 0000100
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4456444 5444444 6444444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4444444 4456444 5444444 6444444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=1061 op=0 S: 0000000 0000000 0000000 0000000 0000012 0001000 0002000
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4456444 5544444 5544444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=1098 op=0 S: 0000000 0000000 0000000 0000000 0000012 0001100 0001100
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4455444 4455444 4544444 4644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=1098 op=1 S: 0000000 0000000 0000000 0000011 0000011 0000100 0000200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4456444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4444444 4456444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=1107 op=0 S: 0000000 0000000 0000000 0000000 0000012 0001100 0002200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4456444 4544444 4644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4456444 4456444 4544444 4644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=1107 op=1 S: 0000000 0000000 0000000 0000012 0000012 0000100 0000200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4445444 4445444 5664444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 3] [40 size 1]
+NONATOMIC-FRAME k=1780 op=0 S: 0000000 0000000 0000000 0000001 0000001 0000001 0001220
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4446444 4446444 5554444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 3] [40 size 1]
+NONATOMIC-FRAME k=1780 op=1 S: 0000000 0000000 0000000 0000001 0000002 0000002 0001110
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4445444 4446444 4446444 5664444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [28 size 3] [40 size 1]
+NONATOMIC-FRAME k=1784 op=0 S: 0000000 0000000 0000000 0000001 0000001 0000002 0001120
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4445444 5644444 4454444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=1908 op=0 S: 0000000 0000000 0000000 0000001 0000001 0001200 0000010
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 4445444 5544444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=1908 op=1 S: 0000000 0000000 0000000 0000010 0000020 0000001 0001100
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4446444 5544444 5554444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=2076 op=0 S: 0000000 0000000 0000000 0000001 0000002 0001100 0001110
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4455444 4455444 4445444 5644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=2076 op=1 S: 0000000 0000000 0000000 0000011 0000011 0000001 0001200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4446444 5644444 4454444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=2118 op=0 S: 0000000 0000000 0000000 0000001 0000002 0001200 0000010
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4455444 4455444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=6300 op=0 S: 0000000 0000000 0000000 0000011 0000011 0001100 0002200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4456444 5544444 5544444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=6300 op=1 S: 0000000 0000000 0000000 0000012 0000012 0001100 0001100
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4455444 4466444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4455444 4466444 5544444 6644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [18 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=6473 op=0 S: 0000000 0000000 0000000 0000011 0000022 0001100 0002200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4456444 5644444 5644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4456444 4456444 5644444 5644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [18 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=6473 op=1 S: 0000000 0000000 0000000 0000012 0000012 0001200 0001200
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4455444 4466444 5644444 5644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 3]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4455444 4466444 5644444 5644444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [18 size 1] [20 size 3]
+NONATOMIC-FRAME k=6479 op=0 S: 0000000 0000000 0000000 0000011 0000022 0001200 0001200
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3333333 3333333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3333333 3333333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=11777 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000000 0000231
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3353333 3363333 3343333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3353333 3363333 3343333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=11777 op=1 S: 0000000 0000000 0000000 0000000 0000002 0000003 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4444444 5644444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=12098 op=0 S: 0000000 0000000 0000000 0000000 0000000 0001200 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 4444444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=12098 op=1 S: 0000000 0000000 0000000 0000010 0000020 0000000 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4444444 5644444 4455444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=12099 op=0 S: 0000000 0000000 0000000 0000000 0000000 0001200 0000011
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 4445444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=12099 op=1 S: 0000000 0000000 0000000 0000010 0000020 0000001 0000001
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3343333 3343333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3343333 3343333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=12252 op=0 S: 0000000 0000000 0000000 0000000 0000001 0000001 0000231
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3353333 3363333 4443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3353333 3363333 4443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=12252 op=1 S: 0000000 0000000 0000000 0000000 0000002 0000003 0000111
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3353333 3353333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=12996 op=0 S: 0000000 0000000 0000000 0000000 0000002 0000002 0000231
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3353333 3363333 5543333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=12996 op=1 S: 0000000 0000000 0000000 0000000 0000002 0000003 0000221
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3353333 3363333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3353333 3363333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=13005 op=0 S: 0000000 0000000 0000000 0000000 0000002 0000003 0000231
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 5444444 6444444 4555444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=17408 op=0 S: 0000000 0000000 0000000 0000000 0001000 0002000 0000111
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4564444 4445444 4445444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=17408 op=1 S: 0000000 0000000 0000000 0000120 0000001 0000001 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4445444 4445444 5644444 4455444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=21771 op=0 S: 0000000 0000000 0000000 0000001 0000001 0001200 0000011
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 4445444 5545444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=21771 op=1 S: 0000000 0000000 0000000 0000010 0000020 0000001 0001101
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4454444 5644444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34001 op=0 S: 0000000 0000000 0000000 0000010 0000010 0001200 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 5544444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34001 op=1 S: 0000000 0000000 0000000 0000010 0000020 0001100 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4454444 5644444 4455444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34002 op=0 S: 0000000 0000000 0000000 0000010 0000010 0001200 0000011
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 5545444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34002 op=1 S: 0000000 0000000 0000000 0000010 0000020 0001101 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 5544444 5545444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34924 op=0 S: 0000000 0000000 0000000 0000010 0000020 0001100 0001101
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4455444 4455444 5644444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34924 op=1 S: 0000000 0000000 0000000 0000011 0000011 0001200 0000001
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 5545444 5545444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34936 op=0 S: 0000000 0000000 0000000 0000010 0000020 0001101 0001101
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4455444 4455444 5644444 4455444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34936 op=1 S: 0000000 0000000 0000000 0000011 0000011 0001200 0000011
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4464444 5644444 4445444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [18 size 1] [20 size 1] [40 size 1]
+NONATOMIC-FRAME k=34960 op=0 S: 0000000 0000000 0000000 0000010 0000020 0001200 0000001
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3333333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3333333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=86882 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000211 0000311
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3563333 3443333 3443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3563333 3443333 3443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=86882 op=1 S: 0000000 0000000 0000000 0000000 0000023 0000011 0000011
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3443333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3443333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=88823 op=0 S: 0000000 0000000 0000000 0000000 0000011 0000211 0000311
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3563333 4443333 4443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3563333 4443333 4443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=88823 op=1 S: 0000000 0000000 0000000 0000000 0000023 0000111 0000111
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3553333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=89905 op=0 S: 0000000 0000000 0000000 0000000 0000022 0000211 0000311
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3563333 5443333 5443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=89905 op=1 S: 0000000 0000000 0000000 0000000 0000023 0000211 0000211
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 3563333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 3563333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=90121 op=0 S: 0000000 0000000 0000000 0000000 0000023 0000211 0000311
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3322222 4422222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 3322222 4422222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203397 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000011 0000022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3422222 3422222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 3422222 3422222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203397 op=1 S: 0000000 0000000 0000000 0000000 0000000 0000012 0000012
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 3322222 4522222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 c e }  iso=0
+   S_F: 3522222 4622222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203398 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000011 0000032
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 3422222 3522222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 c e }  iso=0
+   S_F: 3422222 5622222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203398 op=1 S: 0000000 0000000 0000000 0000000 0000000 0000013 0000012
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 3422222 4522222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1]
+  FRAME F={ 1 4 c e }  iso=1
+   S_F: 3422222 4522222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203441 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000013 0000032
+  FRAME F={ 1 2 a 12 1e }  iso=1
+   S_F: 3422222 5622222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1]
+  FRAME F={ 1 4 c 14 1e }  iso=1
+   S_F: 3522222 4622222 2222222 2222222 2222222 2222222 2222222
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203442 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000013 0000042
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3333333 4443333 5553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 3333333 4443333 5553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203490 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000111 0000222
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 3453333 3453333 3453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 3453333 3453333 3453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203490 op=1 S: 0000000 0000000 0000000 0000000 0000012 0000012 0000012
+  FRAME F={ 1 2 6 a }  iso=1
+   S_F: 3333333 4443333 6553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=203494 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000111 0000322
+  FRAME F={ 1 2 6 a }  iso=1
+   S_F: 3463333 3453333 3453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=203494 op=1 S: 0000000 0000000 0000000 0000000 0000013 0000012 0000012
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3333333 6443333 6553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3333333 6443333 6553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203621 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000311 0000322
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3663333 3453333 3453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3663333 3453333 3453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203621 op=1 S: 0000000 0000000 0000000 0000000 0000033 0000012 0000012
+  FRAME F={ 1 2 4 6 }  iso=0
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3333333 6453333 6453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3333333 6453333 6453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203623 op=0 S: 0000000 0000000 0000000 0000000 0000000 0000312 0000312
+  FRAME F={ 1 2 4 6 }  iso=0
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3663333 3443333 3553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3663333 3443333 3553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203623 op=1 S: 0000000 0000000 0000000 0000000 0000033 0000011 0000022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4444444 5555444 6666444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4444444 4444444 5555444 6666444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203642 op=0 S: 0000000 0000000 0000000 0000000 0000000 0001111 0002222
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4456444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4456444 4456444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 3] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=203642 op=1 S: 0000000 0000000 0000000 0000012 0000012 0000012 0000012
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3453333 6453333 6453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3453333 6453333 6453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=206485 op=0 S: 0000000 0000000 0000000 0000000 0000012 0000312 0000312
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3663333 4443333 5553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3663333 4443333 5553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=206485 op=1 S: 0000000 0000000 0000000 0000000 0000033 0000111 0000222
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3663333 6443333 6553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3663333 6443333 6553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=207104 op=0 S: 0000000 0000000 0000000 0000000 0000033 0000311 0000322
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 3663333 6453333 6453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 3663333 6453333 6453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=207104 op=1 S: 0000000 0000000 0000000 0000000 0000033 0000312 0000312
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 5444444 4455444 4466444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=207135 op=0 S: 0000000 0000000 0000000 0000000 0001000 0000011 0000022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4544444 4444444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=207135 op=1 S: 0000000 0000000 0000000 0000100 0000000 0000012 0000012
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 5444444 4555444 4666444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=207220 op=0 S: 0000000 0000000 0000000 0000000 0001000 0000111 0000222
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4544444 4456444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=207220 op=1 S: 0000000 0000000 0000000 0000100 0000012 0000012 0000012
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4544444 5444444 4455444 4466444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=241701 op=0 S: 0000000 0000000 0000000 0000100 0001000 0000011 0000022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4544444 5444444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=241701 op=1 S: 0000000 0000000 0000000 0000100 0001000 0000012 0000012
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4333333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4333333 5443333 6443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=291232 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000211 0000311
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4563333 3443333 3443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4563333 3443333 3443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=291232 op=1 S: 0000000 0000000 0000000 0000000 0000123 0000011 0000011
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4443333 4443333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4443333 4443333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=292782 op=0 S: 0000000 0000000 0000000 0000000 0000111 0000111 0000231
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4453333 4463333 4443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4453333 4463333 4443333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=292782 op=1 S: 0000000 0000000 0000000 0000000 0000112 0000113 0000111
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4453333 4453333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=293077 op=0 S: 0000000 0000000 0000000 0000000 0000112 0000112 0000231
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4453333 4463333 5543333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=293077 op=1 S: 0000000 0000000 0000000 0000000 0000112 0000113 0000221
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4453333 4463333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4453333 4463333 5643333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+NONATOMIC-FRAME k=293091 op=0 S: 0000000 0000000 0000000 0000000 0000112 0000113 0000231
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4333333 3443333 3553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383564 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000011 0000022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4333333 3453333 3453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383564 op=1 S: 0000000 0000000 0000000 0000000 0000100 0000012 0000012
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 4333333 3443333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383565 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000011 0000032
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 4333333 3453333 3463333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383565 op=1 S: 0000000 0000000 0000000 0000000 0000100 0000013 0000012
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 4333333 3453333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383627 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000013 0000032
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4333333 6443333 6553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383891 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000311 0000322
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4663333 3453333 3453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383891 op=1 S: 0000000 0000000 0000000 0000000 0000133 0000012 0000012
+  FRAME F={ 1 2 4 6 }  iso=0
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4333333 6453333 6453333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383904 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000312 0000312
+  FRAME F={ 1 2 4 6 }  iso=0
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4663333 3443333 3553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383904 op=1 S: 0000000 0000000 0000000 0000000 0000133 0000011 0000022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4544444 5455444 6466444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383967 op=0 S: 0000000 0000000 0000000 0000000 0000100 0001011 0002022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4456444 4544444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=383967 op=1 S: 0000000 0000000 0000000 0000012 0000100 0000012 0000012
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4545444 5454444 4646444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=384696 op=0 S: 0000000 0000000 0000000 0000000 0000101 0001010 0000202
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4546444 4454444 4546444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=384696 op=1 S: 0000000 0000000 0000000 0000010 0000102 0000010 0000102
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4444444 4546444 5454444 4546444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=385383 op=0 S: 0000000 0000000 0000000 0000000 0000102 0001010 0000102
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4545444 4454444 4646444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=385383 op=1 S: 0000000 0000000 0000000 0000010 0000101 0000010 0000202
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4443333 5553333 5553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 3]
+NONATOMIC-FRAME k=386653 op=0 S: 0000000 0000000 0000000 0000000 0000111 0000111 0000222
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4553333 4553333 4553333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 3]
+NONATOMIC-FRAME k=386653 op=1 S: 0000000 0000000 0000000 0000000 0000112 0000112 0000112
+  FRAME F={ 1 4 c e }  iso=1
+   S_F: 4553333 4663333 4663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 3]
+NONATOMIC-FRAME k=387326 op=0 S: 0000000 0000000 0000000 0000000 0000112 0000112 0000332
+  FRAME F={ 1 4 c e }  iso=1
+   S_F: 4443333 5663333 5663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 3]
+NONATOMIC-FRAME k=387326 op=1 S: 0000000 0000000 0000000 0000000 0000113 0000113 0000222
+  FRAME F={ 1 4 c e }  iso=1
+   S_F: 4553333 5663333 5663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 3]
+NONATOMIC-FRAME k=387934 op=0 S: 0000000 0000000 0000000 0000000 0000113 0000113 0000332
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4643333 6463333 5653333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=389780 op=0 S: 0000000 0000000 0000000 0000000 0000131 0000313 0000232
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4653333 6463333 4653333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=389780 op=1 S: 0000000 0000000 0000000 0000000 0000132 0000313 0000132
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4444444 5555444 6666444 6666444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [40 size 1] [50 size 3]
+NONATOMIC-FRAME k=391554 op=0 S: 0000000 0000000 0000000 0000000 0001111 0001111 0002222
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 4566444 4566444 4566444 4566444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [40 size 1] [50 size 3]
+NONATOMIC-FRAME k=391554 op=1 S: 0000000 0000000 0000000 0000112 0000112 0000112 0000112
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4545444 5454444 4646444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=413250 op=0 S: 0000000 0000000 0000000 0000010 0000101 0001010 0000202
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 4546444 5454444 4546444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=413250 op=1 S: 0000000 0000000 0000000 0000010 0000102 0001010 0000102
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4454444 5545444 4454444 6646444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=417528 op=0 S: 0000000 0000000 0000000 0000010 0001101 0000010 0002202
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 4546444 4546444 5454444 4546444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=417528 op=1 S: 0000000 0000000 0000000 0000102 0000102 0001010 0000102
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4333333 3553333 3663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4333333 3553333 3663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526846 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000022 0000033
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4333333 3563333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4333333 3563333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526846 op=1 S: 0000000 0000000 0000000 0000000 0000100 0000023 0000023
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4333333 4553333 4663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4333333 4553333 4663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526888 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000122 0000133
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4443333 3563333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4443333 3563333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526888 op=1 S: 0000000 0000000 0000000 0000000 0000111 0000023 0000023
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4333333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4333333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 4 8 c }  iso=0
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526895 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000123 0000123
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4443333 3553333 3663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4443333 3553333 3663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 4 8 c }  iso=0
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526895 op=1 S: 0000000 0000000 0000000 0000000 0000111 0000022 0000033
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4333333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4333333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526916 op=0 S: 0000000 0000000 0000000 0000000 0000100 0000222 0000333
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4563333 3563333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4563333 3563333 3563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=526916 op=1 S: 0000000 0000000 0000000 0000000 0000123 0000023 0000023
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4443333 4553333 4663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4443333 4553333 4663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=527139 op=0 S: 0000000 0000000 0000000 0000000 0000111 0000122 0000133
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4443333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4443333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+NONATOMIC-FRAME k=527139 op=1 S: 0000000 0000000 0000000 0000000 0000111 0000123 0000123
+  FRAME F={ 1 2 4 6 }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [30 size 1]
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 4 a }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [50 size 1]
+  FRAME F={ 1 2 6 a }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [50 size 1]
+  FRAME F={ 1 4 6 a }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [50 size 1]
+  FRAME F={ 1 2 8 a }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [50 size 1]
+  FRAME F={ 1 4 8 a }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [50 size 1]
+  FRAME F={ 1 6 8 a }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [40 size 1] [50 size 1]
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 6 c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [60 size 1]
+  FRAME F={ 1 4 6 c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 4 8 c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 6 8 c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 2 a c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 4 a c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 6 a c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 8 a c }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 2 4 e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [70 size 1]
+  FRAME F={ 1 2 6 e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [70 size 1]
+  FRAME F={ 1 4 6 e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [70 size 1]
+  FRAME F={ 1 2 8 e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [70 size 1]
+  FRAME F={ 1 4 8 e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [70 size 1]
+  FRAME F={ 1 6 8 e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [40 size 1] [70 size 1]
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 4 a e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 6 a e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 8 a e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 2 c e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 4 c e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 6 c e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 8 c e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 a c e }  iso=1
+   S_F: 4443333 5553333 6663333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [50 size 1] [60 size 1] [70 size 1]
+NONATOMIC-FRAME k=527159 op=0 S: 0000000 0000000 0000000 0000000 0000111 0000222 0000333
+  FRAME F={ 1 2 4 6 }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [30 size 1]
+  FRAME F={ 1 2 6 8 }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 4 6 8 }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1]
+  FRAME F={ 1 2 4 a }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [50 size 1]
+  FRAME F={ 1 2 6 a }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [50 size 1]
+  FRAME F={ 1 4 6 a }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [50 size 1]
+  FRAME F={ 1 2 8 a }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [50 size 1]
+  FRAME F={ 1 4 8 a }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [50 size 1]
+  FRAME F={ 1 6 8 a }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [40 size 1] [50 size 1]
+  FRAME F={ 1 2 4 c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [60 size 1]
+  FRAME F={ 1 2 6 c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [60 size 1]
+  FRAME F={ 1 4 6 c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [60 size 1]
+  FRAME F={ 1 2 8 c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 4 8 c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 6 8 c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [40 size 1] [60 size 1]
+  FRAME F={ 1 2 a c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 4 a c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 6 a c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 8 a c }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 1] [60 size 1]
+  FRAME F={ 1 2 4 e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [20 size 1] [70 size 1]
+  FRAME F={ 1 2 6 e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [30 size 1] [70 size 1]
+  FRAME F={ 1 4 6 e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [70 size 1]
+  FRAME F={ 1 2 8 e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [40 size 1] [70 size 1]
+  FRAME F={ 1 4 8 e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [40 size 1] [70 size 1]
+  FRAME F={ 1 6 8 e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [40 size 1] [70 size 1]
+  FRAME F={ 1 2 a e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 4 a e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 6 a e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 8 a e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [50 size 1] [70 size 1]
+  FRAME F={ 1 2 c e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [10 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 4 c e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 6 c e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [30 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 8 c e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [60 size 1] [70 size 1]
+  FRAME F={ 1 a c e }  iso=1
+   S_F: 4563333 4563333 4563333 3333333 3333333 3333333 3333333
+   Sigma_F reps (twin classes, as masks over S): [50 size 1] [60 size 1] [70 size 1]
+NONATOMIC-FRAME k=527159 op=1 S: 0000000 0000000 0000000 0000000 0000123 0000123 0000123
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5444444 4544444 4455444 4466444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=597890 op=0 S: 0000000 0000000 0000000 0001000 0000100 0000011 0000022
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5444444 4544444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [60 size 1]
+NONATOMIC-FRAME k=597890 op=1 S: 0000000 0000000 0000000 0001000 0000100 0000012 0000012
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5444444 4545444 5454444 4646444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=598437 op=0 S: 0000000 0000000 0000000 0001000 0000101 0001010 0000202
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5454444 4546444 4454444 4546444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [20 size 1] [50 size 1]
+NONATOMIC-FRAME k=598437 op=1 S: 0000000 0000000 0000000 0001010 0000102 0000010 0000102
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5445444 4554444 4554444 6446444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 3] [48 size 1]
+NONATOMIC-FRAME k=606973 op=0 S: 0000000 0000000 0000000 0001001 0000110 0000110 0002002
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5446444 4554444 4554444 5446444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 3] [48 size 1]
+NONATOMIC-FRAME k=606973 op=1 S: 0000000 0000000 0000000 0001002 0000110 0000110 0001002
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 5555444 6666444 6666444 6666444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [48 size 7]
+NONATOMIC-FRAME k=640722 op=0 S: 0000000 0000000 0000000 0001111 0001111 0001111 0002222
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 5666444 5666444 5666444 5666444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [40 size 1] [48 size 7]
+NONATOMIC-FRAME k=640722 op=1 S: 0000000 0000000 0000000 0001112 0001112 0001112 0001112
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5444444 4555444 4666444 4666444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 3]
+NONATOMIC-FRAME k=648452 op=0 S: 0000000 0000000 0000000 0001000 0000111 0000222 0000222
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5444444 4566444 4566444 4566444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 3]
+NONATOMIC-FRAME k=648452 op=1 S: 0000000 0000000 0000000 0001000 0000122 0000122 0000122
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5445444 4554444 4664444 6446444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 1] [48 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 5544444 6644444 4455444 4466444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1] [48 size 1]
+NONATOMIC-FRAME k=655524 op=0 S: 0000000 0000000 0000000 0001001 0000110 0000220 0002002
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5446444 4564444 4564444 5446444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 1] [48 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 5644444 5644444 4456444 4456444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1] [48 size 1]
+NONATOMIC-FRAME k=655524 op=1 S: 0000000 0000000 0000000 0001002 0000120 0000120 0001002
+  FRAME F={ 1 2 6 }  iso=1
+   S_F: 5445444 4564444 4564444 6446444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [8 size 1] [10 size 1] [30 size 1] [48 size 1]
+  FRAME F={ 1 4 6 }  iso=1
+   S_F: 5644444 5644444 4455444 4466444 4444444 4444444 4444444
+   Sigma_F reps (twin classes, as masks over S): [20 size 1] [30 size 1] [40 size 1] [48 size 1]
+NONATOMIC-FRAME k=656675 op=0 S: 0000000 0000000 0000000 0001001 0000120 0000120 0002002
+n=7 range=[0,836021) 3-nil=155  sanity(A_S reconstructs S)=155  certified(no non-atomic frame)=0  S with non-atomic frames=155 (frames=286, all reconstruct S unless reported)  subsets tried=6684  max|Pi|=10  fake frames (S_F !~= S, P(S_F) !~= P(S) by exact invariant)=8  problems=0

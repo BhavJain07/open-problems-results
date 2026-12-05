@@ -1,0 +1,13 @@
+[a=5 s=3] n=8 total=200000 no-split=189208 LFC-certified=10792 residual=0 | candidates=78 invalid(|F|>|N|)=53 iso=25 axiom-fail=0 residual-candidates=0 | split-S with only trivial singleton-like classes=10769
+[a=4 s=4] n=8 total=50000 no-split=39439 LFC-certified=10561 residual=0 | candidates=1814 invalid(|F|>|N|)=1339 iso=419 axiom-fail=56 residual-candidates=0 | split-S with only trivial singleton-like classes=10161
+[a=4 s=3] n=8 total=50000 no-split=45069 LFC-certified=4931 residual=0 | candidates=551 invalid(|F|>|N|)=0 iso=196 axiom-fail=355 residual-candidates=0 | split-S with only trivial singleton-like classes=4767
+[a=6 s=2] n=8 total=20000 no-split=20000 LFC-certified=0 residual=0 | candidates=0 invalid(|F|>|N|)=0 iso=0 axiom-fail=0 residual-candidates=0 | split-S with only trivial singleton-like classes=0
+[a=5 s=2] n=8 total=20000 no-split=20000 LFC-certified=0 residual=0 | candidates=0 invalid(|F|>|N|)=0 iso=0 axiom-fail=0 residual-candidates=0 | split-S with only trivial singleton-like classes=0
+[a=3 s=3] n=8 total=5000 no-split=4316 LFC-certified=684 residual=0 | candidates=548 invalid(|F|>|N|)=0 iso=238 axiom-fail=310 residual-candidates=0 | split-S with only trivial singleton-like classes=520
+[a=3 s=4] RESIDUAL c.. .aa .bc
+RESIDUAL bb. ac. ..c
+RESIDUAL c.a c.b c.a
+RESIDUAL c.a .c. b.b
+RESIDUAL .b. a.c .c.
+n=8 total=2000 no-split=1510 LFC-certified=485 residual=5 | candidates=718 invalid(|F|>|N|)=242 iso=200 axiom-fail=268 residual-candidates=8 | split-S with only trivial singleton-like classes=328
+[a=3 s=5] n=8 total=1000 no-split=660 LFC-certified=340 residual=0 | candidates=784 invalid(|F|>|N|)=551 iso=176 axiom-fail=57 residual-candidates=0 | split-S with only trivial singleton-like classes=191

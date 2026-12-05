@@ -1,0 +1,9 @@
+SUMMARY records=3 3nil=3 Thm6(mono)=0 Cor5=0 CritC=0 LFC=2 RESIDUAL=1 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=1) not3nil=0
+CUMULATIVE Cor5=0 Cor5+CritC=0 +LFC=2
+TIME total=0.01s (544 tables/s) split-S=3 in 0.01s (1820.3 us each)
+1 RESIDUAL cand=3 F4=0 iso=2 axioms=0 resid=1 resid_killed_by_F1x=0 resid_Pinv_differs=1 [SETTLED: every residual S_Sigma has P(S_Sigma) !~ P(S) by the exact invariant] cand[F={4,38,18,30,10} Sigma={3:1,2:1} S_Sigma=00000000.00000000.00000000.00000000.00000000.00000000.00000012.00000034 F1x=pass Pinv=differ@0]
+COUNT CERTIFIED-by-LFC 2
+COUNT RESIDUAL 1
+COUNT total=0.01s 1
+COUNT records=3 1
+COUNT Cor5=0 1

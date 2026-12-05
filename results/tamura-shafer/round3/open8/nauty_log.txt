@@ -1,0 +1,6 @@
+# Sat Dec  5 10:20:26 EST 2026 ts_exact on tables.bin (0=S code 767590464, 4=S_Sigma); members k:op, op=1 means opposite
+ISOMORPHIC P: 0:0 0:1  -- POTENTIAL COUNTEREXAMPLE
+ISOMORPHIC P: 4:0 4:1  -- POTENTIAL COUNTEREXAMPLE
+groups=1 members=4 isomorphic_pairs=2
+exit=3
+# expected matches: 0:0~0:1 (S self-dual), 4:0~4:1 (S_Sigma commutative); no 0:*~4:* match => P(S) !~ P(S_Sigma)

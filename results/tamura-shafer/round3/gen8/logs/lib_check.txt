@@ -1,0 +1,35 @@
+lib n=3: entries=18 3-nilpotent=2 (null=1) library-sd-flag mismatches=0
+  stratum a=1 s=2 (|N|=2): library=1 (selfdual 1, iso 1) generator=1  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+lib n=3: ALL STRATA IDENTICAL
+lib n=4: entries=126 3-nilpotent=9 (null=1) library-sd-flag mismatches=0
+  stratum a=1 s=2 (|N|=3): library=1 (selfdual 1, iso 1) generator=1  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=2 (|N|=2): library=7 (selfdual 6, iso 8) generator=7  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+lib n=4: ALL STRATA IDENTICAL
+lib n=5: entries=1160 3-nilpotent=85 (null=1) library-sd-flag mismatches=0
+  stratum a=1 s=2 (|N|=4): library=1 (selfdual 1, iso 1) generator=1  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=2 (|N|=3): library=7 (selfdual 6, iso 8) generator=7  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=3 s=2 (|N|=2): library=65 (selfdual 36, iso 94) generator=65  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=3 (|N|=3): library=11 (selfdual 7, iso 15) generator=11  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+lib n=5: ALL STRATA IDENTICAL
+lib n=6: entries=15973 3-nilpotent=2661 (null=1) library-sd-flag mismatches=0
+  stratum a=1 s=2 (|N|=5): library=1 (selfdual 1, iso 1) generator=1  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=2 (|N|=4): library=7 (selfdual 6, iso 8) generator=7  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=3 s=2 (|N|=3): library=65 (selfdual 36, iso 94) generator=65  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=4 s=2 (|N|=2): library=1666 (selfdual 392, iso 2940) generator=1666  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=3 (|N|=4): library=11 (selfdual 7, iso 15) generator=11  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=3 s=3 (|N|=3): library=905 (selfdual 203, iso 1607) generator=905  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=4 (|N|=4): library=5 (selfdual 4, iso 6) generator=5  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+lib n=6: ALL STRATA IDENTICAL
+lib n=7: entries=836021 3-nilpotent=609798 (null=1) library-sd-flag mismatches=0
+  stratum a=1 s=2 (|N|=6): library=1 (selfdual 1, iso 1) generator=1  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=2 (|N|=5): library=7 (selfdual 6, iso 8) generator=7  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=3 s=2 (|N|=4): library=65 (selfdual 36, iso 94) generator=65  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=4 s=2 (|N|=3): library=1666 (selfdual 392, iso 2940) generator=1666  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=5 s=2 (|N|=2): library=147832 (selfdual 6740, iso 288924) generator=147832  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=3 (|N|=5): library=11 (selfdual 7, iso 15) generator=11  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=3 s=3 (|N|=4): library=905 (selfdual 203, iso 1607) generator=905  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=4 s=3 (|N|=3): library=456209 (selfdual 11843, iso 900575) generator=456209  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=4 (|N|=5): library=5 (selfdual 4, iso 6) generator=5  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=3 s=4 (|N|=4): library=3095 (selfdual 372, iso 5818) generator=3095  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+  stratum a=2 s=5 (|N|=5): library=1 (selfdual 1, iso 1) generator=1  lib-dups=0 only-lib=0 only-gen=0  SAME SET
+lib n=7: ALL STRATA IDENTICAL

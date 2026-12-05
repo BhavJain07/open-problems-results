@@ -1,0 +1,30 @@
+== (3,5,4) sample=2000 seed=21
+SUMMARY records=2000 3nil=2000 Thm6(mono)=0 Cor5=1546 CritC=304 LFC=150 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.04s (54351 tables/s) split-S=454 in 0.03s (72.1 us each)
+== (3,5,3) sample=5000 seed=22
+SUMMARY records=5000 3nil=5000 Thm6(mono)=67 Cor5=4301 CritC=533 LFC=166 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.04s (119683 tables/s) split-S=699 in 0.03s (44.3 us each)
+== (3,5,5) sample=1000 seed=23
+SUMMARY records=1000 3nil=1000 Thm6(mono)=0 Cor5=644 CritC=215 LFC=140 RESIDUAL=1 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=1) not3nil=0
+TIME total=0.06s (16673 tables/s) split-S=356 in 0.06s (161.4 us each)
+== (2,6,2) sample=200 seed=29
+SUMMARY records=200 3nil=200 Thm6(mono)=200 Cor5=200 CritC=0 LFC=0 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.00s (307692 tables/s) split-S=0 in 0.00s (0.0 us each)
+== (2,6,3) sample=2000 seed=24
+SUMMARY records=2000 3nil=2000 Thm6(mono)=162 Cor5=1428 CritC=307 LFC=265 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.03s (73839 tables/s) split-S=572 in 0.02s (40.5 us each)
+== (2,6,4) sample=2000 seed=25
+SUMMARY records=2000 3nil=2000 Thm6(mono)=0 Cor5=822 CritC=0 LFC=389 RESIDUAL=789 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=789) not3nil=0
+TIME total=1.64s (1218 tables/s) split-S=1178 in 1.64s (1388.5 us each)
+== (2,6,5) sample=2000 seed=26
+SUMMARY records=2000 3nil=2000 Thm6(mono)=0 Cor5=0 CritC=0 LFC=2000 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.29s (7005 tables/s) split-S=2000 in 0.28s (140.4 us each)
+== (4,4,2) sample=20000 seed=30
+SUMMARY records=20000 3nil=20000 Thm6(mono)=20000 Cor5=20000 CritC=0 LFC=0 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.04s (510608 tables/s) split-S=0 in 0.00s (0.0 us each)
+== (4,4,3) sample=50000 seed=27
+SUMMARY records=50000 3nil=50000 Thm6(mono)=20 Cor5=45059 CritC=4788 LFC=153 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.29s (171232 tables/s) split-S=4941 in 0.19s (39.1 us each)
+== (4,4,4) sample=50000 seed=28
+SUMMARY records=50000 3nil=50000 Thm6(mono)=0 Cor5=39560 CritC=10062 LFC=378 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+TIME total=0.81s (61786 tables/s) split-S=10440 in 0.71s (68.1 us each)

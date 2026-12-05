@@ -1,0 +1,5 @@
+table 0: S NOT commutative (x=1 y=3: xy=6 yx=7)
+table 1: S NOT commutative (x=1 y=2: xy=5 yx=6)
+table 2: S NOT commutative (x=1 y=3: xy=5 yx=7)
+table 3: S NOT commutative (x=0 y=2: xy=5 yx=6)
+table 4: S commutative

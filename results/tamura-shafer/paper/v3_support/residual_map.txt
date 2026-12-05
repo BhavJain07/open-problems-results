@@ -1,0 +1,25 @@
+# Residual classes at order 8: tscert record index (0-based, in the gen8 split stream of the stratum/part)
+# -> gen8 code obtained by regenerating the stream (gen8 -n 8 -a A -s S [-part r/8] -out split | python3 -I pick.py IDX...).
+# Every code coincides with a "RESIDUAL code=..." line of the corresponding round3/run8/logs/lfc3_*.txt.
+# stratum(a,s) part  tscert_record  gen8_code   tscert verdict
+2 4  -   1        181             SETTLED(Pinv level 0)
+3 4  -   0        55312           SETTLED
+3 4  -   28       177472          SETTLED
+3 4  -   334      182529          SETTLED
+3 4  -   335      183553          SETTLED
+3 4  -   436      193877          SETTLED
+3 5  -   19       763375          SETTLED
+3 5  -   324      763435          SETTLED
+3 5  -   327      763460          SETTLED
+3 5  -   522      763376          SETTLED
+3 5  -   753      763436          SETTLED
+3 5  -   754      763461          SETTLED
+3 5  -   1207     1539031         SETTLED
+3 5  -   1214     1554656         SETTLED
+4 4  -   27       767590464       OPEN in tscert (Pinv agrees) -> settled by commutativity (round3/open8/check_comm.c)
+4 4  -   5192     101306512       SETTLED
+4 4  -   10212    235495568       SETTLED
+4 4  -   2315162  4289353045      SETTLED
+5 3  3/8 152532   219739614588    SETTLED
+# pinv0.py: independent ~60-line re-implementation (written for v3) of the level-0 invariant only;
+# pinv0_out.txt: one line per residual candidate (33 lines): code a s S_Sigma verdict commutativity of S and S_Sigma.

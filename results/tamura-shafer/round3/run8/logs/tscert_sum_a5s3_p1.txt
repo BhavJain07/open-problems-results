@@ -1,0 +1,3 @@
+SUMMARY records=12135562 3nil=12135562 Thm6(mono)=0 Cor5=0 CritC=12103611 LFC=31951 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+CUMULATIVE Cor5=0 Cor5+CritC=12103611 +LFC=12135562
+TIME total=520.57s (23312 tables/s) split-S=12135562 in 499.47s (41.2 us each)

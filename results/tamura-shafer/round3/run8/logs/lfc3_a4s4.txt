@@ -1,0 +1,5 @@
+RESIDUAL code=767590464 a=4 s=4
+RESIDUAL code=101306512 a=4 s=4
+RESIDUAL code=235495568 a=4 s=4
+RESIDUAL code=4289353045 a=4 s=4
+lfc3_stream n=8 a=4 s=4 filter=split: classes=3059636 no-split=0 criterionC=2943905 LFC-enum=115727 residual=4 | candidates=509820 invalid=367819 axiom-fail=16697 residual-candidates=9

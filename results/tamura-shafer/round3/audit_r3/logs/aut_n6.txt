@@ -1,0 +1,13 @@
+mode=aut n=6 objects(3-nil)=4672 mono(Thm6)=3068 nosplit(Cor5)=4422 mono-but-split=0
+  gen-not-auto                                       0
+  gen-moves-Z                                        0
+  Prop2(z-type change)                               0
+  Thm3(psibar not auto of P(Sbar))                   0
+  Thm4.1(P(K) not onto P(K'))                        0
+  Thm4.2/S1(orbit twin size)                         0
+  S1-S3 reject orbit elt of {t}                      0
+  CritC says certified but orbit elt not in twin class 0
+  Thm4.3(Q-twin of light U in K leaves K)            0
+  Lemma1a                                            0
+  Lemma1b                                            0
+  exotic(sanity count)                               11

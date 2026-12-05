@@ -1,0 +1,7 @@
+lfc3_stream n=8 a=5 s=3 filter=split: classes=176236 no-split=0 criterionC=175979 LFC-enum=257 residual=0 | candidates=800 invalid=537 axiom-fail=1 residual-candidates=0
+real 115.39
+user 109.08
+lfc3_stream n=8 a=4 s=4 filter=split: classes=152982 no-split=0 criterionC=147027 LFC-enum=5955 residual=0 | candidates=25899 invalid=18566 axiom-fail=841 residual-candidates=0
+real 109.29
+user 103.27
+lfc3_stream n=8 a=5 s=3 filter=split: classes=198006 no-split=0 criterionC=197464 LFC-enum=542 residual=0 | candidates=1804 invalid=1238 axiom-fail=9 residual-candidates=0

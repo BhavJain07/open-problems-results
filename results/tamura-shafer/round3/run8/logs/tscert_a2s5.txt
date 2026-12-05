@@ -1,0 +1,7 @@
+SUMMARY records=1 3nil=1 Thm6(mono)=0 Cor5=0 CritC=0 LFC=1 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+CUMULATIVE Cor5=0 Cor5+CritC=0 +LFC=1
+TIME total=0.00s (3497 tables/s) split-S=1 in 0.00s (235.0 us each)
+COUNT total=0.00s 1
+COUNT CERTIFIED-by-LFC 1
+COUNT records=1 1
+COUNT Cor5=0 1

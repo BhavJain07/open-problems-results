@@ -1,0 +1,11 @@
+verify n=3 a=1 s=2 iso+anti filter=all part=0/1: records=1 checked=1 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=1 split=0 split_selfdual=0 => iso=1 iso-split=0  OK
+verify n=4 a=2 s=2 iso+anti filter=all part=0/1: records=7 checked=7 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=6 split=0 split_selfdual=0 => iso=8 iso-split=0  OK
+verify n=5 a=2 s=3 iso+anti filter=all part=0/1: records=11 checked=11 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=7 split=4 split_selfdual=3 => iso=15 iso-split=5  OK
+verify n=6 a=2 s=4 iso+anti filter=all part=0/1: records=5 checked=5 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=4 split=3 split_selfdual=2 => iso=6 iso-split=4  OK
+verify n=7 a=2 s=5 iso+anti filter=all part=0/1: records=1 checked=1 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=1 split=1 split_selfdual=1 => iso=1 iso-split=1  OK
+verify n=5 a=3 s=2 iso+anti filter=all part=0/1: records=65 checked=65 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=36 split=0 split_selfdual=0 => iso=94 iso-split=0  OK
+verify n=6 a=3 s=3 iso+anti filter=all part=0/1: records=905 checked=905 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=203 split=143 split_selfdual=45 => iso=1607 iso-split=241  OK
+verify n=7 a=3 s=4 iso+anti filter=all part=0/1: records=3095 checked=3095 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=372 split=807 split_selfdual=120 => iso=5818 iso-split=1494  OK
+verify n=6 a=4 s=2 iso+anti filter=all part=0/1: records=1666 checked=1666 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=392 split=0 split_selfdual=0 => iso=2940 iso-split=0  OK
+verify n=7 a=4 s=3 iso+anti filter=all part=0/1: records=456209 checked=456209 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=11843 split=46069 split_selfdual=2285 => iso=900575 iso-split=89853  OK
+verify n=7 a=5 s=2 iso+anti filter=all part=0/1: records=147832 checked=147832 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=6740 split=0 split_selfdual=0 => iso=288924 iso-split=0  OK

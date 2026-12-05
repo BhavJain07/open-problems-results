@@ -1,0 +1,49 @@
+Check: Distler-Mitchell N(p,q), L(p,q) == direct Burnside for all m+k <= 10: OK
+
+Totals (non-null 3-nilpotent), order n:  iso  [A383885]   iso+anti  [A383886]   self-dual iso [D-M Table 5]
+  n= 3  1  1  1   MATCH
+  n= 4  9  8  7   MATCH
+  n= 5  118  84  50   MATCH
+  n= 6  4671  2660  649   MATCH
+  n= 7  1199989  609797  19605   MATCH
+  n= 8  3661522792  1831687022  1851252   MATCH
+  n= 9  105931872028455  52966239062973  606097491   MATCH
+  n=10  24834563582168716305  12417282095522918811  608877121317   MATCH
+
+Strata (a = #non-annihilators, s = |S^2|); count at every order n >= a+s.
+  a  s                    iso               iso+anti   self-dual(iso)
+  1  2                      1                     1               1
+  2  2                      8                     7               6
+  3  2                     94                    65              36
+  4  2                   2940                  1666             392
+  5  2                 288924                147832            6740
+  6  2               96637024              48426108          215192
+  2  3                     15                    11               7
+  3  3                   1607                   905             203
+  4  3                 900575                456209           11843
+  5  3             3534704355            1768123367         1542379
+  2  4                      6                     5               4
+  3  4                   5818                  3095             372
+  4  4               28974201              14523941           73681
+  2  5                      1                     1               1
+  3  5                   7223                  3809             395
+
+Order 8 by (a, |N| = 8-a, s):
+  (1,7,2) iso            1  iso+anti            1
+  (2,6,2) iso            8  iso+anti            7
+  (3,5,2) iso           94  iso+anti           65
+  (4,4,2) iso         2940  iso+anti         1666
+  (5,3,2) iso       288924  iso+anti       147832
+  (6,2,2) iso     96637024  iso+anti     48426108
+  (2,6,3) iso           15  iso+anti           11
+  (3,5,3) iso         1607  iso+anti          905
+  (4,4,3) iso       900575  iso+anti       456209
+  (5,3,3) iso   3534704355  iso+anti   1768123367
+  (2,6,4) iso            6  iso+anti            5
+  (3,5,4) iso         5818  iso+anti         3095
+  (4,4,4) iso     28974201  iso+anti     14523941
+  (2,6,5) iso            1  iso+anti            1
+  (3,5,5) iso         7223  iso+anti         3809
+  sum iso 3661522792  sum iso+anti 1831687022
+
+ALL CHECKS PASSED

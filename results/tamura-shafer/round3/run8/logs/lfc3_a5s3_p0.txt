@@ -1,0 +1,1 @@
+lfc3_stream n=8 a=5 s=3 filter=split: classes=11955285 no-split=0 criterionC=11924896 LFC-enum=30389 residual=0 | candidates=105982 invalid=73346 axiom-fail=731 residual-candidates=0

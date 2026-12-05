@@ -28,10 +28,10 @@
 \maketitle
 
 \begin{abstract}
-We study the capital-dependent Parrondo games of Harmer and Abbott with modulus~3. In them, a parameter $\eps\ge0$ is subtracted from every coin's win probability: $a=\tfrac12-\eps$, $p_1=\tfrac1{10}-\eps$, $p_2=\tfrac34-\eps$. Following the literature we call $\eps$ the \emph{house edge}; it is a probability shift, not a percentage. Velleman and Wagon found by search that ABABB has the largest drift among all periodic patterns of period at most~12 at $\eps=0.005$. Dinis (2008) reduced open-loop play to control of the belief distribution on a simplex and found numerically, at $\eps=0$, that ABABB is best over all sequences.
-We give the first rigorous proof of this optimality, as an exact certificate. For every $\eps\in[0,\,0.0936067181]$, a range that contains both $\eps=0$ and Velleman--Wagon's $\eps=0.005$, no \emph{open-loop} strategy has a larger long-run expected gain than ABABB. Here an open-loop strategy is any sequence of games fixed in advance or randomised independently of the outcomes, from any initial capital.
-The certificate is an exact average-reward Bellman inequality on the belief simplex. The relative value function is the maximum of 7 to 19 explicit linear functions, whose coefficients are rational functions of $\eps$ checked on 40 intervals.
-ABABB has positive drift only for $\eps<0.0363944\ldots$. On $(0.0363944,\,0.0936067181]$ it is therefore the \emph{least-losing} open-loop strategy. It ceases to be optimal beyond $\eps_\times=0.09360671814\ldots$, where its drift crosses that of ABABABB (a crossover between two losing strategies), and ABABABB is certified optimal on $[0.0936067182,\,1/10]$.
+We study the capital-dependent Parrondo games of Harmer and Abbott with modulus~3. In them, a parameter $\eps\ge0$ is subtracted from every coin's win probability: $a=\tfrac12-\eps$, $p_1=\tfrac1{10}-\eps$, $p_2=\tfrac34-\eps$. Following the literature we call $\eps$ the \emph{house edge}; it is a probability shift, not a percentage. As reported by Dinis (2008), Velleman and Wagon searched all periodic patterns of period at most~12 and found ABABB best. Dinis reduced open-loop play to control of the belief distribution on a simplex and found numerically, at $\eps=0$, that ABABB is best over all sequences.
+We give the first rigorous proof of this optimality, as an exact certificate. For every $\eps\in[0,\,0.0936067181]$, a range that contains both $\eps=0$ and the classic value $\eps=0.005$ of Harmer and Abbott, no \emph{open-loop} strategy has a larger long-run expected gain than ABABB. Here an open-loop strategy is any sequence of games fixed in advance or randomised independently of the outcomes, from any initial capital.
+The certificate is an exact average-reward Bellman inequality on the belief simplex. The relative value function is the maximum of explicit linear functions: 7 in the single-$\eps$ certificates at $\eps=0$ and $\eps=1/200$, and 8 to 19 in the parametric certificate, whose coefficients are rational functions of $\eps$ checked on 40 intervals covering $[0,\,0.0936067181]$.
+ABABB has positive drift only for $\eps<0.0363944\ldots$. On $(0.0363944,\,0.0936067181]$ it is therefore the \emph{least-losing} open-loop strategy. It ceases to be optimal beyond $\eps_\times=0.09360671814\ldots$, where its drift crosses that of ABABABB (a crossover between two losing strategies), and ABABABB is certified optimal on $[0.0936067182,\,1/10]$ by 32 further intervals (72 in all).
 As a corollary, for $\eps>0.0363944\ldots$ every open-loop strategy loses.
 We also give exact winning thresholds for the 50/50 mixture and for several patterns, together with a closed form $\sqrt{(37\sqrt{185}-503)/1352}=0.0137176\ldots$ for the largest edge that some random mixture survives.
 We certify the volume $V_M$ of the paradox region for $M=3,\dots,10$ to 15 significant digits with Arb ball quadrature; it is not monotone ($V_3<V_4>V_5>\dots>V_{10}$).
@@ -57,12 +57,12 @@ The qualitative picture is classical~\citep{HAT2000,PHA2000,Pyke2003,EthierLee20
 \item How large is the set of parameters where the paradox occurs?
 \end{enumerate}
 
-\paragraph{Main new result (Section~\ref{sec:openloop}).} Velleman and Wagon~\citep{VellemanWagon2001} enumerated all patterns of period $\le 12$ at $\eps=0.005$ and found ABABB best, with $0.0652471$ per game. We could not read their paper, so we cannot quote whether or how they stated a conjecture about longer periods. Dinis~\citep{Dinis2008} formulated open-loop play exactly as we do: as control of the distribution $(\pi_0,\pi_1,\pi_2)$ of the capital mod~3, solved as a closed-loop problem on the simplex. Using backward induction on a discretised grid at $\eps=0$, he concluded that ABABB is the best sequence of all. Later work cites this as settled~\citep{Luck2019,EthierLee2019}. His argument is numerical, with no error control.
+\paragraph{Main new result (Section~\ref{sec:openloop}).} As reported by Dinis~\citep{Dinis2008}, Velleman and Wagon~\citep{VellemanWagon2001} studied all periodic patterns of period $\le 12$ with symbolic computation and found ABABB best. We could not read their paper, so we cannot quote the parameter values they used, or whether or how they stated a conjecture about longer periods. Our exact recomputation (Section~\ref{sec:verify}) confirms that ABABB is best among these patterns at the classic value $\eps=0.005$ of Harmer and Abbott, with $0.0652471$ per game, and also at $\eps=0$. Dinis~\citep{Dinis2008} formulated open-loop play exactly as we do: as control of the distribution $(\pi_0,\pi_1,\pi_2)$ of the capital mod~3, solved as a closed-loop problem on the simplex. Using backward induction on a discretised grid at $\eps=0$, he concluded that ABABB is the best sequence of all. Later work cites this as settled~\citep{Luck2019,EthierLee2019}. His argument is numerical, with no error control.
 
 Our contributions here are four:
 \begin{itemize}
 \item the first rigorous proof, an exact-arithmetic Bellman certificate;
-\item validity on a whole range $\eps\in[0,0.0936067181]$, which includes Velleman--Wagon's $\eps=0.005$ and Dinis's $\eps=0$;
+\item validity on a whole range $\eps\in[0,0.0936067181]$, which includes the classic $\eps=0.005$ and Dinis's $\eps=0$;
 \item the observation that ABABB \emph{ceases to be optimal} beyond $\eps_\times=0.0936067181\ldots$, where ABABABB takes over (we found no prior mention of this crossover);
 \item the corollary that no open-loop strategy wins for $\eps>0.0363944$ (Theorem~\ref{thm:openloop}).
 \end{itemize}
@@ -80,7 +80,7 @@ Our contributions here are four:
 \item the 50/50 mixture's cubic, which is implicit in Pyke~\citep{Pyke2003};
 \item the optimal mixing probability, a corollary of Ethier--Lee~\citep{EthierLee2009};
 \item the fair-plus-fair theorem~\citep[Thm~4.1]{Pyke2003};
-\item the exact confirmation of the period-$\le12$ search~\citep{VellemanWagon2001}.
+\item the exact confirmation of the period-$\le12$ search of Velleman and Wagon~\citep{VellemanWagon2001}, as reported by Dinis~\citep{Dinis2008}.
 \end{itemize}
 
 \paragraph{Further prior work.} Costa, Fackrell and Taylor~\citep{CostaFackrellTaylor2005} studied the geometry of the winning and losing regions. Parrondo, Harmer and Abbott~\citep{PHA2000} compared parameter-space regions on a mesh. Ethier and Lee~\citep{EthierLee2012} computed exact paradox volumes for a different (spatial) model. Berresford and Rockett~\citep{BerresfordRockett2003} optimised mixtures over another family, and Key, K{\l}osek and Abbott~\citep{KeyKlosekAbbott2006} composed fair games into unfair ones. As far as we know, absolute volumes $V_M$ for the capital-dependent games, the pattern thresholds of Table~\ref{tab:thr} and a rigorous proof of ABABB's open-loop optimality, with its range of validity in $\eps$, have not appeared before.
@@ -171,7 +171,7 @@ For $M=2$ the mixture's drift is $\gamma(2a-1)+(1-\gamma)(p_1+p_2-1)$, a convex 
 \section{Open-loop optimality of ABABB: a rigorous proof}\label{sec:openloop}
 
 \begin{definition}
-An \emph{open-loop strategy} is a sequence $S_1,S_2,\ldots\in\{\mathrm A,\mathrm B\}$ of random variables that are independent of all coin flips. Deterministic sequences, periodic patterns and $\gamma$-mixtures are all open-loop. Strategies that look at the capital are not.
+An \emph{open-loop strategy} is a sequence $S_0,S_1,\ldots\in\{\mathrm A,\mathrm B\}$ of random variables that are independent of all coin flips. Deterministic sequences, periodic patterns and $\gamma$-mixtures are all open-loop. Strategies that look at the capital are not.
 \end{definition}
 
 Let $\pi_t\in\Delta^2$ be the law of $X_t\bmod 3$, conditional on the realised sequence $S$. Then
@@ -193,7 +193,7 @@ Summing along the belief path telescopes, and taking the expectation over $S$ pr
 \end{proof}
 By LP duality (minimax), a certificate of this form exists exactly when $\max_{\pi\in\Delta}\big(\pi\cdot v-h(\pi)\big)\le0$ for each $v=r_s+P_sc-g\mathbf 1$. The weights $\lambda$ are the dual certificate. If in addition $C$ contains vectors $c_0,\dots,c_{L-1}$ with $c_k=r_{s_k}+P_{s_k}c_{k+1}-g\mathbf1$ around a cycle $s_0\cdots s_{L-1}$, then the same telescoping shows that playing that cycle has long-run gain exactly $g$. So the cycle is optimal. This is the standard average-reward optimality inequality~\citep{Puterman1994}, applied to the belief process.
 
-\paragraph{Construction.} Take $g$ to be the exact ABABB drift and $c_0,\dots,c_4$ its relative values. These solve $(I-P_{\rm cyc})c_0=R-5g\mathbf1$, normalised by $c_0(0)=0$. Then repeatedly add any vector $r_s+P_sc-g\mathbf1$ that the current set does not yet dominate; a floating-point LP is used only to \emph{find} it. At $\eps=0.005$ and at $\eps=0$ this closes after two additions. The extra vectors are ``play A, then follow ABABB from phase~4'' and ``play BA, then the same''. Every strict inequality has slack at least $8\times10^{-3}$. The resulting $h$ is drawn in Figure~\ref{fig:simplex}.
+\paragraph{Construction.} Take $g$ to be the exact ABABB drift and $c_0,\dots,c_4$ its relative values. These solve $(I-P_{\rm cyc})c_0=R-5g\mathbf1$, where $R(x)$ is the expected total gain over one period of ABABB started at phase~0 in state~$x$, normalised by $c_0(0)=0$. Then repeatedly add any vector $r_s+P_sc-g\mathbf1$ that the current set does not yet dominate; a floating-point LP is used only to \emph{find} it. At $\eps=0.005$ and at $\eps=0$ this closes after two additions. The extra vectors are ``play A, then follow ABABB from phase~4'' and ``play BA, then the same''. Every strict inequality has slack at least $8\times10^{-3}$. The resulting $h$ is drawn in Figure~\ref{fig:simplex}.
 
 \paragraph{Parametric certificate.} Every vector above is a rational function of $\eps$. On an interval $[\eps_0,\eps_1]$ we fix the set $C$ (described by its prefix words) and constant rational weights $\lambda$. Each component of~\eqref{eq:dom} then becomes the statement that a polynomial is positive on $[\eps_0,\eps_1]$, after multiplying by a common denominator $Q(\eps)$ of degree at most $14$ whose sign is also checked. Bisection in $\eps$ produced:
 \begin{itemize}
@@ -215,7 +215,7 @@ The bound is attained: for the deterministic $S=$ ABABBABABB$\ldots$, $\tfrac1T\
 \item at $\eps=0$ it is $3613392/47747645$.
 \end{itemize}
 \item For every $\eps\in[0.0936067182,\,1/10]$ the same holds with ABABABB in place of ABABB.
-\item The difference $g_{\rm ABABB}-g_{\rm ABABABB}$ changes sign exactly once in the interval $[0,1/10]$, at $\eps_\times\in(0.0936067181,\,0.0936067182)$, the unique root there of a degree-24 integer polynomial. The denominator has no root in $[0,1/10]$, which the checker verifies with its own Sturm sequences. Hence ABABB is the optimal open-loop strategy for $\eps\le0.0936067181$ (in particular at Velleman--Wagon's $\eps=0.005$), and it ceases to be optimal for $\eps>\eps_\times$. Both drifts are negative there, so this is a crossover between two losing strategies.
+\item The difference $g_{\rm ABABB}-g_{\rm ABABABB}$ changes sign exactly once in the interval $[0,1/10]$, at $\eps_\times\in(0.0936067181,\,0.0936067182)$, the unique root there of a degree-24 integer polynomial. The denominator has no root in $[0,1/10]$, which the checker verifies with its own Sturm sequences. Hence ABABB is the optimal open-loop strategy for $\eps\le0.0936067181$ (in particular at the classic value $\eps=0.005$), and it ceases to be optimal for $\eps>\eps_\times$. Both drifts are negative there, so this is a crossover between two losing strategies.
 \end{enumerate}
 \end{theorem}
 \begin{proof}[Proof of part 1 from Lemma~\ref{lem:cert}]

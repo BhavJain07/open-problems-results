@@ -323,7 +323,7 @@ The correctness of Theorem~\ref{thm:main} rests on:
 The CEGAR program, the solvers and the hardware are not trusted.
 
 \subsection*{Lean}
-The file \texttt{Formal/Erdos/E580.lean} (Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}) states $\St(n)$ and proves Lemma~\ref{lem:odd} and the cases $n\le 3$. The file is written in Unicode; we show an ASCII transliteration:
+The file \texttt{lean/Formal/Erdos/E580.lean} of the repository (Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}) states $\St(n)$ and proves Lemma~\ref{lem:odd} and the cases $n\le 3$. The file is written in Unicode; we show an ASCII transliteration:
 \begin{verbatim}
 def Contains {V : Type*} {k : Nat} (G : SimpleGraph V)
     (T : SimpleGraph (Fin k)) : Prop :=
@@ -344,12 +344,12 @@ Both theorems depend only on the standard axioms (\texttt{propext}, \texttt{Clas
 
 \section{Concluding remarks}
 
-The vertex form of \#580 now holds for $n\le 25$. That is still far from Zhao's ineffective~$n_0$, so it does not settle the problem. Two natural next steps are a SAT-only certificate for $P_{12}$ and the case $m=13$ ($1301$ trees). At $m=12$ the non-path trees cost about $3$ CPU-hours of CEGAR and about $9$ CPU-hours of proving and checking, so $m=13$ looks feasible except for path-like trees.
+The vertex form of \#580 now holds for $n\le 25$. That is still far from Zhao's ineffective~$n_0$, so it does not settle the problem. Two natural next steps are a SAT-only certificate for $P_{12}$ and the case $m=13$ ($n=26,27$; $1301$ trees). At $m=12$ the non-path trees cost about $3$ CPU-hours of CEGAR and about $9$ CPU-hours of proving and checking, but $m=13$ is considerably harder than these figures suggest. We attempted it on the same (shared) machine and stopped after $71$ of the $1301$ trees had been certified in the same way. Even the most star-like trees on $13$ vertices needed up to about $480{,}000$ avoidance clauses, roughly five times as many as comparable trees at $m=12$. This partial run does not extend Theorem~\ref{thm:main}. Settling $m=13$ will probably need a better encoding or substantially more computing power, as well as a separate argument for path-like trees; the path $P_{13}$ itself is again covered by~\cite{BLW00}.
 
 We have not attempted the edge form, in which $n=2m$ and $|T|=m+1$. The proofs of Lemmas~\ref{lem:host} and~\ref{lem:leaf} appear to go through for $|T|=m+1$: $K_{m+1}$ still contains $T$, and the $L$-vertices still have degree $m=|T|-1$. So small cases of the edge form may be within reach of the same pipeline, but we make no claim about them here.
 
 \section*{Data and code availability}
-All code, base formulas, tree lists, gzipped avoidance-clause files, per-tree certificate records with SHA-256 hashes, validation logs, the audit scripts and the Lean file are available at \url{https://github.com/BhavJain07/open-problems-results} (archived at \url{https://doi.org/10.5281/zenodo.24763264}). From the clause files, every $F_T$ and both proofs can be regenerated with the stated solver versions. Re-running CEGAR itself may produce different clause sets. The kept clause files are the reference, and their hashes match the certificate records.
+All code, base formulas, tree lists, gzipped avoidance-clause files, per-tree certificate records with SHA-256 hashes, validation logs, the audit scripts and the Lean file are in the folder \texttt{results/erdos-580} (Lean file: \texttt{lean/Formal/Erdos/E580.lean}) of the public repository \url{https://github.com/BhavJain07/open-problems-results}, which is archived at \url{https://doi.org/10.5281/zenodo.24763264}. From the clause files, every $F_T$ and both proofs can be regenerated with the stated solver versions. Re-running CEGAR itself may produce different clause sets. The kept clause files are the reference, and their hashes match the certificate records.
 
 \section*{Acknowledgements}
 The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author; all claims were independently re-verified by separately written code. We thank the authors of CaDiCaL, Kissat, \texttt{drat-trim} and \texttt{cake\_lpr}, and the maintainers of the Erd\H{o}s problems website.

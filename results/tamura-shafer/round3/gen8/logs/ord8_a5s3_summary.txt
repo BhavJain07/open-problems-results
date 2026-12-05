@@ -1,0 +1,3 @@
+parts=8 generator: anti-classes=1768123367 selfdual=1542379 iso=3534704355 split(anti)=96102560 split(iso)=191981842 gen-cpu=1710s
+verifier: records=1768123367 selfdual=1542379 split=96102560 split_selfdual=223278 failing parts=0
+formula: anti=1768123367 iso=3534704355 selfdual=1542379  ->  ALL MATCH

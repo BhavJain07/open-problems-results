@@ -1,0 +1,15 @@
+dfstest a=1 s=2 tables=200000 (x2 modes; canonical random draws 400000): mismatches=0  OK
+dfstest a=2 s=2 tables=200000 (x2 modes; canonical random draws 282891): mismatches=0  OK
+dfstest a=2 s=3 tables=200000 (x2 modes; canonical random draws 157029): mismatches=0  OK
+dfstest a=3 s=2 tables=200000 (x2 modes; canonical random draws 111982): mismatches=0  OK
+dfstest a=3 s=3 tables=200000 (x2 modes; canonical random draws 48151): mismatches=0  OK
+dfstest a=3 s=4 tables=200000 (x2 modes; canonical random draws 21615): mismatches=0  OK
+dfstest a=4 s=2 tables=200000 (x2 modes; canonical random draws 30597): mismatches=0  OK
+dfstest a=4 s=3 tables=200000 (x2 modes; canonical random draws 11079): mismatches=0  OK
+dfstest a=4 s=4 tables=200000 (x2 modes; canonical random draws 4142): mismatches=0  OK
+dfstest a=5 s=2 tables=200000 (x2 modes; canonical random draws 6030): mismatches=0  OK
+dfstest a=5 s=3 tables=200000 (x2 modes; canonical random draws 1974): mismatches=0  OK
+dfstest a=6 s=2 tables=5000 (x2 modes; canonical random draws 16): mismatches=0  OK
+dfstest a=3 s=5 tables=200000 (x2 modes; canonical random draws 11789): mismatches=0  OK
+dfstest a=2 s=5 tables=200000 (x2 modes; canonical random draws 64628): mismatches=0  OK
+dfstest a=7 s=2 tables=5000 (x2 modes; canonical random draws 2): mismatches=0  OK

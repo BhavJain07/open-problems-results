@@ -20,10 +20,19 @@ Marco Damele and Andrea Loi, \emph{The {T}amura--{S}hafer problem for monoids},
 Andreas Distler, \emph{Classification and enumeration of finite semigroups},
   Ph.D. thesis, University of St Andrews, 2010.
 
+\bibitem{DJKK12}
+Andreas Distler, Chris Jefferson, Tom Kelsey, and Lars Kotthoff, \emph{The
+  semigroups of order 10}, Principles and Practice of Constraint Programming
+  (CP 2012), Lecture Notes in Comput. Sci., vol. 7514, Springer, Heidelberg,
+  2012, pp.~883--899.
+
+\bibitem{DM12}
+Andreas Distler and James~D. Mitchell, \emph{The number of nilpotent semigroups
+  of degree 3}, Electron. J. Combin. \textbf{19} (2012), no.~2, Paper 51.
+
 \bibitem{smallsemi}
-Andreas Distler and James~D. Mitchell, \emph{Smallsemi -- a library of small
-  semigroups}, GAP package, version 0.7.4,
-  \url{https://github.com/gap-packages/smallsemi}, 2024.
+\bysame, \emph{Smallsemi -- a library of small semigroups}, GAP package,
+  version 0.7.4, \url{https://github.com/gap-packages/smallsemi}, 2024.
 
 \bibitem{GZ14}
 Aiping Gan and Xianzhong Zhao, \emph{Global determinism of {C}lifford
@@ -73,8 +82,12 @@ E.~M. Mogiljanskaja, \emph{Non-isomorphic semigroups with isomorphic semigroups
 
 \bibitem{OEIS}
 {OEIS Foundation Inc.}, \emph{The {O}n-{L}ine {E}ncyclopedia of {I}nteger
-  {S}equences}, \url{https://oeis.org}, 2026, Sequences A027851, A058133,
-  A383885.
+  {S}equences}, \url{https://oeis.org}, 2026, Sequences A001423, A027851,
+  A058133, A383885, A383886.
+
+\bibitem{SYT94}
+S.~Satoh, K.~Yama, and M.~Tokizawa, \emph{Semigroups of order 8}, Semigroup
+  Forum \textbf{49} (1994), 7--29.
 
 \bibitem{Sha67}
 Jean Shafer, \emph{Note on power semigroups}, Math. Japon. \textbf{12} (1967),

@@ -1,0 +1,10 @@
+verify n=8 a=3 s=2 iso+anti filter=all part=0/1: records=65 checked=65 | non-canonical=0 bad-table=0 not-split-in-split-file=0 duplicates=0 | selfdual=36 split=0 split_selfdual=0 => iso=94 iso-split=0  OK
+gen8 a=3 s=2 n=8 mode=iso+anti part=0/1 lev=2 rate=1 seed=0
+  parents seen=9 used=9
+  level 1: candidates=2 canonical=2
+  level 2: candidates=16 canonical=9
+  level 3: candidates=288 canonical=74
+  classes=65 selfdual=36 split=0 split_selfdual=0  => iso-classes=94 iso-split=0
+  rejected leaves: nonsurjective=1 isolated=8   written=65
+  |Aut| buckets [1,2-3,4-7,...]: 44 18 3 0 0 0 0 0
+  cpu=0.00s

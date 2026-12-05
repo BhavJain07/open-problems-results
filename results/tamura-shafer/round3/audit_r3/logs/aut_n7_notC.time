@@ -1,0 +1,1 @@
+./aud3 aut 7 $W 1 logs/notC_n7.txt > logs/aut_n7_notC.txt  470.31s user 9.59s system 88% cpu 9:05.22 total

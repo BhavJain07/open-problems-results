@@ -1,0 +1,3 @@
+SUMMARY records=46069 3nil=46069 Thm6(mono)=0 Cor5=0 CritC=44344 LFC=1725 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+CUMULATIVE Cor5=0 Cor5+CritC=44344 +LFC=46069
+TIME total=1.96s (23485 tables/s) split-S=46069 in 1.88s (40.8 us each)

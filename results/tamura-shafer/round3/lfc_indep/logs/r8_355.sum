@@ -1,0 +1,3 @@
+SUMMARY records=1000 3nil=1000 Thm6(mono)=0 Cor5=644 CritC=215 LFC=140 RESIDUAL=1 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=1) not3nil=0
+CUMULATIVE Cor5=644 Cor5+CritC=859 +LFC=999
+TIME total=0.06s (16673 tables/s) split-S=356 in 0.06s (161.4 us each)

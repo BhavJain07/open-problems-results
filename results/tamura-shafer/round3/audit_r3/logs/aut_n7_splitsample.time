@@ -1,0 +1,1 @@
+./aud3 aut 7 $W 1 logs/splitsample_n7.txt > logs/aut_n7_splitsample.txt  270.25s user 3.58s system 92% cpu 4:55.21 total

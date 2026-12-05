@@ -1,0 +1,8 @@
+SUMMARY records=143 3nil=143 Thm6(mono)=0 Cor5=0 CritC=106 LFC=37 RESIDUAL=0 (residual all-cands-killed-by-F1x=0, all-cands-Pinv-differ=0) not3nil=0
+CUMULATIVE Cor5=0 Cor5+CritC=106 +LFC=143
+TIME total=0.01s (17361 tables/s) split-S=143 in 0.01s (54.8 us each)
+COUNT CERTIFIED-by-LFC 37
+COUNT records=143 1
+COUNT total=0.01s 1
+COUNT Cor5=0 1
+COUNT CERTIFIED-by-CritC 106

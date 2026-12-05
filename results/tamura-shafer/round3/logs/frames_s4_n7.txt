@@ -1,0 +1,404 @@
+['k=137', 'op=0'] A= [4, 5, 6] rows: ..p ..p qr.
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=137', 'op=1'] A= [4, 5, 6] rows: ..q ..r pp.
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=152', 'op=0'] A= [4, 5, 6] rows: ..p ..q pr.
+    F = {.} {p} {pq} {pr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+['k=11777', 'op=0'] A= [4, 5, 6] rows: ... ... qrp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=11777', 'op=1'] A= [4, 5, 6] rows: ..q ..r ..p
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=12252', 'op=0'] A= [4, 5, 6] rows: ..p ..p qrp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=12252', 'op=1'] A= [4, 5, 6] rows: ..q ..r ppp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=12996', 'op=0'] A= [4, 5, 6] rows: ..q ..q qrp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+['k=12996', 'op=1'] A= [4, 5, 6] rows: ..q ..r qqp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+['k=13005', 'op=0'] A= [4, 5, 6] rows: ..q ..r qrp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=86882', 'op=0'] A= [4, 5, 6] rows: ... qpp rpp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=86882', 'op=1'] A= [4, 5, 6] rows: .qr .pp .pp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=88823', 'op=0'] A= [4, 5, 6] rows: .pp qpp rpp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=88823', 'op=1'] A= [4, 5, 6] rows: .qr ppp ppp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=89905', 'op=0'] A= [4, 5, 6] rows: .qq qpp rpp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=89905', 'op=1'] A= [4, 5, 6] rows: .qr qpp qpp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=90121', 'op=0'] A= [4, 5, 6] rows: .qr qpp rpp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=203398', 'op=0'] A= [5, 6] rows: pp rq
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (5)x1 (5,6)x1
+    F = {.} {q} {pq} {qr} {pqr} iso=0
+    Sigma: (6)x1 (5,6)x1
+['k=203398', 'op=1'] A= [5, 6] rows: pr pq
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (5)x1 (5,6)x1
+    F = {.} {q} {pq} {qr} {pqr} iso=0
+    Sigma: (6)x1 (5,6)x1
+['k=203441', 'op=0'] A= [5, 6] rows: pr rq
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (5)x1 (5,6)x1
+    F = {.} {q} {qr} {pqr} iso=1
+    Sigma: (6)x1 (5,6)x1
+['k=203494', 'op=0'] A= [4, 5, 6] rows: ... ppp rqq
+    F = {.} {p} {pq} {pr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=203494', 'op=1'] A= [4, 5, 6] rows: .pr .pq .pq
+    F = {.} {p} {pq} {pr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=203621', 'op=0'] A= [4, 5, 6] rows: ... rpp rqq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=203621', 'op=1'] A= [4, 5, 6] rows: .rr .pq .pq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=203623', 'op=0'] A= [4, 5, 6] rows: ... rpq rpq
+    F = {.} {p} {q} {pq} iso=0
+    Sigma: (5)x1 (6)x1 (5,6)x1
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=203623', 'op=1'] A= [4, 5, 6] rows: .rr .pp .qq
+    F = {.} {p} {q} {pq} iso=0
+    Sigma: (5)x1 (6)x1 (5,6)x1
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=206485', 'op=0'] A= [4, 5, 6] rows: .pq rpq rpq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=206485', 'op=1'] A= [4, 5, 6] rows: .rr ppp qqq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=207104', 'op=0'] A= [4, 5, 6] rows: .rr rpp rqq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=207104', 'op=1'] A= [4, 5, 6] rows: .rr rpq rpq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=291232', 'op=0'] A= [4, 5, 6] rows: p.. qpp rpp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=291232', 'op=1'] A= [4, 5, 6] rows: pqr .pp .pp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=292782', 'op=0'] A= [4, 5, 6] rows: ppp ppp qrp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=292782', 'op=1'] A= [4, 5, 6] rows: ppq ppr ppp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=293077', 'op=0'] A= [4, 5, 6] rows: ppq ppq qrp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+['k=293077', 'op=1'] A= [4, 5, 6] rows: ppq ppr qqp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+['k=293091', 'op=0'] A= [4, 5, 6] rows: ppq ppr qrp
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+['k=383565', 'op=0'] A= [4, 5, 6] rows: p.. .pp .rq
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=383565', 'op=1'] A= [4, 5, 6] rows: p.. .pr .pq
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=383627', 'op=0'] A= [4, 5, 6] rows: p.. .pr .rq
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=383891', 'op=0'] A= [4, 5, 6] rows: p.. rpp rqq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=383891', 'op=1'] A= [4, 5, 6] rows: prr .pq .pq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=383904', 'op=0'] A= [4, 5, 6] rows: p.. rpq rpq
+    F = {.} {p} {q} {pq} iso=0
+    Sigma: (5)x1 (6)x1 (5,6)x1
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=383904', 'op=1'] A= [4, 5, 6] rows: prr .pp .qq
+    F = {.} {p} {q} {pq} iso=0
+    Sigma: (5)x1 (6)x1 (5,6)x1
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+['k=387326', 'op=0'] A= [4, 5, 6] rows: ppq ppq rrq
+    F = {.} {q} {qr} {pqr} iso=1
+    Sigma: (6)x1 (4,6)x3
+['k=387326', 'op=1'] A= [4, 5, 6] rows: ppr ppr qqq
+    F = {.} {q} {qr} {pqr} iso=1
+    Sigma: (6)x1 (4,6)x3
+['k=387934', 'op=0'] A= [4, 5, 6] rows: ppr ppr rrq
+    F = {.} {q} {qr} {pqr} iso=1
+    Sigma: (6)x1 (4,6)x3
+['k=389780', 'op=0'] A= [4, 5, 6] rows: prp rpr qrq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (4,6)x1
+['k=389780', 'op=1'] A= [4, 5, 6] rows: prq rpr prq
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (5)x1 (4,6)x1
+['k=526846', 'op=0'] A= [4, 5, 6] rows: p.. .qq .rr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=526846', 'op=1'] A= [4, 5, 6] rows: p.. .qr .qr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=526888', 'op=0'] A= [4, 5, 6] rows: p.. pqq prr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=526888', 'op=1'] A= [4, 5, 6] rows: ppp .qr .qr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=526895', 'op=0'] A= [4, 5, 6] rows: p.. pqr pqr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+    F = {.} {q} {r} {qr} iso=0
+    Sigma: (5)x1 (6)x1 (5,6)x1
+['k=526895', 'op=1'] A= [4, 5, 6] rows: ppp .qq .rr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+    F = {.} {q} {r} {qr} iso=0
+    Sigma: (5)x1 (6)x1 (5,6)x1
+['k=526916', 'op=0'] A= [4, 5, 6] rows: p.. qqq rrr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=526916', 'op=1'] A= [4, 5, 6] rows: pqr .qr .qr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=527139', 'op=0'] A= [4, 5, 6] rows: ppp pqq prr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=527139', 'op=1'] A= [4, 5, 6] rows: ppp pqr pqr
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+['k=527159', 'op=0'] A= [4, 5, 6] rows: ppp qqq rrr
+    F = {.} {p} {q} {pq} iso=1
+    Sigma: (4)x1 (5)x1 (4,5)x1
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+    F = {.} {p} {q} {pr} iso=1
+    Sigma: (4)x1 (5)x1 (4,6)x1
+    F = {.} {p} {pq} {pr} iso=1
+    Sigma: (4)x1 (4,5)x1 (4,6)x1
+    F = {.} {q} {pq} {pr} iso=1
+    Sigma: (5)x1 (4,5)x1 (4,6)x1
+    F = {.} {p} {r} {pr} iso=1
+    Sigma: (4)x1 (6)x1 (4,6)x1
+    F = {.} {q} {r} {pr} iso=1
+    Sigma: (5)x1 (6)x1 (4,6)x1
+    F = {.} {pq} {r} {pr} iso=1
+    Sigma: (4,5)x1 (6)x1 (4,6)x1
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {pq} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (5,6)x1
+    F = {.} {q} {pq} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+    F = {.} {q} {r} {qr} iso=1
+    Sigma: (5)x1 (6)x1 (5,6)x1
+    F = {.} {pq} {r} {qr} iso=1
+    Sigma: (4,5)x1 (6)x1 (5,6)x1
+    F = {.} {p} {pr} {qr} iso=1
+    Sigma: (4)x1 (4,6)x1 (5,6)x1
+    F = {.} {q} {pr} {qr} iso=1
+    Sigma: (5)x1 (4,6)x1 (5,6)x1
+    F = {.} {pq} {pr} {qr} iso=1
+    Sigma: (4,5)x1 (4,6)x1 (5,6)x1
+    F = {.} {r} {pr} {qr} iso=1
+    Sigma: (6)x1 (4,6)x1 (5,6)x1
+    F = {.} {p} {q} {pqr} iso=1
+    Sigma: (4)x1 (5)x1 (4,5,6)x1
+    F = {.} {p} {pq} {pqr} iso=1
+    Sigma: (4)x1 (4,5)x1 (4,5,6)x1
+    F = {.} {q} {pq} {pqr} iso=1
+    Sigma: (5)x1 (4,5)x1 (4,5,6)x1
+    F = {.} {p} {r} {pqr} iso=1
+    Sigma: (4)x1 (6)x1 (4,5,6)x1
+    F = {.} {q} {r} {pqr} iso=1
+    Sigma: (5)x1 (6)x1 (4,5,6)x1
+    F = {.} {pq} {r} {pqr} iso=1
+    Sigma: (4,5)x1 (6)x1 (4,5,6)x1
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (4)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {q} {pr} {pqr} iso=1
+    Sigma: (5)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {pq} {pr} {pqr} iso=1
+    Sigma: (4,5)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {r} {pr} {pqr} iso=1
+    Sigma: (6)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {p} {qr} {pqr} iso=1
+    Sigma: (4)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {q} {qr} {pqr} iso=1
+    Sigma: (5)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {pq} {qr} {pqr} iso=1
+    Sigma: (4,5)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {r} {qr} {pqr} iso=1
+    Sigma: (6)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {pr} {qr} {pqr} iso=1
+    Sigma: (4,6)x1 (5,6)x1 (4,5,6)x1
+['k=527159', 'op=1'] A= [4, 5, 6] rows: pqr pqr pqr
+    F = {.} {p} {q} {pq} iso=1
+    Sigma: (4)x1 (5)x1 (4,5)x1
+    F = {.} {p} {pq} {r} iso=1
+    Sigma: (4)x1 (4,5)x1 (6)x1
+    F = {.} {q} {pq} {r} iso=1
+    Sigma: (5)x1 (4,5)x1 (6)x1
+    F = {.} {p} {q} {pr} iso=1
+    Sigma: (4)x1 (5)x1 (4,6)x1
+    F = {.} {p} {pq} {pr} iso=1
+    Sigma: (4)x1 (4,5)x1 (4,6)x1
+    F = {.} {q} {pq} {pr} iso=1
+    Sigma: (5)x1 (4,5)x1 (4,6)x1
+    F = {.} {p} {r} {pr} iso=1
+    Sigma: (4)x1 (6)x1 (4,6)x1
+    F = {.} {q} {r} {pr} iso=1
+    Sigma: (5)x1 (6)x1 (4,6)x1
+    F = {.} {pq} {r} {pr} iso=1
+    Sigma: (4,5)x1 (6)x1 (4,6)x1
+    F = {.} {p} {q} {qr} iso=1
+    Sigma: (4)x1 (5)x1 (5,6)x1
+    F = {.} {p} {pq} {qr} iso=1
+    Sigma: (4)x1 (4,5)x1 (5,6)x1
+    F = {.} {q} {pq} {qr} iso=1
+    Sigma: (5)x1 (4,5)x1 (5,6)x1
+    F = {.} {p} {r} {qr} iso=1
+    Sigma: (4)x1 (6)x1 (5,6)x1
+    F = {.} {q} {r} {qr} iso=1
+    Sigma: (5)x1 (6)x1 (5,6)x1
+    F = {.} {pq} {r} {qr} iso=1
+    Sigma: (4,5)x1 (6)x1 (5,6)x1
+    F = {.} {p} {pr} {qr} iso=1
+    Sigma: (4)x1 (4,6)x1 (5,6)x1
+    F = {.} {q} {pr} {qr} iso=1
+    Sigma: (5)x1 (4,6)x1 (5,6)x1
+    F = {.} {pq} {pr} {qr} iso=1
+    Sigma: (4,5)x1 (4,6)x1 (5,6)x1
+    F = {.} {r} {pr} {qr} iso=1
+    Sigma: (6)x1 (4,6)x1 (5,6)x1
+    F = {.} {p} {q} {pqr} iso=1
+    Sigma: (4)x1 (5)x1 (4,5,6)x1
+    F = {.} {p} {pq} {pqr} iso=1
+    Sigma: (4)x1 (4,5)x1 (4,5,6)x1
+    F = {.} {q} {pq} {pqr} iso=1
+    Sigma: (5)x1 (4,5)x1 (4,5,6)x1
+    F = {.} {p} {r} {pqr} iso=1
+    Sigma: (4)x1 (6)x1 (4,5,6)x1
+    F = {.} {q} {r} {pqr} iso=1
+    Sigma: (5)x1 (6)x1 (4,5,6)x1
+    F = {.} {pq} {r} {pqr} iso=1
+    Sigma: (4,5)x1 (6)x1 (4,5,6)x1
+    F = {.} {p} {pr} {pqr} iso=1
+    Sigma: (4)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {q} {pr} {pqr} iso=1
+    Sigma: (5)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {pq} {pr} {pqr} iso=1
+    Sigma: (4,5)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {r} {pr} {pqr} iso=1
+    Sigma: (6)x1 (4,6)x1 (4,5,6)x1
+    F = {.} {p} {qr} {pqr} iso=1
+    Sigma: (4)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {q} {qr} {pqr} iso=1
+    Sigma: (5)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {pq} {qr} {pqr} iso=1
+    Sigma: (4,5)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {r} {qr} {pqr} iso=1
+    Sigma: (6)x1 (5,6)x1 (4,5,6)x1
+    F = {.} {pr} {qr} {pqr} iso=1
+    Sigma: (4,6)x1 (5,6)x1 (4,5,6)x1
+Counter({('{.}', '{p}', '{qr}', '{q}'): 35, ('{.}', '{p}', '{qr}', '{r}'): 29, ('{.}', '{pq}', '{p}', '{r}'): 16, ('{.}', '{pq}', '{q}', '{r}'): 10, ('{.}', '{pqr}', '{pr}', '{p}'): 8, ('{.}', '{pqr}', '{qr}', '{q}'): 6, ('{.}', '{pq}', '{p}', '{q}'): 6, ('{.}', '{pq}', '{pr}', '{p}'): 5, ('{.}', '{qr}', '{q}', '{r}'): 4, ('{.}', '{pqr}', '{pq}', '{qr}', '{q}'): 2, ('{.}', '{pr}', '{p}', '{q}'): 2, ('{.}', '{pq}', '{pr}', '{q}'): 2, ('{.}', '{pr}', '{p}', '{r}'): 2, ('{.}', '{pr}', '{q}', '{r}'): 2, ('{.}', '{pq}', '{pr}', '{r}'): 2, ('{.}', '{pq}', '{p}', '{qr}'): 2, ('{.}', '{pq}', '{qr}', '{q}'): 2, ('{.}', '{pq}', '{qr}', '{r}'): 2, ('{.}', '{pr}', '{p}', '{qr}'): 2, ('{.}', '{pr}', '{qr}', '{q}'): 2, ('{.}', '{pq}', '{pr}', '{qr}'): 2, ('{.}', '{pr}', '{qr}', '{r}'): 2, ('{.}', '{pqr}', '{p}', '{q}'): 2, ('{.}', '{pqr}', '{pq}', '{p}'): 2, ('{.}', '{pqr}', '{pq}', '{q}'): 2, ('{.}', '{pqr}', '{p}', '{r}'): 2, ('{.}', '{pqr}', '{q}', '{r}'): 2, ('{.}', '{pqr}', '{pq}', '{r}'): 2, ('{.}', '{pqr}', '{pr}', '{q}'): 2, ('{.}', '{pqr}', '{pq}', '{pr}'): 2, ('{.}', '{pqr}', '{pr}', '{r}'): 2, ('{.}', '{pqr}', '{p}', '{qr}'): 2, ('{.}', '{pqr}', '{pq}', '{qr}'): 2, ('{.}', '{pqr}', '{qr}', '{r}'): 2, ('{.}', '{pqr}', '{pr}', '{qr}'): 2})

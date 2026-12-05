@@ -1,0 +1,5 @@
+66 CERTIFIED-by-CritC
+71 CERTIFIED-by-LFC cand=3 F4=0 iso=1 axioms=2 resid=0
+100 CERTIFIED-by-CritC
+101 CERTIFIED-by-LFC cand=3 F4=0 iso=3 axioms=0 resid=0
+102 CERTIFIED-by-LFC cand=3 F4=0 iso=3 axioms=0 resid=0

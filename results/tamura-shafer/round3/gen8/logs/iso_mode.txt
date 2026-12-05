@@ -1,0 +1,13 @@
+iso a=1 s=2   classes=1 selfdual=0 split=0 split_selfdual=0   cpu=0.00s 
+iso a=2 s=2   classes=8 selfdual=0 split=0 split_selfdual=0   cpu=0.00s 
+iso a=3 s=2   classes=94 selfdual=0 split=0 split_selfdual=0   cpu=0.00s 
+iso a=4 s=2   classes=2940 selfdual=0 split=0 split_selfdual=0   cpu=0.00s 
+iso a=5 s=2   classes=288924 selfdual=0 split=0 split_selfdual=0   cpu=0.19s 
+iso a=2 s=3   classes=15 selfdual=0 split=5 split_selfdual=0   cpu=0.00s 
+iso a=3 s=3   classes=1607 selfdual=0 split=241 split_selfdual=0   cpu=0.00s 
+iso a=4 s=3   classes=900575 selfdual=0 split=89853 split_selfdual=0   cpu=0.34s 
+iso a=2 s=4   classes=6 selfdual=0 split=4 split_selfdual=0   cpu=0.00s 
+iso a=3 s=4   classes=5818 selfdual=0 split=1494 split_selfdual=0   cpu=0.00s 
+iso a=4 s=4   classes=28974201 selfdual=0 split=6096908 split_selfdual=0   cpu=11.80s 
+iso a=2 s=5   classes=1 selfdual=0 split=1 split_selfdual=0   cpu=0.00s 
+iso a=3 s=5   classes=7223 selfdual=0 split=2674 split_selfdual=0   cpu=0.00s 

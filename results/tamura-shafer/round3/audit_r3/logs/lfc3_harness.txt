@@ -1,0 +1,6 @@
+HARNESS: split S with no iso candidate=0, singleton classes rejected by filters=0
+n=5 total=119 no-split=114 LFC-certified=5 residual=0 | candidates=9 invalid(|F|>|N|)=0 iso=7 axiom-fail=2 residual-candidates=0 | split-S with only trivial singleton-like classes=2
+HARNESS: split S with no iso candidate=0, singleton classes rejected by filters=0
+n=6 total=4672 no-split=4422 LFC-certified=250 residual=0 | candidates=213 invalid(|F|>|N|)=99 iso=103 axiom-fail=11 residual-candidates=0 | split-S with only trivial singleton-like classes=184
+HARNESS: split S with no iso candidate=0, singleton classes rejected by filters=0
+n=7 total=1199990 no-split=1108392 LFC-certified=91596 residual=2 | candidates=13613 invalid(|F|>|N|)=8419 iso=4535 axiom-fail=657 residual-candidates=2 | split-S with only trivial singleton-like classes=87852

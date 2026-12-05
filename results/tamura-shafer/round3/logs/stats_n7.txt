@@ -1,0 +1,13 @@
+a=0 N=7 s=1 total=1 mono=1 cand=0 nonatomicframe=0
+a=1 N=6 s=2 total=1 mono=1 cand=0 nonatomicframe=0
+a=2 N=5 s=2 total=8 mono=8 cand=0 nonatomicframe=0
+a=2 N=5 s=3 total=15 mono=2 cand=11 nonatomicframe=2
+a=2 N=5 s=4 total=6 mono=0 cand=6 nonatomicframe=3
+a=2 N=5 s=5 total=1 mono=0 cand=1 nonatomicframe=1
+a=3 N=4 s=2 total=94 mono=94 cand=0 nonatomicframe=0
+a=3 N=4 s=3 total=1607 mono=22 cand=693 nonatomicframe=11
+a=3 N=4 s=4 total=5818 mono=3 cand=5558 nonatomicframe=58
+a=4 N=3 s=2 total=2940 mono=2940 cand=0 nonatomicframe=0
+a=4 N=3 s=3 total=900575 mono=528 cand=91703 nonatomicframe=80
+a=5 N=2 s=2 total=288924 mono=288924 cand=0 nonatomicframe=0
+TOTAL n=7 total=1199990 mono=292523 cand=97972 nonatomicframe=155

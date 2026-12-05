@@ -1,0 +1,3 @@
+n46_t2 cnf_sha256=34cb008542126899c16bfbc49903dab782a6554a657d7fa162ae4860d816026a cadical_exit=20 solve=1s lrat=2900KB lrat_sha256=78886c24cb06a2fb6fb3bde333ba864116a9cc8d11eafd007e4de3b7fd60147d cake_lpr=[s VERIFIED UNSAT] check=1s
+n46v2s cnf_sha256=9931f1edf5ac6385579fe305d4a19e8f6d9d3f0e115187430699991c4b8a67ba cadical_exit=20 solve=339s lrat=1392960KB lrat_sha256=f428e98f8ff6a9001b9fda16779c85b8cc3f5f43692dcb9b364d44dfb20c21a9 cake_lpr=[s VERIFIED UNSAT] check=69s
+DONE

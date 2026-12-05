@@ -9,7 +9,7 @@ A case is CERTIFIED if
  (c) CNC (case49.sh): coverage of leaves.txt VERIFIED (complement.txt) and every leaf either VERIFIED
      in results.txt (kissat+drat-trim) or RESOLVED in <m>/adapt.
 usage: audit49.py [--case m]"""
-import os, sys
+import os, re, sys
 R = 'results/cert49'
 reps = [l.strip() for l in open('results/mvec_reps.txt') if l.strip()]
 summ = open(R + '/summary.txt').read().split('\n') if os.path.exists(R + '/summary.txt') else []
@@ -49,7 +49,7 @@ def status(m):
         leaves = [P(l)[:-1] for l in open(d + '/leaves.txt') if not l.startswith('c')]
         done = set(int(l.split()[0]) for l in open(d + '/results.txt') if ' VERIFIED' in l) if os.path.exists(d + '/results.txt') else set()
         left = [i for i in range(len(leaves)) if i not in done and not resolved(leaves[i], VER, SPL, KIDS)]
-        if 'VERIFIED' in comp and not left: return 'CERTIFIED cnc'
+        if re.search(r'exit=20 \S+ VERIFIED\s*$', comp.strip()) and 'NOTVERIFIED' not in comp and not left: return 'CERTIFIED cnc'
         return 'PARTIAL cnc %d/%d leaves left' % (len(left), len(leaves))
     if resolved([], VER, SPL, KIDS): return 'CERTIFIED adapt'
     # legacy adapt.py run from the root that finished cleanly

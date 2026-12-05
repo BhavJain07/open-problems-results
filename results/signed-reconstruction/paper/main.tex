@@ -394,11 +394,11 @@ Proposition~\ref{prop:criterion}.
 
 \subsection{Reproduction}
 The repository listed under \emph{Data and code availability} contains, in the
-directory \texttt{open-problems/signed-reconstruction/}, the following sources
+directory \texttt{results/signed-reconstruction/}, the following sources
 and all output logs:
 \begin{itemize}
-\item Implementation A: \texttt{src/search.c}; variant A$'$: \texttt{src/verify.c};
-weak variant: \texttt{src/weak.c};
+\item Implementation A: \texttt{src/search.c};
+\item variant A$'$: \texttt{src/verify.c}; weak variant: \texttt{src/weak.c};
 \item Implementation B: \texttt{audit/code/audit\_recon.c} and
 \texttt{audit/code/gen\_graphs.py};
 \item brute force: \texttt{src/bruteforce\_small.py} and
@@ -530,14 +530,16 @@ $1663$ others ($176$ were skipped because $|\Aut(\Gamma)|>10^5$). No
 non-reconstructible signed graph was found. This is evidence only and we do not
 claim any result for $n=12$. A proof that every signed graph on $n\neq4$ vertices is
 reconstructible would include Stanley's conjecture \cite{Stanley1985} that every
-graph on at least five vertices is switching-reconstructible, which has been
-verified by computer for $n<16$ \cite{Niesink2010}.
+graph on at least five vertices is switching-reconstructible. Niesink's
+thesis \cite{Niesink2010} reports an exhaustive computer search showing that
+every graph on $8$ or $12$ vertices is switching-reconstructible; together
+with Stanley's theorem, this confirms the conjecture for $5\le n\le 15$.
 
 \section{Formalisation}\label{sec:lean}
 
 The definitions of Section~\ref{sec:defs} and the two explicit examples were
 formalised in Lean~4 \cite{Lean4} with Mathlib \cite{Mathlib2020} (in the repository, directory
-\texttt{formal/Formal/SignedRecon/}, files \texttt{Defs.lean} and
+\texttt{lean/Formal/SignedRecon/}, files \texttt{Defs.lean} and
 \texttt{Examples.lean}). A signed graph on a type $V$ is a symmetric, loopless function
 $V\to V\to\mathbb{Z}$ with values in $\{-1,0,1\}$, exactly the extension of
 $\sigma$ by $0$ used in \cite{CDS2026}; equality of decks is expressed by a
@@ -567,7 +569,7 @@ computations of Section~\ref{sec:computation}.
 
 \section*{Data and code availability}
 All code, output logs, certificates for the explicit examples, and the Lean
-files are available at \url{https://github.com/BhavJain07/open-problems-results} (archived at \url{https://doi.org/10.5281/zenodo.24763264}).
+files are available at \url{https://github.com/BhavJain07/open-problems-results} (folder \texttt{results/signed-reconstruction}; Lean files in \texttt{lean/Formal/SignedRecon/}), archived at \url{https://doi.org/10.5281/zenodo.24763264}.
 
 \section*{Acknowledgements}
 The computations, proofs and this manuscript were produced with substantial

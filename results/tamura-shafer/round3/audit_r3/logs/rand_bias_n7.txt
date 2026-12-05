@@ -1,0 +1,3 @@
+rand n=7 a=4 s=3 N=200000 | labelled: nosplit=0.90214  Cor5+C=0.996775 | class-reweighted: nosplit=0.90020 Cor5+C=0.996537 | mean|stab|=1.00934  stab hist 1:198200 2:1766 3:15 4:14 >=5:5
+rand n=7 a=3 s=4 N=50000 | labelled: nosplit=0.75454  Cor5+C=0.920620 | class-reweighted: nosplit=0.74500 Cor5+C=0.915508 | mean|stab|=1.02448  stab hist 1:48874 2:1079 3:30 4:0 >=5:17
+rand n=8 a=4 s=3 N=50000 | labelled: nosplit=0.90230  Cor5+C=-1.000000 | class-reweighted: nosplit=0.90047 Cor5+C=-1.000000 | mean|stab|=1.00894  stab hist 1:49560 2:436 3:1 4:3 >=5:0

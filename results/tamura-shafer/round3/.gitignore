@@ -1,0 +1,16 @@
+# compiled binaries (rebuild from src/; see READMEs)
+/aud3
+/audit_r3/aud3
+/audit_r3/lfc3_harn
+/frames_dump
+/lfc
+/lfc2
+/lfc3
+/stats
+/zfree
+/gen8/bin/
+/lfc_indep/bin/
+/open8/check_comm
+/open8/mk
+/open8/records.ts
+/run8/gen2ts
