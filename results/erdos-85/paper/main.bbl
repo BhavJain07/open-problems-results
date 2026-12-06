@@ -30,6 +30,10 @@ Luis Boza, \emph{Exact values and bounds for {R}amsey numbers of ${C}_4$ versus
   a star graph}, arXiv:2409.12770v2 [math.CO], 2026, Version~2, June 2026;
   version~1 September 2024.
 
+\bibitem{ChenZZ7}
+Yaojun Chen, Xuemei Zhang, and Yanbo Zhang, \emph{Star-quadrilateral {R}amsey
+  number and beyond}, Adv. Math. (China) \textbf{54} (2025), no.~2, 292--314.
+
 \bibitem{CGLR96}
 James~M. Crawford, Matthew~L. Ginsberg, Eugene~M. Luks, and Amitabha Roy,
   \emph{Symmetry-breaking predicates for search problems}, Proc. 5th Int. Conf.
@@ -41,6 +45,10 @@ Lu{\'\i}s Cruz-Filipe, Marijn J.~H. Heule, Warren~A. Hunt, Jr., Matt Kaufmann,
   and Peter Schneider-Kamp, \emph{Efficient certified {RAT} verification},
   Automated Deduction -- {CADE} 26, Lecture Notes in Comput. Sci., vol. 10395,
   Springer, 2017, \doi{10.1007/978-3-319-63046-5_14}, pp.~220--236.
+
+\bibitem{DyDz2}
+Janusz Dybizba{\'n}ski and Tomasz Dzido, \emph{On some {R}amsey numbers for
+  quadrilaterals versus wheels}, Graphs Combin. \textbf{30} (2014), 573--579.
 
 \bibitem{CnC11}
 Marijn J.~H. Heule, Oliver Kullmann, Siert Wieringa, and Armin Biere,
@@ -71,5 +79,20 @@ Nathan Wetzler, Marijn J.~H. Heule, and Warren~A. Hunt, Jr., \emph{{DRAT-trim}:
   Applications of Satisfiability Testing ({SAT} 2014), Lecture Notes in Comput.
   Sci., vol. 8561, Springer, 2014, \doi{10.1007/978-3-319-09284-3_31},
   pp.~422--429.
+
+\bibitem{WuSR}
+Yali Wu, Yongqi Sun, and Stanis{\l}aw~P. Radziszowski, \emph{Wheel and
+  star-critical {R}amsey numbers for quadrilateral}, Discrete Appl. Math.
+  \textbf{186} (2015), 260--271.
+
+\bibitem{ZhaCC2}
+Xuemei Zhang, Yaojun Chen, and T.~C.~Edwin Cheng, \emph{Some values of {R}amsey
+  numbers for ${C}_4$ versus stars}, Finite Fields Appl. \textbf{45} (2017),
+  73--85.
+
+\bibitem{ZhaBC1}
+Yanbo Zhang, Hajo Broersma, and Yaojun Chen, \emph{A remark on star-${C}_4$ and
+  wheel-${C}_4$ {R}amsey numbers}, Electron. J. Graph Theory Appl. \textbf{2}
+  (2014), 110--114.
 
 \end{thebibliography}

@@ -84,3 +84,24 @@ One line per numbered statement or number, with where it is supported. Paths are
 
 ## Placeholders
 - None. The \AUDITRESULT box and its macro were replaced by §7.4 "The audit". No \TODO remains.
+
+## Changes after REVIEW_V2.md (2026-12-06), with sources
+- R(C4,K_{1,39}) ∈ {46,47} and the lower bound 46: [WuSR, Table 2] (stated for W_40, lower bound from their construction on 45 vertices), as verified by the reviewer (REVIEW_V2.md §3). DS1.18 Table IVa: "39 | 46-47 | WuSR/DyDz2" (DS1 PDF downloaded 2026-12-06, revision #18, April 24, 2026).
+- Star/wheel equivalence R(C4,K_{1,n}) = R(C4,W_{n+1}) for n ≥ 6 [ZhaBC1]: DS1.18 item 3.3.x(c).
+- Footnote, Boza cell for m=39: v1 reads "≤ 46" (arXiv 2409.12770v1 PDF, re-read 2026-12-06); v2 reads "/46". The other cells "/50" (42), "/52" (44), "/54" (46), "/65" (56) each equal m+⌈√m⌉+1 (Boza v2 table). WuSR is the cited source: reviewer, from Boza TeX source.
+- r(40)=47 needed for f(46)=7, cited to [ZhaCC2]: DS1.18 Table IVa "40 | 47 | ZhaCC2".
+- r(41)=49 cited to [Boza24, Radz]: DS1.18 Table IVa "41 | 49 | Boza8".
+- R(C4,K_{1,43})=51 = [WuSR, Theorem 3] (R(C4,W_44)=51): reviewer (REVIEW_V2.md §3, finding 5). I did not re-read WuSR myself.
+- Cor 1.4 proof: now uses r(41)=49 to force m+1 ≤ 40 (reviewer item 13).
+- New bib entries WuSR, ZhaCC2, DyDz2, ZhaBC1, ChenZZ7: details copied from the DS1.18 bibliography (and Boza v2 refs [14], [16], [18], which agree).
+- Units: 279,552 KiB = 273 MiB (abstract); t2 DRAT 4,096 KiB (`results/cert46/results_t2.txt`: proof=4096KB).
+- Lex encoding indices (ε_0..ε_399; clauses for k=1..400 and k=1..399): matches `lex_le` in gen49.py (1 + 400 + 2·399 = 1199 clauses).
+- cake_lpr trust base includes basis_ffi.c and the local assembler and linker: AUDIT49_REPORT "What remains open" 4, REVIEW_V2 finding 7. The sources are in `../erdos-580/tools/cake_lpr/` (cake_lpr_arm8.S, basis_ffi.c).
+- Seed: "first eight hex digits of SHA-256 of a fixed string followed by the git commit hash of the final records" (AUDIT49_REPORT §7: sha256("AUDIT49-step7|" + HEAD)[:8]; reproduced by the reviewer).
+- Sample breakdown: 300 uniform (288 LRAT + 12 CNC), 62 stratified (60 + 2), 19 slowest (16 + 3), total 381. Adaptive-tree LRAT leaves: 348 random + 16 slowest = 364 (step7_recheck.tsv tally).
+- Table 2 caption: nodes.txt has 72,241 refutation records = 72,235 LRAT (all used) + 6 aborted-run DRAT (unused), and 1,188 splits of which 1,162 are used (stats49).
+- "A cake_lpr re-check of all remaining leaves is under way and will be reported in a subsequent version": inserted at the coordinator's request, who will remove it if the run does not happen. NOT yet supported by any result file.
+- Acknowledgements now say only that key computational claims were re-checked (§§5–6, §7.4), with the remaining trust in §5 (Trust base) and §7.5.
+- Audit qualifiers: abstract, §1 outline, §5 Trust base, §7 intro, §7.4, Changes and Data availability all say "separate AI-assisted audit session" or "internal (AI-assisted) audit". "Independent encoder" is now "separately written encoder".
+- Zenodo: concept DOI 10.5281/zenodo.24763264, which resolves to the latest version (REVIEW_V2 finding 11; the coordinator will push the repository).
+- Not done from finding 14: primary sources for f(n)=(1+o(1))√n, Erdős's original papers, and SAT symmetry-breaking related work. No bibliographic details are available in the repo or the sources I read, and I did not cite them from memory. ChenZZ7 was added.
