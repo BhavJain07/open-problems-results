@@ -43,9 +43,8 @@ isomorphism classes of signed graphs on four vertices are reconstructible.
 Bondy and Mercier raised the question whether non-reconstructible signed
 (equivalently, $2$-edge-coloured) graphs exist on eight vertices, and Cavaleri,
 Donno and Spessato recently asked whether they exist on any number of vertices
-other than four. We show, by an exhaustive computation replicated by two
-independently written programs, that every signed graph on eight vertices is
-reconstructible. Together with the switching analogue of Stanley's theorem for
+other than four. We show, by an exhaustive computation carried out by two separately written
+programs, that every signed graph on eight vertices is reconstructible. Together with the switching analogue of Stanley's theorem for
 $n\not\equiv 0\pmod 4$, it follows that a non-reconstructible signed graph on
 $n\neq 4$ vertices must have $n\geq 12$ and $4\mid n$. The computation rests on a
 short reduction to the orbits of the stabiliser of a labelled switching class.
@@ -108,13 +107,18 @@ same deck have the same underlying graph and, after relabelling, signatures in
 the same labelled switching class, and isomorphism inside a switching class is
 the orbit relation of its stabiliser in $\Aut(\Gamma)$.
 Section~\ref{sec:computation} describes the computation and its validation; it
-was carried out by two programs written independently of each other, one of
-which does not use the stabiliser reduction at all, and every enumeration count
-agrees with the On-Line Encyclopedia of Integer Sequences \cite{OEIS}.
+was carried out by two separately written programs, one of which does not use
+the stabiliser reduction at all, and every enumeration count agrees with the
+On-Line Encyclopedia of Integer Sequences \cite{OEIS}. Both programs were
+written with the same AI system, in separate sessions (see the
+Acknowledgements), so they are not independent in the sense of two human
+teams; an outside re-run, which takes a few minutes on a laptop, would be
+welcome.
 
 The isomorphism notion matters. If isomorphisms are also allowed to exchange
-the two signs globally (\emph{weak isomorphism}, the convention used in
-\cite{CDS2026,McLeodMcKayFaller2019} for $2$-vertex-coloured graphs), then
+the two signs globally (\emph{weak isomorphism}; compare \cite[Problem~4.1]{CDS2026} and
+\cite[Problem~5, Variant~(b)]{McLeodMcKayFaller2019}, where isomorphisms of
+$2$-vertex-coloured graphs may exchange the two vertex colours globally), then
 non-reconstructible signed graphs on eight vertices \emph{do} exist
 (Section~\ref{sec:weak}, Theorem~\ref{thm:weak}). Section~\ref{sec:remarks}
 discusses Tan's remark and a targeted, non-exhaustive search on twelve vertices,
@@ -310,8 +314,8 @@ against all $2^n$ cuts (asserting agreement with step~(3)), and computes labels
 by permuting the edges of $\sigma_A$ directly, as $\min_{h\in H}h\cdot\sigma_A$.
 
 \subsection{Implementation B}
-A second program was written independently, before and without reading the
-code of Implementation~A. It enumerates graphs by edge addition with
+A second program was written in a separate AI-assisted session, before and
+without reading the code of Implementation~A, by the same AI system. It enumerates graphs by edge addition with
 deduplication by \texttt{nauty} canonical labelling \cite{McKayPiperno2014}
 (through \texttt{pynauty}), computes $\Aut(\Gamma)$ by brute force over all $n!$
 permutations (checking the group order against \texttt{nauty}), and represents
@@ -407,7 +411,9 @@ and all output logs:
 For instance, compiling \texttt{search.c} with \texttt{cc -O2} and running it
 with arguments \texttt{8 2 0} and \texttt{8 2 1} reproduces the two halves of
 the $n=8$ run. The command lines for the other programs are listed in the
-repository.
+repository. The whole $n=8$ computation takes about five minutes on a laptop, and we
+would welcome an independent re-run, or a check with different software (for
+example \texttt{nauty}-based tools), by readers.
 
 \section{Weak isomorphism}\label{sec:weak}
 
@@ -574,7 +580,8 @@ files are available at \url{https://github.com/BhavJain07/open-problems-results}
 \section*{Acknowledgements}
 The computations, proofs and this manuscript were produced with substantial
 assistance from AI systems (Anthropic Claude) under the direction of the
-author; results were independently re-verified by separately written code.
+author; results were re-verified by a second implementation written in a separate
+session by the same AI system, not by an independent human team.
 The author is responsible for any remaining errors.
 
 \bibliographystyle{amsplain}

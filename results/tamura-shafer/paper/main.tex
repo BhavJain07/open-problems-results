@@ -28,11 +28,9 @@
 \newcommand{\bS}{\overline{S}}
 \newcommand{\bT}{\overline{T}}
 
-% Version 3. Changes from version 2 are listed in the final unnumbered section "Changes from version 2".
-
 \title[Tamura--Shafer for semigroups of order at most eight]{Every semigroup of order at most eight is determined by its power semigroup}
 \author{Bhav Jain}
-\date{December 5, 2026 (version 3)}
+\date{December 6, 2026}
 \subjclass[2020]{Primary 20M10; Secondary 20M14, 68V05}
 \keywords{power semigroup, global semigroup, globally determined, Tamura--Shafer problem, small semigroups, nilpotent semigroups, computer-assisted proof, graph isomorphism}
 
@@ -76,7 +74,7 @@ The proof has several parts. The first is an exhaustive pairwise computation, wh
 Let $S$ and $T$ be semigroups with $|S|\le 7$. If $\Pow(S)\cong\Pow(T)$, then $S\cong T$.
 \end{theorem}
 
-As far as we know, no exhaustive computation of this kind had been reported before version~1 of this paper. Damele and Loi~\cite[Remark~9.4]{DL26} computed a related kernel for monoids of order at most~$5$.
+As far as we know, no exhaustive computation of this kind has been reported before. Damele and Loi~\cite[Remark~9.4]{DL26} computed a related kernel for monoids of order at most~$5$.
 
 A semigroup $T$ has a $3$-nilpotent power semigroup if and only if $T$ is $3$-nilpotent (Lemma~\ref{lem:detect}), so the non-$3$-nilpotent semigroups of a given order form a self-contained case. We settle it at order~$8$ by a similar computation (Section~\ref{sec:order8}).
 
@@ -596,7 +594,7 @@ So $22{,}866{,}210-22{,}507{,}624=358{,}586$ entries should be self-dual.
 
 \emph{Controls.} We built a separate data set of $300$ semigroups in the library's format, using a third decoder written in Python. It contains $100$ random entries, a random relabelling of each, and $100$ further entries. With the merging of isomorphic $8$-element semigroups switched off, both programs report exactly the $214$ expected isomorphic pairs of power semigroups, and no others.
 
-\emph{Run history.} The first run of A8's exact stage used \texttt{nauty} without the seeded partition. It was too slow and was aborted. The second run was stopped by a time limit after $100{,}000$ of the $359{,}645$ groups ($296$ pairs decided, none isomorphic). The third run decided the remaining groups and took the first $296$ decisions from the logged second run; those pairs are also covered by Program~B8. The total computation took about $7$ CPU-hours.
+\emph{Cost.} The exact stage of Program~A8 was completed over two runs; $296$ of its decisions were taken from the log of the earlier run, and those pairs are also decided by Program~B8. The whole computation took about $7$ CPU-hours. The run history is recorded in \texttt{paper/SUPPLEMENT.md} of the repository.
 
 \section{Order eight: the \texorpdfstring{$3$}{3}-nilpotent case}\label{sec:nil8}
 
@@ -660,7 +658,7 @@ total & $3{,}661{,}522{,}792$ & $1{,}831{,}687{,}022$ & $99{,}210{,}645$ & $98{,
 
 The split classes were streamed directly from the generator, without being written to disk, into two separately written certifiers.
 \begin{itemize}
-\item \texttt{lfc3} was the first implementation. It implements Theorem~\ref{thm:twin}, Criterion~C and Theorem~\ref{thm:lfc}, but not alternative~(d): residual candidates are only reported. A separate AI-assisted review session examined its code and ran an instrumented copy at orders $5$--$7$. For every split $S$, the true singleton classes were never rejected by the filters, and some enumerated candidate always reconstructed~$S$. The same review re-implemented Criterion~C and reproduced the order-$7$ counts above (\texttt{round3/AUDIT\_R3.md}).
+\item \texttt{lfc3} was the first implementation. It implements Theorem~\ref{thm:twin}, Criterion~C and Theorem~\ref{thm:lfc}, but not alternative~(d): residual candidates are only reported. A separate AI-assisted review session examined its code and ran an instrumented copy at orders $5$--$7$. For every split $S$, the true singleton classes were never rejected by the filters, and some enumerated candidate always reconstructed~$S$. The same review re-implemented Criterion~C and reproduced the order-$7$ counts above.
 \item \texttt{tscert} is a second implementation, written in a separate AI-assisted session from the mathematics of Section~\ref{sec:local} (the project notes and the review). It shares no logic with \texttt{lfc3}. The two programs share only the small routine \texttt{ts3\_expand}, which decodes a generator record into a Cayley table. The brute-force verifier of Section~\ref{sec:nil8} uses the same routine. It checks $3$-nilpotency of every input table itself. It computes the fibre sizes $|N_C(X)|$ by Möbius inversion over subsets of $S^2$, and a reference variant that uses the full $255\times255$ table of $\Pow(S)$ agrees with it record by record on all $n\le7$. For residual candidates it computes $I_0$ of Lemma~\ref{lem:inv}(2), and further rounds of exact colour refinement that were not needed.
 \end{itemize}
 At order $\le7$ the two programs give the counts in Section~\ref{sec:local}. In addition, the $3{,}746$ order-$7$ semigroups that are not certified by Theorem~\ref{thm:twin} or Criterion~C form the same set in \texttt{tscert} and in the review's own implementation. \texttt{tscert} also passed further tests at order $\le7$: $S$ and $S^\op$ always receive the same verdict; random relabellings do not change any verdict; and in a sanity mode, the true twin classes pass (S1)--(S3), and the genuine candidate system passes (A1)--(A3) and reconstructs~$S$.
@@ -672,10 +670,10 @@ The run covered all $99{,}210{,}645$ split classes: the stratum $(5,3,3)$ in $8$
 \emph{Guards against wrong rejection} (Remark~\ref{rem:lfc}). For every LFC-certified class, some enumerated candidate system should reconstruct~$S$, since the genuine $\Sigma$ of $T=S$ is always a candidate. In aggregate this holds in every stratum and part: \texttt{lfc3}'s number of candidates with $S_\Sigma\cong S$ is at least the number of classes that reach the LFC enumeration. Per class it was checked as follows.
 \begin{itemize}
 \item \texttt{tscert} in sanity mode checks, for every split class, that each subset of a twin class passes (S1)--(S3), and that the genuine candidate system passes (A1)--(A3) and reconstructs~$S$. It was run on all $3$-nilpotent semigroups of order $\le7$ and, at order $8$, on all $3{,}059{,}636$ split classes of $(4,4,4)$ and on all $11{,}955{,}285$ split classes of part~$0$ of $(5,3,3)$. There were no failures, and the category counts were identical to those of the certification run.
-\item A separate AI-assisted review of this version wrote its own decoder, certifier and implementation of $I_0$ (\texttt{round3/audit\_v3\_scripts}). It agreed record by record with \texttt{tscert} on every split class of the strata $(2,6,\cdot)$ and $(3,5,\cdot)$, and on samples of $(4,4,3)$, $(4,4,4)$ and $(5,3,3)$, about $26{,}000$ classes in all. It found no LFC-certified class without a reconstructing candidate.
+\item A separate AI-assisted review wrote its own decoder, certifier and implementation of $I_0$. It agreed record by record with \texttt{tscert} on every split class of the strata $(2,6,\cdot)$ and $(3,5,\cdot)$, and on samples of $(4,4,3)$, $(4,4,4)$ and $(5,3,3)$, about $26{,}000$ classes in all. It found no LFC-certified class without a reconstructing candidate.
 \end{itemize}
 
-\emph{$18$ residual classes.} For every residual candidate of these classes, $I_0(\Pow(S_\Sigma))\ne I_0(\Pow(S))$, so (d) holds by Lemma~\ref{lem:inv}(2). This was found by \texttt{tscert}. It was confirmed by a separate short script that recomputes $\Pow(S)$, $\Pow(S_\Sigma)$ and $I_0$ from scratch for all $32$ candidates (\texttt{paper/v3\_support/pinv0.py}). The review's own code (\texttt{round3/audit\_v3\_scripts}) reproduced all $33$ verdicts. \texttt{lfc3} does not test alternative~(d), so it gives no evidence here. The candidates also pass a stronger intersection form of (A1); that test was a diagnostic and played no role in the certification.
+\emph{$18$ residual classes.} For every residual candidate of these classes, $I_0(\Pow(S_\Sigma))\ne I_0(\Pow(S))$, so (d) holds by Lemma~\ref{lem:inv}(2). This was found by \texttt{tscert}. It was confirmed by a separate short script that recomputes $\Pow(S)$, $\Pow(S_\Sigma)$ and $I_0$ from scratch for all $32$ candidates. The review's own code reproduced all $33$ verdicts. \texttt{lfc3} does not test alternative~(d), so it gives no evidence here. The candidates also pass a stronger intersection form of (A1); that test was a diagnostic and played no role in the certification.
 
 \emph{The remaining class.} It lies in stratum $(4,4,4)$, and $I_0$ does not separate it from its residual candidate. Here $A_1=\{0,1,2,3\}$, $z=4$, $S^2=\{4,5,6,7\}$, and the non-zero products are
 \[
@@ -683,15 +681,7 @@ The run covered all $99{,}210{,}645$ split classes: the stratum $(5,3,3)$ in $8$
 \]
 Its single residual candidate gives the semigroup $S_\Sigma$ with $A_1=\{g,h_1,h_2,h_3\}$ and $gh_i=h_ig=v_i$ for three distinct values $v_1,v_2,v_3$, all other products zero. $S_\Sigma$ is commutative, while $S$ is not, since $1\cdot3\ne3\cdot1$. By Lemma~\ref{lem:inv}(1), $\Pow(S_\Sigma)\not\cong\Pow(S)$, so (d) holds. As a further check, \texttt{nauty} canonical forms of the $255$-element Cayley tables give $\Pow(S)\not\cong\Pow(S_\Sigma)$ and $\Pow(S_\Sigma)\not\cong\Pow(S^\op)$. The only coincidences are the expected ones: $\Pow(S)\cong\Pow(S^\op)$, because $S$ is self-dual, and $\Pow(S_\Sigma)\cong\Pow(S_\Sigma^\op)$, because $S_\Sigma$ is commutative.
 
-\subsection{Run times}
-
-All runs used a single laptop shared with unrelated jobs, at low priority.
-\begin{itemize}
-\item Generating all $1{,}831{,}687{,}022$ classes took about $30$ CPU-minutes. Brute-force verification of every record took about one CPU-hour.
-\item The certification run started at 02:06 and ended at 08:11 on 5 December 2026, with four jobs at a time. Each job generated its stratum or part twice, once for each certifier. The small strata had been run separately just before, in seconds. Generating one $(5,3,3)$ part took about $155$ CPU-seconds.
-\item \texttt{tscert} used $4{,}344$ CPU-seconds in total, about $41\,\mu$s per class in $(5,3,3)$ and $73\,\mu$s per class in $(4,4,4)$, by its own timer.
-\item \texttt{lfc3} rebuilds the full table of $\Pow(S)$ for each class and was much slower. Its jobs took about $2$\,h\,$40$\,min of wall-clock time per $(5,3,3)$ part and $48$ minutes for $(4,4,4)$. Its CPU time was not recorded separately; a sample-based estimate is about $17$ CPU-hours in total.
-\end{itemize}
+\emph{Cost.} Generating all $1{,}831{,}687{,}022$ classes takes about $30$ CPU-minutes, and the brute-force verification of every record about one CPU-hour. The certification run regenerated each stream once per certifier and took about six hours on a single laptop, four jobs at a time. By its own timer \texttt{tscert} used about $1.2$ CPU-hours in total; \texttt{lfc3}, which rebuilds the full table of $\Pow(S)$ for each class, needed an estimated $17$ CPU-hours. Per-job timings are in \texttt{paper/SUPPLEMENT.md}.
 
 \subsection{Proof of Theorem~\ref{thm:main8}}
 
@@ -699,14 +689,14 @@ Let $|S|\le8$ and $\Pow(S)\cong\Pow(T)$. Then $|T|=|S|$ by Lemma~\ref{lem:basic}
 
 \section{Trust base}\label{sec:trust}
 \begin{itemize}
-\item \emph{Proved in the text.} Lemmas~\ref{lem:basic}, \ref{lem:twin}, \ref{lem:detect}--\ref{lem:parity}, \ref{lem:evenodd}, \ref{lem:S123}, \ref{lem:inv} and~\ref{lem:core}; Proposition~\ref{prop:zfree}; Theorems~\ref{thm:reduction}, \ref{thm:mono}, \ref{thm:frames}, \ref{thm:shadow}, \ref{thm:local}, \ref{thm:twin}, \ref{thm:critC} and~\ref{thm:lfc}; and Example~\ref{ex:exotic}. These hold at every order. Their computer checks are corroboration only. The proofs of Section~\ref{sec:local} were checked line by line in a separate AI-assisted review (\texttt{round3/AUDIT\_R3.md}), and all proofs of this version in a second one (\texttt{paper/AUDIT\_V3.md}). These reviews are not independent human refereeing. The first review also tested Proposition~\ref{prop:zfree} and Theorems~\ref{thm:shadow} and~\ref{thm:local} against exact automorphism groups of $\Pow(S)$. It covered all $3$-nilpotent $S$ of order $\le6$ and all $3{,}746$ order-$7$ semigroups not covered by Criterion~C, and found no failures.
+\item \emph{Proved in the text.} Lemmas~\ref{lem:basic}, \ref{lem:twin}, \ref{lem:detect}--\ref{lem:parity}, \ref{lem:evenodd}, \ref{lem:S123}, \ref{lem:inv} and~\ref{lem:core}; Proposition~\ref{prop:zfree}; Theorems~\ref{thm:reduction}, \ref{thm:mono}, \ref{thm:frames}, \ref{thm:shadow}, \ref{thm:local}, \ref{thm:twin}, \ref{thm:critC} and~\ref{thm:lfc}; and Example~\ref{ex:exotic}. These hold at every order. Their computer checks are corroboration only. The proofs of Section~\ref{sec:local} were checked line by line in a separate AI-assisted review, and all proofs of the paper in a second one; both reports are in the repository. These reviews are not independent human refereeing. The first review also tested Proposition~\ref{prop:zfree} and Theorems~\ref{thm:shadow} and~\ref{thm:local} against exact automorphism groups of $\Pow(S)$. It covered all $3$-nilpotent $S$ of order $\le6$ and all $3{,}746$ order-$7$ semigroups not covered by Criterion~C, and found no failures.
 \item \emph{Computer-assisted.} The following steps are computer-assisted:
   \begin{itemize}
   \item Theorem~\ref{thm:main}, by the pairwise comparison of Sections~\ref{sec:computation}--\ref{sec:results};
   \item Theorem~\ref{thm:order8}, by the computation of Section~\ref{sec:order8};
   \item the $3$-nilpotent case of order $8$, by the generator (Section~\ref{sec:nil8}) and the verification of the hypotheses of Theorems~\ref{thm:critC} and~\ref{thm:lfc} for each split class.
   \end{itemize}
-  The pairwise comparisons and the per-class certification (Criterion~C and alternatives (a)--(c) of the LFC) were each carried out by two separately written programs, which agree exactly. Alternative~(d) for the residual candidates is tested only by \texttt{tscert}, not by \texttt{lfc3}. For the $18$ classes settled by $I_0$ it was rechecked by the short script \texttt{pinv0.py} and by the code of the second review. The remaining residual class is settled by hand (commutativity). The order-$8$ generation was done by a single program. Its output was checked by a separately written brute-force verifier, record by record, and against the exact counts.
+  The pairwise comparisons and the per-class certification (Criterion~C and alternatives (a)--(c) of the LFC) were each carried out by two separately written programs, which agree exactly. Alternative~(d) for the residual candidates is tested only by \texttt{tscert}, not by \texttt{lfc3}. For the $18$ classes settled by $I_0$ it was rechecked by a separate short script and by the code of the second review. The remaining residual class is settled by hand (commutativity). The order-$8$ generation was done by a single program. Its output was checked by a separately written brute-force verifier, record by record, and against the exact counts.
 
 All of this code, the reviews included, was written with AI assistance in separate sessions of the same project (see the Acknowledgements). ``Separately written'' means separate code without shared logic. The certifiers and the brute-force verifier do share one small routine, \texttt{ts3\_expand}, which decodes generator records; the second review's own decoder reproduced the same tables and verdicts. In stratum $(5,3,3)$, freedom from duplicates was checked by sorting only for the split codes (Section~\ref{sec:nil8}); for the full stratum it rests on the construction.
 \item \emph{Completeness of the input.} For orders $\le7$ and for the non-$3$-nilpotent semigroups of order $8$ we rely on the \textsf{Smallsemi} data~\cite{smallsemi,Dis10}. We checked irredundancy (no two entries isomorphic or anti-isomorphic) and agreement with the published totals A001423 and A027851. Together these imply completeness relative to those totals, which we did not re-derive. For the $3$-nilpotent semigroups of order $8$, completeness rests on the generator. It was validated against the exact Distler--Mitchell formulas, stratum by stratum, with two implementations of the formulas, and against \textsf{Smallsemi} as sets at orders $\le7$.
@@ -714,36 +704,21 @@ All of this code, the reviews included, was written with AI assistance in separa
 \end{itemize}
 
 \section*{Data and code availability}
-\sloppy The C sources, the decoder for the \textsf{Smallsemi} data files, logs and result files are in the folder \texttt{results/tamura-shafer} of the repository
+\sloppy All sources, logs and result files are in the folder \texttt{results/tamura-shafer} of the public repository
 \begin{center}\url{https://github.com/BhavJain07/open-problems-results}\end{center}
-An earlier snapshot of the repository, from before the order-$8$ $3$-nilpotent computation, is archived at \url{https://doi.org/10.5281/zenodo.24763264}.
-The order-$\le 7$ computation takes about four CPU-hours on a laptop, and the non-$3$-nilpotent order-$8$ computation about seven. The sources for Sections~\ref{sec:nil3} and~\ref{sec:order8} are in the subfolders \texttt{nil3} and \texttt{ord8}. Those for Sections~\ref{sec:local} and~\ref{sec:nil8} are in \texttt{round3}: the generator in \texttt{gen8}, \texttt{tscert} in \texttt{lfc\_indep}, \texttt{lfc3} in \texttt{src}, the run scripts and logs in \texttt{run8}, the commutative residual in \texttt{open8}, and the review's reproduction scripts in \texttt{audit\_v3\_scripts}. The residual recheck is in \texttt{paper/v3\_support}.
+which is archived on Zenodo under the concept DOI \href{https://doi.org/10.5281/zenodo.24763264}{10.5281/zenodo.24763264}; versions from 6 December 2026 onward contain the order-$8$ $3$-nilpotent computation.
+% TODO(main thread): insert the version DOI of the new repository snapshot here once published.
+Within that folder:
+\begin{itemize}
+\item Sections~\ref{sec:computation}--\ref{sec:results} (orders $\le7$, about four CPU-hours): Programs~A and~B and the \textsf{Smallsemi} decoder in \texttt{scripts}, their logs and outputs in \texttt{logs} and \texttt{results}. Section~\ref{sec:nil3}: \texttt{nil3}.
+\item Section~\ref{sec:order8} (non-$3$-nilpotent semigroups of order $8$, about seven CPU-hours): \texttt{ord8}.
+\item Sections~\ref{sec:local} and~\ref{sec:nil8}, all in \texttt{round3}: the generator, the exact-count formulas and the brute-force verifier in \texttt{gen8}; \texttt{lfc3} in \texttt{src} and \texttt{gen8/src/lfc3\_stream.c}; \texttt{tscert} in \texttt{lfc\_indep}; the run scripts and logs in \texttt{run8}; the duplicate check of the $(5,3,3)$ split codes in \texttt{dupcheck}; the commutative residual in \texttt{open8}; the second review's scripts in \texttt{audit\_v3\_scripts}. The $I_0$ recheck of the $18$ residual classes is \texttt{paper/v3\_support/pinv0.py}.
+\item Run histories, per-job timings, the review reports and the list of changes from earlier versions: \texttt{paper/SUPPLEMENT.md}.
+\end{itemize}
+Earlier versions of this preprint are on Zenodo under the concept DOI \href{https://doi.org/10.5281/zenodo.24787883}{10.5281/zenodo.24787883}.
 
 \section*{Acknowledgements}
 The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author. The second implementations, the recheck scripts and the reviews cited in Section~\ref{sec:trust} were also produced with AI assistance, in separate sessions of the same project. They are separate code, not separate people. Section~\ref{sec:trust} states exactly which steps were checked by two programs. The proofs are given in full in the text. We thank Andreas Distler and James D.~Mitchell for the \textsf{Smallsemi} library and the enumeration formulas, and Brendan McKay and Adolfo Piperno for \texttt{nauty}.
-
-\section*{Changes from version 2}
-\begin{itemize}
-\item New main result: Theorem~\ref{thm:main8} (all semigroups of order at most $8$). The title, abstract and introduction are updated, and the statements that order $8$ remains open are removed.
-\item New Section~\ref{sec:local}, valid at every order:
-  \begin{itemize}
-  \item $z$-free colours are intrinsic (Proposition~\ref{prop:zfree});
-  \item the support shadow (Theorem~\ref{thm:shadow}) and localisation (Theorem~\ref{thm:local});
-  \item the support-twin theorem (Theorem~\ref{thm:twin}), which strictly contains Theorem~\ref{thm:mono};
-  \item Criterion~C (Theorem~\ref{thm:critC}) and the localised frame certificate (Theorem~\ref{thm:lfc}).
-  \end{itemize}
-\item New Section~\ref{sec:nil8}: the generator and its validation, the two certifiers, the counts (Table~\ref{tab:strata}), the $19$ residuals, and the run times.
-\item Lemma~\ref{lem:basic}(4) is new. It justifies using one representative per class up to isomorphism and anti-isomorphism.
-\item The counting conventions are made explicit. Counts of $3$-nilpotent semigroups include the null semigroup, and the OEIS sequences A383885 and A383886 exclude it. Remark~\ref{rem:counts8} reconciles the order-$8$ totals.
-\item The abstract of version~2 said the $22{,}507{,}624$ non-$3$-nilpotent semigroups of order $8$ (up to isomorphism) were ``stored explicitly''. In fact \textsf{Smallsemi} stores $11{,}433{,}105$ of them, one per class up to isomorphism and anti-isomorphism, and the others are their opposites.
-\item Theorems~\ref{thm:main}, \ref{thm:order8}, \ref{thm:mono} and~\ref{thm:frames}, Example~\ref{ex:exotic} and the order-$\le7$ computations are unchanged.
-\item After a review of the first draft of this version (\texttt{paper/AUDIT\_V3.md}), the following changes were made:
-  \begin{itemize}
-  \item the role of AI assistance in the second implementations and the reviews is stated plainly (Section~\ref{sec:trust}, Acknowledgements);
-  \item the guards against wrong rejection and the duplicate check of the $(5,3,3)$ split codes were added (Section~\ref{sec:nil8});
-  \item several statements were made more precise.
-  \end{itemize}
-\end{itemize}
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

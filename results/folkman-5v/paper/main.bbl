@@ -52,7 +52,7 @@ J.~I. Hall, \emph{Locally {P}etersen graphs}, J. Graph Theory \textbf{4}
 \bibitem{HJNRX2023}
 Zohair~Raza Hassan, Yu~Jiang, David~E. Narv{\'a}ez, Stanis{\l}aw Radziszowski,
   and Xiaodong Xu, \emph{On some generalized vertex {F}olkman numbers}, Graphs
-  Combin. \textbf{39} (2023), no.~3, Paper No. 62, arXiv:2110.03121.
+  Combin. \textbf{39} (2023), no.~4, Paper No. 62, arXiv:2110.03121.
 
 \bibitem{HRV2026}
 Zohair~Raza Hassan, Stanis{\l}aw Radziszowski, and Steven Van~Overberghe,
@@ -63,6 +63,10 @@ Zohair~Raza Hassan, Stanis{\l}aw Radziszowski, and Steven Van~Overberghe,
 Alexander Lange, Stanis{\l}aw Radziszowski, and Xiaodong Xu, \emph{Use of
   {MAX-CUT} for {R}amsey arrowing of triangles}, J. Combin. Math. Combin.
   Comput. \textbf{88} (2014), 61--71.
+
+\bibitem{MulreninVanOverberghe2025}
+Eion Mulrenin and Steven Van~Overberghe, \emph{Some remarks on {F}olkman graphs
+  for triangles}, 2025, arXiv:2506.14942.
 
 \bibitem{ReiherRodl2023}
 Christian Reiher and Vojt{\v{e}}ch R{\"o}dl, \emph{The girth {R}amsey theorem},

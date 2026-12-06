@@ -1,4 +1,6 @@
-# A rigorous proof that ABABB is the optimal open-loop strategy for Parrondo's games, where it stops being optimal, and exact thresholds and certified volumes
+# Open-loop optimality of ABABB in Parrondo's capital-dependent games
+
+> Earlier Markdown draft. The authoritative text is `paper/main.tex` (paper/main.pdf); priority wording there is "we know of no earlier proof".
 
 *Sci-Fi, Computed: parrondo-atlas (round 3 revision, after two adversarial audits). The LaTeX version is in `paper/main.tex` and `paper/main.pdf` (12 pages). Idea credit: the lab instrument "The Fottengill Process" (`lab/fottengill-process`), after Lloyd Biggle, Jr., *Gypped* (1956).*
 
@@ -11,7 +13,7 @@ Two earlier results point at ABABB:
 - Velleman and Wagon (2000/01) found by search that ABABB has the largest drift among all periodic patterns of period at most 12, at $\varepsilon=0.005$.
 - Dinis (2008) reduced open-loop play to control of the belief distribution on a simplex, and found numerically, at $\varepsilon=0$, that ABABB is best over all sequences.
 
-We give the **first rigorous proof** of this optimality, as an exact certificate. For every $\varepsilon\in[0,\,0.0936067181]$, a range containing both $\varepsilon=0$ and $\varepsilon=0.005$, no **open-loop** strategy beats ABABB's long-run expected gain. An open-loop strategy is any sequence of games fixed in advance or randomised independently of the outcomes, from any initial capital.
+We give a rigorous proof (to our knowledge the first) of this optimality, as an exact certificate. For every $\varepsilon\in[0,\,0.0936067181]$, a range containing both $\varepsilon=0$ and $\varepsilon=0.005$, no **open-loop** strategy beats ABABB's long-run expected gain. An open-loop strategy is any sequence of games fixed in advance or randomised independently of the outcomes, from any initial capital.
 
 - **Method.** The certificate is an exact average-reward Bellman inequality on the belief simplex. The relative value function is the maximum of 7–19 linear functions, whose coefficients are rational functions of $\varepsilon$ checked on 40 intervals.
 - **Losing range.** ABABB has positive drift only for $\varepsilon<0.0363944$. On $(0.0363944,\,0.0936067181]$ it is the **least-losing** open-loop strategy, so the crossover below is between two losing strategies.
@@ -46,7 +48,7 @@ We ask exact questions, each with a machine-checkable certificate:
 
 **New, as far as we know:**
 
-- (a) The first rigorous proof that ABABB is the optimal open-loop strategy. Dinis (2008) used the same belief-simplex reduction and found this numerically at $\varepsilon=0$ (grid backward induction, no error control); Luck 2019 and Ethier–Lee 2019 cite it as settled. Our proof is valid on all of $[0,0.0936067181]$, which includes Velleman–Wagon's $\varepsilon=0.005$. We also find that ABABB ceases to be optimal beyond $\varepsilon_\times$ (ABABABB takes over; we found no prior mention of this), with the corollary that no open-loop strategy wins for $\varepsilon>0.0364$.
+- (a) A rigorous proof (to our knowledge the first) that ABABB is the optimal open-loop strategy. Dinis (2008) used the same belief-simplex reduction and found this numerically at $\varepsilon=0$ (grid backward induction, no error control); Luck 2019 and Ethier–Lee 2019 cite it as settled. Our proof is valid on all of $[0,0.0936067181]$, which includes Velleman–Wagon's $\varepsilon=0.005$. We also find that ABABB ceases to be optimal beyond $\varepsilon_\times$ (ABABABB takes over; we found no prior mention of this), with the corollary that no open-loop strategy wins for $\varepsilon>0.0364$.
 - (b) The exact thresholds of AAB, AABB, ABB and ABABB, and the closed form for the best random mixture.
 - (c) Volumes $V_M$ certified to 15 digits for $M=3..10$, and their non-monotonicity.
 
@@ -277,7 +279,7 @@ It also runs the external z3 binary plus an independent z3 encoding, and a colum
 | optimal_gamma | PROVED | $\gamma^*$, corollary of Ethier–Lee |
 | fair_plus_fair_wins | PROVED | Pyke's theorem: alternative proof + SMT verifications |
 | periodic_optimum | CERTIFIED | exact confirmation of the Velleman–Wagon search (747 words, period ≤ 12) |
-| **openloop_optimum** | **CERTIFIED** | **§6 Theorem + Corollary (first rigorous proof of Dinis's numerical finding, extended in ε)** |
+| **openloop_optimum** | **CERTIFIED** | **§6 Theorem + Corollary (proof of Dinis's numerical finding, extended in ε)** |
 | region_volume | CERTIFIED | $V_3..V_{10}$ to 15 digits; peak at $M=4$ |
 | region_volume_any_gamma | CERTIFIED | box brackets incl. $V_3^\exists$ |
 | no_paradox_cases | NEGATIVE | $M=2$ random mixtures only (+ periodic counterexample); AB never; 0.122462% |

@@ -28,14 +28,14 @@
 
 \title[The vertex form of the Erd\H{o}s--F\"uredi--Loebl--S\'os conjecture for $n\le 25$]{The vertex form of the Erd\H{o}s--F\"uredi--Loebl--S\'os conjecture holds for all $n\le 25$}
 \author{Bhav Jain}
-\date{December 1, 2026}
+\date{December 6, 2026}
 \subjclass[2020]{Primary 05C05; Secondary 05C35, 68V15, 68R10}
 \keywords{trees in graphs, Loebl--Koml\'os--S\'os conjecture, $(n/2$--$n/2$--$n/2)$ conjecture, Erd\H{o}s problem \#580, SAT solving, proof certificates, LRAT}
 
 \begin{document}
 
 \begin{abstract}
-Erd\H{o}s problem \#580 asks whether every graph $G$ on $n$ vertices in which at least $n/2$ vertices have degree at least $n/2$ contains every tree on at most $n/2$ \emph{vertices}. We call this the \emph{vertex form} of the Erd\H{o}s--F\"uredi--Loebl--S\'os $(n/2$--$n/2$--$n/2)$ conjecture. It is weaker than the form usually studied in the literature, where the trees have at most $n/2$ \emph{edges}. That edge form is the case $k=n/2$ of the Loebl--Koml\'os--S\'os conjecture and was proved by Zhao for all sufficiently large~$n$, with an unspecified threshold. We prove that the vertex form holds for every $n\le 25$; the previous computer-verified range was $n\le 21$. For $n\le 23$ the proof uses only short pen-and-paper reductions and SAT certificates. For $n\in\{24,25\}$ it uses SAT certificates for $550$ of the $551$ trees on $12$ vertices, and a theorem of Bazgan, Li and Wo\'zniak for the remaining tree, the path $P_{12}$. The reduction goes to an edge-minimal host with a rigid structure. A leaf re-attachment lemma lets us forbid only copies of the tree minus some of its leaves, and lexicographic symmetry breaking cuts down the search. Each of the $984$ resulting unsatisfiable formulas was found by counterexample-guided refinement. Each was certified twice: an LRAT proof from CaDiCaL checked by the verified checker \texttt{cake\_lpr}, and a DRAT proof from Kissat checked by \texttt{drat-trim}. All $84.7$ million forbidden-copy clauses were checked by two independently written checkers. We do not prove anything about the edge form.
+Erd\H{o}s problem \#580 asks whether every graph $G$ on $n$ vertices in which at least $n/2$ vertices have degree at least $n/2$ contains every tree on at most $n/2$ \emph{vertices}. We call this the \emph{vertex form} of the Erd\H{o}s--F\"uredi--Loebl--S\'os $(n/2$--$n/2$--$n/2)$ conjecture. It is weaker than the form usually studied in the literature, where the trees have at most $n/2$ \emph{edges}. That edge form is the case $k=n/2$ of the Loebl--Koml\'os--S\'os conjecture and was proved by Zhao for all sufficiently large~$n$, with an unspecified threshold. We prove that the vertex form holds for every $n\le 25$; the largest range reported before, in computational deposits that have not been peer-reviewed, was $n\le 21$. For $n\le 23$ the proof uses only short pen-and-paper reductions and SAT certificates. For $n\in\{24,25\}$ it uses SAT certificates for $550$ of the $551$ trees on $12$ vertices, and a theorem of Bazgan, Li and Wo\'zniak for the remaining tree, the path $P_{12}$. The reduction goes to an edge-minimal host with a rigid structure. A leaf re-attachment lemma lets us forbid only copies of the tree minus some of its leaves, and lexicographic symmetry breaking cuts down the search. Each of the $984$ resulting unsatisfiable formulas was found by counterexample-guided refinement. Each was certified twice: an LRAT proof from CaDiCaL checked by the verified checker \texttt{cake\_lpr}, and a DRAT proof from Kissat checked by \texttt{drat-trim}. All $84.7$ million forbidden-copy clauses were checked by two separately written checkers. We do not prove anything about the edge form.
 \end{abstract}
 
 \maketitle
@@ -73,10 +73,13 @@ Ajtai, Koml\'os and Szemer\'edi~\cite{AKS95} proved an approximate version for l
 \subsection*{Computational work}
 \begin{itemize}
 \item In July 2026 Zeraoulia~\cite{Zeraoulia26} reported a verification of $\St(n)$ for all $n\le 19$, using SAT solving with DRUP proofs together with cited special cases.
-\item In a comment on the proof-claims page~\cite{EP580}, J.~Land reported an extension to $n\le 21$. No artefacts were published.
-\item Marshall~\cite{Marshall26} published a certified proof for $n\le 21$ in October 2026. Of the $106$ trees on $10$ vertices, $75$ are covered by cited theorems (Piguet--Stein and Bazgan--Li--Wo\'zniak) and $31$ by SAT with LRAT proofs checked by \texttt{cake\_lpr}.
+\item On 23 July 2026, in a comment on Zeraoulia's proof claim on the problem's proof-claims page~\cite{Land26}, J.~Land reported an extension to $n\le 21$. No artefacts were published.
+\item Marshall~\cite{Marshall26} deposited a certified proof for $n\le 21$ in October 2026. Of the $106$ trees on $10$ vertices, $75$ are covered by cited theorems (Piguet--Stein and Bazgan--Li--Wo\'zniak) and $31$ by SAT with LRAT proofs checked by \texttt{cake\_lpr}.
 \end{itemize}
 We know of no published verification of any case $n\ge 22$. We searched the problem page, its forum and proof-claims pages, arXiv, Zenodo, MathOverflow and GitHub on 2026-11-30.
+
+\subsection*{Significance}
+This note is a modest extension of a finite check, from $n\le 21$ to $n\le 25$. It does not come close to Zhao's ineffective threshold, so it does not settle \#580. The earlier range $n\le 21$ rests on two Zenodo deposits~\cite{Zeraoulia26,Marshall26} and a forum comment~\cite{Land26}, none of which has been peer-reviewed; Marshall's deposit describes itself as AI-generated. Our pipeline re-proves $n\le 21$ without relying on any of them. What may be of wider use is the method: the reduction to rigid reduced hosts (\S\ref{sec:red}) and the leaf re-attachment lemma (Lemma~\ref{lem:leaf}), which shrink the SAT instances enough that $m=12$ becomes feasible.
 
 \begin{theorem}\label{thm:main}
 $\St(n)$ holds for every $n\le 25$. More precisely:
@@ -213,7 +216,18 @@ We used $K=1000$ for $m\le 11$ and $K\in\{1000,5000\}$ at $m=12$. The loop canno
 
 \section{Certification}\label{sec:cert}
 
-For each tree, the final formula $F_T=\mathcal B_m\wedge\mathcal C_T$ is rebuilt from the stored base and clause files. It is then put through four independent checks.
+\subsection*{Proof files and how to regenerate them}
+The proofs themselves were deleted after checking, for lack of disk space: in total about $14$\,GB of LRAT and $6.5$\,GB of DRAT, of which $12.4$\,GB and $5.8$\,GB are for $m=12$. What is kept is enough to regenerate them. Every formula $F_T$ is rebuilt from the base-formula generator and the stored clause file, and its SHA-256 hash is compared with the recorded one. From Table~\ref{tab:time}, regenerating and checking every proof takes about $3.9$ CPU-hours for the LRAT path (CaDiCaL and \texttt{cake\_lpr}) and about $6.2$ CPU-hours for the DRAT path (Kissat and \texttt{drat-trim}), so about $10$ CPU-hours for both; CEGAR is not re-run. The largest single proof is $1.25$\,GB, so a few GB of free disk per parallel process suffice. In the folder \texttt{results/erdos-580} of the repository (see Data availability), with CaDiCaL~3.1.0, Kissat~4.0.4, \texttt{cake\_lpr} and \texttt{drat-trim} built under \texttt{tools/}, and any Python~3 virtual environment at \texttt{tools/venv}, tree number $I$ of \texttt{runs/trees}$m$\texttt{.txt} is re-certified by:
+\begin{verbatim}
+M=12; I=1                                    # tree 1 on 12 vertices
+python3 src/gen.py base $M runs/base$M.cnf   # base formula B_m
+gunzip -k runs/m$M/t$I.avoid.gz              # stored avoidance clauses
+src/certify.sh $M $I         # clause check, LRAT path, DRAT path
+\end{verbatim}
+\texttt{certify.sh} prints a one-line JSON record (formula hash and all verdicts) to compare with the stored record for $(m,I)$ in \texttt{runs/cert\_m}$m$\texttt{.jsonl}, and deletes the proofs after checking. \texttt{PAR=3 src/certall.sh} $m$ does every tree on $m$ vertices (once all clause files are unzipped; at $m=12$, tree~$0$ is $P_{12}$, which has none) and appends to that file, so it should be run on a copy. We would welcome an outside re-run.
+
+\subsection*{The four checks}
+For each tree, the final formula $F_T=\mathcal B_m\wedge\mathcal C_T$ is rebuilt from the base and clause files. It is then put through four checks.
 \begin{enumerate}
 \item \textbf{Clause check.} The program \texttt{check\_avoid.py} (about $130$ lines) is separate from the CEGAR code. It does two things:
 \begin{itemize}
@@ -222,7 +236,7 @@ For each tree, the final formula $F_T=\mathcal B_m\wedge\mathcal C_T$ is rebuilt
 \end{itemize}
 \item \textbf{LRAT path.} A fresh CaDiCaL~3.1.0 run emits a binary LRAT proof~\cite{LRAT17}. The proof is checked by \texttt{cake\_lpr}~\cite{cakelpr21}, which is verified in CakeML down to machine code. Every check returned \texttt{s VERIFIED UNSAT}.
 \item \textbf{DRAT path.} Kissat~4.0.4~\cite{Kissat20} emits a DRAT proof, which is checked by \texttt{drat-trim}~\cite{DRATtrim14}. Every check returned \texttt{s VERIFIED}.
-\item \textbf{Records.} For every tree we record the SHA-256 of $F_T$ and of the clause file, the checker verdicts and timings, and a hash prefix of the LRAT proof. The proofs themselves were deleted after checking: at $m=12$ they total $12.4$\,GB of LRAT and $5.8$\,GB of DRAT. The kept clause files regenerate every $F_T$ with the recorded hash.
+\item \textbf{Records.} For every tree we record the SHA-256 of $F_T$ and of the clause file, the checker verdicts and timings, and a hash prefix of the LRAT proof. The kept clause files regenerate every $F_T$ with the recorded hash.
 \end{enumerate}
 
 \subsection*{Validation of the base encoding}
@@ -231,13 +245,13 @@ The base encoding is the least directly checkable part of the trust base. The su
 \item \textbf{(T1) Totalizer.} The projected models are exactly the $m$-subsets of the $2m-1$ incident variables, for $3\le m\le 12$. That is $\binom{23}{12}=1{,}352{,}078$ models at $m=12$.
 \item \textbf{(T2) Base without symmetry breaking.} Its models are exactly the brute-force reduced hosts: $136$ for $m=3$ and $25{,}329$ for $m=4$.
 \item \textbf{(T3) Symmetry breaking.} The symmetry-breaking CNF agrees with $P$: exhaustively for $m\le 4$, and on $300$ samples for each $5\le m\le 12$. The descent $A\mapsto A^\tau$ while $A^\tau\ltlex A$ reaches $P$ from every host for $m\le 4$.
-\item \textbf{(T4) End to end with weaker hypotheses.} We lower the $L$-degree below $m$ or take trees larger than $m$, so that $T$-free hosts exist. Brute-force counts of $T$-free $P$-hosts then equal the model counts of an independent eager encoding, and CEGAR (with leaf deletion off) answers SAT exactly when brute force finds a host. This shows that the pipeline is not vacuous.
+\item \textbf{(T4) End to end with weaker hypotheses.} We lower the $L$-degree below $m$ or take trees larger than $m$, so that $T$-free hosts exist. Brute-force counts of $T$-free $P$-hosts then equal the model counts of a separately written eager encoding, and CEGAR (with leaf deletion off) answers SAT exactly when brute force finds a host. This shows that the pipeline is not vacuous.
 \item \textbf{(T5) Lemma~\ref{lem:leaf}.} The lemma was sampled on hosts for $m=4,5,6$.
 \end{itemize}
 A second encoding (\texttt{independent.py}) does not import the generator. It uses pysat~\cite{pysat}, networkx trees, binomial cardinality constraints, all full-tree embeddings, and no symmetry breaking or Lemma~\ref{lem:leaf}. It agrees that every tree is UNSAT for $3\le m\le 6$. Our tree lists, built by leaf growth with AHU canonical forms, are in bijection with networkx's implementation~\cite{networkx} of the Wright--Richmond--Odlyzko--McKay algorithm~\cite{WROM86} for $k\le 12$ (OEIS A000055: $235$ trees for $k=11$ and $551$ for $k=12$).
 
-\subsection*{Independent audit}
-A separate adversarial audit re-verified the result with code written before reading the pipeline's sources. It did the following:
+\subsection*{Second review}
+A second, adversarial review was carried out in a separate AI-assisted session (the same AI system as for the rest of this work; see the Acknowledgements), with its own code written before reading the pipeline's sources. It is a check by a second implementation, not by an independent person, so shared blind spots are possible. It did the following:
 \begin{romanenum}
 \item Re-derived Lemmas~\ref{lem:odd}--\ref{lem:sb} by hand, including the identity in Lemma~\ref{lem:sb}(a).
 \item Brute-forced Lemma~\ref{lem:host} over all edge-minimal graphs for $n=4,6$ (and random ones for $n=8,10$). Brute-forced Lemma~\ref{lem:leaf} on hosts with $L$-degree exactly $m-1$ for $m=4,5$.
@@ -314,8 +328,8 @@ Nothing at $n\le 23$ uses~\cite{BLW00}. A SAT-only proof for $n=24$ would need a
 The correctness of Theorem~\ref{thm:main} rests on:
 \begin{enumerate}
 \item the pen-and-paper Lemmas~\ref{lem:odd}--\ref{lem:sb} and Proposition~\ref{prop:reduce};
-\item the claim that $\mathcal B_m$ does not over-constrain. This is supported by T1--T3 and by the audit's own semantic check;
-\item the avoidance-clause checker. Two independent implementations agree on all $84.7$ million clauses;
+\item the claim that $\mathcal B_m$ does not over-constrain. This is supported by T1--T3 and by the second review's own semantic check;
+\item the avoidance-clause checker. Two separately written implementations agree on all $84.7$ million clauses;
 \item \texttt{cake\_lpr}, which is formally verified. \texttt{drat-trim}, with a different solver, gives a second, unverified path;
 \item completeness of the tree lists, which was cross-checked three ways;
 \item for $n\in\{24,25\}$ only, Theorem~4 of~\cite{BLW00}, applied to $P_{12}$.
@@ -349,10 +363,10 @@ The vertex form of \#580 now holds for $n\le 25$. That is still far from Zhao's 
 We have not attempted the edge form, in which $n=2m$ and $|T|=m+1$. The proofs of Lemmas~\ref{lem:host} and~\ref{lem:leaf} appear to go through for $|T|=m+1$: $K_{m+1}$ still contains $T$, and the $L$-vertices still have degree $m=|T|-1$. So small cases of the edge form may be within reach of the same pipeline, but we make no claim about them here.
 
 \section*{Data and code availability}
-All code, base formulas, tree lists, gzipped avoidance-clause files, per-tree certificate records with SHA-256 hashes, validation logs, the audit scripts and the Lean file are in the folder \texttt{results/erdos-580} (Lean file: \texttt{lean/Formal/Erdos/E580.lean}) of the public repository \url{https://github.com/BhavJain07/open-problems-results}, which is archived at \url{https://doi.org/10.5281/zenodo.24763264}. From the clause files, every $F_T$ and both proofs can be regenerated with the stated solver versions. Re-running CEGAR itself may produce different clause sets. The kept clause files are the reference, and their hashes match the certificate records.
+All code, tree lists, per-tree certificate records with SHA-256 hashes, validation logs, the second review's scripts and the Lean file are in the folder \texttt{results/erdos-580} (Lean file: \texttt{lean/Formal/Erdos/E580.lean}) of the public repository \url{https://github.com/BhavJain07/open-problems-results}, which is archived at \url{https://doi.org/10.5281/zenodo.24763264}. The base formulas are regenerated by \texttt{src/gen.py}. The gzipped avoidance-clause files are in the repository's data releases, listed with their SHA-256 hashes in \texttt{DATA\_SHA256SUMS.txt}. From these, every $F_T$ and both proofs can be regenerated with the stated solver versions, as described in \S\ref{sec:cert}. Re-running CEGAR itself may produce different clause sets. The kept clause files are the reference, and their hashes match the certificate records.
 
 \section*{Acknowledgements}
-The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author; all claims were independently re-verified by separately written code. We thank the authors of CaDiCaL, Kissat, \texttt{drat-trim} and \texttt{cake\_lpr}, and the maintainers of the Erd\H{o}s problems website.
+The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author; the computational claims were re-checked by separately written code, also produced with AI assistance in separate sessions. The author takes full responsibility for the content. We thank the authors of CaDiCaL, Kissat, \texttt{drat-trim} and \texttt{cake\_lpr}, and the maintainers of the Erd\H{o}s problems website.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

@@ -20,16 +20,16 @@
 \newcommand{\artanh}{\operatorname{artanh}}
 \newcommand{\st}[1]{\textsf{#1}}
 
-\title{A rigorous proof that ABABB is the optimal open-loop strategy\\for Parrondo's games, where it stops being optimal,\\and exact thresholds and certified volumes}
+\title{Open-loop optimality of ABABB\\in Parrondo's capital-dependent games}
 \author{Bhav Jain}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study the capital-dependent Parrondo games of Harmer and Abbott with modulus~3. In them, a parameter $\eps\ge0$ is subtracted from every coin's win probability: $a=\tfrac12-\eps$, $p_1=\tfrac1{10}-\eps$, $p_2=\tfrac34-\eps$. Following the literature we call $\eps$ the \emph{house edge}; it is a probability shift, not a percentage. As reported by Dinis (2008), Velleman and Wagon searched all periodic patterns of period at most~12 and found ABABB best. Dinis reduced open-loop play to control of the belief distribution on a simplex and found numerically, at $\eps=0$, that ABABB is best over all sequences.
-We give the first rigorous proof of this optimality, as an exact certificate. For every $\eps\in[0,\,0.0936067181]$, a range that contains both $\eps=0$ and the classic value $\eps=0.005$ of Harmer and Abbott, no \emph{open-loop} strategy has a larger long-run expected gain than ABABB. Here an open-loop strategy is any sequence of games fixed in advance or randomised independently of the outcomes, from any initial capital.
+We study the capital-dependent Parrondo games of Harmer and Abbott with modulus~3. In them, a parameter $\eps\ge0$ is subtracted from every coin's win probability: $a=\tfrac12-\eps$, $p_1=\tfrac1{10}-\eps$, $p_2=\tfrac34-\eps$. Following the literature we call $\eps$ the \emph{house edge}; it is a probability shift, not a percentage. Velleman and Wagon (2000) found numerically, at $\eps=0.005$, that ABABB is the best pattern of period~5, reported that searches up to period~12 found nothing better, and suggested that it may be the best game for infinite play whatever the period. Dinis (2008) reduced open-loop play to control of the belief distribution on a simplex and found numerically, at $\eps=0$, that ABABB is best over all sequences.
+We prove this optimality rigorously, with an exact certificate; we know of no earlier proof. For every $\eps\in[0,\,0.0936067181]$, a range that contains both $\eps=0$ and the classic value $\eps=0.005$ of Harmer and Abbott, no \emph{open-loop} strategy has a larger long-run expected gain than ABABB. Here an open-loop strategy is any sequence of games fixed in advance or randomised independently of the outcomes, from any initial capital.
 The certificate is an exact average-reward Bellman inequality on the belief simplex. The relative value function is the maximum of explicit linear functions: 7 in the single-$\eps$ certificates at $\eps=0$ and $\eps=1/200$, and 8 to 19 in the parametric certificate, whose coefficients are rational functions of $\eps$ checked on 40 intervals covering $[0,\,0.0936067181]$.
 ABABB has positive drift only for $\eps<0.0363944\ldots$. On $(0.0363944,\,0.0936067181]$ it is therefore the \emph{least-losing} open-loop strategy. It ceases to be optimal beyond $\eps_\times=0.09360671814\ldots$, where its drift crosses that of ABABABB (a crossover between two losing strategies), and ABABABB is certified optimal on $[0.0936067182,\,1/10]$ by 32 further intervals (72 in all).
 As a corollary, for $\eps>0.0363944\ldots$ every open-loop strategy loses.
@@ -57,11 +57,11 @@ The qualitative picture is classical~\citep{HAT2000,PHA2000,Pyke2003,EthierLee20
 \item How large is the set of parameters where the paradox occurs?
 \end{enumerate}
 
-\paragraph{Main new result (Section~\ref{sec:openloop}).} As reported by Dinis~\citep{Dinis2008}, Velleman and Wagon~\citep{VellemanWagon2001} studied all periodic patterns of period $\le 12$ with symbolic computation and found ABABB best. We could not read their paper, so we cannot quote the parameter values they used, or whether or how they stated a conjecture about longer periods. Our exact recomputation (Section~\ref{sec:verify}) confirms that ABABB is best among these patterns at the classic value $\eps=0.005$ of Harmer and Abbott, with $0.0652471$ per game, and also at $\eps=0$. Dinis~\citep{Dinis2008} formulated open-loop play exactly as we do: as control of the distribution $(\pi_0,\pi_1,\pi_2)$ of the capital mod~3, solved as a closed-loop problem on the simplex. Using backward induction on a discretised grid at $\eps=0$, he concluded that ABABB is the best sequence of all. Later work cites this as settled~\citep{Luck2019,EthierLee2019}. His argument is numerical, with no error control.
+\paragraph{Main new result (Section~\ref{sec:openloop}).} Velleman and Wagon~\citep{VellemanWagon2001}, working in floating point at the classic value $\eps=0.005$ of Harmer and Abbott, sorted all patterns of period~5 and found ABABB (and its rotations) best, with $0.0652470730\ldots$ per game. They wrote that ABABB ``may be the absolutely best game for the infinite play, no matter what the period'', and that searches up to period~12 had found nothing better. Our exact recomputation (Section~\ref{sec:verify}) confirms that ABABB is best among all patterns of period $\le12$, both at $\eps=0.005$ and at $\eps=0$. Dinis~\citep{Dinis2008} formulated open-loop play exactly as we do: as control of the distribution $(\pi_0,\pi_1,\pi_2)$ of the capital mod~3, solved as a closed-loop problem on the simplex. Using backward induction on a discretised grid at $\eps=0$, he concluded that ABABB is the best sequence of all. Later work cites this as settled~\citep{Luck2019,EthierLee2019}. His argument is numerical, with no error control, and Velleman and Wagon's search is limited to bounded periods.
 
 Our contributions here are four:
 \begin{itemize}
-\item the first rigorous proof, an exact-arithmetic Bellman certificate;
+\item a rigorous proof over \emph{all} open-loop strategies (not only periodic patterns of bounded period), as an exact-arithmetic Bellman certificate; we know of no earlier proof;
 \item validity on a whole range $\eps\in[0,0.0936067181]$, which includes the classic $\eps=0.005$ and Dinis's $\eps=0$;
 \item the observation that ABABB \emph{ceases to be optimal} beyond $\eps_\times=0.0936067181\ldots$, where ABABABB takes over (we found no prior mention of this crossover);
 \item the corollary that no open-loop strategy wins for $\eps>0.0363944$ (Theorem~\ref{thm:openloop}).
@@ -80,10 +80,10 @@ Our contributions here are four:
 \item the 50/50 mixture's cubic, which is implicit in Pyke~\citep{Pyke2003};
 \item the optimal mixing probability, a corollary of Ethier--Lee~\citep{EthierLee2009};
 \item the fair-plus-fair theorem~\citep[Thm~4.1]{Pyke2003};
-\item the exact confirmation of the period-$\le12$ search of Velleman and Wagon~\citep{VellemanWagon2001}, as reported by Dinis~\citep{Dinis2008}.
+\item the exact confirmation of the period-$\le12$ search of Velleman and Wagon~\citep{VellemanWagon2001}.
 \end{itemize}
 
-\paragraph{Further prior work.} Costa, Fackrell and Taylor~\citep{CostaFackrellTaylor2005} studied the geometry of the winning and losing regions. Parrondo, Harmer and Abbott~\citep{PHA2000} compared parameter-space regions on a mesh. Ethier and Lee~\citep{EthierLee2012} computed exact paradox volumes for a different (spatial) model. Berresford and Rockett~\citep{BerresfordRockett2003} optimised mixtures over another family, and Key, K{\l}osek and Abbott~\citep{KeyKlosekAbbott2006} composed fair games into unfair ones. As far as we know, absolute volumes $V_M$ for the capital-dependent games, the pattern thresholds of Table~\ref{tab:thr} and a rigorous proof of ABABB's open-loop optimality, with its range of validity in $\eps$, have not appeared before.
+\paragraph{Further prior work.} Costa, Fackrell and Taylor~\citep{CostaFackrellTaylor2005} studied the geometry of the winning and losing regions. Parrondo, Harmer and Abbott~\citep{PHA2000} compared parameter-space regions on a mesh. For a different model, Toral's cooperative games with spatial dependence, Ethier and Lee~\citep{EthierLee2012} studied the region of the unit cube in which the Parrondo effect appears, with explicit formulas for $3\le N\le6$ players. Berresford and Rockett~\citep{BerresfordRockett2003} optimised mixtures over another family, and Key, K{\l}osek and Abbott~\citep{KeyKlosekAbbott2006} composed fair games into unfair ones. Harmer and Abbott~\citep{HarmerAbbott2002} survey the early literature. As far as we know, absolute volumes $V_M$ for the capital-dependent games, the pattern thresholds of Table~\ref{tab:thr} and a rigorous proof of ABABB's open-loop optimality, with its range of validity in $\eps$, have not appeared before.
 
 \section{Setup and the ring-current formula}
 
@@ -139,7 +139,7 @@ The belief after $k$ steps has numerator degree $\le 2L+k$ over the common denom
 The difference $N\cdot\text{den}-k\,\text{poly}\cdot D_t$ is a polynomial of the stated degree, and one extra point fixes $k$.
 Finally, $D_t>0$ for an irreducible chain.
 \end{proof}
-This closes the gap noted by the referee (the original checker used fewer points than this bound requires). The stored polynomials were also confirmed symbolically by the audit.
+The checker evaluates each identity at exactly this number of points.
 
 \paragraph{Best random mixture.} Some $\gamma\in[0,1]$ wins iff $\max_\gamma F(\eps,\gamma)>0$, where $F=f_3(q_0,q)$. The threshold is a double root in $\gamma$. Eliminating $\gamma$ gives $\mathrm{Res}_\gamma(F,\partial_\gamma F)\propto 114244\eps^4+85007\eps^2-16$. The checker certifies it with two witnesses:
 \begin{itemize}
@@ -265,7 +265,7 @@ $B$ is a polynomial plus $\sum_kc_k\log(s-s_k)$, where the poles $s_k=\tfrac12+\
 \item Between brackets the integrand is analytic. The implicit roots $A_i(y)$ are enclosed for complex balls $y$ by a parametric interval Newton step, and we integrate with \texttt{acb\_calc\_integrate} from Arb~\citep{Johansson2017} (via python-flint).
 \item Each bracket contributes at most $\tfrac12\times$ its width.
 \end{itemize}
-An independent cross-check integrates in the other order ($p_2$ innermost, via $Y(x)=1/(1+(x/(1-x))^{1/n})$) with adaptive quadrature and explicit kink breakpoints. It agrees to $10^{-14}$ relative, and the earlier exact box brackets contain every ball.
+An independent cross-check integrates in the other order ($p_2$ innermost, via $Y(x)=1/(1+(x/(1-x))^{1/n})$) with adaptive quadrature and explicit kink breakpoints. It agrees to $10^{-14}$ relative, and the exact box brackets (computed by subdivision of the parameter box) contain every ball.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{cl@{\qquad}cl}\toprule
@@ -307,24 +307,7 @@ The checker (\texttt{check.py}) shares no code with the finders (\texttt{derive.
 \end{itemize}
 It runs the external z3 binary plus an independent z3 encoding, and a column-count algorithm for the box volumes. For the Bellman certificates it uses only the stored vectors and weights. The exception: the Arb volume claim re-runs the ball quadrature, which is self-validating, and adds the independent quadrature cross-check.
 
-\begin{table}[h]\centering\small
-\begin{tabular}{p{4.3cm}lp{7.7cm}}\toprule
-claim & status & content\\\midrule
-baseline\_harmer\_abbott & PROVED & reproduction of the published drifts and fractions (5/13, 245/709, 727/1418; PHA history game)\\
-ring\_current\_region & PROVED & Lemma~\ref{lem:ring} (classical), symbolic $M\le10$\\
-eps\_thresholds & PROVED & Table~\ref{tab:thr}\\
-optimal\_gamma & PROVED & $\gamma^\ast$, corollary of Ethier--Lee\\
-fair\_plus\_fair\_wins & PROVED & Pyke's theorem, alternative proof, SMT verifications\\
-periodic\_optimum & CERTIFIED & exact confirmation of the Velleman--Wagon period-$\le12$ search (747 words)\\
-\textbf{openloop\_optimum} & \textbf{CERTIFIED} & \textbf{Theorem~\ref{thm:openloop} and its corollary (first rigorous proof of Dinis's numerical finding, extended in $\eps$)}\\
-region\_volume & CERTIFIED & Table~\ref{tab:vol}\\
-region\_volume\_any\_gamma & CERTIFIED & box brackets, incl.\ $V_3^\exists$\\
-no\_paradox\_cases & NEGATIVE & $M=2$ random mixtures; AB never; rarity; $M=2$ periodic counterexample\\
-monte\_carlo & MEASURED & 9 exact drifts inside pre-specified 99.9\% CIs\\\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Monte Carlo.} The simulation protocol (\texttt{prereg.json}: seed, $10^4$ players $\times$ 4000 games, the tests) was written before the simulation was run. However, it was first committed together with the results, so its priority cannot be verified independently. We therefore call it \emph{pre-specified}. It adds no information beyond the exact results and is kept only as an end-to-end sanity check.
+The status of every claim (proved, certified, or merely measured), and a pre-specified Monte Carlo sanity check that adds nothing to the exact results, are listed in \texttt{paper/SUPPLEMENT.md} of the repository.
 
 \subsection*{Formal verification (Lean 4)}\label{sec:lean}
 The $\eps=1/200$ case of Theorem~\ref{thm:openloop}, part~1, is machine-checked in Lean~4 with Mathlib (toolchain v4.36.0, Mathlib rev.\ \texttt{fc4f59e}). It uses exact rationals throughout. The files are in \texttt{lean/Formal/Parrondo/} of the repository cited in the data-availability section.
@@ -335,7 +318,7 @@ The $\eps=1/200$ case of Theorem~\ref{thm:openloop}, part~1, is machine-checked 
 \[ \mathbb E_s[X_T-X_0]\le T g^\ast+1,\qquad Tg^\ast-1\le\mathbb E_{\rm ABABB}[X_T-X_0]. \]
 In addition, for every $s$ and $\delta>0$, eventually $\mathbb E_s[X_T-X_0]/T\le g^\ast+\delta$, and $\mathbb E_{\rm ABABB}[X_T-X_0]/T\to g^\ast$. The constant $1$ is a crude upper bound for $K(1/200)\approx0.677$. \texttt{openLoop\_upper\_mixture} extends the upper bound to any finite mixture over (sequence, initial capital), which covers randomised open-loop strategies at a fixed horizon $T$.
 \end{enumerate}
-\paragraph{Trust base.} The concrete certificate facts are checked with \texttt{decide +kernel}, i.e.\ by kernel reduction, not \texttt{native\_decide}. No file uses \texttt{sorry} or \texttt{native\_decide}. \texttt{\#print axioms} for \texttt{ababb\_optimal}, \texttt{openLoop\_upper\_mixture}, \texttt{bellman\_telescope} and \texttt{expectedGain\_eq} reports exactly \texttt{[propext, Classical.choice, Quot.sound]}. We re-ran \texttt{lake env lean Formal/Parrondo/Instance.lean} for this revision and obtained that output. Where this paper says ``kernel-verified'', it means exactly this.
+\paragraph{Trust base.} The concrete certificate facts are checked with \texttt{decide +kernel}, i.e.\ by kernel reduction, not \texttt{native\_decide}. No file uses \texttt{sorry} or \texttt{native\_decide}. \texttt{\#print axioms} for \texttt{ababb\_optimal}, \texttt{openLoop\_upper\_mixture}, \texttt{bellman\_telescope} and \texttt{expectedGain\_eq} reports exactly \texttt{[propext, Classical.choice, Quot.sound]}. Running \texttt{lake env lean Formal/Parrondo/Instance.lean} reproduces that output. Where this paper says ``kernel-verified'', it means exactly this.
 
 \paragraph{What the Lean theorem covers.} It covers, for $\eps=1/200$ only:
 \begin{itemize}
@@ -354,12 +337,12 @@ In addition, for every $s$ and $\delta>0$, eventually $\mathbb E_s[X_T-X_0]/T\le
 \item We do not prove that ABABB is the \emph{unique} optimal pattern.
 \item The volumes are certified only for $M\le10$ and $\gamma=\tfrac12$. The any-$\gamma$ volume is only bracketed (loosely).
 \item The checker for the Arb volumes re-runs the producer's ball quadrature. Its independence rests on the separate floating-point cross-check and the exact box brackets.
-\item Our literature search may have missed sources we could not read in full (for example, Harmer--Abbott 2002, and Ethier's book \emph{The Doctrine of Chances}).
+\item We did not consult Ethier's book \emph{The Doctrine of Chances}~\citep{Ethier2010}, which treats Parrondo's paradox at length, and we read Harmer and Abbott's review~\citep{HarmerAbbott2002} only in part. Either may contain related results; our priority statements are limited to the sources cited here.
 \end{itemize}
 
 \section*{Code, data and AI assistance}
-All code, saved certificates, the one-command verifier, the independent audit reports and the Lean sources are available at \url{https://github.com/BhavJain07/open-problems-results} (folder \texttt{results/parrondo-atlas/}),\newline archived at \href{https://doi.org/10.5281/zenodo.24763264}{doi:10.5281/zenodo.24763264}.
-The computations, the Lean formalisation and a first draft of this text were produced with substantial assistance from an AI system (Anthropic's Claude), under the author's direction, and every claim was re-checked by an independent adversarial audit. The author takes responsibility for the content.
+All code, saved certificates, the one-command verifier, the second-implementation reports, the claim-status table, the Monte Carlo sanity check and the Lean sources are available at \url{https://github.com/BhavJain07/open-problems-results} (folder \texttt{results/parrondo-atlas/}),\newline archived at \href{https://doi.org/10.5281/zenodo.24763264}{doi:10.5281/zenodo.24763264}.
+The computations, the Lean formalisation and a first draft of this text were produced with substantial assistance from an AI system (Anthropic's Claude), under the author's direction, and every claim was re-checked by a second implementation written in a separate AI-assisted session (not by an independent person). The author has checked the proofs and takes responsibility for the content.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
