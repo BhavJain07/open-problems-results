@@ -1,0 +1,5 @@
+'complement F leaves.txt exit=20 2s VERIFIED' True
+'complement F leaves.txt exit=20 2s NOTVERIFIED' False
+'complement F leaves.txt exit=10 2s ' False
+'complement F leaves.txt exit=0 2s VERIFIED' False
+'complement F leaves.txt exit=20 2s ' False

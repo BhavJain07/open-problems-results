@@ -1,0 +1,26 @@
+== audit49
+certified 126 / 126
+== stats49 key lines
+s=1 cases: 126 representatives; certified 126 / 126  (by type: {'cnc': 4, 'adapt': 27, 'direct-lrat': 95})
+-- all records in adapt/nodes.txt (all cases, incl. partial, restarts, aborted run)
+-- CNC (case49.sh, kissat + drat-trim): leaves 4707, DRAT-verified leaves 2978, their solve+check time 28788 s = 8.0 h
+-- s>=3 case: 26/26 cubes DRAT-verified (indices all 0..25), solve+check 5916 s; coverage: ['complement r49_s3.cnf cubes49_s3.txt exit=20 2s VERIFIED']
+-- grand total logged solve+check (all adapt records + CNC leaves + s>=3): 298.9 h
+-- integrity problems: 0
+== SAT files
+(eval):1: no matches found: results/cert49/*/adapt/SAT_*
+== NOTVERIFIED/FAILED/SAT in nodes
+== complement
+results/cert49/22222211/complement.txt:complement e85k_22222211.cnf leaves.txt exit=20 3s VERIFIED
+results/cert49/22222121/complement.txt:complement e85k_22222121.cnf leaves.txt exit=20 3s VERIFIED
+results/cert49/22222221/complement.txt:complement e85k_22222221.cnf leaves.txt exit=20 3s VERIFIED
+results/cert49/22222222/complement.txt:complement e85k_22222222.cnf leaves.txt exit=20 2s VERIFIED
+== final newline
+== bad nodes lines
+== legacy children format
+results/cert49/11111110/adapt/children.txt:125
+== CNC results
+22222222 leaves=652 results= 263 dup= 0 nonVER= 0 noncontig=0
+22222221 leaves=1053 results= 675 dup= 0 nonVER= 0 noncontig=0
+22222211 leaves=1008 results= 666 dup= 0 nonVER= 0 noncontig=0
+22222121 leaves=1994 results= 1374 dup= 0 nonVER= 0 noncontig=0

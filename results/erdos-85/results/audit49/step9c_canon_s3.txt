@@ -1,0 +1,42 @@
+trial 0 base UNSAT under assumptions; skipped
+trial 1: w=39 (block 6) -> s3 formula SAT, in a cube True
+trial 2: w=22 (block 2) -> s3 formula SAT, in a cube True
+trial 3 base UNSAT under assumptions; skipped
+trial 4: w=26 (block 3) -> s3 formula SAT, in a cube True
+trial 5: w=9 (block 0) -> s3 formula SAT, in a cube True
+trial 6: w=25 (block 3) -> s3 formula SAT, in a cube True
+trial 7: w=21 (block 2) -> s3 formula SAT, in a cube True
+trial 8: w=27 (block 3) -> s3 formula SAT, in a cube True
+trial 9: w=30 (block 4) -> s3 formula SAT, in a cube True
+trial 10: w=22 (block 2) -> s3 formula SAT, in a cube True
+trial 11: w=15 (block 1) -> s3 formula SAT, in a cube True
+trial 12: w=25 (block 3) -> s3 formula SAT, in a cube True
+trial 13: w=18 (block 1) -> s3 formula SAT, in a cube True
+trial 14: w=24 (block 3) -> s3 formula SAT, in a cube True
+trial 15: w=36 (block 5) -> s3 formula SAT, in a cube True
+trial 16: w=45 (block 7) -> s3 formula SAT, in a cube True
+trial 17: w=39 (block 6) -> s3 formula SAT, in a cube True
+trial 18 base UNSAT under assumptions; skipped
+trial 19: w=13 (block 0) -> s3 formula SAT, in a cube True
+trial 20 base UNSAT under assumptions; skipped
+trial 21: w=45 (block 7) -> s3 formula SAT, in a cube True
+trial 22: w=13 (block 0) -> s3 formula SAT, in a cube True
+trial 23: w=45 (block 7) -> s3 formula SAT, in a cube True
+trial 24: w=21 (block 2) -> s3 formula SAT, in a cube True
+trial 25 base UNSAT under assumptions; skipped
+trial 26: w=10 (block 0) -> s3 formula SAT, in a cube True
+trial 27 base UNSAT under assumptions; skipped
+trial 28: w=33 (block 4) -> s3 formula SAT, in a cube True
+trial 29: w=35 (block 5) -> s3 formula SAT, in a cube True
+trial 30: w=16 (block 1) -> s3 formula SAT, in a cube True
+trial 31: w=43 (block 6) -> s3 formula SAT, in a cube True
+trial 32: w=10 (block 0) -> s3 formula SAT, in a cube True
+trial 33: w=11 (block 0) -> s3 formula SAT, in a cube True
+trial 34: w=13 (block 0) -> s3 formula SAT, in a cube True
+trial 35: w=41 (block 6) -> s3 formula SAT, in a cube True
+trial 36: w=38 (block 5) -> s3 formula SAT, in a cube True
+trial 37: w=39 (block 6) -> s3 formula SAT, in a cube True
+trial 38: w=19 (block 2) -> s3 formula SAT, in a cube True
+trial 39 base UNSAT under assumptions; skipped
+canon_s3: 33/33 canonicalised solutions satisfy gen.py --symbreak --s3 --slots --weaken; 33/33 lie in one of the 26 cubes; 0/33 already satisfied it before relabelling
+nice -n 5 tools/venv/bin/python scripts/canon_s3_test.py 40 20261205  27.09s user 1.14s system 96% cpu 29.197 total

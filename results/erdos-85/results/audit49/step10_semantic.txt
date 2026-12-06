@@ -1,0 +1,7 @@
+m=21212121 |L_m|=95 {'graphs': 32, 'lexpos': 27, 'lexneg': 5, 'partial_sat': 1, 'partial_unsat': 15} disagreements=0 []
+m=11111110 |L_m|=134 {'graphs': 32, 'lexpos': 28, 'lexneg': 4, 'partial_sat': 3, 'partial_unsat': 13} disagreements=0 []
+m=00000000 |L_m|=463 {'graphs': 38, 'lexpos': 27, 'lexneg': 11, 'partial_sat': 1, 'partial_unsat': 18} disagreements=0 []
+m=22222222 |L_m|=439 {'graphs': 32, 'lexpos': 23, 'lexneg': 9, 'partial_sat': 4, 'partial_unsat': 12} disagreements=0 []
+m=20201010 |L_m|=79 {'graphs': 32, 'lexpos': 26, 'lexneg': 6, 'partial_sat': 2, 'partial_unsat': 14} disagreements=0 []
+m=22111000 |L_m|=84 {'graphs': 0, 'lexpos': 0, 'lexneg': 0, 'partial_sat': 0, 'partial_unsat': 0} disagreements=0 []
+DONE

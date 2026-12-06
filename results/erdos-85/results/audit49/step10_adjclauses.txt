@@ -1,0 +1,6 @@
+00000000 gen49: vars 213928 clauses 1247213 adj-only distinct 636944 | indep: vars 204808 clauses 1816756 adj-only distinct 636944 | adj-only sets equal: True (only-gen49 0, only-indep 0)
+21212121 gen49: vars 66728 clauses 805981 adj-only distinct 636944 | indep: vars 57608 clauses 935028 adj-only distinct 636944 | adj-only sets equal: True (only-gen49 0, only-indep 0)
+22222222 gen49: vars 204328 clauses 1218437 adj-only distinct 636944 | indep: vars 195208 clauses 1759252 adj-only distinct 636944 | adj-only sets equal: True (only-gen49 0, only-indep 0)
+11111110 gen49: vars 82328 clauses 852742 adj-only distinct 636944 | indep: vars 73208 clauses 1028472 adj-only distinct 636944 | adj-only sets equal: True (only-gen49 0, only-indep 0)
+20201010 gen49: vars 60328 clauses 786797 adj-only distinct 636944 | indep: vars 51208 clauses 896692 adj-only distinct 636944 | adj-only sets equal: True (only-gen49 0, only-indep 0)
+22111000 gen49: vars 62328 clauses 792792 adj-only distinct 636944 | indep: vars 53208 clauses 908672 adj-only distinct 636944 | adj-only sets equal: True (only-gen49 0, only-indep 0)

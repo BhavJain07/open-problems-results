@@ -1,0 +1,9 @@
+hash OK 22222222
+complement F_22222222.cnf leaves.txt exit=20 2s VERIFIED
+hash OK 22222221
+complement F_22222221.cnf leaves.txt exit=20 4s VERIFIED
+hash OK 22222211
+complement F_22222211.cnf leaves.txt exit=20 4s VERIFIED
+hash OK 22222121
+complement F_22222121.cnf leaves.txt exit=20 3s VERIFIED
+complement r49_s3.cnf cubes49_s3.txt exit=20 2s VERIFIED

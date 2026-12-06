@@ -1,0 +1,7 @@
+orbits by pair-multiset invariant: 126  C(6+4-1,4) = 126
+group order 384
+orbits by brute force: 126  sizes sum 6561 = 3^8 = 6561
+lex-max reps == canon set: True
+mvec_reps.txt: 126 lines, distinct 126, equal to computed set: True
+every rep has a results/cert49/<m> dir: True
+extra dirs in results/cert49: []

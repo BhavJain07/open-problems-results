@@ -1,0 +1,7 @@
+m=20201010: 15/20 solutions passed (total descent steps 46) 
+m=21212121: 15/20 solutions passed (total descent steps 101) 
+m=21102021: 15/20 solutions passed (total descent steps 67) 
+m=22222222: 16/20 solutions passed (total descent steps 94) 
+m=11111110: 15/20 solutions passed (total descent steps 43) 
+m=00000000: 19/20 solutions passed (total descent steps 198) 
+DONE

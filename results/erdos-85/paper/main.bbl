@@ -5,7 +5,7 @@
   \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
 }
 \providecommand{\href}[2]{#2}
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{CaDiCaL2}
 Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
@@ -36,6 +36,19 @@ James~M. Crawford, Matthew~L. Ginsberg, Eugene~M. Luks, and Amitabha Roy,
   on Principles of Knowledge Representation and Reasoning ({KR}'96), Morgan
   Kaufmann, 1996, pp.~148--159.
 
+\bibitem{LRAT17}
+Lu{\'\i}s Cruz-Filipe, Marijn J.~H. Heule, Warren~A. Hunt, Jr., Matt Kaufmann,
+  and Peter Schneider-Kamp, \emph{Efficient certified {RAT} verification},
+  Automated Deduction -- {CADE} 26, Lecture Notes in Comput. Sci., vol. 10395,
+  Springer, 2017, \doi{10.1007/978-3-319-63046-5_14}, pp.~220--236.
+
+\bibitem{CnC11}
+Marijn J.~H. Heule, Oliver Kullmann, Siert Wieringa, and Armin Biere,
+  \emph{Cube and conquer: guiding {CDCL} {SAT} solvers by lookaheads}, Hardware
+  and Software: Verification and Testing ({HVC} 2011), Lecture Notes in Comput.
+  Sci., vol. 7261, Springer, 2012, \doi{10.1007/978-3-642-34188-5_8},
+  pp.~50--65.
+
 \bibitem{Parsons75}
 T.~D. Parsons, \emph{Ramsey graphs and block designs. {I}}, Trans. Amer. Math.
   Soc. \textbf{209} (1975), 33--44, \doi{10.1090/S0002-9947-1975-0396317-X}.
@@ -44,6 +57,13 @@ T.~D. Parsons, \emph{Ramsey graphs and block designs. {I}}, Trans. Amer. Math.
 Stanis{\l}aw~P. Radziszowski, \emph{Small {R}amsey numbers}, Electron. J.
   Combin., Dynamic Survey DS1.18, 2026, Revision of April 24, 2026,
   \doi{10.37236/21}.
+
+\bibitem{cakelpr21}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{cake\_lpr:
+  verified propagation redundancy checking in {CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems ({TACAS} 2021), Lecture Notes in
+  Comput. Sci., vol. 12652, Springer, 2021, \doi{10.1007/978-3-030-72013-1_12},
+  pp.~223--241.
 
 \bibitem{DRATtrim}
 Nathan Wetzler, Marijn J.~H. Heule, and Warren~A. Hunt, Jr., \emph{{DRAT-trim}:

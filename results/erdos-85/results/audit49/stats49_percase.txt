@@ -1,0 +1,144 @@
+== n=49 certification statistics (read-only; stats49.py)
+s=1 cases: 126 representatives; certified 126 / 126  (by type: {'cnc': 4, 'adapt': 27, 'direct-lrat': 95})
+not certified: 
+-- all records in adapt/nodes.txt (all cases, incl. partial, restarts, aborted run)
+   VERIFIED records 72241 (LRAT-streamed 72235, kissat/DRAT 6), SPLIT records 1188 (coverage not VERIFIED: 0), RETRY 0
+   children created by splits: 71948
+   logged solve+check wall time over VERIFIED+SPLIT records: 1041336 s = 289.3 h
+-- records USED by the certificates of the 126 certified cases
+   refuted leaf nodes 72235 (LRAT 72235, DRAT 0); split nodes with verified coverage 1162; max tree depth 7
+   logged solve+check time of used adapt records: 1040993 s = 289.2 h
+-- CNC (case49.sh, kissat + drat-trim): leaves 4707, DRAT-verified leaves 2978, their solve+check time 28788 s = 8.0 h
+-- partial cases so far: used-so-far refuted nodes 0, split nodes 0, time 0.0 h
+-- NOT logged: time-outs preceding each split (>= tl=300 s per SPLIT in adapt2 runs; legacy tl=900): rough lower bound 356400 s = 99.0 h
+-- s>=3 case: 26/26 cubes DRAT-verified (indices all 0..25), solve+check 5916 s; coverage: ['complement r49_s3.cnf cubes49_s3.txt exit=20 2s VERIFIED']
+-- grand total logged solve+check (all adapt records + CNC leaves + s>=3): 298.9 h
+-- integrity problems: 0
+
+case      status                 used_ver  splits depth       secs  cnc
+22222222  CERTIFIED cnc              6397     102     4     102839  leaves=652 drat=263 left=0 complement=True
+22222221  CERTIFIED cnc              7817     123     5     130447  leaves=1053 drat=675 left=0 complement=True
+22222220  CERTIFIED adapt             264       5     3       4605  
+22222211  CERTIFIED cnc              1539      22     2      29080  leaves=1008 drat=666 left=0 complement=True
+22222210  CERTIFIED adapt             139       3     2       2044  
+22222200  CERTIFIED direct-lrat         1       0     0        100  
+22222121  CERTIFIED cnc              9139     140     4     176220  leaves=1994 drat=1374 left=0 complement=True
+22222120  CERTIFIED adapt             565      10     4       6895  
+22222111  CERTIFIED adapt           11845     192     7     177113  
+22222110  CERTIFIED adapt             204       4     3       3062  
+22222100  CERTIFIED direct-lrat         1       0     0        263  
+22222020  CERTIFIED direct-lrat         1       0     0        121  
+22222011  CERTIFIED adapt              78       2     2       1044  
+22222010  CERTIFIED direct-lrat         1       0     0        164  
+22222000  CERTIFIED direct-lrat         1       0     0          4  
+22221111  CERTIFIED adapt             881      15     4      12156  
+22221110  CERTIFIED adapt              78       2     2        940  
+22221100  CERTIFIED direct-lrat         1       0     0         27  
+22221010  CERTIFIED direct-lrat         1       0     0         23  
+22221000  CERTIFIED direct-lrat         1       0     0          3  
+22220000  CERTIFIED direct-lrat         1       0     0          2  
+22212121  CERTIFIED adapt           12556     202     6     168465  
+22212120  CERTIFIED adapt             504       8     3       6247  
+22212111  CERTIFIED adapt            4938      80     6      63200  
+22212110  CERTIFIED adapt             315       5     3       4082  
+22212100  CERTIFIED direct-lrat         1       0     0        104  
+22212020  CERTIFIED direct-lrat         1       0     0        145  
+22212011  CERTIFIED adapt             127       2     2       1912  
+22212010  CERTIFIED direct-lrat         1       0     0        206  
+22212000  CERTIFIED direct-lrat         1       0     0          9  
+22211111  CERTIFIED adapt             376       6     3       7923  
+22211110  CERTIFIED adapt             127       2     2       1069  
+22211100  CERTIFIED direct-lrat         1       0     0         41  
+22211010  CERTIFIED direct-lrat         1       0     0         45  
+22211000  CERTIFIED direct-lrat         1       0     0         25  
+22210000  CERTIFIED direct-lrat         1       0     0          4  
+22202020  CERTIFIED direct-lrat         1       0     0          8  
+22202011  CERTIFIED direct-lrat         1       0     0         69  
+22202010  CERTIFIED direct-lrat         1       0     0         12  
+22202000  CERTIFIED direct-lrat         1       0     0          2  
+22201111  CERTIFIED direct-lrat         1       0     0        145  
+22201110  CERTIFIED direct-lrat         1       0     0         49  
+22201100  CERTIFIED direct-lrat         1       0     0          6  
+22201010  CERTIFIED direct-lrat         1       0     0          7  
+22201000  CERTIFIED direct-lrat         1       0     0          2  
+22200000  CERTIFIED direct-lrat         1       0     0          1  
+22111111  CERTIFIED adapt             205       4     2       2974  
+22111110  CERTIFIED adapt              81       2     2        830  
+22111100  CERTIFIED direct-lrat         1       0     0         56  
+22111010  CERTIFIED direct-lrat         1       0     0         72  
+22111000  CERTIFIED direct-lrat         1       0     0         21  
+22110000  CERTIFIED direct-lrat         1       0     0          1  
+22101010  CERTIFIED direct-lrat         1       0     0         10  
+22101000  CERTIFIED direct-lrat         1       0     0          1  
+22100000  CERTIFIED direct-lrat         1       0     0          1  
+22000000  CERTIFIED direct-lrat         1       0     0          1  
+21212121  CERTIFIED adapt            8264     136     5      77236  
+21212120  CERTIFIED adapt             471       8     3       4673  
+21212111  CERTIFIED adapt            3368      55     5      32208  
+21212110  CERTIFIED adapt             409       7     3       2688  
+21212100  CERTIFIED direct-lrat         1       0     0         68  
+21212020  CERTIFIED direct-lrat         1       0     0        118  
+21212011  CERTIFIED adapt             159       3     2       1397  
+21212010  CERTIFIED direct-lrat         1       0     0        165  
+21212000  CERTIFIED direct-lrat         1       0     0         13  
+21211111  CERTIFIED adapt             661      11     4       8181  
+21211110  CERTIFIED adapt             159       3     2       1571  
+21211100  CERTIFIED direct-lrat         1       0     0         87  
+21211010  CERTIFIED direct-lrat         1       0     0         35  
+21211000  CERTIFIED direct-lrat         1       0     0         12  
+21210000  CERTIFIED direct-lrat         1       0     0          4  
+21202020  CERTIFIED direct-lrat         1       0     0         14  
+21202011  CERTIFIED direct-lrat         1       0     0         85  
+21202010  CERTIFIED direct-lrat         1       0     0         15  
+21202000  CERTIFIED direct-lrat         1       0     0          4  
+21201111  CERTIFIED direct-lrat         1       0     0        211  
+21201110  CERTIFIED direct-lrat         1       0     0         52  
+21201100  CERTIFIED direct-lrat         1       0     0          9  
+21201010  CERTIFIED direct-lrat         1       0     0         10  
+21201000  CERTIFIED direct-lrat         1       0     0          4  
+21200000  CERTIFIED direct-lrat         1       0     0          1  
+21111111  CERTIFIED adapt             205       4     2       4343  
+21111110  CERTIFIED adapt             144       3     2       1497  
+21111100  CERTIFIED direct-lrat         1       0     0         79  
+21111010  CERTIFIED direct-lrat         1       0     0        142  
+21111000  CERTIFIED direct-lrat         1       0     0         14  
+21110000  CERTIFIED direct-lrat         1       0     0          1  
+21101010  CERTIFIED direct-lrat         1       0     0          7  
+21101000  CERTIFIED direct-lrat         1       0     0          1  
+21100000  CERTIFIED direct-lrat         1       0     0          1  
+21000000  CERTIFIED direct-lrat         1       0     0          1  
+20202020  CERTIFIED direct-lrat         1       0     0          6  
+20202011  CERTIFIED direct-lrat         1       0     0         39  
+20202010  CERTIFIED direct-lrat         1       0     0          4  
+20202000  CERTIFIED direct-lrat         1       0     0          4  
+20201111  CERTIFIED direct-lrat         1       0     0          7  
+20201110  CERTIFIED direct-lrat         1       0     0          7  
+20201100  CERTIFIED direct-lrat         1       0     0          9  
+20201010  CERTIFIED direct-lrat         1       0     0          2  
+20201000  CERTIFIED direct-lrat         1       0     0          3  
+20200000  CERTIFIED direct-lrat         1       0     0          1  
+20111111  CERTIFIED direct-lrat         1       0     0         34  
+20111110  CERTIFIED direct-lrat         1       0     0          5  
+20111100  CERTIFIED direct-lrat         1       0     0         65  
+20111010  CERTIFIED direct-lrat         1       0     0        155  
+20111000  CERTIFIED direct-lrat         1       0     0          3  
+20110000  CERTIFIED direct-lrat         1       0     0          1  
+20101010  CERTIFIED direct-lrat         1       0     0          5  
+20101000  CERTIFIED direct-lrat         1       0     0          1  
+20100000  CERTIFIED direct-lrat         1       0     0          1  
+20000000  CERTIFIED direct-lrat         1       0     0          1  
+11111111  CERTIFIED direct-lrat         1       0     0         24  
+11111110  CERTIFIED adapt             125       1     1        636  
+11111100  CERTIFIED direct-lrat         1       0     0         97  
+11111010  CERTIFIED direct-lrat         1       0     0         11  
+11111000  CERTIFIED direct-lrat         1       0     0          3  
+11110000  CERTIFIED direct-lrat         1       0     0          1  
+11101010  CERTIFIED direct-lrat         1       0     0         11  
+11101000  CERTIFIED direct-lrat         1       0     0          1  
+11100000  CERTIFIED direct-lrat         1       0     0          1  
+11000000  CERTIFIED direct-lrat         1       0     0          1  
+10101010  CERTIFIED direct-lrat         1       0     0          6  
+10101000  CERTIFIED direct-lrat         1       0     0          1  
+10100000  CERTIFIED direct-lrat         1       0     0          1  
+10000000  CERTIFIED direct-lrat         1       0     0          1  
+00000000  CERTIFIED direct-lrat         1       0     0          1  

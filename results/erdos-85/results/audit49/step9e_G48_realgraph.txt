@@ -1,0 +1,3 @@
+G48 (168 edges) satisfies gen.py 48 7 (C4 + deg>=7): True
+G48 + one C4-closing edge (20 tries): SAT in 0 of 20 (expect 0)
+G48 minus one edge (min degree 6): False (expect False)

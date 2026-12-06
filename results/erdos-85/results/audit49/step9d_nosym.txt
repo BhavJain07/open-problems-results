@@ -1,0 +1,2 @@
+F_22222222 without --sym: p cnf 28728 692076 sha=10555e67c8ead62f
+kissat --time=3600 exit=0 after 3600s (0 = unknown/time-out)

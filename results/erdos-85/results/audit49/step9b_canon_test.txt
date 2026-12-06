@@ -1,0 +1,3 @@
+k=5 relax=0: 17/20 canonicalised solutions satisfy the symmetry-broken CNF
+k=7 relax=0: 9/10 canonicalised solutions satisfy the symmetry-broken CNF
+DONE

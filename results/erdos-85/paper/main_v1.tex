@@ -1,0 +1,250 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newenvironment{alphenum}{\begin{enumerate}\renewcommand{\theenumi}{\alph{enumi}}\renewcommand{\labelenumi}{\textup{(\theenumi)}}}{\end{enumerate}}
+\newenvironment{romanenum}{\begin{enumerate}\renewcommand{\theenumi}{\roman{enumi}}\renewcommand{\labelenumi}{\textup{(\theenumi)}}}{\end{enumerate}}
+\providecommand{\doi}{}\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lex}{\le_{\mathrm{lex}}}
+\newcommand{\ltlex}{<_{\mathrm{lex}}}
+
+\title[$R(C_4,K_{1,39})=46$]{The Ramsey number $R(C_4,K_{1,39})$ equals $46$}
+\author{Bhav Jain}
+\date{December 2, 2026}
+\subjclass[2020]{Primary 05C55; Secondary 05C35, 05C38, 68V15}
+\keywords{Ramsey numbers, $C_4$-free graphs, minimum degree, Erd\H{o}s problem \#85, SAT solving, proof certificates, DRAT}
+
+\begin{document}
+
+\begin{abstract}
+Let $f(n)$ be the least integer such that every graph on $n$ vertices with minimum degree at least $f(n)$ contains a $4$-cycle. Erd\H{o}s asked whether $f$ is eventually monotone (Erd\H{o}s problem \#85). Since $f(n)$ is determined by the Ramsey numbers $R(C_4,K_{1,m})$, its small values are known except at a few~$n$; $n=46$ was the smallest open case, with $R(C_4,K_{1,39})\in\{46,47\}$. We show that no $C_4$-free graph on $46$ vertices has minimum degree~$7$. Hence $R(C_4,K_{1,39})=46$ and $f(46)=7$. A short counting argument shows that such a graph would be $7$-regular with every vertex in two or three triangles. We rule out two triangles at a vertex by hand. When every vertex lies in three triangles, the neighbourhood of a vertex is rigid, and the remaining case is refuted by a SAT solver with lexicographic symmetry breaking for a group of $110$ explicit permutations. The proof is certified by a $279$\,MB DRAT proof checked by \texttt{drat-trim}, and a second solver confirms unsatisfiability. We also report partial progress on $f(49)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+All graphs are finite and simple. A graph is \emph{$C_4$-free} if it has no (not necessarily induced) $4$-cycle, i.e.\ any two distinct vertices have at most one common neighbour.
+
+Erd\H{o}s problem \#85~\cite{EP85} asks the following. For $n\ge 4$ let $f(n)$ be the least integer such that every graph on $n$ vertices with minimum degree at least $f(n)$ contains a~$C_4$. Is it true that $f(n+1)\ge f(n)$ for all large~$n$? Equivalently, $f(n)-1$ is the largest minimum degree of a $C_4$-free graph on $n$ vertices. It is known that $f(n)=(1+o(1))\sqrt n$~\cite{EP85}. The function is a reformulation of the star-versus-$C_4$ Ramsey numbers. A graph on $n$ vertices has no $C_4$ and its complement has no $K_{1,m}$ exactly when it is $C_4$-free with minimum degree at least $n-m$. Hence
+\[
+R(C_4,K_{1,m})>n \iff \text{some $C_4$-free graph on $n$ vertices has $\delta\ge n-m$},
+\]
+and therefore $f(n)=\min\{k: n\ge R(C_4,K_{1,n-k})\}$.
+
+Parsons~\cite{Parsons75} proved $R(C_4,K_{1,m})\le m+\lceil\sqrt m\,\rceil+1$, and a long line of work has determined many small values; see Radziszowski's survey~\cite{Radz}. Boza~\cite{Boza24} recently determined all values for $m\le 38$ and tabulated the state of the art for $m\le 63$. The revision DS1.18 of the survey (April 2026) and version~2 of~\cite{Boza24} (June 2026) both list $R(C_4,K_{1,39})\in\{46,47\}$. Translating the tables into values of~$f$ gives Table~\ref{tab:f}. Before this work, $n=46$ was the smallest $n$ for which $f(n)$ was unknown. Each of the open entries $n\in\{46,49,51,53\}$ is a potential small failure of monotonicity: $f(46)=8$ would exceed $f(47)=7$, while $f(49)=7$, $f(51)=7$ or $f(53)=7$ would fall below $f(48)=8$, $f(50)=8$ or $f(52)=8$, respectively.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccccc}
+\toprule
+$n$ & $40$--$45$ & $46$ & $47$ & $48$ & $49$ & $50$ & $51$ & $52$ & $53$\\
+\midrule
+$f(n)$ before & $7$ & $7$ or $8$ & $7$ & $8$ & $7$ or $8$ & $8$ & $7$ or $8$ & $8$ & $7$ or $8$\\
+$f(n)$ now & $7$ & $\mathbf{7}$ & $7$ & $8$ & $7$ or $8$ & $8$ & $7$ or $8$ & $8$ & $7$ or $8$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Values of $f(n)$ derived from the tables of~\cite{Boza24,Radz}, before and after Theorem~\ref{thm:main}.}\label{tab:f}
+\end{table}
+
+\begin{theorem}\label{thm:main}
+No $C_4$-free graph on $46$ vertices has minimum degree at least~$7$. Consequently $R(C_4,K_{1,39})=46$ and $f(46)=7$.
+\end{theorem}
+
+The lower bound $R(C_4,K_{1,39})\ge 46$ is known~\cite{Boza24,Radz}, so the first sentence gives the second. In particular $f(45)=f(46)=f(47)=7$, so this case does not break monotonicity.
+
+The proof has a pen-and-paper part (\S\ref{sec:hand}) and a computer part (\S\S\ref{sec:enc}--\ref{sec:cert}). Counting edges out of a neighbourhood shows that a counterexample is $7$-regular and every vertex lies in two or three triangles. Two triangles at a vertex force a perfect matching on a $5$-vertex set, which is impossible. If every vertex lies in three triangles, the graph is an edge-disjoint union of $46$ triangles and a perfect matching, and the second neighbourhood of any vertex has a forced internal structure. That case is refuted by SAT with lex-leader symmetry breaking~\cite{CGLR96}, and the certificate is checked by \texttt{drat-trim}~\cite{DRATtrim}.
+
+\section{The hand lemmas}\label{sec:hand}
+
+Throughout, $G$ is a $C_4$-free graph on the vertex set $V$, $|V|=46$, with $\delta(G)\ge 7$. For a vertex~$v$ write $N(v)$ for its neighbourhood, $N[v]=N(v)\cup\{v\}$, and $t_v$ for the number of edges inside $N(v)$, which is the number of triangles containing~$v$.
+
+\begin{lemma}\label{lem:fact0}
+For every vertex $v$:
+\begin{romanenum}
+\item every vertex of $N(v)$ has at most one neighbour in $N(v)$, so $G[N(v)]$ is a matching;
+\item every vertex outside $N[v]$ has at most one neighbour in $N(v)$;
+\item no edge lies in two triangles.
+\end{romanenum}
+\end{lemma}
+\begin{proof}
+In each case the alternative gives two vertices with two common neighbours. (i)~If $y\in N(v)$ has neighbours $z\ne z'$ in $N(v)$, then $v$ and $y$ share $z,z'$. (ii)~If $w\notin N[v]$ has neighbours $y\ne y'$ in $N(v)$, then $v$ and $w$ share $y,y'$. (iii)~If $ab$ lies in triangles $abc$ and $abd$, then $c$ and $d$ share $a,b$.
+\end{proof}
+
+For $u\in N(v)$ put $A_u=N(u)\setminus N[v]$. By Lemma~\ref{lem:fact0}(ii) the sets $A_u$ are pairwise disjoint subsets of $V\setminus N[v]$, which has $45-\deg v$ elements. Call $u\in N(v)$ \emph{matched} if it has a neighbour in $N(v)$; there are $2t_v$ matched vertices. By Lemma~\ref{lem:fact0}(i), $|A_u|=\deg u-1-[u\text{ matched}]\ge 6-[u\text{ matched}]$.
+
+\begin{lemma}\label{lem:count}
+$G$ is $7$-regular and $t_v\in\{2,3\}$ for every $v$. If $t_v=2$, then $|A_u|=5$ for the four matched $u\in N(v)$, $|A_u|=6$ for the three unmatched ones, and the seven sets $A_u$ partition $V\setminus N[v]$.
+\end{lemma}
+\begin{proof}
+Let $d=\deg v\ge 7$. Summing $|A_u|$ over $u\in N(v)$ gives $6d-2t_v\le 45-d$. Since $2t_v\le d$, this gives $6d\le 45$, so $d=7$. With $d=7$ it reads $42-2t_v\le 38$, so $t_v\ge 2$, and $t_v\le 3$ because a matching on $7$ vertices has at most $3$ edges. If $t_v=2$, both sides equal $38$, so every inequality used is an equality.
+\end{proof}
+
+\begin{lemma}[two triangles]\label{lem:t2}
+No vertex has $t_v=2$.
+\end{lemma}
+\begin{proof}
+Suppose $t_v=2$, and let $u_1u_2$ be one of the two edges in $N(v)$. Pick $w\in A_{u_1}$. We locate the neighbours of~$w$.
+\begin{itemize}
+\item In $N[v]$: only $u_1$. Indeed $w\notin N[v]$, so $w\not\sim v$, and by Lemma~\ref{lem:fact0}(ii) $w$ has at most one neighbour in $N(v)$, which is $u_1$.
+\item By Lemma~\ref{lem:count}, $V\setminus N[v]$ is the disjoint union of the seven sets $A_u$, $u\in N(v)$.
+\item In $A_{u_1}$: at most one, since two would be common neighbours of $w$ and $u_1$.
+\item In $A_{u_2}$: none. If $y\in A_{u_2}$ and $w\sim y$, then $w\,u_1\,u_2\,y$ is a $4$-cycle (its vertices are distinct because $w,y\notin N[v]$).
+\item In $A_u$ for each of the other five $u\in N(v)$: at most one, since two would be common neighbours of $w$ and~$u$.
+\end{itemize}
+Hence $7=\deg w\le 1+1+0+5$, with equality only if $w$ has a neighbour in $A_{u_1}$. So every vertex of $A_{u_1}$ has exactly one neighbour in $A_{u_1}$, i.e.\ $G[A_{u_1}]$ is a perfect matching. This is impossible since $|A_{u_1}|=5$ is odd.
+\end{proof}
+
+So $t_v=3$ for every $v$. Then $N(v)$ consists of three matched pairs and one unmatched vertex~$v^*$. An edge $vy$ lies in a triangle exactly when $y$ is matched in $N(v)$, so $vv^*$ is the unique edge at $v$ in no triangle. Thus the edges in no triangle form a perfect matching~$M$. By Lemma~\ref{lem:fact0}(iii), the other $7\cdot 46/2-23=138$ edges form $46$ edge-disjoint triangles.
+
+Now fix the following labelling. Let $V=\{0,1,\dots,45\}$ and $p(1)=2$, $p(2)=1$, $p(3)=4$, $p(4)=3$, $p(5)=6$, $p(6)=5$. Set
+\[
+A_u=\{8+5(u-1),\dots,12+5(u-1)\}\ (1\le u\le 6),\qquad A_7=\{38,\dots,43\},\qquad D=\{44,45\},
+\]
+and write $a^u_0<a^u_1<\cdots$ for the elements of $A_u$.
+
+\begin{definition}\label{def:nf}
+A graph on $\{0,\dots,45\}$ is in \emph{normal form} if
+\begin{enumerate}
+\item[(N1)] $N(0)=\{1,\dots,7\}$, and the edges among $1,\dots,7$ are exactly $12$, $34$, $56$;
+\item[(N2)] $N(u)=\{0,p(u)\}\cup A_u$ for $1\le u\le 6$, and $N(7)=\{0\}\cup A_7$;
+\item[(N3)] for $1\le u\le 6$ the edges inside $A_u$ are exactly $a^u_0a^u_1$ and $a^u_2a^u_3$; the edges inside $A_7$ are exactly $a^7_0a^7_1$, $a^7_2a^7_3$, $a^7_4a^7_5$;
+\item[(N4)] the edges $07$ and $u\,a^u_4$ ($1\le u\le 6$) lie in no triangle.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[normal form]\label{lem:nf}
+If $G$ exists, then some relabelling of $G$ is $7$-regular, $C_4$-free, has every vertex in exactly three triangles, and is in normal form.
+\end{lemma}
+\begin{proof}
+Choose any vertex as $0$. Label the matched pairs of $N(0)$ as $\{1,2\},\{3,4\},\{5,6\}$ and the unmatched vertex as $7$; this gives (N1). For $1\le u\le 6$, $N(u)\cap N[0]=\{0,p(u)\}$, so $|A_u|=5$, and $|A_7|=6$. The sets $A_u$ are disjoint, and $36$ of the $38$ vertices outside $N[0]$ lie in them. Label them as above, with the two remaining vertices as~$D$; this gives (N2).
+
+For (N3), let $1\le u\le 6$. Since $t_u=3$, the matching $G[N(u)]$ has three edges. One is $0\,p(u)$. Neither $0$ nor $p(u)$ has a neighbour in $A_u$: $0$ has none outside $N(0)$, and a neighbour $y\in A_u$ of $p(u)$ would be a second common neighbour of $u$ and $p(u)$, besides~$0$. So $A_u$ spans exactly two disjoint edges, and we order $A_u$ so that they are $a^u_0a^u_1$ and $a^u_2a^u_3$. Then $a^u_4$ is the unmatched vertex of $N(u)$, so $u\,a^u_4\in M$. For $u=7$, the vertex $0$ has no neighbour in $A_7$, so the three edges of $G[N(7)]$ form a perfect matching of $A_7$; order $A_7$ accordingly. Finally $07\in M$ by the choice of~$7$. This gives (N3) and (N4).
+\end{proof}
+
+\section{The SAT encoding}\label{sec:enc}
+
+The formula $F$ is produced by \texttt{gen46.py --sym}. It has a variable $x_{ij}$ for each pair $0\le i<j\le 45$ ($1035$ variables, meaning $ij\in E$), a variable $m_{ij}$ for each pair (meaning $ij\in M$), and auxiliary variables. Its clauses are:
+\begin{enumerate}
+\item[(F1)] \emph{No $C_4$}: for every $4$-set and each of its three cyclic orders $(a,b,c,d)$, the clause $\neg x_{ab}\vee\neg x_{bc}\vee\neg x_{cd}\vee\neg x_{da}$.
+\item[(F2)] \emph{Degrees}: $\sum_{j\ne i}x_{ij}=7$ for every $i$ (sequential-counter encoding).
+\item[(F3)] \emph{Fixed part}: unit clauses giving the value of $x_{ij}$ whenever $i\le 7$, or $i,j$ lie in the same set $A_u$, as prescribed by (N1)--(N3). These are $407$ pairs.
+\item[(F4)] \emph{The matching $M$}: $m_{ij}\to x_{ij}$; $\sum_{j\ne i}m_{ij}=1$ for every $i$; $m_{ij}\to\neg(x_{iz}\wedge x_{jz})$ for all $z$; and $x_{ij}\to m_{ij}\vee\bigvee_z t_{ijz}$ with $t_{ijz}\to x_{iz}$, $t_{ijz}\to x_{jz}$ (a non-$M$ edge lies in a triangle). Unit clauses $m_{07}$ and $m_{u,a^u_4}$ for $1\le u\le 6$.
+\item[(F5)] \emph{Symmetry breaking}: $110$ lexicographic constraints, described in \S\ref{sec:sym}.
+\end{enumerate}
+The formula has $118{,}106$ variables and $815{,}586$ clauses.
+
+Let $\mathcal S$ be the set of graphs on $\{0,\dots,45\}$ that are $C_4$-free, $7$-regular, have every vertex in exactly three triangles, and are in normal form. If $H\in\mathcal S$, then the assignment $x=E(H)$, $m=M(H)$ (the edges of $H$ in no triangle), $t_{ijz}=x_{iz}\wedge x_{jz}$, with the counter auxiliaries set by their definitions, satisfies (F1)--(F4). This is immediate from Lemma~\ref{lem:nf} and the argument before Definition~\ref{def:nf}.
+
+\section{Symmetry breaking}\label{sec:sym}
+
+For a permutation $g$ of $V$ and a graph $H$ on $V$, let $H^g$ be the graph with $ij\in E(H^g)$ iff $g(i)g(j)\in E(H)$; thus $H^g\cong H$.
+
+\subsection*{The permutations}
+The list $L$ consists of $110$ permutations of two kinds.
+\begin{itemize}
+\item \emph{Pair moves} ($95$). Take any permutation $\pi$ of the three pairs $\{1,2\},\{3,4\},\{5,6\}$, any choice of flips inside the pairs, and either the identity or the transposition $(44\ 45)$ on~$D$. Each $u\in\{1,\dots,6\}$ is sent to its image $u'$, and $a^u_s\mapsto a^{u'}_s$ for $0\le s\le 4$. The vertices $0$, $7$ and $A_7$ are fixed. This gives $3!\cdot 2^3\cdot 2=96$ permutations, $95$ of them non-identity.
+\item \emph{In-block moves} ($15$). For each $A_u$ with $1\le u\le 6$, the transposition $(a^u_0\ a^u_1)$ and the double transposition $(a^u_0\ a^u_2)(a^u_1\ a^u_3)$; for $A_7$, $(a^7_0\ a^7_1)$, $(a^7_0\ a^7_2)(a^7_1\ a^7_3)$ and $(a^7_2\ a^7_4)(a^7_3\ a^7_5)$. All other vertices are fixed. This gives $2\cdot 6+3=15$ permutations.
+\end{itemize}
+
+\begin{lemma}\label{lem:inv}
+If $H\in\mathcal S$ and $g\in L$, then $H^g\in\mathcal S$.
+\end{lemma}
+\begin{proof}
+$C_4$-freeness, $7$-regularity and the triangle condition are isomorphism invariants. For normal form it is enough that $g$ maps every pair fixed by (N1)--(N3) to a pair fixed to the same value, and maps the set of seven pairs in (N4) to itself. Then for a fixed pair $ij$ we have $[ij\in E(H^g)]=[g(i)g(j)\in E(H)]$, which is the prescribed value, and $M(H^g)=g^{-1}(M(H))$ contains the pairs of~(N4).
+
+A pair move permutes $\{1,\dots,6\}$ preserving the partner relation $p$, fixes $0$ and $7$, and maps each $A_u$ onto $A_{g(u)}$ preserving the index~$s$. So it preserves (N1), (N2), the internal edges in (N3) and the pairs $u\,a^u_4$ in (N4). The transposition of $D$ is harmless, since the only fixed pairs involving $D$ are non-edges to $\{0,\dots,7\}$, and these are fixed to the same value for both vertices of~$D$. An in-block move fixes $\{0,\dots,7\}$ and every block setwise, maps the matching in~(N3) to itself, and fixes $a^u_4$. This was also verified mechanically for all $110$ permutations (script \texttt{check\_group.py}, no violations).
+\end{proof}
+
+\subsection*{The constraints}
+Fix an ordered list $e_1,\dots,e_{400}$ of pairs inside $V\setminus\{0,\dots,7\}$: first $A_7\times(A_1\cup\cdots\cup A_6)$, then $D\times\{8,\dots,43\}$, then the pair $\{44,45\}$, then the remaining pairs in lexicographic order, truncated to length $400$. For a graph $H$ let $\mathbf v(H)=(x_{e_1},\dots,x_{e_{400}})\in\{0,1\}^{400}$. For each $g\in L$, the formula contains the constraint
+\[
+\mathbf v(H)\ \lex\ \mathbf v(H^g),\qquad\text{i.e.}\qquad (x_{e_k})_{k}\ \lex\ (x_{g(e_k)})_{k}.
+\]
+It is encoded by variables $\epsilon_0,\dots,\epsilon_{399}$ with the meaning ``the two vectors agree on the first $k$ positions'': the unit clause $\epsilon_0$, and for each~$k$ the clauses $\epsilon_k\wedge X_k\to Y_k$ and $\epsilon_k\wedge(X_k\leftrightarrow Y_k)\to\epsilon_{k+1}$. If $X\lex Y$, setting $\epsilon_k$ true exactly when $X,Y$ agree on their first $k$ positions satisfies these clauses. (Conversely the clauses imply $X\lex Y$, but only the first direction is needed.) This encoding was tested exhaustively for vector lengths $1$ to~$5$.
+
+\begin{proposition}[soundness]\label{prop:sound}
+If $\mathcal S\ne\emptyset$, then $F$ is satisfiable.
+\end{proposition}
+\begin{proof}
+Take $H\in\mathcal S$. While some $g\in L$ has $\mathbf v(H^g)\ltlex\mathbf v(H)$, replace $H$ by $H^g$, which lies in $\mathcal S$ by Lemma~\ref{lem:inv}. The vector $\mathbf v(H)$ strictly decreases in the finite set $\{0,1\}^{400}$, so the process stops. The final $H$ lies in $\mathcal S$ and satisfies $\mathbf v(H)\lex\mathbf v(H^g)$ for all $g\in L$. With the assignment of \S\ref{sec:enc} and the $\epsilon$-variables as above, it satisfies $F$.
+\end{proof}
+
+The argument uses one variable order and one direction of comparison for all constraints, and needs nothing about the group generated by~$L$. So it is valid for any list of permutations satisfying Lemma~\ref{lem:inv}. This avoids the known pitfall of combining lex-leader constraints taken from different orders.
+
+\section{The certificate}\label{sec:cert}
+
+Kissat~4.0.4~\cite{Kissat20} reports $F$ unsatisfiable in $216$\,s and emits a DRAT proof of $279{,}552$\,KiB. \texttt{drat-trim}~\cite{DRATtrim} reports \texttt{s VERIFIED} in $369$\,s. Its unsatisfiable core uses $71{,}803$ of the $815{,}586$ clauses and $1{,}690{,}279$ of the $3{,}104{,}637$ lemmas. The relevant hashes (SHA-256) are as follows.
+\begin{itemize}
+\item CNF: \texttt{9931f1edf5ac6385579fe305d4a19e8f}\-\texttt{6d9d3f0e115187430699991c4b8a67ba}.
+\item DRAT proof: \texttt{d3458ebb1e6844985a6b19d7d5a5703f}\-\texttt{a9531bef19dd16dba2cd840edb44d861}.
+\item Generator \texttt{gen46.py}: \texttt{c600bb87a5e956ac8b5d067ae1645000}\-\texttt{dc8ee39298bdccd47c834c188cbba281}.
+\end{itemize}
+The generator reproduces the CNF byte for byte. As an independent check, CaDiCaL~\cite{CaDiCaL2} (version~3.1.0) also reports $F$ unsatisfiable, in $309$\,s; its proof was not checked.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $G$ is $C_4$-free on $46$ vertices with $\delta(G)\ge 7$. By Lemmas~\ref{lem:count}, \ref{lem:t2} and~\ref{lem:nf}, $\mathcal S\ne\emptyset$. By Proposition~\ref{prop:sound}, $F$ is satisfiable, contradicting the verified certificate.
+\end{proof}
+
+\subsection*{Trust base}
+The proof relies on Lemmas~\ref{lem:fact0}--\ref{lem:nf} and Proposition~\ref{prop:sound} (pen and paper), on the correctness of the roughly $150$-line generator, which implements exactly (F1)--(F5), and on \texttt{drat-trim}. The generator was re-read line by line in an independent audit. That audit also wrote a generalisation \texttt{gen\_general.py} to parameters $(n,k)$, which reproduces $F$ byte for byte at $(46,7)$, and confirmed that the $407$ fixed pairs are exactly those of (N1)--(N3).
+
+\begin{remark}
+The case $t_v=2$ was originally also refuted by SAT. A formula fixing the tight structure of Lemma~\ref{lem:count} ($25{,}241$ variables, $538{,}289$ clauses, no symmetry breaking) is unsatisfiable, with a $4.1$\,MB DRAT proof verified by \texttt{drat-trim}. Consistently with Lemma~\ref{lem:t2}, its core uses no $C_4$ clause on four vertices outside $N[0]$. With Lemma~\ref{lem:t2} this certificate is no longer needed.
+\end{remark}
+
+\section{Validation}\label{sec:val}
+
+Since an over-constrained formula would also be unsatisfiable, we ran positive controls of the same pipeline on parameters where solutions exist. The generator \texttt{gen\_general.py} builds the analogous formula for odd~$k$: $k$-regular, every vertex in $(k-1)/2$ triangles, the analogous normal form and the analogous list~$L$.
+\begin{itemize}
+\item \emph{$k=3$.} For $n=3m$, $C_4$-free cubic graphs with every vertex in exactly one triangle are exactly the graphs obtained from simple cubic graphs on $m$ vertices by replacing each vertex with a triangle. Enumerating all symmetry-broken solutions found the right numbers of isomorphism classes: $1$, $2$ and $6$ for $n=12,18,24$ (cubic graphs on $4$, $6$, $8$ vertices, including the disconnected $2K_4$). For $8\le n\le 16$, every orbit of base solutions under $\langle L\rangle$ contains a symmetry-broken solution, and the CNF lex constraints agree with a direct Python lex check.
+\item \emph{$k=5$, $n=30$.} The symmetry-broken formula is satisfiable. The witness is $5$-regular, $C_4$-free and has exactly two triangles at every vertex, which we checked independently. For each of the $30$ root vertices, three random relabellings into normal form were made, as in Lemma~\ref{lem:nf} ($90$ in all). All $90$ satisfy the base formula. After the descent of Proposition~\ref{prop:sound} ($2867$ steps in total), all $90$ satisfy the full symmetry-broken formula.
+\item \emph{$k=7$, $n=46$, relaxed.} Dropping the $C_4$ clauses on four vertices of $V\setminus\{0,\dots,7\}$ gives a satisfiable formula. In $17$ random solutions, descent with $L$ always stayed among solutions and ended at a solution of the relaxed symmetry-broken formula.
+\end{itemize}
+Without symmetry breaking, the formula was not solved within $54$ minutes. So the certificate does depend on (F5), which is why Proposition~\ref{prop:sound} is stated with full proof.
+
+\section{\texorpdfstring{Partial results on $f(49)$, $f(51)$ and $f(53)$}{Partial results on f(49), f(51) and f(53)}}\label{sec:49}
+
+The question $f(49)=7$ is whether no $C_4$-free graph on $49$ vertices has $\delta\ge 7$, i.e.\ whether $R(C_4,K_{1,42})=49$. We have not settled it, but we report a reduction. Let $G$ be such a graph.
+\begin{itemize}
+\item Since $49\cdot 7$ is odd, some vertex has degree at least~$8$. The count of Lemma~\ref{lem:count} gives $\Delta(G)=8$. For $\deg v=8$ it is tight: $N(v)$ induces a perfect matching, every $u\in N(v)$ has degree~$7$, and the eight $5$-sets $A_u$ partition $V\setminus N[v]$.
+\item The number $s$ of degree-$8$ vertices is odd. The case $s\ge 3$ is refuted: one formula, split into $26$ cubes, with all cube refutations and the cube coverage DRAT-verified.
+\item For $s=1$ we split by the vector $(m_1,\dots,m_8)\in\{0,1,2\}^8$ of the numbers of edges inside the blocks $A_u$, up to the block-pair group of order $384$. This leaves $126$ cases. Each is encoded with lex-leader constraints proved sound as in Proposition~\ref{prop:sound}. At the time of writing (4 December 2026), $121$ of the $126$ cases are certified unsatisfiable, by DRAT proofs checked with \texttt{drat-trim} or LRAT proofs streamed to \texttt{lrat-check}, including the hardest case $(2,\dots,2)$. The remaining five cases are in progress, and no satisfying assignment has been found. We will report the outcome separately.
+\end{itemize}
+
+For $n=51$ and $n=53$ we found no $C_4$-free graph with $\delta\ge 7$. Deleting vertices from the polarity graph of $\mathrm{PG}(2,7)$ (with or without adding edges afterwards, for $n=53$) and, for $n=51$, SAT searches with a prescribed automorphism found nothing. These searches only exclude special graphs and prove nothing in general. As a sanity check, the same methods quickly find $7$-regular $C_4$-free graphs on $48$ and $50$ vertices, and deletion from the polarity graph gives one on $52$. Thus $f(49)$, $f(51)$ and $f(53)$ remain open, and each would give a small violation of monotonicity if it equalled~$7$. Because problem \#85 asks about large~$n$, none of these values would settle it.
+
+\section*{Data and code availability}
+All scripts, certificate records and the audit are available in the folder \texttt{results/erdos-85} of the repository
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results} (archived at \url{https://doi.org/10.5281/zenodo.24763264}).\end{center} The file \texttt{results/cert46/hashes.txt} lists SHA-256 hashes of both $n=46$ formulas and of their generators, and \texttt{results/cert46/results.txt} records the solver and checker output. DRAT proofs were not kept because of their size, but they regenerate deterministically:
+\begin{verbatim}
+python scripts/gen46.py --sym -o n46v2s.cnf     # sha256 9931f1ed...67ba
+kissat n46v2s.cnf p.drat
+drat-trim n46v2s.cnf p.drat                      # s VERIFIED
+\end{verbatim}
+The positive controls and the audit scripts are in \texttt{audit2/}. The $f(49)$ case data are in \texttt{results/cert49/}.
+
+\section*{Acknowledgements}
+The computations, proofs and this manuscript were produced with substantial assistance from AI systems (Anthropic Claude) under the direction of the author; all claims were independently re-verified by separately written code. We thank the authors of CaDiCaL, Kissat and \texttt{drat-trim}, and the maintainers of the Erd\H{o}s problems website.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

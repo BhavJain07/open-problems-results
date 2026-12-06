@@ -1,0 +1,3 @@
+resolver3: problems [] 0
+required records 76379 Counter({'VERIFIED': 72235, 'CNCLEAF': 2978, 'SPLIT': 1162, 'CNCCOVER': 4})
+stats49 used list 76379 equal sets: True missing from used: 0 extra in used: 0

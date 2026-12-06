@@ -1,0 +1,6 @@
+== mutation: omit step 4 (expected FAIL)
+trial 2: w=40 (block 6) -> s3 formula UNSAT, in a cube False
+FAIL: canonicalised graph violates the --s3 formula
+== mutation: omit step 5 (expected FAIL)
+trial 1: w=28 (block 3) -> s3 formula UNSAT, in a cube True
+FAIL: canonicalised graph violates the --s3 formula
