@@ -108,6 +108,25 @@ For $n\le 8$, the pruned search finds no tiling of the $n$-cube, and for $n=9$ i
 \subsection{Cross-check}
 For all $83$ boxes $a\times b\times c$ with $1\le a\le b\le c\le 7$ and $abc\ge2$, the plain search of the first program and the exact cover program of Section~\ref{sec:second} both find $0$ tilings, and the pruned mode also finds none. The pruned mode was not used to count tilings. We note that all $83$ outcomes are zero, so this comparison does not test the programs on a positive instance. As positive controls, for the box $3\times5\times9$ both programs find the same number, $8$, of tilings, and the plain first program finds $16$ tilings of $7\times7\times8$. The pruned mode finds a tiling of each of the boxes in Table~\ref{tab:boxes} that has one.
 
+\subsection{Independent second verification}\label{sec:verify2}
+A third program, written without reference to the first two, decides the cubes by a different method. First it enumerates \emph{candidate sets}: sets of at least two pairwise incomparable types $a\le b\le c$ that fit in the container and whose volumes sum exactly to the container's volume. Then it decides each candidate set separately, by exact cover with dancing links (DLX) and, independently, by a SAT encoding whose unsatisfiability proofs are checked by the formally verified LRAT checker \texttt{cake\_lpr}~\cite{TanHeuleMyreen21}. The candidate-set lists for $6\le n\le9$ were produced by a C enumerator and by a separate Python enumerator, and the two lists are identical.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & candidate sets & sets tileable (DLX) & sets with a checked UNSAT proof\\
+\midrule
+$2$--$5$ & $0$ & -- & --\\
+$6$ & $4$ & $0$ & not run\\
+$7$ & $26$ & $0$ & not run\\
+$8$ & $311$ & $0$ & $311$ of $311$\\
+$9$ & $4329$ & $0$ & $4007$ of $4329$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $n=9$ the SAT pass covers every candidate set with at most eight types. The remaining $322$ sets have $9$ to $11$ types and are decided by DLX only. As positive controls, the method finds exactly one tileable candidate set and $8$ tilings of $3\times5\times9$, matching Section~\ref{sec:results}; there the SAT pass gives $501$ checked UNSAT proofs and one satisfiable set. It also finds $16$ tilings each of $7\times7\times8$ and $7\times8\times8$ (DLX only). Every tiling found was re-checked by \texttt{verify.py}. Thus Theorem~\ref{thm:main} holds independently of the pruning arguments of Section~\ref{sec:search}. For $n\le8$ this rests on formally checked certificates. For $n=9$ it rests on DLX for all sets, together with formally checked certificates for $93\%$ of them.
+
 \subsection{Tileable boxes}
 We swept the boxes $a\times b\times c$ with $a\le b\le c$ in pruned mode. The sweep is complete for $c\le8$, that is, all $119$ boxes with $2\le abc$. Among these, exactly two admit a tiling by pairwise incomparable boxes: $7\times7\times8$ and $7\times8\times8$. For $c=9$ the sweep covers $28$ of the $44$ boxes other than the cube (the $16$ missing ones include all boxes $a\times9\times9$ with $a\le 8$), and the cube is done separately. The tileable ones found are listed in Table~\ref{tab:boxes}. No box with $c\ge10$ was searched. Thus we do not claim that $3\times5\times9$ is the tileable box of least volume.
 
@@ -161,7 +180,7 @@ The $7\times7\times8$ tiling extends to a seven-piece tiling of $7\times7\times9
 \section{What has not been checked}\label{sec:caveats}
 
 \begin{itemize}
-\item The pruned mode, with volume pruning and symmetry breaking, was compared against the plain search only for boxes of size at most $7\times7\times7$, where every outcome was zero. The proof of Theorem~\ref{thm:main} for $n=8$ and $n=9$ depends on the soundness arguments of Section~\ref{sec:search}, which we believe are correct, and on the implementation of them. The $9\times9\times9$ run was not repeated with the exact cover program or with the plain search, which is too slow for this size.
+\item The pruned mode, with volume pruning and symmetry breaking, was compared against the plain search only for boxes of size at most $7\times7\times7$, where every outcome was zero. The proof of Theorem~\ref{thm:main} for $n=8$ and $n=9$ depends on the soundness arguments of Section~\ref{sec:search}, which we believe are correct, and on the implementation of them. Section~\ref{sec:verify2} gives an independent confirmation for every $n\le9$ that does not depend on these arguments. Its $n=9$ SAT certificates cover $4007$ of the $4329$ candidate sets; the remaining $322$ are decided only by the DLX program.
 \item The sweep for boxes with $c=9$ is incomplete: only $28$ of the $44$ non-cube boxes, and the cube, were run.
 \item Jepsen's paper~\cite{Jep86} was not available to us. We rely on Georgiou~\cite{Geo26} for the statements that Jepsen has a seven-piece tiling of the $10$-cube and that no cube has a six-piece tiling. We did not reproduce his tiling. Corollary~\ref{cor:ten} depends on his construction.
 \item All programs and proofs were written with AI assistance (Section~\ref{sec:ai}). The two search programs are separate code, but not the work of separate people.

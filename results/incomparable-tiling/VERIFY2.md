@@ -11,8 +11,9 @@ pairwise incomparable integer boxes.
 **Verdict.** Confirmed for every n <= 9 by a separately designed two-stage method:
 type-set enumeration followed by exact cover with our own dancing links (DLX).
 For n = 8, every candidate set was also refuted by SAT, with LRAT proofs checked
-by the verified checker `cake_lpr`. For n = 9 the SAT/LRAT pass is partial; the
-coverage is given in the Results section. The method reproduces the known
+by the verified checker `cake_lpr`. For n = 9 the SAT/LRAT pass covers 4007 of the
+4329 candidate sets (every set with k <= 8). The 322 sets with k = 9..11 rest
+on DLX alone. The method reproduces the known
 positive cases: 8 tilings of 3×5×9, 16 of 7×7×8 and 16 of 7×8×8.
 
 ---
@@ -209,7 +210,7 @@ pass, including with `--sym` (sets 455..462 cross-checked).
 | 6 | 55 | 4 | 4 / 4 | 0 | 306 | 0.01 s | – |
 | 7 | 83 | 26 | 26 / 26 | 0 | 4 377 | 0.31 s | – |
 | 8 | 119 | 311 | 311 / 311 | 0 | 110 096 | 16.3 s | **311 / 311** |
-| 9 | 164 | 4329 | 4329 / 4329 | 0 | 4 706 593 | 1185 s | **N9_SAT** |
+| 9 | 164 | 4329 | 4329 / 4329 | 0 | 4 706 593 | 1185 s | **4007 / 4329** (every set with k <= 8; the 322 sets with k = 9..11 are not covered) |
 
 (n = 1 is trivial: a single cell admits no tiling by k >= 2 boxes.)
 
@@ -218,11 +219,24 @@ pass, including with `--sym` (sets 455..462 cross-checked).
   k=6: 1057, k=7: 1438, k=8: 991, k=9: 282, k=10: 35, k=11: 5.
 - **n = 8 SAT/LRAT.** CaDiCaL found all 311 sets UNSAT, and `cake_lpr` verified
   every LRAT proof. No reflection symmetry breaking was used, and no instance hit
-  the 3600 s limit. The slowest instance (set 306) took 390 s, and about 1.0 h of
+  the 3600 s limit. The slowest instance (set 309) took 1142 s, and about 1.0 h of
   solver time was used in total. The run was interrupted after set 302 by a
   machine restart and resumed for sets 303..310 (`sat_cube8.log`, `sat_cube8_b.log`).
 - **n = 9 SAT/LRAT.** Run with `--sym` and a 120 s per-instance limit, on the
-  sets ordered by k (`logs/enum2_cube9_byk.txt`). N9_DETAIL
+  sets ordered by k (`logs/enum2_cube9_byk.txt`).
+  - Indices 0..4006 of that list, which are exactly the 4007 sets with k <= 8,
+    are all `UNSAT_VERIFIED` by `cake_lpr`. There were no timeouts, no SAT
+    results and no failures. The largest single solve took 107 s, and the total
+    solver time was about 5.5 h.
+  - The logs are `sat_cube9.log` (indices 0..3085), `sat_cube9_c.log`
+    (3086..3463), `sat_cube9_e.log` (3450..3545) and `sat_cube9_d.log`
+    (3546..4006). Runs that hit the 2 h job limit were resumed from the next
+    index, and indices 3450..3463 were checked twice.
+  - **Not LRAT-certified:** the 322 sets with k = 9 (282), k = 10 (35) and
+    k = 11 (5), which are indices 4007..4328. These instances are much harder.
+    For example, the first k = 10 set (291k variables, 860k clauses) did not
+    finish within 600 s (`sat_cube9_set0_timeout.log`). For these 322 sets the
+    NO answer rests on the DLX pass alone.
 
 ### 3.3 Verdict per n
 
@@ -230,8 +244,9 @@ pass, including with `--sym` (sets 455..462 cross-checked).
   enumeration alone, with three enumerators in agreement.
 - n = 6, 7, 8: DLX finds 0 tilings over all candidate sets. For n = 8, the SAT
   pass with formally verified LRAT proofs agrees on all 311 sets.
-- n = 9: DLX finds 0 tilings over all 4329 candidate sets. The LRAT-certified
-  coverage is as stated above.
+- n = 9: DLX finds 0 tilings over all 4329 candidate sets. Independently,
+  4007 of these sets (all those with k <= 8) are refuted by `cake_lpr`-verified
+  LRAT proofs. The remaining 322 sets (k = 9..11) are refuted by DLX only.
 
 ---
 
@@ -242,8 +257,8 @@ pass, including with `--sym` (sets 455..462 cross-checked).
   two agree.
 - For n = 8, stage 2 was implemented twice: our own DLX, and SAT with formally
   checked LRAT proofs. The two agree on all 311 sets.
-- For n = 9, stage 2 is the DLX for all 4329 sets, plus the SAT/LRAT coverage
-  stated in the Results section.
+- For n = 9, stage 2 is the DLX for all 4329 sets, plus SAT/LRAT for the 4007
+  sets with k <= 8. The 322 sets with k = 9..11 have only the DLX refutation.
 - The *stage-1 enumeration* is not proof-certified. It is cross-checked by two
   implementations, by a cut/no-cut comparison and by the positive controls.
 - As before, all code was written with AI assistance (Claude), in a session
