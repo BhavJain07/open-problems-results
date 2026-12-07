@@ -1,0 +1,7 @@
+J=4 L=4 p=10 gj=UNSAT brute=UNSAT OK
+J=4 L=4 p=11 gj=UNSAT brute=UNSAT OK
+J=4 L=4 p=12 gj=UNSAT brute=UNSAT OK
+J=4 L=4 p=13 gj=UNSAT brute=UNSAT OK
+J=4 L=4 p=14 gj=UNSAT brute=UNSAT OK
+J=4 L=4 p=15 gj=SAT brute=SAT OK
+J=4 L=4 p=16 gj=SAT brute=SAT OK

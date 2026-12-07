@@ -1,0 +1,8 @@
+UNSAT p=127 L=7 girth>=10 nodes=2033411105  [1218s]
+# p=127 run used binary g3p (= g3new before the branch-N counting skip; p=127 is prime so branch N never runs)
+UNSAT p=128 L=7 girth>=10 nodes=2990161729  [2684s]
+UNSAT p=129 L=7 girth>=10 nodes=3727970914  [1931s]
+UNSAT p=130 L=7 girth>=10 nodes=5002116072  [2631s]
+UNSAT p=131 L=7 girth>=10 nodes=3340548181  [1655s]
+UNSAT p=132 L=7 girth>=10 nodes=7879726956  [5263s]
+# p=133 own search stopped after the independent verification of the published IRS matrix (a=12) at p=133

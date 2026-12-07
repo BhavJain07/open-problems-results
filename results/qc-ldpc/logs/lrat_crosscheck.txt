@@ -1,0 +1,9 @@
+L=4 p=7 cadical: s UNSATISFIABLE | proof bytes=3323 | cake_lpr: s VERIFIED UNSAT | 0s
+L=5 p=11 cadical: s UNSATISFIABLE | proof bytes=91745 | cake_lpr: s VERIFIED UNSAT | 0s
+L=6 p=17 cadical: s UNSATISFIABLE | proof bytes=13738987 | cake_lpr: s VERIFIED UNSAT | 2s
+L=7 p=19 cadical: s UNSATISFIABLE | proof bytes=57087073 | cake_lpr: s VERIFIED UNSAT | 11s
+L=8 p=23 cadical: s UNSATISFIABLE | proof bytes=1275166036 | cake_lpr: s VERIFIED UNSAT | 357s
+L=4 p=11 s SATISFIABLE g3:SAT
+L=5 p=13 s SATISFIABLE g3:SAT
+L=7 p=23 s SATISFIABLE g3:SAT
+L=8 p=29 s SATISFIABLE g3:SAT

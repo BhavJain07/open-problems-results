@@ -1,0 +1,12 @@
+UNSAT p=25 J=4 L=9 girth>=8 nodes=729896  [1s]
+UNSAT p=26 J=4 L=9 girth>=8 nodes=2366648  [3s]
+UNSAT p=27 J=4 L=9 girth>=8 nodes=3142487  [4s]
+UNSAT p=28 J=4 L=9 girth>=8 nodes=9673051  [12s]
+UNSAT p=29 J=4 L=9 girth>=8 nodes=8981854  [12s]
+UNSAT p=30 J=4 L=9 girth>=8 nodes=290272991  [231s]
+UNSAT p=31 J=4 L=9 girth>=8 nodes=40314463  [57s]
+UNSAT p=32 J=4 L=9 girth>=8 nodes=152002491  [229s]
+UNSAT p=33 J=4 L=9 girth>=8 nodes=288072428  [458s]
+UNSAT p=34 J=4 L=9 girth>=8 nodes=768538495  [1839s]
+UNSAT p=35 J=4 L=9 girth>=8 nodes=1192461350  [2346s]
+# scan stopped at p=36 (time budget)
