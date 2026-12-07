@@ -1,0 +1,1 @@
+nice ../src/cover < rossler.in > rossler.out 2>&1  25.77s user 0.16s system 96% cpu 26.852 total

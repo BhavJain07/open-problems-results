@@ -1,0 +1,217 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\htop}{h_{\mathrm{top}}}
+\newcommand{\cov}{\Rightarrow}
+
+\title[Lorenz-96 has positive topological entropy]{The Lorenz-96 system with $N=5$, $F=8$ has positive topological entropy: a computer-assisted proof}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 37D45; Secondary 37M99, 65G20, 37B40, 86A10}
+\keywords{Lorenz-96, topological entropy, covering relations, horseshoe, computer-assisted proof, interval arithmetic, CAPD}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+We prove, with interval arithmetic, that the Lorenz-96 system $\dot x_i=(x_{i+1}-x_{i-2})x_{i-1}-x_i+F$ ($i\bmod N$) with $N=5$ and $F=8$ has positive topological entropy. On the Poincar\'e section $\{x_0=2,\dot x_0>0\}$ we exhibit ten pairwise disjoint four-dimensional parallelepipeds $N_0,\dots,N_9$ such that the second return map $G=P^2$ satisfies the covering relations $N_0\Rightarrow N_0$ and $N_0\Rightarrow N_1\Rightarrow\dots\Rightarrow N_9\Rightarrow N_0$ in the sense of Gidea and Zgliczy\'nski. This gives a semiconjugacy of $G$ on an invariant set to a subshift of finite type, periodic orbits for every periodic itinerary, $\htop(G)\ge\log\rho\approx0.180$ with $\rho^{10}=\rho^9+1$, $\htop(P)\ge0.090$, and positive entropy of the time-one map of the flow. To our knowledge this is the first rigorous proof of chaos, in the sense of a horseshoe and positive topological entropy, for the deterministic Lorenz-96 system at a standard parameter. The verification uses the CAPD library; there is no second independent verifier. The entropy bound is far below the Lyapunov exponent $\lambda_1\approx0.477$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Lorenz-96 system~\cite{Lorenz96},
+\begin{equation}\label{eq:l96}
+\dot x_i=(x_{i+1}-x_{i-2})\,x_{i-1}-x_i+F,\qquad i\in\Z/N\Z,
+\end{equation}
+is a standard low-dimensional benchmark in weather prediction and data assimilation. Its popularity comes from a small number of ingredients: quadratic energy-conserving advection, linear damping and constant forcing. With $N=5$ and $F=8$ numerical integration gives a Lyapunov spectrum $(0.477,0,-0.530,-1.293,-3.653)$, so that the system is chaotic numerically. Numerical evidence for chaos in~\eqref{eq:l96} is ubiquitous. We know of no rigorous proof that the deterministic system is chaotic at any standard parameter, and this note supplies one for $N=5$, $F=8$.
+
+Computer-assisted proofs of chaos for continuous-time systems exist for the Lorenz-63 system~\cite{MischaikowMrozek95,GaliasZgliczynski98,Tucker99}, the R\"ossler system~\cite{Zgliczynski97}, Chua's circuit~\cite{Galias97}, and others. The covering-relation method of Zgliczy\'nski and Gidea~\cite{GideaZgliczynski04} reduces chaos to a finite number of inclusions between images of boxes on a Poincar\'e section. We apply it to~\eqref{eq:l96}.
+
+\medskip
+\noindent\textbf{Related work.} The closest rigorous results on Lorenz-96 concern stochastic versions. Bedrossian, Blumenthal and Punshon-Smith~\cite{BBPS22} prove positivity of the top Lyapunov exponent for a class of weakly dissipative, weakly forced stochastic differential equations; their class includes Lorenz-96 in any dimension when additive noise acts on a consecutive pair of modes. The same authors~\cite{BBPS25} prove, for Lorenz-96 with degenerate stochastic forcing, non-uniqueness of stationary measures for small damping, using a positive transverse Lyapunov exponent and computer-assisted verification of Lie algebra generation properties. Those results are about stochastically forced systems in particular parameter regimes, and give a Lyapunov exponent or stationary-measure statement; ours is about the deterministic system at $F=8$ and gives a horseshoe and an entropy bound. Numerical studies of the deterministic system include the periodic-orbit and Lyapunov analysis of Maiocchi, Lucarini, Gritsun and Sato~\cite{Maiocchi24} and the travelling-wave bifurcation analysis of van Kekem and Sterk~\cite{vanKekemSterk18}; neither is a proof. For the deterministic system we found no earlier rigorous result of this type (searches on 2026-12-06 and 2026-12-07, web and arXiv only; MathSciNet was not accessible), but we make no claim about completeness: our claim is that this is the first rigorous proof of chaos (positive topological entropy and a horseshoe) for the deterministic Lorenz-96 system at a standard parameter, to our knowledge.
+
+\section{The main theorem}
+
+Consider~\eqref{eq:l96} with $N=5$ and $F=8$ on $\R^5$. Let
+\[
+\Pi=\{x_0=2,\ \dot x_0>0\},
+\]
+let $P$ be the Poincar\'e return map to $\Pi$, and let $G=P^2$.
+
+\begin{theorem}\label{thm:main}
+There are ten pairwise disjoint compact four-dimensional parallelepipeds $N_0,\dots,N_9\subset\Pi$, given exactly (as double-precision numbers) in the file \texttt{proof/l96\_chain.in}, such that $G$ is defined and continuous on each $N_i$, and the covering relations
+\[
+N_0\cov N_0,\qquad N_0\cov N_1\cov N_2\cov\dots\cov N_9\cov N_0
+\]
+hold in the sense of Gidea and Zgliczy\'nski, with one exit direction. Consequently:
+\begin{enumerate}
+\item[(1)] \emph{Symbolic dynamics.} Let $A$ be the $10\times10$ transition matrix of this graph and $\Sigma_A$ the associated two-sided subshift of finite type. Let $\Lambda=\{x: G^k(x)\in\bigcup N_i\ \text{for all }k\in\Z\}$, a compact $G$-invariant set. Then $\pi:\Lambda\to\Sigma_A$, $x\mapsto(\text{index of the set containing }G^kx)_k$, is a continuous surjection with $\pi\circ G=\sigma\circ\pi$. Every periodic admissible itinerary is realised by a periodic orbit of $G$. In particular the loop $N_0\cov N_0$ certifies the period-2 orbit of $P$ near $p\approx(2,\,3.04878,\,8.32179,\,-0.32792,\,2.84500)$.
+\item[(2)] \emph{Entropy of $G$.} $\htop(G|_\Lambda)\ge\log\rho=0.18022\ldots$, where $\rho=1.19749\ldots$ is the largest root of $\rho^{10}=\rho^9+1$. (The graph has two cycles through $N_0$, of lengths $1$ and $10$.)
+\item[(3)] \emph{Entropy of $P$.} $\htop(P)\ge\tfrac12\log\rho\approx0.0901$, in particular $\htop(P)\ge0.090$.
+\item[(4)] \emph{The flow.} Every return time of $G$ on $\bigcup N_i$ lies in the certified interval $[2.8335,\,2.9725]$. Hence the time-one map of the flow, restricted to the compact invariant set $\varphi_{[0,\tau]}(\Lambda)$, has topological entropy at least $\log\rho/2.9725\approx0.0606>0$.
+\end{enumerate}
+\end{theorem}
+
+Thus the Lorenz-96 system with $N=5$, $F=8$ is chaotic in the sense of positive topological entropy. Part (4) uses Abramov's formula~\cite{Abramov59}: for a $G$-invariant ergodic measure $\nu$ with entropy $h_\nu(G)$ and mean return time $\bar\tau=\int\tau\,d\nu$, the suspended flow-invariant measure has $h(\varphi_1)=h_\nu(G)/\bar\tau$. The semiconjugacy and the variational principle give a $G$-invariant measure on $\Lambda$ with $h_\nu(G)\ge\log\rho$ (lift the measure of maximal entropy of $\Sigma_A$ and pass to an ergodic component of entropy at least as large). Since $\bar\tau\le2.9725$, the bound follows. Part (3) follows from $\htop(P^2)=2\htop(P)$.
+
+\section{Background: h-sets and covering relations}
+
+We recall the definitions of~\cite{GideaZgliczynski04}, in the form used here.
+
+\begin{definition}
+An \emph{h-set} is a compact set $N\subset\R^n$ together with a homeomorphism $c_N:\R^n\to\R^u\times\R^s$, $u+s=n$, with $c_N(N)=\overline B_u(0,1)\times\overline B_s(0,1)$. Put $N_c=c_N(N)$, $N_c^-=\partial B_u\times\overline B_s$, $N_c^+=\overline B_u\times\partial B_s$.
+\end{definition}
+
+\begin{definition}
+Let $N,M$ be h-sets with the same $u$ and let $f$ be continuous on $N$. We say $N\Rightarrow^fM$ ($N$ $f$-covers $M$) if with $f_c=c_M\circ f\circ c_N^{-1}$ there is a homotopy $h:[0,1]\times N_c\to\R^n$ with $h_0=f_c$, $h_1(x,y)=(Ax,0)$ for a linear map $A$ with $A(\partial B_u)\subset\R^u\setminus\overline B_u$ (for $u=1$: $A=\pm a$, $|a|>1$), and
+\[
+h([0,1]\times N_c^-)\cap M_c=\emptyset,\qquad h([0,1]\times N_c)\cap M_c^+=\emptyset.
+\]
+\end{definition}
+
+\begin{theorem}[\cite{GideaZgliczynski04}, Thm.~9 and its periodic version]\label{thm:gz}
+If $N_{i}\Rightarrow^{f}N_{i+1}$ for all $i\in\Z$ (resp.\ periodically), then there is a sequence of points $x_i\in N_i$ with $f(x_i)=x_{i+1}$ (resp.\ a periodic such sequence).
+\end{theorem}
+
+Here $u=1$ in all uses, so $N_c=[-1,1]\times[-1,1]^3$ with coordinates $Q=(Q_u,Q_s)$. We certify a covering by two sufficient conditions on the normalised coordinates $Q$ of $G(\cdot)$ in the chart of the target $M$:
+
+\begin{enumerate}
+\item[(E)] the image of the left face $\{q_u=-r_u\}$ of the source lies entirely in $\{Q_u<-1\}$ or entirely in $\{Q_u>1\}$, and the image of the right face lies on the opposite side;
+\item[(A)] every $x\in N$ with $|Q_u(Gx)|\le1$ has $\|Q_s(Gx)\|_\infty<1$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:EA}
+(E) and (A) imply $N\Rightarrow^GM$ with $u=1$.
+\end{lemma}
+\begin{proof}
+Write $g=(g_u,g_s)=G_c$ and let $\sigma=\pm1$ be the orientation given by (E): $g_u<-1$ on the left face and $g_u>1$ on the right face when $\sigma=+1$, and the reverse when $\sigma=-1$. Define $h_t$ in two stages:
+\[
+h_t=(g_u,(1-2t)g_s)\quad(t\in[0,\tfrac12]),\qquad h_t=\big((2-2t)g_u+(2t-1)\,2\sigma q_u,\ 0\big)\quad(t\in[\tfrac12,1]).
+\]
+The faces never enter $M_c$: on the face $q_u=\mp1$ the first stage keeps $g_u$ beyond $\pm1$, and in the second stage $g_u$ and $2\sigma q_u$ lie on the same side of $[-1,1]$ on each face, so the convex combination does too. No point meets $M_c^+=\{|Q_u|\le1,\,|Q_s|=1\}$: in the first stage, a point with $|g_u|\le1$ has $\|g_s\|_\infty<1$ by (A), hence $\|(1-2t)g_s\|_\infty<1$; in the second stage $s=0$. Finally $h_1(x,y)=(2\sigma x,0)$ is linear with $A=2\sigma$, and $A(\partial[-1,1])\subset\R\setminus[-1,1]$.
+\end{proof}
+
+\section{Construction of the h-sets}
+
+\subsection{The period-2 orbit and its homoclinic chain}
+Numerically (Newton search for periodic points of $P$ on $\Pi$) there is a period-2 orbit of $P$ through $p\approx(2,3.04878,8.32179,-0.32792,2.84500)$. The derivative $DP^2(p)$ has eigenvalues $-8.4659$, $0.076\pm0.074i$ and $-3.8\cdot10^{-6}$: one unstable and three stable directions. Scanning a fundamental domain of the unstable manifold $W^u(p)$ finds a transverse crossing of $W^s(p)$, and bisection yields a homoclinic point $q_0\in W^u_{\rm loc}(p)$ at $u\approx-1.3\cdot10^{-4}$ in the eigenframe. The $G$-orbit of $q_0$ makes an excursion of five steps and then returns along $W^s(p)$.
+
+The sets are as follows. $N_0$ is a box around $p$ in the eigenframe, with $u$-radius $3\cdot10^{-5}$ and $s$-radius $6\cdot10^{-5}$. For $j=0,\dots,8$, $N_{j+1}$ is a box around $q_j=P^{2j}(q_0)$. Its frame consists of the forward-propagated unstable direction and an orthonormal basis of the backward-propagated stable $3$-plane (the pull-back of $E^s(p)$ under $DP^{2}$ inverses). In these frames $DP^2$ is nearly block-diagonal, with off-diagonal block $|A_{us}|\le2\cdot10^{-10}$. The $u$-radius is $2\cdot10^{-5}$ throughout and the $s$-radius is $3\|A_{ss}\|$ times the previous one. The resulting data are in Table~\ref{tab:hsets}. All of this design is non-rigorous numerics; it only has to produce candidate sets that are then verified.
+
+\subsection{Why a chain of short steps}
+One could try to prove a single covering for $P^{20}$ along the homoclinic orbit. The stretching of $DP^{20}$ is of order $4\cdot10^{9}$, so enclosures of images of boxes of size $10^{-5}$ wrap and overestimate catastrophically and the direct $P^{20}$ attempt failed for exactly this reason. By inserting ten h-sets along the orbit, each verified step is a single $P^2$ with stretching about $8$--$27$ in the unstable direction, where rounding and wrapping are negligible. The price is that every h-set must be fitted to the local stable and unstable directions, which is done by the frames above.
+
+\subsection{The flow-direction chart}
+CAPD's Poincar\'e map returns an enclosure of $P^n(X)$ in which the crossing time is only enclosed at $C^0$ accuracy; projecting the enclosure on the section along a coordinate axis (we first tried $e_0$) leaves a first-order ``smear'' from the uncertainty of the crossing time, and the covering checks failed. We therefore read target coordinates through the chart
+\[
+y-c=\tau\,v+E\,q,
+\]
+where $c$ is the centre of the target, $E$ is its $5\times4$ frame matrix (zero first row, so $N\subset\Pi$ exactly), and $v\approx f(c)$ is a fixed vector transverse to $\Pi$. For $y\in\Pi$ this gives $\tau=0$ and the same $q$ as the parametrisation, so the chart is consistent on the section. The inverse of $[v\,|\,E]$ is enclosed by interval Gaussian elimination. Projecting along the flow direction removes the first-order crossing-time smear.
+
+\subsection{Proof of Theorem~\ref{thm:main} from the verified coverings}
+Assume the eleven coverings of Table~\ref{tab:cov} and the disjointness are verified. Then each admissible bi-infinite itinerary $(i_k)_{k\in\Z}$ of the graph gives a chain $N_{i_k}\Rightarrow^GN_{i_{k+1}}$, and Theorem~\ref{thm:gz} yields a point sequence $x_k\in N_{i_k}$ with $G(x_k)=x_{k+1}$. Since the $N_i$ are pairwise disjoint, the itinerary of $x_0$ is determined by $x_0$, so $\pi$ is well defined; it is continuous because the $N_i$ are compact and disjoint, and it is onto $\Sigma_A$ by the preceding sentence. Periodic itineraries give periodic chains and hence periodic points of $G$. Surjectivity of $\pi$ implies $\htop(G|_\Lambda)\ge\htop(\sigma|_{\Sigma_A})=\log\lambda_A$, where $\lambda_A$ is the spectral radius of $A$. The graph has cycles of length $1$ and $10$ through $N_0$ only, so the characteristic polynomial of $A$ is $\lambda^{10}-\lambda^{9}-1$ up to a power of $\lambda$, and $\lambda_A=\rho$, with $\rho=1.19749\ldots$ and $\log\rho=0.18022\ldots$. Parts (3) and (4) follow as explained after the theorem.
+
+\begin{remark}
+The loop $N_0\Rightarrow N_0$ alone gives only a fixed point of $G$, that is, the period-2 orbit of $P$. The entropy comes from the ten-step excursion $N_0\Rightarrow N_1\Rightarrow\dots\Rightarrow N_9\Rightarrow N_0$ that follows the numerically found homoclinic orbit. Two distinct cycles through $N_0$ are what make the shift have positive entropy.
+\end{remark}
+
+\section{Rigorous verification}
+
+The verifier is the C++ program \texttt{src/cover.cpp}. It uses the CAPD library~\cite{CAPD21} (version 6) class \texttt{IPoincareMap}, with a Taylor method of order $20$, adaptive step size, and initial sets of type \texttt{C0HOTripletonSet} (Lohner-type~\cite{Zgliczynski02}), and returns the affine form $A\,(P^n(X)-c)$; see also~\cite{KapelaWilczakZgliczynski22} on rigorous Poincar\'e maps. Arithmetic is double-precision interval arithmetic with directed rounding (compiled with \texttt{-frounding-math}). The vector field has integer coefficients only, so the formula string passed to CAPD is exact.
+
+\smallskip\noindent\textbf{Transversality.} CAPD certifies that every crossing of $\Pi$ by trajectories starting in $N_i$ is transversal in the direction $\dot x_0>0$, so $G$ is well defined and continuous on each $N_i$.
+
+\smallskip\noindent\textbf{Edge checks.} For each relation $N_i\Rightarrow N_j$, the images of the left and right $u$-faces of $N_i$ are enclosed and mapped to the chart of $N_j$. Condition (E) requires the interval $Q_u$ to lie in $\{<-1\}$ or $\{>1\}$ on the left face and on the opposite side for the right face. The measured values of $|Q_u|$ on the edges are between $4.79$ and $28.7$ against the required $1$ (Table~\ref{tab:cov}).
+
+\smallskip\noindent\textbf{Whole-set check.} For condition (A), $N_i$ is subdivided adaptively in $q_u$ (starting from $8$ pieces). A piece is accepted if its image misses $\{|Q_u|\le1\}$, or meets it with $|Q_s|_\infty<1$ throughout; otherwise it is bisected. On the accepted pieces that meet $\{|Q_u|\le1\}$ the maximum of $|Q_s|_\infty$ is at most $0.397$, against the required $1$. Return times are enclosed to width at most $10^{-4}$ (Table~\ref{tab:cov}). All eleven relations are certified; the program prints \texttt{ALL VERIFIED}.
+
+\smallskip\noindent\textbf{Disjointness.} For each of the $45$ pairs, one set is split into $12^4$ sub-boxes. Each sub-box is mapped into the other set's chart in interval arithmetic and shown to miss $[-1,1]$ in some coordinate. All $45$ pairs are certified disjoint.
+
+\begin{table}[t]
+\caption{The h-sets $N_0,\dots,N_9$ (from \texttt{proof/l96\_chain.in}): centre $(x_1,x_2,x_3,x_4)$ ($x_0=2$ for all), $u$-radius and $s$-radius (the same radius in the three stable directions of the frame). The frame matrices are in the data file.}\label{tab:hsets}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $r_u/10^{-5}$ & $r_s/10^{-6}$\\
+\midrule
+$N_0$ & 3.04878 & 8.32179 & $-0.32792$ & 2.84500 & 3.00 & 60.00\\
+$N_1$ & 3.04882 & 8.32183 & $-0.32799$ & 2.84510 & 2.00 & 65.86\\
+$N_2$ & 3.04850 & 8.32148 & $-0.32738$ & 2.84412 & 2.00 & 56.87\\
+$N_3$ & 3.05120 & 8.32441 & $-0.33273$ & 2.85243 & 2.00 & 34.04\\
+$N_4$ & 3.02907 & 8.29637 & $-0.30044$ & 2.78638 & 2.00 & 37.36\\
+$N_5$ & 3.44708 & 8.26384 & $-1.47568$ & 3.34415 & 2.00 & 8.92\\
+$N_6$ & 3.13844 & 8.45372 & $-0.35113$ & 2.95472 & 2.00 & 5.07\\
+$N_7$ & 3.05718 & 8.34698 & $-0.31786$ & 2.86167 & 2.00 & 4.07\\
+$N_8$ & 3.04896 & 8.32429 & $-0.32615$ & 2.84631 & 2.00 & 3.17\\
+$N_9$ & 3.04871 & 8.32189 & $-0.32777$ & 2.84501 & 2.00 & 2.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Certified covering relations $N_i\Rightarrow N_j$ for $G=P^2$ (from \texttt{proof/l96\_chain.out}). Edge margin: range of $|Q_u|$ over the two edge images (required: $>1$). Pieces: image pieces evaluated / pieces meeting $|Q_u|\le1$. $\max|Q_s|$: maximum over the latter (required: $<1$). Last column: enclosure of the return time of $G$.}\label{tab:cov}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Relation & edge $|Q_u|$ & pieces & $\max|Q_s|$ & return time\\
+\midrule
+$N_0\Rightarrow N_0$ & 7.57--9.36 & 8 / 2 & 0.397 & [2.96604, 2.96611]\\
+$N_0\Rightarrow N_1$ & 4.79--20.6 & 8 / 2 & 0.376 & [2.96604, 2.96611]\\
+$N_1\Rightarrow N_2$ & 7.04--9.84 & 8 / 4 & 0.372 & [2.96615, 2.96620]\\
+$N_2\Rightarrow N_3$ & 7.64--9.76 & 8 / 2 & 0.365 & [2.96524, 2.96529]\\
+$N_3\Rightarrow N_4$ & 6.49--7.24 & 8 / 2 & 0.372 & [2.97243, 2.97247]\\
+$N_4\Rightarrow N_5$ & 25.4--28.7 & 8 / 2 & 0.392 & [2.89132, 2.89137]\\
+$N_5\Rightarrow N_6$ & 18.1--18.2 & 8 / 2 & 0.349 & [2.83358, 2.83364]\\
+$N_6\Rightarrow N_7$ & 9.60--9.62 & 8 / 2 & 0.345 & [2.95273, 2.95276]\\
+$N_7\Rightarrow N_8$ & 8.89--8.91 & 8 / 2 & 0.342 & [2.96529, 2.96532]\\
+$N_8\Rightarrow N_9$ & 8.49--8.50 & 8 / 2 & 0.349 & [2.96610, 2.96613]\\
+$N_9\Rightarrow N_0$ & 5.61--5.68 & 8 / 2 & 0.312 & [2.96608, 2.96611]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Validation on a known case}
+
+To test the verifier we ran the same program (same code paths) on the R\"ossler system with $a=b=0.2$, $c=5.7$ and the section $\{x=0,\dot x>0\}$, the case treated by Zgliczy\'nski~\cite{Zgliczynski97}. With two disjoint boxes of $y$-width $1.5$ and $2.2$ and $z$-width $0.004$, the program proves $N_0\Rightarrow N_0$, $N_0\Rightarrow N_1$, $N_1\Rightarrow N_0$, $N_1\Rightarrow N_1$ for $P^2$, a full $2$-shift, hence $\htop(P)\ge\frac12\log2$. All relations verify with $\max|Q_s|\le0.28$ in about $30$ s (\texttt{proof/rossler.in}, \texttt{proof/rossler.out}). This reproduces the known R\"ossler horseshoe, but it is a consistency check of the code on one example, not a proof that the code is correct.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \emph{Trusted base.} The proof trusts CAPD's rigorous Poincar\'e map and interval arithmetic, the compiler and floating-point rounding mode, and our verifier \texttt{cover.cpp}, including the correctness of Lemma~\ref{lem:EA}'s encoding. There is no second, independent verifier (another package or a formally checked one); this is the main weakness.
+\item \emph{Parameters.} Only $N=5$ and $F=8$ are covered. Coverings are robust, so one expects the result to extend to a parameter interval around $F=8$ by treating $F$ as an interval, but this has not been done. Other $N$ are not treated.
+\item \emph{Weak bound.} $\htop(P)\ge0.090$ and the flow bound $0.0606$ are far below the leading Lyapunov exponent $\lambda_1\approx0.477$ (a numerical value, and not itself a bound on entropy). Longer chains, several homoclinic excursions or a $2$-shift on $P^{2k}$ would raise the bound.
+\item \emph{Scope.} The theorem gives a horseshoe on an invariant set of $G$, not that this set is attracting or that the horseshoe carries the natural measure.
+\end{itemize}
+
+\section{Reproducibility}
+
+Everything is in the repository \url{https://github.com/BhavJain07/open-problems-results}, directory \texttt{lorenz96}. The script \texttt{proof/reproduce.sh} rebuilds \texttt{cover} and reruns both the R\"ossler validation and the Lorenz-96 verification (about $45$\,s in total on one core); it requires a CAPD build. The exact h-sets are \texttt{proof/l96\_chain.in}, the certified output \texttt{proof/l96\_chain.out}, and the non-rigorous design code is \texttt{src/design3.cpp}.
+
+\section*{Use of AI tools}
+The numerical exploration, the design of the h-sets, the verifier program, the covering criterion (Lemma~\ref{lem:EA}) and the first drafts of this text were produced by an AI system (Anthropic Claude) under the author's direction. The claims and references were re-checked in separate AI-assisted sessions. The result depends on the correctness of CAPD and of the verifier code, which have not been independently re-implemented; the validation on the R\"ossler horseshoe is the only external check.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

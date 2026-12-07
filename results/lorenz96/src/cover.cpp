@@ -1,0 +1,213 @@
+// Rigorous verification of covering relations N_i => N_j for P^m, P = Poincare map of an ODE
+// to the section {x_k = c} crossed in a fixed direction. Uses CAPD (interval Taylor + Lohner sets).
+//
+// h-set N_i (in R^n, lying in the section):  N_i = { c_i + E_i q : q in R_i },
+//   E_i: n x (n-1) real matrix whose columns have zero k-th component (exact doubles),
+//   R_i = [-r_i0, r_i0] x ... x [-r_i,n-2, r_i,n-2], coordinate 0 = the single unstable ("exit") direction.
+// Coordinates of y w.r.t. N_j: q = B_j (y - c_j) where B_j encloses the inverse of the n x n matrix [e_k | E_j]
+// (rigorous interval Gauss inverse); the first output component is y_k - c, discarded.
+//
+// Covering N_i => N_j (u = 1) is certified by the sufficient conditions
+//  (E)  P^m(left edge  {q0=-r0} x R_s) lies in {Q0 < -1} or in {Q0 > 1}, P^m(right edge) lies in the opposite one;
+//  (A)  for every point x in N_i with |Q0(P^m x)| <= 1 one has |Qs(P^m x)| < 1,
+// where Q = q / r_j (normalised coordinates). See RESULT.md for the homotopy that turns (E),(A) into the
+// definition of a covering relation (Zgliczynski-Gidea 2004).
+//
+// Input (stdin):
+//   n  formula(one token, CAPD syntax, no spaces)  k  c  dir(+1|-1)  order  step(0=adaptive)
+//   m
+//   nsets ; for each set: center (n numbers), E (n rows of n-1 numbers), radii (n-1 numbers)
+//   nrel  ; for each relation: i j K Ke    (K = pieces in q0 for (A), Ke = pieces per stable dir on edges)
+#include <cstdio>
+#include <iostream>
+#include <string>
+#include <vector>
+#include "capd/capdlib.h"
+using namespace capd;
+using namespace std;
+
+struct HSet { DVector c; DMatrix E; DVector r; IMatrix B; };
+
+int n, K_IDX, dirn, m;
+bool MEANVALUE = getenv("COV_MV") != nullptr;
+bool PROJFLOW = getenv("COV_NOFLOW") == nullptr;
+double cval;
+
+IVector imageCoords(IPoincareMap& pm, const HSet& S, const IVector& qbox, const HSet& T, interval& rt) {
+  // initial set: c + E*qmid + E*(q - qmid); represent as C0HOTripletonSet(x, C, r0)
+  int d = n - 1;
+  IVector x(n); IMatrix C(n, n); IVector r0(n);
+  DVector qm(d);
+  for (int a = 0; a < d; a++) qm[a] = qbox[a].mid().leftBound();
+  for (int i = 0; i < n; i++) {
+    interval s = interval(S.c[i]);
+    for (int a = 0; a < d; a++) s += interval(S.E[i][a]) * interval(qm[a]);
+    x[i] = s;
+    C[i][0] = (i == K_IDX) ? 1. : 0.;
+    for (int a = 0; a < d; a++) C[i][a + 1] = S.E[i][a];
+  }
+  r0[0] = 0.;
+  for (int a = 0; a < d; a++) r0[a + 1] = qbox[a] - interval(qm[a]);
+  // the section coordinate of x must be exactly c
+  x[K_IDX] = interval(cval);
+  IVector cj(n);
+  for (int i = 0; i < n; i++) cj[i] = T.c[i];
+  IVector q;
+  if (!MEANVALUE) {
+    C0HOTripletonSet set(x, C, r0);
+    q = pm(set, cj, T.B, rt, m);
+  } else {
+    // mean value form: P^m(X) in P^m(x) + [DP^m(X)] (X - x), X = x + C r0 (convex), x = centre.
+    // (1) image of the centre (a thin interval vector) with a C0 set
+    C0HOTripletonSet cs(x);
+    interval rt0;
+    IVector yc = pm(cs, rt0, m);
+    // (2) enclosure of DP^m over the whole piece with a C1 set
+    C1Rect2Set c1(x, C, r0);
+    IMatrix DF(n, n);
+    IVector yX = pm(c1, DF, rt, m);
+    IMatrix DP = pm.computeDP(yX, DF);
+    IMatrix M = T.B * DP * C;           // interval matrix
+    if (getenv("COVDBG")) { static int cnt = 0; if (cnt++ < 2) { cout << "yc=" << yc << "\nyX=" << yX << "\nDP=" << DP << "\nM=" << M << "\nr0=" << r0 << endl; } }
+    q = T.B * (yc - cj) + M * r0;
+    // also intersect with the direct C0-type enclosure of the whole image (both are valid)
+    IVector q2 = T.B * (yX - cj);
+    for (int i = 0; i < n; i++) { interval z; if (intersection(q[i], q2[i], z)) q[i] = z; }
+  }
+  IVector Q(d);
+  for (int a = 0; a < d; a++) Q[a] = q[a + 1] / interval(T.r[a]);
+  return Q;
+}
+
+int main() {
+  string formula; double step;
+  int order;
+  cin >> n >> formula >> K_IDX >> cval >> dirn >> order >> step;
+  cin >> m;
+  int ns; cin >> ns;
+  vector<HSet> H(ns);
+  for (auto& S : H) {
+    S.c = DVector(n); S.E = DMatrix(n, n - 1); S.r = DVector(n - 1);
+    for (int i = 0; i < n; i++) cin >> S.c[i];
+    for (int i = 0; i < n; i++) for (int a = 0; a < n - 1; a++) cin >> S.E[i][a];
+    for (int a = 0; a < n - 1; a++) cin >> S.r[a];
+    if (S.c[K_IDX] != cval) { printf("center not on section\n"); return 1; }
+    for (int a = 0; a < n - 1; a++) if (S.E[K_IDX][a] != 0.) { printf("frame not in section\n"); return 1; }
+    IMatrix M(n, n);
+    // Target chart: y - c = tau * v + E q, with v = (double approx of) the vector field at c. For y in the section
+    // this gives tau = 0 and q = the domain parametrisation, so the chart is consistent with N = {c + E q}.
+    // Projecting along v (instead of e_k) makes the crossing-time smear of the Poincare map enclosure (which lies
+    // along the flow direction) fall mostly into the discarded tau coordinate. Any v transverse to the section is valid.
+    DMap fd(formula); DVector v = fd(S.c);
+    if (!PROJFLOW) { for (int i = 0; i < n; i++) v[i] = (i == K_IDX) ? 1. : 0.; }
+    if (v[K_IDX] == 0.) { printf("v not transverse\n"); return 1; }
+    for (int i = 0; i < n; i++) { M[i][0] = v[i]; for (int a = 0; a < n - 1; a++) M[i][a + 1] = S.E[i][a]; }
+    S.B = capd::matrixAlgorithms::gaussInverseMatrix(M);
+  }
+  IMap f(formula);
+  IOdeSolver solver(f, order);
+  if (step > 0) { solver.setStep(interval(step)); solver.turnOffStepControl(); }
+  ICoordinateSection section(n, K_IDX, interval(cval));
+  IPoincareMap pm(solver, section, dirn > 0 ? poincare::MinusPlus : poincare::PlusMinus);
+  int d = n - 1;
+
+  // disjointness of all pairs: enclose N_j (resp. N_i) in the normalised coordinates of N_i (resp. N_j);
+  // the pair is disjoint if some coordinate range misses [-1,1].
+  bool allok = true;
+  // N_j is split into k^d sub-boxes (k = 1, then 12); each sub-box must be separated from N_i by some coordinate.
+  auto sep = [&](int i, int j, int& which) {
+    for (int k : {1, 12}) {
+      long tot = 1; for (int a = 0; a < d; a++) tot *= k;
+      bool all = true;
+      for (long id = 0; id < tot && all; id++) {
+        long t = id; IVector qq(d);
+        for (int a = 0; a < d; a++) { int ia = t % k; t /= k;
+          double lo = -H[j].r[a] + 2 * H[j].r[a] * ia / k, hi = -H[j].r[a] + 2 * H[j].r[a] * (ia + 1) / k;
+          if (ia == 0) lo = -H[j].r[a]; if (ia == k - 1) hi = H[j].r[a];
+          qq[a] = interval(lo, hi); }
+        IVector y(n);
+        for (int l = 0; l < n; l++) { interval s = H[j].c[l]; for (int a = 0; a < d; a++) s += interval(H[j].E[l][a]) * qq[a]; y[l] = s; }
+        IVector ci(n); for (int l = 0; l < n; l++) ci[l] = H[i].c[l];
+        IVector q = H[i].B * (y - ci);
+        bool ok1 = false;
+        for (int a = 0; a < d; a++) { interval u = q[a + 1] / interval(H[i].r[a]); if (u.leftBound() > 1 || u.rightBound() < -1) { which = a; ok1 = true; break; } }
+        if (!ok1) all = false;
+      }
+      if (all) return true;
+    }
+    return false; };
+  int ndis = 0;
+  for (int i = 0; i < ns; i++) for (int j = i + 1; j < ns; j++) {
+    int w1 = -1, w2 = -1;
+    bool disj = sep(i, j, w1) || sep(j, i, w2);
+    if (!disj) { printf("disjoint(N%d,N%d): FAIL\n", i, j); allok = false; } else ndis++;
+  }
+  printf("pairwise disjointness: %d of %d pairs certified\n", ndis, ns * (ns - 1) / 2);
+  int nr; cin >> nr;
+  for (int t = 0; t < nr; t++) {
+    int i, j, K, Ke; cin >> i >> j >> K >> Ke;
+    const HSet &S = H[i], &T = H[j];
+    bool ok = true;
+    interval rtAll;
+    bool firstRt = true;
+    // (E) edges
+    int side[2];
+    for (int e = 0; e < 2; e++) {
+      double u = e == 0 ? -S.r[0] : S.r[0];
+      int nb = 1; for (int a = 1; a < d; a++) nb *= Ke;
+      interval Uhull; bool first = true;
+      for (int b = 0; b < nb; b++) {
+        IVector qb(d); qb[0] = interval(u);
+        int bb = b;
+        for (int a = 1; a < d; a++) { int id = bb % Ke; bb /= Ke;
+          double lo = -S.r[a] + 2 * S.r[a] * id / Ke, hi = -S.r[a] + 2 * S.r[a] * (id + 1) / Ke;
+          qb[a] = interval(lo, hi); }
+        interval rt;
+        IVector Q;
+        try { Q = imageCoords(pm, S, qb, T, rt); }
+        catch (exception& ex) { printf("rel %d->%d edge %d piece %d: exception %s\n", i, j, e, b, ex.what()); ok = false; break; }
+        Uhull = first ? Q[0] : intervalHull(Uhull, Q[0]); first = false;
+        rtAll = firstRt ? rt : intervalHull(rtAll, rt); firstRt = false;
+      }
+      side[e] = (Uhull.rightBound() < -1) ? -1 : (Uhull.leftBound() > 1 ? 1 : 0);
+      printf("rel N%d=>N%d edge %s: Q0 in [%.6g, %.6g] side %d\n", i, j, e ? "right" : "left", Uhull.leftBound(), Uhull.rightBound(), side[e]);
+    }
+    if (!(side[0] != 0 && side[1] != 0 && side[0] == -side[1])) ok = false;
+    // (A) whole set, adaptive bisection in q0: a piece is accepted if its image misses |Q0|<=1
+    // or has all |Qs|<1; otherwise it is bisected (up to depth 50). Pieces tile [-r0,r0] exactly.
+    double smax = 0; int nin = 0, nev = 0;
+    vector<pair<pair<double,double>,int>> stack;
+    for (int p = K - 1; p >= 0; p--) {
+      double lo = -S.r[0] + 2 * S.r[0] * p / K, hi = -S.r[0] + 2 * S.r[0] * (p + 1) / K;
+      if (p == K - 1) hi = S.r[0];
+      if (p == 0) lo = -S.r[0];
+      stack.push_back({{lo, hi}, 0});
+    }
+    while (!stack.empty() && ok) {
+      auto pc = stack.back(); stack.pop_back();
+      double lo = pc.first.first, hi = pc.first.second; int depth = pc.second;
+      IVector qb(d);
+      qb[0] = interval(lo, hi);
+      for (int a = 1; a < d; a++) qb[a] = interval(-S.r[a], S.r[a]);
+      interval rt; IVector Q;
+      try { Q = imageCoords(pm, S, qb, T, rt); nev++; }
+      catch (exception& ex) { printf("rel %d->%d piece [%g,%g]: exception %s\n", i, j, lo, hi, ex.what()); ok = false; break; }
+      rtAll = intervalHull(rtAll, rt);
+      if (Q[0].rightBound() < -1 || Q[0].leftBound() > 1) continue;
+      double s = 0;
+      for (int a = 1; a < d; a++) s = std::max(s, std::max(std::fabs(Q[a].leftBound()), std::fabs(Q[a].rightBound())));
+      if (s < 1) { nin++; if (s > smax) smax = s; continue; }
+      double mid = 0.5 * (lo + hi);
+      if (depth >= 50 || !(mid > lo && mid < hi)) { printf("rel %d->%d: piece [%.17g,%.17g] fails, |Qs|=%g\n", i, j, lo, hi, s); smax = s; ok = false; break; }
+      stack.push_back({{mid, hi}, depth + 1});
+      stack.push_back({{lo, mid}, depth + 1});
+    }
+    if (!(smax < 1)) ok = false;
+    printf("rel N%d=>N%d: %d image pieces evaluated, %d meet |Q0|<=1, max|Qs| there = %.6g, return time in [%.6g, %.6g]  => %s\n",
+           i, j, nev, nin, smax, rtAll.leftBound(), rtAll.rightBound(), ok ? "COVERS" : "FAIL");
+    fflush(stdout);
+    if (!ok) allok = false;
+  }
+  printf(allok ? "ALL VERIFIED\n" : "NOT ALL VERIFIED\n");
+  return allok ? 0 : 2;
+}
