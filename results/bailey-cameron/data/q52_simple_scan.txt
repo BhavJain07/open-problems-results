@@ -1,0 +1,128 @@
+== n=5 e=6
+A(sumR) best=7.666666666667 count=1
+  DFw  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=12.000000000000 count=1
+  DFw  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=1
+  DFw  q52conc=TIE rgd=0 q52dist=-
+== n=5 e=7
+A(sumR) best=6.416666666667 count=1
+  D]w  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=24.000000000000 count=1
+  D]w  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=2
+  D]w  q52conc=TIE rgd=0 q52dist=-
+== n=6 e=7
+A(sumR) best=13.500000000000 count=1
+  ECxo  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=16.000000000000 count=1
+  ECxo  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=1.267949192431 count=1
+  ECxo  q52conc=TIE rgd=0 q52dist=-
+== n=6 e=8
+A(sumR) best=11.250000000000 count=1
+  EEz_  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=36.000000000000 count=1
+  EEz_  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=1
+  E?~o  q52conc=FAIL rgd=0 q52dist=-
+== n=7 e=8
+A(sumR) best=21.333333333333 count=1
+D(tau) best=21.000000000000 count=1
+E(lambda2) best=1.000000000000 count=3
+  F?BFw  q52conc=TIE rgd=0 q52dist=-
+== n=7 e=10
+A(sumR) best=14.974358974359 count=1
+  FCxv?  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=117.000000000000 count=1
+  FCxv?  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=1
+  F?B~o  q52conc=FAIL rgd=0 q52dist=-
+== n=7 e=12
+A(sumR) best=11.500000000000 count=1
+  F?~v_  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=432.000000000000 count=1
+  F?~v_  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=1
+  F?~v_  q52conc=TIE rgd=0 q52dist=-
+== n=7 e=13
+A(sumR) best=10.566666666667 count=1
+  FFzf_  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=720.000000000000 count=1
+  FFzf_  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=2
+  F?~vo  q52conc=FAIL rgd=0 q52dist=-
+  FFzf_  q52conc=TIE rgd=0 q52dist=-
+== n=8 e=9
+A(sumR) best=31.333333333333 count=1
+D(tau) best=27.000000000000 count=1
+E(lambda2) best=1.000000000000 count=3
+  G??EF{  q52conc=TIE rgd=0 q52dist=-
+== n=8 e=11
+A(sumR) best=22.571428571429 count=1
+D(tau) best=168.000000000000 count=1
+E(lambda2) best=1.438447187191 count=3
+  G?Bepw  q52conc=FAIL rgd=0 q52dist=-
+  G?bF`w  q52conc=FAIL rgd=0 q52dist=-
+  G?bDjo  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=12
+A(sumR) best=19.142857142857 count=1
+D(tau) best=392.000000000000 count=1
+E(lambda2) best=2.000000000000 count=3
+  G??F~w  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=13
+A(sumR) best=17.433333333333 count=1
+  G?o~f_  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=719.999999999999 count=1
+  G?o~f_  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=8
+  G?AF~w  q52conc=FAIL rgd=0 q52dist=-
+  G?o~f_  q52conc=FAIL rgd=0 q52dist=-
+  GCR`vo  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=14
+A(sumR) best=15.987421383648 count=1
+  GCxvF_  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=1280.000000000000 count=1
+  G?zVf_  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.381966011250 count=1
+== n=8 e=15
+A(sumR) best=14.444444444444 count=1
+  G?zvf_  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=2304.000000000000 count=1
+  G?zvf_  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=1
+  G?B~vo  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=18
+A(sumR) best=11.666666666667 count=2
+D(tau) best=9215.999999999993 count=2
+E(lambda2) best=4.000000000000 count=3
+  G?~vfw  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=19
+A(sumR) best=11.000000000000 count=1
+D(tau) best=13825.000000000000 count=1
+  GFzfuw  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=5
+  G?~vvw  q52conc=FAIL rgd=0 q52dist=-
+  G?~vvs  q52conc=FAIL rgd=0 q52dist=-
+  GC~vfw  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=21
+A(sumR) best=9.733333333333 count=1
+  GFzf~w  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=29999.999999999978 count=1
+  GFzf~w  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=1
+  GFzf~w  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=22
+A(sumR) best=9.276190476190 count=1
+  GFz~vw  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=41999.999999999978 count=1
+  GFz~vw  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=2
+  GFz~vw  q52conc=FAIL rgd=0 q52dist=-
+== n=8 e=23
+A(sumR) best=8.819047619048 count=1
+  G]~vv[  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=58800.000000000051 count=1
+  G]~vv[  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=3
+  G]~vv[  q52conc=FAIL rgd=0 q52dist=-

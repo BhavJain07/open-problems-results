@@ -1,0 +1,65 @@
+v=5 b=6                A[1]:TIE  D[1]:TIE  E[1]:TIE
+v=5 b=7                A[1]:TIE  D[1]:TIE  E[3]:some-FAIL
+v=5 b=9                A[1]:ok  D[1]:ok  E[4]:some-FAIL
+v=6 b=7                A[1]:TIE  D[1]:TIE  E[1]:TIE
+v=6 b=8                A[1]:TIE  D[1]:TIE  E[1]:FAIL
+v=6 b=11               A[1]:ok  D[1]:ok  E[9]:some-FAIL
+v=6 b=13               A[1]:ok  D[1]:ok  E[3]:TIE
+v=6 b=14               A[1]:ok  D[1]:ok  E[17]:some-FAIL
+v=6 b=17               A[1]:ok  D[1]:ok  E[4]:TIE
+v=7 b=8                A[1]:ok  D[1]:ok  E[8]:TIE
+v=7 b=10               A[1]:FAIL  D[1]:FAIL  E[1]:FAIL
+v=7 b=12               A[1]:TIE  D[1]:TIE  E[1]:TIE
+v=7 b=13               A[1]:TIE  D[1]:TIE  E[3]:some-FAIL
+v=7 b=16               A[1]:ok  D[1]:ok  E[5]:some-FAIL
+v=7 b=17               A[1]:ok  D[1]:ok  E[28]:some-FAIL
+v=7 b=19               A[1]:ok  D[1]:ok  E[5]:some-FAIL
+v=7 b=20               A[1]:ok  D[1]:ok  E[36]:some-FAIL
+v=8 b=9                A[1]:ok  D[1]:ok  E[8]:TIE
+v=8 b=11               A[1]:ok  D[1]:ok  E[3]:FAIL
+v=8 b=12               A[1]:ok  D[1]:ok  E[3]:some-FAIL
+v=8 b=13               A[1]:FAIL  D[1]:FAIL  E[15]:some-FAIL
+v=8 b=14               A[1]:FAIL  D[1]:FAIL  E[1]:FAIL
+v=8 b=15               A[1]:TIE  D[1]:TIE  E[1]:FAIL
+simple v=9 b=9         A[1]:TIE  D[1]:ok  E[1]:ok
+simple v=9 b=10        A[1]:ok  D[1]:ok  E[2]:TIE
+simple v=9 b=11        A[1]:ok  D[1]:ok  E[7]:some-FAIL
+simple v=9 b=13        A[1]:ok  D[1]:ok  E[1]:FAIL
+simple v=9 b=14        A[1]:ok  D[1]:ok  E[2]:some-FAIL
+simple v=9 b=15        A[1]:FAIL  D[1]:FAIL  E[8]:some-FAIL
+simple v=9 b=16        A[1]:FAIL  D[1]:FAIL  E[1]:ok
+simple v=9 b=17        A[1]:FAIL  D[1]:FAIL  E[2]:ok
+simple v=9 b=18        A[1]:ok  D[1]:ok  E[5]:some-FAIL
+simple v=9 b=19        A[1]:FAIL  D[1]:FAIL  E[17]:some-FAIL
+simple v=9 b=20        A[1]:TIE  D[1]:TIE  E[1]:TIE
+simple v=9 b=21        A[1]:TIE  D[1]:TIE  E[2]:some-FAIL
+simple v=9 b=22        A[1]:TIE  D[1]:TIE  E[5]:some-FAIL
+simple v=9 b=23        A[1]:ok  D[1]:ok  E[14]:some-FAIL
+simple v=9 b=24        A[1]:FAIL  D[1]:FAIL  E[1]:ok
+simple v=9 b=26        A[1]:ok  D[1]:ok  E[6]:some-FAIL
+simple v=9 b=29        A[1]:ok  D[1]:ok  E[2]:some-FAIL
+simple v=9 b=30        A[1]:ok  D[1]:ok  E[4]:some-FAIL
+simple v=9 b=31        A[1]:ok  D[1]:ok  E[4]:some-FAIL
+simple v=10 b=10       A[1]:TIE  D[1]:ok  E[1]:ok
+simple v=10 b=11       A[1]:ok  D[1]:ok  E[2]:TIE
+simple v=10 b=12       A[1]:ok  D[1]:ok  E[7]:some-FAIL
+simple v=10 b=14       A[1]:ok  D[1]:ok  E[1]:FAIL
+simple v=10 b=16       A[1]:FAIL  D[1]:FAIL  E[2]:some-FAIL
+simple v=10 b=17       A[1]:FAIL  D[1]:FAIL  E[19]:some-FAIL
+simple v=10 b=18       A[1]:FAIL  D[1]:FAIL  E[1]:ok
+simple v=10 b=19       A[1]:FAIL  D[1]:FAIL  E[1]:FAIL
+simple v=10 b=21       A[1]:ok  D[1]:ok  E[10]:some-FAIL
+simple v=10 b=22       A[1]:FAIL  D[1]:FAIL  E[84]:some-FAIL
+simple v=10 b=23       A[1]:FAIL  D[1]:FAIL  E[2]:FAIL
+simple v=10 b=24       A[1]:TIE  D[1]:TIE  E[1]:FAIL
+simple v=10 b=27       A[2]:some-FAIL  D[2]:some-FAIL  E[3]:some-FAIL
+simple v=10 b=28       A[1]:FAIL  D[1]:FAIL  E[6]:FAIL
+simple v=10 b=29       A[1]:FAIL  D[1]:FAIL  E[13]:some-FAIL
+simple v=10 b=30       A[1]:ok  D[1]:ok  E[26]:some-FAIL
+simple v=10 b=31       A[1]:FAIL  D[1]:FAIL  E[1]:FAIL
+simple v=10 b=32       A[1]:FAIL  D[1]:FAIL  E[1]:FAIL
+simple v=10 b=33       A[1]:ok  D[1]:ok  E[4]:some-FAIL
+simple v=10 b=34       A[1]:ok  D[1]:ok  E[9]:some-FAIL
+simple v=10 b=37       A[1]:FAIL  D[1]:FAIL  E[2]:some-FAIL
+simple v=10 b=38       A[1]:FAIL  D[1]:FAIL  E[3]:some-FAIL
+simple v=10 b=39       A[1]:FAIL  D[1]:FAIL  E[5]:some-FAIL

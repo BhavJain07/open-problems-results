@@ -1,0 +1,1974 @@
+                                                    BOUNDS ON THE CLOSED-RICH CONSTANT OF INFINITE WORDS
+
+
+                                                                              ANURAN MAITY 1,2 , SVETLANA PUZYNINA 2
+
+
+                                                  Abstract. A finite word w is called closed if it has length at most 1 or it contains a proper factor that
+                                                  occurs both as a prefix and as a suffix but does not have internal occurrences in w. An infinite word u
+                                                  is called closed-rich if the infimum of all possible ratios between the number of closed factors within any
+                                                  factor w of u and square of the length of w exists and is positive. We define this infimum as the closed-rich
+
+
+
+
+arXiv:2605.19535v2 [math.CO] 3 Dec 2026
+                                                  constant Cu of the infinite closed-rich word u. Puzynina and Parshina (2024) proved that infinite closed-rich
+                                                  words exist. In this paper, we study possible values of closed-rich constants of infinite closed-rich words.
+                                                  In particular, we estimate the supremum Csup of the closed-rich constants of infinite closed-rich words: we
+                                                  show that Csup ≤ 0.165952. Besides that, we study the closed-rich constant Cf of the Fibonacci word f
+                                                  and show that 0.09519 ≤ Cf ≤ 0.10893. In particular, this gives a lower bound for Csup : 0.09519 ≤ Csup .
+
+
+
+
+                                                                                             1. Introduction
+
+                                            We investigate a problem related to the distribution of closed factors in infinite closed-rich words. A finite
+                                          word w is called closed if it has length at most 1 or it contains a proper factor that occurs both as a prefix
+                                          and as a suffix but does not have internal occurrences in w. The notion of a closed word is closely related
+                                          to the notion of a return word. The concept of a first return to a factor, often called “return word”, can be
+                                          seen as a discrete counterpart to the first return map in dynamical systems. It serves as a powerful tool for
+                                          analyzing symbolic dynamical systems and related fields (see [8], [22]). A lot of study has been done on closed
+                                          words from various perspectives, such as the occurrences of closed factors in prefixes of Sturmian words [7],
+                                          the relationship between closed factors and palindromic factors in a word [2], closed factorizations of a word
+                                          [1], reconstruction of a string from its longest closed factor array [4], expressing the property of being closed
+                                          in first-order logic for automatic sequences [21], closed complexities for the family of Arnoux–Rauzy words
+                                          [19], a refinement of the Morse–Hedlund theorem using closed complexities [17], etc. Possible numbers of
+                                          closed factors in a finite word have been studied in [2]. Most recently, Parshina and Puzynina [18] provided
+                                          the asymptotics for the maximum number of distinct closed factors a finite word can contain, and introduced
+                                          the concept of closed-rich words for infinite words.
+                                            The study of words rich in specific types of factors is an important topic in modern combinatorics on
+                                          words. Glen et al. [11] investigated finite and infinite words rich in palindromes. Bannai et al. [3] resolved
+                                          the renowned ‘runs conjecture’, which concerns finite words rich in maximal repetitions. Fici et al. [10]
+                                          explored finite and infinite words rich in abelian squares. Recently, Brlek and Li [5] solved a long standing
+                                          conjecture which focuses finite words rich in squares. Similarly to the concept of these rich words, Parshina
+
+                                            Key words and phrases.   Closed word, closed-rich word, Fibonacci word, return word .
+                                                                                                       1
+and Puzynina [18] defined a word as closed-rich if it is rich in distinct closed factors, i.e., it contains the
+maximal number of distinct closed factors among words of the same length. They showed that a finite
+                                                             2
+closed-rich word of length n contains asymptotically ∼ n6 distinct closed factors. An infinite word u is called
+                                      n                     o
+closed-rich if the constant Cu = inf Cl(w)
+                                         |w|2 : w ∈ F ac(u)   is positive. Here Cu is called the closed-rich
+constant of u. In [18], the authors asked a question about the supremum Csup of the closed-rich constants
+                                                                              2
+of infinite closed-rich words. Since a finite closed-rich word contains ∼ n6 distinct closed factors, one has
+Csup ≤ 61 .
+   In this paper, we show that Csup ≤ 0.165952. We remark that we improve the bound obtained in the
+conference version of this paper [14]. Besides that, we found a lower bound for Csup using the Fibonacci
+word, which has been shown to be closed-rich in [18]. In this paper, we prove that for the Fibonacci word
+              3                                      √
+                         5ϕ+3
+f we have ϕϕ+3
+            9  < Cf ≤ ϕ2 (ϕ 3 +2)2 , where ϕ =
+                                               1+ 5
+                                                 2  is the golden ratio. The upper bound for Cf is also
+improved compared to [14]; moreover, we conjecture that our new upper bound is actually Cf . Thus, we
+have the following upper and lower bounds for Csup : 0.09519 < Csup ≤ 0.165952.
+   The infinite Fibonacci word is the most famous Sturmian word providing essential insights to the properties
+of all Sturmian words. Parshina and Puzynina [18] conjectured that finite closed-rich words are cubes or
+words of exponent close to 3. Since every sufficiently long finite factor of f always contains sufficiently long
+factors with an exponent close to 3 and f often serves as an extremal case and an example in combinatorics
+on words, f is one of the best possible candidates for estimating Csup . In addition, the techniques and
+observations developed for the Fibonacci word could be useful for studying other Sturmian words by utilizing
+the standard sequences associated with them.
+   The paper is organized as follows. In the next section, we give necessary definitions and notation. In
+Section 3, we prove the upper bound for Csup . In Section 4, we discuss the Fibonacci word. In particular, we
+provide an explicit formula for the number of closed words in its prefixes, and find lower and upper bounds
+for its closed-rich constant mentioned above. In Section 5, we discuss the bounds of Csup , propose some
+conjectures and open questions.
+
+
+
+                                               2. Preliminaries
+
+   In this section, we introduce necessary definitions and notation. An alphabet Σ is a finite set of letters. A
+finite (resp., infinite) word w = w1 w2 w3 · · · on Σ is a finite (resp., infinite) sequence of symbols from Σ. We
+let Alph(w) denote the set of letters of w. For a finite word w = w1 w2 · · · wn , its length is |w| = n. We let
+λ denote the empty word, and we set by convention |λ| = 0. The set of all finite words over Σ is denoted by
+Σ∗ ; the set of all non-empty words over Σ is denoted by Σ+ = Σ∗ \ {λ}, and the set of all words of length n
+over Σ is denoted by Σn . The reversal of w = w1 w2 · · · wn is the word wR = wn wn−1 · · · w2 w1 . If w = wR ,
+then w is called a palindrome. A word y is a factor of a word u if y = ui ui+1 ui+2 · · · uj−1 for some positive
+integers i, j with i ≤ j. The number i is called an occurrence of the factor y in u. In particular, if i = j, then
+the factor y is the empty word λ and any index i is its occurrence. The set of all factors of u is denoted by
+                                                         2
+F ac(u). If w = xux′ for some x, u, x′ ∈ Σ∗ and x = λ (resp. x′ = λ), then u is a prefix (resp. suffix ) of w.
+The set of all prefixes (resp. suffixes) of w is denoted by P ref (w) (resp. Suf f (w)). A prefix (resp. suffix)
+u of w is called proper if u ̸= w and u ̸= λ. The prefix (resp. suffix) of w of length i ≤ |w| is denoted by
+P refi (w) (resp. Suf fi (w)).
+  If a finite word w has a proper prefix u which is also its suffix, then u is called a border of w and w is
+called a bordered word. For a finite word w of length n, we denote its prefix of length n − 1 by w− and its
+suffix of length n − 1 by − w. We say that a word u occurs internally in w if there exist non-empty words
+x and y such that w = xuy. A word u is a conjugate of v if there exist x, y ∈ Σ∗ such that v = xy and
+u = yx. The set of all conjugates of u is denoted by C(u). If there exists an integer k such that for each i
+(i < |w| − k if w is finite) the equality wi = wk+i holds, then k is called a period of w. If w has period k and
+k is minimal possible, then we say that w has exponent l = |w|                    l
+                                                            k , and we write w = u , where u is the prefix
+
+of w of length k. The notation w = uk+ means that w has exponent s > k. The word w is primitive if is
+not an integer power of another word.
+  Let v = v0 v1 v2 · · · be an infinite word. Then the critical exponent E(v) of v is defined as
+
+                       E(v) = sup{e ∈ Q : ue is a factor of v for a non-empty word u}.
+
+The asymptotic critical exponent E ∗ (v) of v is
+
+                     E ∗ (v) = lim sup{e ∈ Q : ue is a factor of v for some u of length n}.
+                                 n→∞
+
+  A finite word is called closed if it has length at most 1 or it contains a proper factor that occurs as a
+prefix and as a suffix but does not have internal occurrences. In other words, a closed word of length at least
+2 has a border which has exactly two occurrences in the word. For a finite word w, we let Cl(w) denote the
+number of distinct closed factors of w. The following upper bound for Cl(w) is introduced in [18]:
+
+                                                                   2
+Theorem 2.1. [18] For a finite word w of length n, Cl(w) ≤ n6 + 76 n + 1.
+
+                                                                   2
+  Besides that, [18] provides examples of words containing ∼ n6 distinct closed factors, thus proving the
+                 2
+asymptotics ∼ n6 for the maximum number of distinct closed factors in a word. The definition of a closed-rich
+word can be extended to infinite words as follows.
+
+Definition 2.2. For an infinite word u, we define the following real number Cu :
+                                                                       
+                                          Cl(w)
+                               Cu = inf           w ∈  F ac(u), |w| ≥ 1   .
+                                           |w|2
+
+If Cu is positive, then the word u is called closed-rich, and Cu is called the closed-rich constant of u.
+
+Remark 2.3. In [18], infinite closed-rich words have been defined in a slightly different although equivalent
+way. According to [18], an infinite word u is closed-rich if there exists a positive constant C ′ such that for
+each n, each factor of length n of u contains at least C ′ n2 distinct closed factors. It is not hard to show
+                                                       3
+that the two definitions are equivalent, and in fact the constant Cu from Definition 2.2 can be defined as the
+supremum of the constants C ′ :
+
+                            Cu = sup C ′ : Cl(w) ≥ C ′ |w|2 for each w ∈ F ac(u) .
+                                    
+
+
+  We now recall a basic fact of combinatorics on words that will be used multiple times in this paper.
+
+Lemma 2.4. [13] Let u, v, w ∈ Σ+ .
+
+      • If uv = vu, then u and v are powers of a common primitive word.
+      • If uv = vw, then for k ≥ 0, x ∈ Σ+ and y ∈ Σ∗ , u = xy, v = (xy)k x, w = yx.
+
+  We will use the following notation. We let Cl′ (w) denote the number of closed factors of w of length at
+least 2 (“long” closed factors), and Cl0 (w) denote the number of closed factors of w of length at most 1
+(“short” closed factors). So, Cl(w) = Cl′ (w) + Cl0 (w). If w is closed and v is its longest border, then we
+write LB(w) = v.
+
+       3. Upper bound for the closed-rich constant of any infinite closed-rich word
+
+  In this section, we show that the closed rich constant of any infinite closed-rich word is smaller than or
+equal to 0.165952. We will use the following fact:
+
+ Lemma 3.1. Let w, u ∈ Σ+ such that Alph(u) = Alph(w) and w = ux where x is a letter. If t is the
+largest repeated suffix of w and z is the largest repeated suffix of t, then Cl(w) − Cl(u) = |t| − |z|.
+
+Proof. Since Alph(u) = Alph(w), there always exists a non-empty repeated suffix of w and Cl(w) − Cl(u) =
+Cl′ (w) − Cl′ (u). Then, Cl′ (w) − Cl′ (u) ≤ |t| − |z|. Now, the repetition of t implies that for each suffix p of
+t, there always exists a closed factor β of w such that LB(β) = p.
+  Now, we show that Cl′ (w) − Cl′ (u) = |t| − |z|. Assume the converse, i.e., that Cl′ (w) − Cl′ (u) < |t| − |z|.
+Then, there exists a long closed factor α of u such that α is a suffix of w and |z| + 1 ≤ |LB(α)| ≤ |t|. Since t
+is the largest repeated suffix of w, we have |α| ≤ |t|. But as |LB(α)| ≥ |z| + 1 and α is a suffix of w, z is not
+the largest repeated suffix of t, which is a contradiction. Thus, there does not exist any long closed factor α
+of u such that α is a suffix of w and |z| + 1 ≤ |LB(α)| ≤ |t|. Therefore, Cl′ (w) − Cl′ (u) = |t| − |z|.        □
+
+  We will also use a weaker form of Lemma 3.1:
+
+ Corollary 3.2. Let w, u ∈ Σ+ such that Alph(u) = Alph(w) and w = ux, where x is a letter. If t is the
+largest repeated suffix of w, then Cl(w) − Cl(u) ≤ |t|.
+
+  The following lemma is symmetric to Lemma 3.1:
+
+ Lemma 3.3. Let w, u ∈ Σ+ such that Alph(u) = Alph(w) and w = xu where x is a letter. If p is the
+largest repeated prefix of w and q is the largest repeated prefix of p, then Cl(w) − Cl(u) = |p| − |q|.
+
+Lemma 3.4. Let w and u be two non-empty words such that Alph(u) ̸= Alph(w).
+                                                          4
+      • If w = ux for some x ∈ Σ, then Cl(w) − Cl(u) = 1.
+      • If w = xu for some x ∈ Σ, then Cl(w) − Cl(u) = 1.
+
+Proof. For both cases, since Alph(u) ̸= Alph(w), x ∈
+                                                   / Alph(u). This implies Cl(w) = Cl(u) + 1, where the
+new factor in w compare to u is the letter x.                                                                    □
+
+  The main result of this section is the following theorem giving an upper bound for the closed-rich constant
+of infinite closed-rich words.
+
+                                                                                               967
+Theorem 3.5. The closed-rich constant of an infinite closed-rich word is less than or equal to 5827 .
+
+  The main strategy of the proof is as follows. We will distinguish between several cases depending on the
+asymptotic critical exponent of the infinite word. We will say that an infinite word v has long α-powers if
+for any m ∈ N, there exists a factor u of v of length n ≥ m such that the exponent of u is at least α. Now,
+if α is the asymptotic critical exponent of an infinite word v, then two cases are possible: either v has long
+α-powers and does not have long α+ -powers, or v has long factors with exponents ≥ (α − ϵ) for any ϵ > 0
+and does not have long α-powers. We split possible values of the asymptotic critical exponent of infinite
+closed-rich words into four intervals and obtain an upper bound for the closed-rich constant for each interval,
+and the upper bound in Theorem 3.5 is given by the maximal of the bounds obtained for each interval. For
+each of the intervals we treat the two cases above in separate propositions. The interval between 1 and 1.4 is
+considered in Propositions 3.6 and 3.7, the interval between 1.4 and 2 is considered in Propositions 3.8 and
+3.9, the interval between 2 and 2.5 is considered in Propositions 3.10 and 3.11, and finally asymptotic critical
+exponents greater than 2.5 are considered in Proposition 3.12 (the intervals are closed or open on the right
+and left depending on the case). For each of the intervals the proofs in the two cases are symmetric, so we
+provide only proofs for the first case, with the exception of Proposition 3.11 which we provide to demonstrate
+using the proof technique from the symmetric Proposition 3.10. Finally, the proof of Theorem 3.5 is given
+by combining the above propositions and the fact that infinite words with unbounded critical exponent are
+not closed-rich [18].
+
+Proposition 3.6. Let v be an infinite closed-rich word such that it has long α-powers but it does not have
+long α+ -powers, where 1 < α ≤ 1.4. Then the closed-rich constant is at most 17 .
+
+Proof. Since v has long α-powers and does not have long α+ -powers, then for each ϵ > 0, there exists a
+positive integer M (depending on ϵ) such that the length of any factor of v with exponent α + ϵ is at most
+M . For a fixed δ > 0, we set N = ⌈ M
+                                    δ ⌉. Let w be a factor of v of length n ≥ N ; by the choice of n we
+
+have that for each ϵ > 0 each (α + ϵ)-power factor of w has length at most nδ. For an integer i, we let
+x(i) denote the prefix of w of length i and t(i) denote the largest repeated suffix of x(i) . If t(i) = λ, then
+Cl(x(i) ) − Cl(x(i−1) ) = 1 ≤ nδ. Now, consider t(i) ∈ Σ+ . If two rightmost occurrences of t(i) in x(i) intersect,
+then t(i) = yp = pg for some y, p, g ∈ Σ+ . Then the exponent of ypg is greater than equal to 2. This implies
+that |ypg| < nδ. Hence |t(i) | < nδ. Now suppose that two rightmost occurrences of t(i) in x(i) do not intersect.
+                                                         5
+                                                                                                                      |t(i) y (i) t(i) |
+
+Then, for some y (i) ∈ Σ∗ , we have that t(i) y (i) t(i) is a suffix of x(i) . Now, t(i) y (i) t(i) = (t(i) y (i) ) |t(i) y(i) | . If
+|t(i) y (i) t(i) |                                                             (i) (i) (i)
+
+  |t(i) y (i) |
+                   > α, then |t(i) y (i) t(i) | < nδ, i.e., |t(i) | < nδ. If |t |t(i)
+                                                                                   y t |
+                                                                                      y (i) |
+                                                                                              ≤ α, then |t(i) | ≤ α−1  (i) (i) (i)
+                                                                                                                   α |t y t | ≤ α i
+                                                                                                                                   α−1
+
+
+as |t(i) y (i) t(i) | ≤ i.
+   Combining all cases and using Lemma 3.1, we have
+                                                                                        α−1
+                                          Cl(x(i) ) − Cl(x(i−1) ) ≤ |t(i) | ≤ nδ +          i.
+                                                                                         α
+Thus,
+                                                              n                    
+                                                              X                α−1
+                                               Cl(w) ≤ 1 +              nδ +       i ,
+                                                              i=1
+                                                                                α
+(here, 1 comes from the empty word, which is closed by definition), i.e.,
+                                                                        (α − 1)(n2 + n)
+                                              Cl(w) ≤ 1 + n2 δ +                        .
+                                                                              2α
+   Then,                                                                                   
+                                              Cl(w)   1     α−1                         1
+                                                 2
+                                                    ≤ 2 +δ+                        1+           .
+                                               n     n       2α                         n
+   Thus,                                                                               
+                                         Cl(w)                                                      α−1
+                               inf             : w ∈ Σn ∩ F ac(v) & n ≥ N                   ≤δ+         .
+                                          n2                                                         2α
+   This implies by Definition 2.2 that for the closed-rich constant Cv of v, we have Cv ≤ δ + α−1
+                                                                                               2α .
+
+   The function f (α) = α−1
+                         2α on the interval [1, 1.4] takes its maximum when α = 1.4. Since we can choose δ
+
+to be as small as we want, the closed-rich constant of v is at most f (1.4) = 71 .                                                         □
+
+   Similarly to the proof of Proposition 3.6, we can prove the following its symmetric version:
+
+ Proposition 3.7. Let α be the asymptotic critical exponent of an infinite closed-rich word v such that for
+any ϵ > 0, it has long factors with exponent ≥ α − ϵ but it does not have long α-powers, where 1 < α ≤ 1.4.
+Then, the closed-rich constant is at most 17 .
+
+Proposition 3.8. Let v be an infinite closed-rich word of asymptotic critical exponent α, where 1.4 < α < 2.
+Suppose that it has long α-powers but it does not have long α+ -powers. Then the closed-rich constant of v
+is at most 13
+           80 .
+
+
+Proof. Since v has long α-powers but it does not have long α+ -powers, then for each ϵ > 0, there exists a
+positive integer M such that the length of any factor of v with exponent α+ϵ is at most M . For a fixed δ > 0,
+we set N = ⌈ M
+             δ ⌉. Let w be a α-power factor of v of length n ≥ N (such w exists in v by the condition of the
+
+proposition). Note that for each (α+ϵ)-power factor z of w, where ϵ > 0, its length is at most M ≤ δN ≤ δn;
+we will use this fact several times in the proof. Then w is of the form w = upu, where u, p ∈ Σ+ , |u| = l,
+                                                          n(α−1)
+|p| = r and 2l+r
+             l+r = α. Since |w| = n = 2l + r, we have l =    α   and r = n(2−α)
+                                                                            α   . Consider some occurrence
+of w in v and its extension to the right by a factor of length ξn for some ξ > 0 (we will choose the value of ξ
+later). We let x denote this extension, and w′ the extended factor, i.e. w′ = upux ∈ F ac(v), where |x| = ξn.
+We find an upper bound for the number of distinct closed factors in w′ , which will give us an upper bound
+                                                                    6
+for the closed-rich constant of v. Let x(i) be a prefix of x of length i and t(i) be the largest repeated suffix
+of upux(i) . If t(i) = λ, then Cl(upux(i) ) − Cl(upux(i)− ) = 1. Now, consider t(i) ∈ Σ+ . Let us denote the
+rightmost t(i) in upux(i) by t(i1) and the rightmost t(i) in upux(i)− by t(i2) . We consider two cases depending
+on whether t(i1) and t(i2) intersect or not, and in each case we get an upper bound on the length of t(i) . We
+will later use these bounds to obtain an upper bound for the number of distinct closed-rich factors of w′ ,
+which immediately gives an upper bound for the closed-rich constant of v.
+   If t(i1) and t(i2) intersect (see Fig. 1), then t(i2) = s(1) s(2) and t(i1) = s(2) s(3) for some s(1) , s(2) , s(3) ∈ Σ+ .
+Then, the exponent of s(1) s(2) s(3) is greater than or equal to 2. Since all factors of v of exponent greater
+or equal to 2 are of length at most nδ, we have |s(1) s(2) s(3) | < nδ. Since |t(i) | < |s(1) s(2) s(3) |, we also have
+|t(i) | < nδ.
+
+                                         u, l                      u, l
+                                                                                           x
+                                                    p, r       s   (1)
+                                                                         s(2)
+                                                                                         x(i)
+
+                                                                                  s(3)
+                                                                       (i2)       (i1)
+                                                                   t          t
+
+             Figure 1. Illustration to the proof of Proposition 3.8 in the case when t(i1) and t(i2)
+             intersect.
+
+
+
+                                         u, l                      u, l
+                                                                                           x
+                                                    p, r g         y
+                                                                              g          x(i)
+
+
+                                                           t(i2)              t(i1)
+
+                          Figure 2. Illustration to the proof of Proposition 3.8, Case 1.1.
+
+
+   Now suppose that t(i1) and t(i2) do not intersect. Then as t(i1) , t(i2) ∈ F ac(upux(i) ) and |upux(i) | =
+2l + r + i, we have |t(i) | ≤ l + i+r
+                                   2 .
+
+   Now, we consider the following cases, depending on the length of t(i) :
+   Case 1: |t(i) | ≤ l + i.
+   In this case we have either |t(i) | ≤ i or t(i1) = gx(i) for some g ∈ Σ+ . In the first case we will use this
+bound for |t(i) |, so we now consider the case g ∈ Σ+ . We consider two subcases depending on the occurrence
+of t(i2) :
+   Case 1.1: t(i2) ∈ F ac(pu) (see Fig. 2).
+                                                                                                                  |g|+|y|+|g|
+   In this case, since g ∈ P ref (t(i2) ), we have gyg ∈ Suf f (pu) for some y ∈ Σ+ . Now, gyg = (gy)               |g|+|y|     .
+If |g|+|y|+|g|
+     |g|+|y|   > α, then |gyg| < nδ, so we also have |g| < nδ. Then |t(i) | < nδ + i.
+                                                        7
+   If |g|+|y|+|g|
+        |g|+|y|   ≤ α, then (2−α)|g|
+                              α−1    ≤ |y|. Since gyg ∈ F ac(pu), |g| + |y| + |g| ≤ l + r. Then, as (2−α)|g|
+                                                                                                      α−1    ≤ |y|,
+we have |g| + (2−α)|g|
+                α−1
+                                                                      n
+                       + |g| ≤ |g| + |y| + |g| ≤ l + r. Since l + r = α , we get |g| ≤ n(α−1)
+                                                                                         α2 . Thus,
+
+|t(i) | = |g| + i ≤ n(α−1)
+                      α2   + i.
+   Case 1.2: t(i2) ∈ F ac(upu) and t(i2) ∈
+                                         / F ac(pu) (see Fig. 3).
+   In this case, we have either t(i2) is completely contained in the first occurrence of u in w′ (which is not
+possible as there would be another occurrence of t(i) inside the rightmost occurrence of u, and this occurrence
+of t(i) would be the second right occurrence of t(i) in w′ instead of t(i2) ), or t(i2) = β (1) β (2) for some non-
+empty words β (1) and β (2) such that β (1) ∈ Suf f (u) and β (2) ∈ P ref (pu). Since w is an α-power and not
+an α+ -power, we have that wl+1 ̸= w2l+r+1 . So, we have |g| ̸= |β (1) |.
+   Case 1.2.1: If |β (1) | < 2|g|, then the occurrence of g as a prefix of t(i2) and the occurrence of g as a suffix
+of the first occurrence of u in w intersect. Thus we have a factor of exponent greater than 2, so |g| < nδ.
+This implies |t(i) | < nδ + i.
+   Case 1.2.2: If |β (1) | ≥ 2|g|, then as g ∈ P ref (t(i2) ) and g ∈ Suf f (u), gqg is a suffix of u for some q ∈ Σ∗ .
+This implies gqg ∈ P ref (t(i2) ), i.e., qg ∈ P ref (x(i) ). Then, gqgqg ∈ F ac(ux(i) ). Since exponent of gqgqg is
+greater than or equal to 2, |gqgqg| < nδ, i.e., |g| < nδ. Thus, |t(i) | < nδ + i.
+
+                                           u, l                       u, l
+                                                                                         x
+                                                  (1)
+                                                           p, r
+                                              β                              g      x(i)
+
+
+
+                                                   t(i2)                         t(i1)
+
+                          Figure 3. Illustration to the proof of Proposition 3.8, Case 1.2.
+
+   Case 2: l + i < |t(i) | ≤ l + i+r
+                                  2 .
+
+   In this case, t(i1) = y ′ ux(i) for some y ′ ∈ Σ+ .
+   Case 2.1: t(i2) ∈ F ac(p) (see Fig. 4).
+   In this subcase, as u ∈ F ac(t(i2) ), r > l. Then 1.4 < α < 1.5. This implies l < r < 3l
+                                                                                         2 . Now, u ∈ F ac(t
+                                                                                                             (i2)
+                                                                                                                  )
+and u ∈ Suf f (w) implies uu′ u ∈ Suf f (w) for some u′ ∈ Σ+ . Since r < 3l                       ′
+                                                                         2 and |u| = l, we have |u | < l.
+
+Then the exponent of uu′ u is > 1.5, i.e., the exponent of uu′ u is greater than α. This implies |uu′ u| < nδ.
+Since |u′ | > |y ′ |, we have |t(i) | = |y ′ | + |u| + i ≤ |u′ | + |u| + i ≤ nδ + i.
+   Case 2.2: t(i2) ∈ F ac(up) and t(i2) ∈
+                                        / F ac(p) (see Fig. 5)
+   In this subcase, t(i2) = g (1) g (2) for some nonempty g (1) , g (2) , such that g (1) ∈ Suf f (u) and g (2) ∈ P ref (p).
+Then g (1) ∈ P ref (t(i1) ).
+   Now, if the occurrence of g (1) as a prefix of t(i1) and the occurrence of g (1) as a suffix of the second
+occurrence of u intersect, then the exponent of the factor given by this intersection of the two occurrences
+of g (1) (in other words, the factor t(i1) (x(i) )−1 ) is greater than equal to 2, so its length is at most nδ, and
+hence |t(i) | < nδ + i.
+                                                                  8
+                                                                       p, r
+                                        u, l                                                       u, l
+                                                                                                                         x
+                                                          y   ′        u       x(i)y ′
+                                                                                                                  x(i)
+
+                                                                                   u′
+
+                                                                      t(i2)                        t(i1)
+
+                           Figure 4. Illustration to the proof of Proposition 3.8, Case 2.1.
+
+                                               u, l                                      u, l
+                                                                       p, r                                   x
+                                                    (1)               (2)                          (1)
+                                                g                 g           y′               g
+                                                                                                           x(i)
+
+                                                                               g (1)
+
+
+                                                      t(i2)                              t(i1)
+
+                           Figure 5. Illustration to the proof of Proposition 3.8, Case 2.2.
+
+   If g (1) ∈ P ref (t(i1) ) and g (1) ∈ Suf f (u) do not intersect, then t(i1) = g (1) y ′′ g (1) x(i) for some y ′′ ∈ Σ∗ .
+Now, we have the following cases:
+   Case 2.2.1: |g (1) | ≥ |y ′ | (see Fig. 6).
+   Then, y ′′ ∈ F ac(u). So, y ′′ g (1) ∈ Suf f (u). Then as g (1) y ′′ g (1) ∈ P ref (t(i2) ), y ′′ g (1) y ′′ g (1) ∈ F ac(up).
+Since exponent of y ′′ g (1) y ′′ g (1) is 2, |y ′′ g (1) y ′′ g (1) | < nδ. This implies |t(i) | < nδ + i.
+   Case 2.2.2: |g (1) | < |y ′ | (see Fig. 7).
+   Then, as y ′ ∈ P ref (t(i2) ), we have u ∈ F ac(p). Therefore, r > l, and so similarly to the Case 2.1, we have
+                                                                                     ′′
+1.4 < α < 1.5. This implies l < r < 3l
+                                    2 . Now, u ∈ F ac(p) and u ∈ Suf f (w) implies uu u ∈ Suf f (w) for
+
+some u′′ ∈ Σ+ . Since r < 3l               ′′                             ′′
+                          2 and |u| = l, |u | < l. Then the exponent of uu u is greater than 1.5, i.e., greater
+
+than α. This implies |uu′′ u| < nδ. Since |u′′ | > |y ′ |, we have |t(i) | = |y ′ | + |u| + i ≤ |u′′ | + |u| + i ≤ nδ + i.
+
+                                               u, l                                      u, l
+                                                                       p, r                                   x
+                                                    (1)               (2)                 ′′       (1)
+                                                g                 g           y′         y g
+                                                                                                           x(i)
+
+                                                                               g (1)
+
+                                                      t(i2)                              t(i1)
+
+                          Figure 6. Illustration to the proof of Proposition 3.8, Case 2.2.1
+
+
+   Now we are ready to estimate the number of closed factors in w′ . Combining the cases above, we have
+                                                                                 
+                                                            n(α − 1)
+                       Cl(upux(i) ) − Cl(upux(i)− ) ≤ max             + i, δn + i   .
+                                                               α2
+                                                                               9
+                                                             p, r
+                                  u, l                                                    u, l
+                                                                                                         x
+                                         g (1)                            g (1)
+
+                                            y′           u                     y′
+                                                                         u′′
+                                                   t(i2)
+                                                                                        t(i1)
+
+                        Figure 7. Illustration to the proof of Proposition 3.8, Case 2.2.2
+
+
+So, we can take δ = α−1
+                     α2 (or in fact any number smaller than that). Then, by Lemma 3.1, we have
+
+Cl(upux(i) ) − Cl(upux(i)− ) ≤ n(α−1)
+                                 α2   + i. We set |x| = ξn for some ξ > 0. Thus using Theorem 2.1, we have
+                                ξn 
+                   n2                                 n2            ξn2 (α − 1) ξ 2 n2
+                                                  
+                ′       7n     X     n(α − 1)              7n                            ξn
+          Cl(w ) ≤    +    +1+            2
+                                              + i   =    +    + 1 +        2
+                                                                               +       +    .
+                   6     6     i=1
+                                        α             6     6            α         2      2
+
+Now, since |w′ | = n + |x| = (1 + ξ)n, we have
+
+                         Cl(w′ )
+                                                                                            
+                                       ′
+                 inf                : w = wx ∈ F ac(v), |w| = n, |x| = ξn, exp(w) = α, n ≥ N
+                       (1 + ξ)2 n2
+                                1 ξ(α − 1) ξ 2
+                                                 
+                        1
+                  ≤                +         +      .
+                     (1 + ξ)2 6          α2     2
+
+   We let denote the obtained function by f (ξ, α):
+
+                                                                    1 ξ(α − 1) ξ 2
+                                                                                                
+                                                  1
+                                    f (ξ, α) =                        +       +                      .
+                                               (1 + ξ)2             6    α2     2
+
+The previous inequality implies by Definition 2.2 that f (ξ, α) is an upper bound for the closed-rich constant
+Cv of v: Cv ≤ f (ξ, α).
+   So, we can choose for each α the value of ξ ∈ (0, +∞) giving minimum of our bound f (ξ, α), and then
+to get an upper bound for all α ∈ (1.4, 2), take maximum over α in this interval. (Here we ignore the fact
+that ξn can be non-integer, since taking the previous or the next length does not affect the infimum. This
+follows, for example, from the fact that adding one letter to a word adds only a sublinear number of closed
+factors). So,
+
+                                                 Cv ≤    max             min        f (ξ, α).
+                                                        α∈(1.4,2) ξ∈(0,+∞)
+
+   For each α ∈ (1.4, 2), considering f as a function of one argument ξ, we get that f attains its minimum
+                    2
+                  α +3−3α
+for ξ = ξ0 (α) = 3(α2 +1−α) .
+
+
+   Now, considering f (ξ0 (α), α) as a function of α, with standard arguments one can see that it is growing
+on the interval (1.4, 2) (since its derivative is positive), so its maximum is attained when α = 2. This gives
+                               13
+an upper bound f (ξ0 (2), 2) = 80 .                                                                          □
+
+   Similarly to the proof of proof Proposition 3.8, one can prove its symmetric analog:
+                                                                    10
+ Proposition 3.9. Let α be the asymptotic critical exponent of an infinite closed-rich word v such that it
+has long (α − ϵ)-powers for any ϵ > 0 but it does not have long α-powers where 1.4 < α ≤ 2. Then the
+closed-rich constant is at most 13
+                                80 .
+
+
+Proposition 3.10. Let v be an infinite closed-rich word such that it has long α-powers but it does not have
+                                                                                  967
+long α+ -powers where 2 ≤ α ≤ 2.5. Then the closed-rich constant of v is at most 5827 .
+
+
+Proof. Since v has long α-powers but it does not have long α+ -powers, then for each ϵ > 0, there exists a
+positive integer M such that the length of any factor of v with exponent α + ϵ is at most M . For a fixed
+δ > 0, we set N = ⌈ M
+                    δ ⌉. Let w be a α-power factor of v of length n ≥ N (such w exists in v by the
+
+condition of the proposition). Note that for each (α + ϵ)-power factor z of w, where ϵ > 0, its length is at
+most M ≤ δN ≤ δn; we will use this fact several times in the proof. Then w is of the form w = uuu(1)
+where u ∈ Σ+ , u(1) ∈ P ref (u), |u| = l, |u(1) | = r, and 2l+r
+                                                             l
+                                                                                                         n
+                                                                = α. Since |w| = 2l + r = n, we have l = α and
+r = n(α−2)
+       α   . Consider some occurrence of w in v and its extension to the right by a factor of length ξn (we will
+choose ξ later). We let x denote this extension and w′ be the extended factor, i.e., w′ = uuu(1) x ∈ F ac(v)
+where |x| = ξn. Let u = u(1) au(2) and x = bx′ where a, b ∈ Σ, u(2) , x′ ∈ Σ∗ . Since w is an α-power and
+not an α+ -power, we have wl+r+1 ̸= w2l+r+1 , i.e., a ̸= b. Let x(i) ∈ Σ+ be a prefix of x of length i, t(i)
+be the largest repeated suffix of uuu(1) x(i) and z (i) be the largest repeated suffix of t(i) . If t(i) = λ, then
+Cl(uuu(1) x(i) ) − Cl(uuu(1) x(i)− ) = 1. Now, consider t(i) ∈ Σ+ . Let us denote the rightmost occurrence of
+t(i) in uuu(1) x(i) by t(i1) and the rightmost occurrence t(i) in uuu(1) x(i)− by t(i2) .
+   We first show that |t(i) | ≤ l + i − 1. Assume the converse: suppose that |t(i) | ≥ l + i. Since |u| = l and
+uuu(1) x(i) = u(1) au(2) u(1) au(2) u(1) x(i) , we have t(i1) = t′ au(2) u(1) x(i) for some t′ ∈ Σ∗ . As b ∈ P ref (x(i) ),
+t′ au(2) u(1) b is a prefix of t(i1) , i.e., t′ au(2) u(1) b ∈ P ref (t(i2) ). Then as t(i2) is a factor of uuu(1) x(i)− ,
+t′ au(2) u(1) b is a factor of uuu(1) . Since |au(2) u(1) b| = l + 1 and l is the period of uuu(1) , t′ au(2) u(1) b ∈
+F ac(uuu(1) ) implies a = b, which is a contradiction. Thus, |t(i) | ≤ l + i − 1.
+   Now, if |t(i1) | ≤ r + i, then we will use this bound for |t(i) |. Consider now the case |t(i1) | > r + i. Due
+to this inequality and the condition |t(i) | ≤ l + i − 1, the factor t(i1) begins inside the second occurrence of
+u (i.e., between positions l and 2l). We let g denote the factor which occurs as the intersection of t(i1) and
+the second occurrence of u, i.e., g is a suffix of u and a prefix of t(i1) . Now, we have two cases depending on
+whether t(i1) and t(i2) intersect or not:
+
+      • Case 1 : t(i1) and t(i2) do not intersect.
+         Then t(i2) yt(i1) ∈ Suf f (uuu(1) x(i) ) for some y ∈ Σ∗ . Now, we have the following cases:
+           – Case 1.1.: |t(i2) yt(i1) | ≤ l + r + i.
+              Then 2|t(i) | ≤ l + r + i, i.e., |t(i) | ≤ l+r+i
+                                                           2 , and we use this bound in this case.
+
+           – Case 1.2.: |t(i2) yt(i1) | > l + r + i.
+              Then t(i2) has a prefix, say p ∈ Σ+ , which is also a suffix of u. Now, |p| ̸= |g| as u(1) b is not a
+              prefix of u. Now, we have the following three cases:
+                                                            11
+∗ Case 1.2.1.: If |g| < |p| < 2|g| (See Fig. 8):
+  Then, as g ∈ Suf f (u) ∩ P ref (ti2 ), both of these g intersect with each other, i.e., g =
+  s(1) s(2) = s(2) s(3) for some s(1) , s(2) , s(3) ∈ Σ+ . This implies s(1) = p(1) q (1) , s(2) =
+  (p(1) q (1) )j p(1) and s(3) = q (1) p(1) for some j ≥ 0, p(1) ∈ Σ+ and q (1) ∈ Σ∗ . It follows
+  that p(1) q (1) g ∈ Suf f (u) and gq (1) p(1) ∈ P ref (t(i2) ). Then we have p(1) q (1) gq (1) p(1) =
+  (p(1) q (1) )j+3 p(1) ∈ F ac(uu(1) x(i) ) (the factor starting at position 2l − |p| + 1 in w′ ). Thus,
+  as the exponent of p(1) q (1) gq (1) p(1) is greater than α + ϵ, we have |p(1) q (1) gq (1) p(1) | < nδ,
+  i.e, |g| < nδ. Therefore, as |t(i1) | = |g| + r + i, we have |t(i) | < nδ + r + i.
+
+                      u, l                   u, l
+                                                             u(1) , r
+                         g g                             g              x(i)
+                             p
+                                 t(i2)                       t(i1)
+
+   Figure 8. Illustration to the proof of Proposition 3.10, Case 1.2.1
+
+
+
+                      u, l                   u, l
+                                                             u(1) , r
+                      g y′ g             h               g              x(i)
+                         p
+
+                                 t(i2)                       t(i1)
+
+
+   Figure 9. Illustration to the proof of Proposition 3.10, Case 1.2.2
+
+
+∗ Case 1.2.2. : If |p| ≥ 2|g| (see Fig. 9):
+  Then p = gy ′ g and t(i2) = gy ′ gh for some y ′ ∈ Σ∗ and h ∈ Σ+ .
+  If |y ′ | > r, then as gy ′ g ∈ P ref (t(i1) ), we have |g| ≤ i. Indeed, since gy ′ g ∈ P ref (t(i1) )
+  and |y ′ | > r, we have u(1) ∈ P ref (y ′ ). Then the last g in gy ′ g lies in x(i) . This gives
+  |g| ≤ i. So, since |t(i1) | = |g| + r + i, we have |t(i) | ≤ r + 2i.
+  Now, consider |y ′ | ≤ r.
+     · If |h| > r, then as y ′ gh ∈ Suf f (t(i1) ) and |y ′ gh| = r + i, we have |g| < i. Then as
+       |t(i1) | = |g| + r + i, we have |t(i) | ≤ r + 2i.
+     · If |h| ≤ r, then h ∈ P ref (u(1) ) and u(1) ∈ P ref (y ′ gh). Indeed, u(1) occurs in t(i1)
+       at position |g| + 1, then it also occurs in t(i2) at the same position |g| + 1, and we
+       also have there an occurrence of y ′ gh, which is longer than u(1) , so u(1) is a prefix of
+       y ′ gh. Since h ∈ P ref (u(1) ), we also have h ∈ P ref (y ′ gh)). Since t(i2) = gy ′ gh, this
+       implies that |z (i) | ≥ |gh|. Thus, |t(i) | − |z (i) | ≤ |gy ′ | ≤ r + i.
+                                                    12
+            ∗ Case 1.2.3. : If |p| < |g| (See Fig. 10):
+              Then as g ∈ Suf f (u) and g ∈ P ref (t(i2) ), the occurrence of g as a suffix of the first
+              occurrence of u and the occurrence of g as a prefix of t(i2) intersect. Then p is their
+              intersection and g = h(1) p = ph(3) for some h(1) , h(3) ∈ Σ+ . This implies h(1) = sq,
+              p = (sq)j s and h(3) = qs for some j ≥ 0, s ∈ Σ+ and q ∈ Σ∗ . If j ≥ 1, then as exponent of
+              h(1) ph(3) is greater than α+ϵ, we have |h(1) ph(3) | < δn, i.e., |g| < nδ, i.e., |t(i) | < nδ+r+i.
+              Now suppose that j = 0 and consider the following cases:
+                                                                                                      (1)   (3)
+                                                   |g|
+                  · Case 1.2.3.1. : If |h(1) | ≤ 1.5+ϵ , then using g = sqs, we have |h |h(1)
+                                                                                          ph |
+                                                                                              |
+                                                                                                ≥ 2.5 + ϵ,
+                     i.e., h(1) ph(3) = h(1) g = (sq)β where β ≥ 2.5+ϵ. Then |h(1) ph(3) | < δn, i.e., |g| < nδ.
+                     Thus, |t(i) | < nδ + r + i, i.e., |t(i) | − |z (i) | < nδ + r + i.
+                                                   |g|
+                  · Case 1.2.3.2. : If |h(1) | > 1.5+ϵ , then as 2|t(i) | ≤ 2l + r + i − (l − |g| + |h(1) |), we
+                                                         |g|
+                     have 2|t(i) | ≤ l + r + i + |g| − 1.5+ϵ . This gives 2|t(i) | ≤ l + r + i + (0.5+ϵ)|g|
+                                                                                                   1.5+ϵ . Using
+                                                              1.5+ϵ      r+i
+                     |g| = |t(i) | − r − i, we have |t(i) | ≤ 2.5+ϵ l + 2.5+ϵ .
+
+
+                                    u, l                  u, l
+                                                                          u(1) , r
+                                           g                         g
+                                                                                       x(i)
+
+                                     h(1) p          g
+                                                   (i2)
+                                               t
+                                                                         t(i1)
+
+               Figure 10. Illustration to the proof of Proposition 3.10, Case 1.2.3
+
+
+
+
+                                    u, l                  u, l
+                                                                          u(1) , r
+                                                               (2)
+                                           g               f
+                                                                                       x(i)
+
+                                    h(1) p           g               g
+
+                                                t(i2)                    t(i1)
+
+               Figure 11. Illustration to the proof of Proposition 3.10, Case 2.2.3
+
+
+• Case 2 : Let t(i1) and t(i2) intersect.
+     Then, t(i2) = f (1) f (2) and t(i1) = f (2) f (3) for some f (1) , f (2) , f (3) ∈ Σ+ . Then |z (i) | ≥ |f (2) |. Now,
+  we have the following cases:
+    – Case 2.1. : Let |f (1) f (2) f (3) | ≤ l + r + i.
+                                                                                 (2)
+       Then 2|t(i) | ≤ l + r + i + |f (2) |, i.e., |t(i) | ≤ l+r+i
+                                                               2   + |f 2 | . Since |z (i) | ≥ |f (2) |, |t(i) | − |z (i) | ≤
+                  (2)
+       l+r+i
+         2   + |f 2 | − |f (2) |, i.e., |t(i) | − |z (i) | ≤ l+r+i
+                                                               2 .
+                                                            13
+          – Case 2.2. : Let |f (1) f (2) f (3) | > l + r + i (We will proceed similarly to Case 1.2.).
+            Then t(i2) has a prefix, say p ∈ Σ+ , which is also a suffix of u. Now, |p| ̸= |g| as u(1) b is not a
+            prefix of u. Now, we have the following three cases:
+                ∗ Case 2.2.1.: If |g| < |p| < 2|g| :
+                     Then, similarly to Case 1.2.1., we have |t(i) | − |z (i) | ≤ nδ + r + i.
+                ∗ Case 2.2.2.: If |p| ≥ 2|g| :
+                     Then, similarly to Case 1.2.2., we have |t(i) | − |z (i) | ≤ r + 2i.
+                ∗ Case 2.2.3.: If |p| < |g| (See Fig. 11):
+                     Then the occurrence of g as a suffix of the first occurrence of u and the occurrence of g
+                     as a prefix of t(i2) intersect. Then p is their intersection and g = h(1) p = ph(3) for some
+                     h(1) , h(3) ∈ Σ+ . This implies h(1) = sq, p = (sq)j s and h(3) = qs for some j ≥ 0, s ∈ Σ+
+                     and q ∈ Σ∗ . If j ≥ 1, then similarly to Case 1.2.3., we have |t(i) | − |z (i) | < nδ + r + i. In
+                     the case j = 0 we consider the following cases:
+                                                                                                          (1)   (3)
+                                                         |g|
+                        · Case 2.2.3.1. : If |h(1) | ≤ 1.5+ϵ , then using g = sqs, we have |h |h(1)
+                                                                                                ph |
+                                                                                                    |
+                                                                                                      ≥ 2.5 + ϵ,
+                          i.e., h(1) ph(3) = h(1) g = (sq)β where β ≥ 2.5+ϵ. Then |h(1) ph(3) | < δn, i.e., |g| < nδ.
+                          Thus, |t(i) | < nδ + r + i.
+                                                         |g|
+                        · Case 1.2.3.2. : If |h(1) | > 1.5+ϵ , then as 2|t(i) | ≤ 2l + r + i − (l − |g| + |h(1) |) + |f (2) |,
+                                                            |g|
+                          we have 2|t(i) | ≤ l +r +i+|g|− 1.5+ϵ +|f (2) |. This gives 2|t(i) | ≤ l +r +i+ (0.5+ϵ)|g|
+                                                                                                            1.5+ϵ +
+
+                          |f (2) |. Using |g| = |t(i) | − r − i, we have |t(i) | ≤ 1.5+ϵ      r+i    1.5+ϵ (2)
+                                                                                   2.5+ϵ l + 2.5+ϵ + 2.5+ϵ |f  |. Then,
+                          as |z (i) | ≥ |f (2) |, we have |t(i) | − |z (i) | ≤ 1.5+ϵ      r+i    1.5+ϵ (2)
+                                                                               2.5+ϵ l + 2.5+ϵ + 2.5+ϵ |f  | − |f (2) |, i.e.,
+                                               1.5+ϵ      r+i
+                          |t(i) | − |z (i) | ≤ 2.5+ϵ l + 2.5+ϵ .
+
+  Therefore, combining all previous cases for t(i) ∈ Σ+ , we have:
+
+
+                                                                                              
+                                              l+r+i               (1.5 + ϵ)l      r       i
+             |t(i) | − |z (i) | ≤ max r + 2i,       , nδ + r + i,            +        +
+                                                2                  2.5 + ϵ     2.5 + ϵ 2.5 + ϵ
+
+  Analyzing these four expressions, one can see that if |x| ≤ 3(l−r)
+                                                                 8   , then the fourth one gives the maximum,
+and if 3(l−r)
+          8   < |x| ≤ l − r, then the first one gives the maximum (under the condition that δ is small enough
+and taking into account that we can take ϵ is as small as needed). Consider 3(l−r)
+                                                                               8   < |x| ≤ l − r (note that
+|x| ≤ 3(l−r)
+         8   gives a worse bound, which was reported at WORDS conference [14]).
+  So, applying Theorem 2.1 for w and adding new closed factors ending at positions inside x, we obtain
+
+                                           3(l−r)
+                                                                                                 ξn
+                     n2           8                                                   
+                 ′        7n     X                      (1.5 + ϵ)l      r       i                X
+            Cl(w ) ≤    +    +1+                                   +        +              +          (r + 2i)
+                     6     6     i=1
+                                                         2.5 + ϵ     2.5 + ϵ 2.5 + ϵ             3(l−r)
+                                                                                               i= 8 +1
+
+
+
+  Summing arithmetic progressions, expressing l and r in terms of n and α and ignoring linear terms, we
+obtain
+                                                               14
+                                n2   3(1.5 + ϵ)(3 − α)n2   3(α − 2)(3 − α)n2    9(3 − α)2 n2
+                    Cl(w′ ) ≤      +                 2
+                                                         +                2
+                                                                             +
+                                6        8(2.5 + ϵ)α          8(2.5 + ϵ)α      128(2.5 + ϵ)α2
+                                ξ(α − 2)n2   3(α − 2)(3 − α)n2            9(3 − α)2 n2
+                           +               −           2
+                                                               + ξ 2 n2 −              .
+                                    α               8α                        64α2
+
+
+
+     Recall that we have |w′ | = n + |x| = (1 + ξ)n. Using Definition 2.2 and taking into account the fact that
+we can choose ϵ as small as we want, we obtain the following upper bound for the closed-rich constant Cv of
+v:
+
+
+                             Cl(w′ )
+                                                                                                      
+                  Cv ≤ inf            : w′ = wx ∈ F ac(v), |w| = n, |x| = ξn, exp(w) = α, n ≥ N
+                              |w′ |2
+                                                            9(3 − α)2
+                                                                      
+                              1        1 ξ(α − 2)       2
+                       ≤                 +          + ξ   +              .
+                           (1 + ξ)2 6         α                80α2
+     For convenience, we rewrite it using t = α1 and z = 1 + ξ:
+                                                                        9(3t − 1)2
+                                                                                  
+                                  1 1
+                           Cv ≤ 2        + (z − 1)(1 − 2t) + (z − 1)2 +              .
+                                  z    6                                    80
+     We let denote the latter function by f (t, z). To get an upper bound for Cv , we need to find maxt minz f (t, z),
+under the conditions 2 ≤ α ≤ 2.5 and 3(l−r)
+                                        8   < ξn ≤ l − r, so in terms of z and t we have 0.4 ≤ t ≤ 0.5 and
+9t+5
+  8  < z ≤ 3t:
+
+
+                                            Cv ≤     max            min        f (t, z).
+                                                   t∈[0.4,0.5] z∈( 9t+5 ,3t]
+                                                                     8
+
+     Analyzing the derivative fz (t, z), we get that for each t the function f (t, z) reaches its global minimum
+                                   2
+when z = z0 (t) = 67+318t+243t
+                    120(1+2t)  . Therefore, for each t, the minimum of f (t, z) in the interval z ∈ ( 9t+5
+                                                                                                        8 , 3t]
+                                                                                                     9t+5
+is min{f (t, z0 (t)), f (t, 9t+5
+                              8 ), f (t, 3t)}. Since for t ∈ [0.4, 0.5] we have f (t, z0 (t)) < f (t, 8 ) < f (t, 3t), then
+
+f (t, z0 (t)) gives the minimum. We now need the maximum value of f (t, z0 (t)). The derivative f ′ (t, z0 (t)) is
+negative in the interval [0.4, 0.5], so f (t, z0 (t)) attains its maximum value at t = 0.4. This gives an upper
+                           967
+bound f (0.4, z0 (0.4)) = 5827 .                                                                                        □
+
+     Using proof techniques similar to the proof of Proposition 3.10, we can prove its analog for (α − ε)-powers:
+
+ Proposition 3.11. Let α be the asymptotic critical exponent of an infinite closed-rich word v such that
+it has long (α − ϵ)-powers for any ϵ > 0 but it does not have long α-powers where 2 < α ≤ 2.5. Then, the
+                                967
+closed-rich constant is at most 5827 .
+
+Proof. Since v has long (α − ϵ)-powers for any ϵ > 0 but it does not have long α∗ -powers, then for each η ≥ 0,
+there exists a positive integer M such that the length of any factor of v with exponent α + η is at most M .
+For a fixed δ > 0, we set N = ⌈ M
+                                δ ⌉. Let w be a (α − ϵ1 )-power factor of v of length n ≥ N where ϵ1 > 0 and
+
+(α − ϵ1 ) > 2 (such w exists in v by the condition of the proposition). Note that for each (α + η)-power factor
+                                                               15
+z of w, where η ≥ 0, its length is at most M ≤ δN ≤ δn; Consider α − ϵ1 = αϵ1 ; so 2 < αϵ1 < 2.5. Then w
+                                                                                                          2lϵ1 +rϵ1
+is of the form w = uuu(1) where u ∈ Σ+ , u(1) ∈ P ref (u), |u| = lϵ1 , |u(1) | = rϵ1 , and                   lϵ1      = αϵ1 . Since
+                                                              n(αϵ1 −2)
+|w| = 2lϵ1 + rϵ1 = n, we have lϵ1 = αnϵ and rϵ1 =                αϵ1
+                                                                                  n
+                                                                        . Let l = α and r = n(α−2)
+                                                                                               α   where 2 < α ≤ 2.5.
+                                               1
+
+   Consider some occurrence of w in v and its extension to the right by a factor of length ξn (we will choose
+ξ later). We let x denote this extension and w′ be the extended factor, i.e., w′ = uuu(1) x ∈ F ac(v) where
+|x| = ξn. Let u = u(1) au(2) and x = bx′ where a, b ∈ Σ, u(2) , x′ ∈ Σ∗ . Since w is an αϵ1 -power and not
+an αϵ+1 -power, we have wlϵ1 +rϵ1 +1 ̸= w2lϵ1 +rϵ1 +1 , i.e., a ̸= b. Let x(i) ∈ Σ+ be a prefix of x of length i, t(i)
+be the largest repeated suffix of uuu(1) x(i) and z (i) be the largest repeated suffix of t(i) . If t(i) = λ, then
+Cl(uuu(1) x(i) ) − Cl(uuu(1) x(i)− ) = 1. Now, consider t(i) ∈ Σ+ . Then, similar to the Proposition 3.10, if
+         3(lϵ1 −rϵ1 )                       (1.5+η)l     rϵ1       i      3(l −r )
+|x| ≤          8      , |t(i) | − |z (i) | ≤ 2.5+η ϵ1 + 2.5+η + 2.5+η ; if ϵ1 8 ϵ1 < |x| ≤ lϵ1 − rϵ1 , |t(i) | − |z (i) | ≤ rϵ1 + 2i
+(under the condition that δ is small enough and taking into account that we can take ϵ1 is as small as
+                         3(lϵ1 −rϵ1 )
+needed). Consider              8      < |x| ≤ lϵ1 − rϵ1 .
+                                             (1.5+η)lϵ1    rϵ1
+   Now, rϵ1 + 2i < r + 2i, and for 0 ≤ η < 0.5, 2.5+η   + 2.5+η      i
+                                                                + 2.5+η ≤ (1.5+η)l    r       i
+                                                                           2.5+η + 2.5+η + 2.5+η .
+                                                                                    3(l −r )
+   Therefore under the above assumptions on |x|, δ and η, Lemma 3.1 gives, for |x| ≤ ϵ1 8 ϵ1 ,
+
+                                                                      (1.5 + η)l      r       i
+                          Cl(uuu(1) x(i) ) − Cl(uuu(1) x(i)− ) ≤                 +        +        ;
+                                                                       2.5 + η     2.5 + η 2.5 + η
+           3(lϵ1 −rϵ1 )
+and for          8      < |x| ≤ lϵ1 − rϵ1 ,
+
+                                         Cl(uuu(1) x(i) ) − Cl(uuu(1) x(i)− ) ≤ r + 2i.
+
+Then following the similar steps of Proposition 3.10, we can show that the closed-rich constant is at most
+967
+5827 .
+
+                                                                                                                                 □
+
+ Proposition 3.12. If an infinite closed-rich word contains long factors with exponent α where α > 2.5,
+                                         8
+then its closed-rich constant is at most 49 .
+
+Proof. Let v be an infinite closed-rich word such that it has long factors with exponent α where α > 2.5.
+We distinguish between two cases depending on α.
+
+         • Case 2.5 < α ≤ 3. Let w = u(1) uux be a factor of v of length n such that a ∈ P ref (u), b ∈ P ref (x),
+           a, b ∈ Σ, a ̸= b, u(1) ∈ Σ+ ∩ Suf f (u), |u| = |x| = k, |u(1) | = k1 and exp(u(1) uu) = α, i.e., 2k+k
+                                                                                                              k
+                                                                                                                 1
+                                                                                                                   = α.
+           Let x(i) be a prefix of x of length i, t(i) be the largest repeated suffix of u(1) uux(i) and z (i) be the
+           largest repeated suffix of t(i) . If t(i) = λ, then Cl(u(1) uux(i) ) − Cl(u(1) uux(i)− ) = 1 ≤ k. Now,
+           consider t(i) ∈ Σ+ . Let us denote the rightmost t(i) in u(1) uux(i) by t(i1) and the rightmost t(i) in
+           u(1) uux(i)− by t(i2) .
+              We first show that |t(i) | ≤ k + i − 1. Assume the converse: suppose that |t(i) | ≥ k + i. Since
+           |u| = k, we have t(i1) = t′ ux(i) for some t′ ∈ Σ∗ . As b ∈ P ref (x(i) ), t′ ub is a prefix of t(i1) ,
+           i.e., t′ ub ∈ P ref (t(i2) ). Then as t(i2) is a factor of u(1) uux(i)− , t′ ub is a factor of u(1) uu. Since
+                                                                 16
+a ∈ P ref (u), |ub| = k + 1 and k is the period of u(1) uu, then t′ ub ∈ F ac(u(1) uu) implies a = b,
+which is a contradiction. Thus, |t(i) | ≤ k + i − 1.
+   Now, if |t(i) | ≤ k, then |t(i) | − |z (i) | ≤ k. We will use this bound for |t(i) | − |z (i) |. Consider now
+the case k < |t(i) | ≤ k + i − 1. If t(i2) lies in u(1) uu, then as period of u(1) uu is k, |z (i) | ≥ |t(i) | − k.
+This implies |t(i) | − |z (i) | ≤ k. If t(i2) does not lie in u(1) uu but lies in uux(i) (see Fig. 12), then as
+k < |t(i) | ≤ k+i−1, t(i2) has a non-empty suffix which is also a prefix of x(i) . Also, k < |t(i) | ≤ k+i−1
+implies t(i1) has a non-empty prefix which is also a suffix of second occurrence of u. Thus, t(i1) and
+t(i2) intersect, i.e., t(i2) = s(3) s(1) and t(i1) = s(1) s(2) for some s(1) , s(2) , s(3) ∈ Σ+ with |s(2) | < i ≤ k.
+Then by Lemma 2.4, s(3) = pq, s(1) = (pq)j p and s(2) = qp for some p ∈ Σ+ , q ∈ Σ∗ , j ≥ 0. This
+implies t(i) = (pq)j+1 p and |pq| < k. Thus, |z (i) | ≥ (pq)j p. This implies |t(i) | − |z (i) | ≤ |pq| < k.
+Therefore using Lemma 3.1, for each 1 ≤ i ≤ k, Cl(u(1) uux(i) ) − Cl(u(1) uux(i)− ) ≤ k. Then using
+Theorem 2.1 for the prefix of w of length (n − k2 ) and Lemma 3.1 for each k2 + 1 ≤ i ≤ k, we get the
+following upper bound:
+
+
+                                                                  k
+                                        (n − k2 )2  7    k        X
+                           Cl(w) ≤                 + (n − ) + 1 +   k
+                                            6       6    2        k
+                                                                              i= 2 +1
+                                         2          2
+                                                             
+                                     n   13k   nk     7     k
+                                   =   +     −    +1+    n−     .
+                                     6    24    6     6     2
+   Now, 2k+k
+          k
+             1
+               = α implies n−k           k    1                                        1
+                            k = α, i.e., n = α+1 . For convenience, we let denote β = α+1 .
+
+   Then,
+                                 1 13β 2
+                                                                                       
+                          Cl(w)           β  1  7                           1   β
+                             2
+                                ≤ +      − + 2+                               −             .
+                           n     6  24    6 n   6                           n 2n
+   Thus,
+                                                                2|u| + |u(1) |
+                                                                                            
+        Cl(w)         n                            (1)
+  inf         : w ∈ Σ   ∩ F ac(v) is in the form u     uux with                = α, |u| = |x|
+         n2                                                          |u|
+       1 13β 2  β
+   ≤     +     − .
+       6   24   6
+                                                                                                             2
+This implies by Definition 2.2 that for the closed-rich constant Cv of v, we have Cv ≤ 61 + 13β   β
+                                                                                             24 − 6 .
+
+Let f (β) = 61 + 24
+                 13 2
+                    β − 16 β. Now, as 2.5 < α ≤ 3, we have 41 ≤ β < 27 . On this interval, the function
+                                               8
+f (β) is an increasing function, i.e., f (β) < 49 for all 41 ≤ β < 72 . Thus, Cv < 49
+                                                                                    8
+                                                                                      .
+
+                            u(1) , k1        u, k            u, k              x, k
+
+                                                              s(3)     s(1)     s(2)
+
+                                                                              x(i)
+
+                                                                    t(i2) t(i1)
+
+           Figure 12. Illustration of the proof of Proposition 3.12 for 2.5 < α ≤ 3.
+
+                                                        17
+        • Case α > 3. Then v always has long cubes. Following the previous case, we have β = 41 and
+                           8
+          Cv ≤ f ( 14 ) < 49 .
+
+                                                                                                               □
+
+
+ Remark 3.13. We remark that the bounds from Propositions 3.6 and 3.12 can be improved slightly by
+modifying lengths of x (and also length of prefix for applying Theorem 2.1 in Propositions 3.12) and taking
+maxmin, as we did in Propositions 3.8 and 3.10. However, the bound from Proposition 3.10, which is the
+most technical, is the worst one, so imrpoving bounds from other propositions does not affect the global
+bound; thus we do not do it to reduce technicalities.
+
+
+Proof of Theorem 3.5. Since the asymptotic critical exponent of an infinite word over a finite alphabet is
+always exists and greater than or equal to one ([16]), then the proof of the theorem is given by combining
+Propositions 3.6, 3.7, 3.8, 3.9, 3.10, 3.11 and 3.12.                                                          □
+
+
+     The following example shows that there exist closed-rich words with arbitrary small closed-rich constants.
+
+
+Example 3.14. We provide an example showing that for any β > 0, there always exists an infinite closed-
+rich word with closed-rich constant smaller than β. Let u be an infinite closed-rich word over Σ. Consider
+a positive integer m such that m+1
+                               m2 < β (clearly, such m always exists). Let d ∈
+                                                                             / Alph(u) and consider an
+infinite word v = dm u over Σ0 = Σ ∪ {d}. The word v is closed-rich, since adding a finite prefix to an infinite
+word does not affect the closed-rich property. Since dm has exactly m + 1 distinct closed factors, by the
+definition of closed-rich constant, we have Cv ≤ m+1
+                                                 m2 < β.
+
+
+     Note that in the previous example, factors with small number of closed factors are all of bounded length
+and in addition occur only a finite number of times in the word. However, there exists uniformly recurrent
+closed-rich words with arbitrary small closed-rich constants, such that they containing arbitrarily long factor
+with small number of closed-rich factors:
+
+
+ Example 3.15. Corollary 2 from [18] states that Sturmian words with bounded directive sequences of
+their slopes are closed-rich. Sturmian words with infinitely many numbers greater than k in their directive
+sequence contain k-powers of unbounded period (see, e.g., Chapter 2 in [12]). Now, in the proof of Proposition
+5 in [18] the following fact has been explicitly shown: a word of length n and of exponent k contains at most
+n2
+k    distinct closed factors. Choosing k ≥ β1 , one gets the claim.
+
+
+                                 4. Closed-rich properties of the Fibonacci word
+
+     The Fibonacci word f is an infinite closed-rich word as the directive sequence of its slope is bounded [18].
+In this section, we discuss the occurrences of closed factors in any prefix and factor of f , and the bounds for
+its closed-rich constant Cf .
+                                                        18
+4.1. Numbers of closed factors in prefixes of the Fibonacci word. In this subsection, we calculate
+the number of closed factors in any prefix of the Fibonacci word f . The main results of the subsection
+are given by Theorem 4.9 giving an explicit formula for the sequence of numbers of distinct closed factors
+in a prefix of length n of the Fibonacci word, and Theorem 4.7 providing a formula for its first difference
+sequence.
+  Let (fn )n≥−1 denote the sequence of Fibonacci words, where f−1 = b, f0 = a, and fn = fn−1 fn−2 for
+n ≥ 1. The word fn is called the n-th Fibonacci word, and the limit f = lim fn is the infinite Fibonacci
+                                                                              n→∞
+word. We let denote Fn = |fn |; it is straightforward that the number Fn is the n-th Fibonacci number.
+  In the following lemma we provide some well known properties of the Fibonacci sequence.
+
+Lemma 4.1. The following properties of the Fibonacci sequence hold true:
+      n−2
+      X
+  (1)     Fi = Fn − 1.
+         i=−1
+          n−2
+          X
+   (2)          Fi 2 = Fn−2 Fn−1 .
+         i=−1
+            Fn+1                    √
+   (3) lim        = ϕ where ϕ = 1+2 5 .
+       n→∞ Fn
+   (4) Finite Fibonacci words are primitive.
+   (5) If n ≥ 1 is even, then fn ends with ba. If n ≥ 1 is odd, then fn ends with ab.
+
+  For n ≥ 1, denote gn = fn−2 fn−1 . Here is a relation between fn and gn :
+
+Lemma 4.2. [20] For n ≥ 2, we have fn fn−1 = fn−1 gn and fn−1 fn = fn gn−1 . Furthermore, for all n ≥ 1,
+the words fn and gn differ only by the last two letters.
+
+  We will make use of the following properties of finite Fibonacci words. We note that some of these
+properties are true for general standard words (see e.g. [12, Chapter 2]); however, we provide the proofs for
+the sake of completeness. Here we denote the prefixes of length n − 1 and n − 2 of a word w of length n by
+w− and w−− , respectively.
+
+Lemma 4.3. The following properties of finite Fibonacci words hold true:
+
+   (1) For n ≥ 2, aab and aba are the only possible suffixes of length 3 of fn .
+   (2) For n ≥ 0, any non-empty suffix of fn−1 is not a suffix of fn .
+   (3) For n ≥ 0, fn−1 does not occur internally in fn .
+   (4) For n ≥ 0, fn does not occur internally in fn−1 fn .
+   (5) For n ≥ 1, fn− does not occur internally in fn−1 fn− and fn fn− .
+   (6) For n ≥ 3, fn−1 is not a proper suffix of fn− .
+
+Proof.      (1) Straightforward.
+    (2) Follows from Lemma 4.1, Assertion (5).
+                                                         19
+   (3) For n = 0, 1, 2 the proof is direct. For n ≥ 3, fn fn = fn−1 fn−2 fn−1 fn−2 = fn−1 fn−1 gn−2 fn−2 . Since
+         fn−1 is primitive, fn−1 does not occur internally in fn−1 fn−1 . As fn is a proper prefix of fn−1 fn−1 ,
+         we have that fn−1 does not occur internally in fn .
+   (4) For n = 0, 1, 2 the proof is direct. For n ≥ 3, fn−1 fn = fn−1 fn−1 fn−2 . If fn occurs internally in
+         fn−1 fn , then fn−1 must occur internally in fn−1 fn−1 , which is not possible as fn−1 is primitive.
+   (5) For n = 1 the proof is direct. Suppose that fn− occurs internally in fn−1 fn− for n ≥ 2. Then for
+         some u, v ∈ Σ+ , fn−1 fn− = ufn− v. This implies fn−1 fn− v −1 x = ufn for some x ∈ Σ. Since v ∈ Σ+ ,
+         fn occurs internally in fn−1 fn , which is a contradiction by Assertion 4. The proof for the other
+         statement is symmetric.
+   (6) Let fn−1 ∈ Suf f (fn− ), where n ≥ 3. Then, fn− = ufn−1 for some u ∈ Σ+ . This implies fn = ufn−1 x
+         for some x ∈ Σ, which is a contradiction with Assertion (3) of this Lemma.
+                                                                                                                □
+
+
+Lemma 4.4. Let w be a prefix of f with Fn−1 + 1 ≤ |w| ≤ Fn , i.e., w = fn−1 α for some α ∈ P ref (fn−2 )
+with 1 ≤ |α| ≤ Fn−2 .
+
+     • If 1 ≤ |α| ≤ Fn−2 − 2, then fn−3 α is the largest repeated suffix of w for n ≥ 4.
+     • If |α| = Fn−2 − 1 or |α| = Fn−2 , then α is the largest repeated suffix of w for n ≥ 3.
+
+                                                                                             −−
+Proof.        • Consider 1 ≤ |α| ≤ Fn−2 − 2, where n ≥ 4 : Then as w = fn−2 fn−3 α and fn−2 fn−3 =
+               −−
+         fn−3 fn−2 , we have fn−3 α ∈ P ref (fn−2 fn−3 ). This implies fn−3 α is a repeated suffix of w. Now,
+         w = fn−3 fn−4 fn−3 α. For u ∈ Σ+ , let ufn−3 α be a repeated suffix of w. Now, fn−3 does not occur
+         internally in fn−4 fn−3 (by Lemma 4.3, Assertion (4)). So, ufn−3 α has exactly one occurrence in w
+         between the positions Fn−3 − |u| + 2 and |w|. Since u has a non-empty suffix which is also a suffix of
+         fn−4 , u can not be a suffix of fn−3 (by Lemma 4.3, Assertion (2)). So ufn−3 α can not occur in w at
+         position Fn−3 − |u| + 1. Now, fn−4 does not occur internally in fn−3 (by Lemma 4.3, Assertion (3)),
+         fn−4 can not be a suffix of fn−3 (by Lemma 4.3, Assertion (2)) and fn−3 does not occur internally
+         in fn−3 fn−4 (by Lemma 4.3, Assertion (3)). So ufn−3 α can not occur in w in any position between
+         1 and Fn−3 − |u|. Thus, ufn−3 α can not be a repeated suffix of w. Therefore, fn−3 α is the longest
+         repeated suffix of w.
+     • Consider |α| = Fn−2 or |α| = Fn−2 − 1, where n ≥ 3. Then as α ∈ P ref (fn−2 ), we have either
+         α = fn−2 or α = fn−2 x−1 , where x ∈ Σ is the Fn−2 -th letter of f . Combining these two forms
+         of α, we write α = fn−2 y −1 , where y ∈ {λ, x}. Then w = fn−1 fn−2 y −1 . For n = 3, 4, the
+         proof is direct. Consider n ≥ 5. Using the recurrence formula for finite Fibonacci words, we have
+         w = fn−2 fn−3 fn−2 y −1 . Clearly, fn−2 y −1 is a repeated suffix of w. For u ∈ Σ+ , let ufn−2 y −1
+         be a repeated suffix of w. Now, fn−2 y −1 does not occur internally in fn−3 fn−2 y −1 (by Lemma
+         4.3, Assertions (4) and (5)). So, ufn−2 y −1 has exactly one occurrence in w between the positions
+         Fn−2 − |u| + 2 and |w|. Since u has a non-empty suffix which is also a suffix of fn−3 , u cannot
+                                                       20
+        be a suffix of fn−2 (by Lemma 4.3, Assertion (2)). So, ufn−2 y −1 cannot occur in w at position
+        Fn−2 − |u| + 1. Now, fn−3 does not occur internally in fn−2 (by Lemma 4.3, Assertion (3)); fn−3
+        cannot be a suffix of fn−2 y −1 (by Lemma 4.3, Assertions (2) and (6)), and fn−2 y −1 does not occur
+        internally in fn−2 fn−3 (by Lemma 4.3, Assertions (3) and (5)). So, ufn−2 y −1 cannot occur in w in
+        positions between 1 and Fn−2 − |u|. Thus ufn−2 y −1 cannot be a repeated suffix of w. Therefore,
+        α = fn−2 y −1 is the longest repeated suffix of w.
+                                                                                                              □
+
+                       −−
+Lemma 4.5. For n ≥ 4, fn−1 is the largest repeated prefix of fn .
+
+
+Proof. Using the recurrence formula for finite Fibonacci words, we have fn = fn−2 fn−3 fn−2 . For n ≥ 4,
+                                                                     −−     −−
+fn−2 fn−3 and fn−3 fn−2 differ only by last two letters. Then, fn−2 fn−3 = fn−1 is a repeated prefix of fn .
+                       −          −                                      −
+Now, fn ∈ P ref (fn−1 fn−1 ) and fn−1 does not occur internally in fn−1 fn−1 (by Lemma 4.3, Assertion (5))
+         −                                          −−
+implies fn−1 does not occur internally in fn . So, fn−1 is the largest repeated prefix of fn .                □
+
+                                                                                −−
+  From Lemma 4.4, we know that for n ≥ 4, if w = fn−1 α, where α ∈ Σ+ ∩ P ref (fn−2 ), then fn−3 α is
+the largest repeated suffix of w. To estimate Cl(w) − Cl(w− ) using Lemma 3.1, we need to find the largest
+repeated suffix of fn−3 α; the following corollary provides it:
+
+                                                            −−
+Corollary 4.6. For n ≥ 6, let u = fn−3 α, where α ∈ P ref (fn−2 ). Then we have the following :
+
+     • If 1 ≤ |α| ≤ Fn−4 − 2, then fn−5 α is the largest repeated suffix of u.
+     • If Fn−4 − 1 ≤ |α| ≤ Fn−2 − 2, then α is the largest repeated suffix of u.
+
+
+Proof. We distinguish between the following cases depending on |α|:
+                                                                             −−
+     • If 1 ≤ |α| ≤ Fn−4 − 2, then α is a prefix of fn−4 , since α ∈ P ref (fn−2 ). So, by Lemma 4.4, fn−5 α
+        is the largest repeated suffix of u.
+                                                                                 −−
+     • If Fn−4 − 1 ≤ |α| ≤ Fn−4 , then α is a prefix of fn−4 , since α ∈ P ref (fn−2 ). So, by Lemma 4.4, α is
+        the largest repeated suffix of u.
+                                                         −−                            −−
+     • If Fn−4 + 1 ≤ |α| ≤ Fn−2 − 2, then as α ∈ P ref (fn−2 ), i.e., α ∈ P ref (fn−4 fn−3 ), we have α = fn−4 γ
+                                       −−
+        for some non-empty γ ∈ P ref (fn−3 ). This implies u = fn−3 fn−4 γ = fn−2 γ. Then by Lemma 4.4,
+        fn−4 γ is the largest repeated suffix of u.
+
+                                                                                                              □
+
+
+  We let PCl(n) denote number of distinct closed factors in the prefix of f of length n, and we let s(n) =
+PCl(n) − PCl(n − 1) denote the first difference sequence of PCl(n). Theorem 4.7 provides the structure of
+the sequence {s(n)}n≥1 :
+
+                                                       21
+Theorem 4.7. The first difference sequence of the sequence PCl(n) of closed factors in the prefix of length
+n of the Fibonacci word is given by the following:
+
+(1)                   {s(n)}n≥1 = F−1 , F−1 , F0 , F0 , F1 , . . . , F1 , . . . , Fm , Fm , . . . , Fm , . . .
+                                  | {z } | {z } | {z }                            |      {z           }
+                                       2F−1 terms 2F0 terms      2F1 terms              2Fm terms
+                                                                                                                 Y
+  In other words, if we denote repetitions in a sequence by exponents and concatenation by the symbol                ,
+then we can rephrase the theorem as follows:
+
+                                                                     ∞
+                                                                     Y
+                                                  {s(n)}n≥1 =               Fi 2Fi .
+                                                                     i=−1
+
+Proof. We first show that for each n ≥ 1 the element s(n) is a Fibonacci number. Then we prove that for
+each Fibonacci number Fi , i ≥ −1, there are exactly 2Fi consecutive terms, each equal to Fi , in the sequence
+{s(n)}n≥1 , and such block is immediately followed by a block of 2Fi+1 consecutive terms, each equal to Fi+1 .
+  For n ∈ N, we denote w = P refn−1 (f ), x ∈ Σ the n-th letter of f , so that wx = P refn (f ). For n ≤ F6 −1,
+we directly calculate s(n), where s(1) = s(2) = · · · = s(4) = 1, s(5) = s(6) = · · · = s(8) = 2, s(9) = s(10) =
+· · · = s(14) = 3, s(15) = s(16) = · · · = s(20) = 5. Consider n ≥ F6 . If t is the largest repeated suffix of wx
+and z is the largest repeated suffix of t, then by Lemma 3.1, s(n) = |t| − |z|. Since for each m ≥ 0, fm is a
+prefix of f , we have the following cases:
+
+      • Case I: Suppose that n ∈ {Fi , Fi − 1} for some i ≥ 6. Then either wx = fi , or wx = fi− .
+        By Lemma 4.4, for wx = fi we get |t| − |z| = Fi−2 − Fi−4 = Fi−3 and for wx = fi− we get
+        |t| − |z| = (Fi−2 − 1) − (Fi−4 − 1) = Fi−3 .
+      • Case II: Suppose that Fi−1 + 1 ≤ n ≤ Fi − 2 for some i ≥ 7. Then wx = fi−1 α, where α ∈
+                     −−
+        Σ+ ∩ P ref (fi−2 ). Then by Lemma 4.4, t = fi−3 α. Using Corollary 4.6, we now find z:
+          – If 1 ≤ |α| ≤ Fi−4 − 2, then z = fi−5 α. This implies |t| − |z| = Fi−4 .
+          – If Fi−4 − 1 ≤ |α| ≤ Fi−2 − 2, then z = α. This implies |t| − |z| = Fi−3 .
+
+Therefore, each element of the sequence {s(n)}n≥1 is a Fibonacci number.
+  We directly calculated s(1) = · · · = s(4) = 1, s(5) = · · · = s(8) = 2, s(9) = · · · = s(14) = 3, s(15) =
+· · · = s(24) = 5. Let j ≥ 7. Now, from the above Cases I and II, we see that s(n) = Fi−3 for n ∈
+[Fi−1 + Fi−4 − 1, Fi + Fi−3 − 2]. So, we have (Fi + Fi−3 − 2) − (Fi−1 + Fi−4 − 1) + 1 = Fi−2 + Fi−5 = 2Fi−3
+consecutive elements Fi−3 in the sequence {s(n)}n≥1 . Furthermore, any block of 2Fi consecutive terms, each
+equal to Fi , is immediately followed by a block of 2Fi+1 consecutive terms, each equal to Fi+1 .                □
+
+Lemma 4.8. For n ≥ 3, the following holds:
+
+                                 2(F−1 + F0 + F1 + · · · + Fn−4 ) + Fn−3 + 2 = Fn .
+
+Proof. From Lemma 4.1, Assertion (1), we know that F−1 + F0 + F1 + · · · + Fn−2 = Fn − 1 for n ≥ 1. Then,
+for n ≥ 3, we have 2(F−1 + F0 + F1 + · · · + Fn−4 ) + Fn−3 + 2 = 2(Fn−2 − 1) + Fn−3 + 2 = 2Fn−2 + Fn−3 =
+Fn−2 + Fn−1 = Fn .                                                                                               □
+                                                                22
+  Using Theorem 4.7 and Lemma 4.8, we now count the number of closed factors in any prefix of f .
+
+Theorem 4.9. For n ≥ 4, let p be a prefix of f of length l, where l = Fn + k and 0 ≤ k < Fn−1 . Then
+                    
+                    1 + Fn−3 (Fn−2 + Fn−4 + k + 2), if 0 ≤ k ≤ Fn−3 − 2,
+                    
+            Cl(p) =
+                    1 + Fn−2 (Fn−3 + k + 2),                if Fn−3 − 2 < k ≤ Fn−1 − 1;
+                    
+
+and the initial values are PCl(1) = 2, PCl(2) = 3, PCl(3) = 4, PCl(4) = 5, PCl(5) = 7, PCl(6) = 9,
+PCl(7) = 11.
+
+ Remark 4.10. The statement of this theorem can be reformulated using Zeckendorf representation.
+Namely, every non-negative integer can be represented as a sum of Fibonacci numbers {Fi }i≥0 with no
+two consecutive Fibonacci numbers, and such representation is unique [23]. So, the condition Fn ≤ l < Fn+1
+on the length l can be reformulated as follows: in Zechendorf representaton, l has the most significant digit
+at position n + 1 (corresponding to Fn ).
+
+Proof. We can count the number of distinct closed factors in a prefix p of f of length l as follows:
+                                                     l
+                                                     X                                   l
+                                                                                         X
+(2)                             Cl(p) = PCl(0) +           (PCl(j) − PCl(j − 1)) = 1 +         s(j).
+                                                     j=1                                 j=1
+
+Now using (1) for the sequence {s(m)}m≥1 from Theorem 4.7, to compute Cl(p), we need to count the sum
+of the first l terms of {s(m)}m≥1 .
+
+      • Suppose that 0 ≤ k ≤ Fn−3 − 2. Then 2 + k ≤ Fn−3 , i.e., Fn−3 + 2 + k ≤ 2Fn−3 . Now, by Lemma
+        4.8, Fn + k = 2(F−1 + F0 + F1 + · · · + Fn−4 ) + Fn−3 + 2 + k. Then as Fn−3 + 2 + k ≤ 2Fn−3 , the
+        sum of the first Fn + k terms of the sequence {s(m)}m≥1 is given by the following:
+               FX
+                n +k
+
+                       s(j) = (F−1 + F−1 ) + (F0 + F0 ) + · · · + (Fn−4 + Fn−4 + · · · + Fn−4 )
+                              |    {z   } | {z }                  |          {z              }
+               j=1
+                                  2F−1 terms        2F0 terms                  2Fn−4 terms
+
+                            + (Fn−3 + Fn−3 + · · · + Fn−3 )
+                              |          {z              }
+                                         Fn−3 +2+k terms
+                                n−4
+                                X
+                            =          2Fi 2 + (Fn−3 + 2 + k)Fn−3
+                                i=−1
+
+                            = 2Fn−4 Fn−3 + (Fn−3 + 2 + k)Fn−3 (Using Lemma 4.1, Assertion(2))
+
+                            = Fn−3 (Fn−2 + Fn−4 + 2 + k).
+
+        Thus from (2) we have Cl(p) = 1 + Fn−3 (Fn−2 + Fn−4 + 2 + k).
+      • Suppose that Fn−3 − 2 < k ≤ Fn−1 − 1. Then k = Fn−3 − 2 + k1 , where 1 ≤ k1 ≤ Fn−2 + 1.
+        Now, by Lemma 4.8, l = Fn + k = 2(F−1 + F0 + F1 + · · · + Fn−4 ) + Fn−3 + 2 + Fn−3 − 2 + k1 =
+        2(F−1 + F0 + F1 + · · · + Fn−3 ) + k1 . Then we have
+                     l
+                     X
+                           s(j) = (F−1 + F−1 ) + (F0 + F0 ) + · · · + (Fn−3 + Fn−3 + · · · + Fn−3 )
+                                  |    {z   } | {z }                  |          {z              }
+                     j=1
+                                       2F−1 terms      2F0 terms                  2Fn−3 terms
+                                                                   23
+                                + (Fn−2 + Fn−2 + · · · + Fn−2 )
+                                  |          {z              }
+                                                k1 terms
+                                    n−3
+                                    X
+                                =          2Fi 2 + k1 Fn−2
+                                    i=−1
+
+                                = 2Fn−3 Fn−2 + k1 Fn−2            (Using Lemma 4.1, Assertion(2))
+
+                                = 2Fn−3 Fn−2 + (k − Fn−3 + 2)Fn−2
+
+                                = Fn−2 (Fn−3 + k + 2).
+
+       Thus from (2) we have Cl(p) = 1 + Fn−2 (Fn−3 + k + 2).
+
+                                                                                                                       □
+
+Remark 4.11. Theorem 4.9 can be verified by Walnut [15] using the following commands:
+
+   (1) def factorequal “?msd fib At t<n => F[i+t]=F[j+t]”:
+       This creates a predicate $factorequal(i, j, n) that is true if and only if f [i . . . i + n − 1] and f [j . . . j +
+       n − 1] are equal.
+   (2) def occurfac“?msd fib m<=n & Ek k+m<=n & $factorequal(i,j+k,m)”:
+       This creates a predicate $occurfac(i,j,m,n) that is true if and only if f [i . . . i + m − 1] is a factor of
+       f [j . . . j + n − 1].
+   (3) def border “?msd fib m>=1 & m<n & $factorequal(i,i+n-m,m)”:
+       This creates a predicate $border(i,m,n) that is true if and only if f [i . . . i + m − 1] is a border of
+       f [i . . . i + n − 1].
+   (4) def closedword “?msd fib (n<=1) | Ej j<n & $border(i,j,n) & ∼$occurfac(i,i+1,j,n-2)”:
+       This creates a predicate $closedword(i,n) that is true if and only if f [i . . . i + n − 1] is a closed word.
+   (5) def insideclosedfactor “?msd fib m>=1 & $closedword(i,m) & $occurfac(i,j,m,n)”:
+       This creates a predicate $insideclosedfactor(i,j,m,n) that is true if and only if f [i . . . i + m − 1] is a
+       non-empty closed factor of f [j . . . j + n − 1].
+   (6) def novelclosedfactorfib “?msd fib $insideclosedfactor(i,j,m,n) & Ak (k>=j & (k+m)<=(j+n)) &
+       $factorequal(i,k,m) => k>=i”:
+       This creates a predicate $novelclosedfactorfib(i,j,m,n) that is true if and only if f [i . . . i + m − 1] is
+       a non-empty closed factor of f [j . . . j + n − 1] which occurs exactly once in f [j . . . j + n − 1].
+   (7) def prefixnovelclosedfactorfib n “?msd fib $novelclosedfactorfib(i,0,m,n)”:
+       This creates a predicate $prefixnovelclosedfactorfib(i,m,n) that is true if and only if f [i . . . i + m − 1]
+       is a non-empty closed factor of f [0 . . . n − 1] which occurs exactly once in f [0 . . . n − 1].
+
+  This gives a linear representation for Cl(p), from which we can verify Theorem 4.9.
+
+4.2. Minimum Number of closed factors in any factor of f . In this subsection, we estimate the
+number of distinct closed factors in any factor of the Fibonacci word f . We begin with determining the
+                                                             24
+number of closed factors in any factor of f of length Fn . Using this value, we then estimate the minimum
+number of closed factors in any factor of f .
+  First we observe following. For any n ≥ 2, fn2 is a prefix of f . Then as fn is primitive, all distinct Fn
+conjugates of fn occur in fn2 for n ≥ 2. So, for n ≥ 2, the set of conjugates of fn is
+
+                             C(fn ) = {u−1 fn u | u ∈ P ref (fn ), 0 ≤ |u| ≤ Fn − 1}.
+
+Now, f has Fn + 1 distinct factors of length Fn . Then there exists a factor of f of length Fn which does
+not lie in C(fn ). This word is called the singular word of length Fn ; we denote it by wn . We remark that
+this is true in general for every standard factor of any Sturmian word (see, e.g., Chapter 2 is [12]). For the
+Fibonacci word, since its directive sequence is (ab)∞ , we also have that when n is odd (resp. even), then
+wn = apn a (resp, wn = bpn b), where pn denotes the palindromic prefix of fn of length Fn − 2 (see also [9]).
+  The following proposition gives the difference between the length of the largest repeated suffix s of a
+factor of the Fibonacci word of length Fn and the length of the largest repeated suffix of s (and a symmetric
+statement with prefixes). We recall that this expression is needed to estimate the number of closed factors
+using Lemma 3.1.
+
+Proposition 4.12. For n ≥ 7, let z be a factor of f of length Fn , s be the largest repeated suffix of z, r be
+the largest repeated suffix of s, p be the largest repeated prefix of z and q be the largest repeated prefix of p.
+Then the following hold true:
+                                            −−
+    (1) Let z = u−1 fn u, where u ∈ P ref (fn−3 ). Then |s| − |r| = |p| − |q| = Fn−3 .
+                                     −
+    (2) Let z = u−1 fn u, where u = fn−3 . Then |s| − |r| = Fn−4 + 1 and |p| − |q| = Fn−3 + 1.
+                                                                                    −
+    (3) Let z = u−1 fn u, where Fn−3 ≤ |u| ≤ Fn−2 − 1, i.e. u = fn−3 α, α ∈ P ref (fn−4 ).
+         (a) If 0 ≤ |α| ≤ Fn−4 − 2, then |s| − |r| = |p| − |q| = Fn−4 .
+         (b) If |α| = Fn−4 − 1, then |s| − |r| = Fn−3 + 1 and |p| − |q| = Fn−4 + 1.
+                                                                                    −−
+    (4) Let z = u−1 fn u, where Fn−2 ≤ |u| ≤ Fn−1 − 2, i.e. u = fn−2 α, α ∈ P ref (fn−3 ). Then |s| − |r| =
+        |p| − |q| = Fn−3 .
+                                     −
+    (5) Let z = u−1 fn u, where u = fn−1 . Then |s| − |r| = Fn−2 and |p| − |q| = Fn−3 .
+    (6) Let z = u−1 fn u, where u = fn−1 . Then, |s| − |r| = Fn−2 and |p| − |q| = Fn−3 + 2.
+    (7) Let z = u−1 fn u, where Fn−1 + 1 ≤ |u| ≤ Fn − 2, i.e. u = fn−1 α, α ∈ P ref (fn−2 ) and 1 ≤ |α| ≤
+        Fn−2 − 2.
+         (a) If 1 ≤ |α| ≤ Fn−4 − 2, then, |s| − |r| = Fn−2 − |α| and |p| − |q| = Fn−3 + |α| + 2.
+         (b) If Fn−4 − 1 ≤ |α| ≤ Fn−3 − 1, then |s| − |r| = |p| − |q| = Fn−2 .
+         (c) If |α| = Fn−3 , then |s| − |r| = Fn−2 and |p| − |q| = Fn−3 + 2.
+         (d) If Fn−3 + 1 ≤ |α| ≤ Fn−2 − 2, then |s| − |r| = Fn−1 − |α| and |p| − |q| = |α| + 2.
+    (8) Let z = u−1 fn u, where u = fn− . Then, |s| − |r| = Fn−3 and |p| − |q| = Fn−2 .
+    (9) Let z = wn . Then |s| − |r| = |p| − |q| = Fn−3 .
+
+Proof. We provide a proof of Assertion (1). Assertions (2)–(9) are proved in a similar way using Lemma 4.3.
+                                                        25
+                                                       −−
+  For the proof of Assertion (1), consider u ∈ P ref (fn−3 ). Then fn−3 = uv for some v ∈ Σ+ . Now using the
+recurrence formula for finite Fibonacci words, z = u−1 fn u = u−1 fn−3 fn−4 fn−3 fn−2 u = vfn−4 fn−3 fn−3 fn−4 u.
+As 0 ≤ |u| ≤ Fn−3 − 2, fn−3 fn−4 u ∈ P ref (fn−3 fn−3 fn−4 ). So, fn−3 fn−4 u is a repeated suffix of z. For
+some α ∈ Σ+ , consider αfn−3 fn−4 u which is a repeated suffix of z. As fn−3 is a primitive word, fn−3 does
+not occur internally in fn−3 fn−3 . So, αfn−3 fn−4 u has exactly one occurrence in z between the positions
+|v| + Fn−4 − |α| + 2 and |z|. Since α has a non-empty suffix which is also a suffix of fn−3 , α cannot be a suffix
+of vfn−4 (by Lemma 4.3, Assertion (2)). So, αfn−3 fn−4 u cannot occur in z at position |v| + Fn−4 − |α| + 1.
+Now, fn−3 does not occur internally in fn−4 fn−3 (by Lemma 4.3, Assertion (4)). So, αfn−3 fn−4 u has ex-
+actly one occurrence in z between the positions |v| − |α| + 2 and |z|. Since fn−3 fn−4 ̸= fn−4 fn−3 , the word
+αfn−3 fn−4 u cannot occur in z at position |v| − |α| + 1. Now, fn−4 does not occur internally in fn−3 (by
+Lemma 4.3, Assertion (3)), fn−4 can not be a suffix of fn−3 (by Lemma 4.3, Assertion (2)) and fn−3 does
+not occur internally in fn−2 (by Lemma 4.3, Assertion (3)). Then as α ∈ Σ+ , the word αfn−3 fn−4 u can
+not occur in z between the positions 1 and |v| − |α|. Thus, s = fn−3 fn−4 u = fn−2 u. Then by Lemma 4.4,
+r = fn−4 u. Therefore, |s| − |r| = Fn−3 .
+                                                                                     −−
+  Now, z = vfn−4 fn−3 fn−3 fn−4 u. Since v ∈ Suf f (fn−3 ), |u| ≤ Fn−3 −2, and fn−4 fn−3 ∈ P ref (fn−3 fn−4 ),
+               −−                                                     −                                    −
+we have vfn−4 fn−3 is a repeated prefix of z. If possible, let vfn−4 fn−3 be a repeated prefix of z. Now, fn−3
+                                   −
+does not occur internally in fn−3 fn−3 (by Lemma 4.3, Assertion (5)), fn−4 can not be a suffix of fn−3 (by
+                            −
+Lemma 4.3, Assertion (2)), fn−3 does not occur internally in fn−2 (by Lemma 4.3, Assertion (5)), fn−4 can
+                           −
+not be a proper suffix of fn−3 (by Lemma 4.3, Assertion (6)), and fn−4 does not occur internally in fn−3 (by
+                                        −                                                            −−
+Lemma 4.3, Assertion (3)). Thus, vfn−4 fn−3 can not be a repeated prefix of z. Therefore, p = vfn−4 fn−3 .
+                −−           −−               −−
+Now, p = vfn−4 fn−3 = vfn−3 fn−4 . Clearly, vfn−4 is a repeated prefix of p. Using similar process of finding
+                          −−
+p, we can show that q = vfn−4 . So, |p| − |q| = Fn−3 .                                                             □
+
+  We now examine the difference between the numbers of distinct closed factors in two consecutive factors
+of length Fn of f . To do that, we need the following observations. Consider α = xu and β = uy, where
+x, y ∈ Σ, u ∈ Σ+ and Alph(u) = Alph(α) = Alph(β). Let p be the largest repeated prefix of α, q be the
+largest repeated prefix of p, s be the largest repeated suffix of β and r be the largest repeated suffix of s.
+Then by Lemmas 3.1 and 3.3, we have Cl(α) − Cl(u) = |p| − |q| and Cl(β) − Cl(u) = |s| − |r|. This implies
+
+(3)                                  Cl(β) − Cl(α) = (|s| − |r|) − (|p| − |q|).
+
+For w = xy and |x| = i, let σ i (w) = yx. Then C(w) = {σ i (w) | 0 ≤ i ≤ |w| − 1}. We know that each of the
+Fn conjugates of fn is a factor of fn2 for n ≥ 2. Then by (3), for 1 ≤ i ≤ Fn − 1, we have
+
+(4)                           Cl(σ i (fn )) − Cl(σ i−1 (fn )) = (|s| − |r|) − (|p| − |q|),
+
+where s is the largest repeated suffix of σ i (fn ), r is the largest repeated suffix of s, p is the largest repeated
+prefix of σ i−1 (fn ) and q is the largest repeated prefix of p. Furthermore, Chuan and Ho (Theorem 2.8; [6])
+discussed the position of the first occurrence of wn in f .
+                                                          26
+Theorem 4.13. [6] For n ≥ 2, the first occurrence of wn in f is at the position Fn+1 − 1. In addition, if
+v ∈ ΣFn occurs at the position Fn+1 − 2 in f , then v = xyfn−2 u, where fn−1 = uxy, x, y ∈ Σ.
+
+  Thus by Assertion 4 of Proposition 4.12, equation (3) and Theorem 4.13 we have
+
+(5)                                   Cl(wn ) − Cl(v) = (|s| − |r|) − Fn−3 ,
+
+where s is the largest repeated suffix of wn , r is the largest repeated suffix of s and v ∈ ΣFn ∩ C(fn ) occurs
+at Fn+1 − 2 in f . Thus, from Proposition 4.12 and Equations (4), (5), we have the following observation.
+
+Observation 4.14. Let n ≥ 7 and w = fn . Then, we have the following:
+
+      (1) If 1 ≤ i ≤ Fn−3 − 2, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−3 − Fn−3 = 0.
+      (2) If i = Fn−3 − 1, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−4 + 1 − Fn−3 = 1 − Fn−5 .
+      (3) If i = Fn−3 , then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−4 − Fn−3 − 1 = −Fn−5 − 1.
+      (4) If Fn−3 + 1 ≤ i ≤ Fn−2 − 2, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−4 − Fn−4 = 0.
+      (5) If i = Fn−2 − 1, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−3 + 1 − Fn−4 = 1 + Fn−5 .
+      (6) If i = Fn−2 , then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−3 − Fn−4 − 1 = Fn−5 − 1.
+      (7) If Fn−2 + 1 ≤ i ≤ Fn−1 − 2, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−3 − Fn−3 = 0.
+      (8) If Fn−1 − 1 ≤ i ≤ Fn−1 , then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−2 − Fn−3 = Fn−4 .
+      (9) If i = Fn−1 + 1, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−2 − 1 − Fn−3 − 2 = Fn−4 − 3.
+  (10) If i = Fn−1 + |α|, where 2 ≤ |α| ≤ Fn−4 − 2, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−2 − |α| − |α| − 1 −
+          Fn−3 = Fn−4 − 2|α| − 1.
+  (11) If Fn−1 + Fn−4 − 1 ≤ i ≤ Fn−1 + Fn−3 , then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−2 − Fn−2 = 0.
+  (12) If i = Fn−1 + Fn−3 + 1, then Cl(σ i (w)) − Cl(σ i−1 (w)) = (Fn−1 − Fn−3 − 1) − (Fn−3 + 2) = Fn−4 − 3.
+  (13) If i = Fn−1 +γ, where Fn−3 +2 ≤ |γ| ≤ Fn−2 −2, then Cl(σ i (w))−Cl(σ i−1 (w)) = Fn−1 −|γ|−|γ|−1 =
+          Fn−1 − 2|γ| − 1.
+  (14) If i = Fn − 1, then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−3 − Fn−2 = −Fn−4 .
+  (15) If i = Fn , then Cl(σ i (w)) − Cl(σ i−1 (w)) = Fn−3 − Fn−2 = −Fn−4 .
+  (16) Let v ∈ ΣFn occur at Fn+1 − 2 in f . Then, by Equation 5, Cl(wn ) − Cl(v) = Fn−3 − Fn−3 = 0.
+
+  Using Observation 4.14, we now calculate number of closed factors in any factor of f of length Fn , n ≥ 7.
+
+Theorem 4.15. For n ≥ 7, let w = fn and Cl(fn ) = m. Then,
+
+      (1) For 0 ≤ i ≤ Fn−3 − 2, Cl(σ i (w)) = m.
+      (2) For i = Fn−3 − 1, Cl(σ i (w)) = m + 1 − Fn−5 .
+      (3) For Fn−3 ≤ i ≤ Fn−2 − 2, Cl(σ i (w)) = m − 2Fn−5 .
+      (4) For i = Fn−2 − 1, Cl(σ i (w)) = m − 2Fn−5 + 1 + Fn−5 = m − Fn−5 + 1.
+      (5) For Fn−2 ≤ i ≤ Fn−1 − 2, Cl(σ i (w)) = m.
+      (6) For i = Fn−1 − 1, Cl(σ i (w)) = m + Fn−4 .
+                                                        27
+   (7) For i = Fn−1 , Cl(σ i (w)) = m + 2Fn−4 .
+   (8) For i = Fn−1 + 1, Cl(σ i (w)) = m + 3Fn−4 − 3.
+   (9) For i = Fn−1 + |α|, where 1 < |α| ≤ Fn−4 − 2, Cl(σ i (w)) = m + 3Fn−4 − 3 + Fn−4 − 2|α| − 1 =
+        m + 4Fn−4 − 2|α| − 4.
+  (10) For Fn−1 + Fn−4 − 1 ≤ i ≤ Fn−1 + Fn−3 , Cl(σ i (w)) = m + 2Fn−4 .
+  (11) For i = Fn−1 + Fn−3 + 1, Cl(σ i (w)) = m + 2Fn−4 + Fn−4 − 3 = m + 3Fn−4 − 3.
+  (12) For i = Fn−1 + |γ|, where Fn−3 + 1 < |γ| ≤ Fn−2 − 2, Cl(σ i (w)) = m + 3Fn−4 − 3 + Fn−1 − 2|γ| − 1 =
+        m + 3Fn−4 + Fn−1 − 2|γ| − 4.
+  (13) For i = Fn − 1, Cl(σ i (w)) = m + 3Fn−4 + Fn−1 − 2Fn−2 + 4 − 4 − Fn−4 = m + 2Fn−4 + Fn−1 − 2Fn−2 .
+  (14) For i = Fn , Cl(σ i (w)) = m + 2Fn−4 + Fn−1 − 2Fn−2 − Fn−4 = m + Fn−4 + Fn−1 − 2Fn−2 =
+        m + Fn−4 + Fn−3 − Fn−2 = m.
+  (15) Let wn be the singular word. Then Cl(wn ) = Cl(σ Fn−1 −2 (w)) = m.
+
+  From Theorem 4.15, choosing the minimum from all the cases, we obtain the minimum number of closed
+factors in any factor of f of length Fn , n ≥ 7:
+
+Theorem 4.16. For n ≥ 7, min{Cl(w) | w ∈ Fac(f ) & |w| = Fn } = Cl(fn ) − 2Fn−5 .
+
+  Now, to get the minimum number of closed factors in any factor of f , we need the following result.
+
+Proposition 4.17. For n ≥ 7, let v be a factor of f such that |v| = Fn + k, where 0 ≤ k ≤ Fn−1 − 1. Let
+s be the largest repeated suffix of v and r be the largest repeated suffix of s. Then,
+                                              
+                                              Fn−4 , if 0 ≤ k ≤ Fn−3 − 1
+                                              
+                                  |s| − |r| ≥
+                                              Fn−3 , if Fn−3 ≤ k ≤ Fn−1 − 1.
+                                              
+
+
+Proof. We prove this by induction on k.
+
+     • Consider 0 ≤ k ≤ Fn−3 − 1 : The statement is true for k = 0 by Proposition 4.12. Let the statement
+        be true for factors of length Fn + l, where l ≤ k − 1. Let v be a factor of f such that |v| = Fn + k,
+        where k ≥ 1. For some x ∈ Σ and u ∈ Σ+ , consider v = xu. Let s1 be the largest repeated suffix
+        of u and r1 be the largest repeated suffix of s1 . Then as Fn ≤ |u| < Fn + k, by induction we have,
+        |s1 | − |r1 | ≥ Fn−4 . Let s be the largest repeated suffix of v and r be the largest repeated suffix of s.
+        Since u is a suffix of v, |s| ≥ |s1 |. Then, we have following cases:
+          – If |s| = |s1 |, then as u is a suffix of v, s = s1 . This implies r = r1 . Thus, |s| − |r| ≥ Fn−4 .
+          – Let |s| > |s1 |. Then as s1 is the largest repeated suffix of u and v = xu, s must be the prefix of v.
+             If possible, let |s|−|s1 | ≥ 2. Then x−1 s is the largest repeated suffix of u which is a contradiction
+             as |x−1 s| − |s1 | ≥ 1. Thus, |s| − |s1 | = 1. Since s1 is a suffix of s, |r| ≥ |r1 |. If |r| = |r1 |, then
+             |s| − |r| = |s1 | + 1 − |r1 | > Fn−4 . Let |r| > |r1 |. Then as r1 is the largest repeated suffix of s1 ,
+             |s1 |r = 1. This implies r is a prefix of s, i.e., r is a prefix of v. If possible, let |r| − |r1 | ≥ 2. Then
+                                                           28
+             x−1 r is the largest repeated suffix of s1 which is a contradiction as |x−1 r| − |r1 | ≥ 1. Thus,
+             |r| − |r1 | = 1. Therefore, |s| − |r| = |s1 | + 1 − |r1 | − 1 = |s1 | − |r1 | ≥ Fn−4 .
+      • Consider Fn−3 ≤ k ≤ Fn−1 − 1.
+           First we prove the statement for k = Fn−3 .
+           For n ≥ 7, let v be a factor of f of length Fn + Fn−3 . Let s be the largest repeated suffix of v and
+        r be the largest repeated suffix of s. First, we describe the structure of Fn + Fn−3 + 1 distinct factors
+        of f of length Fn + Fn−3 . Now, fn fn−1 fn fn−1 = fn fn gn−1 fn−1 = fn fn−3 fn−4 fn−3 fn−1 fn−2 fn−1
+        is a prefix of f .    Then as fn fn− contains all distinct conjugates of fn , all words in the form
+        u−1 fn fn−3 u′ are distinct factors of f of length Fn + Fn−3 , where 0 ≤ |u| = |u′ | ≤ Fn − 1 and
+        u′ ∈ P ref (fn−4 fn−3 fn−1 fn−2 fn−1 ). This gives us Fn distinct factors of f of length Fn + Fn−3 .
+           We now show that we can represent the remaining Fn−3 +1 distinct factors of f of length Fn +Fn−3
+        in the form a1 fn−3 fn−2 gn−1 a−1
+                                       1 and q1 fn−2 gn−1 q2 , where a1 ∈ Σ ∩ Suf f (fn−2 ), q1 ∈ Suf f (fn−3 ),
+
+        q2 ∈ P ref (fn−1 ), 1 ≤ |q1 | ≤ Fn−3 , 0 ≤ |q2 | ≤ Fn−3 − 1 and |q1 | + |q2 | = Fn−3 .
+           We have fn fn gn−1 a−1
+                               1  = fn fn−2 fn−3 fn−2 gn−1 a−1
+                                                            1  = fn fn−1 fn a−1
+                                                                             1  and a1 fn−3 fn−2 gn−1 a−1
+                                                                                                       1  =
+        a1 fn−3 fn a−1
+                    1 . Then, by Assertions (2), (3) (5), (6) of Lemma 4.3, we have
+
+
+(6)                                       |fn fn−1 fn a−1
+                                                       1 |a1 fn−3 fn a−1 = 1.
+                                                                      1
+
+
+
+        We have fn fn gn−1 q2 = fn fn−2 fn−3 fn−2 gn−1 q2 = fn fn−1 fn q2 and q1 fn−2 gn−1 q2 = q1 fn q2 . Then by
+        Assertions (2), (3), (4) of Lemma 4.3, we have
+
+(7)                                |fn fn−1 fn q2 |q1 fn q2 = 1 for each pair q1 , q2 .
+
+           Thus, (6) and (7) give us the desired representation of the remaining Fn−3 + 1 factors of length
+        Fn + Fn−3 .
+           Now, for each of these distinct factors of f of length Fn + Fn−3 , we calculate |s| − |r| in the
+        following:
+        (1) Consider |u| = 0 : Then, v = u−1 fn fn−3 u′ = fn fn−3 = fn−1 fn−1 . As fn−1 does not occur
+             internally in fn−1 fn−1 , s = fn−1 . Then by Lemma 4.4, r = fn−3 . So, |s| − |r| = Fn−2 .
+        (2) Consider 1 ≤ |u| ≤ Fn−4 : Then, v = u−1 fn fn−3 u′ = yfn−5 fn−4 fn−4 fn−5 fn−4 fn−5 fn−4 fn−4 fn−5 u,
+             where fn−4 = uy, where 0 ≤ |y| ≤ Fn−4 − 1. Then, by Assertions (2), (3), (4) of Lemma 4.3,
+             s = yfn−5 fn−4 fn−4 fn−5 u. Now, we have the following cases:
+                 – If 1 ≤ |u| ≤ Fn−4 − 2, then by Assertions (2), (3), (4) of Lemma 4.3, r = fn−4 fn−5 u.
+                     Thus, |s| − |r| = Fn−3 + |y|, where 2 ≤ |y| ≤ Fn−4 − 1.
+                 – If |u| = Fn−4 −1, then u = fn−4 x−1                                                              −1
+                                                    1 , where x1 ∈ Σ. This implies s = x1 fn−5 fn−4 fn−4 fn−5 fn−4 x1 .
+
+                     Then, by Assertions (2), (5), (6) of Lemma 4.3, r = x1 fn−5 fn−4 x−1
+                                                                                       1 . Thus, |s| − |r| =
+
+                     Fn−2 .
+                 – If |u| = Fn−4 , then similar to the case |u| = Fn−4 −1, r = fn−5 fn−4 . Thus, |s|−|r| = Fn−2 .
+                                                           29
+ (3) Consider Fn−4 +1 ≤ |u| ≤ Fn−4 +Fn−3 −2 : Then, v = u−1 fn fn−3 u′ = yfn−3 fn−3 fn−4 fn−3 fn−4 u1 ,
+     where u′ = fn−4 u1 , y ∈ Suf f (gn−3 ), 2 ≤ |y| ≤ Fn−3 − 1 and u1 ∈ P ref (fn−3 ). Then, by As-
+     sertions (2), (3), (4) of Lemma 4.3, s = yfn−3 fn−4 u1 . Now, we have the following cases:
+        – If 2 ≤ |y| ≤ Fn−4 , then as s = yfn−4 fn−5 fn−4 u1 , Assertions (2), (3), (4) of Lemma 4.3
+           gives r = fn−4 u1 . |s| − |r| = |y| + Fn−3 .
+        – If Fn−4 + 1 ≤ |y| ≤ Fn−3 − 1, then as gn−3 = fn−5 fn−4 , y = t1 fn−4 , where t1 ∈
+           Σ+ ∩ Suf f (fn−5 ). Then, s = t1 fn−4 fn−4 fn−5 fn−4 u1 . Then by Assertions (2), (3), (4) of
+           Lemma 4.3, r = t1 fn−4 u1 . Thus, |s| − |r| = Fn−2 .
+ (4) Consider Fn−4 + Fn−3 − 1 ≤ |u| ≤ Fn−4 + Fn−3 : Let |u| = Fn−4 + Fn−3 − 1. Then, v =
+     u−1 fn fn−3 u′ = x1 fn−3 fn−3 fn−4 fn−3 fn−4 fn−3 x−1
+                                                        2 , where x1 , x2 ∈ Σ. Then, by Assertions (2),
+
+     (3), (4) of Lemma 4.3, s = fn−3 fn−4 fn−3 x−1        −1                                −1
+                                                2 = fn−1 x2 . Then, by Lemma 4.4, r = fn−3 x2 .
+
+     Thus, |s| − |r| = Fn−2 .
+     Similarly, when |u| = Fn−4 + Fn−3 , then s = fn−1 , r = fn−3 and |s| − |r| = Fn−2 .
+ (5) Consider Fn−2 + 1 ≤ |u| ≤ Fn−1 − 1 : Then, v = u−1 fn fn−3 u′ = tfn−2 fn−3 fn−4 fn−3 u2 , where
+     t ∈ Σ+ ∩ Suf f (fn−3 ), u2 ∈ P ref (fn−3 ). Then, by Assertions (2), (3), (4) of Lemma 4.3,
+     s = fn−3 fn−4 fn−3 u2 and r = fn−3 u2 . Thus, |s| − |r| = Fn−2 .
+ (6) Consider |u| = Fn−1 : Then, v = u−1 fn fn−3 u′ = fn−3 fn−4 fn−3 fn−4 fn−3 fn−3 . Then, by
+     Assertions (2), (3), (4) of Lemma 4.3, s = fn−3 fn−4 fn−3 fn−3 and r = fn−3 fn−3 . Thus,
+     |s| − |r| = Fn−2 .
+ (7) Consider Fn−1 + 1 ≤ |u| ≤ Fn−1 + Fn−4 − 2 : Then, v = u−1 fn fn−3 u′
+     = δfn−5 fn−4 fn−4 fn−5 fn−4 fn−4 fn−5 fn−4 fn−5 γ, where fn−4 = γδ, 1 ≤ |γ| ≤ Fn−4 −2. Then, by
+     Assertions (2), (3), (4) of Lemma 4.3, s = δfn−5 fn−4 fn−4 fn−5 fn−4 fn−5 γ and r = δfn−5 fn−4 fn−5 γ.
+     Thus, |s| − |r| = Fn−2 .
+ (8) Consider Fn−1 + Fn−4 − 1 ≤ |u| ≤ Fn−1 + Fn−4 : Let |u| = Fn−1 + Fn−4 − 1. Then,
+     v = u−1 fn fn−3 u′ = x3 fn−5 fn−4 fn−4 fn−5 fn−4 fn−4 fn−5 fn−4 fn−5 fn−4 x−1
+                                                                                2 , where x2 ∈ Σ ∩
+
+     Suf f (fn−4 ). Then, by Assertions (2), (3), (4) of Lemma 4.3, s = fn−4 fn−5 fn−4 x−1
+                                                                                        2  and
+     r = fn−4 x−1
+               2 . Thus, |s|−|r| = Fn−3 . Similarly, when |u| = Fn−1 +Fn−4 , then s = fn−4 fn−5 fn−4
+
+     and r = fn−4 . Thus, |s| − |r| = Fn−3 .
+ (9) Consider Fn−1 +Fn−4 +1 ≤ |u| ≤ Fn −2 : Then, v = u−1 fn fn−3 u′ = δ1 fn−3 fn−4 fn−3 fn−3 fn−4 γ1 ,
+     where gn−3 = γ1 δ1 , 1 ≤ |γ1 | ≤ Fn−3 − 2. Then, by Assertions (2), (3), (4) of Lemma 4.3,
+     s = fn−3 fn−4 γ1 and r = fn−4 γ1 . Thus, |s| − |r| = Fn−3 .
+(10) Consider |u| = Fn − 1 : Then, v = u−1 fn fn−3 u′ = x3 fn−1 fn−1 x−1
+                                                                      3 , where x3 ∈ Σ. Then,
+
+     s = fn−1 x−1              −1
+               3 and r = fn−3 x3 . Thus, |s| − |r| = Fn−2 .
+
+(11) Consider v = a1 fn−3 fn−2 gn−1 a−1
+                                     1 , where a1 ∈ Σ ∩ Suf f (fn−2 ) : Then, by Assertions (2), (3),
+
+     (4) of Lemma 4.3, s = a1 fn−3 fn−2 a−1              −1
+                                         1 and r = fn−2 a1 . Thus, |s| − |r| = Fn−3 + 1.
+
+
+
+
+                                                30
+       (12) Consider v = q1 fn−2 gn−1 q2 , where q1 ∈ Suf f (fn−3 ), q2 ∈ P ref (fn−1 ), 1 ≤ |q1 | ≤ Fn−3 ,
+             0 ≤ |q2 | ≤ Fn−3 − 1 and |q1 | + |q2 | = Fn−3 : Then, v = q1 fn−2 gn−1 q2 = q1 fn−2 fn−3 fn−2 q2 .
+             Then, by Assertions (2), (3), (4) of Lemma 4.3, s = q1 fn−2 q2 . We have the following cases:
+                  – If 0 ≤ |q2 | ≤ Fn−3 − 2: Then, by Assertions (2), (3), (4) of Lemma 4.3, r = q1 fn−4 q2 .
+                    Thus, |s| − |r| = Fn−3 .
+                  – If |q2 | = Fn−3 − 1: Then, by Assertions (2), (3), (4) of Lemma 4.3, r = fn−3 a−1
+                                                                                                   2 , where
+
+                    a2 ∈ σ. Thus, |s| − |r| = Fn−2 + 1.
+           Similar to the inductive steps of the case 0 ≤ k ≤ Fn−3 − 1, we now prove that for k > Fn−3 ,
+        |s| − |r| ≥ Fn−3 .
+
+                                                                                                                □
+
+  From Theorem 4.16, we know that
+
+                             min{Cl(w) | w ∈ Fac(f ) & |w| = Fn } = Cl(fn ) − 2Fn−5
+
+for n ≥ 7. Then, from Lemma 3.1 and Proposition 4.17, it is clear that if v is a factor of f of length Fn + k,
+where n ≥ 7, 0 ≤ k ≤ Fn−3 − 1, then Cl(v) ≥ Cl(fn ) − 2Fn−5 + kFn−4 . Similarly, from Lemma 3.1
+and Proposition 4.17, we have, if v is a factor of f of length Fn + k, where Fn−3 ≤ k ≤ Fn−1 − 1, then
+Cl(v) ≥ Cl(fn ) − 2Fn−5 + (Fn−3 − 1)Fn−4 + (k − Fn−3 + 1)Fn−3 . Thus, we have the following:
+
+Theorem 4.18. Let v be a factor of f of length Fn + k, where 0 ≤ k ≤ Fn−1 − 1 and n ≥ 7. Then,
+            
+            Cl(fn ) − 2Fn−5 + kFn−4 ,
+            
+                                                                       if 0 ≤ k ≤ Fn−3 − 1
+    Cl(v) ≥
+            Cl(fn ) − 2Fn−5 + (Fn−3 − 1)Fn−4 + (k − Fn−3 + 1)Fn−3 , if Fn−3 ≤ k ≤ Fn−1 − 1.
+            
+
+
+4.3. Lower and Upper bound of closed-rich constant of f . In [18], it was proved that f is an infinite
+closed-rich word. We provide the following lower and upper bounds for its closed-rich constant:
+
+Theorem 4.19. The following bounds hold for the closed rich constant Cf of the Fibonacci word f :
+                                          ϕ3 + 3         5ϕ + 3
+                                                 < Cf ≤ 2 3       ,
+                                            ϕ9         ϕ (ϕ + 2)2
+              √
+where ϕ = 1+2 5 .
+
+Remark 4.20. The bounds from the above theorem are quite close: 0.09519 ≤ Cf ≤ 0.10893.
+
+Proof. We first prove the upper bound of Cf . For this, we will use numerical experiments. Then we will
+discuss the lower bounds for Cf using Remark 2.3 and Theorem 4.18.
+
+     • Upper bound for Cf :
+                                                                        −−
+           To get an upper bound of Cf , we now compute the Cl(fn−3 fn fn−3 ) for n ≥ 7. First note
+                      −−                                                       −−
+        that fn−3 fn fn−3 ∈ F ac(f ). Indeed, fn−3 is a suffix of fn+2 and fn fn−3 is a prefix of fn+1 ; so, their
+                                                        −−                                         −−
+        concatenation is a factor of fn+2 fn+1 . As fn fn−3 ∈ P ref (f ), Theorem 4.9 gives Cl(fn fn−3 ). We now
+                                                       31
+                      −−                              −−
+  compute Cl(fn−3 fn fn−3 ), extending the factor fn fn−3 to the left letter by letter and applying Lemma
+                −−                    −−                                         −−           −−
+  3.3. Let xfn fn−3 ∈ Suf f (fn−3 fn fn−3 ), where x ∈ Suf f (fn−3 ). Since xfn fn−3 = xfn−1 fn−1 , the
+         −−                               −−                                −−
+  word xfn−1 is a repeated prefix of xfn fn−3 . By Lemma 4.3(5), the word xfn−1 is the largest repeated
+                 −−               −−           −−      −−                            −−
+  prefix of xfn fn−3 . Also, as xfn−1 = xfn−2 fn−3 , xfn−2 is a repeated prefix of xfn−1 . By Lemma
+            −−                                      −−
+  4.3(5), xfn−2 is the largest repeated prefix of xfn−1 . Then,
+
+                            −−                −−         −−         −−
+                    Cl(xfn fn−3 ) − Cl(− xfn fn−3 ) = |xfn−1 | − |xfn−2 | = Fn−3 .
+
+  Since x is an arbitrary suffix of fn−3 , applying this iteratively to suffices of length 1, 2, . . . , Fn−3 ,
+  we obtain
+                                −−             −−
+                    Cl(fn−3 fn fn−3 ) = Cl(fn fn−3 ) + Fn−3 Fn−3 = 1 + Fn−3 Fn .
+
+  Therefore,
+                                     1 + Fn−3 Fn               5ϕ + 3
+                     Cf ≤ lim                           =                ≈ 0.10893.
+                           n→∞ (Fn + 2Fn−3 − 2)2            ϕ2 (ϕ3 + 2)2
+• Lower bound of Cf :
+     The main strategy of the proof is as follows. Let v ∈ F ac(f ) and p ∈ P ref (f ) such that
+  |v| = |p| = Fn + k, where 0 ≤ k < Fn−1 and n ≥ 7. From Theorem 4.18, we have
+                        
+                         1+Fn−3 Fn−2 +Fn−4 (Fn−3 +k+2)
+                Cl(v)               (Fn +k)2           , if 0 ≤ k ≤ Fn−3 − 1
+                    2
+                      ≥
+                 |v|     1+Fn−3 (3Fn−4 +k)+F n−2
+                                                  ,       if Fn−3 ≤ k ≤ Fn−1 − 1.
+                        
+                                  (Fn +k)2
+
+                                                                       −5
+                                                                      +lϕ−4 +ϕ−7
+     We first prove that 1+Fn−3 Fn−2 +Fn−4 Fn−3 +kFn−4 +2Fn−4
+                                       (Fn +k)2               > ϕ      (l+1)2    when 0 ≤ k ≤ Fn−3 − 1
+                                                                     −7     −3
+                                      1+F    (3F     +k)+F
+  and 0 ≤ l < ϕ13 . Next we show that    n−3     n−4
+                                              (Fn +k)2
+                                                           n−2
+                                                               > 3ϕ(l+1)+lϕ
+                                                                          2    when Fn−3 ≤ k ≤ Fn−1 − 1
+                                                −5    −4   −7    −7   ′ −3
+                                              ϕ +lϕ +ϕ         3ϕ +l ϕ
+        1         1
+  and ϕ3 ≤ l < ϕ . Then, we prove that inf{        (l+1)2     , (l′ +1)2 : 0 ≤ l < ϕ13 , ϕ13 ≤ l′ < ϕ1 } =
+  ϕ3 +3
+   ϕ9 . This implies that for any v ∈ F ac(f ) of length Fn + k with n ≥ 7 and 0 ≤ k < Fn−1 ,
+  Cl(v)     ϕ3 +3
+   |v|2 > ϕ9 . Then, using the initial values obtained by computer and provided in Table 1, we show
+                                                            3
+                                                                             ϕ3 +3
+  that sup C : Cl(w) ≥ C|w|2 for each w ∈ F ac(f ) > ϕϕ+3
+             
+                                                              9 , i.e., Cf >  ϕ9 (by Remark 2.3).
+                                                                                                  √
+                                ϕn+2 −(1−ϕ)n+2                                                      5
+      First we recall that Fn =       √
+                                        5
+                                                 for n ≥ −1. When 0 ≤ k ≤ Fn−3 − 1, we set l = k ϕn+2 ;
+                                        n+2        n+2
+                                      ϕ     −(1−ϕ)
+  note that 0 ≤ l < ϕ13 . Using Fn =         √
+                                               5
+                                                       and ϕ(1 − ϕ) = −1, we have :
+
+                     1 + Fn−3 Fn−2 + Fn−4 Fn−3 + kFn−4 + 2Fn−4   x + a′
+                                                               =        ,
+                                      (Fn + k)2                  y + b′
+
+  where
+
+          x = ϕ2n−1 + lϕ2n + ϕ2n−3 ,
+
+          y = ϕ2n+4 (l + 1)2 ,
+                                                            √         √
+          a′ = 5 + (1 − ϕ)2n−1 + (1 − ϕ)2n−3 − lϕ4 (−1)n + 2 5ϕn−2 − 2 5(1 − ϕ)n−2 ,
+
+          b′ = (1 − ϕ)2n+4 − 2(−1)n − 2l(−1)n .
+                                                   32
+                      √
+Now, b′ < 3 and a′ > 2 5ϕn−2 . In fact, xy gives the asymptotics of the lower bound, and the terms
+a′ and b′ are bounded. However, by the definition of a closed-rich constant we need to show the
+                 ′
+                                                                               ′
+inequality x+a    x
+           y+b′ > y ; we do it separately for positive and negative values of b .
+                                                                                                      −5
+                                       ′               ′  ϕ                    2n−1
+                                                                                    +lϕ2n +ϕ2n−3           +lϕ−4 +ϕ−7
+     Consider b′ > 0. Then x+a    x     a    x        x
+                           y+b′ > y iff b′ > y . Now, y =                         ϕ2n+4 (l+1)2      = ϕ    (l+1)2       < 1,
+      ′
+           √ n−2                    ′
+and ab′ > 2 5ϕ3  > 1. So clearly, ab′ > xy .
+     Consider b′ ≤ 0. We have a′ y − b′ x > 0, i.e., xy + a′ y > xy + b′ x, i.e., (x + a′ )y > (y + b′ )x, i.e.,
+x+a′    x                ′                 x+a′    x
+y+b′ > y (since y > −b ). This implies y+b′ > y .
+                                                                        −5     −4
+                                                                                   +ϕ−7
+  Thus, for 0 ≤ l < ϕ13 , 1+Fn−3 Fn−2 +Fn−4 Fn−3 +kFn−4 +2Fn−4
+                                        (Fn +k)2               > xy = ϕ +lϕ(l+1)2       .
+                                                                      −7      −3
+Similarly, we show that for ϕ13 ≤ l < ϕ1 , 1+Fn−3 (3Fn−4 +k)+Fn−2
+                                                   (Fn +k)2       > 3ϕ(l+1)
+                                                                         +lϕ
+                                                                            2    .
+     Consider
+                                       
+                                          −3 −2 −4     −4
+                                        ϕ (ϕ +ϕ 2 )+lϕ ,
+                                       
+                                                                      if 0 ≤ l < ϕ13
+                                                   (1+l)
+                              h(l) =
+                                        3ϕ−7 +lϕ2−3 ,
+                                       
+                                                                      if ϕ13 ≤ l ≤ ϕ1 .
+                                               (1+l)
+
+                                                                                                                        3
+By a straightforward analysis one can see that h(l) attains its minimum at l = ϕ1 , and h( ϕ1 ) = ϕϕ+3
+                                                                                                    9 .
+                                                                       3
+Then using the values from Table 1 for n < 7, we get ϕϕ+3
+                                                       9  as a lower bound:
+
+                                                                    ϕ3 + 3
+                      sup C : Cl(w) ≥ C|w|2 for each w ∈ F ac(f ) >
+                         
+                                                                           .
+                                                                      ϕ9
+                                   3
+Thus, by Remark 2.3, Cf > ϕϕ+3
+                            9 .
+
+
+
+                                                                                                                            □
+
+
+
+                        Mn                                            Mn                                       Mn
+n       PCl(n) Mn       n2                 n           PCl(n) Mn      n2                  n    PCl(n) Mn       n2
+
+1       2        2     2                   12          25        24   0.17                23   76         73   0.14
+2       3        3     0.75                13          28        26   0.15                24   81         81   0.14
+3       4        4     0.44                14          31        31   0.16                25   89         86   0.14
+4       5        5     0.31                15          36        34   0.15                26   97         91   0.13
+5       7        6     0.24                16          41        37   0.14                27   105        96   0.13
+6       9        9     0.25                17          46        40   0.14                28   113        101 0.13
+7       11       10    0.2                 18          51        48   0.15                29   121        106 0.13
+8       13       13    0.2                 19          56        56   0.16                30   129        119 0.13
+9       16       15    0.19                20          61        59   0.15                31   137        132 0.14
+10      19       17    0.17                21          66        62   0.14                32   145        145 0.14
+11      22       22    0.18                22          71        65   0.13                33   153        150 0.14
+
+
+Table 1. Values of PCl(n), Mn = min{Cl(w) : w ∈ F ac(f ) ∩ Σn } and M
+                                                                    n2 for factors of
+                                                                     n
+
+
+
+length n < F7 .
+                                                            33
+                                         5. Conclusions and open problems
+
+  Let Csup = sup{Cu : Cu is the closed-rich constant of an infinite closed-rich word u}. From Theorems
+3.5 and 4.19, we have the following bounds for Csup :
+
+Corollary 5.1. 0.09519 < Csup ≤ 0.165952.
+
+  With computational experiments we observed that f provides a better lower bound for Csup than several
+well-known infinite closed-rich words. For instance, for the Thue-Morse word (TM) we obtained CT M ≤ 0.09,
+for ternary Thue-Morse word (TTM) CT T M ≤ 0.092, for the period-doubling word (PD) CP D ≤ 0.093,
+for Dejean’s word (D) CD ≤ 0.08, for Mephisto-Waltz word (MW) CM W ≤ 0.08, for Leech’s word (LE)
+CLE ≤ 0.07, for Fibonacci-Thue-Morse word (FTM) CF T M ≤ 0.062, etc.
+  Based on numerical experiments, we propose the following conjecture regarding Mn = min{Cl(w) : w ∈
+F ac(f ) ∩ Σn }. The following conjecture gives a formula for its first difference sequence Rn = Mn − Mn−1
+(it is not hard to derive from it an explicit formula for Mn ).
+
+Conjecture 5.2.
+
+              {Rn }n≥1 = 1, 1, 1, 1, F0 , F2 , F0 , F2 , F1 , F1 , F3 , F1 , F1 , F3 , F2 , F2 , F2 , F4 , F4 , F2 , F2 ,
+
+                         F2 , F4 , F4 , · · ·
+                                           ∞
+                                           Y
+                          = 1, 1, 1, 1,         Fm Fm , Fm+2 Fm−1 , Fm Fm , Fm+2 Fm−1
+                                          m=0
+
+  Based on Conjecture 5.2, we conjecture the value of Cf :
+
+                                                         5ϕ+3
+Conjecture 5.3. For f , the closed-rich constant Cf = ϕ2 (ϕ 3 +2)2 ≈ 0.10893.
+
+
+
+Remark 5.4. From the conjectured sequence, the minimum value of closed factors occurs for the lengths
+Fn +2Fn−3 −2 (in fact, between these and the next lengths the first difference function increases). Computer
+experiments show that for each of these lengths there is only one factor giving the minimal value. Moreover,
+these factors are palindromes of a special kind: they have bispecial factors of length Fn − 2 in the middle,
+which are continued in the unique way to the left and to the right with length Fn−3 . These factors give the
+upper bound on Cf from Theorem 4.19. However, for now we do not have a proof of the fact that these
+factors give the minimum.
+
+  The question about the closed-rich constant of the Fibonacci word can be naturally extended to closed-rich
+Sturmian words:
+
+Question 1. Given a Sturmian word s of slope α such that its continued fraction expansion has bounded
+partial quotients. In [18] is has been shown that s is closed-rich. What is the closed-rich constant of s?
+
+Question 2. Is it true that any real number in (0, Csup ) is a closed-rich constant of some infinite closed-rich
+word? If not, is the set of closed-rich constants dense in (0, Csup )?
+                                                                  34
+                                                  6. Acknowledgement
+
+   The study was supported by the Russian Science Foundation, project 23 − 11 − 00133.
+
+
+
+                                                        References
+
+ [1] G. Badkobeh, H. Bannai, K. Goto, I. Tomohiro, C. S. Iliopoulos, S. Inenaga, S. J. Puglisi, and S. Sugimoto. Closed
+    factorization. Discrete Applied Mathematics, 212:23–29, 2016.
+ [2] G. Badkobeh, G. Fici, and Z. Lipták. On the number of closed factors in a word. In LATA 2015, LNCS,volume 8977,
+    pages 381–390. Springer, 2015.
+ [3] H. Bannai, T. I, S. Inenaga, Y. Nakashima, M. Takeda, and K. Tsuruta. The “runs” theorem. SIAM Journal on Computing,
+    46(5):1501–1514, 2017.
+ [4] H. Bannai, S. Inenaga, T. Kociumaka, A. Lefebvre, J. Radoszewski, W. Rytter, S. Sugimoto, and T. Waleń. Efficient
+    algorithms for longest closed factor array. In SPIRE 2015, LNCS 9309, pages 95–102. Springer, 2015.
+ [5] S. Brlek and S. Li. On the number of squares in a finite word. Comb. Theory, 5(1), 2025.
+ [6] W.-F. Chuan and H.-L. Ho. Locating factors of the infinite fibonacci word. Theoretical computer science, 349(3):429–442,
+    2005.
+ [7] A. De Luca and G. Fici. Open and closed prefixes of Sturmian words. In WORDS 2013, LNCS 8079, pages 132–142.
+    Springer, 2013.
+ [8] F. Durand, B. Host, and C. Skau. Substitutional dynamical systems, bratteli diagrams and dimension groups. Ergodic
+    Theory and Dynamical Systems, 19(4):953–993, 1999.
+ [9] G. Fici. Factorizations of the fibonacci infinite word. Journal of Integer Sequences, 18(15.9.3), 2015.
+[10] G. Fici, F. Mignosi, and J. Shallit. Abelian-square-rich words. Theoretical Computer Science, 684:29–42, 2017.
+[11] A. Glen, J. Justin, S. Widmer, and L. Q. Zamboni. Palindromic richness. European Journal of Combinatorics, 30(2):510–
+    531, 2009.
+[12] M. Lothaire. Algebraic combinatorics on words. Cambridge University Press, 2001.
+[13] R. C. Lyndon and M. P. Schützenberger. The equation aM = bN cP in a free group. Michigan Mathematical Journal,
+    9:289–298, 1962.
+[14] A. Maity and S. Puzynina. On the closed-rich constant of infinite words. In G. Gamard and J. Leroy, editors, Combinatorics
+    on Words - 15th International Conference, WORDS 2025, Nancy, France, June 30 - July 4, 2025, Proceedings, volume
+    15729 of Lecture Notes in Computer Science, pages 217–229. Springer, 2025.
+[15] H. Mousavi. Automatic theorem proving in walnut. arXiv preprint arXiv:1603.06017, 2016.
+[16] D. Opočenská, E. Pelantová, et al. Asymptotic repetitive threshold of balanced sequences. Mathematics of Computation,
+    92(341):1403–1429, 2023.
+[17] O. Parshina and M. Postic. Open and closed complexity of infinite words. arXiv preprint arXiv:2005.06254, 2020.
+[18] O. Parshina and S. Puzynina. Finite and infinite closed-rich words. Theoretical Computer Science, 984:114315, 2024.
+[19] O. Parshina and L. Q. Zamboni. Open and closed factors in Arnoux-Rauzy words. Advances in Applied Mathematics,
+    107:22–31, 2019.
+[20] K. Saari. Periods of factors of the fibonacci word. In Proceedings of the Sixth International Conference on Words
+    (WORDS’07), pages 273–279. Citeseer, 2007.
+[21] L. Schaeffer and J. Shallit. Closed, palindromic, rich, privileged, trapezoidal, and balanced words in automatic sequences.
+    Electron. J. Combin., pages P1–25, 2016.
+[22] L. Vuillon. A Characterization of Sturmian words by Return Words. European Journal of Combinatorics, 22(2):263–275,
+    2001.
+                                                               35
+[23] É. Zeckendorf. Representations des nombres naturels par une somme de nombres de Fibonacci on de nombres de lucas.
+    Bulletin de La Society Royale des Sciences de Liege, pages 179–182, 1972.
+
+
+   1,2 Department of Mathematics, Indian Institute of Technology Guwahati, Guwahati, India
+
+   Email address: anuran.maity@gmail.com
+
+   2 Saint Petersburg State University, 7/9 Universitetskaya nab., 199034 St. Petersburg, Russia
+
+   Email address: s.puzynina@gmail.com
+
+
+
+
+                                                            36
+

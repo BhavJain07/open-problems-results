@@ -1,0 +1,96 @@
+### r=3 n=4
+read=1 connected=1 hits=0
+A(sumR) best=3.000000000000 count=1
+  C~  q52conc=ok rgd=1 q52dist=ok
+earliest W: 12 24 84 count=1
+  C~ sumR=3.000000000000
+### r=3 n=6
+read=2 connected=2 hits=0
+A(sumR) best=9.000000000000 count=1
+  EFz_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 18 0 162 0 1458 count=1
+  EFz_ sumR=9.000000000000
+### r=3 n=8
+read=5 connected=5 hits=0
+A(sumR) best=19.142857142857 count=1
+  GCrb`o  q52conc=ok rgd=1 q52dist=ok
+earliest W: 24 0 152 80 1128 1232 8872 count=1
+  GCrb`o sumR=19.142857142857
+### r=3 n=10
+read=19 connected=19 hits=0
+A(sumR) best=33.000000000000 count=1
+  ICOf@pSb?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 30 0 150 120 990 1680 7590 17640 63150 count=1
+  ICOf@pSb? sumR=33.000000000000
+### r=3 n=12
+read=85 connected=85 hits=0
+A(sumR) best=51.871428571429 count=1
+  K?ABEagE`gH_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 36 0 180 80 1188 1232 9028 13968 73476 142032 619908 count=1
+  K?ABEagE`gH_ sumR=51.871428571429
+### r=3 n=14
+read=509 connected=509 hits=0
+A(sumR) best=74.333333333333 count=1
+  M???FAW`agD_K_Q_?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 42 0 210 0 1554 0 13314 0 118482 0 1063650 0 9567474 count=1
+  M???FAW`agD_K_Q_? sumR=74.333333333333
+### r=4 n=5
+read=1 connected=1 hits=0
+A(sumR) best=4.000000000000 count=1
+  D~{  q52conc=ok rgd=1 q52dist=ok
+earliest W: 20 60 260 1020 count=1
+  D~{ sumR=4.000000000000
+### r=4 n=6
+read=1 connected=1 hits=0
+A(sumR) best=6.500000000000 count=1
+  E]~o  q52conc=ok rgd=1 q52dist=ok
+earliest W: 24 48 288 960 4224 count=1
+  E]~o sumR=6.500000000000
+### r=4 n=7
+read=2 connected=2 hits=0
+A(sumR) best=9.633333333333 count=1
+  FFzvO  q52conc=ok rgd=1 q52dist=ok
+earliest W: 28 36 340 780 4828 14196 count=1
+  FFzvO sumR=9.633333333333
+### r=4 n=8
+read=6 connected=6 hits=0
+A(sumR) best=13.000000000000 count=1
+  G?~vf_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 32 0 512 0 8192 0 131072 count=1
+  G?~vf_ sumR=13.000000000000
+### r=4 n=9
+read=16 connected=16 hits=0
+A(sumR) best=17.607692307692 count=1
+  H?zVf_{  q52conc=ok rgd=1 q52dist=ok
+earliest W: 36 12 436 420 6204 8988 91684 169428 count=1
+  H?zVf_{ sumR=17.607692307692
+### r=4 n=10
+read=59 connected=59 hits=0
+A(sumR) best=22.500000000000 count=1
+  I?rFf_{N?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 40 0 480 320 6400 8960 89600 184320 1300480 count=1
+  I?rFf_{N? sumR=22.500000000000
+### r=4 n=11
+read=265 connected=265 hits=0
+A(sumR) best=28.256880733945 count=1
+  J?bFF`wN?{?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 44 0 484 330 6380 9086 89188 185922 1294854 3399418 count=1
+  J?bFF`wN?{? sumR=28.256880733945
+### r=4 n=12
+read=1544 connected=1544 hits=0
+A(sumR) best=34.428571428571 count=1
+  K?`FE`wl?{Dg  q52conc=ok rgd=1 q52dist=ok
+earliest W: 48 0 456 480 5688 11760 79176 221760 1168728 3835920 17848296 count=1
+  K?`FE`wl?{Dg sumR=34.428571428571
+### r=4 n=13
+read=10778 connected=10778 hits=0
+A(sumR) best=41.600000000000 count=1
+  L?`DE`gl@YJODg  q52conc=ok rgd=1 q52dist=ok
+earliest W: 52 0 468 520 5512 12740 75348 236340 1117272 4012580 17259528 65830960 count=1
+  L?`DE`gl@YJODg sumR=41.600000000000
+### r=4 n=14
+read=88168 connected=88168 hits=0
+A(sumR) best=49.425000000000 count=1
+  M?`@?boNAsSgooBo?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 56 0 488 480 5720 12096 77768 228384 1144376 3924096 17548712 64902240 274790936 count=1
+  M?`@?boNAsSgooBo? sumR=49.425000000000

@@ -1,0 +1,1510 @@
+### v=4 b=3
+read=2 connected=2 hits=0
+A(sumR) best=9.000000000000 count=1
+  4 3  0 3 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1.000000000000 count=2
+  4 3  0 3 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+  4 3  0 2 1 0 3 1 1 3 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=1
+  4 3  0 3 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+### v=4 b=4
+read=5 connected=5 hits=0
+A(sumR) best=5.000000000000 count=1
+  4 4  0 2 1 0 3 1 1 2 1 1 3 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=4.000000000000 count=1
+  4 4  0 2 1 0 3 1 1 2 1 1 3 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=2.000000000000 count=1
+  4 4  0 2 1 0 3 1 1 2 1 1 3 1  q52conc=ok rgd=1 q52dist=ok
+### v=4 b=5
+read=11 connected=11 hits=0
+A(sumR) best=4.000000000000 count=1
+  4 5  0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=8.000000000000 count=1
+  4 5  0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=2
+  4 4  0 2 2 0 3 1 1 2 1 1 3 1  q52conc=ok rgd=0 q52dist=-
+  4 5  0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+### v=4 b=6
+read=22 connected=22 hits=0
+A(sumR) best=3.000000000000 count=1
+  4 6  0 1 1 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=16.000000000000 count=1
+  4 6  0 1 1 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=4.000000000000 count=1
+  4 6  0 1 1 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=1 q52dist=ok
+### v=4 b=7
+read=37 connected=37 hits=0
+A(sumR) best=2.666666666667 count=1
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=24.000000000000 count=1
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=1
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+### v=4 b=8
+read=61 connected=61 hits=0
+A(sumR) best=2.333333333333 count=1
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 2  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=36.000000000000 count=1
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 2  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=4.000000000000 count=4
+  4 4  0 2 2 0 3 2 1 2 2 1 3 2  q52conc=ok rgd=0 q52dist=-
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 2  q52conc=ok rgd=1 q52dist=ok
+  4 6  0 1 2 0 2 2 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+  4 6  0 1 3 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=0 q52dist=-
+### v=5 b=4
+read=3 connected=3 hits=0
+A(sumR) best=16.000000000000 count=1
+  5 4  0 4 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1.000000000000 count=3
+  5 4  0 4 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+  5 4  0 3 1 0 4 1 1 4 1 2 4 1  q52conc=ok rgd=0 q52dist=-
+  5 4  0 2 1 0 4 1 1 3 1 1 4 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=1
+  5 4  0 4 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+### v=5 b=5
+read=11 connected=11 hits=0
+A(sumR) best=10.000000000000 count=1
+  5 5  0 2 1 0 3 1 1 3 1 1 4 1 2 4 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=5.000000000000 count=1
+  5 5  0 2 1 0 3 1 1 3 1 1 4 1 2 4 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=1.381966011250 count=1
+  5 5  0 2 1 0 3 1 1 3 1 1 4 1 2 4 1  q52conc=ok rgd=1 q52dist=ok
+### v=5 b=6
+read=34 connected=34 hits=0
+A(sumR) best=7.666666666667 count=1
+  5 6  0 3 1 0 4 1 1 3 1 1 4 1 2 3 1 2 4 1  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=12.000000000000 count=1
+  5 6  0 3 1 0 4 1 1 3 1 1 4 1 2 3 1 2 4 1  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=1
+  5 6  0 3 1 0 4 1 1 3 1 1 4 1 2 3 1 2 4 1  q52conc=TIE rgd=0 q52dist=-
+### v=5 b=7
+read=85 connected=85 hits=0
+A(sumR) best=6.416666666667 count=1
+  5 7  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 4 1  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=24.000000000000 count=1
+  5 7  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 4 1  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=3
+  5 6  0 3 2 0 4 1 1 3 1 1 4 1 2 3 1 2 4 1  q52conc=FAIL rgd=0 q52dist=-
+  5 7  0 3 1 0 4 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+  5 7  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 4 1  q52conc=TIE rgd=0 q52dist=-
+### v=5 b=8
+read=193 connected=193 hits=0
+A(sumR) best=5.333333333333 count=1
+  5 8  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=45.000000000000 count=1
+  5 8  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=1
+  5 8  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+### v=5 b=9
+read=396 connected=396 hits=0
+A(sumR) best=4.666666666667 count=1
+  5 9  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=75.000000000000 count=1
+  5 9  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=4
+  5 6  0 3 2 0 4 1 1 3 2 1 4 1 2 3 2 2 4 1  q52conc=FAIL rgd=0 q52dist=-
+  5 8  0 2 1 0 3 1 0 4 2 1 2 1 1 3 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+  5 8  0 2 2 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+  5 9  0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+### v=5 b=10
+read=771 connected=771 hits=0
+A(sumR) best=4.000000000000 count=1
+  5 10  0 1 1 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=125.000000000000 count=1
+  5 10  0 1 1 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=5.000000000000 count=1
+  5 10  0 1 1 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=1 q52dist=ok
+### v=5 b=11
+read=1411 connected=1411 hits=0
+A(sumR) best=3.714285714286 count=1
+  5 10  0 1 2 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=175.000000000000 count=1
+  5 10  0 1 2 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=1
+  5 10  0 1 2 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+### v=5 b=12
+read=2490 connected=2490 hits=0
+A(sumR) best=3.428571428571 count=1
+  5 10  0 1 2 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 2 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=245.000000000000 count=1
+  5 10  0 1 2 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 2 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=4
+  5 8  0 2 2 0 3 2 0 4 1 1 2 2 1 3 2 1 4 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+  5 10  0 1 2 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 2 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+  5 10  0 1 2 0 2 2 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+  5 10  0 1 3 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=0 q52dist=-
+### v=6 b=5
+read=6 connected=6 hits=0
+A(sumR) best=25.000000000000 count=1
+  6 5  0 5 1 1 5 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1.000000000000 count=6
+  6 5  0 5 1 1 5 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 5  0 4 1 0 5 1 1 5 1 2 5 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 5  0 4 1 0 5 1 1 4 1 2 5 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 5  0 4 1 1 4 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 5  0 3 1 0 5 1 1 4 1 1 5 1 2 5 1  q52conc=ok rgd=0 q52dist=-
+  6 5  0 3 1 0 5 1 1 4 1 1 5 1 2 4 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=1
+  6 5  0 5 1 1 5 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+### v=6 b=6
+read=29 connected=29 hits=0
+A(sumR) best=17.500000000000 count=1
+  6 6  0 3 1 0 4 1 1 3 1 1 5 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=6.000000000000 count=1
+  6 6  0 3 1 0 4 1 1 3 1 1 5 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=1.000000000000 count=3
+  6 5  0 5 2 1 5 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 6  0 4 1 0 5 1 1 5 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 6  0 3 1 0 4 1 1 3 1 1 5 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+### v=6 b=7
+read=110 connected=110 hits=0
+A(sumR) best=13.500000000000 count=1
+  6 7  0 3 1 0 4 1 1 4 1 1 5 1 2 4 1 2 5 1 3 5 1  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=16.000000000000 count=1
+  6 7  0 3 1 0 4 1 1 4 1 1 5 1 2 4 1 2 5 1 3 5 1  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=1.267949192431 count=1
+  6 7  0 3 1 0 4 1 1 4 1 1 5 1 2 4 1 2 5 1 3 5 1  q52conc=TIE rgd=0 q52dist=-
+### v=6 b=8
+read=348 connected=348 hits=0
+A(sumR) best=11.250000000000 count=1
+  6 8  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=36.000000000000 count=1
+  6 8  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=1
+  6 8  0 4 1 0 5 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=FAIL rgd=0 q52dist=-
+### v=6 b=9
+read=969 connected=969 hits=0
+A(sumR) best=9.000000000000 count=1
+  6 9  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=81.000000000000 count=1
+  6 9  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=3.000000000000 count=1
+  6 9  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+### v=6 b=10
+read=2445 connected=2445 hits=0
+A(sumR) best=8.200000000000 count=1
+  6 10  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=135.000000000000 count=1
+  6 10  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=2
+  6 9  0 3 2 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=ok rgd=0 q52dist=-
+  6 10  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+### v=6 b=11
+read=5746 connected=5746 hits=0
+A(sumR) best=7.400000000000 count=1
+  6 11  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 2 4 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=225.000000000000 count=1
+  6 11  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 2 4 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=9
+  6 9  0 3 2 0 4 1 0 5 1 1 3 1 1 4 2 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=FAIL rgd=0 q52dist=-
+  6 9  0 3 2 0 4 2 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=FAIL rgd=0 q52dist=-
+  6 9  0 3 3 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=ok rgd=0 q52dist=-
+  6 10  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 5 2  q52conc=ok rgd=0 q52dist=-
+  6 10  0 3 1 0 4 2 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 10  0 3 2 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 11  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 9  0 2 1 0 3 2 0 4 1 1 3 1 1 4 2 1 5 1 2 4 1 2 5 1 3 5 1  q52conc=TIE rgd=0 q52dist=-
+  6 11  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 2 4 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+### v=6 b=12
+read=12736 connected=12736 hits=0
+A(sumR) best=6.500000000000 count=1
+  6 12  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=384.000000000000 count=1
+  6 12  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=4.000000000000 count=1
+  6 12  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=1 q52dist=ok
+### v=6 b=13
+read=26843 connected=26843 hits=0
+A(sumR) best=6.000000000000 count=1
+  6 13  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=576.000000000000 count=1
+  6 13  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=3
+  6 10  0 3 1 0 4 2 0 5 1 1 3 1 1 4 2 1 5 1 2 3 1 2 4 2 2 5 1 3 5 1  q52conc=TIE rgd=0 q52dist=-
+  6 12  0 2 2 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 13  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+### v=6 b=14
+read=54256 connected=54256 hits=0
+A(sumR) best=5.500000000000 count=1
+  6 14  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=864.000000000000 count=1
+  6 14  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=17
+  6 9  0 3 2 0 4 2 0 5 2 1 3 2 1 4 1 1 5 1 2 3 2 2 4 1 2 5 1  q52conc=FAIL rgd=0 q52dist=-
+  6 10  0 3 1 0 4 2 0 5 1 1 3 1 1 4 2 1 5 1 2 3 1 2 4 2 2 5 1 3 5 2  q52conc=TIE rgd=0 q52dist=-
+  6 10  0 3 1 0 4 3 0 5 1 1 3 1 1 4 2 1 5 1 2 3 1 2 4 2 2 5 1 3 5 1  q52conc=FAIL rgd=0 q52dist=-
+  6 10  0 3 2 0 4 2 0 5 1 1 3 1 1 4 2 1 5 1 2 3 1 2 4 2 2 5 1 3 5 1  q52conc=FAIL rgd=0 q52dist=-
+  6 11  0 3 1 0 4 1 0 5 2 1 3 1 1 4 1 1 5 2 2 3 1 2 4 1 2 5 2 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 11  0 3 2 0 4 1 0 5 1 1 3 2 1 4 1 1 5 1 2 3 2 2 4 1 2 5 1 3 5 1 4 5 1  q52conc=FAIL rgd=0 q52dist=-
+  6 11  0 2 1 0 3 2 0 4 1 0 5 1 1 2 1 1 3 2 1 4 1 2 4 1 2 5 1 3 5 2 4 5 1  q52conc=TIE rgd=0 q52dist=-
+  6 11  0 2 1 0 3 2 0 4 1 0 5 1 1 2 2 1 3 2 1 4 1 2 4 1 2 5 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 12  0 2 2 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 2 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=TIE rgd=0 q52dist=-
+  6 12  0 2 2 0 3 1 0 4 1 0 5 1 1 2 1 1 3 2 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 12  0 2 2 0 3 1 0 4 2 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 12  0 2 2 0 3 2 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=FAIL rgd=0 q52dist=-
+  6 12  0 2 3 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+  6 13  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 2  q52conc=ok rgd=0 q52dist=-
+  6 13  0 2 1 0 3 1 0 4 2 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 13  0 2 2 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 14  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+### v=6 b=15
+read=105669 connected=105669 hits=0
+A(sumR) best=5.000000000000 count=1
+  6 15  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=1296.000000000000 count=1
+  6 15  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=6.000000000000 count=1
+  6 15  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=1 q52dist=ok
+### v=6 b=16
+read=199170 connected=199170 hits=0
+A(sumR) best=4.750000000000 count=1
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1728.000000000002 count=1
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=1
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+### v=6 b=17
+read=364565 connected=364565 hits=0
+A(sumR) best=4.500000000000 count=1
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 2 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=2304.000000000002 count=1
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 2 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=4
+  6 13  0 2 2 0 3 2 0 4 1 0 5 1 1 2 2 1 3 2 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=TIE rgd=0 q52dist=-
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 2 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 15  0 1 2 0 2 2 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+  6 15  0 1 3 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=6
+read=11 connected=11 hits=0
+A(sumR) best=36.000000000000 count=1
+  7 6  0 6 1 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1.000000000000 count=11
+  7 6  0 6 1 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 5 1 0 6 1 1 6 1 2 6 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 5 1 0 6 1 1 5 1 2 6 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 5 1 1 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 5 1 0 6 1 1 5 1 2 5 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 4 1 0 6 1 1 5 1 1 6 1 2 6 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 4 1 0 5 1 1 5 1 1 6 1 2 6 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 4 1 0 6 1 1 5 1 1 6 1 2 5 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 4 1 0 6 1 1 5 1 2 5 1 3 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 3 1 0 6 1 1 4 1 1 6 1 2 5 1 2 6 1  q52conc=ok rgd=0 q52dist=-
+  7 6  0 3 1 0 5 1 1 4 1 1 6 1 2 5 1 2 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=1
+  7 6  0 6 1 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=7
+read=70 connected=70 hits=0
+A(sumR) best=28.000000000000 count=1
+  7 7  0 3 1 0 4 1 1 4 1 1 5 1 2 5 1 2 6 1 3 6 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=7.000000000000 count=1
+  7 7  0 3 1 0 4 1 1 4 1 1 5 1 2 5 1 2 6 1 3 6 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=1.000000000000 count=2
+  7 6  0 6 2 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 7  0 5 1 0 6 1 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=8
+read=339 connected=339 hits=0
+A(sumR) best=21.333333333333 count=1
+  7 8  0 3 1 0 5 1 1 4 1 1 5 1 2 5 1 2 6 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=21.000000000000 count=1
+  7 8  0 3 1 0 5 1 1 4 1 1 5 1 2 5 1 2 6 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=8
+  7 6  0 6 2 1 6 2 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 6  0 6 3 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 7  0 5 1 0 6 1 1 6 2 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 7  0 5 1 0 6 2 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 7  0 5 2 0 6 1 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 8  0 5 1 0 6 1 1 5 1 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 8  0 4 1 0 6 1 1 5 1 1 6 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 8  0 3 1 0 5 1 1 4 1 1 5 1 2 5 1 2 6 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=9
+read=1318 connected=1318 hits=0
+A(sumR) best=17.803921568627 count=1
+  7 9  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=51.000000000000 count=1
+  7 9  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 3 5 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.585786437627 count=1
+  7 9  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 2 5 1 2 6 1 3 5 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=10
+read=4457 connected=4457 hits=0
+A(sumR) best=14.974358974359 count=1
+  7 10  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=117.000000000000 count=1
+  7 10  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=1
+  7 10  0 5 1 0 6 1 1 5 1 1 6 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+### v=7 b=11
+read=13572 connected=13572 hits=0
+A(sumR) best=13.073593073593 count=1
+  7 11  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=231.000000000000 count=1
+  7 11  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=2.139194146888 count=1
+  7 11  0 3 1 0 4 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=12
+read=38201 connected=38201 hits=0
+A(sumR) best=11.500000000000 count=1
+  7 12  0 4 1 0 5 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=432.000000000000 count=1
+  7 12  0 4 1 0 5 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=1
+  7 12  0 4 1 0 5 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1  q52conc=TIE rgd=0 q52dist=-
+### v=7 b=13
+read=100622 connected=100622 hits=0
+A(sumR) best=10.566666666667 count=1
+  7 13  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=720.000000000000 count=1
+  7 13  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=3
+  7 12  0 4 2 0 5 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 13  0 4 1 0 5 1 0 6 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 13  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1  q52conc=TIE rgd=0 q52dist=-
+### v=7 b=14
+read=251078 connected=251078 hits=0
+A(sumR) best=9.633333333333 count=1
+  7 14  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 4 6 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=1200.000000000001 count=1
+  7 14  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 4 6 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=3.198062264195 count=1
+  7 14  0 2 1 0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1  q52conc=ok rgd=1 q52dist=ok
+### v=7 b=15
+read=597554 connected=597554 hits=0
+A(sumR) best=8.943478260870 count=1
+  7 15  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1840.000000000000 count=1
+  7 15  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=1
+  7 15  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=16
+read=1364722 connected=1364722 hits=0
+A(sumR) best=8.300000000000 count=1
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=2799.999999999998 count=1
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=5
+  7 12  0 4 2 0 5 1 0 6 1 1 4 2 1 5 1 1 6 1 2 4 2 2 5 1 2 6 1 3 4 2 3 5 1 3 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 1 0 4 1 0 5 1 0 6 2 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 15  0 3 2 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=17
+read=3004250 connected=3004250 hits=0
+A(sumR) best=7.716666666667 count=1
+  7 17  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=4199.999999999999 count=1
+  7 17  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=28
+  7 12  0 4 2 0 5 2 0 6 1 1 4 2 1 5 1 1 6 1 2 4 2 2 5 1 2 6 1 3 4 2 3 5 1 3 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 12  0 4 3 0 5 1 0 6 1 1 4 2 1 5 1 1 6 1 2 4 2 2 5 1 2 6 1 3 4 2 3 5 1 3 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 13  0 4 1 0 5 2 0 6 1 1 4 1 1 5 2 1 6 1 2 4 1 2 5 2 2 6 1 3 4 1 3 5 2 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 13  0 4 2 0 5 1 0 6 1 1 4 2 1 5 1 1 6 1 2 4 2 2 5 1 2 6 1 3 4 2 3 5 1 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 14  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 2 2 6 2 3 5 1 3 6 2 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 13  0 3 2 0 4 2 0 5 2 0 6 2 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 14  0 3 1 0 4 1 0 5 2 0 6 1 1 3 1 1 4 1 1 5 2 1 6 1 2 3 1 2 4 1 2 5 2 2 6 1 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 1 0 4 1 0 5 1 0 6 2 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 2 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 15  0 3 1 0 4 1 0 5 1 0 6 2 1 3 1 1 4 1 1 5 1 1 6 2 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 1 0 4 1 0 5 1 0 6 3 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 15  0 3 2 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 2 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 2 0 4 1 0 5 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 2 0 4 1 0 5 1 0 6 2 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 2 0 4 2 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 3 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 15  0 3 1 0 4 2 0 5 2 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 2 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 2 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 2 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 1 0 4 1 0 5 1 0 6 2 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 1 0 4 2 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 2 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 16  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 2 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 2 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 17  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 15  0 2 1 0 3 2 0 4 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 17  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 17  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=18
+read=6398915 connected=6398915 hits=0
+A(sumR) best=7.200000000000 count=1
+  7 18  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=6124.999999999999 count=1
+  7 18  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=1
+  7 18  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=19
+read=13226339 connected=13226339 hits=0
+A(sumR) best=6.800000000000 count=1
+  7 19  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=8574.999999999998 count=1
+  7 19  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=5
+  7 16  0 3 1 0 4 2 0 5 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 16  0 3 2 0 4 1 0 5 1 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 18  0 2 1 0 3 1 0 4 1 0 5 1 0 6 2 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 18  0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 19  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=20
+read=26600435 connected=26600435 hits=0
+A(sumR) best=6.400000000000 count=1
+  7 20  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=12005.000000000005 count=1
+  7 20  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=36
+  7 14  0 3 2 0 4 2 0 5 3 0 6 1 1 3 1 1 4 1 1 5 2 1 6 1 2 3 1 2 4 1 2 5 2 2 6 1 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 2 0 4 2 0 5 2 0 6 1 1 3 1 1 4 1 1 5 1 1 6 2 2 3 1 2 4 1 2 5 1 2 6 2 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 15  0 3 2 0 4 2 0 5 2 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 1 0 4 2 0 5 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 5 1 3 6 1 4 6 2 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 1 0 4 2 0 5 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 5 1 3 6 2 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 1 0 4 2 0 5 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 5 2 3 6 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 16  0 3 1 0 4 2 0 5 1 0 6 2 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 1 0 4 3 0 5 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 2 0 4 2 0 5 1 0 6 1 1 3 1 1 4 2 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 2 0 4 1 0 5 1 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 2 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 2 0 4 1 0 5 1 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 5 2 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 2 0 4 1 0 5 2 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 2 0 4 2 0 5 1 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 3 3 0 4 1 0 5 1 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 17  0 3 1 0 4 1 0 5 2 0 6 1 1 3 1 1 4 1 1 5 2 1 6 1 2 3 1 2 4 1 2 5 2 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 17  0 3 2 0 4 1 0 5 1 0 6 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 2 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 16  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 2 1 5 2 1 6 1 2 4 2 2 5 2 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 17  0 2 1 0 3 2 0 4 1 0 5 1 0 6 1 1 2 1 1 3 2 1 4 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 2 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 17  0 2 1 0 3 2 0 4 1 0 5 1 0 6 1 1 2 2 1 3 2 1 4 1 1 6 1 2 4 1 2 5 1 2 6 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 17  0 2 1 0 3 1 0 4 2 0 5 2 0 6 1 1 2 1 1 3 1 1 4 1 1 5 2 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 17  0 2 1 0 3 1 0 4 2 0 5 2 0 6 2 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 18  0 2 1 0 3 1 0 4 1 0 5 1 0 6 2 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 2 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 18  0 2 1 0 3 1 0 4 1 0 5 1 0 6 2 1 2 1 1 3 1 1 4 1 1 5 1 1 6 2 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 18  0 2 1 0 3 1 0 4 1 0 5 1 0 6 3 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 18  0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 2 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 18  0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 2 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 18  0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 2 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=TIE rgd=0 q52dist=-
+  7 18  0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 2 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 18  0 2 2 0 3 1 0 4 1 0 5 1 0 6 2 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 18  0 2 2 0 3 1 0 4 2 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 18  0 2 2 0 3 2 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+  7 18  0 2 3 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 19  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 2 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 19  0 2 1 0 3 1 0 4 2 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 19  0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+  7 20  0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=21
+read=52167176 connected=52167176 hits=0
+A(sumR) best=6.000000000000 count=1
+  7 21  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=16807.000000000000 count=1
+  7 21  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=7.000000000000 count=1
+  7 21  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=1 q52dist=ok
+### v=7 b=22
+read=99955523 connected=99955523 hits=0
+A(sumR) best=5.777777777778 count=1
+  7 21  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=21609.000000000011 count=1
+  7 21  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=1
+  7 21  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=0 q52dist=-
+### v=7 b=23
+src/batch52.sh: line 5: 79142 Done                    nice $T/geng -cq $v $((v-1)):$b
+     79143 Terminated: 15          | nice $T/multig -T -e$b -q
+     79144 Terminated: 15          | nice tools/lap opt 2>&1
+### v=8 b=7
+read=23 connected=23 hits=0
+A(sumR) best=49.000000000000 count=1
+  8 7  0 7 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1.000000000000 count=23
+  8 7  0 7 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 6 1 0 7 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 6 1 0 7 1 1 6 1 2 7 1 3 7 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 6 1 1 6 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 6 1 0 7 1 1 6 1 2 6 1 3 7 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 6 1 1 6 1 2 6 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 7 1 1 6 1 1 7 1 2 7 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 6 1 0 7 1 1 6 1 2 7 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 6 1 1 6 1 1 7 1 2 7 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 7 1 1 6 1 1 7 1 2 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 7 1 1 6 1 2 6 1 3 7 1 4 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 6 1 1 6 1 2 6 1 3 7 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 7 1 1 6 1 1 7 1 2 6 1 3 6 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 6 1 1 5 1 1 7 1 2 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 0 7 1 1 5 1 2 6 1 2 7 1 3 6 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 1 5 1 2 6 1 2 7 1 3 6 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 5 1 1 5 1 2 6 1 3 6 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 4 1 0 7 1 1 5 1 1 7 1 2 6 1 2 7 1 3 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 4 1 0 6 1 0 7 1 1 5 1 1 7 1 2 6 1 3 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 4 1 0 6 1 1 5 1 1 7 1 2 6 1 2 7 1 3 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 4 1 0 7 1 1 5 1 1 7 1 2 6 1 2 7 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 4 1 0 7 1 1 5 1 1 7 1 2 6 1 3 6 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 7  0 4 1 0 7 1 1 5 1 1 6 1 2 5 1 2 7 1 3 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=1
+  8 7  0 7 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+### v=8 b=8
+read=185 connected=185 hits=0
+A(sumR) best=42.000000000000 count=1
+  8 8  0 4 1 0 5 1 1 4 1 1 6 1 2 5 1 2 7 1 3 6 1 3 7 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=8.000000000000 count=1
+  8 8  0 4 1 0 5 1 1 4 1 1 6 1 2 5 1 2 7 1 3 6 1 3 7 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=1.000000000000 count=2
+  8 7  0 7 2 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 8  0 6 1 0 7 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+### v=8 b=9
+read=1067 connected=1067 hits=0
+A(sumR) best=31.333333333333 count=1
+  8 9  0 3 1 0 6 1 1 4 1 1 6 1 2 5 1 2 6 1 3 7 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=27.000000000000 count=1
+  8 9  0 3 1 0 6 1 1 4 1 1 6 1 2 5 1 2 6 1 3 7 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=8
+  8 7  0 7 2 1 7 2 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=TIE rgd=0 q52dist=-
+  8 7  0 7 3 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 8  0 6 1 0 7 1 1 7 2 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 8  0 6 1 0 7 2 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 8  0 6 2 0 7 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 9  0 6 1 0 7 1 1 6 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=TIE rgd=0 q52dist=-
+  8 9  0 5 1 0 7 1 1 6 1 1 7 1 2 7 1 3 7 1 4 7 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 9  0 3 1 0 6 1 1 4 1 1 6 1 2 5 1 2 6 1 3 7 1 4 7 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+### v=8 b=10
+read=4940 connected=4940 hits=0
+A(sumR) best=26.000000000000 count=1
+  8 10  0 4 1 0 5 1 1 4 1 1 7 1 2 5 1 2 6 1 3 6 1 3 7 1 4 6 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=72.000000000000 count=1
+  8 10  0 4 1 0 5 1 1 4 1 1 7 1 2 5 1 2 6 1 3 6 1 3 7 1 4 6 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.267949192431 count=1
+  8 10  0 4 1 0 5 1 1 4 1 1 7 1 2 5 1 2 6 1 3 6 1 3 7 1 4 6 1 5 7 1  q52conc=ok rgd=0 q52dist=-
+### v=8 b=11
+read=19753 connected=19753 hits=0
+A(sumR) best=22.571428571429 count=1
+  8 11  0 3 1 0 5 1 1 4 1 1 5 1 1 7 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=168.000000000000 count=1
+  8 11  0 3 1 0 5 1 1 4 1 1 5 1 1 7 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.438447187191 count=3
+  8 11  0 5 1 0 6 1 1 5 1 1 6 1 2 5 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1 5 7 1  q52conc=FAIL rgd=0 q52dist=-
+  8 11  0 4 1 0 5 1 0 6 1 1 5 1 1 6 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1 5 7 1  q52conc=FAIL rgd=0 q52dist=-
+  8 11  0 4 1 0 5 1 0 6 1 1 5 1 1 7 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1 5 6 1  q52conc=FAIL rgd=0 q52dist=-
+### v=8 b=12
+read=70930 connected=70930 hits=0
+A(sumR) best=19.142857142857 count=1
+  8 12  0 3 1 0 4 1 0 5 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=392.000000000000 count=1
+  8 12  0 3 1 0 4 1 0 5 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=2.000000000000 count=3
+  8 12  0 6 1 0 7 1 1 6 1 1 7 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1 5 6 1 5 7 1  q52conc=FAIL rgd=0 q52dist=-
+  8 12  0 4 1 0 5 1 0 6 1 1 4 1 1 5 1 1 7 1 2 4 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1  q52conc=ok rgd=1 q52dist=ok
+  8 12  0 3 1 0 4 1 0 5 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=1 q52dist=ok
+### v=8 b=13
+read=234096 connected=234096 hits=0
+A(sumR) best=17.433333333333 count=1
+  8 13  0 4 1 0 6 1 0 7 1 1 4 1 1 6 1 1 7 1 2 5 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1 4 5 1  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=719.999999999999 count=1
+  8 13  0 4 1 0 6 1 0 7 1 1 4 1 1 6 1 1 7 1 2 5 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1 4 5 1  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=15
+  8 11  0 6 1 0 7 1 1 6 1 1 7 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1 5 7 3  q52conc=FAIL rgd=0 q52dist=-
+  8 12  0 6 2 0 7 1 1 6 1 1 7 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1 5 6 1 5 7 1  q52conc=FAIL rgd=0 q52dist=-
+  8 13  0 6 1 0 7 1 1 6 1 1 7 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1 5 6 1 5 7 1 6 7 1  q52conc=ok rgd=0 q52dist=-
+  8 11  0 5 1 0 6 2 1 6 1 1 7 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1 5 7 2  q52conc=FAIL rgd=0 q52dist=-
+  8 13  0 5 1 0 6 1 0 7 1 1 6 1 1 7 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1 5 6 1 5 7 1  q52conc=FAIL rgd=0 q52dist=-
+  8 13  0 4 1 0 6 1 0 7 1 1 4 1 1 6 1 1 7 1 2 5 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1 4 5 1  q52conc=FAIL rgd=0 q52dist=-
+  8 12  0 4 2 0 5 1 0 6 1 1 4 1 1 5 1 1 7 1 2 4 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1  q52conc=ok rgd=0 q52dist=-
+  8 13  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 7 1 2 4 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1  q52conc=ok rgd=0 q52dist=-
+  8 13  0 4 1 0 5 1 0 6 1 1 4 1 1 5 1 1 7 1 2 4 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 12  0 3 1 0 5 1 0 7 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 2  q52conc=ok rgd=0 q52dist=-
+  8 13  0 3 1 0 5 1 0 7 1 1 4 1 1 5 1 1 7 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 6 1 4 7 1  q52conc=FAIL rgd=0 q52dist=-
+  8 12  0 3 1 0 4 2 0 5 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 12  0 3 2 0 4 1 0 5 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 13  0 3 1 0 4 1 0 5 1 0 7 1 1 4 1 1 5 1 1 6 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+  8 13  0 3 1 0 4 1 0 5 1 1 4 1 1 5 1 1 6 1 1 7 1 2 5 1 2 6 1 2 7 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+### v=8 b=14
+read=721332 connected=721332 hits=0
+A(sumR) best=15.987421383648 count=1
+  8 14  0 3 1 0 4 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 5 1 3 7 1  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=1280.000000000000 count=1
+  8 14  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.438447187191 count=1
+  8 13  0 4 1 0 6 1 0 7 1 1 4 1 1 6 1 1 7 1 2 5 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1 4 5 2  q52conc=FAIL rgd=0 q52dist=-
+### v=8 b=15
+read=2097462 connected=2097462 hits=0
+A(sumR) best=14.444444444444 count=1
+  8 15  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=2304.000000000000 count=1
+  8 15  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=1
+  8 15  0 5 1 0 6 1 0 7 1 1 5 1 1 6 1 1 7 1 2 5 1 2 6 1 2 7 1 3 5 1 3 6 1 3 7 1 4 5 1 4 6 1 4 7 1  q52conc=FAIL rgd=0 q52dist=-
+### v=8 b=16
+read=5801091 connected=5801091 hits=0
+A(sumR) best=13.000000000000 count=1
+  8 16  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 4 1 3 5 1 3 6 1 3 7 1  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=4096.000000000000 count=1
+  8 16  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 4 1 3 5 1 3 6 1 3 7 1  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=4.000000000000 count=1
+  8 16  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 4 1 3 5 1 3 6 1 3 7 1  q52conc=ok rgd=1 q52dist=ok
+### v=8 b=17
+read=15351493 connected=15351493 hits=0
+A(sumR) best=12.333333333333 count=1
+  8 17  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 4 1 3 5 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+D(tau) best=6143.999999999995 count=1
+  8 17  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 4 1 3 5 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=2
+  8 16  0 4 2 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 4 1 3 5 1 3 6 1 3 7 1  q52conc=ok rgd=0 q52dist=-
+  8 17  0 4 1 0 5 1 0 6 1 0 7 1 1 4 1 1 5 1 1 6 1 1 7 1 2 4 1 2 5 1 2 6 1 2 7 1 3 4 1 3 5 1 3 6 1 3 7 1 4 7 1  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=8
+read=47 connected=47 hits=0
+A(sumR) best=64.000000000000 count=1
+  H????B~  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1.000000000000 count=47
+  H????B~  q52conc=ok rgd=0 q52dist=-
+  H???CB}  q52conc=ok rgd=0 q52dist=-
+  H???EA}  q52conc=ok rgd=0 q52dist=-
+  H???E?~  q52conc=ok rgd=0 q52dist=-
+  H???FA]  q52conc=ok rgd=0 q52dist=-
+  H???F?^  q52conc=ok rgd=0 q52dist=-
+  H???FaM  q52conc=ok rgd=0 q52dist=-
+  H??CAB{  q52conc=ok rgd=0 q52dist=-
+  H??CEA{  q52conc=ok rgd=0 q52dist=-
+  H??CE@{  q52conc=ok rgd=0 q52dist=-
+  H??CBB[  q52conc=ok rgd=0 q52dist=-
+  H??CBA\  q52conc=ok rgd=0 q52dist=-
+  H??CFA[  q52conc=ok rgd=0 q52dist=-
+  H??CF@[  q52conc=ok rgd=0 q52dist=-
+  H??CF?]  q52conc=ok rgd=0 q52dist=-
+  H??CBbK  q52conc=ok rgd=0 q52dist=-
+  H??CBaL  q52conc=ok rgd=0 q52dist=-
+  H??EDA[  q52conc=ok rgd=0 q52dist=-
+  H??ED@[  q52conc=ok rgd=0 q52dist=-
+  H??ED?]  q52conc=ok rgd=0 q52dist=-
+  H??E@ak  q52conc=ok rgd=0 q52dist=-
+  H??E@_m  q52conc=ok rgd=0 q52dist=-
+  H??E@_N  q52conc=ok rgd=0 q52dist=-
+  H??ED`K  q52conc=ok rgd=0 q52dist=-
+  H??ED_M  q52conc=ok rgd=0 q52dist=-
+  H??E@qc  q52conc=ok rgd=0 q52dist=-
+  H?AA@Bw  q52conc=ok rgd=0 q52dist=-
+  H?AADBW  q52conc=ok rgd=0 q52dist=-
+  H?AAD@w  q52conc=ok rgd=0 q52dist=-
+  H?AA@bg  q52conc=ok rgd=0 q52dist=-
+  H?AA@bH  q52conc=ok rgd=0 q52dist=-
+  H?AAD`g  q52conc=ok rgd=0 q52dist=-
+  H?AAD`K  q52conc=ok rgd=0 q52dist=-
+  H?AA@r_  q52conc=ok rgd=0 q52dist=-
+  H?AEB?w  q52conc=ok rgd=0 q52dist=-
+  H?AE@`g  q52conc=ok rgd=0 q52dist=-
+  H?AE@aH  q52conc=ok rgd=0 q52dist=-
+  H?AE@`H  q52conc=ok rgd=0 q52dist=-
+  H?ABAag  q52conc=ok rgd=0 q52dist=-
+  H?ABAaI  q52conc=ok rgd=0 q52dist=-
+  H?AB?rO  q52conc=ok rgd=0 q52dist=-
+  H?AB?qQ  q52conc=ok rgd=0 q52dist=-
+  H?AB?qB  q52conc=ok rgd=0 q52dist=-
+  H?`@?bo  q52conc=ok rgd=0 q52dist=-
+  H?`@Cb_  q52conc=ok rgd=0 q52dist=-
+  H?`@C`o  q52conc=ok rgd=0 q52dist=-
+  H?`D@`O  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=1
+  H????B~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=9
+read=240 connected=240 hits=0
+A(sumR) best=57.500000000000 count=1
+  H???EB}  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=9.000000000000 count=1
+  H?bB@_W  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=1.000000000000 count=1
+  H???CB~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=10
+read=797 connected=797 hits=0
+A(sumR) best=44.727272727273 count=1
+  H?`@f?[  q52conc=ok rgd=0 q52dist=-
+D(tau) best=33.000000000000 count=1
+  H?`@f?[  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=2
+  H???EB~  q52conc=TIE rgd=0 q52dist=-
+  H??CAB~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=11
+read=2075 connected=2075 hits=0
+A(sumR) best=36.750000000000 count=1
+  H?BDbO[  q52conc=ok rgd=0 q52dist=-
+D(tau) best=96.000000000000 count=1
+  H?BDbO[  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=7
+  H???FB~  q52conc=TIE rgd=0 q52dist=-
+  H??CEB~  q52conc=FAIL rgd=0 q52dist=-
+  H??CBB~  q52conc=TIE rgd=0 q52dist=-
+  H??CCF~  q52conc=ok rgd=0 q52dist=-
+  H?AA@B~  q52conc=ok rgd=0 q52dist=-
+  H?BDbO[  q52conc=ok rgd=0 q52dist=-
+  H?`@F_]  q52conc=FAIL rgd=0 q52dist=-
+### simple v=9 b=12
+read=4495 connected=4495 hits=0
+A(sumR) best=31.800000000000 count=1
+  HCOf@pS  q52conc=ok rgd=0 q52dist=-
+D(tau) best=240.000000000000 count=1
+  HCOf@pS  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.381966011250 count=1
+  H?`FE_{  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=13
+read=8404 connected=8404 hits=0
+A(sumR) best=27.942857142857 count=1
+  HCQf@pS  q52conc=ok rgd=0 q52dist=-
+D(tau) best=560.000000000000 count=1
+  HCQf@pS  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.438447187191 count=1
+  H?AFCt{  q52conc=FAIL rgd=0 q52dist=-
+### simple v=9 b=14
+read=13855 connected=13855 hits=0
+A(sumR) best=24.600000000000 count=1
+  H?q`qjo  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1200.000000000000 count=1
+  H?q`qjo  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=2
+  H???F~}  q52conc=FAIL rgd=0 q52dist=-
+  H?q`qjo  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=15
+read=20303 connected=20303 hits=0
+A(sumR) best=22.591093117409 count=1
+  H?bF`xw  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=2223.000000000000 count=1
+  H?bF`xw  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=8
+  H???F~~  q52conc=ok rgd=0 q52dist=-
+  H??CF~}  q52conc=FAIL rgd=0 q52dist=-
+  H?q`qjw  q52conc=FAIL rgd=0 q52dist=-
+  H?q`v`[  q52conc=FAIL rgd=0 q52dist=-
+  H?re`ro  q52conc=FAIL rgd=0 q52dist=-
+  HCRbdQw  q52conc=FAIL rgd=0 q52dist=-
+  HCRbdO{  q52conc=ok rgd=0 q52dist=-
+  HCRV@qk  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=16
+read=26631 connected=26631 hits=0
+A(sumR) best=20.785714285714 count=1
+  H?rF`zo  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=4032.000000000000 count=1
+  H?rF`zo  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.381966011250 count=1
+  H?zTbbo  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=17
+read=31400 connected=31400 hits=0
+A(sumR) best=19.142857142857 count=1
+  H?o~fbo  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=7167.999999999999 count=1
+  H?o~fbo  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.438447187191 count=2
+  HCrbbqi  q52conc=ok rgd=0 q52dist=-
+  HCZbeqw  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=18
+read=33366 connected=33366 hits=0
+A(sumR) best=17.607692307692 count=1
+  H?zVf_{  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=12479.999999999989 count=1
+  H?zVf_{  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=3.000000000000 count=5
+  H??F~z{  q52conc=FAIL rgd=0 q52dist=-
+  H?zVf_{  q52conc=ok rgd=1 q52dist=ok
+  HCrfbo{  q52conc=ok rgd=1 q52dist=ok
+  HCpvbqk  q52conc=ok rgd=1 q52dist=ok
+  HEhbtjK  q52conc=ok rgd=1 q52dist=ok
+### simple v=9 b=19
+read=31996 connected=31996 hits=0
+A(sumR) best=16.563157894737 count=1
+  H?brvrw  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=19759.999999999982 count=1
+  H?brvrw  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=17
+  H??F~z}  q52conc=FAIL rgd=0 q52dist=-
+  H?AF~z{  q52conc=FAIL rgd=0 q52dist=-
+  H?brvrw  q52conc=FAIL rgd=0 q52dist=-
+  H?o~fb{  q52conc=FAIL rgd=0 q52dist=-
+  H?rvdrw  q52conc=ok rgd=0 q52dist=-
+  H?rvdp{  q52conc=ok rgd=0 q52dist=-
+  H?rvdpx  q52conc=ok rgd=0 q52dist=-
+  H?qzvbp  q52conc=ok rgd=0 q52dist=-
+  H?zTf`}  q52conc=FAIL rgd=0 q52dist=-
+  H?zVfa{  q52conc=ok rgd=0 q52dist=-
+  HCR`~rw  q52conc=FAIL rgd=0 q52dist=-
+  HCrbbq}  q52conc=FAIL rgd=0 q52dist=-
+  HCrfbq{  q52conc=ok rgd=0 q52dist=-
+  HCrfbp{  q52conc=ok rgd=0 q52dist=-
+  HCqnbrs  q52conc=ok rgd=0 q52dist=-
+  HCqnbpu  q52conc=ok rgd=0 q52dist=-
+  HEhbtjk  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=20
+read=27764 connected=27764 hits=0
+A(sumR) best=15.400000000000 count=1
+  H?B~vrw  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=31999.999999999960 count=1
+  H?B~vrw  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=1
+  H?B~vrw  q52conc=TIE rgd=0 q52dist=-
+### simple v=9 b=21
+read=21817 connected=21817 hits=0
+A(sumR) best=14.650000000000 count=1
+  H?~vfbw  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=47999.999999999978 count=1
+  H?~vfbw  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=2
+  H?B~vr{  q52conc=FAIL rgd=0 q52dist=-
+  H?~vfbw  q52conc=TIE rgd=0 q52dist=-
+### simple v=9 b=22
+read=15558 connected=15558 hits=0
+A(sumR) best=13.900000000000 count=1
+  H?~vfrs  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=72000.000000000000 count=1
+  H?~vfrs  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=5
+  H?B~vr}  q52conc=FAIL rgd=0 q52dist=-
+  H?B~vzy  q52conc=FAIL rgd=0 q52dist=-
+  H?b~vr{  q52conc=FAIL rgd=0 q52dist=-
+  H?~vfb{  q52conc=TIE rgd=0 q52dist=-
+  H?~vfrs  q52conc=TIE rgd=0 q52dist=-
+### simple v=9 b=23
+read=10096 connected=10096 hits=0
+A(sumR) best=13.235714285714 count=1
+  H?~vfru  q52conc=ok rgd=0 q52dist=-
+D(tau) best=105000.000000000058 count=1
+  H?~vfru  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=14
+  H?B~vr~  q52conc=FAIL rgd=0 q52dist=-
+  H?B~vz}  q52conc=FAIL rgd=0 q52dist=-
+  H?B~vz|  q52conc=FAIL rgd=0 q52dist=-
+  H?b~vr}  q52conc=FAIL rgd=0 q52dist=-
+  H?b~vzy  q52conc=FAIL rgd=0 q52dist=-
+  H?~vfb}  q52conc=TIE rgd=0 q52dist=-
+  H?~vfr{  q52conc=FAIL rgd=0 q52dist=-
+  H?~vfru  q52conc=ok rgd=0 q52dist=-
+  H?~vfrx  q52conc=TIE rgd=0 q52dist=-
+  H?~vfrN  q52conc=FAIL rgd=0 q52dist=-
+  HCR~vr{  q52conc=FAIL rgd=0 q52dist=-
+  HCzvfp}  q52conc=ok rgd=0 q52dist=-
+  HEjfrz{  q52conc=ok rgd=0 q52dist=-
+  HEnfbzm  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=24
+read=5984 connected=5984 hits=0
+A(sumR) best=12.667451640034 count=1
+  H?~vvj{  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=148625.000000000087 count=1
+  H?~vvj{  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=1
+  H?~vfb~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=25
+read=3247 connected=3247 hits=0
+A(sumR) best=12.107317073171 count=1
+  H?~vvzu  q52conc=ok rgd=0 q52dist=-
+D(tau) best=210125.000000000116 count=1
+  H?~vvzu  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=2
+  H?~vfr~  q52conc=ok rgd=0 q52dist=-
+  H?~vvzu  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=26
+read=1635 connected=1635 hits=0
+A(sumR) best=11.578947368421 count=1
+  HFzfvz{  q52conc=ok rgd=0 q52dist=-
+D(tau) best=295487.999999999884 count=1
+  HFzfvz{  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=6
+  H?~vfz~  q52conc=FAIL rgd=0 q52dist=-
+  H?~vf~}  q52conc=FAIL rgd=0 q52dist=-
+  H?~vvj~  q52conc=ok rgd=0 q52dist=-
+  H?~vvz}  q52conc=FAIL rgd=0 q52dist=-
+  HC~vfr~  q52conc=ok rgd=0 q52dist=-
+  HFzvvY^  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=27
+read=770 connected=770 hits=0
+A(sumR) best=11.000000000000 count=1
+  HFzf~z{  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=419903.999999999418 count=1
+  HFzf~z{  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=6.000000000000 count=1
+  HFzf~z{  q52conc=ok rgd=1 q52dist=ok
+### simple v=9 b=28
+read=344 connected=344 hits=0
+A(sumR) best=10.625000000000 count=1
+  HFzf~z}  q52conc=ok rgd=0 q52dist=-
+D(tau) best=559871.999999999302 count=1
+  HFzf~z}  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=1
+  HFzf~z}  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=29
+read=148 connected=148 hits=0
+A(sumR) best=10.250000000000 count=1
+  HFzv~z}  q52conc=ok rgd=0 q52dist=-
+D(tau) best=746495.999999999418 count=1
+  HFzv~z}  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=2
+  HFzf~z~  q52conc=FAIL rgd=0 q52dist=-
+  HFzv~z}  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=30
+read=63 connected=63 hits=0
+A(sumR) best=9.857142857143 count=1
+  HFz~v~}  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1000187.999999999767 count=1
+  HFz~v~}  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=4
+  HFzf~~~  q52conc=ok rgd=0 q52dist=-
+  HFzv~z~  q52conc=FAIL rgd=0 q52dist=-
+  HFz~v~}  q52conc=ok rgd=0 q52dist=-
+  H]y~~z}  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=31
+read=25 connected=25 hits=0
+A(sumR) best=9.482142857143 count=1
+  H]~v~z}  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1333583.999999999767 count=1
+  H]~v~z}  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=4
+  HFzv~~~  q52conc=ok rgd=0 q52dist=-
+  HFz~v~~  q52conc=ok rgd=0 q52dist=-
+  H]y~~z~  q52conc=FAIL rgd=0 q52dist=-
+  H]~v~z}  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=32
+read=11 connected=11 hits=0
+A(sumR) best=9.142857142857 count=1
+  H]~v~z~  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1750328.999999999767 count=1
+  H]~v~z~  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=1
+  H]~v~z~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=33
+read=5 connected=5 hits=0
+A(sumR) best=8.857142857143 count=1
+  H]~v~~~  q52conc=ok rgd=0 q52dist=-
+D(tau) best=2250422.999999999534 count=1
+  H]~v~~~  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=1
+  H]~v~~~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=34
+read=2 connected=2 hits=0
+A(sumR) best=8.571428571429 count=1
+  H]~~~~~  q52conc=ok rgd=0 q52dist=-
+D(tau) best=2893400.999999999534 count=1
+  H]~~~~~  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=1
+  H]~~~~~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=35
+read=1 connected=1 hits=0
+A(sumR) best=8.285714285714 count=1
+  H^~~~~~  q52conc=ok rgd=0 q52dist=-
+D(tau) best=3720086.999999999069 count=1
+  H^~~~~~  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=1
+  H^~~~~~  q52conc=ok rgd=0 q52dist=-
+### simple v=9 b=36
+read=1 connected=1 hits=0
+A(sumR) best=8.000000000000 count=1
+  H~~~~~~  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=4782969.000000002794 count=1
+  H~~~~~~  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=9.000000000000 count=1
+  H~~~~~~  q52conc=ok rgd=1 q52dist=ok
+### simple v=10 b=9
+read=106 connected=106 hits=0
+A(sumR) best=81.000000000000 count=1
+  I??????~w  q52conc=ok rgd=0 q52dist=-
+D(tau) best=1.000000000000 count=106
+  I??????~w  q52conc=ok rgd=0 q52dist=-
+  I????A?~o  q52conc=ok rgd=0 q52dist=-
+  I????B?no  q52conc=ok rgd=0 q52dist=-
+  I????B?Nw  q52conc=ok rgd=0 q52dist=-
+  I????B_fo  q52conc=ok rgd=0 q52dist=-
+  I????B_Fw  q52conc=ok rgd=0 q52dist=-
+  I????Bobo  q52conc=ok rgd=0 q52dist=-
+  I????BoBw  q52conc=ok rgd=0 q52dist=-
+  I???C@?~_  q52conc=ok rgd=0 q52dist=-
+  I???CB?n_  q52conc=ok rgd=0 q52dist=-
+  I???CB?^_  q52conc=ok rgd=0 q52dist=-
+  I???C@_v_  q52conc=ok rgd=0 q52dist=-
+  I???C@_fg  q52conc=ok rgd=0 q52dist=-
+  I???CB_f_  q52conc=ok rgd=0 q52dist=-
+  I???CB_V_  q52conc=ok rgd=0 q52dist=-
+  I???CB_Fo  q52conc=ok rgd=0 q52dist=-
+  I???CB_Fg  q52conc=ok rgd=0 q52dist=-
+  I???C@or_  q52conc=ok rgd=0 q52dist=-
+  I???C@obg  q52conc=ok rgd=0 q52dist=-
+  I???CBob_  q52conc=ok rgd=0 q52dist=-
+  I???CBoBo  q52conc=ok rgd=0 q52dist=-
+  I???C@wp_  q52conc=ok rgd=0 q52dist=-
+  I???EA_f_  q52conc=ok rgd=0 q52dist=-
+  I???EA_V_  q52conc=ok rgd=0 q52dist=-
+  I???EA_Fo  q52conc=ok rgd=0 q52dist=-
+  I???E?oj_  q52conc=ok rgd=0 q52dist=-
+  I???E?oJo  q52conc=ok rgd=0 q52dist=-
+  I???E?oBw  q52conc=ok rgd=0 q52dist=-
+  I???EAob_  q52conc=ok rgd=0 q52dist=-
+  I???EAoR_  q52conc=ok rgd=0 q52dist=-
+  I???EAoJ_  q52conc=ok rgd=0 q52dist=-
+  I???EAoBo  q52conc=ok rgd=0 q52dist=-
+  I???E?wh_  q52conc=ok rgd=0 q52dist=-
+  I???E?wHo  q52conc=ok rgd=0 q52dist=-
+  I???E?w`g  q52conc=ok rgd=0 q52dist=-
+  I???E?pb_  q52conc=ok rgd=0 q52dist=-
+  I???E?pBo  q52conc=ok rgd=0 q52dist=-
+  I???F?[c_  q52conc=ok rgd=0 q52dist=-
+  I??CA?_~?  q52conc=ok rgd=0 q52dist=-
+  I??CAA_v?  q52conc=ok rgd=0 q52dist=-
+  I??CAA_^?  q52conc=ok rgd=0 q52dist=-
+  I??CAB_f?  q52conc=ok rgd=0 q52dist=-
+  I??CAB_N?  q52conc=ok rgd=0 q52dist=-
+  I??CAB_F_  q52conc=ok rgd=0 q52dist=-
+  I??CA?oz?  q52conc=ok rgd=0 q52dist=-
+  I??CA?orG  q52conc=ok rgd=0 q52dist=-
+  I??CAAor?  q52conc=ok rgd=0 q52dist=-
+  I??CAAoZ?  q52conc=ok rgd=0 q52dist=-
+  I??CAAoR_  q52conc=ok rgd=0 q52dist=-
+  I??CAAoRG  q52conc=ok rgd=0 q52dist=-
+  I??CA?wx?  q52conc=ok rgd=0 q52dist=-
+  I??CA?wpG  q52conc=ok rgd=0 q52dist=-
+  I??CE@_f?  q52conc=ok rgd=0 q52dist=-
+  I??CE@_V?  q52conc=ok rgd=0 q52dist=-
+  I??CE@_N?  q52conc=ok rgd=0 q52dist=-
+  I??CE?oj?  q52conc=ok rgd=0 q52dist=-
+  I??CE?oZ?  q52conc=ok rgd=0 q52dist=-
+  I??CE?obG  q52conc=ok rgd=0 q52dist=-
+  I??CE?oRG  q52conc=ok rgd=0 q52dist=-
+  I??CE@oB_  q52conc=ok rgd=0 q52dist=-
+  I??CE?wX?  q52conc=ok rgd=0 q52dist=-
+  I??CB@Or?  q52conc=ok rgd=0 q52dist=-
+  I??CB@Oj?  q52conc=ok rgd=0 q52dist=-
+  I??CB@ObO  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=1
+  I??????~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=10
+read=657 connected=657 hits=0
+A(sumR) best=74.000000000000 count=1
+  I????B?~o  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=10.000000000000 count=1
+  I?BDA_gE?  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=1.000000000000 count=1
+  I????A?~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=11
+read=2678 connected=2678 hits=0
+A(sumR) best=61.000000000000 count=1
+  I?AB?rOJ?  q52conc=ok rgd=0 q52dist=-
+D(tau) best=40.000000000000 count=1
+  I?AB?rOJ?  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=2
+  I????B?~w  q52conc=TIE rgd=0 q52dist=-
+  I???C@?~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=12
+read=8548 connected=8548 hits=0
+A(sumR) best=49.500000000000 count=1
+  I??FCpSJ?  q52conc=ok rgd=0 q52dist=-
+D(tau) best=128.000000000000 count=1
+  I??FCpSJ?  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.000000000000 count=7
+  I????B_~w  q52conc=TIE rgd=0 q52dist=-
+  I???CB?~w  q52conc=FAIL rgd=0 q52dist=-
+  I???C@_~w  q52conc=TIE rgd=0 q52dist=-
+  I???CA@~w  q52conc=ok rgd=0 q52dist=-
+  I??CA?_~w  q52conc=ok rgd=0 q52dist=-
+  I??FCpSJ?  q52conc=ok rgd=0 q52dist=-
+  I?`@?boBo  q52conc=TIE rgd=0 q52dist=-
+### simple v=10 b=13
+read=22950 connected=22950 hits=0
+A(sumR) best=43.399390243902 count=1
+  I?`@f@W`_  q52conc=ok rgd=0 q52dist=-
+D(tau) best=328.000000000000 count=1
+  I?`@f@W`_  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.097886967410 count=1
+  I?`@f@W`_  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=14
+read=53863 connected=53863 hits=0
+A(sumR) best=38.500000000000 count=1
+  I?`acgwg_  q52conc=ok rgd=0 q52dist=-
+D(tau) best=800.000000000000 count=1
+  I?`acgwg_  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=1.381966011250 count=1
+  I?`@FBoF_  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=15
+read=112618 connected=112618 hits=0
+A(sumR) best=33.000000000000 count=1
+  ICOf@pSb?  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=2000.000000000000 count=1
+  ICOf@pSb?  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=2.000000000000 count=1
+  ICOf@pSb?  q52conc=ok rgd=1 q52dist=ok
+### simple v=10 b=16
+read=211866 connected=211866 hits=0
+A(sumR) best=30.905228758170 count=1
+  I?`FAqsN?  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=3671.999999999998 count=1
+  I?`FAqsN?  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=2
+  I????B~~o  q52conc=FAIL rgd=0 q52dist=-
+  ICOf@pSr?  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=17
+read=361342 connected=361342 hits=0
+A(sumR) best=28.314285714286 count=1
+  I?`FBqsF_  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=6999.999999999995 count=1
+  I?`FBqsF_  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.000000000000 count=19
+  I????B~~w  q52conc=ok rgd=0 q52dist=-
+  I???CB~~o  q52conc=FAIL rgd=0 q52dist=-
+  I?AFfP[N?  q52conc=FAIL rgd=0 q52dist=-
+  I?`FF_{F_  q52conc=FAIL rgd=0 q52dist=-
+  I?`FBqsF_  q52conc=FAIL rgd=0 q52dist=-
+  I?`FBo{d_  q52conc=FAIL rgd=0 q52dist=-
+  I?`cn@w]?  q52conc=FAIL rgd=0 q52dist=-
+  I?qa`ped_  q52conc=TIE rgd=0 q52dist=-
+  ICOf@pSz?  q52conc=FAIL rgd=0 q52dist=-
+  ICOf@pSr_  q52conc=ok rgd=0 q52dist=-
+  ICOf@pSf_  q52conc=FAIL rgd=0 q52dist=-
+  ICOf@rSr?  q52conc=FAIL rgd=0 q52dist=-
+  ICOf@rSbO  q52conc=FAIL rgd=0 q52dist=-
+  ICOf@pUbO  q52conc=ok rgd=0 q52dist=-
+  ICOf@o]pO  q52conc=FAIL rgd=0 q52dist=-
+  ICOf?wypO  q52conc=TIE rgd=0 q52dist=-
+  ICOf?w]wO  q52conc=FAIL rgd=0 q52dist=-
+  ICQf@pSr?  q52conc=FAIL rgd=0 q52dist=-
+  ICQf@pSj?  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=18
+read=561106 connected=561106 hits=0
+A(sumR) best=26.381118881119 count=1
+  I?qbF_]{?  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=12583.999999999989 count=1
+  I?qbF_]{?  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.324869129433 count=1
+  I?bBV_{d_  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=19
+read=795630 connected=795630 hits=0
+A(sumR) best=24.433802816901 count=1
+  I?bF`xw{?  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=22719.999999999971 count=1
+  I?bF`xw{?  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=2.381966011250 count=1
+  I?BFfRWn?  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=20
+read=1032754 connected=1032754 hits=0
+A(sumR) best=22.500000000000 count=1
+  I?rFf_{N?  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=40959.999999999964 count=1
+  I?rFf_{N?  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=3.000000000000 count=1
+  I?BvUqw]?  q52conc=ok rgd=1 q52dist=ok
+### simple v=10 b=21
+read=1229228 connected=1229228 hits=0
+A(sumR) best=21.421052631579 count=1
+  I?BvUqw}?  q52conc=ok rgd=0 q52dist=-
+D(tau) best=64124.999999999985 count=1
+  I?BvUqw}?  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=10
+  I???F~}~_  q52conc=FAIL rgd=0 q52dist=-
+  I?BvUqw}?  q52conc=ok rgd=0 q52dist=-
+  I?BvUqw^?  q52conc=ok rgd=0 q52dist=-
+  I?bF`zw^?  q52conc=FAIL rgd=0 q52dist=-
+  I?bebrwN_  q52conc=FAIL rgd=0 q52dist=-
+  I?ba~`w}?  q52conc=ok rgd=0 q52dist=-
+  I?q`v`{t_  q52conc=FAIL rgd=0 q52dist=-
+  ICRbdRwFo  q52conc=FAIL rgd=0 q52dist=-
+  ICRb`yi}?  q52conc=ok rgd=0 q52dist=-
+  ICR`pza}?  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=22
+read=1343120 connected=1343120 hits=0
+A(sumR) best=20.277777777778 count=1
+  I?BvUrw}?  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=101249.999999999913 count=1
+  I?BvUrw}?  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=3.000000000000 count=84
+  I???F~}~o  q52conc=FAIL rgd=0 q52dist=-
+  I??CF~}~_  q52conc=FAIL rgd=0 q52dist=-
+  I?BDzzw}?  q52conc=FAIL rgd=0 q52dist=-
+  I?BvUqw~?  q52conc=FAIL rgd=0 q52dist=-
+  I?BvUqw^_  q52conc=FAIL rgd=0 q52dist=-
+  I?BvUrw}?  q52conc=FAIL rgd=0 q52dist=-
+  I?BvUq{]_  q52conc=FAIL rgd=0 q52dist=-
+  I?`F`z{~?  q52conc=FAIL rgd=0 q52dist=-
+  I?bF`zw~?  q52conc=FAIL rgd=0 q52dist=-
+  I?bF`zw^_  q52conc=FAIL rgd=0 q52dist=-
+  I?bF`zw^O  q52conc=FAIL rgd=0 q52dist=-
+  I?bF`zw^G  q52conc=FAIL rgd=0 q52dist=-
+  I?bFfp{N_  q52conc=FAIL rgd=0 q52dist=-
+  I?bebrwn_  q52conc=FAIL rgd=0 q52dist=-
+  I?bebrw^_  q52conc=FAIL rgd=0 q52dist=-
+  I?bebrwNo  q52conc=FAIL rgd=0 q52dist=-
+  I?bebrwNg  q52conc=FAIL rgd=0 q52dist=-
+  I?bebo}~?  q52conc=FAIL rgd=0 q52dist=-
+  I?bebo}}O  q52conc=FAIL rgd=0 q52dist=-
+  I?bfbrw^?  q52conc=FAIL rgd=0 q52dist=-
+  I?bfbrwFo  q52conc=FAIL rgd=0 q52dist=-
+  I?bfbr[}?  q52conc=FAIL rgd=0 q52dist=-
+  I?bbrrwdo  q52conc=FAIL rgd=0 q52dist=-
+  I?ba~`w~?  q52conc=FAIL rgd=0 q52dist=-
+  I?ba~`w}O  q52conc=FAIL rgd=0 q52dist=-
+  I?ba~`wmo  q52conc=FAIL rgd=0 q52dist=-
+  I?ba~bwN_  q52conc=FAIL rgd=0 q52dist=-
+  I?ba~bwNO  q52conc=FAIL rgd=0 q52dist=-
+  I?bvbpw}?  q52conc=FAIL rgd=0 q52dist=-
+  I?bmv`w}?  q52conc=FAIL rgd=0 q52dist=-
+  I?bmv`wn?  q52conc=ok rgd=0 q52dist=-
+  I?bmv`wmO  q52conc=FAIL rgd=0 q52dist=-
+  I?rF`zw|?  q52conc=FAIL rgd=0 q52dist=-
+  I?q`qjo~o  q52conc=FAIL rgd=0 q52dist=-
+  I?q`v`{|_  q52conc=FAIL rgd=0 q52dist=-
+  I?q`v`{v_  q52conc=FAIL rgd=0 q52dist=-
+  I?q`v`{to  q52conc=FAIL rgd=0 q52dist=-
+  I?q`v`{tg  q52conc=FAIL rgd=0 q52dist=-
+  I?qff`{Fo  q52conc=FAIL rgd=0 q52dist=-
+  I?qdv`{|?  q52conc=FAIL rgd=0 q52dist=-
+  I?qdv`{t_  q52conc=FAIL rgd=0 q52dist=-
+  I?qdv`{To  q52conc=FAIL rgd=0 q52dist=-
+  I?qduh{{_  q52conc=FAIL rgd=0 q52dist=-
+  I?qc~`{{_  q52conc=FAIL rgd=0 q52dist=-
+  I?rff_{}?  q52conc=FAIL rgd=0 q52dist=-
+  I?rff_{n?  q52conc=FAIL rgd=0 q52dist=-
+  I?rff_{mG  q52conc=FAIL rgd=0 q52dist=-
+  I?rdrron?  q52conc=FAIL rgd=0 q52dist=-
+  I?rdrrot_  q52conc=FAIL rgd=0 q52dist=-
+  I?rdrro\_  q52conc=FAIL rgd=0 q52dist=-
+  I?rdrroV_  q52conc=FAIL rgd=0 q52dist=-
+  I?rdrroNG  q52conc=FAIL rgd=0 q52dist=-
+  I?relpwN_  q52conc=FAIL rgd=0 q52dist=-
+  I?qrf`{m_  q52conc=FAIL rgd=0 q52dist=-
+  I?qlrjo}?  q52conc=FAIL rgd=0 q52dist=-
+  I?o~FbU}?  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJo}?  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJov?  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJo{_  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJo]_  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJot_  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJoUo  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJo{G  q52conc=FAIL rgd=0 q52dist=-
+  I?o|vJo]G  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=23
+read=1348674 connected=1348674 hits=0
+A(sumR) best=19.156862745098 count=1
+  I?BvVrw}?  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=159374.999999999767 count=1
+  I?BvVrw}?  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=3.381966011250 count=2
+  I?BvUrwNo  q52conc=FAIL rgd=0 q52dist=-
+  I?zVf_{{G  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=24
+read=1245369 connected=1245369 hits=0
+A(sumR) best=18.062500000000 count=1
+  I?Bvvrw}?  q52conc=TIE rgd=0 q52dist=-
+D(tau) best=249999.999999999709 count=1
+  I?Bvvrw}?  q52conc=TIE rgd=0 q52dist=-
+E(lambda2) best=4.000000000000 count=1
+  I??F~z{~?  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=25
+read=1057896 connected=1057896 hits=0
+A(sumR) best=17.000000000000 count=1
+  I?B~vrw}?  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=390624.999999999010 count=1
+  I?B~vrw}?  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=5.000000000000 count=1
+  I?B~vrw}?  q52conc=ok rgd=1 q52dist=ok
+### simple v=10 b=26
+read=827086 connected=827086 hits=0
+A(sumR) best=16.428571428571 count=1
+  I?B~vrw~?  q52conc=ok rgd=0 q52dist=-
+D(tau) best=546874.999999998836 count=1
+  I?B~vrw~?  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=1
+  I?B~vrw~?  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=27
+read=595418 connected=595418 hits=0
+A(sumR) best=15.857142857143 count=2
+  I?B~vr{}_  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vrw~?  q52conc=ok rgd=0 q52dist=-
+D(tau) best=765624.999999998370 count=2
+  I?B~vr{}_  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vrw~?  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=3
+  I?B~vrw~_  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr{}_  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vrw~?  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=28
+read=394820 connected=394820 hits=0
+A(sumR) best=15.285714285714 count=1
+  I?~vfrsbw  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=1071874.999999999534 count=1
+  I?~vfrsbw  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=6
+  I?B~vrw~o  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr{~_  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr{}o  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr{~G  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vrw~_  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfrsbw  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=29
+read=241428 connected=241428 hits=0
+A(sumR) best=14.714285714286 count=1
+  ICR~vr{}_  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=1500624.999999996740 count=1
+  ICR~vr{}_  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=5.000000000000 count=13
+  I?B~vrw~w  q52conc=ok rgd=0 q52dist=-
+  I?B~vr{~o  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr{~g  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr}~_  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vzy~_  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vzy~O  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vrw~o  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vr{~_  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vr{}o  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vr{~G  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfb{rw  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfrsrw  q52conc=FAIL rgd=0 q52dist=-
+  ICR~vr{}_  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=30
+read=136370 connected=136370 hits=0
+A(sumR) best=14.107142857143 count=1
+  I?~vfzy|_  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=2116799.999999995809 count=1
+  I?~vfzy|_  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=5.000000000000 count=26
+  I?B~vr{~w  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr}~o  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr}~g  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vr}~W  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vzy~o  q52conc=FAIL rgd=0 q52dist=-
+  I?B~vz}}o  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vrw~w  q52conc=ok rgd=0 q52dist=-
+  I?b~vr{~o  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vr{~g  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vr}~_  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vzy~_  q52conc=FAIL rgd=0 q52dist=-
+  I?b~vzy~O  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfb{zw  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfrszw  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfr{rw  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfrurw  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfrxrw  q52conc=FAIL rgd=0 q52dist=-
+  I?~vfzy|_  q52conc=ok rgd=1 q52dist=ok
+  ICR~vr{~_  q52conc=FAIL rgd=0 q52dist=-
+  ICR~vr{}o  q52conc=FAIL rgd=0 q52dist=-
+  ICR~vr{~G  q52conc=FAIL rgd=0 q52dist=-
+  ICzvfzy^_  q52conc=ok rgd=1 q52dist=ok
+  ICzvvr{\o  q52conc=ok rgd=1 q52dist=ok
+  IEnff^{^_  q52conc=ok rgd=1 q52dist=ok
+  IEnfnZ{]o  q52conc=ok rgd=1 q52dist=ok
+  IUZurzmmo  q52conc=ok rgd=1 q52dist=ok
+### simple v=10 b=31
+read=71293 connected=71293 hits=0
+A(sumR) best=13.626811594203 count=1
+  I?~vfr}|o  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=2861567.999999995343 count=1
+  I?~vfr}|o  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=5.267949192431 count=1
+  I?~vfr}|o  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=32
+read=34652 connected=34652 hits=0
+A(sumR) best=13.170329670330 count=1
+  I?~vfz}~_  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=3852575.999999994878 count=1
+  I?~vfz}~_  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=1
+  I?~vfb~~o  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=33
+read=15767 connected=15767 hits=0
+A(sumR) best=12.714285714286 count=1
+  I?~vf~}~_  q52conc=ok rgd=0 q52dist=-
+D(tau) best=5186159.999999996275 count=1
+  I?~vf~}~_  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=4
+  I?~vfb~~w  q52conc=ok rgd=0 q52dist=-
+  I?~vfr~~o  q52conc=FAIL rgd=0 q52dist=-
+  I?~vf~}~_  q52conc=ok rgd=0 q52dist=-
+  I?~vvz}|o  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=34
+read=6757 connected=6757 hits=0
+A(sumR) best=12.297619047619 count=1
+  IFzf~z{~_  q52conc=ok rgd=0 q52dist=-
+D(tau) best=6914879.999999990687 count=1
+  IFzf~z{~_  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=6.000000000000 count=9
+  I?~vfr~~w  q52conc=ok rgd=0 q52dist=-
+  I?~vf~}~o  q52conc=FAIL rgd=0 q52dist=-
+  I?~vf~}~W  q52conc=FAIL rgd=0 q52dist=-
+  I?~vvj~~o  q52conc=FAIL rgd=0 q52dist=-
+  I?~vvzu~w  q52conc=ok rgd=0 q52dist=-
+  I?~vvz}~o  q52conc=FAIL rgd=0 q52dist=-
+  IC~vfr~~o  q52conc=FAIL rgd=0 q52dist=-
+  IFzf~z{~_  q52conc=ok rgd=0 q52dist=-
+  IFzvvzmfw  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=35
+read=2768 connected=2768 hits=0
+A(sumR) best=11.880952380952 count=1
+  IFzf~z}~O  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=9219839.999999988824 count=1
+  IFzf~z}~O  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=6.381966011250 count=1
+  IUZ~vz}}o  q52conc=ok rgd=1 q52dist=ok
+### simple v=10 b=36
+read=1102 connected=1102 hits=0
+A(sumR) best=11.544930875576 count=1
+  IFzf~z}~o  q52conc=ok rgd=0 q52dist=-
+D(tau) best=11908959.999999985099 count=1
+  IFzf~z}~o  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=1
+  IFzf~z{~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=37
+read=428 connected=428 hits=0
+A(sumR) best=11.214285714286 count=1
+  IFzf~z~~o  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=15366399.999999981374 count=1
+  IFzf~z~~o  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=2
+  IFzf~z}~w  q52conc=ok rgd=0 q52dist=-
+  IFzf~z~~o  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=38
+read=165 connected=165 hits=0
+A(sumR) best=10.896825396825 count=1
+  IFz~v~}~o  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=19756799.999999988824 count=1
+  IFz~v~}~o  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=3
+  IFzf~z~~w  q52conc=FAIL rgd=0 q52dist=-
+  IFzv~z}~w  q52conc=ok rgd=0 q52dist=-
+  IFz~v~}~o  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=39
+read=66 connected=66 hits=0
+A(sumR) best=10.579365079365 count=1
+  I]~v~z}}w  q52conc=FAIL rgd=0 q52dist=-
+D(tau) best=25401599.999999988824 count=1
+  I]~v~z}}w  q52conc=FAIL rgd=0 q52dist=-
+E(lambda2) best=7.000000000000 count=5
+  IFzf~~~~w  q52conc=ok rgd=0 q52dist=-
+  IFzv~z~~w  q52conc=FAIL rgd=0 q52dist=-
+  IFz~v~}~w  q52conc=ok rgd=0 q52dist=-
+  I]y~~z}~w  q52conc=ok rgd=0 q52dist=-
+  I]~v~z}}w  q52conc=FAIL rgd=0 q52dist=-
+### simple v=10 b=40
+read=26 connected=26 hits=0
+A(sumR) best=10.250000000000 count=1
+  I]~v~z~~o  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=32767999.999999977648 count=1
+  I]~v~z~~o  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=8.000000000000 count=1
+  I]~v~z~~o  q52conc=ok rgd=1 q52dist=ok
+### simple v=10 b=41
+read=11 connected=11 hits=0
+A(sumR) best=10.000000000000 count=1
+  I]~v~z~~w  q52conc=ok rgd=0 q52dist=-
+D(tau) best=40959999.999999992549 count=1
+  I]~v~z~~w  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=8.000000000000 count=1
+  I]~v~z~~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=42
+read=5 connected=5 hits=0
+A(sumR) best=9.750000000000 count=1
+  I]~v~~~~w  q52conc=ok rgd=0 q52dist=-
+D(tau) best=51200000.000000014901 count=1
+  I]~v~~~~w  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=8.000000000000 count=1
+  I]~v~~~~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=43
+read=2 connected=2 hits=0
+A(sumR) best=9.500000000000 count=1
+  I]~~~~~~w  q52conc=ok rgd=0 q52dist=-
+D(tau) best=63999999.999999940395 count=1
+  I]~~~~~~w  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=8.000000000000 count=1
+  I]~~~~~~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=44
+read=1 connected=1 hits=0
+A(sumR) best=9.250000000000 count=1
+  I^~~~~~~w  q52conc=ok rgd=0 q52dist=-
+D(tau) best=79999999.999999955297 count=1
+  I^~~~~~~w  q52conc=ok rgd=0 q52dist=-
+E(lambda2) best=8.000000000000 count=1
+  I^~~~~~~w  q52conc=ok rgd=0 q52dist=-
+### simple v=10 b=45
+read=1 connected=1 hits=0
+A(sumR) best=9.000000000000 count=1
+  I~~~~~~~w  q52conc=ok rgd=1 q52dist=ok
+D(tau) best=99999999.999999925494 count=1
+  I~~~~~~~w  q52conc=ok rgd=1 q52dist=ok
+E(lambda2) best=10.000000000000 count=1
+  I~~~~~~~w  q52conc=ok rgd=1 q52dist=ok

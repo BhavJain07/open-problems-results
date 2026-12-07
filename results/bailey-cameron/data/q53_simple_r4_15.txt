@@ -1,0 +1,6 @@
+### simple r=4 n=15
+read=805491 connected=805491 hits=0
+A(sumR) best=57.770365504061 count=1
+  N?ABA_gk@YO[e_TGHa?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 60 0 492 500 5676 12320 77196 230292 1139340 3938880 17509356 65011700 274499628 1056160160 count=1
+  N?ABA_gk@YO[e_TGHa? sumR=57.770365504061

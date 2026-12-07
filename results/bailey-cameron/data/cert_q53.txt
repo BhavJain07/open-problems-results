@@ -1,0 +1,9 @@
+G (earliest) M??E@c}NeYXg}?|??
+   sum R_ij = 60308/1615 = 37.34241486068112  tr L^+ = 30154/11305  spanning trees = 116280000
+   W2..W14 = [70, 0, 1190, 960, 24790, 40320, 550598, 1276992, 12649270, 36495360, 297123110, 992462016, 7089455254]
+H (A-optimal) M?AEFBo}BwFoFoBw?
+   sum R_ij = 263599/7059 = 37.34225811021391  tr L^+ = 37657/14118  spanning trees = 116268789
+   W2..W14 = [70, 0, 1190, 980, 24514, 42560, 535318, 1368612, 12134570, 39240740, 282966698, 1063513360, 6739988598]
+first difference at W5: G has 960, H has 980  -> G is lexicographically earlier: True
+A-difference sumR(G) - sumR(H) = 1787/11400285 = 0.0001567504672032322
+Q5.3 FAILS: the earliest-sequence design is not A-optimal among equireplicate designs.

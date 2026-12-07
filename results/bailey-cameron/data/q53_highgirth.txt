@@ -1,0 +1,36 @@
+### cubic girth>=5 n=20
+read=5783 connected=5783 hits=0
+A(sumR) best=172.069838056680 count=1
+  S????A?O@_D?`AWGPA?c_@`?B_AI??q??  q52conc=ok rgd=1 q52dist=ok
+earliest W: 60 0 300 0 1836 392 12732 7416 95620 95920 756420 1063088 6199260 10887600 52095420 106582656 445817052 1014952184 3866409500 count=1
+  S????A?O@_D?`AWGPA?c_@`?B_AI??q?? sumR=172.069838056680
+### cubic girth>=5 n=22
+src/batch53c.sh: line 7: 35853 Exit 141                eval "$2"
+     35854 Abort trap: 6           | nice tools/lap q53 2>&1
+### cubic girth>=5 n=24
+src/batch53c.sh: line 7: 35858 Exit 141                eval "$2"
+     35859 Abort trap: 6           | nice tools/lap q53 2>&1
+### quartic girth>=4 n=16
+read=16828 connected=16828 hits=0
+A(sumR) best=66.666666666667 count=1
+  O?AA@_gEEQ@wTGcg[A@K_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 64 0 488 560 5416 13328 73608 242352 1099624 4066128 17105480 66276080 270564904 1068314000 4308847368 count=1
+  O?AA@_gEEQ@wTGcg[A@K_ sumR=66.666666666667
+### quartic girth>=4 n=17
+read=193900 connected=193900 hits=0
+A(sumR) best=76.772958790142 count=1
+  P??CB@OBCQAY@igKY_BS?N??  q52conc=ok rgd=1 q52dist=ok
+earliest W: 68 0 524 490 5852 12040 78828 225558 1158798 3873980 17744876 64215606 277235544 1047020350 4376759436 16929316482 count=1
+  P??CB@OBCQAY@igKY_BS?N?? sumR=76.772958790142
+### quartic girth>=4 n=18
+read=2452818 connected=2452818 hits=0
+A(sumR) best=87.000000000000 count=1
+  Q??CA?oBDOJ?DaAwQI@IGpG@aO?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 72 0 520 560 5544 13328 74120 242352 1101672 4066128 17113672 66276080 270597672 1068314000 4308978440 17144408880 68810719464 count=1
+  Q??CA?oBDOJ?DaAwQI@IGpG@aO? sumR=87.000000000000
+### quartic girth>=4 n=19
+read=7038778 connected=7038778 hits=0
+A(sumR) best=98.888232612406 count=1
+  R????A?[AWDOwOJG?\Ad?DPAX?CK_?  q52conc=ok rgd=1 q52dist=FAIL
+earliest W: 74 6 670 310 7946 7938 107638 164256 1560704 3091330 23464474 55317184 360255214 960728176 5605499862 16370956378 88031292218 275415866404 count=1
+  R????A?[AWOW_sIHXOAY?Do?o sumR=113.416154087627

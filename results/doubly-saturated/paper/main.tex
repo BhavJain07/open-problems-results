@@ -1,0 +1,159 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\providecommand{\doi}{}\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\DS}{\mathrm{DS}}
+
+\title[Doubly saturated R(3,12)- and R(3,14)-good graphs]{Doubly saturated $R(3,12)$-good and $R(3,14)$-good graphs}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 05C55; Secondary 05C25, 05C69, 68V05}
+\keywords{Ramsey-good graphs, doubly saturated graphs, maximal triangle-free graphs, Cayley graphs, circulant graphs, computer-assisted proof, LRAT}
+
+\begin{document}
+
+\begin{abstract}
+A graph is $R(3,t)$-good if it is triangle-free and has independence number less than $t$. It is doubly saturated if adding any edge creates a triangle and deleting any edge creates an independent set of size $t$. Przybocki, Mackey, Heule and Subercaseaux conjectured that such graphs exist for all $t\ge 3$ except $t=4$ and $t=6$. We give doubly saturated $R(3,12)$-good and $R(3,14)$-good graphs. They are Cayley graphs of non-abelian metacyclic groups of orders $50$, $55$ and $60$. In particular $\DS(3,12)\le 50$ and $\DS(3,14)\le 55$, where $\DS(s,t)$ is the least order of a doubly saturated $R(s,t)$-good graph. Each graph was checked by two separately written programs. For each graph the bound $\alpha<t$ also has an LRAT proof that was accepted by the verified checker \texttt{cake\_lpr}, and every edge deletion has an explicit independent $t$-set. We also report that no circulant graph of any order is doubly saturated and $R(3,12)$-good or $R(3,14)$-good, and that no vertex-transitive graph of degree at most $13$ on at most $47$ vertices is. These are the last two values of $t$ not covered by earlier work for $s=3$, up to results in an unrefereed repository that we describe.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A graph is \emph{$R(s,t)$-good} if it has no clique of size $s$ and no independent set of size $t$. Following Przybocki, Mackey, Heule and Subercaseaux~\cite{PMHS}, call an $R(s,t)$-good graph $G$ \emph{doubly saturated} if adding any edge to $G$ creates a clique of size $s$, deleting any edge creates an independent set of size $t$, and neither $G$ nor its complement is complete. Write $\DS(s,t)$ for the least number of vertices of such a graph. According to Grinstead and Roberts~\cite{GR82}, Albertson and Berman asked in 1980 whether any doubly saturated graphs exist besides the pentagon; Grinstead and Roberts found three more, all circulant, and asked for others. Przybocki et al.~\cite{PMHS} answered this with infinite families, and conjectured (Conjecture~1 there) that a doubly saturated $R(s,t)$-good graph exists whenever $3\le s\le t$ and $(s,t)\notin\{(3,4),(3,6)\}$.
+
+For $s=3$ the definition says that $G$ is a maximal triangle-free graph with $\alpha(G)=t-1$ for which every edge is critical for the independence number. Przybocki et al.\ settle $t\le 10$ for $s=3$ by exhaustive search and SAT, show that none exist for $t=4,6$, and prove $\DS(s,t)\ge 2s+2t-7$ in general~\cite[Theorem~3]{PMHS}. Saigal and Parthasarathy~\cite{SP} prove their Conjecture~2: for odd $t\ge17$ a circulant graph on $5t-10$ vertices is doubly saturated and $R(3,t)$-good. A public GitHub repository of D.~Wang~\cite{Wang}, which is not on arXiv and has not been refereed, claims further circulant examples for $t=11,13,15,16,18$ and for all even $t\ge 20$, together with a Lean formalization of the even family. Its README lists $t=12$ and $t=14$ as the only unresolved values of $t$ for $s=3$. We found no other source treating these two values (arXiv full text and GitHub, searched 7 December 2026).
+
+\begin{theorem}\label{thm:main}
+There is a doubly saturated $R(3,12)$-good graph on $50$ vertices, and there are doubly saturated $R(3,14)$-good graphs on $55$ and on $60$ vertices. Hence $\DS(3,12)\le 50$ and $\DS(3,14)\le 55$. All three graphs are Cayley graphs of non-abelian groups.
+\end{theorem}
+
+With the lower bound $\DS(3,t)\ge 2t-1$ of~\cite{PMHS} (the case $s=3$ of their general bound), this gives $23\le \DS(3,12)\le 50$ and $27\le\DS(3,14)\le 55$. The upper bound $50=5t-10$ at $t=12$ matches the order of the odd-$t$ family of~\cite{SP}. At $t=14$ the order $55$ is smaller than $5t-10=60$.
+
+If the claims in~\cite{Wang} are correct, then together with~\cite{PMHS,SP} there is a doubly saturated $R(3,t)$-good graph for every $t\ge3$ except $t=4,6$, which is the $s=3$ case of Conjecture~1 of~\cite{PMHS}. We did not re-prove the repository's family for even $t\ge 20$; we only ran one member ($t=20$) through our checker, as well as its sporadic graphs for $t=16$ and $t=18$ and circulants for $t=11,13,15$. The new content of this note is the existence statement for $t=12$ and $t=14$ and the non-existence statements of Section~\ref{sec:neg}. We do not claim that the graphs are the smallest possible.
+
+\section{The graphs}\label{sec:graphs}
+
+Let $m,k$ be positive integers and $r\in\Z_m^\times$ with $r^k\equiv1\pmod m$. Let
+\[
+G(m,k,r)=\langle a,b\mid a^m=b^k=1,\ bab^{-1}=a^r\rangle\cong \Z_m\rtimes\Z_k .
+\]
+Every element is uniquely $a^ib^j$ with $i\in\Z_m$, $j\in\Z_k$, and $a^ib^j\cdot a^ub^v=a^{i+ur^j}b^{j+v}$. For an inverse-closed set $S\not\ni 1$ the Cayley graph $\mathrm{Cay}(G,S)$ has an edge $g\sim gs$ for $s\in S$.
+
+\subsection{Order 50, \texorpdfstring{$t=12$}{t=12}}\label{sec:g50}
+Take $G=G(5,10,4)$, so $b$ inverts $a$. This group is isomorphic to $D_5\times\Z_5$. Let
+\[
+S_{50}=\{a,a^{-1}\}\cup\{a^{c_l}b^l:1\le l\le 9\},\qquad (c_1,\dots,c_9)=(0,2,1,2,0,3,1,3,0).
+\]
+This set is inverse-closed. Coordinatising a vertex $a^ib^j$ as $(y,j)$ with $y=(-1)^ji\in\Z_5$, the edges are
+\begin{itemize}
+\item $(y,j)\sim(y\pm1,j)$ (each fibre $\{(\cdot,j)\}$ is a $5$-cycle);
+\item $(y,j)\sim(-y,\,j+l)$ for $l\in\{1,5,9\}$ and $(y,j)\sim(-y-1,\,j+l)$ for $l\in\{3,7\}$;
+\item $(y,j)\sim(y+2,\,j+l)$ for $l\in\{2,4\}$ and $(y,j)\sim(y-2,\,j+l)$ for $l\in\{6,8\}$.
+\end{itemize}
+The graph is $11$-regular with $275$ edges: ten $5$-cycles, and a perfect matching between any two of them.
+
+\subsection{Order 60, \texorpdfstring{$t=14$}{t=14}}
+Take $G=G(5,12,2)\cong F_{20}\times\Z_3$ and
+\[
+S_{60}=\{a,a^{-1}\}\cup\{a^{c_l}b^l:1\le l\le 11\},\qquad (c_1,\dots,c_{11})=(0,1,0,2,0,2,0,3,0,1,0).
+\]
+With $y=2^{-j}i=3^ji$ the edges are $(y,j)\sim(y\pm1,j)$ and $(y,j)\sim(3^l(y+c_l),\,j+l)$ for $1\le l\le 11$. The graph is $13$-regular with $390$ edges, twelve $5$-cycles joined pairwise by perfect matchings.
+
+\subsection{Order 55, \texorpdfstring{$t=14$}{t=14}}
+Take $G=G(11,5,3)$, the Frobenius group $\Z_{11}\rtimes\Z_5$ of order $55$, and
+\[
+S_{55}=\{b,\ b^{-1},\ a,\ a^{-1},\ ab^3,\ a^2b^2,\ a^4b,\ a^6b^4,\ a^4b^3,\ a^8b^2\}.
+\]
+This set is inverse-closed. The graph is $10$-regular with $275$ edges. It consists of five $11$-cycles (the cosets of $\langle a\rangle$) with two perfect matchings between each pair of them. Its independence number is $13$.
+
+\medskip
+The edge lists, the connection sets and the checking programs are in the repository described at the end of the note. The three graphs were found by a computer search over Cayley graphs (Section~\ref{sec:neg}); for each group that was finished, the search covered all connection sets, but it did not cover all groups.
+
+\section{Certification}\label{sec:cert}
+
+Let $G$ be a graph on $n$ vertices. Because $G$ is triangle-free, $G$ is doubly saturated and $R(3,t)$-good if and only if
+\begin{enumerate}
+\item $G$ is triangle-free;
+\item $\alpha(G)\le t-1$;
+\item every non-adjacent pair has a common neighbour;
+\item for every edge $uv$ the graph $G-N[u]-N[v]$ has an independent set of size $t-2$.
+\end{enumerate}
+Condition~(4) is equivalent to ``$G-uv$ has an independent set of size $t$'', since an independent $t$-set in $G-uv$ must contain both $u$ and $v$, and then its other $t-2$ vertices are non-adjacent to $u$ and $v$. Together with (3), (4) shows $\alpha(G)=t-1$, because deleting $u$ from the $t$-set gives an independent $(t-1)$-set of $G$. Neither $G$ nor its complement is complete.
+
+Each of the three graphs was checked in three ways.
+\begin{itemize}
+\item \emph{Checker A} is a C program with bitset adjacency and a Tomita-style colouring bound for $\alpha$. It does not assume vertex-transitivity.
+\item \emph{Checker B} is a separate pure Python program that shares no code with A and uses different algorithms: $\alpha$ is computed by branching on a minimum-degree vertex with a greedy-matching bound, and for each edge it searches for an independent $(t-2)$-set among the common non-neighbours of its endpoints. It writes an explicit independent $t$-set for every edge, and then re-verifies that set. The files \texttt{*.deletion\_witnesses} contain one such set per edge ($275$, $390$ and $275$ lines), so condition~(4) can be checked line by line without running any search.
+\item \emph{LRAT certificate for $\alpha\le t-1$.} A CNF formula states that the graph has an independent set of size $t$ (one variable per vertex, a clause $\neg x_u\vee\neg x_v$ for each edge, and a sequential-counter encoding of ``at least $t$'', with no symmetry breaking). CaDiCaL~3.1.0 produced an LRAT proof of unsatisfiability for each graph, and the verified checker \texttt{cake\_lpr}~\cite{THM21} reports \texttt{s VERIFIED UNSAT} for all three.
+\end{itemize}
+Checkers A and B both report that all three graphs are doubly saturated and $R(3,t)$-good with $\alpha=t-1$. The properties (1), (3) and (4) are finite and are verified exhaustively by both programs. The lower bound $\alpha\ge t-1$ follows from the witnesses. We also regenerated all three edge lists from the descriptions in Section~\ref{sec:graphs} with a separate script and found them identical to the files that were checked.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrl}
+\toprule
+$t$ & $n$ & degree & edges & $\alpha$ & group\\
+\midrule
+$12$ & $50$ & $11$ & $275$ & $11$ & $\Z_5\rtimes\Z_{10}\cong D_5\times\Z_5$\\
+$14$ & $55$ & $10$ & $275$ & $13$ & $\Z_{11}\rtimes\Z_5$\\
+$14$ & $60$ & $13$ & $390$ & $13$ & $\Z_5\rtimes\Z_{12}\cong F_{20}\times\Z_3$\\
+\bottomrule
+\end{tabular}
+\caption{The three graphs.}
+\end{table}
+
+The ``independent'' checkers are separate code, not separate people. All of the code and the proofs were produced with AI assistance (see below). The LRAT check is the only step that does not depend on code we wrote, and it covers only the bound $\alpha\le t-1$.
+
+\section{Negative results and the search}\label{sec:neg}
+
+\emph{Circulants.} A circulant graph $\mathrm{Cay}(\Z_n,C)$ is triangle-free if $C$ is symmetric and sum-free, and maximal triangle-free if in addition $\{0\}\cup C\cup(C+C)=\Z_n$. In a triangle-free graph each neighbourhood is independent, so the degree is at most $\alpha\le t-1$. We enumerated all symmetric sum-free $C$ with $|C|\le t-1$ and the covering property for each $n$, and then tested $\alpha$ and edge-criticality. Shearer's bound~\cite{She83} says that a triangle-free graph with average degree $d$ has $\alpha\ge n\,(d\ln d-d+1)/(d-1)^2$, and this function of $d$ is decreasing. With $d\le t-1$ and $\alpha\le t-1$ this forces $n\le 67$ for $t=12$ and $n\le 87$ for $t=14$. We searched $n\le 70$ and $n\le 90$ respectively.
+
+\begin{proposition}\label{prop:circ}
+There is no circulant graph of any order that is doubly saturated and $R(3,t)$-good for $t=12$ or $t=14$.
+\end{proposition}
+
+(This is the result of the computer search, checked by the programs described above; it is not independently certified.) As a check, the same program finds the circulant orders reported in~\cite{Wang} for $t=11$ ($n=45$), $t=13$ ($55$) and $t=15$ ($65,66,69,71$), and finds $n=70$ and $n=76$ for $t=16$. It finds none for $t=6,7,8,10$ and only $n=35$ for $t=9$.
+
+\emph{Vertex-transitive graphs.} We streamed the census of Holt and Royle~\cite{HR20,HRdata}, which lists all vertex-transitive graphs on $10$ to $47$ vertices, and kept those of degree at most $13$. For each maximal triangle-free graph in this range we computed $\alpha$ and edge-criticality. The doubly saturated $R(3,t)$-good graphs found are for $t=5$ ($13$ vertices), $t=7$ ($20$), $t=9$ ($35$) and $t=11$ ($40$ and $45$). Since the degree is at most $t-1$, this search is complete for $t=12$ and $t=14$:
+
+\begin{proposition}
+No vertex-transitive graph on at most $47$ vertices is doubly saturated and $R(3,t)$-good for $t=12$ or $t=14$.
+\end{proposition}
+
+\emph{Cayley graphs.} Searching Cayley graphs of $450$ groups of orders $20$ to $90$ (all metacyclic groups, $\Z_p^d\rtimes\Z_k$, $S_4$, $A_4$, $A_5$, $\mathrm{SL}(2,3)$, $\mathrm{GL}(2,3)$ and direct products with cyclic groups) gave the three graphs above. The runs were stopped before every group was finished, so this is not an exhaustive classification of Cayley graphs, and orders such as $32$, $48$, $64$, $72$ and $80$ are only partly covered. The search found $80$ connection sets for $t=12$ on $D_5\times\Z_5$, and for $t=14$ it found $165$ on $\Z_{11}\rtimes\Z_5$, $200$ on $\Z_5\rtimes_2\Z_{12}$ and $40$ on $\Z_{15}\rtimes_2\Z_4$ (order $60$). These counts are of connection sets, not up to automorphism of the group. All of them were re-run through Checker~A.
+
+\emph{Open.} The values of $\DS(3,12)$ and $\DS(3,14)$ are unknown within $[23,50]$ and $[27,55]$. We did not search non-vertex-transitive graphs, and nothing here shows that the graphs above are optimal.
+
+\section*{Use of AI tools}
+The AI system Claude (Anthropic) found the constructions, wrote the search programs, both checkers, the CNF encoding and the first draft of this note, and drafted the arguments in Section~\ref{sec:cert}, all under the author's direction. The checks described above were carried out by programs written in separate AI-assisted sessions, and a separate AI-assisted session reviewed the claims of this note against the repository. No human referee has examined the proofs or the code. The author takes responsibility for the content. The statements most worth independent confirmation are the computer-search results in Section~\ref{sec:neg}; the existence statements can be confirmed from the files with the commands in the repository.
+
+\section*{Data and code availability}
+The edge lists, deletion witnesses, CNF and LRAT files, search programs and logs are in the public repository
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results}\end{center}
+in the folder \texttt{doubly-saturated}.
+\sloppy The checkers are \texttt{tools/dscheck.c} (Checker~A) and \texttt{tools/indep\_check.py} (Checker~B).
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

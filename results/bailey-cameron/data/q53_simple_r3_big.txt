@@ -1,0 +1,12 @@
+### simple r=3 n=16
+read=4060 connected=4060 hits=0
+A(sumR) best=102.666666666667 count=1
+  O????B_eCKIGL?Q_@g@E?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 48 0 240 0 1680 0 13776 0 120048 0 1068720 0 9583440 0 86145936 count=1
+  O????B_eCKIGL?Q_@g@E? sumR=102.666666666667
+### simple r=3 n=18
+read=41301 connected=41301 hits=0
+A(sumR) best=134.866666666667 count=1
+  Q???C@?GCo[?T?K_?w?T?BC?@o?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 54 0 270 0 1722 336 12510 6372 97494 83160 790362 933816 6565158 9708540 55454142 96512400 474316050 count=1
+  Q???C@?GCo[?T?K_?w?T?BC?@o? sumR=134.866666666667

@@ -1,0 +1,198 @@
+### multi r=2 n=3
+read=1 connected=1 hits=0
+A(sumR) best=2.000000000000 count=1
+  3 3  0 1 1 0 2 1 1 2 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 6 6 count=1
+  3 3  0 1 1 0 2 1 1 2 1 sumR=2.000000000000
+### multi r=4 n=3
+read=1 connected=1 hits=0
+A(sumR) best=1.000000000000 count=1
+  3 3  0 1 2 0 2 2 1 2 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 24 48 count=1
+  3 3  0 1 2 0 2 2 1 2 2 sumR=1.000000000000
+### multi r=6 n=3
+read=1 connected=1 hits=0
+A(sumR) best=0.666666666667 count=1
+  3 3  0 1 3 0 2 3 1 2 3  q52conc=ok rgd=1 q52dist=ok
+earliest W: 54 162 count=1
+  3 3  0 1 3 0 2 3 1 2 3 sumR=0.666666666667
+### multi r=2 n=4
+read=1 connected=1 hits=0
+A(sumR) best=5.000000000000 count=1
+  4 4  0 2 1 0 3 1 1 2 1 1 3 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 8 0 32 count=1
+  4 4  0 2 1 0 3 1 1 2 1 1 3 1 sumR=5.000000000000
+### multi r=3 n=4
+read=2 connected=2 hits=0
+A(sumR) best=3.000000000000 count=1
+  4 6  0 1 1 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 12 24 84 count=1
+  4 6  0 1 1 0 2 1 0 3 1 1 2 1 1 3 1 2 3 1 sumR=3.000000000000
+### multi r=4 n=4
+read=3 connected=3 hits=0
+A(sumR) best=2.333333333333 count=1
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 24 48 288 count=1
+  4 6  0 1 2 0 2 1 0 3 1 1 2 1 1 3 1 2 3 2 sumR=2.333333333333
+### multi r=5 n=4
+read=4 connected=4 hits=0
+A(sumR) best=1.833333333333 count=1
+  4 6  0 1 2 0 2 2 0 3 1 1 2 1 1 3 2 2 3 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 36 96 708 count=1
+  4 6  0 1 2 0 2 2 0 3 1 1 2 1 1 3 2 2 3 2 sumR=1.833333333333
+### multi r=6 n=4
+read=6 connected=6 hits=0
+A(sumR) best=1.500000000000 count=1
+  4 6  0 1 2 0 2 2 0 3 2 1 2 2 1 3 2 2 3 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 48 192 1344 count=1
+  4 6  0 1 2 0 2 2 0 3 2 1 2 2 1 3 2 2 3 2 sumR=1.500000000000
+### multi r=7 n=4
+read=7 connected=7 hits=0
+A(sumR) best=1.300000000000 count=1
+  4 6  0 1 3 0 2 2 0 3 2 1 2 2 1 3 2 2 3 3  q52conc=ok rgd=1 q52dist=ok
+earliest W: 68 288 2564 count=1
+  4 6  0 1 3 0 2 2 0 3 2 1 2 2 1 3 2 2 3 3 sumR=1.300000000000
+### multi r=8 n=4
+read=9 connected=9 hits=0
+A(sumR) best=1.133333333333 count=1
+  4 6  0 1 3 0 2 3 0 3 2 1 2 2 1 3 3 2 3 3  q52conc=ok rgd=1 q52dist=ok
+earliest W: 88 432 4384 count=1
+  4 6  0 1 3 0 2 3 0 3 2 1 2 2 1 3 3 2 3 3 sumR=1.133333333333
+### multi r=2 n=5
+read=1 connected=1 hits=0
+A(sumR) best=10.000000000000 count=1
+  5 5  0 2 1 0 3 1 1 3 1 1 4 1 2 4 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 10 0 30 10 count=1
+  5 5  0 2 1 0 3 1 1 3 1 1 4 1 2 4 1 sumR=10.000000000000
+### multi r=4 n=5
+read=6 connected=6 hits=0
+A(sumR) best=4.000000000000 count=1
+  5 10  0 1 1 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 20 60 260 1020 count=1
+  5 10  0 1 1 0 2 1 0 3 1 0 4 1 1 2 1 1 3 1 1 4 1 2 3 1 2 4 1 3 4 1 sumR=4.000000000000
+### multi r=6 n=5
+read=15 connected=15 hits=0
+A(sumR) best=2.727272727273 count=1
+  5 10  0 1 2 0 2 2 0 3 1 0 4 1 1 2 1 1 3 2 1 4 1 2 3 1 2 4 2 3 4 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 50 180 1390 7530 count=1
+  5 10  0 1 2 0 2 2 0 3 1 0 4 1 1 2 1 1 3 2 1 4 1 2 3 1 2 4 2 3 4 2 sumR=2.727272727273
+### multi r=8 n=5
+read=36 connected=36 hits=0
+A(sumR) best=2.000000000000 count=1
+  5 10  0 1 2 0 2 2 0 3 2 0 4 2 1 2 2 1 3 2 1 4 2 2 3 2 2 4 2 3 4 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 80 480 4160 32640 count=1
+  5 10  0 1 2 0 2 2 0 3 2 0 4 2 1 2 2 1 3 2 1 4 2 2 3 2 2 4 2 3 4 2 sumR=2.000000000000
+### multi r=10 n=5
+read=72 connected=72 hits=0
+A(sumR) best=1.612903225806 count=1
+  5 10  0 1 3 0 2 3 0 3 2 0 4 2 1 2 2 1 3 3 1 4 2 2 3 2 2 4 3 3 4 3  q52conc=ok rgd=1 q52dist=ok
+earliest W: 130 900 10350 98750 count=1
+  5 10  0 1 3 0 2 3 0 3 2 0 4 2 1 2 2 1 3 3 1 4 2 2 3 2 2 4 3 3 4 3 sumR=1.612903225806
+### multi r=2 n=6
+read=1 connected=1 hits=0
+A(sumR) best=17.500000000000 count=1
+  6 6  0 3 1 0 4 1 1 3 1 1 5 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 12 0 36 0 132 count=1
+  6 6  0 3 1 0 4 1 1 3 1 1 5 1 2 4 1 2 5 1 sumR=17.500000000000
+### multi r=3 n=6
+read=6 connected=6 hits=0
+A(sumR) best=9.000000000000 count=1
+  6 9  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 18 0 162 0 1458 count=1
+  6 9  0 3 1 0 4 1 0 5 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 sumR=9.000000000000
+### multi r=4 n=6
+read=19 connected=19 hits=0
+A(sumR) best=6.500000000000 count=1
+  6 12  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 24 48 288 960 4224 count=1
+  6 12  0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 4 1 2 5 1 3 4 1 3 5 1 sumR=6.500000000000
+### multi r=5 n=6
+read=49 connected=49 hits=0
+A(sumR) best=5.000000000000 count=1
+  6 15  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 30 120 630 3120 15630 count=1
+  6 15  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 1 2 4 1 2 5 1 3 4 1 3 5 1 4 5 1 sumR=5.000000000000
+### multi r=6 n=6
+read=120 connected=120 hits=0
+A(sumR) best=4.250000000000 count=1
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 2 2 4 1 2 5 1 3 4 1 3 5 1 4 5 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 48 192 1344 7680 46848 count=1
+  6 15  0 1 2 0 2 1 0 3 1 0 4 1 0 5 1 1 2 1 1 3 1 1 4 1 1 5 1 2 3 2 2 4 1 2 5 1 3 4 1 3 5 1 4 5 2 sumR=4.250000000000
+### multi r=7 n=6
+read=263 connected=263 hits=0
+A(sumR) best=3.647619047619 count=1
+  6 15  0 1 2 0 2 2 0 3 1 0 4 1 0 5 1 1 2 1 1 3 2 1 4 1 1 5 1 2 3 1 2 4 2 2 5 1 3 4 1 3 5 2 4 5 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 66 300 2514 16500 118506 count=1
+  6 15  0 1 2 0 2 2 0 3 1 0 4 1 0 5 1 1 2 1 1 3 2 1 4 1 1 5 1 2 3 1 2 4 2 2 5 1 3 4 1 3 5 2 4 5 2 sumR=3.647619047619
+### multi r=8 n=6
+read=571 connected=571 hits=0
+A(sumR) best=3.166666666667 count=1
+  6 15  0 1 2 0 2 2 0 3 2 0 4 1 0 5 1 1 2 1 1 3 1 1 4 2 1 5 2 2 3 1 2 4 2 2 5 2 3 4 2 3 5 2 4 5 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 84 444 4356 31740 266244 count=1
+  6 15  0 1 2 0 2 2 0 3 2 0 4 1 0 5 1 1 2 1 1 3 1 1 4 2 1 5 2 2 3 1 2 4 2 2 5 2 3 4 2 3 5 2 4 5 1 sumR=3.166666666667
+### multi r=9 n=6
+read=1149 connected=1149 hits=0
+A(sumR) best=2.800000000000 count=1
+  6 15  0 1 2 0 2 2 0 3 2 0 4 2 0 5 1 1 2 2 1 3 2 1 4 1 1 5 2 2 3 1 2 4 2 2 5 2 3 4 2 3 5 2 4 5 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 102 672 6726 58560 532902 count=1
+  6 15  0 1 2 0 2 2 0 3 2 0 4 2 0 5 1 1 2 2 1 3 2 1 4 1 1 5 2 2 3 1 2 4 2 2 5 2 3 4 2 3 5 2 4 5 2 sumR=2.800000000000
+### multi r=10 n=6
+read=2259 connected=2259 hits=0
+A(sumR) best=2.500000000000 count=1
+  6 15  0 1 2 0 2 2 0 3 2 0 4 2 0 5 2 1 2 2 1 3 2 1 4 2 1 5 2 2 3 2 2 4 2 2 5 2 3 4 2 3 5 2 4 5 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 120 960 10080 99840 1000320 count=1
+  6 15  0 1 2 0 2 2 0 3 2 0 4 2 0 5 2 1 2 2 1 3 2 1 4 2 1 5 2 2 3 2 2 4 2 2 5 2 3 4 2 3 5 2 4 5 2 sumR=2.500000000000
+### multi r=11 n=6
+read=4218 connected=4218 hits=0
+A(sumR) best=2.285714285714 count=1
+  6 15  0 1 3 0 2 2 0 3 2 0 4 2 0 5 2 1 2 2 1 3 2 1 4 2 1 5 2 2 3 3 2 4 2 2 5 2 3 4 2 3 5 2 4 5 3  q52conc=ok rgd=1 q52dist=ok
+earliest W: 150 1248 14886 160320 1773750 count=1
+  6 15  0 1 3 0 2 2 0 3 2 0 4 2 0 5 2 1 2 2 1 3 2 1 4 2 1 5 2 2 3 3 2 4 2 2 5 2 3 4 2 3 5 2 4 5 3 sumR=2.285714285714
+### multi r=12 n=6
+read=7679 connected=7679 hits=0
+A(sumR) best=2.098076923077 count=1
+  6 15  0 1 3 0 2 3 0 3 2 0 4 2 0 5 2 1 2 2 1 3 3 1 4 2 1 5 2 2 3 2 2 4 3 2 5 2 3 4 2 3 5 3 4 5 3  q52conc=ok rgd=1 q52dist=ok
+earliest W: 180 1608 21156 247320 2991540 count=1
+  6 15  0 1 3 0 2 3 0 3 2 0 4 2 0 5 2 1 2 2 1 3 3 1 4 2 1 5 2 2 3 2 2 4 3 2 5 2 3 4 2 3 5 3 4 5 3 sumR=2.098076923077
+### multi r=2 n=7
+read=1 connected=1 hits=0
+A(sumR) best=28.000000000000 count=1
+  7 7  0 3 1 0 4 1 1 4 1 1 5 1 2 5 1 2 6 1 3 6 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 14 0 42 0 140 14 count=1
+  7 7  0 3 1 0 4 1 1 4 1 1 5 1 2 5 1 2 6 1 3 6 1 sumR=28.000000000000
+### multi r=4 n=7
+read=50 connected=50 hits=0
+A(sumR) best=9.633333333333 count=1
+  7 14  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 4 6 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 28 36 340 780 4828 14196 count=1
+  7 14  0 3 1 0 4 1 0 5 1 0 6 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 5 1 4 6 1 sumR=9.633333333333
+### multi r=6 n=7
+read=933 connected=933 hits=0
+A(sumR) best=6.000000000000 count=1
+  7 21  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1  q52conc=ok rgd=1 q52dist=ok
+earliest W: 42 210 1302 7770 46662 279930 count=1
+  7 21  0 1 1 0 2 1 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 1 1 4 1 1 5 1 1 6 1 2 3 1 2 4 1 2 5 1 2 6 1 3 4 1 3 5 1 3 6 1 4 5 1 4 6 1 5 6 1 sumR=6.000000000000
+### multi r=8 n=7
+read=12465 connected=12465 hits=0
+A(sumR) best=4.584070796460 count=1
+  7 21  0 1 2 0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 4 1 3 5 2 3 6 1 4 5 1 4 6 2 5 6 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 84 462 4228 32410 263130 2094414 count=1
+  7 21  0 1 2 0 2 2 0 3 1 0 4 1 0 5 1 0 6 1 1 2 1 1 3 2 1 4 1 1 5 1 1 6 1 2 3 1 2 4 2 2 5 1 2 6 1 3 4 1 3 5 2 3 6 1 4 5 1 4 6 2 5 6 2 sumR=4.584070796460
+### multi r=10 n=7
+read=119906 connected=119906 hits=0
+A(sumR) best=3.639393939394 count=1
+  7 21  0 1 2 0 2 2 0 3 2 0 4 2 0 5 1 0 6 1 1 2 2 1 3 2 1 4 2 1 5 1 1 6 1 2 3 1 2 4 1 2 5 2 2 6 2 3 4 1 3 5 2 3 6 2 4 5 2 4 6 2 5 6 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 126 918 10290 98910 1004226 9983358 count=1
+  7 21  0 1 2 0 2 2 0 3 2 0 4 2 0 5 1 0 6 1 1 2 2 1 3 2 1 4 2 1 5 1 1 6 1 2 3 1 2 4 1 2 5 2 2 6 2 3 4 1 3 5 2 3 6 2 4 5 2 4 6 2 5 6 2 sumR=3.639393939394
+### multi r=12 n=7
+read=864705 connected=864705 hits=0
+A(sumR) best=3.000000000000 count=1
+  7 21  0 1 2 0 2 2 0 3 2 0 4 2 0 5 2 0 6 2 1 2 2 1 3 2 1 4 2 1 5 2 1 6 2 2 3 2 2 4 2 2 5 2 2 6 2 3 4 2 3 5 2 3 6 2 4 5 2 4 6 2 5 6 2  q52conc=ok rgd=1 q52dist=ok
+earliest W: 168 1680 20832 248640 2986368 35831040 count=1
+  7 21  0 1 2 0 2 2 0 3 2 0 4 2 0 5 2 0 6 2 1 2 2 1 3 2 1 4 2 1 5 2 1 6 2 2 3 2 2 4 2 2 5 2 2 6 2 3 4 2 3 5 2 3 6 2 4 5 2 4 6 2 5 6 2 sumR=3.000000000000
+### multi r=14 n=7
+read=4930446 connected=4930446 hits=0
+A(sumR) best=2.586709886548 count=1
+  7 21  0 1 3 0 2 3 0 3 2 0 4 2 0 5 2 0 6 2 1 2 2 1 3 3 1 4 2 1 5 2 1 6 2 2 3 2 2 4 3 2 5 2 2 6 2 3 4 2 3 5 3 3 6 2 4 5 2 4 6 3 5 6 3  q52conc=ok rgd=1 q52dist=ok
+earliest W: 238 2604 38906 536060 7536004 105389494 count=1
+  7 21  0 1 3 0 2 3 0 3 2 0 4 2 0 5 2 0 6 2 1 2 2 1 3 3 1 4 2 1 5 2 1 6 2 2 3 2 2 4 3 2 5 2 2 6 2 3 4 2 3 5 3 3 6 2 4 5 2 4 6 3 5 6 3 sumR=2.586709886548

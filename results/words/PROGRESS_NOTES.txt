@@ -1,0 +1,15 @@
+Interim notes (2026-12-06; disk nearly full machine-wide -- keep files small)
+#2 Zimin f(3,3): SAT-found length-125 ternary avoider (verified by naive checker) => f(3,3) >= 126. zimin/word_125.txt
+   DFS tree estimate ~7e25 nodes (Knuth estimator) -> plain DFS infeasible.
+#1 closed-rich: Conj 5.2 verified numerically for n<=1000 (C table, cross-checked vs Walnut linear rep of Cl(j,n), 476 states).
+   E(i,n)=Cl(i,n)-M_n is quadratic in n -> not synchronized; one-step left/right increment invariant fails.
+#4 doubled up to ~: power series (closed form) fails exactly for profiles: v<=5: all-2 and all-2-plus-one-3; v=6..9: all-2.
+   Irreducible survivors (no <=3-var nice restriction, no proper doubled factor w/ fewer vars):
+   v=4: 27 (all-2) + 162 (one triple); v=5: 248 + 2676; v=6: 2830; v=7: 38232.
+#2 SAT probes L=135 (20m), 136 (50m), 150 (16.5m): all TIMED OUT, no verdict. f(3,3) >= 126 stands.
+#4 avoidability exponents (exact LP, doubled/ae.py) reproduce paper values (ABACBDCD 1.381966 etc).
+   103 distinct v=4 hard patterns (up to reversal/renaming) -> doubled/ae4.txt; 33 have AE < 1.287.
+   VTM / Dejean-ternary / Leech words contain all 103 (LMAX=40, length 3000).
+   DO's 5-ary 5/4+-free word under 9-uniform morphism (doubled/hw5.txt, length 5400):
+   61 of 103 not found (LMAX=30; evidence only) -> doubled/hw5_avoided.txt; 42 definitely occur -> hw5_occurs.txt
+   (the 42 are mostly the low-AE ones, 1.246..1.357).

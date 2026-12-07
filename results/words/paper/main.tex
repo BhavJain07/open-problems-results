@@ -1,0 +1,96 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\providecommand{\doi}{}\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[A ternary word of length 125 avoiding ABACABA]{A ternary word of length 125 avoiding the Zimin pattern \texorpdfstring{$ABACABA$}{ABACABA}}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 68R15; Secondary 05D10, 68V05}
+\keywords{Zimin words, unavoidable patterns, pattern avoidance in words, SAT solving, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+The Zimin words are defined by $Z_1=A$ and $Z_{n+1}=Z_nX_{n+1}Z_n$. Let $f(n,q)$ be the least $N$ such that every word of length $N$ over a $q$-letter alphabet contains a factor of the form $\varphi(Z_n)$, where $\varphi$ replaces each letter by a nonempty word. We exhibit a word of length $125$ over a three-letter alphabet with no factor of the form $\varphi(Z_3)=\varphi(ABACABA)$. Hence $f(3,3)\ge126$. The previous lower bounds we know of for $f(3,3)$ are $29$, obtained from binary words (the value of $f(3,2)$), and $14$ from a general construction. The best known upper bound is $319$. The word was found by a SAT solver and checked by a separate program. We give it in full.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For words $w$ and $p$ over alphabets $\Sigma$ and $\Delta$, we say $w$ \emph{encounters} $p$ if $w$ has a factor $\varphi(p)$ for some map $\varphi$ from $\Delta$ to nonempty words over $\Sigma$. Otherwise $w$ \emph{avoids} $p$. The Zimin words are $Z_1=A$, $Z_2=ABA$, $Z_3=ABACABA$, and $Z_{n+1}=Z_nX_{n+1}Z_n$ in general. Bean, Ehrenfeucht and McNulty~\cite{BEM79} and Zimin~\cite{Zim84} showed that a pattern is unavoidable (every sufficiently long word over every finite alphabet encounters it) if and only if it is encountered by some $Z_n$. Let $f(n,q)$ be the least $N$ such that every word of length $N$ over a $q$-letter alphabet encounters $Z_n$. Then $f(1,q)=1$ and $f(2,q)=2q+1$, and $n=3$ is the first case where the value is not known in closed form.
+
+What is known for $n=3$ is as follows.
+\begin{itemize}
+\item $f(3,2)=29$, as stated in Table~2.1 of Rorabaugh's thesis~\cite{Ror15} and in~\cite{CGarxiv}; the thesis lists the binary words of length $28$ that avoid $Z_3$ (its Appendix~A).
+\item Upper bounds for larger $q$ come from Rytter and Shur~\cite{RS15} and Rorabaugh~\cite{Ror15}. The table in Carayol and G\"oller~\cite{CGarxiv} lists $f(3,3)\le319$ and $f(3,4)\le 3169$, attributed to those two sources. We use this upper bound as stated and did not re-derive it.
+\item Conlon, Fox and Sudakov~\cite{CFS19} show $f(3,q)>2q!+q-1$, which is $14$ for $q=3$. Cooper and Rorabaugh~\cite{CR14} show that for fixed $q$ the lower bound for $f(n,q)$ is doubly exponential in $n$; this is asymptotic in $n$ and gives no specific value for $n=3$, $q=3$.
+\end{itemize}
+Since a word over two letters is also a word over three letters, $f(3,3)\ge f(3,2)=29$ is immediate. The new bound is a sharp increase on this.
+
+\begin{theorem}\label{thm:main}
+The word $w$ of length $125$ over $\{0,1,2\}$ given in the appendix has no factor $\varphi(ABACABA)$ with $\varphi(A),\varphi(B),\varphi(C)$ nonempty. Consequently $f(3,3)\ge126$, and $126\le f(3,3)\le319$.
+\end{theorem}
+
+The thesis of Rorabaugh~\cite{Ror15} contains a table of $f(n,2)$ and the binary words in its Appendix~A, and no ternary word avoiding $Z_3$; its general lower bounds are the asymptotic ones above. So we are not aware of any earlier lower bound for $f(3,3)$ above $29$. We have not seen a complete survey of the literature on this question, and have only compared against~\cite{CFS19,CG19,CR14,Ror15,RS15}.
+
+\section{Reformulation, the search and the check}
+
+A word contains an instance of $Z_3$ if and only if it has a factor of the form $XYX$ in which $Y$ is nonempty and $X$ is itself an instance of $Z_2$, that is $X=uzu$ with $u,z$ nonempty. Thus $X$ has length at least $3$ and a border $u$ with $2|u|<|X|$.
+
+\emph{Search.} We encoded ``there is a word of length $L$ over three letters with no such factor'' as a SAT problem. There is a variable for each (position, letter) pair, with exactly one letter per position, and an auxiliary variable for each pair of positions that is true exactly when the letters agree. For each start $i$ and length $a\ge3$ a variable indicates that the $a$ letters starting at $i$ form an instance of $Z_2$. For each such block and each later start $j\ge i+a+1$ the clause forbids the block from repeating at $j$. The symmetry of the alphabet is broken by requiring the first letter to be $0$ and letter $1$ to occur before letter $2$. We ran Kissat~4.0.4. For $L=125$ the solver returned a satisfying assignment after about $16$ minutes of wall-clock time ($3.4$ minutes of CPU time) on the author's machine. Runs for $L=135$, $L=136$ and $L=150$ were stopped after $20$, $50$ and $16.5$ minutes without a result, so we have no information on whether longer avoiders exist. A rough tree-size estimate for plain backtracking gave about $7\cdot10^{25}$ nodes, so exhaustive search for the longest avoider did not seem feasible this way.
+
+\emph{Check.} The model was decoded into the word $w$ of the appendix. The check does not depend on the SAT encoding or on the solver. It was done in two ways, by separately written programs.
+\begin{enumerate}
+\item A naive Python program enumerates every factor $s$ of $w$ and every $a\ge 3$ with $2a+1\le|s|$, and tests whether the prefix and suffix of $s$ of length $a$ are equal and whether that prefix has a border $u$ with $2|u|<a$.
+\item The regular expression \verb|(.+)(.+)\1(.+)\1\2\1| has a match in a word exactly when it encounters $ABACABA$. It finds no match in $w$, and it does match the positive control $01020101$.
+\end{enumerate}
+Both report that $w$ avoids $Z_3$. Moreover, $w$ cannot be extended: appending any of the three letters on the right, or prepending any of them on the left, creates an instance of $Z_3$. This does not show that $125$ is the maximum length of a ternary avoider.
+
+\begin{remark}
+The theorem is a finite statement about one explicit word, so a reader can confirm it directly from the appendix with any of the checks above. We have no proof of any upper bound beyond the literature.
+\end{remark}
+
+\section*{Use of AI tools}
+The AI system Claude (Anthropic) wrote the SAT encoding and the checking programs, ran the solver, and drafted this note, under the author's direction. The search and the checks were done by separate programs written in separate AI-assisted sessions; a further AI-assisted session reviewed the bibliography. No human referee has examined the note. The author takes responsibility for the content. The correctness of Theorem~\ref{thm:main} rests only on the word in the appendix and on the checks, which can be repeated in a few lines.
+
+\section*{Data and code availability}
+The word, the CNF generator, the solver log and the checkers are in the public repository
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results}\end{center}
+in the folder \texttt{words/zimin}.
+
+\appendix
+\section{The word}
+The word $w=w_1\cdots w_{125}$, in five rows of $25$ letters, grouped in fives.
+\begin{center}
+\ttfamily
+\begin{tabular}{l}
+00122 01002 20000 00221 00221\\
+00221 10221 10210 21001 12011\\
+20112 20011 11112 00120 01202\\
+02001 12121 22002 11002 11002\\
+11221 12210 12222 22001 10022
+\end{tabular}
+\end{center}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

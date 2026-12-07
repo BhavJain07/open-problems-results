@@ -1,0 +1,173 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\DP}{D\!P}
+
+\title[The Nos\'e--Hoover oscillator is not ergodic at $Q=1$]{The Nos\'e--Hoover oscillator is not ergodic at $Q=1$: a computer-assisted proof}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 37J40; Secondary 37M99, 65G40, 82C05}
+\keywords{Nos\'e--Hoover thermostat, ergodicity, Moser twist theorem, Birkhoff normal form, interval arithmetic, computer-assisted proof}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+The Nos\'e--Hoover thermostatted harmonic oscillator $\dot x=p$, $\dot p=-x-\zeta p$, $\dot\zeta=p^2-1$ preserves the Gibbs measure $e^{-(x^2+p^2+\zeta^2)/2}\,dx\,dp\,d\zeta$. Numerical experiments by Hoover and by Posch, Hoover and Vesely in the 1980s showed that this flow is not ergodic, because of invariant tori around stable periodic orbits. Rigorous proofs of non-ergodicity were known only in perturbative regimes, for example for large thermostat mass. We give, as far as we know, the first rigorous proof at the classical value $Q=1$. Using interval arithmetic we prove that the flow has an elliptic periodic orbit whose return map has non-resonant multipliers up to order four and a nonzero first Birkhoff coefficient. The Moser twist theorem then gives invariant solid tori of positive measure, whose complement also has positive measure.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Nos\'e--Hoover equations~\cite{Nose84,Hoover85} for a harmonic oscillator coupled to a thermostat variable $\zeta$ with thermostat mass $Q$ are
+\begin{equation}\label{eq:nh}
+\dot x=p,\qquad \dot p=-x-\zeta p,\qquad \dot\zeta=\frac{p^2-1}{Q}.
+\end{equation}
+The motivating hope was that the flow would sample the canonical distribution ergodically. For $Q=1$, the value used by Hoover~\cite{Hoover85}, it is known numerically that this fails: Posch, Hoover and Vesely~\cite{PHV86} found a regular region of invariant tori next to a chaotic sea (see also~\cite{HSH19}). Rigorous results on non-ergodicity so far concern perturbative regimes: Legoll, Luskin and Moeckel~\cite{LLM07} (arXiv:math/0511178) prove non-ergodicity of \eqref{eq:nh} for large $Q$ by applying the Moser invariant-curve theorem to an averaged problem, \cite{LLM09} treats non-harmonic potentials in a perturbative regime, and Butler~\cite{But16,But22} proves the existence of invariant tori near the high-temperature limit and for multi-dimensional integrable Hamiltonians coupled to a single thermostat. None of these covers $Q=1$. To our knowledge, no rigorous proof of non-ergodicity at $Q=1$ has been published.
+
+\begin{theorem}\label{thm:main}
+The flow of \eqref{eq:nh} with $Q=1$ is not ergodic with respect to the Gibbs measure $\mu$, $d\mu=e^{-(x^2+p^2+\zeta^2)/2}\,dx\,dp\,d\zeta$. More precisely, it has a periodic orbit $\gamma_1$ through $(x,p,\zeta)\approx(1.2144526500,0,0)$, of period approximately $5.5781$, that is surrounded by invariant two-dimensional tori. Each torus bounds an invariant solid torus of positive $\mu$-measure, and the complement of each such solid torus has positive $\mu$-measure.
+\end{theorem}
+
+The orbit is found by interval arithmetic as a fixed point of a Poincar\'e map. The proof that it is stable in the sense of KAM theory combines an interval enclosure of the return map and its Taylor coefficients up to order three, a Birkhoff normal form computed in ball arithmetic, and the Moser twist theorem. A second orbit $\gamma_2$ with the same properties is given in Table~\ref{tab:orbits}; one orbit suffices for Theorem~\ref{thm:main}.
+
+\section{The return map and the invariant area form}
+
+Let $f=(p,-x-\zeta p,p^2-1)$ be the vector field of \eqref{eq:nh} at $Q=1$ and $\rho=e^{-(x^2+p^2+\zeta^2)/2}$. Then $\operatorname{div}f=-\zeta$ and $\nabla\rho\cdot f=\rho\zeta$, so $\operatorname{div}(\rho f)=0$ and the flow preserves $\mu$, which is a finite measure of full support.
+
+Let $S=\{p=0,\ x>0\}$ with coordinates $(x,\zeta)$. On $S$ we have $\dot p=-x<0$, so $S$ is crossed transversally, always from $p>0$ to $p<0$. Let $P$ be the first-return map, defined and real-analytic near any point of $S$ whose orbit returns, by the implicit function theorem. The flux form $i_{\rho f}(dx\wedge dp\wedge d\zeta)$ restricted to $S$ is
+\[
+\omega=g\,dx\wedge d\zeta,\qquad g(x,\zeta)=x\,e^{-(x^2+\zeta^2)/2}>0 .
+\]
+Since $\operatorname{div}(\rho f)=0$, the form $\omega$ is invariant under return maps to a transversal section, so $P^*\omega=\omega$.
+
+\begin{lemma}\label{lem:chart}
+\begin{enumerate}
+\item At every fixed point $u^*$ of $P$, $\det\DP(u^*)=1$.
+\item The map $\Phi(x,\zeta)=(X,Z)$ with
+\[
+X=e^{-\zeta^2/2}\bigl(1-e^{-x^2/2}\bigr),\qquad Z=\zeta
+\]
+is a real-analytic orientation-preserving diffeomorphism from a neighbourhood of any point of $S$ onto its image, with $dX\wedge dZ=\omega$. So $\Phi P\Phi^{-1}$ is an exactly area-preserving real-analytic map.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(2) $\partial X/\partial x=x\,e^{-(x^2+\zeta^2)/2}=g>0$ and $dZ=d\zeta$, so $dX\wedge dZ=g\,dx\wedge d\zeta$. (1) The identity $g\,dx\wedge d\zeta=P^*(g\,dx\wedge d\zeta)$ gives $g(u)=g(P(u))\det\DP(u)$; at a fixed point $g(u^*)=g(u^*)\det\DP(u^*)$ and $g(u^*)>0$.
+\end{proof}
+
+Part~(1) is used in the computation below, so that the multipliers can be written as $\lambda^{\pm1}$ with $\lambda=e^{\ii\theta}$ from the trace alone. Part~(2) is needed for the application of the twist theorem.
+
+\section{Moser's twist theorem and the normal form}\label{sec:twist}
+
+Let $F$ be a real-analytic area-preserving map of a neighbourhood of $0\in\RR^2$ with $F(0)=0$ and with $DF(0)$ having eigenvalues $\lambda^{\pm1}$, $\lambda=e^{\ii\theta}$. Suppose $\lambda^k\ne1$ for $k=1,2,3,4$. Then there are complex coordinates $z$ (a real-analytic change of variables, formal to the required order) in which
+\[
+F(z)=\lambda z\bigl(1+q\,|z|^2\bigr)+O(|z|^4),\qquad q\in\ii\RR,
+\]
+the \emph{Birkhoff normal form to order three}. The rotation number of an orbit on a small invariant circle $|z|=r$ is $\rho(r)=\theta/2\pi+\operatorname{Im}(q)\,r^2/2\pi+O(r^4)$. With the area normalisation in which $|z|=r$ encloses area $\pi r^2$, the \emph{intrinsic twist} is
+\begin{equation}\label{eq:twist}
+\frac{d\rho}{dA}=\frac{\operatorname{Im}q}{2\pi^2}.
+\end{equation}
+
+\begin{theorem}[Moser; see {\cite[\S\S32--34]{SM71}}]\label{thm:moser}
+If in the above situation $q\ne0$, then every neighbourhood of $0$ contains an $F$-invariant simple closed analytic curve surrounding $0$ (in fact a set of positive area of such curves).
+\end{theorem}
+
+Our map $P$ is not given in such coordinates, so we compute the normal form in eigen-coordinates of $\DP(u^*)$, which are not area-preserving. We need to know that this does not affect whether $q\ne0$.
+
+Let $u^*$ be an elliptic fixed point as above. Let $v$ be an eigenvector of $\DP(u^*)$ for $\lambda$, and write $u-u^*=zv+\bar z\bar v+\dots$ so that $P$ becomes $z\mapsto\lambda z+F_2(z,\bar z)+F_3(z,\bar z)+\dots$. Removing the quadratic terms by $z=w+h_2(w,\bar w)$, where the coefficient of $w^m\bar w^{n}$ in $h_2$ is $F_{2;m,n}/(\lambda^{m-n}-\lambda)$ (for $m+n=2$ the denominators are nonzero since $\lambda\ne1$ and $\lambda^3\ne1$), the resonant cubic coefficient in $z\mapsto\lambda z+c\,z^2\bar z+\dots$ is
+\[
+c=\bigl[F_3+DF_2\cdot h_2\bigr]_{z^2\bar z},\qquad\text{and}\quad q'=c/\lambda .
+\]
+
+\begin{lemma}\label{lem:invariance}
+Let $\Psi$ be a real-analytic conjugacy between $P$ and an area-preserving map $\tilde F$ (for example $\Phi P\Phi^{-1}$ of Lemma~\ref{lem:chart}) near $u^*$. Let $q'$ be the quantity $c/\lambda$ computed for $P$ in the eigen-coordinates above, and $q$ the Birkhoff coefficient of $\tilde F$ in the normal form coordinates. Then $q'=q/s$ for some real $s>0$. In particular $q'\neq0$ if and only if $q\ne0$.
+\end{lemma}
+
+\begin{proof}
+Both maps are, after the above normalising transformations, of the form $G(z)=\lambda z+c\,z^2\bar z+O(4)$ with no quadratic terms and no other cubic terms, because the only resonant cubic monomial for $|\lambda|=1$, $\lambda^3\ne1$, $\lambda^4\ne 1$ is $z^2\bar z$ (the others are removable since $\lambda^{m-n}\neq\lambda$ for $m+n=3$, $(m,n)\ne(2,1)$). A real-analytic conjugacy $\varphi$ between two such maps $G,G'$ fixing $0$ has a linear part $L$ that commutes with $\operatorname{diag}(\lambda,\bar\lambda)$ in the complex coordinates. Hence $L$ is diagonal and, by reality, $L(z)=\sigma z$ for some $\sigma\in\mathbb{C}^\times$. Its quadratic part $\varphi_2$ satisfies the homological equation obtained from $\varphi\circ G=G'\circ\varphi$, which has only the zero solution, since $\lambda^{m-n}\ne\lambda$ for $m+n=2$. The cubic part of $\varphi$ cannot change the coefficient of $z^2\bar z$, because the corresponding terms cancel ($\lambda^{2}\bar\lambda=\lambda$). Comparing the coefficients of $z^2\bar z$ in $\varphi\circ G=G'\circ\varphi$ gives $\sigma c=c'\sigma^2\bar\sigma$, that is $c'=c/|\sigma|^2$. This is the uniqueness of the normal form to order three, and it gives the claim with $s=|\sigma|^2$.
+\end{proof}
+
+So it is enough to prove $c\ne0$ for the map $P$ in eigen-coordinates; we need not compute in area-preserving coordinates, and the \emph{sign} of the twist plays no role in the argument. (The value of $q'$ itself depends on the chosen eigenvector normalisation, but the intrinsic twist \eqref{eq:twist} does not; we report it in Table~\ref{tab:orbits}.)
+
+\section{The computation}\label{sec:comp}
+
+\emph{Enclosures.} The program \texttt{nhjet.cpp} uses the CAPD library~\cite{CAPD21} (version 6.1, $C^r$ Lohner algorithm with interval arithmetic). Given a box $U\subset S$, it returns enclosures of the return time, of $P$ on $U$, and of all Taylor coefficients of $P$ of orders $\le3$ over $U$ (via \texttt{ICnPoincareMap} and \texttt{computeDP}, which turn the jet of the flow into the jet of the Poincar\'e map). The enclosures are written as hexadecimal floating-point numbers and read exactly into balls of the Arb library~\cite{Arb17} (via python-flint) with $160$ bits of precision. All later computations are ball arithmetic.
+
+\emph{Existence of the fixed point.} For a centre $u_0$ and the box $U=u_0\pm10^{-7}$ we form the Krawczyk operator~\cite{Kra69}
+\[
+K(U)=u_0-C\,(P(u_0)-u_0)+\bigl(I-C(\DP(U)-I)\bigr)(U-u_0),
+\]
+with $C$ an approximate inverse of $\DP(u_0)-I$ (a floating-point matrix, which is legitimate since $C$ is arbitrary). We verify $K(U)\subset\operatorname{int}U$. Hence $P$ has exactly one fixed point $u^*\in U$.
+
+\emph{Ellipticity and non-resonance.} By Lemma~\ref{lem:chart}(1), $\det\DP(u^*)=1$. The enclosure of $\operatorname{tr}\DP(u^*)$ lies in $(-2,2)$, so the eigenvalues are $\lambda^{\pm1}$ with $\lambda=e^{\ii\theta}$, and $\theta/2\pi$ is enclosed. We check that this enclosure excludes $0,\frac14,\frac13,\frac12$, whence $\lambda^k\ne1$ for $k=1,\dots,4$. We use the exact eigenvector $v=(A_{01},\lambda-A_{00})$, where $A=\DP(u^*)$; this is an eigenvector for any matrix with trace $2\cos\theta$ and determinant $1$, so the ball enclosure contains the true eigenvector.
+
+\emph{Normal form.} Expanding $P$ about $u^*$ in the coordinates $z$ above, with the Taylor coefficients taken over $U\ni u^*$, we compute the homological denominators (verifying that they exclude zero), the quadratic corrector $h_2$ and the resonant coefficient $c$, and enclose $c/\lambda$. As a consistency check, $\operatorname{Re}(c/\lambda)$ must vanish for an area-preserving situation; its enclosure contains $0$. The program verifies $c\ne0$, i.e.\ that the enclosure of $\operatorname{Im}(c/\lambda)$ excludes zero.
+
+\emph{Results.} The computation takes about two seconds per orbit. Table~\ref{tab:orbits} lists the verified enclosures; $\tau=\operatorname{Im}(c/\lambda)$ in the eigenvector normalisation above, and $d\rho/dA$ is the intrinsic twist \eqref{eq:twist} obtained from these data.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+ & $\gamma_1$ & $\gamma_2$\\
+\midrule
+$x^*$ & $1.21445265000\pm3.2\cdot10^{-12}$ & $2.80267256320\pm2.1\cdot10^{-12}$\\
+$\zeta^*$ & $0\pm1.3\cdot10^{-12}$ & $0\pm6.0\cdot10^{-12}$\\
+period & $5.5780961\pm6.7\cdot10^{-8}$ & $8.019745\pm4.7\cdot10^{-7}$\\
+$\theta/2\pi$ & $0.16449685964\pm6.9\cdot10^{-12}$ & $0.2337387246\pm9.3\cdot10^{-11}$\\
+$\tau=\operatorname{Im}(c/\lambda)$ & $-0.03673395\pm4.9\cdot10^{-9}$ & $-0.007052\pm2.6\cdot10^{-7}$\\
+$d\rho/dA$ (intrinsic) & $\approx-2.1145\cdot10^{-3}$ & $\approx-5.76\cdot10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{Verified enclosures. $\operatorname{tr}\DP(u^*)=1.0235199042\pm8\cdot10^{-11}$ for $\gamma_1$. The distance of $\theta/2\pi$ to $\frac14$ is about $0.085$ for $\gamma_1$ and $0.016$ for $\gamma_2$. The intrinsic twists are converted from the enclosures of $\tau$ in floating point and are only quoted; the rigorous statement is $\tau\ne0$.}\label{tab:orbits}
+\end{table}
+
+The margins are large: $|\tau|$ is about $10^7$ times its radius for $\gamma_1$ and $3\cdot10^4$ times for $\gamma_2$.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+By Section~\ref{sec:comp}, $P$ has a fixed point $u^*$ with $\det\DP(u^*)=1$, $|\operatorname{tr}\DP(u^*)|<2$, $\lambda^k\ne1$ for $k\le4$, and $c\ne0$. By Lemma~\ref{lem:chart}(2), $F=\Phi P\Phi^{-1}$ is a real-analytic area-preserving map with an elliptic fixed point at $\Phi(u^*)$. By Lemma~\ref{lem:invariance} its first Birkhoff coefficient $q$ is nonzero, and the non-resonance hypotheses are unchanged by the conjugacy. Theorem~\ref{thm:moser} gives $F$-invariant analytic curves arbitrarily close to $\Phi(u^*)$; their preimages are $P$-invariant curves $\Lambda\subset S$ around $u^*$ of arbitrarily small diameter.
+
+Take such a curve $\Lambda$ inside a small neighbourhood $N\subset S$ of $u^*$ and let $D\subset S$ be the disc it bounds, which is $P$-invariant ($P$ is an orientation-preserving homeomorphism near $u^*$ because $\det\DP>0$, and $P(\Lambda)=\Lambda$). The flow saturation $T=\{\varphi_t(u): u\in D,\ 0\le t\le\tau(u)\}$ (with $\tau$ the return time) is flow-invariant and is a solid torus: it is the mapping torus of $P|_D$. By the flow-box theorem it has positive Lebesgue measure, hence positive $\mu$-measure, since $\rho>0$. If $N$ is small, $T$ lies in a tube around the periodic orbit, so the complement of $T$ contains a nonempty open set, which has positive $\mu$-measure because $\mu$ has full support. Hence $T$ is an invariant set with $0<\mu(T)<\mu(\RR^3)$, so $\mu$ is not ergodic. \qed
+
+\section{What is and is not rigorous}
+
+\emph{Proved in the text.} The invariance of $\mu$ and of $\omega$, the chart of Lemma~\ref{lem:chart}, the uniqueness argument of Lemma~\ref{lem:invariance}, the formula for $c$, and the passage from Theorem~\ref{thm:moser} to non-ergodicity. Theorem~\ref{thm:moser} itself is quoted from the literature.
+
+\emph{Computer-assisted.} The enclosures of $P$ and its Taylor coefficients over the boxes $U$, which are produced by CAPD with outward rounding; and the subsequent ball-arithmetic verification of the Krawczyk inclusion, the trace and angle bounds, and the nonvanishing of $c$.
+
+\emph{Trust base.} The conclusion is as reliable as the following unverified components. (i)~CAPD 6.1, including its $C^r$ Lohner algorithm, its Poincar\'e-map jet code and its implementation of directed rounding. The computations were run on Apple Silicon (ARM64), where CAPD uses native intervals with switching of the floating-point rounding mode through the control register, compiled with Apple clang and \texttt{-frounding-math}; we have not verified this code path formally, we only ran sanity checks (for instance, that the sum of $10^6$ copies of the interval $[0.1]$ encloses $10^5$). (ii)~python-flint and the Arb library. (iii)~Our own Python code, which parses the hexadecimal enclosures exactly, builds the Taylor models, and performs the Krawczyk test and the normal-form computation. Floating-point numbers enter only through the centre $u_0$ and the preconditioner $C$, which do not affect validity.
+
+\emph{Cross-checks (not part of the proof).} All quantities were recomputed in a fresh build and with an empty cache with identical output. Independently written non-rigorous double-precision code (a Taylor/automatic-differentiation integrator of order $24$) reproduces the fixed point, the period, the angle $\theta/2\pi$ and all $18$ Taylor coefficients of degrees one to three inside the rigorous enclosures. A separate normal-form computation in exactly area-preserving coordinates gives $d\rho/dA=-2.1145\cdot10^{-3}$ for $\gamma_1$ and $-5.761\cdot10^{-3}$ for $\gamma_2$, and a geometric measurement of the rotation number against enclosed $\omega$-area for orbits of $P$ near $u^*$, with a double-precision ODE solver and no jets, gives the slopes $-2.115\cdot10^{-3}$ and $-5.762\cdot10^{-3}$. These numbers are consistent with Table~\ref{tab:orbits}.
+
+\section{Use of AI tools}
+The computer-assisted proof, the code and this note were produced with substantial assistance from an AI system (Anthropic Claude) under the author's direction. The cross-checks above, and a line-by-line check of the argument and the code, were done in separate AI-assisted sessions; the independent recomputations are separate code without shared logic, not separate people. No human referee has checked the proof.
+
+\section*{Data availability}
+The source code (\texttt{nhjet.cpp}, \texttt{nh\_proof.py}), the cross-check programs and their outputs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{nose-hoover}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

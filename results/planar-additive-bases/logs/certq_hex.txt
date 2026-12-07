@@ -1,0 +1,15 @@
+hexA 1 3
+hexA 2 5
+hexA 3 9
+hexA 4 11
+hexA 5 15
+hexA 6 17
+hexR 1 5
+hexR 2 11
+hexR 3 17
+hexR 4 23
+hexR 5 29
+hexR 6 35
+hexR 7 41
+hexR 8 47
+hexR 9 53

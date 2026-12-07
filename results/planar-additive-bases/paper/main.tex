@@ -1,0 +1,167 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\kh}{k_{\mathrm{hex}}}
+\newcommand{\ka}{k_{\mathrm{anc}}}
+
+\title[Planar additive bases for hexagons and thin rectangles]{Minimal planar additive bases: a boundary lemma, hexagons, and thin rectangles}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11B13; Secondary 68R05, 52C05, 05B50}
+\keywords{planar additive bases, sum co-arrays, sparse arrays, triangular lattice, SAT solving, LRAT certificates}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+A planar additive basis for a finite set $T\subset\ZZ^2$ is a set $A$ with $A+A\supseteq T$. Kohonen, Koivunen and Rajam\"aki studied minimal bases of rectangles. I prove that if $P$ is a convex lattice polygon whose edges lie in three lattice directions, forming pairwise bases of $\ZZ^2$ (as for a rectangle together with a diagonal direction, or for a hexagon in the triangular lattice), then the lattice points of $\partial P$ form an additive basis of $2P\cap\ZZ^2$. For the triangular lattice this gives bases of size $6m$ for the hexagon of side $2m$ whose points are confined to the hexagon of side $m$. A SAT search with machine-checked LRAT proofs shows that $6m$ is optimal for $m=1,\dots,9$, and gives the optimal sizes $4,6,10,12,16,18$ of bases for hexagons of side $n=1,\dots,6$ with one vertex at the origin and points in the opposite cone. I also extend the table of minimal bases of rectangles of height $1$ and $2$ from width $11$ to width $40$; all lower bounds there are certified except the value $20$ at widths $37$--$40$ for height $2$, which depends on a solver verdict whose proof was too large to check. I correct a symmetry assumption that is unsound for sum bases.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $T\subset\ZZ^2$ let $k(T)$ be the least size of a set $A\subset\ZZ^2_{\ge0}$ with $A+A\supseteq T$, where $A+A=\{a+b: a,b\in A\}$. Kohonen, Koivunen and Rajam\"aki~\cite{KKR18} (KKR) introduced this for rectangles $T=[0,s_x]\times[0,s_y]$, writing $k(s_x,s_y)$. The motivation is sparse-array design for active sensing, for example MIMO radar and ultrasound: if the sensors sit at the points of $A$ and each one both transmits and receives, the pairwise sums $A+A$ form a virtual array, the \emph{sum co-array}, and a hole-free virtual aperture $T$ is obtained from as few physical elements as possible \cite{HK90,KKR18}. KKR give $k(s_x,s_y)$ for all $s_y\le s_x\le 11$ and for squares up to $s=13$ (the arXiv abstract says $11$; the journal version adds $s=12,13$), tables for the restricted case $A\subseteq[0,s_x/2]\times[0,s_y/2]$, and asymptotic bounds. They ask whether an efficiency $|T|/k^2$ above $1/4$ is possible (their Questions 22 and 23), and name non-rectangular, for example hexagonal, targets as a direction for further research, noting that hexagonal grids have been used in array processing~\cite{Hau68}. To the best of my knowledge, the hexagonal versions below and the rectangle values beyond width $11$ are new, but this rests on web and citation searches that could not exclude engineering-venue results; in particular the hexagonal \emph{centred} and \emph{anchored} variants are my own definitions, so priority there is for the questions rather than for a standard problem.
+
+The contents are as follows. Section~\ref{sec:lemma} proves a boundary lemma. Section~\ref{sec:hex} gives two hexagonal variants and exact values. Section~\ref{sec:rect} gives the new rectangle values. Section~\ref{sec:method} describes the method and what is, and is not, covered by the machine-checked proofs, including a correction concerning symmetry.
+
+\section{A boundary lemma}\label{sec:lemma}
+
+Fix $\varepsilon\in\{+1,-1\}$ and call the three families of lines $\{x=c\}$, $\{y=c\}$, $\{x+\varepsilon y=c\}$, $c\in\ZZ$, the \emph{lattice lines}. Any two lines from different families meet in a point of $\ZZ^2$, since the determinant of any two of the three normals $(1,0)$, $(0,1)$, $(1,\varepsilon)$ is $\pm1$. With $\varepsilon=-1$ and the identification of the triangular lattice with $\ZZ^2$ in the basis $(1,\omega)$ these are the three directions of the lattice. Coordinatewise addition in $\ZZ^2$ then is addition in the triangular lattice.
+
+\begin{theorem}[Boundary lemma]\label{thm:boundary}
+Let $P\subset\mathbb R^2$ be a convex polygon with non-empty interior whose vertices lie in $\ZZ^2$ and whose edges lie on lattice lines. Then $B=\partial P\cap\ZZ^2$ satisfies $B+B\supseteq 2P\cap\ZZ^2$.
+\end{theorem}
+
+\begin{proof}
+Let $t\in2P\cap\ZZ^2$ and $Q=t-P$. Then $Q$ is a convex lattice polygon with the same area as $P$, and $t/2\in P\cap Q$.
+
+\emph{Claim: $\partial P\cap\partial Q\ne\emptyset$.} Suppose not. The set $\partial Q$ is connected and disjoint from the closed set $\partial P$, so it lies entirely in the interior of $P$ or entirely outside $P$. In the first case $Q\subseteq P$ (a bounded convex region whose boundary lies in $P$), and since $Q$ and $P$ have the same area and $Q$ is a closed convex set, $Q=P$, so $\partial Q=\partial P$, contradicting disjointness. In the second case $\partial Q\cap P=\emptyset$, so $P$ (connected) lies either in the interior of $Q$ or outside $Q$; since $t/2\in P\cap Q$, we get $P\subseteq\operatorname{int}Q$, which makes the area of $P$ strictly smaller than that of $Q$, a contradiction.
+
+\emph{Claim: $\partial P\cap\partial Q$ contains a lattice point.} Take $x\in\partial P\cap\partial Q$, lying on an edge $e$ of $P$ and an edge $f$ of $Q$. These edges lie on lattice lines, since the edges of $Q=t-P$ lie on the lines $\{t-p\}$, again lattice lines because $t\in\ZZ^2$. If $e,f$ lie on lines from different families, $x$ is the intersection of those two lines, a lattice point. Otherwise they lie on the same line, so $e\cap f$ is a segment containing $x$ whose endpoints are endpoints of $e$ or of $f$, hence vertices of $P$ or $Q$, hence lattice points, and they lie in $\partial P\cap\partial Q$.
+
+So there is $a\in\ZZ^2$ with $a\in\partial P$ and $a\in\partial Q=t-\partial P$, i.e.\ $b=t-a\in\partial P$. Both $a,b$ are lattice points, so $t=a+b\in B+B$.
+\end{proof}
+
+\begin{corollary}\label{cor:hex}
+Let $H_m=\{(x,y)\in\ZZ^2:\max(|x|,|y|,|x+y|)\le m\}$ be the hexagon of side $m$ in the triangular lattice, so $|H_m|=3m^2+3m+1$ and $|\partial H_m\cap\ZZ^2|=6m$ for $m\ge1$. Then $\partial H_m\cap\ZZ^2$ is an additive basis of $H_{2m}$. Hence the smallest size $\kh(m)$ of a set $A\subseteq H_m$ with $A+A\supseteq H_{2m}$ satisfies $\kh(m)\le6m$.
+\end{corollary}
+
+Indeed $H_m$ is the lattice hexagon with edges on $x=\pm m$, $y=\pm m$, $x+y=\pm m$, and $2H_m=H_{2m}$. The efficiency $|H_{2m}|/(6m)^2=(12m^2+6m+1)/(36m^2)$ tends to $1/3$, to be compared with the value $1/4$ attained by the best known rectangle bases \cite{KKR18}.
+
+\begin{corollary}\label{cor:anch}
+For $n\ge1$ put $h=\lceil n/2\rceil$ and $P_n=\{(u,v):0\le u,v\le n,\ |u-v|\le h\}$ (a hexagon, edges on $\{u=c\},\{v=c\},\{u-v=c\}$, so $\varepsilon=-1$). Then $\partial P_n\cap\ZZ^2\subset\ZZ^2_{\ge0}$ has $3n+(n\bmod2)$ points and its sumset contains $T_n=\{(u,v):0\le u,v\le2n,\ |u-v|\le n\}$.
+\end{corollary}
+
+\begin{proof}
+$2P_n=\{0\le u,v\le2n,\ |u-v|\le2h\}\supseteq T_n$ since $2h\ge n$. The hexagon $P_n$ has vertices $(0,0),(h,0),(n,n-h),(n,n),(n-h,n),(0,h)$ with side lengths $h,\,n-h,\,h,\,h,\,n-h,\,h$ in lattice steps, summing to $4h+2(n-h)=2n+2h=3n+(n\bmod 2)$.
+\end{proof}
+
+For rectangles, the lemma with two directions is the construction behind the boundary basis $([0,h_x]\times\{0,h_y\})\cup(\{0,h_x\}\times[0,h_y])$ of KKR for even $s_x,s_y$. I checked Theorem~\ref{thm:boundary} by brute force on $1936$ hexagons in the family $\{0\le u\le p,\,0\le v\le q,\,-r_1\le u-v\le r_2\}$ with $p,q\le 8$, Corollary~\ref{cor:anch} for $n\le40$ and Corollary~\ref{cor:hex} for $m\le30$.
+
+\section{Hexagonal bases}\label{sec:hex}
+
+Identify the triangular lattice with $\ZZ^2$ in coordinates $(1,\omega)$, with $x+y$ or $u-v$ as the third direction depending on the variant. Two variants are considered, both analogues of the restricted and unrestricted problems of KKR.
+
+\begin{definition}
+\emph{Centred:} $\kh(m)$ is the minimum $|A|$ with $A\subseteq H_m$ and $A+A\supseteq H_{2m}$ (the physical aperture is half the virtual one). \emph{Anchored:} $\ka(n)$ is the minimum $|A|$ with $A\subseteq\ZZ^2_{\ge0}$ and $A+A\supseteq T_n=\{(u,v):0\le u,v\le2n,\,|u-v|\le n\}$, a hexagon of side $n$ with a vertex at the origin in which $A$ is confined to the cone $u,v\ge0$ at that vertex. Since $T_n$ is a down-set in the cone order, one may assume $A\subseteq[0,2n]^2$.
+\end{definition}
+
+\begin{theorem}\label{thm:hex}
+For $1\le m\le9$ one has $\kh(m)=6m$:
+\begin{center}
+\begin{tabular}{lccccccccc}
+\toprule
+$m$ & 1&2&3&4&5&6&7&8&9\\
+$|H_{2m}|$ & 19&61&127&217&331&469&631&817&1027\\
+$\kh(m)$ & 6&12&18&24&30&36&42&48&54\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $1\le n\le6$ one has $\ka(n)=3n+(n\bmod2)$:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$n$ & 1&2&3&4&5&6\\
+$|T_n|$ & 7&19&37&61&91&127\\
+$\ka(n)$ & 4&6&10&12&16&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\emph{Proof.} The upper bounds are Corollaries~\ref{cor:hex} and~\ref{cor:anch}; in addition each basis is stored explicitly and was rechecked by a separate program that uses no SAT code. For each of the $15$ cases the lower bound is the statement that the CNF encoding of ``$|A|\le k-1$'' is unsatisfiable, certified by an LRAT proof produced by CaDiCaL and verified by the formally verified checker \texttt{cake\_lpr} \cite{CHHKS17,THM21} (output ``\texttt{s VERIFIED UNSAT}''). The proof for $m=9$ is $613$ MB and took $674$ s to produce. What the checker certifies is the CNF; the encoding and the symmetry-breaking clauses are discussed in Section~\ref{sec:method}. \qed
+
+\begin{remark}
+For $\ka(7)$ the construction gives $22$; the solver reported that no basis of size $20$ exists (about $40$ minutes, not certified), and the case $21$ did not finish in an hour, so $\ka(7)\in\{21,22\}$ with the lower bound unproved. For $m=10$ the run for $59$ points was stopped after about $3.4$ hours of CPU time without a verdict. The sequence $\kh(m)=6m$ mirrors the restricted squares of KKR, where $k^*(s,s)=2s$ up to $s=46$.
+\end{remark}
+
+\section{New values for rectangles of height one and two}\label{sec:rect}
+
+KKR's table stops at $s_x=11$. The following values $k(s_x,1)$ and $k(s_x,2)$ were computed by SAT search for $12\le s_x\le40$, each with an explicit basis for the upper bound.
+
+\begin{center}\small
+\begin{tabular}{l|ccccccccccccccc}
+\toprule
+$s_x$ & 12&13&14&15&16&17&18&19&20&21&22&23&24&25&26\\
+$k(s_x,1)$ & 9&9&9&10&10&11&11&11&11&12&12&12&12&13&13\\
+$k(s_x,2)$ & 10&12&12&12&12&13&14&14&14&15&15&16&16&16&16\\
+\midrule
+$s_x$ & 27&28&29&30&31&32&33&34&35&36&37&38&39&40\\
+$k(s_x,1)$ & 13&13&14&14&14&14&15&15&15&15&16&16&16&16\\
+$k(s_x,2)$ & 17&17&18&18&18&18&19&19&19&19&\textbf{20}$^*$&\textbf{20}$^*$&\textbf{20}$^*$&\textbf{20}$^*$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The lower bounds are established as follows.
+\begin{itemize}
+\item At the widths $s_x=15,17,21,25,29,33,37$ (height $1$) and $13,17,18,21,23,27,29,33$ (height $2$), the lower bound is an LRAT-verified unsatisfiability proof for one fewer element, as in Section~\ref{sec:hex}. The same holds at the smaller widths $9,11$ (height $1$) and $9$ (height $2$), which anchor the first runs of the table by monotonicity. All other entries follow from monotonicity, $k(s_x,s_y)\ge k(i,j)$ for $i\le s_x$, $j\le s_y$ (restrict $A$ to $[0,i]\times[0,j]$; this uses $A\subset\ZZ_{\ge0}^2$), together with an explicit basis of the same size at the other end of each run.
+\item All of height $1$ and of height $2$ up to $s_x=36$ is thus certified.
+\item $^*$ \emph{The value $20$ at $s_x=37,\dots,40$ and height $2$ is solver-only.} It rests on the verdict ``unsatisfiable'' for $k(37,2)\le19$; the LRAT proof was about $1.4$ GB and could not be checked within the disk budget (the disk guard stopped the proof file, and the checker reported ``empty clause not derived'' on what was written). The upper bound $20$ is witnessed by explicit bases.
+\end{itemize}
+A proof for $k(33,2)\le18$ that failed in a first run of the checker (``clause index unavailable'') was accepted on a rerun with the identical CNF; I did not determine the cause of the first failure and treat it as a failed proof write.
+
+For $15\le s_x\le40$ and height one, the values satisfy $k(s_x,1)=\lfloor (s_x-1)/4\rfloor+7$; this is an observation on the computed range, not a theorem (it cannot hold for all $s_x$, since $k$ grows like $\sqrt{s_x}$ \cite{KKR18}).
+
+\section{Method, soundness, and a correction on symmetry}\label{sec:method}
+
+\emph{Encoding.} One Boolean variable per candidate point, an auxiliary variable per unordered pair of points for ``both chosen'', a clause for each target point stating that some pair sums to it, and a sequential-counter encoding of $|A|\le k$ with full equivalence. The encoder reproduces the KKR table of $k(s_x,s_y)$ for every rectangle tried ($s_x=4,\dots,8$ with $s_y=1,2,3$; $s_x=9,\dots,11$ with $s_y=1,2$) and $k(7,7)=14$.
+
+\emph{Forced points.} For rectangles $(0,0),(1,0),(0,1)$ lie in $A$, since each has a unique decomposition in $\ZZ^2_{\ge0}$. For centred hexagons the six vertices of $H_m$ lie in $A$, because a vertex $2u$ of $H_{2m}$ has only the decomposition $u+u$ in $H_m$. (In particular the corners of a rectangle are \emph{not} forced; for example $(s_x,0)=(s_x/2,0)+(s_x/2,0)$.)
+
+\emph{Symmetry breaking, and a correction.} Lex-leader constraints $x\le_{\mathrm{lex}}x\circ g$ are sound for a group $G$ of symmetries of the problem. For the centred hexagon, $G=D_6$ is sound: it acts linearly, fixes $0$, and preserves $H_m$ and $H_{2m}$, so it maps bases to bases. For the anchored hexagon, I used only the reflection $(u,v)\mapsto(v,u)$. For rectangles, the full dihedral group of the rectangle is \emph{not} a symmetry of the sum problem: a reflection $x\mapsto s-x$ sends $A$ to $s-A$, and $(s-A)+(s-A)=2s-(A+A)$ covers $[s,2s]$, not $[0,s]$ (for instance $A=\{0,1\}$ is a basis of $[0,2]$ but $2-A=\{1,2\}$ has sumset $\{2,3,4\}$). Only the transposition $(x,y)\mapsto(y,x)$ is a symmetry, and only for squares; this agrees with KKR's counts of minimal bases of the $9$-square, $3531$ in all and $1792=(3531+53)/2$ up to transposition. All rectangle rows above are non-square, so no symmetry breaking was used for them. I mention this because the dihedral reduction is the natural thing to try and it silently produces wrong lower bounds.
+
+\emph{What is not covered by \texttt{cake\_lpr}.} The checker verifies the CNF only. The soundness of the encoding, of the forced points and of the lex-leader clauses rests on the short arguments above and on the reproduction of KKR's tables. As a sanity check the centred instances $m=4,5$ for one fewer point were also solved without lex-leader constraints; both are unsatisfiable. The CNFs are generated deterministically and their SHA-256 values are listed in the data.
+
+\emph{What was not achieved.} No square $s\ge14$ was attempted beyond what the plain solver could do (KKR's search for $23$-element bases of the $11$-square alone took $1058$ hours of processor time), no rectangle of height $\ge3$ with $s_x\ge12$, and no offset one-dimensional bases. Whether efficiency above $1/4$ is possible for rectangles remains open; Corollary~\ref{cor:hex} shows that for centred hexagons it is $1/3$ in the limit.
+
+\section{Use of AI tools}\label{sec:ai}
+The search for the lemma and its proof, the encoder, the experiments and the proof-checking pipeline were produced with substantial assistance from an AI system (Anthropic Claude) under the author's direction. The claims and the references were rechecked in separate AI-assisted sessions. The proof of Theorem~\ref{thm:boundary} is short and given in full above; the finite computations are reproducible from the data. No part of this has been refereed.
+
+\section*{Data availability}
+The encoder, the drivers, the $94$ explicit witnesses, the certificate log (CNF hashes, solve times, proof sizes, checker verdicts) and the brute-force checkers are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{planar-additive-bases}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

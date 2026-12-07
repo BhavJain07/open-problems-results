@@ -1,0 +1,182 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\providecommand{\doi}{}\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Incomparable tilings of small cubes]{No cube of side at most nine can be tiled by pairwise incomparable boxes}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 05B45; Secondary 52C22, 68R05}
+\keywords{tiling, incomparable boxes, cuboids, cube dissection, exact cover, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Two integer boxes are \emph{incomparable} if neither fits inside the other with faces parallel. Croft, Falconer and Guy (Problem~C5) ask how few pairwise incomparable boxes can tile a cube. Jepsen found a tiling of the $10\times10\times10$ cube by seven such boxes. We prove by exhaustive computer search that no $n\times n\times n$ cube with $n\le 9$ can be tiled by two or more pairwise incomparable integer boxes. Hence $10$ is the smallest side of a cube that admits such a tiling. This settles a question that Georgiou recently described as apparently open. The search is exhaustive over all tilings, including those in which every piece has a full-length edge. A second, separately written exact-cover program agrees with the first on all $83$ boxes of size at most $7\times7\times7$. We also give explicit six-piece tilings of the boxes $3\times5\times9$, $7\times7\times8$ and $7\times8\times8$, and we determine which boxes with all sides at most $8$ admit such a tiling.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{box} is a set $[0,a]\times[0,b]\times[0,c]$ with positive integers $a,b,c$, and its \emph{type} is the multiset $\{a,b,c\}$. A box $P$ \emph{fits in} a box $Q$ if $P$ can be placed inside $Q$ with faces parallel to those of $Q$, that is, if some permutation of the sides of $P$ is at most the sides of $Q$ coordinatewise. Two boxes are \emph{incomparable} if neither fits in the other. In particular two incomparable boxes have different types.
+
+For rectangles, Reingold's problem on tilings by pairwise incomparable rectangles led to a long line of work. The question for boxes was posed by Grosek: how few pairwise incomparable boxes tile a cube? It is recorded as Problem~C5 in the book of Croft, Falconer and Guy~\cite{CFG91}, with the reference to Guy's article~\cite{Guy84}. Jepsen~\cite{Jep86} treated the three-dimensional case. According to Georgiou~\cite{Geo26}, Jepsen showed that no cube has a tiling by six incomparable boxes and gave a tiling of the $10\times10\times10$ cube by seven. Georgiou also calls this tiling \emph{non-trivial}, meaning that not every piece has the full cube edge among its dimensions, and he writes that whether $10$ is the smallest cube with a non-trivial incomparable tiling ``appears to be open''~\cite[Section~5]{Geo26}. His paper proves that the smallest square tileable by pairwise incomparable rectangles has side $27$~\cite[Theorem~1]{Geo26}.
+
+We answer the cube question for small sizes. We do not use Jepsen's paper, which we could not obtain; we rely on Georgiou's description of it.
+
+\begin{theorem}\label{thm:main}
+Let $1\le n\le 9$. The $n\times n\times n$ cube cannot be tiled by $k\ge 2$ pairwise incomparable integer boxes.
+\end{theorem}
+
+With Jepsen's seven-piece tiling of the $10$-cube, we obtain the following.
+
+\begin{corollary}\label{cor:ten}
+The smallest cube that can be tiled by two or more pairwise incomparable integer boxes has side $10$. In particular, $10$ is also the smallest cube with a non-trivial such tiling.
+\end{corollary}
+
+\noindent\emph{Relation to ``non-trivial''.} Theorem~\ref{thm:main} excludes all tilings with at least two pieces, whether or not they are non-trivial in Georgiou's sense. So it is formally stronger than the statement that no cube of side at most $9$ has a non-trivial tiling, and that statement follows from it. We do not need to treat the trivial tilings separately, and our search does not distinguish them. (If all pieces have a full edge in the same direction, the tiling is a tiling of the $n\times n$ square by incomparable rectangles, which is impossible for $n\le 26$ by Georgiou's Theorem~1. We do not use this.)
+
+To our knowledge, and as stated open by Georgiou~\cite{Geo26}, Theorem~\ref{thm:main} and Corollary~\ref{cor:ten} are new. We cannot exclude that Jepsen's paper or other recreational literature already contains them.
+
+\medskip
+The proof is a search. Section~\ref{sec:search} describes it and proves that its two pruning rules are sound. Section~\ref{sec:second} describes a second program, and Section~\ref{sec:results} gives the results, including the smallest tileable boxes. Section~\ref{sec:caveats} lists what has not been checked. Section~\ref{sec:ai} describes the use of AI tools.
+
+\section{The search}\label{sec:search}
+
+\subsection{Types}
+For a box with sides $a\le b\le c$ call $(a,b,c)$ its \emph{sorted type}.
+
+\begin{lemma}\label{lem:sorted}
+A box with sorted type $(a,b,c)$ fits in a box with sorted type $(a',b',c')$ if and only if $a\le a'$, $b\le b'$ and $c\le c'$.
+\end{lemma}
+\begin{proof}
+If $(a,b,c)\le(a',b',c')$ coordinatewise, the identity permutation shows that the first box fits. Conversely, suppose the sides $p_1,p_2,p_3$ of the first box and the sides $q_1,q_2,q_3$ of the second satisfy $p_i\le q_i$ for $i=1,2,3$ (this is the fitting condition, after relabelling the axes). Fix $k$ and let $I$ be the set of the $k$ indices $i$ for which $q_i$ is among the $k$ smallest values of the $q$'s. The $k$ values $p_i$, $i\in I$, are all at most the $k$th smallest $q$. So at least $k$ of the $p_i$ are at most the $k$th smallest $q$, which means that the $k$th smallest $p$ is at most the $k$th smallest $q$.
+\end{proof}
+
+
+\subsection{Corner filling}
+Fix a container $W\times H\times D$ with cells $(x,y,z)$, $0\le x<W$, and so on. We order cells by $(z,y,x)$ lexicographically. The search maintains a set of occupied cells and the set of types used so far. At each step let $c$ be the first unoccupied cell. In any completion of the current partial tiling, the tile $T$ that covers $c$ has a minimum corner $m$ with $m\le c$ coordinatewise, hence $m\le c$ in the order above. Since $m\in T$ is not covered by an earlier tile and every cell before $c$ is covered, $m=c$. So $T$ is anchored at $c$, and we branch over all boxes $d_x\times d_y\times d_z$ anchored at $c$ that fit in the free space (all orientations, so the three side lengths are assigned to the axes in all ways). A branch is allowed only if the sorted type of the new tile is incomparable with the sorted type of every earlier tile. Incomparability is irreflexive, so no type occurs twice. A tile of the type of the whole container is excluded: it would be the only tile, since every other box fits in it. Hence the search enumerates exactly the tilings with at least two pieces. The incomparability test uses precomputed bit masks, one per type, which are intersected as the search proceeds. By Lemma~\ref{lem:sorted}, incomparability of types is the componentwise test on sorted types.
+
+Run without any pruning (\texttt{inc3} without options), this procedure counts every tiling. This is the \emph{plain} mode.
+
+\subsection{Volume pruning}
+Let $F$ be the volume of the cells still free. All remaining tiles have pairwise distinct types, each incomparable with all types used so far. Hence $F$ is at most the sum of the volumes of the types that are still allowed. If this sum is smaller than $F$, the branch contains no tiling and we cut it. This rule removes no tiling and is therefore sound.
+
+\subsection{Symmetry breaking}
+The reflections $x\mapsto W-1-x$, $y\mapsto H-1-y$, $z\mapsto D-1-z$ map the container to itself, and map tilings to tilings with the same set of types. If $W=H=D$, so does every permutation of the three axes. Index the types in lexicographic order of their sorted triples. Call a tile a \emph{corner tile} if it contains one of the eight corner cells of the container. A tile with extent $[x,x+d_x)$ in the first axis contains a cell with first coordinate $0$ or $W-1$ exactly when $x=0$ or $x+d_x=W$, and similarly for the other axes; so a tile is a corner tile if and only if this holds in all three axes. This is the test in the code.
+
+Given a tiling, let $t^*$ be the corner tile of least type index. It is unique, because types are distinct. Apply the reflection that takes a corner cell of $t^*$ to the origin. The image is a tiling in which the tile at the origin is the corner tile of least type index. If the container is a cube, apply further an axis permutation that sorts the three edges of this tile as $d_x\le d_y\le d_z$. The permutation fixes the origin, permutes the corners, and does not change types, so the origin tile is still the corner tile of least type index. Therefore every tiling has an image satisfying both conditions:
+\begin{enumerate}
+\item the tile at the origin has the least type index among all corner tiles;
+\item if the container is a cube, the tile at the origin has $d_x\le d_y\le d_z$.
+\end{enumerate}
+The first tile placed by the search is always the one at the origin (the first free cell is the origin). The program imposes condition~(2) on that first tile, and imposes condition~(1) by rejecting any later corner tile whose type index is smaller than that of the first tile. A container has a tiling if and only if it has one satisfying (1) and~(2), so the pruning is sound for the question of existence. (It does not preserve the number of tilings.)
+
+\subsection{Termination and count}
+The \emph{pruned} mode uses volume pruning and symmetry breaking together. For the $9\times9\times9$ cube there are $164$ types. The run in pruned mode visited $1{,}656{,}054{,}623$ search nodes in $226$ seconds on one core and found no tiling.
+
+\section{A second program}\label{sec:second}
+
+The second program, \texttt{xc3}, uses a different formulation, and was written in a separate session without reusing the code of the first. It states the problem as an exact cover problem and solves it with Algorithm~X with dancing links~\cite{Knu00}. The options are all placements of a box inside the container, except the whole container. The primary items are the unit cells, each of which must be covered exactly once. There is a secondary item for every unordered pair $\{P,Q\}$ of types such that $P$ fits in $Q$ or $Q$ fits in $P$, including the pairs $\{P,P\}$; secondary items may be covered at most once. A placement of type $S$ covers every pair item that contains $S$. So two chosen placements can never have comparable or equal types. The test whether $P$ fits in $Q$ is done from the definition, over all six permutations. The program branches on the primary item with fewest remaining options and uses no symmetry breaking, so it counts all tilings.
+
+An independent checker, \texttt{verify.py}, takes a tiling printed by either search and verifies from the definitions that every piece lies inside the container, that every cell is covered exactly once, that there are at least two pieces, and that no piece fits in another (testing all axis permutations). All three tilings in Section~\ref{sec:results} were checked this way.
+
+\section{Results}\label{sec:results}
+
+\subsection{Cubes}
+For $n\le 8$, the pruned search finds no tiling of the $n$-cube, and for $n=9$ it finds none, as stated above. This proves Theorem~\ref{thm:main}.
+
+\subsection{Cross-check}
+For all $83$ boxes $a\times b\times c$ with $1\le a\le b\le c\le 7$ and $abc\ge2$, the plain search of the first program and the exact cover program of Section~\ref{sec:second} both find $0$ tilings, and the pruned mode also finds none. The pruned mode was not used to count tilings. We note that all $83$ outcomes are zero, so this comparison does not test the programs on a positive instance. As positive controls, for the box $3\times5\times9$ both programs find the same number, $8$, of tilings, and the plain first program finds $16$ tilings of $7\times7\times8$. The pruned mode finds a tiling of each of the boxes in Table~\ref{tab:boxes} that has one.
+
+\subsection{Tileable boxes}
+We swept the boxes $a\times b\times c$ with $a\le b\le c$ in pruned mode. The sweep is complete for $c\le8$, that is, all $119$ boxes with $2\le abc$. Among these, exactly two admit a tiling by pairwise incomparable boxes: $7\times7\times8$ and $7\times8\times8$. For $c=9$ the sweep covers $28$ of the $44$ boxes other than the cube (the $16$ missing ones include all boxes $a\times9\times9$ with $a\le 8$), and the cube is done separately. The tileable ones found are listed in Table~\ref{tab:boxes}. No box with $c\ge10$ was searched. Thus we do not claim that $3\times5\times9$ is the tileable box of least volume.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+boxes swept & coverage & tileable boxes found \\
+\midrule
+$c\le 8$ & all 119 & $7\times7\times8$, $7\times8\times8$ \\
+$c=9$, $b\le 9$, not a cube & 28 of 44 & $3\times5\times9$, $3\times8\times9$, $5\times8\times9$, $7\times7\times9$, $7\times8\times9$ \\
+$9\times9\times9$ & the one box & none \\
+\bottomrule
+\end{tabular}
+\caption{Boxes $a\le b\le c$ with a tiling by pairwise incomparable boxes, as found by the sweep.}\label{tab:boxes}
+\end{table}
+
+\subsection{Three explicit tilings}
+Each tiling below has six pieces. A piece is written $(x,y,z;\,d_x,d_y,d_z)$, giving the corner with the least coordinates and the extents along the three axes. Each was checked by \texttt{verify.py}.
+
+\medskip\noindent\textbf{The box $3\times5\times9$} ($W=3$, $H=5$, $D=9$):
+\[
+\begin{array}{lll}
+(0,0,0;\,1,1,9) & (1,0,0;\,2,5,2) & (0,1,0;\,1,4,6)\\
+(1,0,2;\,2,1,7) & (1,1,2;\,2,4,4) & (0,1,6;\,3,4,3)
+\end{array}
+\]
+with sorted types $1\!\times\!1\!\times\!9$, $2\!\times\!2\!\times\!5$, $1\!\times\!4\!\times\!6$, $1\!\times\!2\!\times\!7$, $2\!\times\!4\!\times\!4$, $3\!\times\!3\!\times\!4$.
+
+\medskip\noindent\textbf{The box $7\times7\times8$} ($W=7$, $H=7$, $D=8$):
+\[
+\begin{array}{lll}
+(0,0,0;\,1,4,8) & (1,0,0;\,4,4,5) & (5,0,0;\,2,7,5)\\
+(0,4,0;\,5,3,5) & (1,0,5;\,6,4,3) & (0,4,5;\,7,3,3)
+\end{array}
+\]
+with sorted types $1\!\times\!4\!\times\!8$, $4\!\times\!4\!\times\!5$, $2\!\times\!5\!\times\!7$, $3\!\times\!5\!\times\!5$, $3\!\times\!4\!\times\!6$, $3\!\times\!3\!\times\!7$.
+
+\medskip\noindent\textbf{The box $7\times8\times8$} ($W=7$, $H=8$, $D=8$):
+\[
+\begin{array}{lll}
+(0,0,0;\,4,8,1) & (4,0,0;\,3,5,6) & (4,5,0;\,3,3,8)\\
+(0,0,1;\,4,5,5) & (0,5,1;\,4,3,7) & (0,0,6;\,7,5,2)
+\end{array}
+\]
+with sorted types $1\!\times\!4\!\times\!8$, $3\!\times\!5\!\times\!6$, $3\!\times\!3\!\times\!8$, $4\!\times\!5\!\times\!5$, $3\!\times\!4\!\times\!7$, $2\!\times\!5\!\times\!7$.
+
+\medskip
+The $7\times7\times8$ tiling extends to a seven-piece tiling of $7\times7\times9$ by adding the slab $(0,0,8;\,7,7,1)$, whose type $1\times7\times7$ is incomparable with all six types above. So six pieces suffice for these non-cubes, whereas no cube has a six-piece tiling according to~\cite{Geo26}.
+
+\section{What has not been checked}\label{sec:caveats}
+
+\begin{itemize}
+\item The pruned mode, with volume pruning and symmetry breaking, was compared against the plain search only for boxes of size at most $7\times7\times7$, where every outcome was zero. The proof of Theorem~\ref{thm:main} for $n=8$ and $n=9$ depends on the soundness arguments of Section~\ref{sec:search}, which we believe are correct, and on the implementation of them. The $9\times9\times9$ run was not repeated with the exact cover program or with the plain search, which is too slow for this size.
+\item The sweep for boxes with $c=9$ is incomplete: only $28$ of the $44$ non-cube boxes, and the cube, were run.
+\item Jepsen's paper~\cite{Jep86} was not available to us. We rely on Georgiou~\cite{Geo26} for the statements that Jepsen has a seven-piece tiling of the $10$-cube and that no cube has a six-piece tiling. We did not reproduce his tiling. Corollary~\ref{cor:ten} depends on his construction.
+\item All programs and proofs were written with AI assistance (Section~\ref{sec:ai}). The two search programs are separate code, but not the work of separate people.
+\item The programs use a fixed maximum side length ($16$ for the first, $12$ for the second) and were not run beyond the sizes stated.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+
+This work was done with the AI system Claude (Anthropic) under the author's direction. The AI system found the approach, drafted the search programs and the proofs of soundness, ran the computations and drafted this text. The second implementation, the exact cover program, and the checker \texttt{verify.py} were written in separate AI-assisted sessions from the first program. ``Separately written'' means separate code, written without reusing the logic of the first; it does not mean written by different people. The author directed the project and takes responsibility for the claims, but did not verify the programs line by line.
+
+\section*{Data and code availability}
+All sources, logs and the tilings are in the folder \texttt{incomparable-tiling} (sources in \texttt{src}, logs in \texttt{logs}, the cross-check script in \texttt{scripts}) of the public repository
+\begin{center}\url{https://github.com/BhavJain07/open-problems-results}\end{center}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

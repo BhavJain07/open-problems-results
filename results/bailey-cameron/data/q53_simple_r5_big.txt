@@ -1,0 +1,10 @@
+### simple r=5 n=13
+read=0 connected=0 hits=0
+A(sumR) best=0.000000000000 count=0
+earliest W: count=0
+### simple r=5 n=14
+read=3459383 connected=3459383 hits=0
+A(sumR) best=37.342258110214 count=1
+  M?AEFBo}BwFoFoBw?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 70 0 1190 960 24790 40320 550598 1276992 12649270 36495360 297123110 992462016 7089455254 count=1
+  M??E@c}NeYXg}?|?? sumR=37.342414860681

@@ -1,0 +1,6 @@
+### simple r=3 n=20
+read=510489 connected=510489 hits=0
+A(sumR) best=172.069838056680 count=1
+  S????A?O@_D?`AWGPA?c_@`?B_AI??q??  q52conc=ok rgd=1 q52dist=ok
+earliest W: 60 0 300 0 1836 392 12732 7416 95620 95920 756420 1063088 6199260 10887600 52095420 106582656 445817052 1014952184 3866409500 count=1
+  S????A?O@_D?`AWGPA?c_@`?B_AI??q?? sumR=172.069838056680

@@ -1,0 +1,160 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathrm{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title[Two questions of Bailey and Cameron on optimal block designs]{Two questions of Bailey and Cameron on optimal block designs of block size two have negative answers}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 62K05; Secondary 05C50, 05C12, 05B05}
+\keywords{optimal block designs, effective resistance, A-optimality, regular graphs, closed walks, computer-assisted proof}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+For block size two, a block design is a loopless multigraph, and the pairwise variances of treatment contrasts are proportional to effective resistances. Bailey and Cameron asked whether in an optimal design a larger concurrence always forces a smaller variance (Question~5.2, first part), and whether among equireplicate designs the one with the lexicographically earliest sequence of closed-walk counts, in the sense of Paterson, is always A-optimal (Question~5.3). Both have negative answers. For the first, the design on seven treatments and ten blocks given by $K_{3,3}$ with one edge subdivided is the unique A-optimal and the unique D-optimal design; one of its edges has resistance $9/13$ while a non-adjacent pair has resistance $2/3$. For the second, among the $3{,}459{,}383$ connected $5$-regular graphs on $14$ vertices the earliest walk sequence belongs to a unique graph, which is beaten in the A-criterion by the circulant $C_{14}(1,4,7)$, by exactly $1787/11400285$ in the sum of resistances. All values are exact rational numbers recomputed by short scripts. I also record two elementary lemmas that explain how such failures arise, the ranges in which Question~5.3 does hold, and, as a remark, smallest counterexamples to Question~5.1, which the original authors had already answered.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In the survey \cite[\S5.2, ``Conjectures and refutations'']{BC09}, Bailey and Cameron list several questions on how the statistical quality of a block design is reflected in the geometry of its concurrence graph. This note answers two of them for block size $k=2$, where a design in $D(v,b,2)$ is simply a loopless multigraph with $v$ vertices and $b$ edges. I use the following notation.
+
+Let $\Gamma$ be a connected loopless multigraph on $v$ vertices, with $\lambda_{ij}$ edges between $i$ and $j$ (the \emph{concurrence}), valencies $d_i=\sum_j\lambda_{ij}$ (the \emph{replications}) and Laplacian $L=\operatorname{diag}(d)-\Lambda$. The effective resistance between $i$ and $j$ is $\R_{ij}=(e_i-e_j)^{\top}L^{+}(e_i-e_j)$, where $L^+$ is the Moore--Penrose inverse. The variance $V_{ij}$ of the best linear unbiased estimator of the difference of treatments $i$ and $j$ is a positive constant (depending only on the block size and the error variance) times $\R_{ij}$ \cite{BC09}, so every statement about $V_{ij}$ below is a statement about $\R_{ij}$. A design is \emph{A-optimal} if it minimises $\sum_{i<j}\R_{ij}$ in $D(v,b,2)$ and \emph{D-optimal} if it maximises the number $\tau$ of spanning trees. It is \emph{equireplicate} if all $d_i$ are equal, i.e.\ $\Gamma$ is regular. Writing $W_m$ for the number of closed walks of length $m$ in $\Gamma$, Paterson~\cite{Pat83} proposed to order equireplicate designs lexicographically by $(W_2,W_3,W_4,\dots)$ and argued heuristically that an A-optimal design has the earliest sequence. The three questions are the following (quoted from~\cite{BC09}).
+
+\begin{itemize}
+\item \textbf{Question 5.1.} In a loopless graph, is it true that the maximal value of the effective resistance $R_{ij}$ is achieved for some pair of vertices $\{i,j\}$ whose distance apart in the graph is maximal?
+\item \textbf{Question 5.2.} Suppose that a design is optimal in $D(v,b,k)$, or in the equireplicate subclass of that. Is it true that, for that design, if $\lambda_{ij}>\lambda_{mn}$ then $V_{ij}<V_{mn}$? If the design is a regular-graph design, is it true that, if the distance between $i$ and $j$ in the graph in question is less than the distance between $m$ and $n$ then $V_{ij}<V_{mn}$?
+\item \textbf{Question 5.3.} Is it true, that among equireplicate designs, a design with the earliest sequence is A-optimal?
+\end{itemize}
+
+\noindent
+Question~5.1 was answered in the negative by the authors themselves \cite[\S6.6, Example~2]{BC11} (the $3$-cube with two leaves attached to one vertex); see Remark~\ref{rem:q51} for smaller examples. I could not find an answer to Questions~5.2 and~5.3 in the literature I could access, but I did not search the citing literature exhaustively, so I claim priority with that caveat.
+
+\begin{theorem}\label{thm:q52}
+The first part of Question~5.2 has a negative answer, already for $v=7$, $b=10$, $k=2$: the multigraph $K_{3,3}$ with one edge subdivided is the unique A-optimal design and the unique D-optimal design in $D(7,10,2)$, and it has an edge with $\R=9/13$ and a non-adjacent pair with $\R=2/3<9/13$.
+\end{theorem}
+
+\begin{theorem}\label{thm:q53}
+Question~5.3 has a negative answer for $v=14$, $r=5$, $b=35$: the $5$-regular graph $G$ with the lexicographically earliest closed-walk sequence is unique, and it is not A-optimal. The circulant $H=C_{14}(1,4,7)$ satisfies
+\[
+\sum_{i<j}\R_{ij}(G)-\sum_{i<j}\R_{ij}(H)=\frac{60308}{1615}-\frac{263599}{7059}=\frac{1787}{11400285}>0 .
+\]
+\end{theorem}
+
+\section{Question 5.2: concurrence and variance}
+
+\subsection{The design \texorpdfstring{$D_0$}{D0}.}
+Let $D_0$ be the graph on $\{0,\dots,6\}$ with edges $04,06,14,15,16,24,25,26,03,35$. This is $K_{3,3}$ with sides $\{0,1,2\}$ and $\{4,5,6\}$ in which the edge $05$ is replaced by the path $0\,3\,5$. All concurrences are $0$ or $1$, and the valencies are $(3,3,3,2,3,3,3)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:q52}]
+I generated every connected loopless multigraph with $7$ vertices and $10$ edges (there are $4{,}457$) with \texttt{geng} and \texttt{multig} from nauty~\cite{MP14} and recomputed, in exact rational arithmetic (Python \texttt{fractions}, Gaussian elimination on $L+\tfrac1v J$), the value $\sum_{i<j}\R_{ij}$ and the number of spanning trees of each. The minimum of $\sum\R_{ij}$ is $584/39$, attained only by $D_0$; the next value is $170/11$. The maximum of $\tau$ is $117$, attained only by $D_0$; the next value is $110$. The resistances in $D_0$ are
+\[
+\R\in\{\tfrac{22}{39},\tfrac{23}{39},\tfrac{9}{13}\}\ \text{on edges},\qquad
+\R\in\{\tfrac23,\tfrac{29}{39},\tfrac{10}{13},\tfrac{38}{39}\}\ \text{on non-edges},
+\]
+and specifically $\R_{35}=9/13$ with $\lambda_{35}=1$, while $\R_{12}=2/3$ with $\lambda_{12}=0$. Since $9/13>2/3$, the implication ``$\lambda_{35}>\lambda_{12}\Rightarrow V_{35}<V_{12}$'' fails. The value $\R_{12}=2/3$ also follows by hand from Lemma~\ref{lem:twin} below, since vertices $1$ and $2$ are non-adjacent twins of valency $3$.
+\end{proof}
+
+\subsection{Other failures.}
+The same phenomenon occurs repeatedly. Exact recomputation of the optima, followed by the check of the implication, gives strict failures for a design that is simultaneously the unique A-optimal and the unique D-optimal one in the following cases of $D(v,b,2)$ over all multigraphs: $(8,13)$, with an edge of $\R=3/5$ against a non-edge of $\R=1/2$; and $(8,14)$, where the A-optimal design has an edge with $\R=30/53$ against a non-edge with $1/2$, and the D-optimal design $11/20$ against $1/2$. Over simple graphs, the unique optima for $v=9$ and $b\in\{15,16,17,19,24\}$ fail in the same way. For $v=10$ and thirteen values of $b$ between $16$ and $39$, I found failures by a floating-point screen that I did not recheck in exact arithmetic; they are not claimed here. Every strict failure found in the A- or D-optimal case has $2b/v$ not an integer, so none of these designs is equireplicate. The part of Question~5.2 concerning the equireplicate subclass is therefore \emph{not} answered by this note. The second sentence of Question~5.2 (distance in regular-graph designs) also has no counterexample in my searches: among the $61$ A-, D- or E-optimal regular-graph designs found in $D(v,b,2)$ in the searched range, variance is strictly increasing with distance. The searched range was all multigraphs with $v\le7$ (so $b\le22$) and with $v=8$, $b\le17$, and all simple graphs with $v\le10$.
+
+\subsection{A mechanism.}
+Two elementary lemmas explain these failures.
+
+\begin{lemma}[Twins]\label{lem:twin}
+Let $i\ne j$ be vertices with $\lambda_{ik}=\lambda_{jk}$ for all $k\notin\{i,j\}$ and common valency $d$, and let $\mu=\lambda_{ij}$. Then $e_i-e_j$ is an eigenvector of $L$ with eigenvalue $d+\mu$, and hence $\R_{ij}=2/(d+\mu)$. In particular, non-adjacent twins of valency $d$ have $\R_{ij}=2/d$.
+\end{lemma}
+
+\begin{proof}
+The $k$th coordinate of $L(e_i-e_j)$ for $k\notin\{i,j\}$ is $-\lambda_{ki}+\lambda_{kj}=0$. The $i$th coordinate is $d_i+\lambda_{ji}=d+\mu$ and the $j$th is $-\lambda_{ij}-d_j=-(d+\mu)$. Since $e_i-e_j$ is orthogonal to the kernel $\langle\mathbf 1\rangle$ of $L$, we get $L^+(e_i-e_j)=(d+\mu)^{-1}(e_i-e_j)$ and so $\R_{ij}=2/(d+\mu)$.
+\end{proof}
+
+\begin{lemma}[Shorting]\label{lem:short}
+If $\lambda_{uv}=1$ then $\R_{uv}\ge\dfrac{d_u+d_v-2}{d_ud_v-1}$.
+\end{lemma}
+
+\begin{proof}
+By Rayleigh's monotonicity law, identifying all vertices other than $u,v$ to a single vertex $w$ cannot increase $\R_{uv}$. In the resulting network $u$ and $v$ are joined by one edge, $u$ and $w$ by $d_u-1$ edges and $v$ and $w$ by $d_v-1$ edges. The resistance of the path through $w$ is $\frac1{d_u-1}+\frac1{d_v-1}$ (infinite if a denominator vanishes, in which case the formula still holds), and in parallel with a unit resistor it gives $\frac{d_u+d_v-2}{(d_u-1)(d_v-1)+d_u+d_v-2}=\frac{d_u+d_v-2}{d_ud_v-1}$.
+\end{proof}
+
+\begin{corollary}
+If a connected multigraph contains non-adjacent twins of valency $d$ and an edge $uv$ of multiplicity one with $(d_u+d_v-2)/(d_ud_v-1)>2/d$, then $\R_{uv}>\R_{ij}$ for these twins $i,j$ although $\lambda_{uv}=1>0=\lambda_{ij}$. This holds, for example, whenever $d\ge4$ and some vertex of valency $2$ lies on a simple edge.
+\end{corollary}
+
+For example, take $K_{2,4}$ with parts $\{a,b\}$ and $\{x_1,\dots,x_4\}$ and add a vertex $u$ joined to $x_1$ and $x_2$. Then $\R_{ab}=1/2$ by Lemma~\ref{lem:twin}, while $\R_{ux_1}=2/3\ge 3/5>1/2$ by exact computation and Lemma~\ref{lem:short}. This graph is not claimed to be optimal. The shorting bound is only a sufficient condition: in $D_0$ it gives $3/5$ for the edge $35$, which is below $2/3$, and the true value $9/13$ is needed; in $D(9,17,2)$ the bound gives only $1/2$, against a true value $4/7$, and the twin value is $1/2$.
+
+The heuristic reason these lemmas bite on optimal designs is that when $v\nmid 2b$ the optimal designs found are nearly complete bipartite. They contain twin pairs, with $\R=2/3$, $1/2$ or $2/5$ in the examples, next to edges at low-valency vertices, and such edges lie on small cuts and carry large resistance. This is an observation about the examples, not a theorem.
+
+\section{Question 5.3: Paterson's walk sequence}
+
+\subsection{The two graphs.}
+For a connected $r$-regular multigraph on $v$ vertices, $L=rI-\Lambda$ and expanding $L^{+}=\sum_{m\ge0}\Lambda^m/r^{m+1}$ on $\mathbf 1^{\perp}$ gives $\operatorname{tr}L^{+}=\sum_{m\ge0}(W_m-r^m)/r^{m+1}$, where only the terms $m\ge2$ depend on the design (this is Paterson's expansion \cite{Pat83}), and $\sum_{i<j}\R_{ij}=v\operatorname{tr}L^{+}$. Let
+\[
+G=\texttt{M??E@c\}NeYXg\}?|??},\qquad H=\texttt{M?AEFBo\}BwFoFoBw?}
+\]
+in graph6 notation; $H$ is the circulant $C_{14}(1,4,7)$ (isomorphic to $C_{14}(2,3,7)$). Both are triangle-free, $5$-regular and connected on $14$ vertices.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& $G$ (earliest sequence) & $H$ (A-optimal)\\
+\midrule
+$|\mathrm{Aut}|$ & $128$ & $28$\\
+$W_2,W_3,W_4,W_5$ & $70,0,1190,\mathbf{960}$ & $70,0,1190,\mathbf{980}$\\
+$\sum_{i<j}\R_{ij}$ & $60308/1615\approx37.342415$ & $263599/7059\approx37.342258$\\
+spanning trees $\tau$ & $116{,}280{,}000$ & $116{,}268{,}789$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:q53}]
+All $3{,}459{,}383$ connected $5$-regular graphs on $14$ vertices were generated with \texttt{geng}. For each, the closed-walk counts $W_m=\operatorname{tr}\Lambda^m$ were computed as exact integers and the sequences were compared lexicographically; the earliest sequence $(70,0,1190,960,\dots)$ is attained by $G$ alone. Every loopless regular multigraph with a repeated edge has $W_2=\sum_{i,j}\lambda_{ij}^2>vr=70$, so $G$ also has the earliest sequence among all equireplicate designs in $D(14,35,2)$. A second exhaustive pass gives $H$ as the unique minimiser of $\sum\R_{ij}$ among the simple $5$-regular graphs. The script \texttt{cert\_q53.py} recomputes both graphs from their graph6 strings, checks regularity, computes $L^+$ exactly, and verifies the first difference $W_5(G)=960<980=W_5(H)$ and the difference of resistance sums stated in Theorem~\ref{thm:q53}. In particular $G$ is the earliest design but is strictly worse than $H$ in the A-criterion.
+\end{proof}
+
+\subsection{Why Paterson's heuristic fails here.}
+The series for $\operatorname{tr}L^{+}$ converges like $(\theta_{\min}/r)^m$, where $\theta_{\min}$ is the smallest adjacency eigenvalue. For $G$ the adjacency spectrum contains $\approx-4.372$, a root of $x^2+3x-6$, close to $-5$, so the ratio is $0.874$: the tail beyond $W_5$ outweighs the advantage at $W_5$ of having two fewer pentagons ($G$ has $96$, $H$ has $98$). The lexicographic order is thus a safe proxy only when the spectrum stays away from $-r$. The two designs also disagree on other criteria: $H$ is E-better (the smallest non-zero Laplacian eigenvalue is $\approx3.198$ against $3$) while $G$ is D-better.
+
+\subsection{Where Question 5.3 does hold.}
+In each of the following classes the earliest sequence is attained by a unique design which is also the unique A-optimal one (exhaustive enumeration with \texttt{geng}, exact comparison of the top candidates; these runs are recorded in the data files but only the case $(14,5)$ is re-derived by the exact script above):
+\begin{itemize}
+\item simple $r$-regular graphs: $r=3$, $n\le20$; $r=4$, $n\le16$; $r=5$, $n\le12$; $r=6$, $n\le13$; complements of $2$- and $3$-regular graphs, $n\le16$;
+\item regular multigraphs with $v\le7$ vertices and every $r\le 2v$ (33 classes);
+\item partial enumerations: cubic graphs of girth $\ge5$ on $20$ vertices, and triangle-free quartic graphs on $16$ to $18$ vertices.
+\end{itemize}
+A switch-annealing search found nothing better than the Clebsch graph at $(16,5)$ (sum of resistances $50$), and for the Higman--Sims graph at $(100,22)$ found $460.41$ against $458.33$ for it. These two searches are heuristic and prove nothing.
+
+\begin{remark}\label{rem:q51}
+Question 5.1 was answered by Bailey and Cameron in~\cite[\S6.6, Example~2]{BC11}. Exhaustive enumeration shows the following minimal cases. Among simple graphs there is no counterexample on at most $6$ vertices; the smallest has $v=7$, $b=8$: $K_{2,3}$ with two leaves attached to one vertex of the $3$-element part, where the two leaves have $\R=2$ at distance $2$ while every pair at the diameter $3$ has $\R\le5/3$. There are $30$, $824$ and $29{,}841$ simple counterexamples on $7$, $8$ and $9$ vertices. Among multigraphs the smallest has $v=4$: the $4$-cycle with edge multiplicities $3,2,1,2$ in cyclic order, whose single edge has $\R=4/7$, while both diagonals have $\R=15/28$. No counterexample has $b\le6$ blocks. The failure is unbounded: take five layers of $m$ vertices with consecutive layers completely joined, and attach two leaves to one vertex of the middle layer. Pairs at the diameter $4$ are those between the outer layers, and have $\R=2/m+2/m^2$ (the layers between them are equipotential by symmetry, and the leaves carry no current), while the two leaves have $\R=2$ at distance $2$. The ratio of the two is $m^2/(m+1)\to\infty$.
+\end{remark}
+
+\section{Use of AI tools}\label{sec:ai}
+The searches, the exact-arithmetic scripts and the first drafts of the arguments in this note were produced with substantial assistance from an AI system (Anthropic Claude) under the author's direction. The claims and the references were rechecked in separate AI-assisted sessions, and the exact certificates for Theorems~\ref{thm:q52} and~\ref{thm:q53} were re-run for this note. Neither result has been independently refereed or checked by another person; I have not contacted the authors of~\cite{BC09}. The two lemmas are elementary and proved in full above.
+
+\section*{Data availability}
+The scripts, the enumeration outputs and the exact certificates are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{bailey-cameron}. The scripts \texttt{cert\_q52.py}, \texttt{cert\_q52b.py}, \texttt{cert\_q51.py} and \texttt{cert\_q53.py} reproduce the exact values.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

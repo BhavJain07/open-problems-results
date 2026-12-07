@@ -1,0 +1,84 @@
+### dense r=5 n=8 (complement of 2-regular)
+read=3 connected=3 hits=0
+A(sumR) best=10.268965517241 count=1
+  Gzlk}k  q52conc=ok rgd=1 q52dist=ok
+earliest W: 40 90 720 2860 16390 75880 397280 count=1
+  Gzlk}k sumR=10.268965517241
+### dense r=6 n=9 (complement of 2-regular)
+read=4 connected=4 hits=0
+A(sumR) best=11.000000000000 count=1
+  HznZ\nZ  q52conc=ok rgd=1 q52dist=ok
+earliest W: 54 162 1458 7290 48114 275562 1692738 10038330 count=1
+  HznZ\nZ sumR=11.000000000000
+### dense r=7 n=10 (complement of 2-regular)
+read=5 connected=5 hits=0
+A(sumR) best=11.880952380952 count=1
+  I~]zlvNrw  q52conc=ok rgd=1 q52dist=ok
+earliest W: 70 288 2566 16320 119110 819168 5777926 40314240 282593350 count=1
+  I~]zlvNrw sumR=11.880952380952
+### dense r=8 n=11 (complement of 2-regular)
+read=6 connected=6 hits=0
+A(sumR) best=12.767605633803 count=1
+  J~]}zmzr~Z_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 88 450 4272 32260 263638 2092720 16790432 134178210 1073860168 8589579900 count=1
+  J~]}zmzr~Z_ sumR=12.767605633803
+### dense r=9 n=12 (complement of 2-regular)
+read=9 connected=9 hits=0
+A(sumR) best=13.666666666667 count=1
+  K~]}~\vm}z|v  q52conc=ok rgd=1 q52dist=ok
+earliest W: 108 648 6804 58320 533628 4776408 43066404 387361440 3486961548 31380528168 282431130804 count=1
+  K~]}~\vm}z|v sumR=13.666666666667
+### dense r=10 n=13 (complement of 2-regular)
+read=10 connected=10 hits=0
+A(sumR) best=14.608080808081 count=1
+  L~||}|zn]|{~x~  q52conc=ok rgd=1 q52dist=ok
+earliest W: 130 918 10246 99270 1002190 9993438 100019686 999940950 10000177150 99999468558 1000001594326 9999995217030 count=1
+  L~||}|zn]|{~x~ sumR=14.608080808081
+### dense r=11 n=14 (complement of 2-regular)
+read=13 connected=13 hits=0
+A(sumR) best=15.552394170715 count=1
+  M~||}~n]|zzvx~|v_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 154 1242 14898 160300 1773784 19480552 214378658 2357888490 25937601994 285311138772 3138429971688 34522707359920 379749847933834 count=1
+  M~||}~n]|zzvx~|v_ sumR=15.552394170715
+### dense r=12 n=15 (complement of 2-regular)
+read=17 connected=17 hits=0
+A(sumR) best=16.500000000000 count=1
+  N~||}~n|zvvnvnzv}|w  q52conc=ok rgd=1 q52dist=ok
+earliest W: 180 1620 21060 247860 2988900 35823060 430007940 5159701620 61917600420 743007662100 8916102574020 106993199001780 1283918483680740 15407021517190740 count=1
+  N~||}~n|zvvnvnzv}|w sumR=16.500000000000
+### dense r=13 n=16 (complement of 2-regular)
+read=21 connected=21 hits=0
+A(sumR) best=17.465201465201 count=1
+  O~~z|~^zzzvvvvzz}^~f~  q52conc=ok rgd=1 q52dist=ok
+earliest W: 208 2088 28888 370320 4829728 62739768 815756968 10604420640 137858728048 1792159685448 23298087248248 302875100214960 3937376404831168 51185892956695128 665416609355366728 count=1
+  O~~z|~^zzzvvvvzz}^~f~ sumR=17.465201465201
+### dense r=4 n=8 (complement of 3-regular)
+read=6 connected=6 hits=0
+A(sumR) best=13.000000000000 count=1
+  GlUilS  q52conc=ok rgd=1 q52dist=ok
+earliest W: 32 0 512 0 8192 0 131072 count=1
+  GlUilS sumR=13.000000000000
+### dense r=6 n=10 (complement of 3-regular)
+read=21 connected=21 hits=0
+A(sumR) best=14.107142857143 count=1
+  IzlkzUVtW  q52conc=ok rgd=1 q52dist=ok
+earliest W: 60 144 1572 6720 50820 263424 1745412 9815040 61515780 count=1
+  IzlkzUVtW sumR=14.107142857143
+### dense r=8 n=12 (complement of 3-regular)
+read=94 connected=94 hits=0
+A(sumR) best=15.500000000000 count=1
+  KznZ\nZZ\lzZ  q52conc=ok rgd=1 q52dist=ok
+earliest W: 96 384 4608 30720 270336 2064384 16908288 133693440 1075838976 8581545984 68753031168 count=1
+  KznZ\nZZ\lzZ sumR=15.500000000000
+### dense r=10 n=14 (complement of 3-regular)
+read=540 connected=540 hits=0
+A(sumR) best=17.223232323232 count=1
+  M~]}zmzrzlvZr^zZ_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 140 864 10532 97920 1008260 9967104 100131332 999475200 10002098180 99991609344 1000033558532 9999865774080 100000536887300 count=1
+  M~]}zmzrzlvZr^zZ_ sumR=17.223232323232
+### dense r=12 n=16 (complement of 3-regular)
+read=4207 connected=4207 hits=0
+A(sumR) best=19.000000000000 count=1
+  O~]}~\vm}z|v\vmzzm~\v  q52conc=ok rgd=1 q52dist=ok
+earliest W: 192 1536 21504 245760 2998272 35782656 430178304 5158993920 61920509952 742995787776 8916150779904 106993004052480 1283919269855232 15407018353360896 184884271779938304 count=1
+  O~]}~\vm}z|v\vmzzm~\v sumR=19.000000000000

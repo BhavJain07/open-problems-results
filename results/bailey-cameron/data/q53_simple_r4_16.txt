@@ -1,0 +1,6 @@
+### simple r=4 n=16
+read=8037418 connected=8037418 hits=0
+A(sumR) best=66.666666666667 count=1
+  O?AA@_gEEQ@wTGcg[A@K_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 64 0 488 560 5416 13328 73608 242352 1099624 4066128 17105480 66276080 270564904 1068314000 4308847368 count=1
+  O?AA@_gEEQ@wTGcg[A@K_ sumR=66.666666666667

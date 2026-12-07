@@ -2,6 +2,9 @@
 298c237a2b14906001490de6f88166d2accb37ea1a606173130e4fd5568560aa  ./results/erdos-475/certs/cert_p37_sample_hard.txt
 a8799e19c4919094cc905752b0f4450a5f2806d7ad76491727aa0ed9db66e51f  ./results/erdos-475/certs/cert_p41_sample_hard.txt
 65a8b0be57be03558f7812d1d90008876a391e847eac0e9ec9d9670aa540689c  ./results/erdos-475/certs/cert_p29.txt
+5bca72ba2208a5fb8a9186d65c9111f8932cca315e799b9b971d954fb60374fb  ./results/stackability/Fbest_AAABB_123x012.bin
+d94a20444db0cb447805e90d9f5d8fe81d156a7137d25b3a5de30e9a06ff431a  ./results/words/closedrich/big.bin
+a185586186bdc0cf2936a1acd570c7e167e159c514ed67971107db97c42592e5  ./results/words/Walnut/build/libs/Walnut-all.jar
 95b240ec15083fc820364525b0f4fcaf54757c8b53524d98d7b20c3a21e3b37a  ./results/kourovka-20.51/results/list_a.txt.gz
 5c3d37b788d8ba0904bee6f3d2d6748f5c06c467109d6705a8f4a826a2f5743b  ./results/kourovka-20.51/results/ext2/list_main_0230.txt.gz
 e2c4b7768f3eb3361d3f36f7eba75a28d5ba62a40df04fe9a03bdbe62508fe52  ./results/kourovka-20.51/results/ext2/list_p7_0004.txt.gz

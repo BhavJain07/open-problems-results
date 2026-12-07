@@ -1,0 +1,66 @@
+### simple r=5 n=6
+read=1 connected=1 hits=0
+A(sumR) best=5.000000000000 count=1
+  E~~w  q52conc=ok rgd=1 q52dist=ok
+earliest W: 30 120 630 3120 15630 count=1
+  E~~w sumR=5.000000000000
+### simple r=5 n=8
+read=3 connected=3 hits=0
+A(sumR) best=10.268965517241 count=1
+  GFzvvW  q52conc=ok rgd=1 q52dist=ok
+earliest W: 40 90 720 2860 16390 75880 397280 count=1
+  GFzvvW sumR=10.268965517241
+### simple r=5 n=10
+read=60 connected=60 hits=0
+A(sumR) best=17.000000000000 count=1
+  I?B~vrw}?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 50 0 1250 0 31250 0 781250 0 19531250 count=1
+  I?B~vrw}? sumR=17.000000000000
+### simple r=5 n=12
+read=7848 connected=7848 hits=0
+A(sumR) best=26.200000000000 count=1
+  K??FvjkvDwN_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 60 0 1260 0 31260 0 781260 0 19531260 0 488281260 count=1
+  K??FvjkvDwN_ sumR=26.200000000000
+### simple r=6 n=7
+read=1 connected=1 hits=0
+A(sumR) best=6.000000000000 count=1
+  F~~~w  q52conc=ok rgd=1 q52dist=ok
+earliest W: 42 210 1302 7770 46662 279930 count=1
+  F~~~w sumR=6.000000000000
+### simple r=6 n=8
+read=1 connected=1 hits=0
+A(sumR) best=8.333333333333 count=1
+  G]~v~w  q52conc=ok rgd=1 q52dist=ok
+earliest W: 48 192 1344 7680 46848 279552 1680384 count=1
+  G]~v~w sumR=8.333333333333
+### simple r=6 n=9
+read=4 connected=4 hits=0
+A(sumR) best=11.000000000000 count=1
+  HFzf~z{  q52conc=ok rgd=1 q52dist=ok
+earliest W: 54 162 1458 7290 48114 275562 1692738 10038330 count=1
+  HFzf~z{ sumR=11.000000000000
+### simple r=6 n=10
+read=21 connected=21 hits=0
+A(sumR) best=14.107142857143 count=1
+  I?~vfzy|_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 60 144 1572 6720 50820 263424 1745412 9815040 61515780 count=1
+  I?~vfzy|_ sumR=14.107142857143
+### simple r=6 n=11
+read=266 connected=266 hits=0
+A(sumR) best=17.447619047619 count=1
+  J?B~vr{}fq?  q52conc=ok rgd=1 q52dist=ok
+earliest W: 66 90 1926 4650 62286 201810 2070246 8124570 70231806 313968930 count=1
+  J?B~vr{}fq? sumR=17.447619047619
+### simple r=6 n=12
+read=7849 connected=7849 hits=0
+A(sumR) best=21.000000000000 count=1
+  K??F~z{~Fw^_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 72 0 2592 0 93312 0 3359232 0 120932352 0 4353564672 count=1
+  K??F~z{~Fw^_ sumR=21.000000000000
+### simple r=6 n=13
+read=367860 connected=367860 hits=0
+A(sumR) best=25.422222222222 count=1
+  L??FE}}~Fw^_^_  q52conc=ok rgd=1 q52dist=ok
+earliest W: 78 36 2274 2490 75768 119154 2569506 5149116 87771498 211501554 3015137256 8415121962 count=1
+  L??FE}}~Fw^_^_ sumR=25.422222222222

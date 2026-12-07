@@ -1,0 +1,538 @@
+                                             AN INFINITE FAMILY OF DOUBLY SATURATED R(3, t)-GOOD GRAPHS
+
+                                                                 ABHISHEK SAIGAL1,* AND AKAASH R. PARTHASARATHY2,*
+
+
+                                                  Abstract. For every odd integer t ≥ 17, we prove that an explicit circulant graph on 5t − 10
+                                                  vertices is doubly saturated R(3, t)-good. The graph is triangle-free and has independence number
+                                                  t − 1. Adding any nonedge creates a triangle, whereas deleting any edge creates an independent
+                                                  set of order t. This settles Conjecture 2 of Przybocki, Mackey, Heule, and Subercaseaux. A cyclic
+                                                  sumset identity and explicit witnesses prove the local saturation properties. Writing t = 2m + 1,
+                                                  a five-layer reduction proves the independence bound via a uniform affine certificate for m ≥ 30
+                                                  and an exhaustive checker for 8 ≤ m ≤ 29. The checker soundness and the complete argument are
+                                                  formalized in Lean 4.32.2. Consequently, 2t − 1 ≤ DS(3, t) ≤ 5t − 10 for odd t ≥ 17.
+
+
+
+
+arXiv:2608.06440v1 [math.CO] 6 Aug 2026
+                                                                                       1. Introduction
+
+                                          A graph is R(s, t)-good if it contains neither a clique of order s nor an independent set of order t. It
+                                          is doubly saturated R(s, t)-good if it is R(s, t)-good, adding any missing edge destroys that property,
+                                          and deleting any existing edge also destroys it. Let DS(s, t) denote the minimum order of such a
+                                          graph, when one exists. This notion was introduced systematically by Przybocki, Mackey, Heule,
+                                          and Subercaseaux [3], building on earlier work on Ramsey saturation [2].
+                                          For every positive integer r, write Zr := Z/rZ. For n ≥ 3 and S ⊆ {1, . . . , ⌊n/2⌋}, write Circ(n, S)
+                                          for the graph with vertex set Zn in which x and y are adjacent exactly when their least circular
+                                          distance belongs to S. For integers a ≤ b, write [a, b]Z = {a, a + 1, . . . , b}. The following was
+                                          Conjecture 2 of [3].
+                                          Theorem 1.1. Let t ≥ 17 be odd, put n = 5t − 10, and define
+                                                              St = {t − 4, t − 3} ∪ [t + 1, (3t − 9)/2]Z ∪ {(3t − 5)/2, 2t − 4}.
+                                          Then Gt = Circ(n, St ) is doubly saturated R(3, t)-good. More precisely,
+                                              (1) Gt is triangle-free.
+                                              (2) α(Gt ) = t − 1.
+                                              (3) Adding any nonedge to Gt creates a triangle.
+                                              (4) Deleting any edge from Gt creates an independent set of order t.
+
+                                          Przybocki et al. computationally verified the construction for every odd t ≤ 63. Our proof uses
+                                          computer assistance, but the only parameter-by-parameter exhaustive computation occurs for
+                                          8 ≤ m ≤ 29. All other finite checks are transported over affine parameter ranges. An additive
+                                          identity in Zn proves both triangle-freeness and maximal triangle-freeness. The independence-
+                                          number argument writes n = 5q and views the graph as q fibers with five layers. After one doubled
+                                          fiber is normalized, a finite-state certificate forces at least as many empty fibers as remaining doubled
+                                          fibers. Finally, deletion-criticality follows from eight explicit families of independent-set witnesses.
+                                          Appendix A records the certificate data and Appendix B records all deletion witnesses.
+                                            2020 Mathematics Subject Classification. Primary 05C55. Secondary 05C35, 03B35.
+                                            Key words and phrases. Ramsey graph, saturated graph, circulant graph, computer-assisted proof, Lean.
+                                            1
+                                              University of Illinois Urbana-Champaign. 2 Carnegie Mellon University. * Abhishek Saigal and Akaash R.
+                                          Parthasarathy contributed equally to this work.
+                                                                                                 1
+2                         ABHISHEK SAIGAL AND AKAASH R. PARTHASARATHY
+
+
+The argument has also been formalized in Lean 4.32.2 using Mathlib [1, 4]. Section 8 describes the
+formal statement, the executable certificates, and the precise trust boundary.
+
+                                   2. The cyclic sumset identity
+
+Write
+                 t = 2m + 1,     m ≥ 8,          q = 2m − 1,      n = 10m − 5 = 5q.
+The positive connection distances become
+                   S = {2m − 3, 2m − 2} ∪ [2m + 2, 3m − 3]Z ∪ {3m − 1, 4m − 2}.                   (2.1)
+For x ∈ Zn , let ∥x∥n be its least circular distance from 0, and let
+                                  C = {x ∈ Zn : ∥x∥n ∈ S} = S ∪ (−S)
+be the signed connection set. Thus x and y are adjacent if and only if y − x ∈ C.
+Lemma 2.1 (Sumset identity). For every m ≥ 8,
+                                            C + C = Zn \ C.                                       (2.2)
+
+Proof. Put
+            P = {2m − 3, 2m − 2},      I = [2m + 2, 3m − 3]Z ,   c = 3m − 1,      s = 4m − 2.
+Every sum of two signed members of C has circular distance either |a − b| or ∥a + b∥n for a, b ∈ S.
+Direct interval subtraction gives
+                        pieces         |a − b|         pieces        |a − b|
+                        P −P            {0, 1}         I −I        [0, m − 5]Z
+                        I −P           [4, m]Z         c−P       {m + 1, m + 2}
+                        c−I          [2, m − 3]Z       s−P        {2m, 2m + 1}
+                        s−I       [m + 1, 2m − 4]Z     s−c          {m − 1}
+and hence
+                        {|a − b| : a, b ∈ S} = [0, 2m − 4]Z ∪ {2m, 2m + 1}.                       (2.3)
+Circularizing the ordinary positive sums gives
+                      pieces         ∥a + b∥n         pieces        ∥a + b∥n
+                      P +P       [4m − 6, 4m − 4]Z    P + I [4m − 1, 5m − 5]Z
+                      P +c       {5m − 4, 5m − 3}     P +s    {4m − 1, 4m}
+                      I +I       [4m + 1, 5m − 3]Z    I + c [4m − 1, 5m − 6]Z
+                      I +s         [3m, 4m − 5]Z      c+c       {4m − 3}
+                       c+s           {3m − 2}         s+s       {2m − 1}
+and therefore
+            {∥a + b∥n : a, b ∈ S} = {2m − 1, 3m − 2} ∪ [3m, 4m − 3]Z ∪ [4m − 1, 5m − 3]Z .        (2.4)
+The union of (2.3) and (2.4) is precisely [0, 5m−3]Z \S. Since n is odd, circular distance parametrizes
+the inverse pairs of Zn , proving (2.2).                                                             □
+Proposition 2.2. The graph Gt is triangle-free, and adding any nonedge creates a triangle.
+
+Proof. A triangle would yield a, b, c ∈ C with a + b + c = 0, whence a + b = −c ∈ C, contrary to
+Lemma 2.1. Now let distinct x, y be nonadjacent. Then y − x ∈ / C, so (2.2) gives y − x = a + b with
+a, b ∈ C. The vertex z = x + a = y − b is adjacent to both x and y. Since 0 ∈ / C and a, b ∈ C, this
+vertex is distinct from both endpoints. Thus adding xy creates the triangle xyz.                  □
+                    AN INFINITE FAMILY OF DOUBLY SATURATED RAMSEY GRAPHS                               3
+
+
+                                    3. The five-layer reduction
+
+Every x ∈ Zn has a unique representation
+                                 x = r + qi,          0 ≤ r < q,   i ∈ Z5 .                        (3.1)
+For an independent set A ⊆ Zn , define its state in fiber r by
+                                       Br = {i ∈ Z5 : r + qi ∈ A}.
+Lemma 3.1 (Fiber model). Each Br has at most two elements. If |Br | = 2, then Br = Pa :=
+{a, a + 1} for some a ∈ Z5 . Moreover, for 0 < d < q define
+                                              
+                                              
+                                               −1,   d = 1, 2,
+                                              
+                                                1,    3 ≤ d ≤ m − 2,
+                                              
+                                              
+                                              
+                                              
+                                              
+                                              −2,
+                                              
+                                                      d = m − 1,
+                                    f (d) =                                                        (3.2)
+                                              
+                                              
+                                               1,    d = m,
+                                              
+                                                −2,   m + 1 ≤ d ≤ q − 3,
+                                              
+                                              
+                                              
+                                              
+                                              
+                                               0,     d = q − 2, q − 1.
+                                              
+
+Then, whenever 0 ≤ r < s < q,                                 
+                                        Bs ∩ Br + f (s − r) = ∅.                                   (3.3)
+
+Proof. The connection 2q = 4m − 2 ∈ S joins two layers in the same fiber exactly when their
+difference is ±2 modulo 5. A fiber therefore induces a 5-cycle, whose independent sets have size at
+most two and whose two-element independent sets are the consecutive pairs Pa .
+For the integer representative 1 ≤ d ≤ q − 1, the following table gives the unique signed connection
+above residue d modulo q:
+                                d                          d + qf (d) ∈ C
+                               1                    −(2m − 2)
+                               2                    −(2m − 3)
+                        3≤d≤m−2              d + q ∈ [2m + 2, 3m − 3]Z                             (3.4)
+                            m−1                     −(3m − 1)
+                              m                        3m − 1
+                       m + 1 ≤ d ≤ q − 3 d − 2q ∈ [−(3m − 3), −(2m + 2)]Z
+                         q − 2, q − 1             2m − 3, 2m − 2
+Indeed, these rows exhaust the q − 1 inter-fiber signed connections, while ±(4m − 2) = ±2q are the
+two connections above residue zero. Thus there is exactly one matching between two distinct fibers
+at residue difference d, with layer displacement f (d). Avoiding that matching is exactly (3.3). □
+
+Let D and E denote the numbers of double and empty fibers. Every other fiber contains one point,
+so
+                                      |A| = q + D − E.                                     (3.5)
+Thus it is enough to prove D ≤ E + 1.
+If D > 0, choose a double Br = Pa and translate A by −r −qa. This graph automorphism normalizes
+that double to
+                                             B0 = {0, 1}.                                           (3.6)
+In every other fiber r, the base double excludes layers f (r) and f (r) + 1. Relabel the three surviving
+layers
+                                 f (r) + 2,    f (r) + 3,      f (r) + 4
+4                          ABHISHEK SAIGAL AND AKAASH R. PARTHASARATHY
+
+
+as 0, 1, 2. Define Hm on the vertex set
+                              V (Hm ) = {(r, z) : 1 ≤ r < q, z ∈ {0, 1, 2}},
+where (r, z) represents the surviving layer f (r) + 2 + z in fiber r. Write zr for (r, z). Adjacency in
+Hm is inherited from Gt . For 1 ≤ r < s < q, put
+                              h(r, s) = f (s − r) − f (s) + f (r)      (mod 5).                    (3.7)
+Lemma 3.2 (Normalized adjacency). For m ≥ 8 one has h(r, s) ∈ {1, 2, 4}. Between fibers r < s,
+the edges of Hm are
+                                  h(r, s)   edges
+                                              1        0r 1s , 1r 2s                               (3.8)
+                                              4        1r 0s , 2r 1s
+                                              2            0r 2s
+and the only within-fiber edge is 0r 2r .
+
+Proof. Substitute the six branches of (3.2) into (3.7). The values 0 and 3 are excluded by the
+corresponding interval inequalities. Substitution in (3.3) then gives Table (3.8). The within-fiber
+assertion is the restriction of the original 5-cycle to the three surviving layers. This finite symbolic
+case analysis is verified uniformly in the formal development.                                        □
+
+The two possible doubles in Hm are consequently
+                                   type 0 : {0, 1},        type 1 : {1, 2}.
+Let DH and EH be the numbers of double and empty nonbase fibers. Restoring the base fiber gives
+                       D = 1 + DH ,         E = EH ,         |A| = q + 1 + DH − EH .               (3.9)
+The central claim is therefore the following.
+Proposition 3.3 (Normalized hole inequality). For every m ≥ 8, every independent configuration
+in Hm satisfies
+                                         DH ≤ EH .                                      (3.10)
+
+Sections 4 and 5 prove this proposition in two parameter ranges.
+
+                                4. The uniform affine certificate
+
+Assume throughout this section that m ≥ 30. Two doubles of the same type can coexist only if
+h(r, s) = 2. Exact interval arithmetic gives the following stronger structural statement: every such
+pair has one endpoint in
+                              L = {1, 2, m − 3, m − 2, m, q − 4, q − 3},
+                              R = {3, 4, m − 1, m + 1, m + 2, q − 2, q − 1}
+and the other endpoint in the opposite set. In particular, three doubles of one type cannot be
+pairwise compatible. Hence
+                                              DH ≤ 4.                                     (4.1)
+The complete list of 21 possible h = 2 pairs is given in Appendix A.1.
+Fix a typed double at a fiber a. A set K of other fiber indices is an unsatisfiable core if there is no
+selection of one vertex from every fiber in K whose union with the fixed double is independent in
+Hm . Consequently, whenever an independent configuration contains that double, at least one fiber
+indexed by K is empty. A pack of p pairwise disjoint cores therefore forces at least p distinct empty
+fibers.
+                    AN INFINITE FAMILY OF DOUBLY SATURATED RAMSEY GRAPHS                                5
+
+
+For example, fix the type-0 double at fiber 1. For K = {m − 2, m, m + 2}, avoiding the fixed double
+leaves the respective layer domains {1, 2}, {0}, and {1, 2}. Choosing layer 0 in the middle fiber
+forces layers 2 and 1 in the two outer fibers, and those two vertices are adjacent. Hence K is an
+unsatisfiable core. All rows in Appendix A.2 are checked in the same finite way.
+The affine core table in Appendix A.2 proves that a double at index a, of either type, forces at least
+ℓ(a) holes, where                       
+                                        
+                                        
+                                        
+                                          1, a ∈ {1, 2, q − 2, q − 1},
+                                        2, a ∈ {m − 1, m},
+                                        
+                                 ℓ(a) =                                                             (4.2)
+                                        
+                                        
+                                         3, a ∈ {m − 2, m + 1},
+                                        
+                                          4, otherwise.
+                                        
+
+Each core has at most five fibers. Once the affine order and gain branches are fixed, its unsatisfiability
+is a truth table with at most 35 assignments. The certificate also verifies bounds, disjointness, and
+coverage of every index for all m ≥ 30. It does not instantiate a bounded set of values of m.
+Suppose for contradiction that DH = k > EH . By (4.1), 1 ≤ k ≤ 4. A double at a would force
+EH ≥ ℓ(a), so every double must satisfy ℓ(a) < k. The possible indices are therefore
+                            k             possible double indices
+                            1                         ∅
+                            2               {1, 2, q − 2, q − 1}                                    (4.3)
+                            3         {1, 2, m − 1, m, q − 2, q − 1}
+                            4 {1, 2, m − 2, m − 1, m, m + 1, q − 2, q − 1}.
+For k = 2, 3, 4, pairwise compatibility leaves respectively 12, 14, and 1 typed configurations. The
+residual table in Appendix A.3 gives k distinct fibers whose layer domains are empty in each case.
+This contradicts EH < k. Hence Proposition 3.3 holds for m ≥ 30.
+
+                                 5. The finite parameter range
+
+It remains to prove Proposition 3.3 for 8 ≤ m ≤ 29. This range is handled by an exhaustive Boolean
+checker whose soundness and successful evaluation are both proved in Lean.
+There are F = 2m − 2 normalized fibers. For each type separately, the checker enumerates all
+compatible triples of doubles and verifies that none exists. Hence DH ≤ 4. For every d ∈ {1, 2, 3, 4}
+it then enumerates every compatible typed configuration of d doubled fibers. It accepts only if,
+for every such configuration, a recursive solver reports that no completion exists using F − 2d + 1
+distinct singleton fibers. At each remaining fiber, the recursion tries each of the three layers and the
+option of leaving that fiber empty, so it is exhaustive.
+The soundness argument is short. If DH = d and EH < d, then there are F − d − EH ≥ F − 2d + 1
+singleton fibers, contradicting the negative completion result. In Lean, completionSearch_eq_tr
+ue_iff proves that the executable recursion is equivalent to its propositional specification, and
+smallChecker_sound proves that a successful checker run implies DH ≤ EH . A compiled decision
+evaluates all 22 values m = 8, . . . , 29. This completes the proof of Proposition 3.3.
+Corollary 5.1. For every m ≥ 8, α(Gt ) = 2m = t − 1.
+
+Proof. If an independent set has no double fiber, (3.5) gives |A| ≤ q. Otherwise, Proposition 3.3
+and (3.9) give |A| ≤ q + 1 = 2m. Conversely, |S| = m, and every d ∈ S satisfies 0 < d < n/2. The
+connection residues ±d are therefore distinct, so Gt is 2|S| = 2m-regular. By Proposition 2.2, the
+neighborhood of any vertex is an independent set of order 2m.                                   □
+6                          ABHISHEK SAIGAL AND AKAASH R. PARTHASARATHY
+
+
+                                         6. Deletion-criticality
+
+It remains to show that deleting any edge creates an independent set of order t. Translation and
+negation are automorphisms of Gt , so it is enough to delete {0, d} for d ∈ S. Appendix B defines,
+for each of the eight affine distance cases, a set
+                              Ad ⊆ Zn ,        |Ad | = 2m + 1,            0, d ∈ Ad .
+Proposition 6.1 (Deletion witnesses). For every m ≥ 8 and d ∈ S, the only edge of Gt [Ad ] is
+{0, d}. Consequently, Ad is independent after that edge is deleted.
+
+Proof. Represent the vertices by integers in [0, n − 1]Z . For x < y, the pair {x, y} is an edge exactly
+when y − x belongs to
+                 F = S ∪ (n − S)
+                    = {2m − 3, 2m − 2} ∪ [2m + 2, 3m − 3]Z ∪ {3m − 1, 4m − 2}
+                       ∪ {6m − 3, 7m − 4} ∪ [7m − 2, 8m − 7]Z ∪ {8m − 3, 8m − 2}.                       (6.1)
+The complement of F in [1, n − 1]Z is the disjoint union
+                            [1, 2m − 4]Z ,    [2m − 1, 2m + 1]Z ,          {3m − 2},
+                       [3m, 4m − 3]Z ,     [4m − 1, 6m − 4]Z ,          [6m − 2, 7m − 5]Z ,             (6.2)
+                        {7m − 3},      [8m − 6, 8m − 4]Z ,        [8m − 1, 10m − 6]Z .
+Each Ad is a disjoint union of at most twelve affine integer intervals and singletons. If [ai , bi ] precedes
+[aj , bj ], all positive differences between these blocks form exactly
+                                              [aj − bi , bj − ai ]Z .                                   (6.3)
+Likewise, the internal positive differences form [1, bi − ai ]Z . Applying (6.3) to the displayed witnesses
+yields 321 affine containments in the nine bins (6.2). The sole exception is the difference d from 0
+to d. The same affine certificate checks that the blocks are ordered and disjoint and that their total
+cardinality is 2m + 1. All containments are uniform in m ≥ 8 (and in the auxiliary parameter r
+where present), and are machine-checked in Lean. Thus {0, d} is the unique edge of Ad .                  □
+
+                        7. Proof of the theorem and the order bound
+
+Proof of Theorem 1.1. Proposition 2.2 gives triangle-freeness and shows that adding any nonedge
+creates a triangle. Corollary 5.1 gives α(Gt ) = t − 1, so Gt is R(3, t)-good. Finally, Proposition 6.1,
+followed by translation and negation, shows that deleting any edge creates an independent set of
+order t. These are exactly the four asserted properties.                                             □
+
+Przybocki et al. proved the general lower bound DS(s, t) ≥ 2s + 2t − 7 [3]. Taking s = 3 and using
+Theorem 1.1 gives the following consequence.
+Corollary 7.1. For every odd t ≥ 17,
+                                         2t − 1 ≤ DS(3, t) ≤ 5t − 10.
+                         AN INFINITE FAMILY OF DOUBLY SATURATED RAMSEY GRAPHS                        7
+
+
+                            8. Formal verification and reproducibility
+
+The complete argument is formalized in Lean 4.32.2 with Mathlib 4.32.2. The formalization uses
+k = m − 8 and defines
+                T (k) = 2k + 17,      Q(k) = 2k + 15,      N (k) = 10k + 75 = 5T (k) − 10.
+The graph Ramsey.G at parameter k has vertex type ZN (k) and the connection set of Theorem 1.1.
+The shifted result is Ramsey.G_isDoublySaturatedRST. The final theorem Ramsey.odd_t_dou
+bly_saturated_ramsey says that, for every odd t ≥ 17, there is a k such that t = T (k) and
+N (k) = 5t − 10, and such that IsDoublySaturatedRST (G k) 3 t holds.
+The source modules mirror the mathematical proof as follows.
+  role                        principal modules
+  local graph facts           SumsetConsequences.lean
+                              DirectedConnection.lean, LocalProperties.lean
+  deletion witnesses          Deletion*.lean, GraphTransport.lean
+  five-layer reduction        FiberReduction.lean, IndependenceConsequences.lean
+                              CertificateInterface.lean, FiberModelBridge.lean
+  finite certificate          SmallCertificate.lean, SmallCertificateTransport.lean
+  affine certificate          LargeCertificate.lean, LargeCertificateTransport.lean
+  final assembly              Main.lean
+
+The transport modules prove that the large-parameter truth tables apply over complete affine ranges
+rather than sampled values. The final module selects the two regimes and invokes their common
+assembly theorem.
+The formal proof sources underlying this manuscript are available at https://github.com/prog52900
+7/ramsey at commit 2381cb840c66. A clean verification uses
+git clone https://github.com/prog529007/ramsey.git
+cd ramsey
+git checkout 2381cb840c660f998d9dac794edfe193088e6818
+cd lean
+lake build
+The Lake manifest pins Mathlib 4.32.2, at commit 905b95818eb3. From the repository root,
+python3 verify_all.py runs separate Python and C++17 checkers. These provide redundant
+cross-checks and are not dependencies of the Lean theorem.
+For clarity about the trust boundary, the project source under lean/Ramsey contains no sorry,
+admit, unsafe declaration, or user-written axiom. It uses native_decide throughout finite-state
+portions of the development, including the 22-parameter checker, finite layer classifications and model
+bridges, and truth tables in the uniform affine certificate. This is therefore a machine-checked proof
+with compiled decision procedures, not a kernel-only proof. Besides Lean’s kernel and the classical
+principles used by Mathlib, the trusted base for these steps includes the native_decide elaborator
+and the native compilation path: Lean’s compiler, code generator, runtime, and the external
+compiler, linker, and platform. Under the pinned toolchain, an axiom audit of the final theorem re-
+ports propext, Classical.choice, Quot.sound, and 607 generated _native.native_decide.ax_*
+declarations, but no sorryAx.
+
+                           Appendix A. The normalized certificate data
+
+This appendix records the finite data used in the uniform proof of the normalized hole inequality.
+Throughout, q = 2m − 1 and m ≥ 30.
+8                            ABHISHEK SAIGAL AND AKAASH R. PARTHASARATHY
+
+
+A.1. Pairs with gain h = 2. The pairs 1 ≤ r < s < q for which h(r, s) = 2 are exactly
+                          (1, 3), (1, m − 1), (1, m + 1), (1, q − 2),
+                          (2, 3), (2, 4), (2, m − 1), (2, m + 2), (2, q − 2), (2, q − 1),
+                          (m − 3, m − 1), (m − 3, q − 2),
+                          (m − 2, m − 1), (m − 2, q − 1),
+                          (m, m + 1), (m, m + 2), (m, q − 2), (m, q − 1),
+                          (q − 4, q − 2), (q − 3, q − 2), (q − 3, q − 1).
+Every pair has one endpoint in L and one in R, for the sets L, R defined in Section 4. Thus this
+graph is bipartite, which is the structural fact needed in (4.1).
+
+A.2. Disjoint core packs. A row
+                                          a : K1 | · · · | Kp
+means that, after fixing a type-0 double at fiber a, the sets K1 , . . . , Kp are pairwise-disjoint
+unsatisfiable cores. Type-1 rows follow from the normalized-graph automorphism
+                      (r, z) 7−→ (q − r, 2 − z),       f (q − r) ≡ −1 − f (r)     (mod 5).                 (A.1)
+In particular, a type-0 double at a maps to a type-1 double at q − a, and a core K maps to q − K.
+The following exceptional one-core rows, together with their reflections, handle the end indices:
+
+                                      fixed double             core
+                                           10          {m − 2, m, m + 2}
+                                           11          {m − 2, m, m + 2}
+                                           20         {1, m, m + 1, q − 3}
+                                           21            {1, m, m + 1}
+The middle packs are
+               m − 2 : {1, 3, m} | {m − 5, m − 3, q − 2} | {2, 4, m − 4, q − 4},
+               m − 1 : {m, m + 1, m + 3} | {q − 3, q − 2, q − 1},
+                   m : {1, 2, 4} | {m − 3, m − 2, m − 1, m + 6},
+               m + 1 : {m + 3, m + 4, q − 3, q − 2} | {2, 3, m + 2} | {m − 2, m − 1, q − 1}.
+For
+                        a ∈ [10, m − 8]Z ∪ {m + 5, m + 6} ∪ [m + 8, q − 7]Z ,
+the generic four-core row is
+            K1 = {1, 3, a − 4, a − 2},                          K2 = {2, 4, a − 3, a − 1},
+            K3 = {a + 1, a + 3, m − 3, m − 1},                  K4 = {a + 2, a + 4, m − 2, q − 1}.
+The remaining four-core rows are listed below. The four math groups in the right column are the
+four cores. Line breaks have no mathematical significance.
+      a pairwise-disjoint cores
+      3   {4, m − 3, m + 4, q − 2} | {5, 6, q − 3, q − 1} | {m − 2, m − 1, m + 3, m + 5} | {m, m + 1, m + 2}
+      4   {1, m + 1, m + 3} | {6, 7, m − 3, m − 1} | {3, m, m + 2} | {m + 4, m + 5, q − 4, q − 2}
+      5   {3, m, m + 2} | {7, m + 4, q − 4, q − 2} | {6, 8, m − 3, m − 1} | {1, 4, m + 1, m + 5}
+      6   {7, m − 2, m − 1, m + 7} | {4, m, m + 2, m + 6} | {3, 5, q − 4, q − 2} | {1, m + 1, m + 4, m + 5}
+      7   {2, m + 7, m + 9, q − 2} | {1, 3, 5} | {8, m − 2, m − 1, m + 6} | {9, 10, m, m + 2}
+                     AN INFINITE FAMILY OF DOUBLY SATURATED RAMSEY GRAPHS                                             9
+
+
+     a    pairwise-disjoint cores
+   8      {1, 3, 10, 12} | {2, m + 2, m + 8, m + 9} | {9, m + 7, q − 4, q − 2} | {5, 6, m − 2, m − 1}
+   9      {2, 6, 8, q − 2} | {m − 2, m − 1, m + 6, m + 8} | {m, m + 2, m + 9, m + 11} | {1, 3, 7, 10}
+  m−7     {m, m+2, q−8, q−7} | {1, 3, m−8, m−5} | {m−3, m−1, q−6, q−5} | {m−11, m−9, q−3, q−1}
+  m−6     {2, 4, q − 5, q − 4} | {q − 7, q − 6, q − 3, q − 1} | {1, 3, m − 8, m − 4} | {m − 5, m − 3, m − 1}
+  m−5     {2, 3, m − 8, m − 6} | {m − 3, m − 2, m + 14, q − 3, q − 2} | {m − 7, m, m + 1, q − 4} | {1, m −
+          4, m − 1, q − 5}
+  m−4     {m−3, q −16, q −4, q −2} | {2, 3, m−6, q −6} | {1, m−7, m−5, m+1} | {m−13, m−2, m, q −1}
+  m−3     {q − 4, q − 3, q − 1} | {1, 3, m − 7, m − 5} | {2, m − 6, m − 4, m + 2} | {m − 2, m, m + 1}
+  m+2     {m + 3, m + 5, q − 4, q − 2} | {m − 2, m − 1, m + 1} | {1, 3, 5} | {m + 4, m + 6, q − 3, q − 1}
+  m+3     {2, 4, 6} | {m, m + 5, m + 7, q − 2} | {m − 2, m − 1, m + 1} | {3, m + 4, q − 3, q − 1}
+  m+4     {1, m − 1, m + 5, m + 7} | {m + 2, m + 6, q − 3, q − 2} | {3, 4, m − 2, q − 1} | {m, m + 1, m + 3}
+  m+7     {6, m − 2, m − 1, m + 6} | {2, 7, m + 9, q − 1} | {9, m − 3, m + 8, q − 2} | {8, m, m + 1, m + 5}
+  q−6     {m−4, m−2, m−1, q−4} | {2, m−6, m−5, m+2} | {m−9, m−3, q−8, q−2} | {q−5, q−3, q−1}
+  q−5     {2, 3, q − 7, q − 4} | {1, m − 7, m − 6, q − 2} | {m − 5, m − 3, m − 2, q − 1} | {m, m + 2, q − 6, q − 3}
+  q−4     {2, 4, m − 3, q − 3} | {1, m + 1, q − 8, q − 6} | {m − 2, m − 1, q − 7, q − 5} | {m − 6, m − 5, m, m + 2}
+  q−3     {2, 3, m − 5, q − 4} | {1, m + 1, q − 6, q − 5} | {m − 6, m − 4, m, m + 2} | {m − 3, m − 2, m − 1, q − 8}
+
+The generic row, the boundary rows, and the middle and end exceptions cover every index 1 ≤ a < q.
+Every displayed affine expression lies in this range for m ≥ 30. Each row has distinct, pairwise-
+disjoint cores. The formal certificate proves these assertions together with every core truth table.
+The reflection (A.1) then supplies the opposite double type and proves the lower bound (4.2) in all
+cases.
+
+A.3. Residual typed configurations. We write a0 and a1 for doubles of types 0 and 1 at index
+a. For each compatible configuration that survives the restrictions in (4.3), the right column lists
+distinct fibers whose available layer domains are already empty because of the displayed doubles.
+                                 typed doubles                 forced empty fibers
+                                 {10 , 21 }                    {m, m + 1}
+                                 {10 , (q − 2)0 }              {4, 5}
+                                 {10 , (q − 1)1 }              {m − 1, m}
+                                 {11 , (q − 2)0 }              {4, 5}
+                                 {11 , (q − 2)1 }              {4, 5}
+                                 {20 , (q − 2)0 }              {5, 6}
+                                 {20 , (q − 1)0 }              {5, 6}
+                                 {21 , (q − 2)0 }              {5, 6}
+                                 {21 , (q − 2)1 }              {5, 6}
+                                 {21 , (q − 1)0 }              {5, 6}
+                                 {21 , (q − 1)1 }              {5, 6}
+                                 {(q − 2)0 , (q − 1)1 }        {m − 2, m − 1}
+                                 {10 , 21 , (m − 1)0 }         {4, 5, 6}
+                                 {10 , 21 , (q − 2)0 }         {4, 5, 6}
+                                 {10 , 21 , (q − 1)1 }         {5, 6, 7}
+                                 {10 , (q − 2)0 , (q − 1)1 }   {4, 5, 6}
+                                 {11 , (m − 1)0 , (q − 2)1 }   {4, 5, 6}
+                                 {11 , (m − 1)1 , m0 }         {2, 4, 5}
+                                 {11 , m0 , (q − 2)0 }         {2, 3, 4}
+                                 {20 , m1 , (q − 2)0 }         {1, 3, 4}
+                                 {20 , m1 , (q − 1)0 }         {1, 3, 4}
+                                 {21 , (m − 1)0 , (q − 2)1 }   {5, 6, 7}
+                                 {21 , (m − 1)1 , (q − 1)0 }   {1, 5, 6}
+10                       ABHISHEK SAIGAL AND AKAASH R. PARTHASARATHY
+
+
+                            typed doubles (continued)          forced empty fibers
+                            {21 , (q − 2)0 , (q − 1)1 }        {5, 6, 7}
+                            {(m − 1)1 , m0 , (q − 1)0 }        {1, 2, 3}
+                            {m1 , (q − 2)0 , (q − 1)1 }        {1, 3, 4}
+                            {10 , 21 , (q − 2)0 , (q − 1)1 }   {4, 5, 6, 7}
+
+The three blocks contain respectively 12, 14, and 1 configurations, so the table is exhaustive for
+DH = 2, 3, 4.
+
+                           Appendix B. Deletion-witness families
+
+All intervals below are inclusive integer intervals in [0, 10m − 6]Z . For every m ≥ 8, the pieces in
+each row are disjoint.
+d = 2m − 3.
+
+                   Ad = {0, m − 3, 2m − 3, 2m − 1, 6m − 4, 7m − 5, 10m − 7}
+                         ∪ [m − 1, m]Z ∪ [5m − 1, 6m − 6]Z ∪ [6m − 2, 7m − 7]Z .
+d = 2m − 2.
+
+                Ad = {0, m − 1, 2m − 2, 4m − 1, 5m − 4} ∪ [4, m − 3]Z
+                       ∪ [5m − 2, 6m − 7]Z ∪ [6m − 2, 6m]Z ∪ [10m − 8, 10m − 6]Z .
+d = 2m + 2.
+
+                Ad = {0, 3, m − 1, 2m − 1, 2m + 2, 7m − 3} ∪ [m + 1, m + 3]Z
+                      ∪ [5m + 2, 6m − 4]Z ∪ [6m − 2, 6m − 1]Z ∪ [6m + 1, 7m − 5]Z .
+d = 2m + 2 + r, where 1 ≤ r ≤ m − 7.
+
+               Ad = {0, r + 3, m − 1, m + r + 3, 2m − 1, 2m + 2 + r, 5m + r, 7m − 3}
+                     ∪ [m + 1, m + r + 1]Z ∪ [5m + r + 2, 6m − 4]Z
+                     ∪ [6m − 2, 6m + r − 1]Z ∪ [6m + r + 1, 7m − 5]Z .
+d = 3m − 4.
+
+               Ad = {0, 3m − 4, 5m − 5} ∪ [4m − 5, 4m − 4]Z ∪ [4m − 1, 4m]Z
+                     ∪ [8m − 5, 8m − 4]Z ∪ [8m − 1, 9m − 8]Z ∪ [9m − 6, 10m − 9]Z .
+d = 3m − 3.
+
+              Ad = {0, 3m − 3, 5m − 4, 8m − 4} ∪ [4m − 4, 4m − 3]Z ∪ [4m − 1, 4m]Z
+                    ∪ [8m − 1, 9m − 7]Z ∪ [9m − 5, 10m − 8]Z .
+d = 3m − 1.
+
+                 Ad = {0, m − 1, 3m − 1} ∪ [4m − 1, 5m − 6]Z ∪ [5m − 2, 5m − 1]Z
+                       ∪ [9m − 7, 9m − 5]Z ∪ [9m − 2, 10m − 6]Z .
+                     AN INFINITE FAMILY OF DOUBLY SATURATED RAMSEY GRAPHS                                   11
+
+
+d = 4m − 2.
+
+                             Ad = {0, 3, 4m − 2, 8m − 1} ∪ [4m − 1, 4m]Z
+                                   ∪ [4m + 2, 4m + 3]Z ∪ [8m + 2, 10m − 6]Z .
+
+These cases partition S: the interval component is
+       [2m + 2, 3m − 3]Z = {2m + 2} ∪˙ {2m + 2 + r : 1 ≤ r ≤ m − 7} ∪˙ {3m − 4, 3m − 3}.
+For reference, the cardinality computations are
+                         d                                  |Ad |
+                     2m − 3                     7 + 2 + 2(m − 4)
+                     2m − 2              5 + (m − 6) + (m − 4) + 3 + 3
+                     2m + 2              6 + 3 + (m − 5) + 2 + (m − 5)
+                    2m + 2 + r 8 + (r + 1) + (m − r − 5) + (r + 2) + (m − r − 5)
+                     3m − 4            3 + 2 + 2 + 2 + (m − 6) + (m − 2)
+                     3m − 3              4 + 2 + 2 + (m − 5) + (m − 2)
+                     3m − 1              3 + (m − 4) + 2 + 3 + (m − 3)
+                     4m − 2                   4 + 2 + 2 + (2m − 7)
+and every entry equals 2m + 1.
+
+                                               References
+1. Leonardo de Moura and Sebastian Ullrich, The Lean 4 theorem prover and programming language, Automated
+   Deduction—CADE 28, Lecture Notes in Computer Science, vol. 12699, Springer, 2021, pp. 625–635.
+2. Charles M. Grinstead and Sam M. Roberts, On the Ramsey numbers R(3, 8) and R(3, 9), Journal of Combinatorial
+   Theory, Series B 33 (1982), no. 1, 27–51.
+3. Benjamin Przybocki, John Mackey, Marijn J. H. Heule, and Bernardo Subercaseaux, Doubly saturated Ramsey
+   graphs: A case study in computer-assisted mathematical discovery, 2026, arXiv:2604.21187.
+4. The mathlib Community, The Lean mathematical library, Proceedings of the 9th ACM SIGPLAN International
+   Conference on Certified Programs and Proofs, Association for Computing Machinery, 2020, pp. 367–381.
+

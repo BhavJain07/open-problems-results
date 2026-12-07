@@ -1,0 +1,129 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\A}{\mathsf{A}}
+\newcommand{\B}{\mathsf{B}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title[The 2-dimensional stacking constant of ABBB]{The $2$-dimensional stacking constant of $\mathsf{ABBB}$ is $8/5$}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 05D99; Secondary 05B30, 90C05}
+\keywords{word search, concentration of a word, stackable words, linear programming duality, computer-assisted proof}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+For a word $w$, let $C_d(w)$ be the supremum, over $d$-dimensional toroidal grids, of the number of appearances of $w$ in the eight (in general $3^d-1$) word-search directions divided by the size of the grid. Halberstam and Schildkraut asked whether $C_2(\mathsf{ABBB})=8/5$, the value attained by a $5\times5$ torus built from non-attacking modular queens. We prove that it does. The upper bound is a finite linear-programming certificate: a pair of rational potentials on $4\times3$ and $3\times4$ blocks such that a local inequality over all $2^{16}$ blocks of size $4\times4$ telescopes over every torus. The certificate has $7{,}668$ nonzero entries with common denominator $840$ and was checked in exact arithmetic by two separately written programs. As a consequence the supremum is attained, which settles the last case of the existence question for words of length at most four in dimension two. We also record, as a remark, an upper bound $C_3(\mathsf{ABB})\le 6.3658$ that was verified by one program only.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $w$ be a word and $\Gamma\colon \ZZ/n_1\times\cdots\times\ZZ/n_d\to\Sigma$ a labelling of a $d$-dimensional torus by letters. An \emph{appearance} of $w=w_0\cdots w_{k-1}$ in $\Gamma$ is a pair $(p,v)$ with $v\in\{-1,0,1\}^d\setminus\{0\}$ such that $\Gamma(p+iv)=w_i$ for $0\le i<k$. Write $\ct(w,\Gamma)$ for the number of appearances and $c_d(w,\Gamma)=\ct(w,\Gamma)/|\Gamma|$ for the concentration. Let $C_d(w)$ be the supremum of $c_d(w,\Gamma)$ over all $d$-dimensional grids. This is the setting of Patchell and Spiro~\cite{PS22}, and of Alon and Kravitz~\cite{AK24}, who solved the case of words with distinct letters. Halberstam and Schildkraut~\cite{HS25} study words with repeated letters. For $d=1$ they determine $C_1(w)$ for every $w$, and they show that
+\[
+3^{d-1}C_1(w)\le C_d(w)\le \tfrac{3^d-1}{2}\,C_1(w)\quad(\text{for }d=2:\ 3C_1(w)\le C_2(w)\le 4C_1(w)).
+\]
+A word is \emph{$d$-stackable} if the lower bound is attained. They show that, up to renaming letters and reversal, $\mathsf{ABBB}$ is the only word of length at most four that is not $2$-stackable. For this word $C_1=1/2$, and a $5\times 5$ torus shows $C_2(\mathsf{ABBB})\ge 8/5$, which exceeds the stackable value $3/2$. Their best upper bound was $59526/35459\approx1.679$ and they asked~\cite[Question~9.3]{HS25} whether $C_2(\mathsf{ABBB})=8/5$. We answer this in the affirmative.
+
+\begin{theorem}\label{thm:main}
+For distinct letters $\A$ and $\B$, $C_2(\mathsf{ABBB})=8/5$, and the supremum is attained.
+\end{theorem}
+
+Consequently $C_2(\mathsf{ABBB})=\frac{16}{5}C_1(\mathsf{ABBB})$, which lies strictly between the stackable value $3C_1$ and the slantable value $4C_1$. Theorem~\ref{thm:main} also answers \cite[Question~2.5]{HS25} (is the supremum defining $C_d(w)$ attained?) for $\mathsf{ABBB}$ and $d=2$. The paper~\cite{HS25} answered that question for all words of length at most four in dimension two except this one, and for all words in dimension one; thus it is now settled for every word of length at most four in dimension two. The question has also been re-posed in the Oberwolfach Reports (2026), but I could not verify that citation and therefore cite only the arXiv question.
+
+The method is linear-programming duality for a shift-invariant problem on $4\times4$ windows. It is different from the fixed-cell weight functions used in~\cite{HS25}, which gave $C_2(\mathsf{BABBB})=8/5$ but only $1.679$ for $\mathsf{ABBB}$.
+
+\section{The lower bound}
+
+Let $\Gamma$ be the $5\times5$ torus
+\[
+\begin{matrix}
+\B&\B&\B&\B&\A\\
+\B&\B&\A&\B&\B\\
+\A&\B&\B&\B&\B\\
+\B&\B&\B&\A&\B\\
+\B&\A&\B&\B&\B
+\end{matrix}
+\]
+with $\A$ at the positions $(r,4-2r \bmod 5)$ and $\B$ elsewhere. These five positions are non-attacking queens on the toroidal board, so for each $\A$ and each of the eight directions $v$, the cells $p+v,p+2v,p+3v$ (in the torus $\ZZ/5\times\ZZ/5$, where $p+iv\ne p$ for $1\le i\le 4$) are not $\A$. Hence each $\A$ starts an appearance of $\mathsf{ABBB}$ in every direction, giving $5\cdot 8=40$ appearances on $25$ cells, so $c_2=8/5$. (This grid is the one of \cite{HS25}.)
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{Reduction to two letters.} Replacing every letter other than $\A$ by $\B$ does not destroy any appearance of $\mathsf{ABBB}$, so we may assume the alphabet is $\{\A,\B\}$.
+
+\subsection{Windows and potentials.} A \emph{block} is a map from an $a\times b$ rectangle to $\{\A,\B\}$. Let $\mathcal X$ be the set of $2^{16}$ blocks of size $4\times4$ (rows $0$--$3$, columns $0$--$3$). For a direction $v=(v_r,v_c)\in\{-1,0,1\}^2\setminus\{0\}$ let $s(v)=(s_r,s_c)$ with $s_r=3$ if $v_r<0$ and $s_r=0$ otherwise, and $s_c=3$ if $v_c<0$ and $s_c=0$ otherwise. For $X\in\mathcal X$ let
+\[
+\mathrm{obj}(X)=\#\{v : X(s(v)+iv)=w_i \text{ for } i=0,\dots,3\},\qquad w=\mathsf{ABBB}.
+\]
+Note that $s(v)+iv$ stays inside the $4\times4$ square, and that $s(v)$ is the first cell, in the row-major sense, of the square from which a line of four cells in direction $v$ can start.
+
+A \emph{certificate} consists of functions $H$ on $4\times3$ blocks (four rows, three columns) and $V$ on $3\times4$ blocks, with rational values, such that for every $X\in\mathcal X$
+\begin{equation}\label{eq:star}
+\mathrm{obj}(X)+H(X_{\cdot,0..2})-H(X_{\cdot,1..3})+V(X_{0..2,\cdot})-V(X_{1..3,\cdot})\le \tfrac85,
+\end{equation}
+where $X_{\cdot,j..k}$ is the sub-block of columns $j,\dots,k$ and $X_{j..k,\cdot}$ that of rows $j,\dots,k$.
+
+\begin{lemma}\label{lem:telescope}
+If a certificate exists, then $\ct(\mathsf{ABBB},\Gamma)\le\frac85|\Gamma|$ for every grid $\Gamma$ of shape $\ZZ/n_1\times\ZZ/n_2$, for all $n_1,n_2\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $q\in\ZZ/n_1\times\ZZ/n_2$ let $X_q\in\mathcal X$ be the block $X_q(a,b)=\Gamma(q+(a,b))$ (indices taken modulo $n_1,n_2$; cells may coincide if $n_i<4$, which does not matter). Sum \eqref{eq:star} over all $q$.
+
+The $H$-terms cancel: the columns $1,2,3$ of $X_q$ coincide with the columns $0,1,2$ of $X_{q+e_2}$, so $\sum_q H(X_{q,\cdot,1..3})=\sum_q H(X_{q+e_2,\cdot,0..2})=\sum_q H(X_{q,\cdot,0..2})$. The $V$-terms cancel in the same way, using $q+e_1$.
+
+For the objective, $\sum_q\mathrm{obj}(X_q)=\sum_v\#\{q:\Gamma(q+s(v)+iv)=w_i\ \forall i\}$. Substituting $p=q+s(v)$, which is a bijection of the torus for fixed $v$, this equals $\sum_v\#\{p:(p,v)\text{ is an appearance}\}=\ct(\mathsf{ABBB},\Gamma)$. Hence $\ct(\mathsf{ABBB},\Gamma)\le\frac85 n_1n_2$.
+\end{proof}
+
+Lemma~\ref{lem:telescope} together with Section~2 gives Theorem~\ref{thm:main} once a certificate is exhibited.
+
+\subsection{Origin of the certificate.} Inequality \eqref{eq:star} is the dual of a linear program. The primal variables are the probabilities $\mu(X)$, $X\in\mathcal X$, of a shift-invariant measure on $\{\A,\B\}^{\ZZ^2}$ as seen through the $4\times4$ window. They satisfy the marginal consistency conditions that the left $4\times3$ marginal of $\mu$ equals its right $4\times 3$ marginal, and likewise for the $3\times4$ marginals of the top and bottom rows; the objective is $\sum_X\mu(X)\,\mathrm{obj}(X)$. The dual variables of the consistency conditions are exactly $H$ and $V$, and dual feasibility is \eqref{eq:star}. The primal optimum is $8/5$. I solved the dual with HiGHS (interior point, without crossover) in floating point, then rounded $H$ and $V$ to the grid $\frac1{840}\ZZ$. The rounded potentials satisfy \eqref{eq:star} exactly, so no projection or repair step was needed. The floating-point solver is not part of the proof: only the exact inequality \eqref{eq:star} for the rounded rational data is used.
+
+\subsection{The certificate and its verification.}
+\sloppy
+The certificate is the file \texttt{cert\_ABBB.csv}, one line per nonzero potential, of the form \texttt{kind,pattern,value} with kind \texttt{H} or \texttt{V}, the block written row by row over $\A/\B$ with rows separated by \texttt{/}, and the value a fraction. It has $7{,}668$ nonzero entries and the common denominator $840$ (the individual denominators are divisors of $840$), SHA-256
+\begin{center}\scriptsize\texttt{8325d167c229b840fe611b7068604571470284e0e54617d80ff0795c9c0d0697}\end{center}
+Two programs check \eqref{eq:star} for all $65{,}536$ blocks in exact arithmetic:
+\begin{itemize}
+\item a Python program using \texttt{fractions.Fraction}, with blocks handled as row-major strings;
+\item a C program with \texttt{\_\_int128}, which computes its own common denominator $D$ and tests $5(D\,\mathrm{obj}+\dots)\le 8D$, with a column-major bit encoding of the blocks.
+\end{itemize}
+They share only the file format; the window conventions and the computation of $\mathrm{obj}$ were written separately. Both report that the maximum of the left-hand side of \eqref{eq:star} over $\mathcal X$ is exactly $8/5$, attained by exactly $10$ blocks, and the run takes about two seconds. As a negative control, changing one potential by $1/10$ makes both programs report a violation. The ten tight blocks are the $4\times4$ windows of the two queen tori (slopes $2$ and $-2$), as complementary slackness requires. All of this code was written with AI assistance; see Section~\ref{sec:ai}. A formal proof (for instance a Lean \texttt{decide} on the $2^{16}$ inequalities) has not been done.
+
+\section{Remarks}
+
+\begin{remark}
+For $C_3(\mathsf{ABB})$ the same technique, with $3\times3\times3$ windows, the objective $[\text{centre is }\B]\cdot\#\{\text{antipodal pairs of neighbours with exactly one }\A\}$ and one slab potential $f$ on $3\times3\times2$ slabs used for all three axes, gives $C_3(\mathsf{ABB})\le 6.3658$. The inequality was checked exactly, over all $2^{27}$ windows with integer arithmetic (potential values scaled by $10^6$), by \emph{one} program only. The previous bound was $13\,C_1(\mathsf{ABB})=\frac{26}{3}$, and the stackable value is $6$, so the question whether $\mathsf{ABB}$ is $3$-stackable~\cite[Question~9.2]{HS25} remains open. Linear programs over the restricted potential family used converge to $6.3658$, so this family cannot decide it.
+\end{remark}
+
+\section{Use of AI tools}\label{sec:ai}
+The proof strategy, the certificate computation and the checking programs were produced with substantial assistance from an AI system (Anthropic Claude) under the author's direction. The two checking programs were written in separate AI-assisted sessions; ``separately written'' means separate code without shared logic, not written by different people. The mathematical argument of Lemma~\ref{lem:telescope} is short and is given in full above, and the finite check is reproducible from the data below.
+
+\section*{Data availability}
+The certificate, the generator, both checkers and the logs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{stackability}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

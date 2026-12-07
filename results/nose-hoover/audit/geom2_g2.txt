@@ -1,0 +1,5 @@
+g2 d=0.004 area=9.7341e-06 rho-th0=-5.6079e-08  pred kappa*A=-5.6082e-08
+g2 d=0.008 area=3.8775e-05 rho-th0=-2.2333e-07  pred kappa*A=-2.2340e-07
+g2 d=0.012 area=8.6885e-05 rho-th0=-5.0019e-07  pred kappa*A=-5.0058e-07
+g2 d=0.016 area=1.5382e-04 rho-th0=-8.8499e-07  pred kappa*A=-8.8625e-07
+g2 FIT rho-th0 = -1.99121e-13 + -0.005762 A + 0.054 A^2 ; d rho/dA = -0.005762 (pred -0.005761)

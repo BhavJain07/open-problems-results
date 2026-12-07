@@ -1,0 +1,6 @@
+def feq "?msd_fib At t<n => F[i+t]=F[j+t]";
+def occ "?msd_fib Ek k+m<=n & $feq(i,j+k,m)";
+def bord "?msd_fib m>=1 & m<n & $feq(i,i+n-m,m)";
+def closedw "?msd_fib (n<=1) | Ej j<n & $bord(i,j,n) & ~$occ(i,i+1,j,n-2)";
+def novel "?msd_fib m>=1 & i>=j & i+m<=j+n & $closedw(i,m) & Ak (k>=j & k<i) => ~$feq(i,k,m)";
+def clw j n "?msd_fib $novel(i,j,m,n)";
