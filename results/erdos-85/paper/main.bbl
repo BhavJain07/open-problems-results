@@ -73,6 +73,12 @@ Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{cake\_lpr:
   Comput. Sci., vol. 12652, Springer, 2021, \doi{10.1007/978-3-030-72013-1_12},
   pp.~223--241.
 
+\bibitem{Waddle26}
+Zach Waddle, \emph{Two {R}amsey numbers: $r(c_4,k_{1,39})=46$ and
+  $r(c_4,k_{1,51})=59$ (candidate results, seeking review)}, GitHub repository,
+  \url{https://github.com/zach7036/c4-star-ramsey}, 2026, Version 0.1-review,
+  dated 31 July 2026; not refereed.
+
 \bibitem{DRATtrim}
 Nathan Wetzler, Marijn J.~H. Heule, and Warren~A. Hunt, Jr., \emph{{DRAT-trim}:
   efficient checking and trimming using expressive clausal proofs}, Theory and
