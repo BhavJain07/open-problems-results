@@ -1,0 +1,2 @@
+  pass 1/1: small set 9999999 entries sorted  63s
+RESULT w=4 g=0xad93d23594c93659 MINSPAN 3838780 (exhaustive below N=20000000)  WITNESS positions 0 1188938 1422297 3838780  time 317s

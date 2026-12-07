@@ -1,0 +1,1 @@
+RESULT w=3 g=0xad93d23594c93659 scanned k<=600000000 (exhaustive for span<=1200000000): min span 19052264172  WITNESS positions 0 19028710549 19052264172  (from k=23553623)  time 656s

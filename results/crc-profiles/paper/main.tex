@@ -1,0 +1,241 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\hex}[1]{\texttt{0x#1}}
+
+\title[Error-detection profiles of 64-bit CRCs]{Error-detection profiles of the NVMe, Jones and ECMA $64$-bit CRCs}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 94B15; Secondary 94B65, 11T71}
+\keywords{cyclic redundancy check, Hamming distance, NVMe, CRC-64, MacWilliams identity, discrete logarithm}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+For a CRC generator $g$ and a dataword length $n$, the Hamming distance (HD) is the least weight of an undetected error pattern. We compute exact or bracketed HD profiles for three $64$-bit CRCs: the guard CRC of the NVMe protocol (CRC-64/NVME), the Jones polynomial used by Redis, and CRC-64-ECMA-182. For the NVMe polynomial we give the maximal dataword lengths for HD $3$ through $8$ (HD $4$ as a bracket) and an upper bound for HD $9$, and from them the guaranteed HD at the logical block sizes $512$~B, $4$~KiB, $16$~KiB and $64$~KiB, namely $8,6,6,5$. For the Jones polynomial we show that the HD $8$ cell ends at exactly $4938$ bits and give an upper bound for HD $9$. For ECMA we give only an upper bound of $2177$ bits for the HD $9$/$10$ cell. We also record observations on three $32$-bit polynomials whose entries in Koopman's list of best CRCs are marked as approximate: within their algebraic families, two other polynomials have fewer undetected errors at the same maximum length. The methods are meet-in-the-middle search, discrete logarithms in $\mathrm{GF}(2^{64})$, and exact weight counts via the MacWilliams identity. Every boundary is witnessed by an explicit undetected error pattern that was checked by an independent program, and the programs reproduce $27$ published cells of Koopman's CRC Zoo.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A cyclic redundancy check appends to an $n$-bit dataword the remainder of its polynomial modulo a generator $g(x)\in\FF_2[x]$ of degree $r$. An error pattern $e(x)$ on the $(n+r)$-bit codeword goes undetected exactly when $g\mid e$. The \emph{Hamming distance} $\mathrm{HD}(g,n)$ is the least weight of a nonzero multiple of $g$ of degree less than $n+r$. Following Koopman's CRC Zoo~\cite{ZooCRC64,ZooBest} we tabulate, for each $d$, the largest dataword length $n_d$ for which $\mathrm{HD}(g,n)\ge d$, that is, for which every error of weight less than $d$ is detected.
+
+For $32$-bit polynomials such profiles are well studied~\cite{Castagnoli93,Koopman02,KoopmanChakravarty04}. For $64$-bit polynomials the exhaustive methods used there do not reach the interesting lengths, and the Zoo page for $64$-bit CRCs~\cite{ZooCRC64} lists five polynomials with many cells missing or only bounded. In particular it has no entry for the polynomial of the NVMe guard CRC~\cite{NVMeNVM}, which protects the data of every logical block of an NVMe namespace with end-to-end protection. This note computes that profile and fills or tightens cells for two other $64$-bit CRCs.
+
+\subsection*{Results}
+All lengths are dataword lengths in bits. Polynomials are written in Koopman's implicit-$+1$ notation, with the normal form in parentheses.
+\begin{itemize}
+\item \textbf{NVMe} $\hex{d6c9e91aca649b2c}$ ($\hex{ad93d23594c93659}$). The maximal lengths for HD $\ge 5,6,7,8$ are $3\,838\,716$, $142\,570$, $12\,998$ and $4\,434$; HD $\ge 4$ holds up to a length in $[1\,199\,999\,936,\ 19\,052\,264\,108]$; HD $\ge 9$ fails beyond $2629$. At the block sizes $512$~B, $4$~KiB, $16$~KiB, $64$~KiB the guaranteed HD is $8,6,6,5$ (Theorem~\ref{thm:nvme}).
+\item \textbf{Jones} $\hex{d6c9e91aca649ad4}$. The HD $\ge8$ cell ends at exactly $4938$ bits, where the Zoo lists only ``$\ge 1024$''. HD $\ge 9$ fails beyond $3748$, where the Zoo has ``?''.
+\item \textbf{ECMA-182} $\hex{a17870f5d4f51b49}$. Only the HD $9$/$10$ cell is new: it ends at or before $2177$ bits (Zoo: ``?''). The cells for HD $3$--$6$ were recomputed and agree with the Zoo; the HD $7$/$8$ cell was not computed and we use the Zoo's lower bound $32768$ where it is needed.
+\item \textbf{32-bit observations} (Section~\ref{sec:32}). For three polynomials whose Zoo entries are marked as approximate in minimum-weight selection, we compute exact counts of undetected errors at the maximal length. Within their algebraic families, two other polynomials have fewer undetected errors at the same maximum length.
+\end{itemize}
+
+\section{Conventions}
+
+A \emph{witness} for the cell ``HD $\ge d$ up to length $n_d$'' is an undetected error pattern of weight $d-1$ whose span (highest minus lowest bit position, plus one) is exactly $n_d+1+r$ bits; it shows that $n_d$ cannot be increased. Positions are exponents in the codeword polynomial $c(x)=\sum x^{p}$ with $g\mid c$. In the tables below, a single number $n_d$ is a value proved by an exhaustive search (no undetected error of weight $<d$ up to length $n_d$) together with a witness at $n_d+1$; a bracket $[a,b]$ is a proved interval; and ``$\le b$'' means that only a witness of weight $d-1$ is available: the cell is at most $b$, but no exhaustive search of that weight has been completed, so the cell may be shorter.
+
+\section{Methods}
+
+\subsection{Meet in the middle}
+Write $r_i = x^i \bmod g$. A codeword of weight $w$ with lowest position $0$ and positions $<N$ is a solution of $1+\sum_{a} r_{a}=\sum_{b} r_{b}$ over disjoint sets of $s$ and $t$ positions, $s+t=w-1$. Both sides are partitioned into $2^k$ buckets by the low bits of the residue sum; by linearity the tuples of a bucket are generated directly, the last one or two elements being taken from precomputed lists of single residues or pairs grouped by the same low bits. A hit is kept only if its span can beat the best found so far. The search is exhaustive for weight $w$ and span $<N$. A partial mode (a subset of buckets) produces only witnesses and proves nothing about absence.
+
+\subsection{Discrete logarithms in \texorpdfstring{$\mathrm{GF}(2^{64})$}{GF(2**64)}}
+When $g$ is primitive, $\FF_2[x]/(g)=\mathrm{GF}(2^{64})$ and $x$ is a generator. Discrete logarithms are computed by the Pohlig--Hellman algorithm~\cite{PohligHellman78}, which is cheap because $2^{64}-1=3\cdot5\cdot17\cdot257\cdot641\cdot65537\cdot6700417$. Field multiplication uses carry-less multiplication with Barrett reduction.
+\begin{itemize}
+\item \emph{Weight $3$.} A codeword $\{0,k,z\}$ satisfies $x^z=1+x^k$, so $z=\log_x(1+x^k)$, and the other placement of the three positions is $\{0,-z,k-z\}$ modulo the order. Scanning $k\le K$ is exhaustive for spans up to $2K$.
+\item \emph{Even weight $2h$.} Let $S=\{s_1<\dots<s_{2h}\}$ be the support of a codeword of span $D$. Split $S$ into its lower half $X$ and upper half $Y$ and translate both so that their minima are $0$ and $c=s_{h+1}-s_1$ is the shift. Then $P_X=x^{c}P_{Y'}$, where $P_X=\sum_{a\in X}x^a$ and $Y'$ is the translate of $Y$, so $\log P_X-\log P_{Y'}\equiv c$. The spans of $X$ and $Y'$ add up to at most $D$, so one has span $\le D/2$. The logarithms of all $h$-sets with span $\le N/2$ are sorted, all $h$-sets of span $<N$ are streamed against them, and a hit with $c\in[1,N)$ is a codeword. This replaces $\binom{N}{h}$ lookups by $\binom{N}{h-1}$ logarithms and is what makes weight $4$ at $2\cdot10^{7}$ bits and weight $6$ at $26000$ bits feasible.
+\end{itemize}
+Non-primitive generators (such as ECMA) are not fields, so this does not apply directly; for ECMA only meet in the middle was used.
+
+\subsection{MacWilliams counts}
+For a generator $g=(x+1)^e f$ with $f$ irreducible of degree $r-e$, the dual of the code of length $n$ consists of linear-feedback shift register sequences. Its weight histogram is obtained from the orbits of the sequences under the shift: all window weights of an orbit follow from prefix sums, at cost $O(2^{r})$ per (polynomial, length), and the period-$2$ component of $(x+1)^2$ is handled exactly. The MacWilliams identity~\cite{MacWilliams63} then gives the exact number $A_d(n)$ of undetected errors of weight $d$, in big-integer arithmetic. A second program computes the dual histogram of any $32$-bit generator by brute force over two $2^{16}$-entry half tables. Both agree with a dynamic-programming weight count on four random codes with $e=0,1,2$, and with each other on $\hex{9960034c}$ at $n=2000$.
+
+\subsection{Independent witness checking}
+Every witness was checked by a separate Python program that uses only big-integer polynomial arithmetic: square-and-multiply modulo $g$, and for spans under $20000$ bits a full long division. It shares no code with the search programs. All $25$ checked witnesses pass.
+
+\section{The NVMe guard CRC}
+
+The generator is $g=\hex{ad93d23594c93659}$ in normal form. It is primitive, so the discrete-logarithm method applies. Table~\ref{tab:nvme} gives the profile.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+HD & Max.\ dataword length & How established & Witness positions \\
+\midrule
+3 & $18446744073709551551$ & $\mathrm{ord}(x)=2^{64}-1$ & $0,\ 2^{64}-1$ \\
+4 & $[1199999936,\ 19052264108]$ & Zech scan, $k\le 6\cdot 10^{8}$ & $0,\ 19028710549,\ 19052264172$ \\
+5 & $3838716$ & exhaustive (logs, $N=2\cdot10^7$) & $0,1188938,1422297,3838780$ \\
+6 & $142570$ & exhaustive (MITM, $N=2\cdot10^5$) & $0,7485,44519,133025,142634$ \\
+7 & $12998$ & exhaustive (logs, $N=26000$) & $0,3875,6346,6625,12686,13062$ \\
+8 & $4434$ & exhaustive (MITM, $N=6000$) & $0,153,355,727,1750,3925,4498$ \\
+9 & $\le 2629$ & witness only & $0,636,712,817,1023,1642,2138,2693$ \\
+\bottomrule
+\end{tabular}
+\caption{Profile of $\hex{d6c9e91aca649b2c}$ ($\hex{ad93d23594c93659}$). A row ``HD $d$'' gives the largest dataword length with $\mathrm{HD}\ge d$.}
+\label{tab:nvme}
+\end{table}
+
+The HD $4$ cell is a bracket: the lower end comes from the exhaustive weight-$3$ scan (all spans up to about $1.2\cdot10^{9}$), the upper end from the displayed weight-$3$ witness, which needs one discrete logarithm. Closing it needs a scan to $k\approx 9.5\cdot10^{9}$. The HD $9$ cell was not searched exhaustively for weight $8$ (about $10^{12}$ operations).
+
+\begin{theorem}\label{thm:nvme}
+Let a logical block hold $B$ bytes, so that the dataword has $8B$ bits; for $B=512$ and $B=4096$ the same values hold when $8$ bytes of metadata are protected as well. The NVMe guard CRC has $\mathrm{HD}=8$ for $B=512$, $\mathrm{HD}=6$ for $B=4096$, $\mathrm{HD}=6$ for $B=16384$ and $\mathrm{HD}=5$ for $B=65536$. These values are exact: each is the least weight of an undetected error at that length.
+\end{theorem}
+\begin{proof}
+Use Table~\ref{tab:nvme}. For $B=512$ the dataword has $4096$ bits ($4160$ with metadata), which is at most $4434$, so no error of weight $\le7$ is undetected; the weight-$8$ witness has dataword length $2630\le 4096$, so weight $8$ occurs. For $B=4096$ the dataword has $32768$ bits ($32832$ with metadata), which exceeds $12998$ but is at most $142570$, so weights $\le5$ are detected, while the weight-$6$ witness (dataword length $12999$) fits. For $B=16384$ the dataword has $131072\le142570$ bits, and the same weight-$6$ witness fits. For $B=65536$ the dataword has $524288$ bits, which exceeds $142570$ but is at most $3838716$, so weights $\le4$ are detected, and the weight-$5$ witness (dataword length $142571$) fits.
+\end{proof}
+
+In short, the largest dataword with HD $\ge6$ is $17821$ bytes, with HD $\ge7$ it is $1624$ bytes and with HD $\ge8$ it is $554$ bytes.
+
+\section{The Jones and ECMA polynomials}
+
+\subsection{Jones}
+$g=\hex{d6c9e91aca649ad4}$ ($\hex{ad93d23594c935a9}$) is primitive.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+HD & Max.\ length & Status & Witness positions \\
+\midrule
+3 & $18446744073709551551$ & agrees with Zoo & $0,\ 2^{64}-1$ \\
+4 & $12296205748$ & Zoo value; witness found here & $0,11773565661,12296205812$ \\
+5 & $1626758$ & agrees with Zoo (exhaustive) & $0,449287,761589,1626822$ \\
+6 & $76349$ & agrees with Zoo (exhaustive) & $0,26422,31764,71596,76413$ \\
+7 & $20947$ & agrees with Zoo (exhaustive) & $0,1420,10812,13775,15075,21011$ \\
+8 & $\mathbf{4938}$ (Zoo: $\ge1024$) & exhaustive (MITM, $N=6000$) & $0,1956,2380,2654,4647,4800,5002$ \\
+9 & $\le \mathbf{3748}$ (Zoo: ``?'') & witness only & $0,1180,1355,1580,2168,2663,3449,3812$ \\
+\bottomrule
+\end{tabular}
+\caption{Profile of the Jones polynomial; bold entries are new relative to the Zoo.}
+\end{table}
+
+\subsection{ECMA-182}
+$g=\hex{a17870f5d4f51b49}$ ($\hex{42f0e1eba9ea3693}$) factors as $(x+1)^2 f_{15}f_{15}'f_{15}''f_{17}$, with three irreducible factors of degree $15$ (each of order $32767$) and one of degree $17$ (order $131071$). Since $x+1$ divides $g$, every odd-weight error is detected, so $\mathrm{HD}\ge 2k+1$ if and only if $\mathrm{HD}\ge 2k+2$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+HD & Max.\ length & Status & Witness positions \\
+\midrule
+3, 4 & $8589606850$ & agrees with Zoo; $\mathrm{ord}(x)=8589606914$ & $0,\ 8589606914$ \\
+5, 6 & $126701$ & agrees with Zoo (exhaustive, $N=130000$) & $0,28464,32767,126765$ \\
+7, 8 & $\ge 32768$ & Zoo value; not computed here & --- \\
+9, 10 & $\le \mathbf{2177}$ (Zoo: ``?'') & witness only & $0,579,971,1109,1392,2116,2120,2241$ \\
+\bottomrule
+\end{tabular}
+\caption{Profile of ECMA-182. Only the bold entry is new.}
+\end{table}
+
+The HD $7$/$8$ cell would need an exhaustive weight-$6$ search beyond $32768$ bits (about $10^{13}$ operations in our implementation), and the ring $\FF_2[x]/(g)$ is not a field, so the logarithm method does not apply directly.
+
+\subsection{Comparison at block sizes}
+Table~\ref{tab:cmp} applies the same arithmetic as Theorem~\ref{thm:nvme} to all three polynomials.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & 512 B & 4 KiB & 16 KiB & 64 KiB \\
+\midrule
+NVMe & 8 & 6 & 6 & 5 \\
+Jones & 8 & 6 & 5 & 5 \\
+ECMA-182 & 8 & 8$^{*}$ & 4 & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Guaranteed HD at the block sizes. $^{*}$Relies on the Zoo's lower bound $32768$ for the HD $7$/$8$ cell of ECMA, which is exactly the dataword length of $4$~KiB.}
+\label{tab:cmp}
+\end{table}
+At $16$~KiB the NVMe polynomial guarantees HD $6$ against $5$ for Jones and $4$ for ECMA; at $64$~KiB it guarantees $5$ against $5$ and $4$.
+
+\section{Validation}
+
+The programs reproduce the following published cells of Koopman's Zoo~\cite{ZooBest,ZooCRC64}, all as exact matches ($27$ cells in all).
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Polynomial & Cells reproduced \\
+\midrule
+CRC-32, $\hex{82608edb}$ & HD4 91607, HD5 2974, HD6 268, HD7 171, HD8 91, HD9 57, HD10 34, HD11 21 \\
+CRC-32C, $\hex{8f6e37a0}$ & HD5/6 5243, HD7/8 177, HD9/10 47, HD11/12 20, HD13/14 8 \\
+$\hex{ba0dc66b}$ & HD5/6 16360, HD7/8 152, HD9/10 18, HD11/12 16, HD13/14 4 \\
+$\hex{9960034c}$ & HD7/8 193, HD9/10 31, HD11/12 17 \\
+$\hex{f8c9140a}$ & HD9/10 66 \\
+Jones & HD5 1626758, HD6 76349, HD7 20947 \\
+ECMA & HD3/4 8589606850, HD5/6 126701 \\
+\bottomrule
+\end{tabular}
+\caption{Cells of the Zoo recomputed by the programs of this note.}
+\end{table}
+For the Jones HD $4$ cell the Zoo value $12296205748$ was not recomputed as a minimum, but the witness in the table above was found here and checked.
+
+\section{Observations on three 32-bit cells}\label{sec:32}
+
+Koopman's list of best CRCs~\cite{ZooBest} marks three $32$-bit entries as ``HD confirmed, but minimum weight selection at maximum length has been approximated'': $\hex{d419cc15}$ (HD $5$, length $65505$), $\hex{9960034c}$ (HD $6$, length $32738$) and $\hex{f8c9140a}$ (HD $7$, length $992$). The natural secondary criterion is the exact number $A_d$ of undetected errors of the HD weight $d$ at the maximal length, which we compute with the MacWilliams identity.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{2.0cm}p{2.4cm}p{3.2cm}p{4.9cm}@{}}
+\toprule
+Zoo cell & Listed polynomial & Its exact count & Comparison within an algebraic family \\
+\midrule
+HD $5$, $65505$ & $\hex{d419cc15}$ & $A_5=2\,345\,705\,022\,664$ & Irreducible of order $65537$. All $2048$ such polynomials give equivalent codes at $n=65537$, hence the same count (tie). \\
+HD $6$, $32738$ & $\hex{9960034c}$ & $A_6=800\,656\,417\,066\,280$ (rank $501$ of $660$) & $\hex{f88c188f}=(x+1)^2f_{30}$ has $A_6=800\,655\,276\,526\,296$, i.e.\ $1\,140\,539\,984$ fewer undetected $6$-bit errors, at the same maximum length $32738$. Its HD $7$/$8$ length is $128$ rather than $193$. \\
+HD $7$/$8$, $992$ & $\hex{f8c9140a}$ & $A_8=13\,975\,287\,721$ (rank $56$ of $90$ classes) & $\hex{bbeeadb1}$ has $A_8=13\,674\,778\,366$, i.e.\ $2.15\%$ fewer undetected $8$-bit errors, at the same length $992$. Its HD $9$ length is $21$ rather than $66$. \\
+\bottomrule
+\end{tabular}
+\caption{Exact counts of undetected errors at the maximal length.}
+\end{table}
+
+The families are as follows. For HD $5$: the class of irreducible polynomials of order $65537$; the equivalence of all $2048$ members was checked numerically for $\hex{853ffe50}$, where $A_5$, $A_6$ and $A_7$ coincide with those of $\hex{d419cc15}$. For HD $6$: all $660$ polynomials $(x+1)^2f_{30}$ with $\mathrm{ord}(f_{30})=32769$, each of which reaches length $32738$; their counts $A_6$ range from $800\,655\,276\,526\,296$ to $800\,657\,256\,279\,900$. For HD $7$/$8$: all $156\,849$ polynomials $(x+1)^2f_{10}f_{10}'f_{10}''$ with three distinct degree-$10$ irreducible factors were filtered for the absence of codewords of weight $2,4,6$ below $1024$ bits, leaving $180$ polynomials ($90$ reciprocal pairs), whose $A_8$ were then computed exactly.
+
+\begin{remark}[Scope]
+The statements are exact within the stated algebraic families. I did not rerun Koopman's exhaustive search over all $2^{31}$ generators, so a polynomial of a different factorisation type reaching the same maximum length is not excluded; the maximum lengths themselves are those reported in~\cite{ZooBest}. The two polynomials $\hex{f88c188f}$ and $\hex{bbeeadb1}$ have fewer undetected errors at the same maximum length within the family, and they give up the length of the next HD cell; I do not claim that they are better CRCs. The $\hex{d419cc15}$ entry is confirmed, not improved.
+\end{remark}
+
+\section{Limitations}
+\begin{itemize}
+\item The NVMe HD $4$ cell is a bracket and the HD $9$ cells for NVMe and Jones are upper bounds from witnesses only.
+\item The ECMA HD $7$/$8$ cell, and hence the ECMA entry at $4$~KiB in Table~\ref{tab:cmp}, uses the Zoo's lower bound.
+\item The Zoo's own labels for HD indices are shifted in places; the convention used here was fixed by recomputing known cells.
+\item Koopman's book on checksums and CRCs, vendor documents and unpublished analyses were not consulted, so absence from the sources listed in the references is not a proof of novelty.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The search programs, the verification program and the first drafts of the derivations were produced by an AI system (Anthropic Claude) under the author's direction. The claims, the numerical results and the references were re-checked in separate AI-assisted sessions; the witness checker is a separate program that shares no code with the searches, but it was likewise written with AI assistance. I have not verified the results by hand beyond the witness checks and the reproduction of published Zoo cells.
+
+\section*{Data availability}
+The programs, raw outputs and witness checks are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{crc-profiles}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

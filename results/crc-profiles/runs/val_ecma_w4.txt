@@ -1,0 +1,2 @@
+RESULT n=64 p=0xa17870f5d4f51b49 w=4 MINSPAN 126765  => first undetected weight<=4 error at codeword length 126766 (dataword 126702); max dataword with HD>4: 126701
+WITNESS w=4 positions 0 28464 32767 126765

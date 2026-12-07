@@ -1,0 +1,185 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+
+\title[Two optimal binary digital nets]{Two new optimal binary digital nets: no digital \texorpdfstring{$(3,8,11)$}{(3,8,11)}- or \texorpdfstring{$(3,9,10)$}{(3,9,10)}-net over \texorpdfstring{$\FF_2$}{F2}}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 11K38; Secondary 94B65, 68R07}
+\keywords{digital nets, $(t,m,s)$-nets, ordered orthogonal arrays, Griesmer bound, SAT solving, certified proofs}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+We show that there is no digital $(3,8,11)$-net and no digital $(3,9,10)$-net over $\FF_2$. Together with the known digital $(3,8,10)$- and $(3,9,9)$-nets, the maximal number of coordinates is therefore $10$ for digital nets with $(t,m)=(3,8)$ and $9$ for $(t,m)=(3,9)$; the MinT database lists these cells as $10$--$11$ and $9$--$10$. The proofs reduce, by a first-row parity-check code and the Griesmer bound, to $7$ and $4$ configurations of first rows, and then use a necessary condition that involves only the first two rows of each generator matrix. For $(3,8,11)$ the remaining obstruction is a pigeonhole argument that fits on a page and is given in full. For the other configurations the necessary condition is a SAT instance whose unsatisfiability is certified by LRAT proofs checked with the verified checker \texttt{cake\_lpr}; an independent exhaustive search in C agrees. The result concerns digital nets only; the existence question for arbitrary $(3,8,11)$- and $(3,9,10)$-nets is not addressed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A $(t,m,s)$-net in base $2$ is a point set of $2^m$ points in $[0,1)^s$ such that every elementary box of volume $2^{t-m}$ contains exactly $2^t$ points~\cite{Niederreiter87}. It is \emph{digital} if it is produced by $s$ matrices $C_1,\dots,C_s\in\FF_2^{m\times m}$ in the usual way. The database MinT~\cite{MinT,SchmidSchuerer05,SchmidSchuerer09} tabulates, for each $(t,m)$, the largest $s$ for which such nets are known to exist and the smallest $s$ for which they are known not to. In the snapshot of 2024-09-05, which was the latest available when this note was written, the base-$2$ digital entries read as follows: for $(t,m)=(3,8)$ digital nets exist for $s=10$ and are excluded only for $s\ge12$ (by an $m$-reduction to $(3,7,12)$ followed by the Fontaine--Peterson bound); for $(3,9)$ they exist for $s=9$ and are excluded for $s\ge 11$ (by the generalized Rao bound applied to arbitrary nets). The cases $(3,8,11)$ and $(3,9,10)$ were open.
+
+\begin{theorem}\label{thm:main}
+There is no digital $(3,8,11)$-net and no digital $(3,9,10)$-net over $\FF_2$. Consequently the maximal $s$ for digital $(3,8,s)$-nets over $\FF_2$ is $10$, and for digital $(3,9,s)$-nets it is $9$.
+\end{theorem}
+
+The existence of digital $(3,8,10)$- and $(3,9,9)$-nets is taken from MinT; for $(3,8,10)$ we also reconstructed an explicit net and computed its $t$-value from the definition (Section~\ref{sec:valid}). We claim nothing about nets that are not digital. Non-existence for $s'>s$ implies non-existence for $s$ larger, since deleting coordinates preserves the net property, so Theorem~\ref{thm:main} gives the stated maxima.
+
+\section{Reductions}
+
+Let $k=m-t$ and let $c_j^{(i)}\in\FF_2^m$ denote row $i$ ($0\le i<m$) of $C_j$. By Niederreiter's criterion~\cite{Niederreiter87}, the matrices define a digital $(t,m,s)$-net if and only if for every $(d_1,\dots,d_s)\in\mathbb{Z}_{\ge0}^s$ with $\sum d_j=k$ the rows $\{c_j^{(i)}:1\le j\le s,\ 0\le i<d_j\}$ are linearly independent. Subsets of independent sets are independent, so independence for all such compositions of $k$ implies it for all with $\sum d_j\le k$, provided $s\ge k$. Only the first $k$ rows of each matrix occur. Write $h_j=c_j^{(0)}$ and $v_j=c_j^{(1)}$.
+
+\begin{lemma}[First rows form a code]\label{lem:code}
+Let $H$ be the $m\times s$ matrix with columns $h_j$ and $K=\{x\in\FF_2^s: Hx=0\}$. If a digital $(t,m,s)$-net exists with $s\ge k$, then $K$ is a binary linear code of length $s$, dimension $\ge s-m$ and minimum distance $\ge k+1$. Moreover $K$ satisfies the Griesmer bound $s\ge\sum_{i=0}^{\dim K-1}\lceil (k+1)/2^i\rceil$. Conversely, $H$ is determined by $K$ up to an invertible transformation of $\FF_2^m$, which acts simultaneously on all rows of all $C_j$ and preserves the net property.
+\end{lemma}
+\begin{proof}
+Taking $d_j=1$ on any $k$ chains shows that any $k$ columns of $H$ are linearly independent, so a nonzero $x\in K$ has weight $\ge k+1$. The dimension is $s-\mathrm{rank}\,H\ge s-m$. The Griesmer bound~\cite{Griesmer60} for a code of dimension $\kappa$ and minimum distance $d$ is $s\ge\sum_{i=0}^{\kappa-1}\lceil d/2^i\rceil$; it is monotone in $d$, so $d=k+1$ may be used. Finally $H$ is a matrix with kernel $K$, so $H=A\,H_0$ for a fixed $H_0$ and some invertible $A$ (same row space, namely the annihilator of $K$ in the dual).
+\end{proof}
+
+\begin{lemma}[The last row is free]\label{lem:last}
+In the criterion, row $c_j^{(k-1)}$ occurs only for $d=k\,e_j$, so it only has to avoid the span of rows $0,\dots,k-2$ of $C_j$. Hence the rows $c_j^{(i)}$ with $i\ge k-1$ never need to be chosen when searching for a net: given rows $0,\dots,k-2$ satisfying all conditions not involving row $k-1$, a suitable row $k-1$ exists since $m>k-1$.
+\end{lemma}
+\begin{proof}
+The index $i=k-1$ requires $d_j\ge k$, hence $d_j=k$ and all other $d_i=0$. The condition says that $c_j^{(0)},\dots,c_j^{(k-1)}$ are independent, and the first $k-1$ rows span a space of dimension $k-1<m$.
+\end{proof}
+
+\begin{lemma}[Two-row necessary condition]\label{lem:depth2}
+Suppose a digital $(t,m,s)$-net exists with $s\ge k$. Then for every nonempty $J\subseteq\{1,\dots,s\}$ with $2|J|\le k$,
+\begin{equation}\label{eq:depth2}
+\sum_{j\in J}v_j\ \notin\ \mathrm{span}\{h_j:j\in J\}+\Big\{\sum_{i\in L}h_i:\ L\subseteq\{1,\dots,s\}\setminus J,\ |L|\le k-2|J|\Big\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If \eqref{eq:depth2} failed, then $\sum_{J}v_j=\sum_J a_jh_j+\sum_Lh_i$ for some $a_j\in\FF_2$ and some such $L$. This is a nontrivial linear dependency (the coefficient of each $v_j$, $j\in J$, is $1$) among the $2|J|+|L|\le k$ rows $h_j,v_j$ ($j\in J$) and $h_i$ ($i\in L$). These rows belong to a composition with $d_j=2$ on $J$ and $d_i=1$ on $L$, which can be extended to a composition of $k$ by adding units on further chains (possible because $s\ge k$), contradicting the criterion.
+\end{proof}
+
+Given the $h_j$, condition~\eqref{eq:depth2} is a constraint on the bits of the $v_j$ alone: every excluded value $u$ of the right-hand side forbids one value of $\sum_Jv_j$. This is what is encoded as a CNF formula (Section~\ref{sec:sat}).
+
+\section{Level zero}
+
+\subsection{No digital \texorpdfstring{$(3,8,11)$}{(3,8,11)}-net: the first rows}
+Here $k=5$, $m=8$, $s=11$. By Lemma~\ref{lem:code}, $K$ has dimension $\ge 3$ and minimum distance $\ge6$. Dimension $4$ is impossible, since Griesmer requires $6+3+2+1=12>11$. So $K$ is an $[11,3,\ge6]$ code and $\mathrm{rank}\,H=8$. Writing a generator matrix of $K$ as a $3\times 11$ matrix, its columns form a multiset of $11$ vectors of $\FF_2^3$ (zero allowed) such that every nonzero linear functional on $\FF_2^3$ is nonzero on at least $6$ columns. Exhaustive enumeration of the multisets gives exactly $7$; they form one orbit under $GL(3,2)$. All $7$ were kept and treated separately, so the argument does not depend on the orbit computation. For definiteness, up to the action of $GL(8,2)$ one of them has first rows (as $8$-bit integers)
+\[
+h=(1,2,4,8,16,32,62,64,93,128,155),
+\]
+that is $h_1,\dots,h_6$ are $e_1,\dots,e_6$, $h_7=62$ (so that $h_2+\dots+h_6+h_7=0$, a relation of weight $6$), $h_8=64=e_7$, $h_9=93$, $h_{10}=128=e_8$, $h_{11}=155$.
+
+\subsection{No digital \texorpdfstring{$(3,9,10)$}{(3,9,10)}-net: the first rows}
+Here $k=6$, $m=9$, $s=10$. The code $K$ has dimension $\ge1$ and minimum distance $\ge7$. Dimension $2$ would need $7+4=11>10$. So $\dim K=1$, $K=\{0,x\}$ with $\mathrm{wt}(x)\in\{7,8,9,10\}$, and $\mathrm{rank}\,H=9$. Up to permuting the chains this gives exactly $4$ configurations.
+
+\section{A hand-checkable obstruction for \texorpdfstring{$(3,8,11)$}{(3,8,11)}}\label{sec:hand}
+
+This section proves the nonexistence for the configuration displayed above. Since the seven configurations form one $GL(3,2)$-orbit this already settles the case, and the seven SAT certificates of Section~\ref{sec:sat} provide a second proof for each of them separately.
+
+Write vectors of $\FF_2^8$ as integers $0,\dots,255$, with $XOR$ as addition. Consider the first three chains, whose first rows are $h_1=1$, $h_2=2$, $h_3=4$ and let $E=\{0,\dots,7\}=\mathrm{span}\{h_1,h_2,h_3\}$. Define the \emph{label} of $v\in\FF_2^8$ by $\lambda(v)=\lfloor v/8\rfloor\in\{0,\dots,31\}$ (the top five bits).
+
+\emph{Step 1 (single chains, $|J|=1$).} For $j\in\{1,2,3\}$, \eqref{eq:depth2} with $J=\{j\}$ says that $v_j$ is not in $\mathrm{span}\{h_j\}+\{\text{sums of at most }3\text{ of the other }h_i\}$. Checking the $256$ candidates against this finite set shows that the admissible vectors $v_j$ all have label $29$ or $30$. (There are $16$ admissible vectors for each of the three chains, $8$ modulo $h_j$; they are listed in Table~\ref{tab:adm}, and the enumeration is in \texttt{check/explore\_3\_8\_11.py}.) So $\lambda(v_j)\in\{29,30\}$ for $j=1,2,3$.
+
+\emph{Step 2 (pairs, $|J|=2$).} Take $J=\{a,b\}\subset\{1,2,3\}$ and let $c$ be the third index. Since $k-2|J|=1$, the right-hand side of \eqref{eq:depth2} contains $\mathrm{span}\{h_a,h_b\}+h_c=\{h_c+\epsilon h_a+\epsilon' h_b\}$ and $\mathrm{span}\{h_a,h_b\}$, hence all of $E=\mathrm{span}\{h_1,h_2,h_3\}$. So
+\[
+v_a+v_b\notin E,\quad\text{that is}\quad \lambda(v_a)\ne\lambda(v_b).
+\]
+
+\emph{Step 3 (pigeonhole).} By Step 2 the three labels $\lambda(v_1),\lambda(v_2),\lambda(v_3)$ are pairwise distinct, but by Step 1 they take values in a set of size $2$. This is a contradiction. $\square$
+
+In terms of cases: the three chains have $8$ admissible second rows each modulo the first row, giving $8^3=512$ combinations, and none is compatible, since every combination has two chains with the same label. (A direct computation of all ranks confirms that the pair conditions of Step 2 hold exactly when the labels differ.)
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+chain & first row & admissible $v_j$ modulo $h_j$ & label \\
+\midrule
+1 & $1$ & $232,234,236,238,240,242,244,246$ & $29$ (first four), $30$ (last four) \\
+2 & $2$ & $232,233,236,237,240,241,244,245$ & $29,\ 30$ \\
+3 & $4$ & $232,233,234,235,240,241,242,243$ & $29,\ 30$ \\
+\bottomrule
+\end{tabular}
+\caption{Admissible second rows for the three chains with first rows $1,2,4$ (one representative of each class modulo $h_j$). Two vectors of equal label differ by an element of $E$, which is forbidden by Step 2.}
+\label{tab:adm}
+\end{table}
+
+\section{Certified computer proofs}\label{sec:sat}
+
+For each level-zero configuration we generated the CNF formula of Lemma~\ref{lem:depth2} with the unknowns $v_j\in\FF_2^m$ unconstrained (no gauge fixing, no symmetry breaking). XORs of several $v_j$ are encoded with Tseitin variables, and each excluded value $u$ of the right-hand side of \eqref{eq:depth2} contributes one clause. The formula is satisfied by every net with the given first rows, so unsatisfiability proves nonexistence. Unsatisfiability was established with CaDiCaL~3.1.0~\cite{Biere20}, which emits LRAT proofs~\cite{CruzFilipe17}, and each proof was checked with the formally verified checker \texttt{cake\_lpr}~\cite{TanHeuleMyreen21}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Cell & Configurations & Result \\
+\midrule
+$(3,8,11)$ & $7$ & all $7$ formulas verified UNSAT \\
+$(3,9,10)$ & $4$ & all $4$ formulas verified UNSAT; proofs of $72$~kB, $75$~kB, $626$~kB and $9.9$~MB \\
+\bottomrule
+\end{tabular}
+\caption{Certified results. Formulas, proofs and checksums are in the repository.}
+\end{table}
+
+\subsection*{Independent exhaustive search}
+A separate program in C does not use the SAT encoding. It assigns the rows chain by chain, for all levels, maintains the set of vectors forbidden by the net condition and prunes by forward checking. On $(3,8,11)$ it visits $9$ nodes and finds no net; on $(3,9,10)$ it visits $17{,}174$ nodes and finds no net. A third check, a short Python program with direct rank computations, was used for Section~\ref{sec:hand}.
+
+\section{Validation on known cells}\label{sec:valid}
+
+The same pipeline reproduces MinT's settled values for digital nets over $\FF_2$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Cell $(t,m,s)$ & MinT & This pipeline \\
+\midrule
+$(1,5,5)$ / $(1,5,6)$ & max $s=5$ & exists / none \\
+$(2,6,8)$ & exists & exists \\
+$(2,7,7)$ / $(2,7,8)$ & max $s=7$ & exists / none \\
+$(2,8,6)$ / $(2,8,7)$ & max $s=6$ & exists / none \\
+$(3,8,10)$ & exists & exists \\
+\bottomrule
+\end{tabular}
+\caption{Cells on which the search agrees with MinT.}
+\end{table}
+
+For $(3,8,10)$ the search returns first and second rows; a separate program completes the generator matrices, computes the exact $t$-value from the definition over all compositions, and obtains $t=3$. The two-row CNF is satisfiable for all three level-zero classes of $(3,8,10)$, consistent with existence.
+
+\section{Remarks and limitations}
+
+\begin{itemize}
+\item The obstructions already occur at depth two: they are statements about linear ordered orthogonal arrays of depth $2$ (compare~\cite{BierbrauerEdelSchmid02}). We do not know whether MinT's linear-programming bound for ordered orthogonal arrays is able to see them; it is not used in our proofs.
+\item The result concerns digital nets. Whether an arbitrary (non-digital) $(3,8,11)$- or $(3,9,10)$-net exists remains open here.
+\item The MinT snapshot used is dated 2024-09-05; later changes to the database were not examined, and the claim of novelty is relative to that snapshot and to the literature found by the author.
+\item The cases $(t,m)=(3,10),\dots,(3,15)$ at $s=8$ and $(6,10,33)$ were not settled.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The reductions, the programs, the SAT encodings and the first drafts of the proofs were produced by an AI system (Anthropic Claude) under the author's direction. The claims and the references were re-checked in separate AI-assisted sessions. The unsatisfiability proofs are checked by a formally verified checker, but the correctness of the encoding (Lemma~\ref{lem:depth2}) rests on the argument given above and on the agreement of the independent search and of the validation runs.
+
+\section*{Data availability}
+The CNF files, LRAT proofs with checksums, the programs and the logs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{digital-nets}. A proof is checked with \texttt{cake\_lpr formula.cnf proof.lrat}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

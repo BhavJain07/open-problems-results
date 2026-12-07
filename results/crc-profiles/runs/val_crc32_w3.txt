@@ -1,0 +1,2 @@
+RESULT n=32 p=0x82608edb w=3 MINSPAN 91639  => first undetected weight<=3 error at codeword length 91640 (dataword 91608); max dataword with HD>3: 91607
+WITNESS w=3 positions 0 41678 91639

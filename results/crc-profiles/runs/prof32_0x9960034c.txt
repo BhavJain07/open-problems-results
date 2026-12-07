@@ -1,0 +1,8 @@
+RESULT n=32 p=0x9960034c w=6 MINSPAN 225  => first undetected weight<=6 error at codeword length 226 (dataword 194); max dataword with HD>6: 193
+WITNESS w=6 positions 0 22 46 104 161 225
+WITNESS w=6 positions 0 64 121 179 203 225
+RESULT n=32 p=0x9960034c w=8 MINSPAN 63  => first undetected weight<=8 error at codeword length 64 (dataword 32); max dataword with HD>8: 31
+WITNESS w=8 positions 0 8 15 16 47 48 55 63
+RESULT n=32 p=0x9960034c w=10 MINSPAN 49  => first undetected weight<=10 error at codeword length 50 (dataword 18); max dataword with HD>10: 17
+WITNESS w=10 positions 0 4 5 13 16 17 21 23 40 49
+WITNESS w=10 positions 0 9 26 28 32 33 36 44 45 49

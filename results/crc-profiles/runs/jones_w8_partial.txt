@@ -1,0 +1,3 @@
+PARTIAL RUN (64 of 131072 buckets): any witness is valid, absence proves nothing
+RESULT n=64 p=0xd6c9e91aca649ad4 w=8 MINSPAN 3812  => first undetected weight<=8 error at codeword length 3813 (dataword 3749); max dataword with HD>8: 3748
+WITNESS w=8 positions 0 1180 1355 1580 2168 2663 3449 3812

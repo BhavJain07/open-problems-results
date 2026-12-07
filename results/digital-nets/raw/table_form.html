@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="Content-Language" content="en" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta name="author" content="Rudolf Schürer" />
+<link rel="stylesheet" href="mint-style.css" type="text/css" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+<title>MinT - Generate Parameter Table for Nets</title>
+</head>
+
+<body>
+<div id="menu">
+<ul>
+<li><a href="index.php" title="Go to the MinT start page">MinT</a></li>
+<li><a href="table.php" accesskey="a" title="Generate a table of optimal parameters">T<span class="access">a</span>ble</a>
+  <ul>
+  <li><a href="table.php" title="Generate a table of optimal net parameters">Nets and Sequences</a></li>
+  <li><a href="table.php?i=c" title="Generate a table of optimal code parameters">Linear Codes</a></li>
+  <li><a href="table.php?i=o" title="Generate a table of optimal OA parameters">Orthogonal Arrays</a></li>
+  <li><a href="table.php?i=x" title="Generate a table of optimal OOA parameters">Advanced</a></li>
+  </ul>
+</li>
+<li><a href="query.php" accesskey="e" title="Determine bounds on parameters depending on other parameters">D<span class="access">e</span>tails</a>
+  <ul>
+  <li><a href="query.php" title="Determine bounds on net parameters depending on other parameters">Nets and Sequences</a></li>
+  <li><a href="query.php?i=c" title="Determine bounds on code parameters depending on other parameters">Linear Codes</a></li>
+  <li><a href="query.php?i=o" title="Determine bounds on OA parameters depending on other parameters">Orthogonal Arrays</a></li>
+  <li><a href="query.php?i=x" title="Determine bounds on OOA nparameters depending on other parameters">Advanced</a></li>
+  </ul>
+</li>
+<li><a href="more.php" title="Additional information">More</a>
+  <ul>
+    <li><a href="dl.php" title="A list of all methods currently known by MinT">List all Methods</a></li>
+    <li><a href="glossary.php" title="A glossary explaining important mathematical objects used in MinT">Glossary</a></li>
+    <li><a href="rate_charts.php" title="Charts showing the information rate and relative distance of all codes known to MinT">Charts of Code Rates</a></li>
+  </ul>
+</li>
+<li><a href="info.php" title="Information about the MinT database project">Info</a>
+  <ul>
+    <li><a href="publications.php" title="A list of publications about MinT">Publications</a></li>
+    <li><a href="history.php" title="The most recent additions to the MinT database">History</a></li>
+    <li><a href="impressum.php" title="The impressum (contact information)">Impressum</a></li>
+    <li><a href="about.php" title="Information about the MinT database project">About MinT</a></li>
+  </ul>
+</li>
+</ul>
+<div></div>
+</div>
+<div id="main">
+	<h2>Generate Parameter Table for (<i>t</i>,&#160;<i>m</i>,&#160;<i>s</i>)-Nets</h2>
+
+	<p>A <a class="glossary" title="Look up the term “net” in the glossary" href="glossary.php#GNet">(<i>t</i>,&#160;<i>m</i>,&#160;<i>s</i>)-net</a>
+	in base <i>b</i> is a set of <i>b</i><sup><i>m</i></sup> points
+	in the <i>s</i>-dimensional unit cube [0,1)<sup><i>s</i></sup>.
+	The quality parameter <i>t</i> controls the equidistribution of this point set.</p>
+	<form id="bigform" method="get" action="table.php">
+	<table border="0" cellpadding="2" cellspacing="6">
+	<tr><td rowspan="4">
+	<table border="1" cellpadding="3" title="Select depending and independent variables of the table">
+	<tr><td>
+		<input type="hidden" name="maxx" value="30" />
+	<input type="hidden" name="maxy" value="17" />
+	<input type="hidden" name="col" value="2" />
+	</td><td>Display</td><td>Depending on</td></tr>
+	<tr align="center"><td><input type="radio" name="p" value="smt" title="Show minimal quality t depending on dimension and size"
+		 checked="checked" /></td>
+	<td>Minimal <i>t</i></td><td rowspan="2"><i>s</i>, <i>m</i></td></tr>
+	<tr align="center"><td><input type="radio" name="p" value="smk" title="Show maximal strength k depending on dimension and size"
+		 /></td>
+	<td>Maximal <i>k</i> := <i>m</i> − <i>t</i></td></tr>
+
+	<tr align="center"><td><input type="radio" name="p" value="skm" title="Show minimal size m depending on dimension and strength"
+		 /></td>
+	<td>Minimal <i>m</i></td><td rowspan="2"><i>s</i>, <i>k</i></td></tr>
+	<tr align="center"><td><input type="radio" name="p" value="skt" title="Show minimal quality t depending on dimension and strength"
+		 /></td>
+	<td>Minimal <i>t</i></td></tr>
+
+	<tr align="center"><td><input type="radio" name="p" value="stm" title="Show maximal size m depending on dimension and quality"
+		 /></td>
+	<td>Maximal <i>m</i></td><td rowspan="2"><i>s</i>, <i>t</i></td></tr>
+	<tr align="center"><td><input type="radio" name="p" value="stk" title="Show maximal strength k depending on dimension and quality"
+		 /></td>
+	<td>Maximal <i>k</i></td></tr>
+
+	<tr align="center"><td><input type="radio" name="p" value="mts" title="Show maximal dimension depending on size and quality t"
+		 /></td>
+	<td rowspan="3">Maximal <i>s</i></td><td><i>m</i>, <i>t</i></td></tr>
+	<tr align="center"><td><input type="radio" name="p" value="mks" title="Show maximal dimension depending on size and quality k"
+		 /></td>
+	<td><i>m</i>, <i>k</i></td></tr>
+	<tr align="center"><td><input type="radio" name="p" value="kts" title="Show maximal dimension depending on quality k and t"
+		 /></td>
+	<td><i>k</i>, <i>t</i></td></tr>
+	</table>
+	</td>
+
+	<td><label for="b" accesskey="b" title="Enter the base of the net">Base <span class="access"><i>b</i></span>:</label></td>
+		<td><select name="b" id="b"><option value="2" selected="selected">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="16">16</option><option value="25">25</option><option value="27">27</option><option value="32">32</option><option value="49">49</option><option value="64">64</option><option value="81">81</option><option value="128">128</option><option value="256">256</option></select></td></tr>
+	<tr><td><label for="mode" accesskey="t"><span class="access">T</span>ype:</label></td>
+		<td><select title="Select the type of nets that should be listed in the table" id="mode" name="mode"><option value="cd" title="Only constructive, digital nets">Constructive and digital</option>
+<option value="c" title="Only constructive nets (digital as well as non-digital)">Constructive</option>
+<option value="ed" title="Only digital nets (constructive and non-constructive)">Digital</option>
+<option value="e" selected="selected" title="Arbitrary nets (digital and non-digital, constructive and non-constructive)">Arbitrary</option>
+<option value="bd" title="Bound for the existence of digital nets">Bound (digital)</option>
+<option value="b" title="Bound for the existence of arbitrary nets (digital and non-digital)">Bound</option>
+</select>
+</td></tr>
+	<tr><td><label for="opt" accesskey="p">Include an optional<br />second ty<span class="access">p</span>e:</label></td>
+		<td><select title="Select the type of nets that should be listed in the table" id="opt" name="opt"><option value="" title="Do not display data for an additional second type" selected="selected">—</option>
+<option value="cd" title="Only constructive, digital nets">Constructive and digital</option>
+<option value="c" title="Only constructive nets (digital as well as non-digital)">Constructive</option>
+<option value="ed" title="Only digital nets (constructive and non-constructive)">Digital</option>
+<option value="e" title="Arbitrary nets (digital and non-digital, constructive and non-constructive)">Arbitrary</option>
+<option value="bd" title="Bound for the existence of digital nets">Bound (digital)</option>
+<option value="b" title="Bound for the existence of arbitrary nets (digital and non-digital)">Bound</option>
+</select>
+</td></tr>
+	<tr><td colspan="2"><input title="Generate the table for the given parameters" type="submit" value="Show table" /> </td></tr>
+	</table>
+	</form>
+
+	<p>You can also generate a table for
+	<a href="table.php?i=o">orthogonal arrays</a>,
+	<a href="table.php?i=c">linear codes</a>, or switch to the
+	<a href="table.php?i=x">advanced user interface</a>.</p>
+</div>
+<table id="footer"><tr>
+<td>
+Created by <a href="index.php" title="Go to the MinT start page">MinT</a>,
+<a href="http://www.sbg.ac.at/mat/" title="Homepage of the Department of Mathematics at the University of Salzburg">Dept. of Mathematics</a>,
+<a href="http://www.sbg.ac.at/" title="Homepage of the University of Salzburg">University of Salzburg</a>
+<br />
+Supported by the Austrian Science Fund (<a href="http://www.fwf.ac.at/" title="Homepage of the FWF">FWF</a>), Grant P18455-N18.
+<br />
+Please send comments to mint|at|sbg|dot|ac|dot|at
+</td>
+<td align="right">
+Last update to this application module: 2024-09-05<br />
+Last update to the database: 2024-09-05</td>
+</tr></table>
+
+</body>
+</html>

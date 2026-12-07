@@ -50,6 +50,7 @@ c05a8c06a3b897afc008e1e619680b45ce7a4d81679013c599b44b131e0afd3c  ./results/erdo
 dd9c003f29d4d84b9b8a8b66ec83d01cb71b29861357039994f99a721f68ccf0  ./results/erdos-719/cert/thr_n8_m40_k2.lrat.gz
 8154ebc2a747a372d819081e071731886af7e9fffe1eeb84b26f6dffcd420879  ./results/erdos-719/cert/thr_n8_m43_k3.lrat.gz
 1f3ee567ff25697c1c1954ef32e638c04f66400a20f64ef666bc58bae58369b4  ./results/milojevic-sudakov/certs/m10.json
+86defdcabb98219168b2df5b501eb3cc1bb1773e1a6305c80dca1b2d6fead78b  ./results/digital-nets/sat/d2_3_9_10_1.lrat
 b4a002fbe83772a1aa6d153b9e1b5aca7170900512c253d0f385131160466089  ./results/erdos-580/runs/m8/t2.avoid.gz
 06fcd086847fe905e3619e761b06142c8a283f640979305a92693d31192e3b43  ./results/erdos-580/runs/m8/t3.avoid.gz
 1080bb2b13b29f4d4119c9e06f79300dc367ea6255a849c83dddb7e673d814d6  ./results/erdos-580/runs/m8/t8.avoid.gz

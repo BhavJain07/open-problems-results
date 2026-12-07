@@ -1,0 +1,4 @@
+  buckets 4096/4096  hits 6  271s
+search done in 271s, 6 raw hits
+RESULT n=64 p=0xd6c9e91aca649ad4 w=5 MINSPAN 76413  => first undetected weight<=5 error at codeword length 76414 (dataword 76350); max dataword with HD>5: 76349
+WITNESS w=5 positions 0 26422 31764 71596 76413
