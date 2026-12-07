@@ -1,0 +1,172 @@
+/*
+ * tilebb: exact decision procedure for the manufacturer's pallet loading problem.
+ *
+ * Question: can N boxes of size l x w (rotations allowed) be packed in an L x W pallet?
+ * Equivalent (when N*l*w <= L*W): can the L x W grid be covered by non-overlapping boxes
+ * plus at most B = L*W - N*l*w unit "waste" cells?  (Any packing of >= N boxes, with
+ * the uncovered cells declared waste, has <= B waste cells once we drop extra boxes.)
+ *
+ * Search: first-empty-cell DFS in column-major order (x outer, y inner).  The set of
+ * covered cells is always a "profile": row y is covered exactly on [0, prof[y]).
+ * At the first empty cell (x0,y0) = (min prof, lowest row attaining it) branch on:
+ *   - box l along x / w along y with lower-left corner (x0,y0)
+ *   - box w along x / l along y with lower-left corner (x0,y0)
+ *   - declare cell (x0,y0) waste
+ * Completeness: in any target packing, the box (or waste cell) covering the first empty
+ * cell has its lower-left corner there (all earlier cells are covered by already placed
+ * boxes of the same packing).
+ *
+ * Pruning (lower bounds on future waste, both valid, max is used):
+ *   rows:    row y has R = L - prof[y] empty cells, contiguous; future boxes cut it into
+ *            segments of length l or w, so waste >= R - KL(R), KL(R)=max{a l + b w <= R}.
+ *   columns: in column x, each maximal run of r empty cells gets waste >= r - KW(r).
+ * Memo: transposition table keyed by a 128-bit Zobrist hash of the profile, storing the
+ * smallest waste with which the state was fully refuted (failure with waste u implies
+ * failure with any waste >= u).  Optional (-x) exact mode stores the full profile.
+ *
+ * Usage: tilebb L W l w N [memo_log2] [node_limit] [-x] [-t]
+ *   -t : transpose (scan along the other axis)
+ * Output: SAT + packing, UNSAT, or UNKNOWN (node limit).
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <time.h>
+
+#define MAXD 512
+static int L, W, l, w, N, B;
+static int prof[MAXD];
+static int KL[MAXD], KW[MAXD];
+static uint64_t Z1[MAXD][MAXD], Z2[MAXD][MAXD];
+static uint64_t h1, h2;
+static long long nodes = 0, node_limit = -1;
+static int exact_mode = 0;
+
+typedef struct { uint64_t a, b; int32_t waste; int32_t used; uint16_t *p; } entry;
+static entry *tab; static uint64_t tabmask; static long long stored = 0;
+
+/* placement stack for solution output */
+static int sx[4096], sy[4096], sdx[4096], sdy[4096], sp = 0;
+
+static uint64_t rng = 88172645463325252ULL;
+static uint64_t xr(void) { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; return rng; }
+
+static void knap(int D, int *K) {
+    for (int r = 0; r <= D; r++) {
+        int best = 0;
+        for (int a = 0; a * l <= r; a++) { int b = (r - a * l) / w; int v = a * l + b * w; if (v > best) best = v; }
+        K[r] = best;
+    }
+}
+
+static int rowLB(void) {
+    int s = 0;
+    for (int y = 0; y < W; y++) { int R = L - prof[y]; s += R - KL[R]; }
+    return s;
+}
+
+static int colLB(int x0) {
+    int s = 0, xmax = 0;
+    for (int y = 0; y < W; y++) if (prof[y] > xmax) xmax = prof[y];
+    for (int x = x0; x < xmax; x++) {
+        int run = 0;
+        for (int y = 0; y < W; y++) {
+            if (prof[y] <= x) run++;
+            else { if (run) { s += run - KW[run]; run = 0; } }
+        }
+        if (run) s += run - KW[run];
+    }
+    s += (L - xmax) * (W - KW[W]);
+    return s;
+}
+
+static entry *lookup(void) {
+    uint64_t i = h1 & tabmask;
+    for (int k = 0; k < 8; k++) {
+        entry *e = &tab[(i + k) & tabmask];
+        if (!e->used) return e;
+        if (e->a == h1 && e->b == h2) {
+            if (!exact_mode) return e;
+            int ok = 1; for (int y = 0; y < W; y++) if (e->p[y] != prof[y]) { ok = 0; break; }
+            if (ok) return e;
+        }
+    }
+    return NULL; /* table region full: no memo for this state */
+}
+
+static int dfs(int waste) {
+    nodes++;
+    if (node_limit > 0 && nodes > node_limit) return -1;
+    int x0 = L, y0 = -1;
+    for (int y = 0; y < W; y++) if (prof[y] < x0) { x0 = prof[y]; y0 = y; }
+    if (x0 == L) return 1; /* everything covered */
+    int budget = B - waste;
+    int lb = rowLB();
+    if (lb > budget) return 0;
+    int lb2 = colLB(x0);
+    if (lb2 > budget) return 0;
+    entry *e = lookup();
+    if (e && e->used && waste >= e->waste) return 0;
+
+    int orient[2][2] = {{l, w}, {w, l}};
+    for (int o = 0; o < 2; o++) {
+        int dx = orient[o][0], dy = orient[o][1];
+        if (x0 + dx > L || y0 + dy > W) continue;
+        int ok = 1;
+        for (int y = y0; y < y0 + dy; y++) if (prof[y] != x0) { ok = 0; break; }
+        if (!ok) continue;
+        for (int y = y0; y < y0 + dy; y++) { h1 ^= Z1[y][x0] ^ Z1[y][x0 + dx]; h2 ^= Z2[y][x0] ^ Z2[y][x0 + dx]; prof[y] = x0 + dx; }
+        sx[sp] = x0; sy[sp] = y0; sdx[sp] = dx; sdy[sp] = dy; sp++;
+        int r = dfs(waste);
+        if (r != 0) return r;
+        sp--;
+        for (int y = y0; y < y0 + dy; y++) { h1 ^= Z1[y][x0] ^ Z1[y][x0 + dx]; h2 ^= Z2[y][x0] ^ Z2[y][x0 + dx]; prof[y] = x0; }
+    }
+    if (budget > 0) {
+        h1 ^= Z1[y0][x0] ^ Z1[y0][x0 + 1]; h2 ^= Z2[y0][x0] ^ Z2[y0][x0 + 1]; prof[y0] = x0 + 1;
+        int r = dfs(waste + 1);
+        if (r != 0) return r;
+        h1 ^= Z1[y0][x0] ^ Z1[y0][x0 + 1]; h2 ^= Z2[y0][x0] ^ Z2[y0][x0 + 1]; prof[y0] = x0;
+    }
+    /* refuted with this waste: record */
+    if (!e) e = lookup();
+    if (e) {
+        if (!e->used) {
+            e->used = 1; e->a = h1; e->b = h2; e->waste = waste; stored++;
+            if (exact_mode) { e->p = malloc(sizeof(uint16_t) * W); for (int y = 0; y < W; y++) e->p[y] = prof[y]; }
+        } else if (waste < e->waste) e->waste = waste;
+    }
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    if (argc < 6) { fprintf(stderr, "usage: tilebb L W l w N [memo_log2] [node_limit] [-x] [-t]\n"); return 2; }
+    L = atoi(argv[1]); W = atoi(argv[2]); l = atoi(argv[3]); w = atoi(argv[4]); N = atoi(argv[5]);
+    int mlog = argc > 6 ? atoi(argv[6]) : 22;
+    if (argc > 7) node_limit = atoll(argv[7]);
+    int transpose = 0;
+    for (int i = 6; i < argc; i++) { if (!strcmp(argv[i], "-x")) exact_mode = 1; if (!strcmp(argv[i], "-t")) transpose = 1; }
+    if (transpose) { int t = L; L = W; W = t; }
+    if (L >= MAXD - 1 || W >= MAXD - 1) { fprintf(stderr, "too big\n"); return 2; }
+    B = L * W - N * l * w;
+    if (B < 0) { printf("UNSAT area\n"); return 0; }
+    knap(L, KL); knap(W, KW);
+    for (int y = 0; y < W; y++) for (int x = 0; x <= L; x++) { Z1[y][x] = xr(); Z2[y][x] = xr(); }
+    h1 = h2 = 0;
+    for (int y = 0; y < W; y++) { prof[y] = 0; h1 ^= Z1[y][0]; h2 ^= Z2[y][0]; }
+    tabmask = (1ULL << mlog) - 1;
+    tab = calloc(1ULL << mlog, sizeof(entry));
+    clock_t c0 = clock();
+    int r = dfs(0);
+    double t = (double)(clock() - c0) / CLOCKS_PER_SEC;
+    printf("%s L=%d W=%d l=%d w=%d N=%d B=%d nodes=%lld stored=%lld cpu=%.2f%s%s\n",
+           r == 1 ? "SAT" : (r == 0 ? "UNSAT" : "UNKNOWN"), L, W, l, w, N, B, nodes, stored, t,
+           transpose ? " transposed" : "", exact_mode ? " exact" : "");
+    if (r == 1) {
+        int nb = 0; for (int i = 0; i < sp; i++) nb++;
+        printf("BOXES %d\n", nb);
+        for (int i = 0; i < sp; i++) printf("%d %d %d %d\n", sx[i], sy[i], sdx[i], sdy[i]);
+    }
+    return 0;
+}

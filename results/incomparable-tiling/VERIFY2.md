@@ -185,7 +185,53 @@ reflections in different axes commute and do not affect the other coordinates.
 
 ## 3. Results
 
-RESULTS_PLACEHOLDER
+All runs used at most 2 cores (`nice -n 10`). Logs are in `verify2/logs/`.
+
+### 3.1 Positive controls (the method must find the known tilings)
+
+| container | candidate sets | sets with a tiling | tilings (DLX, all counted) | `verify.py` | SAT/LRAT |
+|---|---|---|---|---|---|
+| 3×5×9 | 502 | 1 | 8 | 8 tilings checked | 501 UNSAT verified + 1 SAT (set 459, tiling re-checked) |
+| 7×7×8 | 503 | 1 | 16 | 16 tilings checked | not run |
+| 7×8×8 | 450 | 1 | 16 | 16 tilings checked | not run |
+
+On 3×5×9 the SAT pass found exactly the same unique tileable set as the DLX
+pass, including with `--sym` (sets 455..462 cross-checked).
+
+### 3.2 Cubes
+
+| n | types | candidate sets (C = Py = Py-nocut) | DLX: sets solved | DLX: tilings | DLX nodes | DLX time | SAT/LRAT (`cake_lpr` verified UNSAT) |
+|---|---|---|---|---|---|---|---|
+| 2 | 3 | 0 | – | 0 | 0 | 0 s | nothing to check |
+| 3 | 9 | 0 | – | 0 | 0 | 0 s | nothing to check |
+| 4 | 19 | 0 | – | 0 | 0 | 0 s | nothing to check |
+| 5 | 34 | 0 | – | 0 | 0 | 0 s | nothing to check |
+| 6 | 55 | 4 | 4 / 4 | 0 | 306 | 0.01 s | – |
+| 7 | 83 | 26 | 26 / 26 | 0 | 4 377 | 0.31 s | – |
+| 8 | 119 | 311 | 311 / 311 | 0 | 110 096 | 16.3 s | **311 / 311** |
+| 9 | 164 | 4329 | 4329 / 4329 | 0 | 4 706 593 | 1185 s | **N9_SAT** |
+
+(n = 1 is trivial: a single cell admits no tiling by k >= 2 boxes.)
+
+- `filter_inconsistent = 0` in every run.
+- Candidate-set sizes k for n = 9: k=2: 2, k=3: 13, k=4: 87, k=5: 419,
+  k=6: 1057, k=7: 1438, k=8: 991, k=9: 282, k=10: 35, k=11: 5.
+- **n = 8 SAT/LRAT.** CaDiCaL found all 311 sets UNSAT, and `cake_lpr` verified
+  every LRAT proof. No reflection symmetry breaking was used, and no instance hit
+  the 3600 s limit. The slowest instance (set 306) took 390 s, and about 1.0 h of
+  solver time was used in total. The run was interrupted after set 302 by a
+  machine restart and resumed for sets 303..310 (`sat_cube8.log`, `sat_cube8_b.log`).
+- **n = 9 SAT/LRAT.** Run with `--sym` and a 120 s per-instance limit, on the
+  sets ordered by k (`logs/enum2_cube9_byk.txt`). N9_DETAIL
+
+### 3.3 Verdict per n
+
+- n <= 5: there are no candidate sets, so there is no tiling. This was decided by
+  enumeration alone, with three enumerators in agreement.
+- n = 6, 7, 8: DLX finds 0 tilings over all candidate sets. For n = 8, the SAT
+  pass with formally verified LRAT proofs agrees on all 311 sets.
+- n = 9: DLX finds 0 tilings over all 4329 candidate sets. The LRAT-certified
+  coverage is as stated above.
 
 ---
 

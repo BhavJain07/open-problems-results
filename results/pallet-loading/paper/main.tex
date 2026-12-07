@@ -1,0 +1,149 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[158 pallet loading instances proved optimal]{158 Cover IIIB manufacturer's pallet loading instances proved optimal}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 7, 2026}
+\subjclass[2020]{Primary 90C27; Secondary 52C15, 05B40, 68R05}
+\keywords{pallet loading, rectangle packing, branch and bound, recursive partitioning, L-approach, certified optimality}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+In the manufacturer's pallet loading problem one packs the maximum number of identical $l\times w$ boxes into an $L\times W$ pallet. On Lobato's page for the Cover IIIB set, 683 instances are listed without an optimality certificate. For 158 of them we prove that the best known packing is optimal, by refuting a packing with one more box. Each optimum equals the value found by the Recursive Partitioning Algorithm (RPA) of Birgin, Lobato and Morabito. The refutations come from an exhaustive branch-and-bound search with trace logging and are verified by a separate checker of about 200 lines of C; every optimum also has an explicit witness packing, re-verified cell by cell. The checker is our own code and the proofs are not DRAT/LRAT certificates; the trusted base is stated in Section~\ref{sec:trust}. As a consequence the L-approach and RPA are optimal on these 158 instances, which supports a conjecture of Birgin, Lobato and Morabito. No counterexample was found; the other 525 instances remain unresolved.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Given a pallet $L\times W$ and boxes $l\times w$ (all integers, rotation by $90^\circ$ allowed), the \emph{manufacturer's pallet loading problem} asks for the maximum number of boxes that can be packed without overlap with sides parallel to the pallet. Birgin, Lobato and Morabito~\cite{BLM10} define the set Cover IIIB of $98{,}016$ instances with $1\le L/W\le 2$, $1\le l/w\le 4$ and $101\le LW/(lw)<151$, each the minimum-size representative of its equivalence class, and they report that their Recursive Partitioning Algorithm (RPA) reaches the best known upper bound on $97{,}046$ of them. Together with CPLEX runs on a further $245$ instances (footnote in~\cite{BLM10}), $97{,}291$ instances were certified in 2008. Lobato's page~\cite{Lobato} keeps the remainder: in the file \texttt{CoverIIIB\_updated.txt} (last updated 2009-02-11) there are $684$ instances whose heuristic value $\mathrm{LB}$ is below the upper bound $\mathrm{UB}$, in every case by exactly one. One of them, $(162,92,14,9)$, is marked solved on the web page, so we work with the other $683$.
+
+\begin{theorem}\label{thm:main}
+For each of the $158$ instances $(L,W,l,w)$ in Table~\ref{tab:list}, the maximum number of $l\times w$ boxes in an $L\times W$ pallet equals the RPA value $\mathrm{LB}$, and $\mathrm{UB}=\mathrm{LB}+1$ is not attainable.
+\end{theorem}
+
+The statement is computational. Section~\ref{sec:method} describes the solver and the checker, Section~\ref{sec:valid} the validation, and Section~\ref{sec:trust} what must be trusted. Section~\ref{sec:conj} relates the result to a conjecture in~\cite{BLM10}. Of the $158$ instances, $156$ were never attempted in the 2008--09 CPLEX campaign and two, $(101,52,8,5)$ and $(135,68,11,7)$, were listed as ``solving''.
+
+\section{Method}\label{sec:method}
+
+\subsection{Search and trace}
+Let $B=LW-(\mathrm{LB}+1)\,lw$ be the total waste allowed in a packing of $\mathrm{LB}+1$ boxes. The solver (\texttt{src/tilebb\_cert.c}, derived from a faster non-logging version) is a depth-first search over profile states, filling the pallet row by row. At each node the lowest cell of the minimum profile is covered in one of three ways: by a box in one orientation, by a box in the other, or by a unit waste cell, which consumes one unit of $B$. The search is exhaustive, so a run that finishes with no solution proves that $\mathrm{LB}+1$ boxes do not fit.
+
+A node is pruned when one of three lower bounds on the waste still to be incurred exceeds the remaining budget.
+\begin{itemize}
+\item \emph{Row bound:} a row with $R$ contiguous free cells can be covered by boxes on at most $K_L(R)$ cells, where $K_L(R)$ is the largest value $al+bw\le R$ with $a,b\ge0$, so at least $R-K_L(R)$ cells are wasted; the bounds are summed over rows.
+\item \emph{Column-run bound:} the same for each maximal vertical run of $r$ free cells, with $K_W(r)$.
+\item \emph{Character bound} (of the type used by Barnes~\cite{Barnes79}): for roots of unity $\zeta,\eta$ such that $f(x,y)=\zeta^x\eta^y$ sums to zero over every box placement, the sum of $f$ over the whole pallet minus its sum over the waste cells placed so far is the sum over the waste cells still to come, so its modulus is at most the remaining waste.
+\end{itemize}
+A transposition table, keyed by the exact profile (no hashing), stores states refuted with a given waste budget; a state is also identified with its mirror image.
+
+The solver writes a trace of the search tree: for each node, the children entered and the reason a node is refuted (a bound, a memo hit, or all children refuted). Traces reach $24.1$ million events for the largest instance, so they are streamed through a FIFO into the checker and never stored (\texttt{src/certify.sh} regenerates any one).
+
+\subsection{The independent checker}
+The checker \texttt{src/checkproof.c} shares no code with the solver. It replays the trace and maintains its own profile state. It accepts only if:
+\begin{enumerate}
+\item every move is legal from the current state (the box or waste cell is placed at the branching cell, which the checker determines itself, and the waste stays within the budget);
+\item at every node closed by a bound, it \emph{recomputes} that bound from scratch from the explicit list of free cells (row, column-run and character bounds, the last in long double arithmetic with a margin of $10^{-6}$) and checks that it exceeds the remaining waste;
+\item a memo hit refers to an identical profile (or its mirror) that appears in the checker's own exact table as refuted with waste at least as large as the current one;
+\item every closed node has explored all of its applicable children; and
+\item the root is closed.
+\end{enumerate}
+The checker was tested against corrupted input. It rejects each of $60$ random single-byte mutations or deletions of a valid trace; it rejects a valid trace replayed with $\mathrm{LB}$ instead of $\mathrm{LB}+1$ boxes (a larger budget than the trace was built for); and it rejects the incomplete traces of runs that found a packing.
+
+All $158$ traces are accepted. The total certification time is $490$ seconds and the slowest instance takes $17$ seconds.
+
+\subsection{Witnesses}
+For each instance we have a packing of $\mathrm{LB}$ boxes, stored as lines \texttt{x y dx dy}. Each is re-verified cell by cell (boxes inside the pallet, no two overlapping, count equal to $\mathrm{LB}$) by \texttt{src/gen\_table.py}. Most were found by the solver run at $\mathrm{LB}$ boxes; the nine hardest were assembled from guillotine pieces. With the refutation at $\mathrm{LB}+1$, this gives the optimum.
+
+\section{Validation of the solver}\label{sec:valid}
+Before the certification runs, the search code was run on $160$ instances with proven optimum ($\mathrm{LB}=\mathrm{UB}$) and on $287$ instances certified by CPLEX in 2008, each at the optimum $N$ (expected: packing found) and at $N+1$ (expected: none), with a limit of $2\cdot10^6$ nodes. Of $894$ runs, $476$ finished with a decisive answer, $251$ finding a packing and $225$ proving that none exists; all $476$ agree with the known result. The other $418$ runs reached the node limit. There were no contradictions. (This validates the search code. The correctness of the individual refutations rests on the checker.)
+
+\section{Trust base}\label{sec:trust}
+A refutation is trusted if (i) the source of \texttt{checkproof.c} is correct, and (ii) the three waste bounds are valid. The bounds are standard counting and character arguments, but we have not formalised them. The checker is our own program, \emph{not} a DRAT/LRAT checker, and the proofs are not DRAT/LRAT certificates; building an external SAT and DRAT toolchain was not possible in the environment used. A SAT or CP encoding with an independently verified proof would be a stronger certificate and is a natural next step. The corruption tests above show that the checker does not accept arbitrary input, not that it is correct. The witnesses, in contrast, are checked by a short, simple procedure.
+
+\section{The conjecture of Birgin, Lobato and Morabito}\label{sec:conj}
+Birgin, Lobato and Morabito conjecture that the RPA ``always finds optimal packings, as well as the L-approach'' of Lins, Lins and Morabito~\cite{LLM03}. On all $684$ instances of the updated file the published outputs of the L-algorithm alone, of the recursive five-block heuristic alone, and of the RPA all equal $\mathrm{LB}$. Each of these instances is therefore a possible counterexample: the heuristic value is one below the best upper bound. Our result shows that on $158$ of them there is no counterexample, so the L-approach, the five-block heuristic and the RPA are optimal on these $158$ instances.
+
+A counterexample would have to be among the remaining $525$ instances ($683-158$) and would have optimum $\mathrm{LB}+1$. We ran the solver at $\mathrm{LB}+1$ with a limit of $10^7$ nodes on all $683$ instances: $158$ were refuted (the ones certified here), none produced a packing, and $525$ ran out of nodes. This is weak evidence only, because the search is node-limited. Of the $525$, $27$ were marked ``solving'' in 2009.
+
+\section{Prior work and novelty}
+Lobato's list has not changed since 2009, and a web search on 2026-12-07 found no newer certification of Cover IIIB instances. We know of one recent paper that may overlap: Marenco~\cite{Marenco26} presents column and row generation algorithms for the pallet loading problem and is reported to solve some previously open instances. We could not access the journal full text, so we could not compare its list of instances with ours, and some overlap is possible. Marenco's approach is based on integer programming; ours is exhaustive search with waste bounds. We make no claim that these $158$ instances were open at the time of writing beyond the status of Lobato's page~\cite{Lobato}.
+
+\section{Use of AI tools}
+The solver, checker, scripts and first drafts of this note were produced by an AI system (Anthropic Claude) under the author's direction. The checker has not been formally verified, and the references were checked against Crossref.
+
+\section*{Data availability}
+The instance list, witness packings, run logs, solver and checker sources are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{pallet-loading}.
+
+\begin{table}[h]
+\centering
+\caption{The $158$ instances proved optimal. For each, columns give $L,W,l,w$ and the optimum $N^*=\mathrm{LB}$; the previous upper bound was $N^*+1$.}\label{tab:list}
+\tiny
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rrrrr@{\hspace{8pt}}rrrrr@{\hspace{8pt}}rrrrr@{\hspace{8pt}}rrrrr@{}}
+\toprule
+$L$&$W$&$l$&$w$&$N^*$&$L$&$W$&$l$&$w$&$N^*$&$L$&$W$&$l$&$w$&$N^*$&$L$&$W$&$l$&$w$&$N^*$\\
+\midrule
+73 & 72 & 7 & 6 & 124 & 108 & 94 & 13 & 6 & 129 & 132 & 99 & 17 & 6 & 127 & 154 & 98 & 13 & 8 & 144 \\
+75 & 74 & 11 & 4 & 125 & 108 & 95 & 12 & 7 & 121 & 132 & 116 & 17 & 6 & 149 & 156 & 106 & 13 & 10 & 126 \\
+79 & 66 & 7 & 6 & 123 & 108 & 96 & 14 & 5 & 147 & 134 & 94 & 11 & 8 & 142 & 156 & 116 & 13 & 10 & 138 \\
+79 & 69 & 9 & 5 & 120 & 109 & 108 & 12 & 7 & 139 & 135 & 68 & 11 & 7 & 118 & 157 & 97 & 13 & 9 & 129 \\
+80 & 72 & 7 & 6 & 136 & 110 & 79 & 10 & 7 & 123 & 135 & 81 & 13 & 6 & 139 & 160 & 95 & 13 & 8 & 145 \\
+80 & 80 & 13 & 4 & 122 & 110 & 86 & 10 & 7 & 134 & 135 & 91 & 11 & 9 & 123 & 160 & 109 & 13 & 10 & 133 \\
+86 & 43 & 6 & 5 & 122 & 110 & 89 & 11 & 7 & 126 & 135 & 102 & 11 & 9 & 138 & 160 & 122 & 13 & 10 & 149 \\
+86 & 53 & 7 & 5 & 129 & 110 & 93 & 10 & 7 & 145 & 135 & 105 & 11 & 9 & 142 & 164 & 144 & 15 & 11 & 142 \\
+86 & 62 & 11 & 4 & 120 & 110 & 96 & 11 & 7 & 136 & 136 & 79 & 11 & 8 & 121 & 165 & 84 & 13 & 8 & 132 \\
+86 & 64 & 11 & 4 & 124 & 110 & 103 & 11 & 7 & 146 & 136 & 90 & 11 & 8 & 138 & 165 & 89 & 13 & 8 & 140 \\
+86 & 66 & 7 & 6 & 134 & 112 & 62 & 11 & 5 & 125 & 136 & 95 & 13 & 8 & 123 & 167 & 105 & 14 & 9 & 138 \\
+87 & 52 & 11 & 3 & 136 & 112 & 75 & 13 & 5 & 128 & 136 & 108 & 13 & 8 & 140 & 168 & 100 & 17 & 7 & 140 \\
+87 & 72 & 7 & 6 & 148 & 112 & 77 & 14 & 5 & 122 & 137 & 76 & 11 & 7 & 134 & 168 & 111 & 19 & 7 & 139 \\
+88 & 88 & 15 & 4 & 128 & 112 & 103 & 11 & 8 & 130 & 138 & 76 & 11 & 7 & 135 & 171 & 101 & 14 & 9 & 136 \\
+89 & 80 & 8 & 7 & 126 & 114 & 78 & 9 & 7 & 140 & 141 & 82 & 11 & 7 & 149 & 175 & 93 & 13 & 9 & 138 \\
+92 & 48 & 7 & 5 & 125 & 114 & 112 & 11 & 8 & 144 & 144 & 73 & 12 & 7 & 124 & 176 & 99 & 15 & 8 & 144 \\
+92 & 81 & 12 & 5 & 123 & 116 & 108 & 12 & 7 & 148 & 144 & 80 & 12 & 7 & 136 & 176 & 105 & 13 & 10 & 141 \\
+93 & 66 & 7 & 6 & 145 & 117 & 69 & 13 & 5 & 123 & 144 & 87 & 12 & 7 & 148 & 176 & 113 & 16 & 9 & 137 \\
+93 & 70 & 13 & 4 & 124 & 117 & 74 & 13 & 5 & 132 & 144 & 95 & 16 & 7 & 121 & 176 & 122 & 16 & 9 & 148 \\
+93 & 80 & 13 & 4 & 142 & 117 & 92 & 12 & 7 & 127 & 144 & 102 & 16 & 7 & 130 & 177 & 92 & 14 & 9 & 128 \\
+94 & 52 & 8 & 5 & 121 & 118 & 84 & 11 & 6 & 149 & 144 & 109 & 16 & 7 & 139 & 180 & 96 & 18 & 7 & 136 \\
+95 & 51 & 8 & 5 & 120 & 120 & 82 & 13 & 6 & 125 & 144 & 116 & 16 & 7 & 148 & 180 & 103 & 18 & 7 & 146 \\
+95 & 58 & 7 & 6 & 130 & 120 & 95 & 13 & 6 & 145 & 145 & 76 & 11 & 7 & 142 & 180 & 106 & 23 & 6 & 137 \\
+95 & 59 & 8 & 5 & 139 & 121 & 66 & 12 & 5 & 132 & 146 & 92 & 13 & 8 & 128 & 185 & 113 & 16 & 9 & 144 \\
+95 & 81 & 9 & 7 & 121 & 121 & 69 & 12 & 5 & 138 & 146 & 102 & 13 & 8 & 142 & 188 & 111 & 21 & 8 & 123 \\
+96 & 62 & 11 & 4 & 134 & 121 & 80 & 14 & 5 & 137 & 148 & 75 & 11 & 7 & 143 & 188 & 119 & 21 & 8 & 132 \\
+96 & 69 & 9 & 5 & 146 & 121 & 105 & 18 & 5 & 140 & 149 & 131 & 13 & 10 & 149 & 189 & 109 & 16 & 9 & 142 \\
+96 & 80 & 8 & 7 & 136 & 123 & 64 & 12 & 5 & 130 & 150 & 84 & 11 & 8 & 142 & 190 & 102 & 13 & 10 & 148 \\
+96 & 84 & 11 & 6 & 121 & 123 & 79 & 11 & 7 & 125 & 150 & 98 & 17 & 6 & 143 & 195 & 105 & 13 & 11 & 142 \\
+96 & 86 & 11 & 6 & 124 & 124 & 79 & 11 & 7 & 126 & 150 & 112 & 13 & 10 & 128 & 198 & 107 & 13 & 11 & 147 \\
+96 & 95 & 11 & 6 & 137 & 125 & 111 & 11 & 9 & 139 & 151 & 83 & 12 & 7 & 148 & 198 & 111 & 15 & 11 & 132 \\
+97 & 57 & 8 & 5 & 137 & 126 & 100 & 11 & 8 & 142 & 151 & 84 & 11 & 8 & 143 & 200 & 122 & 21 & 8 & 144 \\
+97 & 80 & 9 & 7 & 122 & 127 & 73 & 9 & 7 & 146 & 151 & 129 & 19 & 8 & 127 & 207 & 109 & 23 & 7 & 139 \\
+97 & 83 & 12 & 5 & 133 & 128 & 84 & 11 & 8 & 121 & 152 & 89 & 13 & 8 & 129 & 207 & 116 & 23 & 7 & 148 \\
+97 & 96 & 11 & 6 & 140 & 128 & 95 & 11 & 8 & 137 & 152 & 101 & 13 & 9 & 130 & 208 & 114 & 21 & 8 & 140 \\
+98 & 88 & 10 & 7 & 122 & 128 & 100 & 13 & 8 & 122 & 152 & 102 & 13 & 8 & 148 & 224 & 114 & 16 & 11 & 144 \\
+99 & 88 & 12 & 5 & 144 & 128 & 110 & 19 & 5 & 147 & 153 & 101 & 13 & 9 & 131 & 234 & 127 & 18 & 11 & 149 \\
+101 & 52 & 8 & 5 & 130 & 128 & 113 & 13 & 8 & 138 & 153 & 111 & 13 & 9 & 144 & 242 & 128 & 19 & 11 & 147 \\
+108 & 80 & 9 & 7 & 136 & 129 & 84 & 11 & 8 & 122 & 153 & 114 & 13 & 9 & 148 &  &  &  &  &  \\
+108 & 87 & 9 & 7 & 148 & 131 & 95 & 12 & 7 & 147 & 153 & 133 & 14 & 11 & 131 &  &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
