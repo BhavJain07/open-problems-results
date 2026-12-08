@@ -1,0 +1,293 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+% Links to Justice Laws section pages (English / French).
+\newcommand{\J}[2]{\href{https://laws-lois.justice.gc.ca/eng/acts/#1/section-#2.html}{EN}/\href{https://laws-lois.justice.gc.ca/fra/lois/#1/section-#2.html}{FR}}
+\newcommand{\JR}[1]{\href{https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-#1.html}{EN}/\href{https://laws-lois.justice.gc.ca/fra/reglements/DORS-2002-227/section-#1.html}{FR}}
+% Table row: id, provision, link, EN text, FR text
+\newcommand{\row}[5]{\textbf{#1} #2 (#3) & #4 & #5 \\ \midrule}
+
+\title[English and French versions of Canadian federal statutes]{Objective divergences between the English and French versions of Canadian federal statutes: a pipeline audit with machine-checked examples}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 68T50; Secondary 68V15, 91F20}
+\keywords{bilingual legislation, statutory interpretation, parallel text alignment, Lean 4, Income Tax Act}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Federal statutes of Canada are enacted in English and French, and both versions are equally authoritative. We describe a deterministic pipeline that aligns the two versions of the Justice Canada consolidated XML by structural identifier and compares numbers, dates, cross-references and formulas, together with pattern rules for connectives and modal verbs whose candidates were then read in both languages. On six core Acts and the Immigration and Refugee Protection Regulations (64{,}929 aligned units) we confirmed 18 divergences in which the two texts assert a different checkable fact, and recorded 12 clerical references to provisions that do not exist. A second, partly reviewed pass over all 973 federal Acts (251{,}823 aligned units) added 8 confirmed divergences. Four examples (Income Tax Act ss.~273(2)(f), 212(1)(r), 122.51(2) and 133(9)) are formalized in Lean~4 as statements about an explicit encoding of each text. One of them, s.~122.51(2), carries an editorial note by Justice Canada acknowledging the discrepancy; its recovery validates the method but is not a new discovery. We make no claim about which version governs: the claim is only that the texts objectively differ. Candidates were not all reviewed, the data are consolidations rather than the enacted statutes, and expert legal review is needed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Acts of the Parliament of Canada exist in two languages, and neither is a translation of the other: both are enacted. A discrepancy between the two versions is therefore not a translation defect but a conflict inside the law. Courts have dealt with such conflicts case by case, and Justice Canada's drafting and revision process is designed to prevent and correct them. We ask a narrower, empirical question: how many discrepancies of an \emph{objective} kind (a different number, date, cross-reference target, connective, modal verb or formula) can be found in the current consolidation by a systematic mechanical comparison, followed by human reading of each candidate?
+
+The contributions are: (i) a pipeline written with the Python standard library only; (ii) a table of confirmed divergences, each quoted in both languages (Section~\ref{sec:findings}); (iii) Lean~4 formalizations of four of them (Section~\ref{sec:lean}); and (iv) an account of what the findings do and do not show (Sections~\ref{sec:legal} and~\ref{sec:limits}). All findings are the output of one AI-assisted review (Section~\ref{sec:ai}) and have not been reviewed by a lawyer.
+
+\section{Background}\label{sec:background}
+
+\subsection{Equal authenticity}
+Section 18(1) of the Canadian Charter of Rights and Freedoms, which is Part I of the Constitution Act, 1982, provides that the statutes, records and journals of Parliament shall be printed and published in English and French and that both language versions are equally authoritative~\cite{Charter}. Section 13 of the Official Languages Act applies the same rule to any Act of Parliament, regulation or other listed instrument made, enacted, printed, published or tabled in both official languages: it must be so made simultaneously, ``and both language versions are equally authoritative''~\cite{OLA}. Section 7 of that Act requires instruments made in the execution of a legislative power to be made in both official languages, with exceptions~\cite{OLA}.
+
+\subsection{Shared meaning}
+In \emph{R.\ v.\ Daoust}, 2004 SCC 6, [2004] 1 S.C.R.~217~\cite{Daoust}, the Supreme Court of Canada set out a two-step approach to a discrepancy between versions. As we understand it (from secondary descriptions and from the summary in the project notes, not from a reading of the judgment on the Court's own site, which we could not retrieve), the interpreter first looks for a meaning shared by both versions; where one version is ambiguous and the other is plain, the plain meaning is the shared one, and where both are clear but different the narrower is normally the shared one. The shared meaning is then checked against Parliament's intent. We do not apply this test to any of our findings (Section~\ref{sec:legal}).
+
+\subsection{Consolidations}
+The texts we compare are the consolidated statutes published by the Minister of Justice. Under s.~31(1) of the Legislation Revision and Consolidation Act a published consolidation is evidence of the statute and its contents, and by s.~31(2) the original statute or a subsequent amendment prevails to the extent of an inconsistency with the consolidation~\cite{LRCA}.
+
+\subsection{Related work}
+We found no published, systematic, automated audit of English--French divergences across Canadian federal legislation (the search was by web search and is not proof of absence; internal Justice Canada tooling cannot be ruled out). Related work includes the Cadlaws parallel corpus of co-drafted Canadian federal texts, built for machine translation rather than for discrepancy detection~\cite{Cadlaws}, and a tool-assisted study of informational gaps in the English translation of the consolidated statutes of Quebec~\cite{Poirier23}, which concerns provincial law whose English text is a translation. Justice Canada itself corrects discrepancies through miscellaneous statute law amendment bills and corrections to the consolidation; the detailed survey is in the project file \texttt{STATUS\_CHECK.md}.
+
+\section{Data and method}\label{sec:method}
+
+\subsection{Data}
+The input is the official consolidated XML published by Justice Canada (repository \texttt{justicecanada/laws-lois-xml}, branch \texttt{main}, consolidation dated 2026-10/11), run on 2026-12-08. The core set is the Income Tax Act (ITA, I-3.3), Criminal Code (C-46), Excise Tax Act (ETA, E-15), Canada Labour Code (CLC, L-2), Employment Insurance Act (EI, E-5.6), Immigration and Refugee Protection Act (IRPA, I-2.5) and the Immigration and Refugee Protection Regulations (IRPR, SOR/2002-227). A second, automated pass covered all 973 federal Acts; regulations other than IRPR were not run.
+
+\subsection{Alignment}
+Provisions are aligned by structural identifier: section, subsection, paragraph, subparagraph, clause and subclause labels; definitions are keyed by the English defined term (in the French text, by the parenthetical English equivalent), and formula elements by their variable. Repealed definitions are skipped. A \emph{unit} is the own text of one aligned provision. Where the two versions structure the children of a provision differently, the whole subtree is compared instead; this occurred for 789 restructured subtrees among the core instruments.
+
+\subsection{Deterministic checks}
+Numbers (digit grouping, decimal comma, dollar and percent signs, spelled-out numbers), dates (canonicalized so that ``after $D$'' equals ``on or after $D{+}1$''), comparators, cross-reference chains (with relative references resolved against the provision path), and normalized formula text are extracted from each language and compared. A cross-reference candidate requires an English-only and a French-only target that differ in exactly one label, and is dismissed automatically when the parent of the differing label is a restructured provision.
+
+\subsection{Pattern rules and mandatory reading}
+Connectives and modals cannot be decided mechanically. Pattern rules flag enumerations whose English conjunction (``and'', ``or'') disagrees with the French construction (for example ``\`a la fois'', ``selon le cas''), English ``may''/``shall'' against French ``doit''/``peut'', prohibitions without a French negation, and defined terms present in only one version. Every flagged candidate we counted as reviewed was read in both languages; the reviewed fraction is stated per check in Table~\ref{tab:counts}. ``Confirmed'' means read and judged to assert different checkable facts, by the AI system under the author's direction.
+
+\section{Counts}\label{sec:counts}
+
+For the six core Acts plus IRPR the aligned units are as follows.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Instrument & Aligned units\\
+\midrule
+Income Tax Act (I-3.3) & 34{,}581\\
+Criminal Code (C-46) & 11{,}241\\
+Excise Tax Act (E-15) & 9{,}183\\
+IRPR (SOR/2002-227) & 3{,}855\\
+Canada Labour Code (L-2) & 2{,}768\\
+Employment Insurance Act (E-5.6) & 1{,}868\\
+IRPA (I-2.5) & 1{,}433\\
+\midrule
+Total (core) & 64{,}929\\
+All 973 federal Acts & 251{,}823\\
+\bottomrule
+\end{tabular}
+\caption{Aligned units. The second pass over all Acts was a deterministic pass only.}
+\end{table}
+
+Table~\ref{tab:counts} gives, per check, the candidates after deterministic filters and the review outcome for the core set.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{4.0cm}p{2.9cm}p{2.0cm}rrr}
+\toprule
+Check & Candidates & Reviewed & Conf. & Cler. & Prob.\\
+\midrule
+Numbers & 569 (69 two-sided, 500 one-sided) & all 69 two-sided; about 330 of the one-sided & 2 & 0 & 0\\
+Dates & 118 & all & 2 & 0 & 2\\
+Comparators & 6 & all & 0 & 0 & 0\\
+Cross-references & 50 (+43 auto-dismissed) & all 50 & 9 & 12 & 1\\
+List connective and/or & 96 of 4{,}444 decidable enumerations & all & 1 & 0 & 2\\
+Modal may/shall & 25 EN may/FR doit; 69 EN shall/FR peut & all 94 & 3 & 0 & 1\\
+Prohibition without FR negation & 105 & 40 sampled & 0 & 0 & 0\\
+Presence of negation & 5{,}682 & not reviewed & n/a & n/a & n/a\\
+Definition membership & 27 sections & all & 0 & 0 & 0\\
+``Includes'' vs.\ exhaustive FR definition & 21 & all & 0 & 0 & 13\\
+Formulas & 32 of 997 formula groups & all & 1 & 0 & 0\\
+\midrule
+Total & & & 18 & 12 & 19\\
+\bottomrule
+\end{tabular}
+\caption{Core-set candidates and outcomes (Conf.\ = confirmed substantive; Cler.\ = clerical reference to a nonexistent target; Prob.\ = probable, interpretive). One divergence spans two provisions (EI 19(1) and 152.18(1)) and is counted once. The 13 ``includes'' items are listed as probable and are not counted as findings.}\label{tab:counts}
+\end{table}
+
+In the all-Acts pass the raw candidates were: cross-references 136, numbers 2{,}611, dates 533, comparators 29, formulas 39 of 1{,}366 groups. Manual review outside the core set covered 88 cross-reference candidates (about 35 read in full) and all 7 formula candidates, and yielded 8 further confirmed divergences (Table~\ref{tab:other}). The non-core number and date lists, and about 50 further non-core reference candidates, were \emph{not} reviewed.
+
+\section{Findings}\label{sec:findings}
+
+Texts are quoted as recorded in the project file \texttt{RESULT.md}, including its ellipses and the bracketed summaries it inserts in the quotation for ITA 273(2)(f). Bold type marks the words at issue where \texttt{RESULT.md} marks them. Links are to the section pages on Justice Laws (EN/FR); the French URLs use the path component \texttt{section-}, not \texttt{article-} as in \texttt{RESULT.md}, and all links were found to resolve. We give no ranking of importance and no statement of which version is correct, beyond recording where \texttt{RESULT.md} reports that one version cites a provision that does not exist.
+
+\subsection{Confirmed divergences: core Acts and IRPR}
+
+\begingroup\footnotesize\raggedright
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{3.2cm}p{6.1cm}p{6.1cm}}
+\caption{Confirmed divergences in the core set (18). Type: N number, D date, F formula, R cross-reference, C connective, M modal.}\label{tab:core}\\
+\toprule
+Provision (type) & English & French\\ \midrule
+\endfirsthead
+\toprule
+Provision (type) & English & French\\ \midrule
+\endhead
+\row{N1}{ITA 122.51(2), desc.\ of B; number}{\J{I-3.3}{122.51}}{``B is 5\% of the amount ... by which (a) ... adjusted income ... exceeds (b) \$21,663.''}{``B 5 \% de l'excédent éventuel, sur 17 419 \$ [devrait être 21 663 \$, voir 2006, ch. 4, art. 70(2)], du total ...''}
+\row{N2}{ETA 50.1(2)(c) and (1)(b); number}{\J{E-15}{50.1}}{(2)(c) ``rounding ... to the nearest one-thousandth''; (1)(b) ``... equidistant from two one-hundred-thousandths of a dollar, to the greater thereof''}{(2)(c) ``au cent millième le plus proche''; (1)(b) ``... équidistant entre deux cent millièmes de dollar, au millième le plus élevé''}
+\row{N3}{ITA 133(9) ``allowable refundable tax on hand'', desc.\ of D; formula}{\J{I-3.3}{133}}{\texttt{0.25 $\times$ [L - (M + N)]}}{\texttt{0,25 $\times$ [L - (M - N)]}}
+\row{D1}{ITA 66.7(17); date}{\J{I-3.3}{66.7}}{``Where in a particular taxation year and before June 6, 1987 a person disposed of ...''}{``... et avant le 4 juin 1987, une personne dispose ...''}
+\row{D2}{ITA 47.1(26.1); date}{\J{I-3.3}{47.1}}{``... subsections 47.1(1) to (26) of the [1952 ITA], as the latter subsections read on July 1, 1986''}{``... dans leur version applicable au 1er janvier 1986''}
+\row{R1}{ITA 212(1)(r)(i); cross-reference}{\J{I-3.3}{212}}{``required by paragraph 56(1)(q) to be included''}{``est à inclure en application de l'alinéa 56(1)g)''}
+\row{R2}{ITA 260(6.1)(a); cross-reference}{\J{I-3.3}{260}}{``arrangement described in paragraph (b) of the definition dividend rental arrangement in subsection 248(1)''}{``mécanisme visé aux alinéas c) et d) de la définition de mécanisme de transfert de dividendes''}
+\row{R3}{ITA 112(2.4)(b)(i); cross-reference}{\J{I-3.3}{112}}{``related ... if this Act were read without reference to paragraph 251(5)(b)''}{``liée ... compte non tenu l'alinéa 251(1)b)''}
+\row{R4}{ITA 160(1.2)(a)(ii)(C); cross-reference}{\J{I-3.3}{160}}{``paragraphs (a) to (c) in the definition related business in subsection 120.4(1)''}{``alinéas a) à c) de la définition de entreprise liée au paragraphe 120(1)''}
+\row{R5}{ETA 172.2(3), desc.\ of A, para.\ (b), inner A(iii); cross-reference}{\J{E-15}{172.2}}{``credit note referred to in subsection 232(3)''}{``note de crédit visée au paragraphe 232(2)''}
+\row{R6}{CLC 136(2)(b); cross-reference}{\J{L-2}{136}}{``subject to any regulations made under subsection (11)''}{``sous réserve des règlements pris en vertu du paragraphe (9)''}
+\row{R7}{IRPR 361(1)(d); cross-reference}{\JR{361}}{``a self-employed person, in the case of a foreign national described in paragraph (2)(d)'' (361(2) has no (d))}{``... dans le cas de l'étranger visé à l'alinéa (2)a)''}
+\row{R8}{ITA 138(12) ``gross investment revenue'', A(b); cross-reference}{\J{I-3.3}{138}}{``debt obligations to which subsection 142.3(1) applies''}{``... le paragraphe 42.3(1) s'applique'' (no s.~42.3)}
+\row{R9}{ITA 147.2(6)(a) and (b); cross-reference}{\J{I-3.3}{147.2}}{``paragraph 147.2(4)(b) shall be read without reference to subparagraph 147.2(6)(a)(ii)''; ``(4)(c) ... without reference to subparagraph 147.2(6)(b)(ii)'' (neither exists)}{``il n'est pas tenu compte du sous-alinéa b)(ii)'' [= 147.2(4)(b)(ii)]; ``... du sous-alinéa c)(ii)''}
+\row{C1}{ITA 273(2)(f); connective}{\J{I-3.3}{273}}{``... is not required to treat an account holder as a resident of a reportable jurisdiction if (i) both [address/phone/standing-instruction indicia + self-cert \textbf{and} documentary evidence], \textbf{or} (ii) both [power of attorney + self-cert \textbf{or} documentary evidence]''}{``... si, \textbf{à la fois} : (i) les deux énoncés ci-après se vérifient ...; (ii) les deux énoncés ci-après se vérifient ...''}
+\row{M1}{EI Act 19(1) and 152.18(1); modal}{\J{E-5.6}{19}}{``an amount not exceeding those earnings \textbf{shall}, as prescribed, be deducted from the benefits''}{``une somme ne dépassant pas cette rémunération \textbf{peut}, ainsi qu'il est prévu par règlement, être déduite''}
+\row{M2}{EI Act 46.1(6)(b); modal}{\J{E-5.6}{46.1}}{``the director is entitled to an assignment of the certificate ... and the Commission \textbf{shall} make the assignment''}{``il \textbf{peut exiger} que le certificat lui soit cédé ... et la Commission \textbf{est autorisée à} faire cette cession''}
+\row{M3}{ITA 164(1.2); modal}{\J{I-3.3}{164}}{``the judge \textbf{shall} order that the repayment ... not be made ... or make such other order as the judge considers reasonable''}{``le juge saisi \textbf{peut} ... soit ordonner ..., soit rendre toute ordonnance ...''}
+\end{longtable}
+\endgroup
+
+\noindent\textbf{Notes recorded in \texttt{RESULT.md}.}
+\begin{itemize}
+\item N1: for family income between \$17,419 and \$21,663 (base amounts, before indexation under s.~117.1), the French text reduces the credit and the English does not. Justice's own consolidation carries the bracketed note in the French text (Section~\ref{sec:lean}).
+\item N2: the precision of indexation of gasoline and diesel excise rates (Schedule II.1) differs, $10^{-3}$ against $10^{-5}$, and ties round up to different units. The provision is still in the consolidation; whether the indexation still operates was not verified.
+\item N3: the sign of $N$ is flipped; the regime (non-resident-owned investment corporations) is described as largely spent.
+\item D1: dispositions on 4 or 5 June 1987 are caught by the English text but not the French. D2: the reference dates differ; whether any incorporated definition changed between the dates was not checked.
+\item R1: in both versions 56(1)(q) concerns registered education savings plan amounts and 56(1)(g) concerns supplementary unemployment benefit plan amounts, which s.~212(1)(k) already addresses; read literally, the French text applies the 25\% Part XIII tax to the latter and not the former.
+\item R2: in both versions of s.~248(1), paragraph (b) of the definition is the dividend or compensation-payment arrangement, (c) is synthetic equity arrangements and (d) is repealed. R3: 251(5)(b) is the deeming rule for rights to shares, whereas 251(1)(b) concerns trust arm's-length status. R4: s.~120(1) contains no definitions. R5: credit notes are issued under 232(3)(a); the other seven French occurrences say 232(3). R6: 136(9) is about pay and authorizes no regulations. R7: transitional, 2002. R8: there is no s.~42.3. R9: read literally, the English text keeps the \$3,500 cap of 147.2(4)(b)(ii) and the French text removes it; the English references to subparagraphs of 147.2(6) that do not exist.
+\item C1: the inner connectives agree; the only difference is the top-level connective. \texttt{RESULT.md} records that the OECD Common Reporting Standard (Section III.B.6) treats the two cures as alternatives, which matches the English text.
+\item M1: the same ``shall''/``peut'' pattern was the subject of \emph{Yellow Point Lodge}, 2020 FCA 195, in ITA 118.1(11), according to \texttt{RESULT.md}; we did not verify that decision. M2: duty (English) against authority (French). M3: once the jeopardy test is met, an order is mandatory in the English text and discretionary in the French.
+\end{itemize}
+
+\subsection{Confirmed divergences in other federal Acts}
+
+\begingroup\footnotesize\raggedright
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{3.2cm}p{6.1cm}p{6.1cm}}
+\caption{Eight further confirmed divergences from the all-Acts pass (all cross-references).}\label{tab:other}\\
+\toprule
+Provision & English & French\\ \midrule
+\endfirsthead
+\toprule
+Provision & English & French\\ \midrule
+\endhead
+\row{X1}{Global Minimum Tax Act 47(1) ``qualified person'', para.\ (b)}{\J{G-3.3}{47}}{``... subject to a deductible dividend regime, a dividend recipient described in any of paragraphs \textbf{21(1)}(a) to (c)''}{``... d'un bénéficiaire du dividende visé à l'un des alinéas \textbf{20(1)}a) à c)''}
+\row{X2}{Customs Tariff 26(1)(a)(i.9) and 27(1)(a.9)}{\J{C-18.3}{26}}{``in the case of a complaint filed under subsection \textbf{23(1.093)}, the goods that are entitled to the \textbf{Iceland} Tariff ...''}{``... plainte déposée en vertu du paragraphe \textbf{23(1.09)} ... tarif de l'Islande''}
+\row{X3}{Accessible Canada Act 54(1)(a)}{\J{A-0.6}{54}}{``for the purposes of subsection \textbf{5(1)}'' (s.~5 has no subsections)}{``pour l'application du paragraphe \textbf{51(1)}''}
+\row{X4}{Controlled Drugs and Substances Act 14(9)(b)}{\J{C-38.8}{14}}{``order of forfeiture ... made under subsection 16(1) or \textbf{17(2)}''}{``... en vertu des paragraphes 16(1) ou \textbf{17(1)}''}
+\row{X5}{Cooperative Credit Associations Act 355.1}{\J{C-41.01}{355.1}}{``Notwithstanding section \textbf{355}'' (approval of share registration)}{``Par dérogation à l'article \textbf{378}'' (ban on trust business)}
+\row{X6}{Canada--Nova Scotia Offshore Petroleum Resources Accord Implementation Act 183.26(1)(b) and 183.27(1)}{\J{C-7.5}{183.26}}{``regulation made under section \textbf{183.25}''; ``regulations made under ... subsection \textbf{183.3(3)}''}{``article \textbf{188.25}'' (does not exist); ``paragraphe \textbf{183.3(2)}'' (an order power, not a regulation power)}
+\row{X7}{Canada--Newfoundland and Labrador Atlantic Accord Implementation Act 72(2)}{\J{C-7.8}{72}}{``Subject to subsection (3) and section \textbf{73}, the term of an exploration licence shall not exceed nine years ...''}{``Sous réserve du paragraphe (3) et de l'article \textbf{70} ...''}
+\row{X8}{National Defence Act 202.162(3)}{\J{N-5}{202.162}}{``sections \textbf{202.15} and 202.21 apply''}{``les articles \textbf{205.15} et 202.21 s'appliquent'' (205.15 does not exist)}
+\end{longtable}
+\endgroup
+
+\noindent\textbf{Notes recorded in \texttt{RESULT.md}.} X1: s.~21(1) is the deductible-dividend rule and s.~20(1) the flow-through rule; the provision is described as live Pillar Two law. X2: 23(1.093) is the Peru complaint provision and 23(1.09) the Iceland one. X3: s.~51(1) is the accessibility-plan duty. X4: orders are made under 17(2); 17(1) is the application. X7: s.~73 extends the licence while drilling continues and s.~70 sets terms and conditions.
+
+\subsection{Clerical references to nonexistent provisions}\label{sec:clerical}
+
+\texttt{RESULT.md} lists the following 12 references to provisions that do not exist, each verified absent in both XML trees. These are typographical in appearance; they are listed separately and are not part of the 18 and 8 above.
+\begin{itemize}
+\item ITA 60(l)(v)(B.1)(III): English ``60(\textbf{1})(v)(B.1)(II)'' (s.~60 has paragraphs only).
+\item ITA 219(1)(f): English ``219(\textbf{219})(l)''.
+\item ITA 181.1(6) ``unused surtax credit'': French ``article \textbf{1990})'' (English: s.~190).
+\item Criminal Code 207(4.01): English ``paragraph \textbf{4(c)}''. Criminal Code 753(4.2): English ``paragraph \textbf{4(b)}''. EI Act 10(9): English ``paragraph \textbf{8(d)}''.
+\item Criminal Code 490(6): French ``alinéa \textbf{5a)}''.
+\item ITA 20.1(3) and 212.3(7)(b)(i): French ``alinéa \textbf{2a)}''.
+\item ETA 179(6): French ``alinéa \textbf{2d)}''.
+\item ITA 204.2(1.2): French ``alinéas \textbf{60j}, j.1)''.
+\item ITA 13(7)(e): French ``l'alinéab)'' and ``sous-alinéad)(i)''.
+\end{itemize}
+The file also records cosmetic discrepancies (for example French ITA 162(7) ``pour chaque défaut \textbf{00} sauf'' and French ITA 247(1) and (5) ``1 000000 \$'') and repeal-note mismatches, which we do not count. In the other Acts it records, without counting them, English ``20(l)'' in E-3.1, English ``491.l'' in S-14.5 9(1), and a truncated English formula in I-21.8 14.1(2).
+
+\subsection{Probable (interpretive) items: not counted as findings}\label{sec:probable}
+
+The following were judged by \texttt{RESULT.md} to be interpretive rather than plainly objective, and are listed for completeness only. The count of 19 in Table~\ref{tab:counts} is from the table in \texttt{RESULT.md}; its itemized list groups related items and we did not reconcile the two.
+\begin{itemize}
+\item IRPA 87.4(1) and 87.5(1): English ``terminated if, \textbf{before} March 29, 2012 [Feb.\ 11, 2014], it has not been established'' against French ``si, \textbf{au} 29 mars 2012 [au 11 février 2014], un agent n'a pas statué''. The two differ for a decision made on the cut-off day itself.
+\item IRPR 135(b): the sponsorship default ends when the sponsor reimburses ``or'' ceases to be in breach (``as the case may be'') against French ``dès que le répondant : (i) \textbf{d'une part} ... (ii) \textbf{d'autre part} ...''.
+\item IRPA 98.2: English ``The regulations \textbf{may} provide for ...'' against French ``Les règlements \textbf{régissent} ... et \textbf{portent notamment sur} ...''.
+\item ITA 110.6(1) ``qualified small business corporation share'', (d) and (f): the English text uses bare relative references (``subparagraph (i)'', ``clause (B)'', ``subparagraph (ii)'', ``clause (A)'') where the French says explicitly c)(i), c)(ii)(B), c)(ii), c)(ii)(A).
+\item Criminal Code s.~2 and others (13 definitions: ``public place'', ``peace officer'', ``property'', ``valuable security'', ``military law'', ``municipality'', ``writing'', ``guardian'', ``theatre'', ``document of title to goods/lands'', ``territorial division'', ``testamentary instrument'', ``counterfeit money''): the English definitions say ``includes'' and the French definitions are worded as closed.
+\item ITA 127.491(1) ``qualified verification firm'' (c): English ``independent of ... (i) the taxpayer, or (ii) the qualified validation firm'' against French ``respecte les conditions suivantes'' (both).
+\item Bank Act 223(2) and 803(2): English ``other than a bank in respect of which the Minister has specified that subsection 378(1) no longer applies'' against French ``autre qu'une banque visée par le paragraphe 378(2)''.
+\item Insurance Companies Act 945(3) (outside the core set): English ``contravenes subsection 927(4)'' against French ``927(1)''.
+\end{itemize}
+
+\section{Four machine-checked examples}\label{sec:lean}
+
+Four findings are formalized in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}, in the directory \texttt{formal/Formal/CanadaBilingual/}. Each file was checked with \texttt{lake env lean} and compiles without errors and without \texttt{sorry}; we re-ran this on 8 December 2026. A theorem here is a statement about an \emph{explicit encoding} of the English and of the French text, whose assumptions are stated in the file headers. It is not a statement about how a court would rule, and the value of the exercise is that the disagreement is shown to be a property of the two encoded texts and its extent is computed exactly.
+
+\paragraph{ITA 273(2)(f) (\texttt{ITA\_273\_2\_f.lean}).} The six facts tested by clauses (i) and (ii) are modeled as Booleans (address, telephone or standing instructions; power of attorney; self-certification; documentary evidence). The English text is encoded as ``clause (i) or clause (ii)'' and the French as ``clause (i) and clause (ii)''. For a typical account (an address in the reportable jurisdiction, a self-certification and documentary evidence, no power of attorney), \texttt{versions\_disagree} proves that the English encoding does not require treating the holder as resident of the reportable jurisdiction and the French encoding does. \texttt{disagree\_iff} shows the versions disagree exactly when one clause holds and the other does not; \texttt{fr\_implies\_en} shows the French cure implies the English cure; \texttt{count\_disagreements} shows by exhaustive enumeration that the versions disagree on 24 of the 64 fact patterns.
+
+\paragraph{ITA 212(1)(r) (\texttt{ITA\_212\_1\_r.lean}).} A payment is classified by the paragraph of s.~56(1) that requires its inclusion; the English text catches paragraph (q) payments and the French text paragraph (g) payments, with condition (ii) assumed satisfied. For a \$10,000 registered education savings plan educational assistance payment to a non-resident, the Part XIII tax under paragraph (r) alone is \$2,500 in the English encoding and \$0 in the French (\texttt{en\_taxes\_resp}, \texttt{fr\_does\_not\_tax\_resp}, \texttt{versions\_disagree}). \texttt{disjoint} proves that no payment is caught by both encodings. Payments to non-residents under a supplementary unemployment benefit plan are separately covered by s.~212(1)(k) in both versions, which the model does not include.
+
+\paragraph{ITA 122.51(2) (\texttt{ITA\_122\_51.lean}).} The supplement is $\max(0, A-B)$ with $B=\tfrac{5}{100}\max(0,\text{income}-\text{threshold})$ and threshold \$21,663 (English) or \$17,419 (French); the amounts are the base amounts as written and indexation is not modeled, which does not remove the divergence because it scales both thresholds by the same factor. At adjusted income \$20,000 and $A=\$1{,}000$ the supplement is \$1,000.00 in the English encoding and \$870.95 in the French (\texttt{supplementEN\_20000}, \texttt{supplementFR\_20000}, \texttt{versions\_disagree}). \texttt{B\_differs\_on\_band} proves that for every income strictly between \$17,419 and \$21,663 the English $B$ is zero and the French $B$ is positive, and \texttt{B\_FR\_ge\_B\_EN} that the French $B$ is never smaller.
+
+\paragraph{ITA 133(9) (\texttt{ITA\_133\_9.lean}).} The English formula is $D=\tfrac14\,(L-(M+N))$ and the French $D=\tfrac14\,(L-(M-N))$. The theorem \texttt{gap} proves $D_{FR}-D_{EN}=N/2$ and \texttt{agree\_iff} that the two agree if and only if $N=0$; with $L=100{,}000$, $M=20{,}000$, $N=10{,}000$ the values are 17,500 and 22,500. \texttt{artoh\_gap} transfers the gap to the allowable refundable tax on hand ($(A+B+C)-(D+E+F)$), which is lower in the French encoding by $N/2$ with the other elements fixed.
+
+\begin{remark}[Validation, stated honestly]
+ITA 122.51(2) carries Justice Canada's own editorial note in the French consolidated text (``[devrait être 21 663 \$, voir 2006, ch. 4, art. 70(2)]''). The pipeline reports this divergence, so its recovery shows that the numeric check works on a case known to be genuine. It is a positive control, not a discovery: the discrepancy was already acknowledged, and \texttt{RESULT.md} states that it has not been corrected in the consolidation. One positive control is also weak evidence about recall in general, and it says nothing about precision.
+\end{remark}
+
+\section{What divergence means legally}\label{sec:legal}
+
+We assert only that the texts quoted above differ in a checkable respect. We do \emph{not} claim that any provision is wrongly enacted, that one version governs, or that any person was or would be taxed or treated differently by a court. Because both versions are equally authoritative~\cite{Charter,OLA}, an objective difference between them is a question for interpretation, and under the shared-meaning approach~\cite{Daoust} a court may well resolve many of them, for example where one version cites a provision that does not exist or is internally incoherent, by finding a meaning common to both versions and consistent with Parliament's intent. \texttt{RESULT.md} expresses the view that for the cross-reference items one version is incoherent and would likely yield, and that a smaller group (ITA 273(2)(f), EI 19(1), ITA 164(1.2), ITA 122.51(2) and ITA 260(6.1)) has two coherent readings; those are the author's preliminary views and have not been reviewed by a lawyer. The Lean results show that the encoded texts give different outcomes, not that a court would.
+
+
+\section{Observations on the findings}\label{sec:obs}
+
+\subsection{Distribution by type}
+Of the 26 confirmed divergences (18 core, 8 other Acts), 17 are cross-references (R1--R9, X1--X8), 3 are numbers (N1--N3 including a formula), 2 are dates (D1, D2), 1 is a list connective (C1) and 3 are modals (M1--M3). N3 is the only item found by the formula check. The dominance of cross-references is partly a property of the method: cross-reference targets are extracted exactly and compared label by label, whereas connectives and modals depend on the reading step, which is the least automated and the most likely to miss items.
+
+\subsection{Direction of the discrepancy}
+For many of the cross-reference items \texttt{RESULT.md} records that one version cites a provision that does not exist or an unrelated provision: in the English text for R7, R9, X2 and X3, and in the French text for R1, R3, R4, R5, R6, R8, X1, X4, X5, X6, X7 and X8. For R2 the English reference is said to be coherent and the French to look stale. We note this only as a description of the recorded findings; nothing in the method identifies the version in which an error originated, and the assignment of a ``wrong'' side in \texttt{RESULT.md} is the reviewer's judgment based on the content of the cited provisions.
+
+\subsection{Literal effect versus expected reading}
+Several items would change a reported outcome only on a literal reading (for example R4, where the French reference to s.~120(1), which has no definitions, would make a condition impossible to meet, and R9, where the references cannot be resolved in the English text). The formalizations in Section~\ref{sec:lean} are likewise literal: they compute what each encoded text says, and the purpose is to make the extent of the difference exact (for example the 24 of 64 fact patterns for ITA 273(2)(f), and the income band for ITA 122.51(2)), not to predict an outcome.
+
+\section{Reproducibility}\label{sec:repro}
+
+The pipeline uses only the Python standard library. For one instrument, \texttt{align.py} produces the aligned units and \texttt{check.py} emits the candidates, for example
+\begin{center}
+\texttt{python3 -I src/align.py data/eng/X.xml data/fra/X.xml work/X.jsonl X}\\
+\texttt{python3 -I src/check.py work/X.jsonl}
+\end{center}
+Further modules handle numbers and dates (\texttt{facts.py}), cross-references (\texttt{refs.py}), connectives (\texttt{conn.py}), modals (\texttt{modal.py}), definitions (\texttt{defcheck.py}, \texttt{defscope.py}) and formulas (\texttt{formulas.py}); review helper scripts print both versions side by side. The all-Acts pass streams each file pair and deletes it after use. The reviewed lists are the manual part and are recorded only in the project notes; the judgments in Section~\ref{sec:findings} are not reproducible by running code alone. The Lean files require only Lean~4 and the Mathlib modules for \texttt{norm\_num}, \texttt{linarith}, \texttt{ring} and ordered fields on the rationals.
+
+\section{Limits}\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{Unreviewed candidates.} Of the core-set candidates, about 170 of the 500 one-sided numeric candidates, 65 of the 105 prohibition candidates, and all 5{,}682 negation candidates were not reviewed; outside the core set the number and date candidates and about 50 reference candidates were not reviewed. The counts of confirmed items are therefore lower bounds on what the pipeline's candidate lists contain, and divergences of kinds the checks do not target (for instance a substantive difference with no number, date, reference, connective or modal) are not detected at all. We have no estimate of recall. The all-Acts pass excluded regulations other than IRPR.
+\item \textbf{False positives.} The residual false positives came from relative or list-continuation references resolved differently by the parser, deliberate restructuring, spelled-out versus digit forms, and ``and'' closing a list of alternative cases. ``Confirmed'' is the judgment of one AI-assisted review; no precision estimate is available.
+\item \textbf{Consolidation versus enactment.} The data are Justice Canada's consolidations. By s.~31(2) of the Legislation Revision and Consolidation Act the original statute or amendment prevails over the consolidation in case of inconsistency~\cite{LRCA}. We did not compare the annual statutes, so some divergences may originate in consolidation rather than enactment. For N1 the French note itself points to S.C. 2006, c.~4, s.~70(2).
+\item \textbf{Case-law and amendment search.} \texttt{RESULT.md} reports a focused search that found no court decision, correction notice or amending bill addressing the 12 top findings, and a reading of the Justice Laws corrections report for 2015--2025 in which none of them appeared. That search was limited: CanLII was not reachable, so a case-law search was not possible. It is a weak negative and is not reproduced here.
+\item \textbf{Expert review.} No lawyer or jurilinguist has reviewed the findings, and Justice Canada has not been contacted. Any use of an item outside this paper requires review by a bilingual legal expert.
+\item \textbf{Formalization.} The Lean encodings simplify the provisions (for example, 212(1)(r) condition (ii) is taken as satisfied, and indexation is not modeled).
+\end{enumerate}
+
+\section{Use of AI tools}\label{sec:ai}
+The pipeline, the alignment and checks, the review of candidates in both languages, the Lean formalizations and the first drafts of this paper were produced by an AI system (Anthropic Claude) under the author's direction. The references and the statutory citations were re-checked against official or Crossref sources in a separate AI-assisted session, with the exceptions noted in the reference list. ``Confirmed'' findings were judged by the AI system and not by a lawyer; the Lean files are checked by the Lean kernel, but only relative to their encodings.
+
+\section*{Data availability}
+Code is available at \url{https://github.com/BhavJain07/open-problems-results} (directories \texttt{results/canada-bilingual} and \texttt{lean/Formal/CanadaBilingual}); the statute XML is the public Justice Laws open data.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

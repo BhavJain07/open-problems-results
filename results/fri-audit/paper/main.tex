@@ -1,0 +1,284 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+
+\title[Claimed versus provable soundness of deployed FRI systems]{Claimed versus provable soundness of deployed FRI-based proof systems after the proximity-gap counterexamples}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 94A60; Secondary 94B35, 68V15}
+\keywords{FRI, STARKs, Reed--Solomon proximity gaps, soundness, Johnson bound, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Hash-based proof systems built on FRI and its successors usually state their security as $s\log_2(1/\rho)+g$ bits for $s$ queries at rate $\rho$ with $g$ bits of grinding. This count goes back to the ethSTARK ``toy problem'' and to proximity-gap conjectures that extend up to the capacity $1-\rho$. In November 2025 the general up-to-capacity forms of these conjectures were shown to be false. At the same time, the proven proximity-gap bounds up to the unique-decoding and Johnson radii were improved. We recompute, from public configuration files, the security that the proven bounds certify for thirteen deployed or library-default FRI configurations and compare it with the claimed figures. For the configurations that still use the conjectural count (StarkWare's Stwo and the Starknet verifiers, RISC~Zero, Miden, Plonky2 and its downstream users, ZKsync Boojum and Airbender), the claims are $95$--$100$ bits, while the FRI-level proven figures are $49$--$67$ bits; in every case the query phase is the binding term. Most of these claims are labelled conjectural by their authors, and no attack is known for the deployed parameters. We also state the query counts that would make each claim provable, and record which systems have already moved to provable parameters. The calculator is implemented over exact rationals in Lean~4; each number in the main table is a kernel-checked theorem, and the calculator agrees with the Ethereum Foundation's soundcalc on all $256$ circuit-and-regime totals that both cover. The Lean formalization of soundcalc by Symbolic Software predates this work; our additions are the systems outside soundcalc and the comparison of claimed with proven figures.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+FRI~\cite{BBHR18} and its descendants DEEP-FRI~\cite{BGKS20}, STIR~\cite{STIR} and WHIR~\cite{WHIR} reduce a claim about a committed function to Reed--Solomon proximity testing, and their soundness analyses are driven by two coding-theoretic quantities: how far the committed word must be from the code before the verifier's queries notice (the proximity parameter $\theta$), and how likely a random linear combination of far words is to look close (the correlated-agreement or proximity-gap error). With rate $\rho$, the per-query rejection probability is roughly $\theta$, so $s$ queries contribute $s\log_2\frac{1}{1-\theta}$ bits. The value of $\theta$ that may be used depends on which proximity-gap theorem is invoked:
+\begin{itemize}
+\item $\theta\approx(1-\rho)/2$ in the unique-decoding regime (UDR), proven;
+\item $\theta\approx 1-\sqrt\rho$ in the Johnson-bound regime (JBR), proven;
+\item $\theta\approx 1-\rho$ up to capacity, which was conjectured~\cite[Conj.~8.4]{BCIKS23}.
+\end{itemize}
+The widely used ``conjectured security'' $s\log_2(1/\rho)+g$ corresponds to the capacity regime: it is the bound suggested by the best known attack on the ethSTARK toy problem~\cite{ethSTARK}.
+
+In November 2025 several groups showed that the up-to-capacity conjectures are false in general. Crites and Stewart~\cite{CS25} state in their abstract that the up-to-capacity correlated-agreement conjecture of~\cite{BCIKS23}, the up-to-capacity mutual correlated-agreement conjecture of WHIR, and the up-to-capacity list-decodability conjecture of DEEP-FRI are false, and they propose modified conjectures up to the list-decoding capacity bound. Diamond and Gruen~\cite{DG25} disprove the capacity conjecture of~\cite{BCIKS23} for infinite families of Reed--Solomon codes. Ben-Sasson, Carmon, Hab\"ock, Kopparty and Saraf~\cite{BCHKS25} refute $n^\tau$-bounded proximity gaps for every constant $\tau$, show that proximity gaps at or beyond the Johnson radius can require $n^{2-o(1)}$ exceptional points, and give an improved attack on the ethSTARK toy problem whenever the list-decoding radius of the code is below capacity. The same paper improves the proven bounds: in the Johnson regime the number of exceptional points drops from $O(n^2)$ to $O(n)$. Later work produced counterexamples over prime fields with multiplicative-subgroup domains at radius $\Omega(1/\log n)$ below capacity~\cite{Kambire26}, and lower bounds on the mutual correlated-agreement error~\cite{GYXK26}.
+
+\subsection*{What is already known and what this paper adds}
+The Ethereum Foundation's soundcalc~\cite{soundcalc} already computes UDR and JBR security from the improved bounds of~\cite{BCHKS25}. It covers twelve zkVM configurations: the zkVMs SP1, OpenVM (1.5 and 2.0), ZisK, Pico, Venus, zkDTVM, Airbender, Miden and RISC~Zero, plus two dummy STIR/WHIR configurations. The Foundation's milestones ask participating zkEVM teams to reach $100$-bit and then $128$-bit \emph{provable} security as estimated by soundcalc~\cite{EFblog}. Symbolic Software's soundcalc-lean~\cite{soundcalclean} restates soundcalc in Lean~4, checks every cell of its reports with \texttt{decide +kernel}, proves rational enclosures of the irrational quantities, and proves monotonicity theorems. A Lean-checked soundness calculator for these protocols is therefore \emph{not} new, and the present paper should be read with that work in view.
+
+This paper adds the following.
+\begin{enumerate}
+\item Proven-versus-claimed figures for deployed FRI configurations that soundcalc does not cover: StarkWare's Stwo prover and multiverifier circuit, the Stone parameters and the Starknet L1 verifier rule, Plonky2 and Starky (and Lighter, which reuses Plonky2's recursion configuration), the Plonky3 benchmark preset, and ZKsync Boojum. It also gives current figures for Miden and RISC~Zero, whose soundcalc entries no longer load at the soundcalc commit we used.
+\item A column stating the vendor's claimed figure and the regime it is claimed in, together with the figure under the modified (list-decoding-capacity) conjecture of~\cite{CS25} and a ceiling that no Johnson-regime argument can exceed.
+\item The number of queries that would make each claim provable with the other parameters unchanged, and the cases in which queries alone cannot suffice because of field-size-dependent terms.
+\item An independent re-implementation (Lean~4 and exact-rational Python) that reproduces soundcalc's totals exactly on all $256$ FRI, STIR and WHIR circuit-and-regime rows that both cover.
+\end{enumerate}
+
+\section{The soundness accounting}\label{sec:model}
+
+Fix a Reed--Solomon code of rate $\rho=2^{-b}$ and dimension $k$ on a domain of size $n=k2^b$, and a field $\FF$ of size $|\FF|$ from which the verifier's challenges are drawn. Write $\delta=1-\rho$. We use the round decomposition of soundcalc, which follows~\cite{ethSTARK,Hab22,STIR,WHIR}. For FRI with folding factors $f_1,\dots,f_r$ and batching of $L$ committed columns, the round errors are:
+\begin{itemize}
+\item batching: the curve error $\varepsilon_{\mathrm{curve}}(L-1)$ of the initial code (powers $1,z,\dots,z^{L-1}$);
+\item commit round $i$: the curve error $\varepsilon_{\mathrm{curve}}(f_i-1)$ of the code of dimension $k/(f_1\cdots f_i)$;
+\item query phase: $(1-\theta)^{s}\cdot 2^{-g}$;
+\end{itemize}
+Each round may also carry its own grinding factor. Security in bits is $\lfloor\log_2(1/\varepsilon)\rfloor$. Following soundcalc, we report the round-by-round minimum; the union bound over all rounds is also computed, and in every row of Table~\ref{tab:main} it differs from the minimum by at most one bit. The STARK-level terms (constraint composition, DEEP, lookups) are omitted for the configurations outside soundcalc. Including them can only lower the total, so the FRI-level figures we report are \emph{upper bounds} on what the proven theorems give for the full protocol.
+
+\subsection{Proven regimes}
+\paragraph{Unique decoding} We use one proximity parameter $\theta_0=\delta/2-3/(\delta n_0)$ for the whole protocol, where $n_0$ is the initial domain size. For a round code of length $n$ we use the following line errors:
+\begin{itemize}
+\item $(\theta_0 n+1)/|\FF|$, when $\theta_0$ lies in the range of~\cite[Cor.~1.4]{BCHKS25}, namely $\theta_0\le\delta/2-3/(\delta n)$ and $\delta\ge 3\sqrt2/\sqrt n$;
+\item otherwise $n/|\FF|$, which holds for every $\theta<\delta/2$~\cite[Thm.~4.1]{BCIKS23}.
+\end{itemize}
+A degree-$M$ curve multiplies the line error by $M$~\cite[Thm.~4.1]{BCHKS25}. soundcalc instead uses $\theta=(1-\rho)/2$ in every round, which lies on the boundary of the stated range; numerically the difference is at most two bits per round and zero on every total we compared.
+
+\paragraph{Johnson bound} For a gap $\eta>0$ let $\theta=1-\sqrt\rho-\eta$ and $m=\max(\lceil\sqrt\rho/(2\eta)\rceil,3)$. By~\cite[Thms.~1.5 and~4.2]{BCHKS25}, the line error is
+\[
+\frac{1}{|\FF|}\left(\frac{2(m+\frac12)^5+3(m+\frac12)\theta\rho}{3\rho^{3/2}}\,n+\frac{m+\frac12}{\sqrt\rho}\right),
+\]
+and the curve error is $M$ times this. The statement of~\cite[Thm.~4.2]{BCHKS25} has $\sqrt\rho/\eta$ in place of $\sqrt\rho/(2\eta)$; soundcalc records that this is a typo confirmed by the authors, and Theorem~1.5 of the same paper has the factor~$2$. The Johnson list size is at most $1/(2\eta\sqrt\rho)$. For WHIR the mutual correlated-agreement version is~\cite[Thm.~4.6]{BCHKS25}, which that paper attributes to a note of Hab\"ock. We try a fixed grid of fourteen values of $\eta$ (from $10^{-3}\sqrt\rho$ to $0.2\sqrt\rho$) and report the best; every value on the grid gives a valid bound.
+
+\paragraph{The Johnson ceiling} Any argument that works below the Johnson radius has $\theta<1-\sqrt\rho$, so its query error is more than $\rho^{s/2}2^{-g}$. We report $\lfloor\log_2(\rho^{-s/2}2^{g})\rfloor$ as an upper limit on what such arguments can certify.
+
+\subsection{Conjectural figures}
+The \emph{toy count} is $s\,b+g$. It is the formula used by most of the vendor code we examined, and the StarkEx/Starknet L1 verifier enforces it directly (Section~\ref{sec:data}).
+
+For the modified conjecture of~\cite{CS25} we only use the statement in its abstract, that the conjectures are modified ``up to the list-decoding capacity bound'', because we could not obtain the full text (Section~\ref{sec:limits}). For a $q$-ary code of rate $\rho$, list-decoding capacity is the radius $\delta^\ast$ with $H_q(\delta^\ast)=1-\rho$. Since
+\[
+H_q(\delta)=\delta\log_q(q-1)+\frac{h_2(\delta)}{\log_2 q}\le\delta+\frac{1}{\log_2 q},
+\]
+every $\theta\le 1-\rho-1/\log_2 q$ lies within capacity. The column ``CS-rev'' reports the query-phase bits at $\theta=1-\rho-1/\lfloor\log_2|\FF|\rfloor$, with $q$ the challenge field. This is an optimistic figure for an open conjecture and covers the query term only.
+
+\section{The calculator and what Lean checks}\label{sec:lean}
+
+The calculator is written twice, in Lean~4~\cite{Lean4} with Mathlib~\cite{mathlib} (Lean and Mathlib v4.36.0) and in Python with exact fractions. The two versions mirror each other term by term. All arithmetic is over $\mathbb{Q}$. The only irrational quantity is $\sqrt\rho$ for odd $b$, which is replaced by $2^{-(b+1)/2}$ times the bounds $1.414213562373095048\le\sqrt2\le1.414213562373095049$. The direction of each rounding is chosen so that every computed error is at least the value of the published formula:
+\begin{itemize}
+\item $\theta$ uses the upper bound for $\sqrt\rho$;
+\item $m$ and the list size use bounds that make them larger;
+\item denominators use the lower bound.
+\end{itemize}
+The Lean development proves the following.
+\begin{itemize}
+\item \texttt{sqrtLB\_le}, \texttt{le\_sqrtUB}: the rational enclosures bracket \texttt{Real.sqrt} $2^{-b}$.
+\item \texttt{le\_secBits\_iff}: for $0<\varepsilon<1$, $k\le\mathrm{secBits}(\varepsilon)$ if and only if $\varepsilon\le 2^{-k}$, where $\mathrm{secBits}(\varepsilon)=\lfloor\log_2\lfloor 1/\varepsilon\rfloor\rfloor$ is computed with \texttt{Nat.log2}.
+\item The union-bound inequality and monotonicity of grinding.
+\end{itemize}
+The table file instantiates each configuration of Section~\ref{sec:data} and states every cell of Table~\ref{tab:main} as a theorem, for example
+\begin{verbatim}
+theorem stwo_jbr : minBits (friErrs stwo (.jbr eta)) = 60 := by decide +kernel
+\end{verbatim}
+with an explicit rational in place of \texttt{eta}.
+There are $94$ such theorems: $13$ configurations with $7$ cells each, plus one STIR and one WHIR configuration from soundcalc. They use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; no \texttt{native\_decide} is used. On one core the file checks in about $30$ seconds. The Python generator writes the expected values into the Lean file, so any disagreement between the two implementations makes \texttt{decide} fail; none did.
+
+What Lean does \emph{not} check: the published theorems themselves, which enter as formulas; the correspondence between those formulas and the verifier code of each system; the configuration values, which are transcribed from vendor repositories; and the Fiat--Shamir compilation~\cite{BCS16}.
+
+\section{Cross-checks}
+
+\paragraph{soundcalc} We ran soundcalc~\cite{soundcalc} at commit \texttt{aa65454} (November 16, 2026) and converted each of its FRI, STIR and WHIR polynomial-commitment configurations into ours. This covers SP1, OpenVM 1.5 and 2.0, ZisK, Pico, Venus, zkDTVM, Airbender and the dummy STIR/WHIR configurations. For the Jagged-PCS circuits we compared the dense FRI component. The results:
+\begin{itemize}
+\item On all $256$ circuit-and-regime rows the minimum over polynomial-commitment rounds agrees exactly.
+\item Of the $2343$ individual round values, $57$ differ, each by at most two bits, all because of the stricter UDR radius described in Section~\ref{sec:model}.
+\item soundcalc's Miden and RISC~Zero configurations raise an exception at that commit, so its published reports for them are stale.
+\end{itemize}
+
+\paragraph{Vendor and soundcalc figures} Two further checks agree with our numbers:
+\begin{itemize}
+\item Miden's repository contains a test asserting that its deployed preset is ``list-decoding limited'' at $57$ proven bits for height $2^{20}$; we obtain $57$.
+\item soundcalc reports $64$ (UDR) and $67$ (JBR) for Airbender; we obtain the same.
+\end{itemize}
+
+\section{Deployed parameters}\label{sec:data}
+
+Parameters were read from the public repositories on December 8, 2026. Permanent links to the exact lines are listed in Appendix~\ref{app:sources}. Where the trace length is not fixed by the configuration, we assumed the values below; the binding term in every row is the query phase, which does not depend on the trace length.
+\begin{itemize}
+\item $2^{24}$ for Stwo, Stone and Airbender.
+\item $2^{20}$ for Plonky2, Starky, Boojum, Miden and RISC~Zero at po2 $20$.
+\item $2^{22}$ for the Plonky3 preset.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Parameters. $|\FF|$ is the challenge field, $b=\log_2(1/\rho)$, $s$ the number of queries, $g$ the query-phase grinding bits.}\label{tab:params}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Configuration & $\FF$ & $b$ & $s$ & $g$ & folding / other grinding\\
+\midrule
+Stwo (stwo-cairo default) & $\mathbb{F}_{p^4}$, $p=2^{31}-1$ & 1 & 70 & 26 & arity 2\\
+Stwo multiverifier & $\mathbb{F}_{p^4}$, $p=2^{31}-1$ & 3 & 23 & 27 & arity 16\\
+Stone e2e example & Stark252 & 4 & 18 & 24 & arity 8\\
+Starknet L1 floor & Stark252 & 4 & 17 & 30 & arity 8\\
+Plonky2 recursion / Lighter & Goldilocks$^2$ & 3 & 28 & 16 & arity 16\\
+Starky fast config & Goldilocks$^2$ & 1 & 84 & 16 & arity 16\\
+Plonky3 benchmark preset & BabyBear$^4$ & 1 & 100 & 16 & arity 2\\
+RISC~Zero rv32im & BabyBear$^4$ & 2 & 50 & 0 & arity 16; 283 columns\\
+Miden VM & Goldilocks$^2$ & 3 & 27 & 17 & arity 4; 4 bits per fold\\
+Airbender (100-bit) & $\mathbb{F}_{p^4}$, $p=2^{31}-1$ & 1 & 87 & 28 & $16,16,16,8,8$; 5 bits per fold; 1225 columns\\
+Boojum (EraVM) & Goldilocks$^2$ & 1 & 100$^\ast$ & 0 & arity 8\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\footnotesize $^\ast$Derived from the target of $100$ bits at blowup $2$; the query count itself was not found in the code and is unverified. The Starknet ``floor'' row is the cheapest choice at blowup $16$ permitted by the on-chain rule $s\,b+g\ge96$, $g\ge30$; the production SHARP Stone parameters were not found.
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Claimed versus proven bits. ``Toy'' is $sb+g$; ``CS-rev'' is the query term at the list-decoding-capacity radius (open conjecture); ``UDR'' and ``JBR'' are FRI-level proven figures under~\cite{BCHKS25} (round-by-round minimum); ``Ceil.'' is the Johnson ceiling. Each of the last five columns is a Lean theorem.}\label{tab:main}
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Configuration & Claimed & Claimed regime & Toy & CS-rev & UDR & JBR & Ceil.\\
+\midrule
+Stwo (stwo-cairo default) & 96 & ``conjectured'' & 96 & 94 & 55 & 60 & 61\\
+Stwo multiverifier & 96 & toy formula & 96 & 93 & 46 & 61 & 61\\
+Stone e2e example & 96 & on-chain toy rule & 96 & 94 & 40 & 59 & 60\\
+Starknet L1 floor & 96 & on-chain toy rule & 98 & 96 & 45 & 63 & 64\\
+Plonky2 recursion / Lighter & 100 & toy formula & 100 & 97 & 39 & 57 & 58\\
+Starky fast config & ${\sim}100$ & ``conjectured'' & 100 & 98 & 50 & 57 & 58\\
+Plonky3 benchmark preset & 116 & ``conjectured'' & 116 & 113 & 57 & 65 & 66\\
+RISC~Zero, po2 $20$ & 97 & toy problem conj. & 100 & 97 & 33 & 49 & 50\\
+RISC~Zero, po2 $24$ & 95 & toy problem conj. & 100 & 97 & 33 & 49 & 50\\
+Miden VM & 96 & ``conjectured'' & 98 & 95 & 39 & 57 & 57\\
+Airbender (100-bit) & 100 & toy $+20\%$ margin & 115 & 112 & 64 & 67 & 71\\
+Boojum (EraVM)$^\ast$ & 100 & toy formula & 100 & 97 & 41 & 49 & 50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} omits SP1, which is approximated in our Lean table only as a sanity check: its Basefold commitment is not univariate FRI, so we rely on soundcalc's figure of $100$ bits UDR, which matches SP1's claim. The following systems state provable targets and are covered by soundcalc; our re-computation agrees with soundcalc on all their polynomial-commitment rows.
+\begin{itemize}
+\item SP1: $100$ bits UDR, from November--December 2025.
+\item OpenVM: $100$ bits, from version 1.5 (March 2026) and then 2.0 with WHIR.
+\item ZisK: $128$ bits JBR, from December 2025.
+\item Pico: $128$ bits, from November 2026.
+\item Venus and zkDTVM: $128$ bits.
+\end{itemize}
+Ziren sizes its WHIR rounds for $128$ provable bits. Binius64 sizes its FRI-Binius queries in the unique-decoding regime. Plonky3 added a security crate implementing UDR and list-decoding analyses in 2026. Winterfell's estimator still uses the older $O(n^2)$ Johnson-regime bound of~\cite{BCIKS23}, and Winterfell has had no release since July 2025.
+
+\subsection*{What would make the claims provable}
+Table~\ref{tab:fix} gives the least number of queries $s$ for which the FRI-level proven figure reaches the claim, with every other parameter unchanged. In several cases queries alone cannot suffice in the Johnson regime, and sometimes not in UDR either. The reason is that the batching and commit-phase errors are of order $n/|\FF|$ times $\mathrm{poly}(m)$, which caps the total near $|\FF|$-dependent values of $78$--$109$ bits for the $2^{124}$--$2^{128}$ challenge fields in use. Those systems would also need commit-phase or batching grinding, as Airbender, Miden and the soundcalc-integrated zkVMs already use, or a larger extension field, as Pico did in moving from KoalaBear$^4$ to KoalaBear$^5$.
+
+\begin{table}[t]
+\centering\small
+\caption{Least $s$ reaching the claimed bits with other parameters fixed (``---'': not reachable by queries alone; the cap is the limit as $s\to\infty$).}\label{tab:fix}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & claim & current $s$ & $s$ (UDR) & $s$ (JBR) & caps UDR / JBR\\
+\midrule
+Stwo (stwo-cairo default) & 96 & 70 & 169 & --- & 99 / 90\\
+Stwo multiverifier & 96 & 23 & 84 & --- & 101 / 88\\
+Stone e2e example & 96 & 18 & 79 & 37 & 223 / 208\\
+Starknet L1 floor & 96 & 17 & 73 & 34 & 223 / 208\\
+Plonky2 recursion / Lighter & 100 & 28 & 102 & --- & 105 / 92\\
+Starky fast config & 100 & 84 & 203 & --- & 107 / 97\\
+Plonky3 benchmark preset & 116 & 100 & --- & --- & 101 / 91\\
+RISC~Zero, po2 $20$ & 97 & 50 & --- & --- & 94 / 82\\
+Miden VM & 96 & 27 & 96 & 64 & 109 / 96\\
+Airbender (100-bit) & 100 & 87 & --- & --- & 90 / 78\\
+Boojum (EraVM)$^\ast$ & 100 & 100 & 241 & --- & 107 / 97\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\paragraph{How to read the gap} Our figures do not show that any deployed system is insecure.
+\begin{itemize}
+\item The claimed numbers for Stwo, RISC~Zero, Miden, Plonky2, Starky and the Plonky3 preset are explicitly labelled conjectural in the vendors' code or documentation.
+\item RISC~Zero names the ethSTARK toy-problem conjecture outright.
+\item The counterexamples of~\cite{CS25,DG25,BCHKS25,Kambire26} concern specific code families and radii close to capacity.
+\item No attack is known on the smooth-domain codes over BabyBear, KoalaBear, Mersenne-31, Goldilocks or Stark252 extensions that these systems use.
+\end{itemize}
+What has changed is the status of the conjectural figures. Their general justification, proximity gaps up to capacity with polynomial error, is now known to be false, and the attack of~\cite[\S8.3]{BCHKS25} on the toy problem shows that the toy count is tied to the list-decoding radius of the specific code, which is not known for these codes. Even under the modified conjecture of~\cite{CS25}, the $96$- and $100$-bit headline figures of Stwo, the Starknet verifier rule, Plonky2 and Boojum come out two to three bits lower than stated. Airbender's $20\%$ margin keeps its conjectural figure above its target.
+
+\paragraph{Who has moved} After the counterexamples and the Ethereum Foundation's milestones~\cite{EFblog}, the zkVMs integrated with soundcalc changed their parameters to reach provable targets, typically by roughly doubling the number of queries, adding grinding to the batching and folding rounds, or enlarging the extension field. We found no corresponding change at the following commits listed in Appendix~\ref{app:sources}:
+\begin{itemize}
+\item Stwo, Stone and the Starknet verifier contracts (the 2026 verifier set still enforces $s\,b+g\ge96$);
+\item RISC~Zero (parameters unchanged since September 2024);
+\item Miden;
+\item Plonky2 (archived since July 2025) and its downstream user Lighter;
+\item Boojum (a new option for extra FRI queries exists but is disabled for EraVM);
+\item Airbender.
+\end{itemize}
+Among the authors of~\cite{BCHKS25} are researchers at StarkWare, so the developers of Stwo are certainly aware of the results; whether and when parameters will change is their decision. Changing the stated figure to the proven one, or changing the parameters as in Table~\ref{tab:fix}, are both consistent with the evidence here.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item \emph{Access to~\cite{CS25}.} The full text of~\cite{CS25} could not be retrieved: the IACR ePrint server returned access challenges to every automated request, and we found no arXiv or author-hosted copy. Its claims are described here only as stated in its abstract and in~\cite{BCHKS25,GYXK26}. The CS-rev column is our own modelling of ``list-decoding capacity''.
+\item \emph{Imported theorems.} The proximity-gap theorems of~\cite{BCIKS23,BCHKS25} are used as stated, including the corrected constant in~\cite[Thm.~4.2]{BCHKS25} and Theorem~4.6 of that paper for mutual correlated agreement. They are not formalized, and a coding theorist should check that the formulas transcribed here match the hypotheses of the theorems.
+\item \emph{Scope of the FRI model.} Outside soundcalc we model only the FRI rounds. Constraint composition, DEEP, lookup and Fiat--Shamir terms are omitted, so the proven figures are upper bounds for the full protocols. The query term binds in every row of Table~\ref{tab:main}, with all other FRI terms at least $90$ bits.
+\item \emph{Configuration transcription.} Transcription errors are possible. Boojum's query count and the production SHARP Stone parameters are unverified. Trace lengths are assumed where not fixed by the configuration. SP1's Basefold is not modelled.
+\item \emph{Round-by-round versus non-interactive security.} We follow soundcalc in reporting round-by-round interactive figures. Their relation to non-interactive security is discussed in the references given by soundcalc and is not formalized here.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The calculator, the Lean development, the cross-check scripts, the collection of configuration parameters and the first draft of this paper were produced by an AI system (Anthropic Claude) under the author's direction. Every number in Table~\ref{tab:main} is checked by the Lean kernel and agrees with an independent exact-rational Python implementation. The calculator agrees with soundcalc where both apply. The configuration values and the descriptions of the cited papers were re-checked against their sources in AI-assisted sessions; the remaining unverified items are listed in Section~\ref{sec:limits}.
+
+\section*{Data availability}
+The Lean files (\texttt{Calc.lean}, \texttt{Table.lean}), the Python calculator, the generator of the Lean table, and the soundcalc cross-check script are available at \url{https://github.com/BhavJain07/open-problems-results} (directories \texttt{results/fri-audit} and \texttt{lean/Formal/FRIAudit}).
+
+\appendix
+\section{Parameter sources}\label{app:sources}
+All links are pinned to the commit read on December 8, 2026.
+\begin{itemize}
+\item Stwo default prover parameters:\\ \url{https://github.com/starkware-libs/stwo-cairo/blob/2b1fb4ded5496fb2db4e8261cd5ee5ef6b710839/crates/prover/src/prover.rs#L405-L433}; Cairo verifier security floor: \url{https://github.com/starkware-libs/stwo-cairo/blob/2b1fb4ded5496fb2db4e8261cd5ee5ef6b710839/stwo_cairo_verifier/crates/cairo_air/src/lib.cairo#L90}.
+\item Stwo multiverifier: \url{https://github.com/starkware-libs/stwo-cairo/blob/2b1fb4ded5496fb2db4e8261cd5ee5ef6b710839/stwo_cairo_verifier/crates/circuit_air/src/multiverifier_consts.cairo#L7-L22}.
+\item Stone example: \url{https://github.com/starkware-libs/stone-prover/blob/1414a545e4fb38a85391289abe91dd4467d268e1/e2e_test/CairoZero/cpu_air_params.json}; L1 verifier rule: \url{https://github.com/starkware-libs/starkex-contracts/blob/f3b250690c5d927a6e398e9c1735d9193a643034/evm-verifier/solidity/contracts/StarkVerifier.sol#L105-L153}; deployed constructor arguments as recorded by L2BEAT: \url{https://github.com/l2beat/l2beat/blob/d8c0e01c7d0bceb14460e94667af1195a1a4d4bc/packages/config/src/projects/shared-sharp-verifier/discovered.json}.
+\item Plonky2: \url{https://github.com/0xPolygonZero/plonky2/blob/5d9da5a65bbcba2c66eb29c035090eb2e9ccb05f/plonky2/src/plonk/circuit_data.rs#L101-L119}; Starky: \url{https://github.com/0xPolygonZero/plonky2/blob/5d9da5a65bbcba2c66eb29c035090eb2e9ccb05f/starky/src/config.rs#L50-L64}; Lighter: \url{https://github.com/elliottech/lighter-prover/blob/f323a76b95004f6aa41b2a28af525036393c3537/circuit/src/types/config.rs#L69-L84}.
+\item Plonky3: \url{https://github.com/Plonky3/Plonky3/blob/0d803737b681774186cd283b1fd2d8e493655c82/fri/src/config.rs#L102-L104}.
+\item RISC~Zero: \url{https://github.com/risc0/risc0/blob/6b4b78dca096e7689b38faebec56f19c48afdf29/risc0/zkp/src/lib.rs#L35-L54} and \url{https://github.com/risc0/risc0/blob/6b4b78dca096e7689b38faebec56f19c48afdf29/risc0/zkp/src/prove/soundness.rs#L15-L35}.
+\item Miden: \url{https://github.com/0xMiden/miden-vm/blob/4c47df226d69f220163205ffdb802a5be03dbba6/crates/air/generated/src/vm/config.rs#L12-L43}; proven-security test: \url{https://github.com/0xMiden/miden-vm/blob/4c47df226d69f220163205ffdb802a5be03dbba6/crates/lib/core/tests/stark/security_proven.rs#L50-L56}.
+\item Airbender: \url{https://github.com/matter-labs/zksync-airbender/blob/0decdcdb515e3db01178bf20aac20c18ea6168e2/verifier_common/src/pow_config_worst_constants.rs}.
+\item Boojum (EraVM): \url{https://github.com/matter-labs/zksync-protocol/blob/2a2ecb3bfcccc46758826d3b0d11933b95e511be/protocol/crates/circuit_definitions/src/lib.rs#L12-L52}.
+\item SP1: \url{https://github.com/succinctlabs/sp1/blob/2ff177d60023b0019385772eaef968957bd39ef7/crates/primitives/src/fri_params.rs}.
+\item Winterfell: \url{https://github.com/facebook/winterfell/blob/2f78ee9bf667a561bdfcdfa68668d0f9b18b8315/air/src/proof/security.rs}.
+\end{itemize}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

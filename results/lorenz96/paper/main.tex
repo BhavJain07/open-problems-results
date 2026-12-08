@@ -74,7 +74,7 @@ We say that the orbit of $x$ \emph{crosses $\Pi$ upwards} at time $t$ if $\varph
 \[
 G=P^2,\qquad G(x)=\varphi_{\tau(x)}(x).
 \]
-Let $A$ be the $10\times10$ transition matrix of the directed graph with edges $0\to0$, $0\to1$, $j\to j+1$ ($1\le j\le8$) and $9\to0$, let $\Sigma_A\subset\{0,\dots,9\}^\Z$ be the associated two-sided subshift of finite type with shift $\sigma$, and let $\rho=1.19749\ldots$ be the largest root of $\rho^{10}=\rho^9+1$, so that $\log\rho=0.18022\ldots$.
+Let $A$ be the $10\times10$ transition matrix of the directed graph with edges $0\to0$, $0\to1$, $j\to j+1$ ($1\le j\le8$) and $9\to0$, let $\Sigma_A\subset\{0,\dots,9\}^\Z$ be the associated two-sided subshift of finite type with shift $\sigma$, and let $\rho=1.19749\ldots$ be the largest root of $\rho^{10}=\rho^9+1$, so that $\log\rho=0.18022\ldots$. Let $A'$ be the $9\times9$ matrix of the graph with edges $0\to0$, $0\to1$, $j\to j+1$ ($1\le j\le7$) and $8\to0$, and $\rho'=1.21314\ldots$ the largest root of $\rho'^9=\rho'^8+1$, $\log\rho'=0.19322\ldots>\log\rho$.
 
 \begin{theorem}[$F=8$]\label{thm:main}
 Let $F=8$. There are ten pairwise disjoint compact four-dimensional parallelepipeds $N_0,\dots,N_9\subset\Pi$, given exactly (as double-precision numbers) in the file \texttt{proof/l96\_chain.in}, such that the hypotheses (H1)--(H4) of Section~\ref{sec:entropy} hold for $G$ with the graph $A$ and with return times in $[T_{\min},T_{\max}]=[2.8335,\,2.9725]$. In particular
@@ -85,7 +85,7 @@ in the sense of Gidea and Zgliczy\'nski, with one exit direction.
 \end{theorem}
 
 \begin{theorem}[parameter interval]\label{thm:param}
-For every $F\in[\Fm,\Fp]$ there are ten pairwise disjoint compact four-dimensional parallelepipeds $N_0(F),\dots,N_9(F)\subset\Pi$ such that the hypotheses (H1)--(H4) of Section~\ref{sec:entropy} hold for $G=G_F$ with the same graph $A$ and with return times in $[\Tmin,\Tmax]$. The sets are explicit: $[\Fm,\Fp]$ is the union of $\Nsub$ closed subintervals $[F_k^-,F_k^+]$ with decimal end points, listed in \texttt{proof/param/}, and for $F\in[F_k^-,F_k^+]$ the set $N_i(F)$ is the parallelepiped $c_{k,i}+(F-F_k)\,d_{k,i}+E_{k,i}\prod_a[-r_{k,i,a},r_{k,i,a}]$ given in the corresponding input file.
+For every $F\in[\Fm,8.01968]$ there are ten pairwise disjoint compact four-dimensional parallelepipeds $N_0(F),\dots,N_9(F)\subset\Pi$ such that the hypotheses (H1)--(H4) of Section~\ref{sec:entropy} hold for $G=G_F$ with the same graph $A$, and for every $F\in[8.01968,\Fp]$ there are nine such sets $N_0(F),\dots,N_8(F)$ for which (H1)--(H4) hold with the graph $A'$. In both cases the return times lie in $[\Tmin,\Tmax]$. The sets are explicit: $[\Fm,\Fp]$ is the union of $\Nsub$ closed subintervals $[F_k^-,F_k^+]$ with decimal end points, listed in \texttt{proof/param/}, and for $F\in[F_k^-,F_k^+]$ the set $N_i(F)$ is the parallelepiped $c_{k,i}+(F-F_k)\,d_{k,i}+E_{k,i}\prod_a[-r_{k,i,a},r_{k,i,a}]$ given in the corresponding input file.
 \end{theorem}
 
 Together with Theorem~\ref{thm:entropy} below these give:
@@ -93,8 +93,8 @@ Together with Theorem~\ref{thm:entropy} below these give:
 \begin{corollary}\label{cor:main}
 Let $N=5$ and $F\in[\Fm,\Fp]$. Then:
 \begin{enumerate}
-\item[(1)] \emph{Symbolic dynamics.} There is a compact $G$-invariant set $\Lambda_A\subset\bigcup_iN_i$ on which $G$ is a homeomorphism, and a continuous surjection $\pi:\Lambda_A\to\Sigma_A$ with $\pi\circ G=\sigma\circ\pi$, given by the itinerary through the sets $N_i$. Every periodic sequence in $\Sigma_A$ is the itinerary of a periodic orbit of $G$. In particular $G$ has a fixed point $x\in N_0$; since $P(N_0)\cap N_0=\emptyset$, it is a point of minimal period $2$ of $P$ (numerically, the period-2 orbit through $p$, Table~\ref{tab:hsets}).
-\item[(2)] \emph{Entropy of $G$.} $\htop(G|_{\Lambda_A})\ge\log\rho=0.18022\ldots$.
+\item[(1)] \emph{Symbolic dynamics.} Write $A$ for the graph of Theorem~\ref{thm:param} at $F$ ($A$ or $A'$). There is a compact $G$-invariant set $\Lambda_A\subset\bigcup_iN_i$ on which $G$ is a homeomorphism, and a continuous surjection $\pi:\Lambda_A\to\Sigma_A$ with $\pi\circ G=\sigma\circ\pi$, given by the itinerary through the sets $N_i$. Every periodic sequence in $\Sigma_A$ is the itinerary of a periodic orbit of $G$. In particular $G$ has a fixed point $x\in N_0$; since $P(N_0)\cap N_0=\emptyset$, it is a point of minimal period $2$ of $P$ (numerically, the period-2 orbit through $p$, Table~\ref{tab:hsets}).
+\item[(2)] \emph{Entropy of $G$.} $\htop(G|_{\Lambda_A})\ge\log\rho=0.18022\ldots$ (and $\ge\log\rho'=0.19322\ldots$ for $F\ge8.01968$; we state only the smaller bound below).
 \item[(3)] \emph{Entropy of $P$.} $\htop(P|_K)\ge\frac12\log\rho>0.0901$ on the compact $P$-invariant set $K=\Lambda_A\cup P(\Lambda_A)$.
 \item[(4)] \emph{The flow.} The set $X=\{\varphi_t(x):x\in\Lambda_A,\ 0\le t\le\tau(x)\}$ is compact and invariant under the flow, and the time-one map satisfies $\htop(\varphi_1|_X)\ge\log\rho/\Tmax\ge\hflowpar$. For $F=8$ the bound is $\log\rho/2.9725>0.0606$. Since every compact invariant set lies in the global attractor $\mathcal A$ of~\eqref{eq:l96}, also $\htop(\varphi_1|_{\mathcal A})>0$.
 \end{enumerate}
@@ -216,7 +216,7 @@ By the variational principle for the homeomorphism $\psi_1$ of the compact metri
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\ref{cor:main} from Theorems~\ref{thm:main}, \ref{thm:param} and~\ref{thm:entropy}]
-The graph $A$ has exactly two simple cycles, $0\to0$ and $0\to1\to\dots\to9\to0$, both through the vertex $0$, so $\det(\lambda I-A)=\lambda^{10}-\lambda^9-1$ and $\lambda_A=\rho$. Now apply Theorem~\ref{thm:entropy} with the hypotheses verified in Theorems~\ref{thm:main} and~\ref{thm:param}. For (1), the fixed point comes from the sequence $s=(\dots,0,0,0,\dots)$.
+The graph $A$ has exactly two simple cycles, $0\to0$ and $0\to1\to\dots\to9\to0$, both through the vertex $0$, so $\det(\lambda I-A)=\lambda^{10}-\lambda^9-1$ and $\lambda_A=\rho$; in the same way $\det(\lambda I-A')=\lambda^9-\lambda^8-1$ and $\lambda_{A'}=\rho'>\rho$. Now apply Theorem~\ref{thm:entropy} with the hypotheses verified in Theorems~\ref{thm:main} and~\ref{thm:param}. For (1), the fixed point comes from the sequence $s=(\dots,0,0,0,\dots)$.
 \end{proof}
 
 \section{Construction of the h-sets}
@@ -234,7 +234,7 @@ The periodic point and the homoclinic orbit move with $F$ at speed $|dp/dF|\appr
 \[
 N_i(F)=c_i+(F-F_c)\,d_i+E_i\textstyle\prod_a[-r_{i,a},r_{i,a}],\qquad d_i\in\{x_0=0\},
 \]
-so that $N_i(F)\subset\Pi$ exactly. Since $G_F(c_i(F))=c_{i+1}(F)$ along the exact homoclinic orbit, the parameter enters the covering checks only at second order, up to the (small) errors of the numerical derivatives. The radii are $r_u=4\cdot10^{-5}$, $r_s=6\cdot10^{-5}$ for $N_0$ and $r_u=2.5\cdot10^{-5}$, $r_s=5\cdot10^{-5}$ for $N_1,\dots,N_9$. The interval is cut into subintervals of width $1.6\cdot10^{-4}$, each with its own design; a subinterval that fails is split once into halves. Again the design is non-rigorous, and only the verification below matters.
+so that $N_i(F)\subset\Pi$ exactly. Since $G_F(c_i(F))=c_{i+1}(F)$ along the exact homoclinic orbit, the parameter enters the covering checks only at second order, up to the (small) errors of the numerical derivatives. The radii are $r_u=4\cdot10^{-5}$, $r_s=6\cdot10^{-5}$ for $N_0$ and $r_u=2.5\cdot10^{-5}$, $r_s=5\cdot10^{-5}$ for $N_1,\dots,N_9$. The interval is cut into subintervals of width $1.6\cdot10^{-4}$, each with its own design; a subinterval that fails is split once into halves. Two adjustments were needed along the way. Below $F=7.99232$ the margin of $N_3\Rightarrow N_4$ shrank, and the $s$-radius of $N_4$ was raised to $8\cdot10^{-5}$. Above $F\approx8.0195$ the homoclinic point $q_0$ slides towards $p$ ($|u(q_0)|$ decreases from $1.3\cdot10^{-4}$ at $F=8$ to about $6\cdot10^{-5}$), so the box at $q_0$ can no longer be separated from $N_0$; for $F\ge8.01968$ the chain therefore starts one step later, at $q_1$, with nine sets $N_0$ (now with $u$-radius $10^{-4}$) and boxes at $q_1,\dots,q_8$. This gives the graph $A'$, whose excursion cycle is one step shorter. Again the design is non-rigorous, and only the verification below matters.
 
 \subsection{The flow-direction chart}
 CAPD's Poincar\'e map returns an enclosure of $P^n(X)$ in which the crossing time is only enclosed at $C^0$ accuracy; projecting the enclosure on the section along a coordinate axis (we first tried $e_0$) leaves a first-order ``smear'' from the uncertainty of the crossing time, and the covering checks failed. We therefore read target coordinates through the chart

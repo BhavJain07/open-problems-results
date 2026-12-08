@@ -1,5 +1,9 @@
 import Formal.AllEven.HalfTurn
 import Formal.Berndt.S
+import Formal.CanadaBilingual.ITA_122_51
+import Formal.CanadaBilingual.ITA_133_9
+import Formal.CanadaBilingual.ITA_212_1_r
+import Formal.CanadaBilingual.ITA_273_2_f
 import Formal.CliffAtlas.Atlas
 import Formal.CliffAtlas.KFF
 import Formal.CliffAtlas.Model
@@ -12,6 +16,8 @@ import Formal.Erdos.E1073
 import Formal.Erdos.E366
 import Formal.Erdos.E475
 import Formal.Erdos.E580
+import Formal.FRIAudit.Calc
+import Formal.FRIAudit.Table
 import Formal.FiveSages.Check
 import Formal.FiveSages.Control4
 import Formal.FiveSages.Defs
