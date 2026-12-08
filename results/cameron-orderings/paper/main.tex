@@ -1,0 +1,399 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\lin}[1]{\langle #1\rangle}
+\newcommand{\low}{\mathrm{low}}
+
+\title[Compatible orderings of finite vector spaces]{Compatible orderings of finite vector spaces}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 05A15; Secondary 06A05, 15A03, 51E20}
+\keywords{compatible ordering, finite vector space, total order, subspaces, enumeration}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+A total ordering of a finite vector space is \emph{compatible} if, for any two subspaces of the same dimension, the order-preserving bijection between them is linear. Cameron asked for the number of compatible orderings of $\FF_q^n$; formulae for $n\le 2$ are stated to be known. We introduce an explicit family of \emph{rule orders}, depending on a basis and a finite list of combinatorial parameters, and show that for every $q$ and every $n\ge 3$ they are compatible and number exactly $c(q)\,|\GL(n,q)|$, where
+\[
+c(q)=4\,q!\,(q-2)!\,\bigl((q+1)\,q!+1\bigr)\bigl(3\,q!+1\bigr)^{q-3}.
+\]
+We prove a local-to-global theorem: an ordering whose lines, planes and $3$-spaces all carry the same rule type is itself a rule order. Consequently, for each $q$ the classification of compatible orderings of $\FF_q^n$ for all $n\ge 4$ reduces to the single finite statement that every compatible ordering of $\FF_q^4$ is a rule order. We verify this statement by exhaustive computer search for $q=2$ and $q=3$. Hence, for every $n\ge 4$, $\FF_2^n$ has exactly $8\,|\GL(n,2)|$ and $\FF_3^n$ exactly $600\,|\GL(n,3)|$ compatible orderings, all of them rule orders. In dimension $3$ there are further compatible orderings, so the bound $n\ge4$ cannot be lowered.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $V=\FF_q^n$. A total order $\le$ on $V$ is \emph{compatible} if for any two subspaces $U,W\le V$ of the same dimension the unique order-preserving bijection $(U,\le)\to(W,\le)$ is linear. Cameron posed the following problem (Problem~30.7 in the BCC30 problem list~\cite{BCC30}; also Problem~24 of his St Andrews problem page~\cite{CameronProblems} and, in a slightly different form, Problem~88 of his older QMUL problem page~\cite{CameronProblemsQM}): \emph{How many compatible orderings does the $n$-dimensional vector space over the field of order $q$ have?} The lexicographic orders (fix any total order of $\FF_q$ and order $\FF_q^n$ lexicographically) are compatible, and the answer is stated to be known for $n=1$ and $n=2$.
+
+Our main result settles the problem for $q=2$ and $q=3$ and reduces it, for every other $q$, to a finite check.
+
+\begin{theorem}\label{thm:main}
+Let $q\in\{2,3\}$ and $n\ge 4$. Every compatible ordering of $\FF_q^n$ is a rule order (Definition~\ref{def:rule}), and the number of compatible orderings of $\FF_q^n$ is
+\[
+8\,|\GL(n,2)|=8\prod_{i=0}^{n-1}(2^n-2^i)\quad(q=2),\qquad 600\,|\GL(n,3)|=600\prod_{i=0}^{n-1}(3^n-3^i)\quad(q=3).
+\]
+\end{theorem}
+
+The constants $8$ and $600$ are the values at $q=2,3$ of the function $c(q)$ in the abstract. For general $q$ we prove the following.
+
+\begin{theorem}\label{thm:general}
+Let $q$ be a prime power.
+\begin{enumerate}
+\item Every rule order on $\FF_q^n$ is compatible (Corollary~\ref{cor:compatible}).
+\item For $n\ge3$ there are exactly $c(q)\,|\GL(n,q)|$ rule orders on $\FF_q^n$ (Theorem~\ref{thm:inj} and Proposition~\ref{prop:formula}). In particular $\FF_q^n$ has at least $c(q)\,|\GL(n,q)|$ compatible orderings.
+\item If every compatible ordering of $\FF_q^4$ is a rule order, then for every $n\ge4$ every compatible ordering of $\FF_q^n$ is a rule order, and there are exactly $c(q)\,|\GL(n,q)|$ of them (Theorem~\ref{thm:reduction}).
+\end{enumerate}
+\end{theorem}
+
+The first values of $c(q)$ are
+\[
+c(2)=8,\quad c(3)=600,\quad c(4)=1\,695\,936,\quad c(5)=270\,608\,950\,080.
+\]
+For $q=2$ the formula is to be read with the factor $(3\cdot2!+1)^{-1}=1/7$, which cancels the factor $(q+1)q!+1=7$.
+
+Theorem~\ref{thm:main} follows from Theorem~\ref{thm:general}(3) together with an exhaustive enumeration of compatible orderings of $\FF_2^4$ and $\FF_3^4$ (Section~\ref{sec:computation}). The local-to-global argument behind Theorem~\ref{thm:general}(3) (Theorem~\ref{thm:local}) uses only lines, planes and $3$-spaces. The restriction $n\ge4$ in Theorem~\ref{thm:main} cannot be dropped: $\FF_2^3$ has $60$ and $\FF_3^3$ has $3112$ compatible orderings up to $\GL$, against $8$ and $600$ rule orders (Table~\ref{tab:data}). In other words, for $q\le 3$ many compatible orderings of $\FF_q^3$ do not extend to $\FF_q^4$, while every compatible $4$-type extends to exactly one compatible $n$-type for each $n\ge4$ (by Theorem~\ref{thm:inj}).
+
+For $q\ge4$ the remaining question is whether $\FF_q^4$ has compatible orderings that are not rule orders. We discuss what is known in Section~\ref{sec:open}.
+
+\subsection*{Organisation} Section~\ref{sec:prelim} collects elementary facts. Section~\ref{sec:rule} defines rule orders and proves that they are compatible. Section~\ref{sec:local} proves the local-to-global theorem. Section~\ref{sec:count} shows that distinct parameters give distinct orders and computes $c(q)$. Section~\ref{sec:computation} describes the computations and Section~\ref{sec:proofs} assembles the proofs. Section~\ref{sec:open} discusses small dimensions and $q\ge4$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $q$ is a prime power, $\FF=\FF_q$, $\FF^*=\FF\setminus\{0\}$ and $V=\FF^n$. A \emph{point} is a $1$-dimensional subspace. ``Order'' means total order. If $\le$ is an order on $V$ and $U\le V$, we write $\le|_U$ for the induced order.
+
+\begin{lemma}[Free action]\label{lem:free}
+The group $\GL(n,q)$ acts on the set of orders of $V$ by $x\le^g y\iff g^{-1}x\le g^{-1}y$, and this action is free. More generally, if $(U,\le)$ and $(U',\le')$ are ordered vector spaces, there is at most one linear order-preserving bijection $U\to U'$.
+\end{lemma}
+\begin{proof}
+If $g$ preserves $\le$, then $g$ is an automorphism of a finite chain, hence the identity on $V$, hence $g=1$. If $\phi,\psi\colon (U,\le)\to(U',\le')$ are linear and order-preserving, then $\psi^{-1}\phi$ is a linear order-automorphism of $(U,\le)$, so $\phi=\psi$.
+\end{proof}
+
+Thus the number of compatible orderings of $V$ is $|\GL(n,q)|$ times the number of $\GL(n,q)$-orbits of compatible orderings. For a compatible ordering $\le$ and $1\le k<n$, all $k$-dimensional subspaces with their induced orders are isomorphic by linear order-preserving maps; we call the common isomorphism class the \emph{$k$-type} of $\le$.
+
+\subsection*{Patterns} Let $U$ be an $m$-dimensional space with an order $\le$, and list its elements as $x_1<x_2<\dots<x_{q^m}$. Call $x_t$ \emph{new} if $x_t\notin\lin{x_1,\dots,x_{t-1}}$. The new elements form a basis $f_1,\dots,f_m$ of $U$ (in order of appearance), the \emph{greedy basis}. The \emph{pattern} of $(U,\le)$ is the sequence whose $t$-th entry is ``new'' if $x_t$ is new and otherwise the coefficient vector of $x_t$ with respect to the greedy basis elements preceding $x_t$.
+
+\begin{lemma}\label{lem:pattern}
+Let $(U,\le)$ and $(W,\le')$ be ordered spaces of the same dimension. The order-preserving bijection $U\to W$ is linear if and only if the two patterns coincide.
+\end{lemma}
+\begin{proof}
+If the bijection $\phi$ is linear, it maps $\lin{x_1,\dots,x_{t-1}}$ onto $\lin{\phi x_1,\dots,\phi x_{t-1}}$, so it maps new elements to new elements, greedy basis to greedy basis, and preserves coefficient vectors. Conversely, if the patterns agree, let $\psi$ be the linear map sending the greedy basis of $U$ to that of $W$. Each $x_t$ is either the $j$-th greedy basis vector (and then so is the $t$-th element of $W$) or a combination of earlier greedy basis vectors with the same coefficients as the $t$-th element of $W$; in both cases $\psi(x_t)$ is the $t$-th element of $W$. So the order-preserving bijection equals $\psi$.
+\end{proof}
+
+\begin{corollary}\label{cor:canon}
+Each $\GL(n,q)$-orbit of orders on $V$ contains exactly one order whose greedy basis is the standard basis $e_1,\dots,e_n$ (in this order).
+\end{corollary}
+\begin{proof}
+If $f_1,\dots,f_n$ is the greedy basis of $\le$ and $g e_i=f_i$, then the greedy basis of $\le^{g^{-1}}$ is $e_1,\dots,e_n$. Uniqueness follows from Lemma~\ref{lem:free}.
+\end{proof}
+
+\section{Rule orders}\label{sec:rule}
+
+\subsection*{Coordinates relative to a basis} Fix a basis $b=(b_1,\dots,b_n)$ of $V$ and write $x=\sum_i x_ib_i$. For $x\ne0$ define the \emph{block} $k_b(x)=\max\{i:x_i\ne0\}$, the \emph{leading coefficient} $\lambda_b(x)=x_{k_b(x)}\in\FF^*$, and the \emph{normalised lower coordinates} $d_i(x)=x_i/\lambda_b(x)$ for $i<k_b(x)$. Note that $x$ is determined by $k_b(x)$, $\lambda_b(x)$ and $(d_i(x))_{i<k_b(x)}$.
+
+\begin{definition}[Rule parameters]\label{def:params}
+A \emph{parameter set} $X$ consists of
+\begin{enumerate}
+\item an ordered partition $S_1<\dots<S_r$ of $\FF^*$ into nonempty \emph{superclasses};
+\item for each superclass $S$ a sign $\varepsilon_S\in\{+1,-1\}$ and an ordered partition of $S$ into nonempty \emph{classes};
+\item for each class $C$ a total order $\prec_C$ of $\FF$ and a total order $\mu_C$ of $C$;
+\item a \emph{zero slot} $z\in\{0,1,\dots,r\}$.
+\end{enumerate}
+For $\lambda\in\FF^*$ write $S(\lambda)$ and $C(\lambda)$ for the superclass and the class containing $\lambda$.
+\end{definition}
+
+\begin{definition}[Rule order]\label{def:rule}
+Given a parameter set $X$ and a basis $b$ of a space $U$, the order $\le_{X,b}$ on $U$ is defined as follows. Nonzero vectors $x$ are compared lexicographically by the key
+\[
+\kappa(x)=\Bigl(S(\lambda),\ \varepsilon_{S(\lambda)}\,k,\ C(\lambda),\ (d_{k-1}(x),\dots,d_1(x)),\ \lambda\Bigr),\qquad k=k_b(x),\ \lambda=\lambda_b(x),
+\]
+where superclasses and classes are compared by their given orders, the fourth entry is compared lexicographically using $\prec_{C(\lambda)}$ in every coordinate (the first entry $d_{k-1}$ being most significant), and the last entry by $\mu_{C(\lambda)}$. The zero vector is placed immediately after all nonzero $x$ with $S(\lambda_b(x))\in\{S_1,\dots,S_z\}$ (so $0$ is the least element if $z=0$ and the greatest if $z=r$). A \emph{rule order} on $\FF^n$ is an order of the form $\le_{X,b}$.
+\end{definition}
+
+Two nonzero vectors with the same key have the same block, leading coefficient and normalised coordinates, hence are equal; so $\le_{X,b}$ is a total order. Whenever two vectors with the same superclass, block and class are compared, the same order $\prec_C$ is used in the fourth entry, so the lexicographic comparison is well defined. Clearly
+\begin{equation}\label{eq:equivariant}
+g(\le_{X,b})=\ \le_{X,gb}\qquad\text{for every linear isomorphism }g,
+\end{equation}
+since $k$, $\lambda$ and $d$ are defined through coordinates.
+
+\begin{example}\label{ex:lex}
+\textit{(a) Lexicographic orders.} Let $\sigma$ be a total order of $\FF$ and order $\FF^n$ lexicographically, comparing the last coordinate first. Let $P=\{\lambda\in\FF^*:\lambda\succ_\sigma0\}$ and $N=\FF^*\setminus P$. The vectors with leading coefficient in $N$ come before $0$, which comes before the vectors with leading coefficient in $P$. Within $P$ a larger block means a larger vector, and within $N$ a larger block means a smaller one. For fixed block, vectors are compared first by $\lambda$ and then by the raw lower coordinates $\lambda d_i$. Hence the lexicographic order is the rule order with superclasses $N<P$ (one of them is empty if $0$ is extremal in $\sigma$; omit it), $\varepsilon_N=-1$, $\varepsilon_P=+1$, all classes singletons $\{\lambda\}$ ordered by $\sigma$, $\prec_{\{\lambda\}}$ given by $d\mapsto\sigma(\lambda d)$, and $0$ between $N$ and $P$.
+
+\textit{(b) $q=2$.} Here $\FF^*=\{1\}$, so a parameter set is a sign $\varepsilon$, an order of $\FF_2$, and the position of $0$ (first or last). There are $8$ parameter sets. For instance, $\varepsilon=+1$, $0\prec1$ and $z=0$ gives the order in which $0$ comes first, followed by the vectors of block $1,2,\dots,n$ in turn, each block ordered lexicographically.
+\end{example}
+
+\subsection*{Restriction} Let $U\le V$ have dimension $m$. The set $\{k_b(x):x\in U\setminus0\}$ has exactly $m$ elements $p_1<\dots<p_m$, the \emph{pivots} of $U$. The \emph{reduced basis} of $U$ with respect to $b$ is the basis $u_1,\dots,u_m$ of $U$ such that $u_j$ has $b$-coordinate $1$ at $p_j$ and $0$ at every $p_t$ with $t\ne j$ (reduced row echelon form). In particular $k_b(u_j)=p_j$.
+
+\begin{proposition}[Restriction]\label{prop:restriction}
+For every parameter set $X$, basis $b$ of $V$ and subspace $U$ with reduced basis $u$, we have $\le_{X,b}|_U=\ \le_{X,u}$.
+\end{proposition}
+\begin{proof}
+Let $x=\sum_ja_ju_j\in U\setminus0$ and $s=\max\{j:a_j\ne0\}$, so $k_u(x)=s$ and $\lambda_u(x)=a_s$. Each $u_j$ with $j\le s$ has $b$-support in $\{1,\dots,p_j\}$, and among $u_1,\dots,u_s$ only $u_s$ is nonzero at $p_s$. Hence $k_b(x)=p_s$ and $\lambda_b(x)=a_s$. So the map $k_u\mapsto k_b$ is increasing (the sign $\varepsilon$ acts the same way) and $\lambda_b=\lambda_u$ on $U$. Therefore the first three entries of the keys, and the position of $0$, are the same for $b$ and for $u$.
+
+Now let $x,y\in U\setminus0$ have the same block $s$ (with respect to $u$) and leading coefficients $\lambda,\lambda'$ in the same class $C$. Then
+\[
+\frac{x}{\lambda}-\frac{y}{\lambda'}=\sum_{j<s}\Bigl(\frac{a_j(x)}{\lambda}-\frac{a_j(y)}{\lambda'}\Bigr)u_j .
+\]
+If all coefficients vanish, then $d^b(x)=d^b(y)$ and $d^u(x)=d^u(y)$, and both comparisons are decided by $\mu_C$. Otherwise let $t<s$ be the largest index with a nonzero coefficient. The right-hand side has $b$-coordinates $0$ above $p_t$ and nonzero coordinate at $p_t$. Thus the normalised $b$-coordinates of $x$ and $y$ agree at all positions $p_t<i<p_s$ and first differ at $p_t$, where they equal $a_t(x)/\lambda$ and $a_t(y)/\lambda'$ (since $u_t$ is the only $u_j$ nonzero at $p_t$). Similarly the normalised $u$-coordinates agree at positions $t<j<s$ and first differ at $t$, with the same two values. Both lexicographic comparisons are therefore decided by comparing $a_t(x)/\lambda$ and $a_t(y)/\lambda'$ under $\prec_C$.
+\end{proof}
+
+\begin{corollary}\label{cor:compatible}
+Every rule order is compatible. More precisely, if $U,W\le V$ have the same dimension and reduced bases $u,w$ with respect to $b$, then the order-preserving bijection $(U,\le_{X,b})\to(W,\le_{X,b})$ is the linear map sending $u$ to $w$.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:restriction} and~\eqref{eq:equivariant}, the linear map $u\mapsto w$ carries $\le_{X,u}=\ \le_{X,b}|_U$ to $\le_{X,w}=\ \le_{X,b}|_W$.
+\end{proof}
+
+\section{A local-to-global theorem}\label{sec:local}
+
+\begin{theorem}\label{thm:local}
+Let $X$ be a parameter set, $n\ge2$, and $\le$ an order on $V=\FF^n$ such that for every subspace $W$ with $1\le\dim W\le\min(3,n)$ the restriction $\le|_W$ equals $\le_{X,w}$ for some basis $w$ of $W$. Then $\le\ =\ \le_{X,b}$ for some basis $b$ of $V$.
+\end{theorem}
+
+\begin{proof}
+For each $W$ as in the statement the basis $w$ is unique by Lemma~\ref{lem:free} and~\eqref{eq:equivariant}; call it $w^W$, and write $\beta_W=k_{w^W}$ for the block function on $W\setminus0$. If $P\le W$, then by Proposition~\ref{prop:restriction} the order $\le|_P$ is $\le_{X,u}$ for the reduced basis $u$ of $P$ with respect to $w^W$, so
+\begin{equation}\label{eq:reduced}
+w^P \text{ is the reduced basis of } P \text{ with respect to } w^W .
+\end{equation}
+In particular $\beta_W$ is constant on the nonzero vectors of each point of $W$.
+
+\emph{Step 1: the flag.} For a plane $P$ with $w^P=(u_1,u_2)$ put $\low(P)=\lin{u_1}$. Let $\ell\ne m$ be points in a subspace $W$ of dimension at most $3$. By~\eqref{eq:reduced} applied to $P=\ell+m$, the pivots of $P$ with respect to $w^W$ are $p_1<p_2$, the point $\low(P)$ is the unique point of $P$ with $\beta_W=p_1$, and all other points of $P$ have $\beta_W=p_2$. Hence
+\begin{enumerate}
+\item[(i)] $\low(\ell+m)=\ell$ if and only if $\beta_W(\ell)<\beta_W(m)$;
+\item[(ii)] if $\beta_W(\ell)=\beta_W(m)$, then $\low(\ell+m)$ is a point with $\beta_W<\beta_W(\ell)$.
+\end{enumerate}
+Define $\ell\lhd m$ if $\ell\ne m$ and $\low(\ell+m)=\ell$. By (i), on the points of any $W$ of dimension at most $3$, $\ell\lhd m$ holds if and only if $\beta_W(\ell)<\beta_W(m)$. The axioms of a strict weak order (irreflexivity, transitivity, transitivity of incomparability) involve at most three points, and any three points lie in a subspace of dimension at most $3$, where $\lhd$ is the strict order induced by the function $\beta_W$. Hence $\lhd$ is a strict weak order on the set of all points. Let $R_1,\dots,R_s$ be its incomparability classes, listed in increasing order, and let $\rho(x)=j$ if $\lin{x}\in R_j$ ($x\ne0$). From the above, for every $W$ of dimension at most $3$:
+\begin{equation}\label{eq:rho}
+\rho(x)<\rho(y)\iff\beta_W(x)<\beta_W(y)\qquad(x,y\in W\setminus0).
+\end{equation}
+Put $F_j=\{0\}\cup\{x:\rho(x)\le j\}$. We claim that $F_j$ is a subspace of dimension $j$, so that $s=n$ and $F_1<\dots<F_n=V$ is a complete flag. Closure under scalars is clear. Let $x,y\in F_j$ span a plane $W$, and let $\beta_W(x)\ge\beta_W(y)$. Then $\beta_W(x+ty)\le\beta_W(x)$ for every $t$, so by~\eqref{eq:rho} $\rho(x+ty)\le\rho(x)\le j$. Thus $F_j$ is a subspace. Since $R_j\ne\emptyset$ we have $F_{j-1}\subsetneq F_j$. Suppose $x,y\in F_j$ are linearly independent modulo $F_{j-1}$. Then $\rho(x)=\rho(y)=j$, so $\lin{x}$ and $\lin{y}$ are incomparable, and by (ii) $\low(\lin{x,y})$ is a point $\lin{v}$ with $\rho(v)<j$. Then $v\in F_{j-1}\cap\lin{x,y}$ is nonzero, a contradiction. Hence $\dim F_j=\dim F_{j-1}+1$.
+
+\emph{Step 2: coordinates.} For a point $\ell$ let $g_\ell$ be the single vector of $w^\ell$, and define $\lambda(x)\in\FF^*$ by $x=\lambda(x)\,g_{\lin x}$. By~\eqref{eq:reduced}, $g_{\lin x}=x/\lambda_{w^W}(x)$ for every $W\ni x$, that is,
+\begin{equation}\label{eq:lambda}
+\lambda(x)=\lambda_{w^W}(x)\qquad\text{for every } W\ni x \text{ of dimension at most }3.
+\end{equation}
+Fix $i\in\{1,\dots,n\}$ and define $c_i\colon V\to\FF$ as follows. If $x\in F_{i-1}$, then $c_i(x)=0$. If $\rho(x)=i$, then $c_i(x)=\lambda(x)$. If $\rho(x)>i$, choose $y$ with $\rho(y)=i$, let $(u_1,u_2)=w^{\lin{x,y}}$, write $x=\alpha u_1+\gamma u_2$ and put $c_i(x)=\alpha$.
+
+\emph{Claim.} Let $W$ have dimension at most $3$ and contain some $y$ with $\rho(y)=i$, and let $p=\beta_W(y)$. Then for every $x\in W$, $c_i(x)$ is the $p$-th coordinate of $x$ with respect to $w^W$, provided that in the case $\rho(x)>i$ the auxiliary vector is chosen in $W$.
+
+Indeed, by~\eqref{eq:rho}, $\beta_W(x)<p$ if $x\in F_{i-1}\setminus0$, $\beta_W(x)=p$ if $\rho(x)=i$, and $\beta_W(x)>p$ if $\rho(x)>i$. In the first case the $p$-th coordinate is $0$. In the second it is $\lambda_{w^W}(x)=\lambda(x)$ by~\eqref{eq:lambda}. In the third, with auxiliary $y'\in W$ (so $\beta_W(y')=p$), the reduced basis $(u_1,u_2)$ of $\lin{x,y'}$ with respect to $w^W$ has pivots $p<\beta_W(x)$, so $u_1$ has $p$-th coordinate $1$ and $u_2$ has $p$-th coordinate $0$. Hence the $p$-th coordinate of $x=\alpha u_1+\gamma u_2$ is $\alpha$. This proves the claim.
+
+Applying the claim to $W=\lin{x,y,y'}$ shows that $c_i(x)$ does not depend on the choice of the auxiliary vector. Applying it to $W=\lin{x,x',y}$ shows that $c_i$ restricted to $W$ is a coordinate function, so $c_i(x+tx')=c_i(x)+tc_i(x')$. Hence each $c_i$ is linear. The map $c=(c_1,\dots,c_n)\colon V\to\FF^n$ is injective, because $c_{\rho(x)}(x)=\lambda(x)\ne0$ for $x\ne0$. Let $b$ be the basis with $c(b_i)=e_i$. Then $x=\sum_ic_i(x)b_i$, $c_i(x)=0$ for $i>\rho(x)$ and $c_{\rho(x)}(x)=\lambda(x)$, so
+\begin{equation}\label{eq:kb}
+k_b(x)=\rho(x),\qquad \lambda_b(x)=\lambda(x)\qquad(x\ne0).
+\end{equation}
+
+\emph{Step 3.} Let $P$ be a plane with $w^P=(u_1,u_2)$ and let $i=\rho(u_1)$, $j=\rho(u_2)$. By~\eqref{eq:rho} with $W=P$ we have $i<j$, the nonzero vectors of $P$ with $\rho=i$ are exactly the nonzero multiples of $u_1$, and all others have $\rho=j$. So by~\eqref{eq:kb} the $b$-pivots of $P$ are $i<j$. Moreover $\lambda(u_1)=\lambda(u_2)=1$ by~\eqref{eq:lambda} with $W=P$, and $c_i(u_2)=0$, computed with auxiliary vector $u_1$. Since $u_1\in F_i\subseteq F_{j-1}$ we also have $c_j(u_1)=0$. So $u_1$ and $u_2$ have $b$-coordinates $(1,0)$ and $(0,1)$ at the pivots $(i,j)$, that is, $(u_1,u_2)$ is the reduced basis of $P$ with respect to $b$. By Proposition~\ref{prop:restriction}, $\le_{X,b}|_P=\ \le_{X,w^P}=\ \le|_P$. Any two vectors of $V$ lie in a common plane, so $\le\ =\ \le_{X,b}$.
+\end{proof}
+
+\section{Counting rule orders}\label{sec:count}
+
+For $a\in\FF^*$ and a parameter set $X$, let $aX$ be the parameter set obtained by transporting $X$ along $\lambda\mapsto a\lambda$. Its superclasses are $aS$ and its classes $aC$, with the same order, signs, orders $\prec_{aC}=\prec_C$ and zero slot, and $\mu_{aC}(a\lambda,a\lambda')=\mu_C(\lambda,\lambda')$. Replacing $b$ by $a^{-1}b$ multiplies all coordinates by $a$, so it leaves blocks and normalised coordinates unchanged and multiplies leading coefficients by $a$. Hence
+\begin{equation}\label{eq:scaling}
+\le_{X,b}\ =\ \le_{aX,\,a^{-1}b}\qquad(a\in\FF^*).
+\end{equation}
+
+\begin{theorem}\label{thm:inj}
+Let $n\ge3$, let $X,X'$ be parameter sets and $b,b'$ bases of $V=\FF_q^n$. Then $\le_{X,b}\ =\ \le_{X',b'}$ if and only if $X'=aX$ and $b'=a^{-1}b$ for some $a\in\FF^*$.
+\end{theorem}
+
+\begin{proof}
+``If'' is~\eqref{eq:scaling}. For the converse, let $\le$ denote the common order. For $q=2$ we have $a=1$ and must show $X=X'$ and $b=b'$. Restricting to $U=\lin{b_1,b_2,b_3}$ and using Proposition~\ref{prop:restriction}, the rule orders $\le_{X,(b_1,b_2,b_3)}$ and $\le_{X',u'}$ on $U$ coincide, where $u'$ is the reduced basis of $U$ with respect to $b'$. So the $3$-dimensional rule orders of $X$ and $X'$ are $\GL$-equivalent. The computation in Section~\ref{sec:computation} shows that the $8$ parameter sets for $q=2$ give $8$ distinct orbits on $\FF_2^3$. Hence $X=X'$, and then $b=b'$ by Lemma~\ref{lem:free} and~\eqref{eq:equivariant}. From now on let $q\ge3$.
+
+\emph{Step A: lines.} For a point $\ell$ and $x\in\ell\setminus0$ put $g_\ell=x/\lambda_b(x)$ and $g'_\ell=x/\lambda_{b'}(x)$. By Proposition~\ref{prop:restriction}, $\le|_\ell$ is the rule order of $X$ with respect to $(g_\ell)$ and of $X'$ with respect to $(g'_\ell)$. Write $g'_\ell=a_\ell g_\ell$. For two points $\ell,m$, the order-preserving bijection $\phi\colon\ell\to m$ is linear by Corollary~\ref{cor:compatible}, and it sends $g_\ell\mapsto g_m$ and $g'_\ell\mapsto g'_m$ by~\eqref{eq:equivariant} and Lemma~\ref{lem:free}. Hence $a_mg_m=g'_m=\phi(a_\ell g_\ell)=a_\ell g_m$, so $a_\ell=a$ is independent of $\ell$. Replacing $(X',b')$ by $(aX',a^{-1}b')$, which does not change the order by~\eqref{eq:scaling}, we may assume $g'_\ell=g_\ell$ for all $\ell$. Equivalently, $\lambda_b=\lambda_{b'}=:\lambda$. We now show that $X'=X$ and $b'=b$.
+
+\emph{Step B: the flag.} For a plane $P$ let $(u_1,u_2)$ be its reduced basis with respect to $b$. The vectors $g_\ell$ for the points $\ell\le P$ are $u_1$ and $u_2+tu_1$ ($t\in\FF$). The set $G_P=\{u_1\}\cup(u_2+\FF u_1)$ depends only on the $g_\ell$, and $u_1$ is the unique element of $G_P$ whose removal leaves a coset of a $1$-dimensional subspace. Indeed, removing $u_1$ leaves $u_2+\FF u_1$. Removing $u_2+t_0u_1$ leaves a set containing $q-1\ge2$ elements of $u_2+\FF u_1$, whose differences span $\FF u_1$, together with $u_1\notin u_2+\FF u_1$. Since $G_P$ is the same set for $b$ and $b'$, the first reduced basis vector of every plane is the same for $b$ and $b'$. For distinct points $\ell,m$, the first reduced basis vector of $\ell+m$ with respect to $b$ spans $\ell$ if and only if $k_b(\ell)<k_b(m)$ (compare Step~1 of the proof of Theorem~\ref{thm:local}), and likewise for $b'$. Hence $k_b(x)<k_b(y)\iff k_{b'}(x)<k_{b'}(y)$ for all nonzero $x,y$. Both functions take every value $1,\dots,n$, so $k_b=k_{b'}=:k$ and $\lin{b_1,\dots,b_j}=\{0\}\cup\{x:k(x)\le j\}=\lin{b'_1,\dots,b'_j}$ for all $j$. Since $\lambda_b(b'_j)=\lambda_{b'}(b'_j)=1$, we get
+\begin{equation}\label{eq:unitri}
+b'_j=b_j+\sum_{i<j}u_{ij}b_i\qquad(u_{ij}\in\FF).
+\end{equation}
+
+\emph{Step C: everything except $\prec$.} For $\lambda\in\FF^*$ let $A_\lambda=\{x\ne0:\lambda(x)=\lambda\}$ and $A_{j,\lambda}=\{x\in A_\lambda:k(x)=j\}$. These sets are defined from $\le$, $k$ and $\lambda$ alone. For sets $A,B$ write $A\ll B$ if every element of $A$ is smaller than every element of $B$, and call $A,B$ \emph{interleaved} if neither $A\ll B$ nor $B\ll A$. From the definition of $\le_{X,b}$:
+\begin{enumerate}
+\item If $S(\lambda)<S(\lambda')$, then $A_\lambda\ll A_{\lambda'}$. If $\lambda\ne\lambda'$ lie in a common superclass $S$, then $A_\lambda,A_{\lambda'}$ are interleaved. To see this, assume $\lambda b_1<\lambda'b_1$ (otherwise swap the roles) and $\varepsilon_S=+1$. Then $\lambda b_1<\lambda'b_1<\lambda b_2$, since block $1$ precedes block $2$ in $S$. If $\varepsilon_S=-1$, then $\lambda b_2<\lambda'b_2<\lambda b_1$, because $\lambda b_2$ and $\lambda'b_2$ are compared in the same way as $\lambda b_1$ and $\lambda'b_1$ (their lower coordinates agree).
+\item $\varepsilon_S=+1$ if and only if the least element of $\bigcup_{\lambda\in S}A_\lambda$ lies in block $1$ (here $n\ge2$).
+\item Within a superclass, if $C(\lambda)<C(\lambda')$ then $A_{2,\lambda}\ll A_{2,\lambda'}$. If $\lambda\ne\lambda'$ lie in a common class $C$, then $A_{2,\lambda}$ and $A_{2,\lambda'}$ are interleaved. To see this, choose $t\prec_Ct'$. If $\mu_C(\lambda)<\mu_C(\lambda')$, then $\lambda(b_2+tb_1)<\lambda'(b_2+tb_1)<\lambda(b_2+t'b_1)$; otherwise swap $\lambda$ and $\lambda'$.
+\item $\mu_C$ is the order of the elements $\lambda b_1$, $\lambda\in C$, which form the sets $A_{1,\lambda}$.
+\item The zero slot $z$ is the number of superclasses $S$ with $\bigcup_{\lambda\in S}A_\lambda\ll\{0\}$.
+\end{enumerate}
+The same statements hold for $X'$ with the same sets $A_\lambda,A_{j,\lambda}$. Hence $X$ and $X'$ have the same superclasses, signs, classes, orders $\mu_C$ and zero slot.
+
+\emph{Step D: the orders $\prec_C$ and the basis.} Fix a class $C$ and $\lambda\in C$, and write $\prec=\prec_C$, $\prec'=\prec'_C$. On $A_{2,\lambda}=\{\lambda(b_2+tb_1):t\in\FF\}$ both $X$-key and $X'$-key have the same first three entries, so $\le$ orders this set by $t$ via $\prec$. By~\eqref{eq:unitri}, $\lambda(b_2+tb_1)=\lambda(b'_2+(t-u_{12})b'_1)$, so $\le$ also orders it by $t-u_{12}$ via $\prec'$. Thus
+\begin{equation}\label{eq:shift1}
+t\prec t'\iff t-u_{12}\prec' t'-u_{12}.
+\end{equation}
+Now fix $s\in\FF$ and consider the $q$ vectors $\lambda(b_3+sb_2+tb_1)$, $t\in\FF$. Using $b$, their keys differ only in the last lower coordinate $t$, so $\le$ orders them by $t$ via $\prec$. By~\eqref{eq:unitri},
+\[
+b_3+sb_2+tb_1=b'_3+(s-u_{23})b'_2+\bigl(t-u_{13}-(s-u_{23})u_{12}\bigr)b'_1,
+\]
+so with respect to $b'$ their keys differ only in the last lower coordinate $t-e(s)$, where $e(s)=u_{13}+(s-u_{23})u_{12}$. So $t\prec t'\iff t-e(s)\prec't'-e(s)$, and by~\eqref{eq:shift1} this says $t\prec t'\iff t+u_{12}-e(s)\prec t'+u_{12}-e(s)$. A translation of $\FF$ that preserves the total order $\prec$ fixes its least element, hence is trivial. So $e(s)=u_{12}$ for every $s\in\FF$. Comparing two values of $s$ gives $u_{12}=0$, and then $u_{13}=0$. By~\eqref{eq:shift1}, $\prec'_C=\prec_C$. As $C$ was arbitrary, $X'=X$. Finally $\le_{X,b}=\ \le_{X,b'}$ forces $b=b'$ by Lemma~\ref{lem:free} and~\eqref{eq:equivariant}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:inj} fails for $n=2$. By~\eqref{eq:shift1}, replacing $b_2$ by $b_2+ub_1$ and every $\prec_C$ by its translate by $u$ gives the same order on $\FF^2$.
+\end{remark}
+
+Let $p(q)$ denote the number of parameter sets and $c(q)=p(q)/(q-1)$.
+
+\begin{corollary}\label{cor:count}
+For $n\ge3$ the number of rule orders on $\FF_q^n$ is $c(q)\,|\GL(n,q)|$, and they form exactly $c(q)$ orbits under $\GL(n,q)$.
+\end{corollary}
+\begin{proof}
+The map $(X,b)\mapsto\ \le_{X,b}$ is defined on a set of size $p(q)\,|\GL(n,q)|$. By Theorem~\ref{thm:inj} its fibres are the sets $\{(aX,a^{-1}b):a\in\FF^*\}$, which have exactly $q-1$ elements because $a^{-1}b\ne b$ for $a\ne1$. The orbit statement follows from Lemma~\ref{lem:free}.
+\end{proof}
+
+\begin{proposition}\label{prop:formula}
+$c(q)=4\,q!\,(q-2)!\,\bigl((q+1)q!+1\bigr)\bigl(3q!+1\bigr)^{q-3}$, where for $q=2$ the right-hand side is read as $4\cdot2\cdot7/7=8$.
+\end{proposition}
+
+\begin{proof}
+We use exponential generating functions in a variable $x$ that marks elements of $\FF^*$; let $\alpha=q!$. A class of size $m$ carries $\alpha\cdot m!$ choices ($\prec_C$ and $\mu_C$), with EGF $\sum_{m\ge1}\alpha x^m=\alpha x/(1-x)$. A superclass is a sign together with an ordered partition into classes, with EGF
+\[
+\Phi(x)=2\Bigl(\frac{1}{1-\alpha x/(1-x)}-1\Bigr)=\frac{2\alpha x}{1-(\alpha+1)x}.
+\]
+An ordered partition into $r$ superclasses together with a zero slot ($r+1$ choices) gives $\sum_{r\ge0}(r+1)\Phi^r=(1-\Phi)^{-2}$. With $A=\alpha+1$ and $B=3\alpha+1$ we have $1-\Phi=(1-Bx)/(1-Ax)$, so
+\[
+p(q)=(q-1)!\,[x^{q-1}]\frac{(1-Ax)^2}{(1-Bx)^2}=(q-1)!\Bigl(qB^{q-1}-2(q-1)AB^{q-2}+(q-2)A^2B^{q-3}\Bigr).
+\]
+The bracket equals $B^{q-3}\bigl(q(B-A)^2+2A(B-A)\bigr)=B^{q-3}\cdot4\alpha\bigl((q+1)\alpha+1\bigr)$, using $B-A=2\alpha$. Dividing by $q-1$ gives the formula. For $q=2$ the term with $A^2$ vanishes and the computation goes through with $B^{-1}$.
+\end{proof}
+
+A direct count of parameter sets by computer agrees with the closed form for $2\le q\le7$. For $q=3$, $\FF^*=\{1,2\}$, and the $600$ orbits split as in Table~\ref{tab:q3}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lllccc@{}}
+\toprule
+superclasses & classes & key order & nonzero & zero slots & orbits \\
+\midrule
+$\{1,2\}$ & $\{1\},\{2\}$ & block, $\lambda$, lower coords & $2\cdot2\cdot6^2$ & $2$ & $144$ \\
+$\{1\},\{2\}$ & singletons & $\lambda$, block, lower coords & $2\cdot(2\cdot6)^2$ & $3$ & $432$ \\
+$\{1,2\}$ & $\{1,2\}$ & block, lower coords, $\lambda$ & $2\cdot6\cdot2$ & $2$ & $24$ \\
+\bottomrule
+\end{tabular}
+\caption{The $c(3)=600$ orbits of rule orders for $q=3$; ``nonzero'' counts the parameter choices other than the zero slot (including the order of the two superclasses or classes), and ``orbits'' is the product of the two preceding columns divided by $q-1=2$.}
+\label{tab:q3}
+\end{table}
+
+\section{Computations}\label{sec:computation}
+
+\subsection*{Enumeration} By Lemma~\ref{lem:pattern}, an order on $\FF_q^n$ is compatible if and only if for each $k$ with $1\le k<n$ all $k$-dimensional subspaces have the same pattern. By Corollary~\ref{cor:canon}, the orbits are in bijection with the compatible orders whose greedy basis is $e_1,\dots,e_n$. The program \texttt{compat.c} enumerates exactly these orders by depth-first search, choosing the elements from smallest to largest. At each step the next element is either an unused vector of the span of the greedy basis so far, or the next standard basis vector. For each dimension $k$ the common pattern is learned lazily: its $m$-th entry is fixed by the first $k$-subspace that reaches $m$ elements, and every later $k$-subspace must agree. A branch is cut as soon as some subspace containing the new element disagrees. At a leaf every proper subspace has been compared entry by entry, so the leaves are exactly the canonical compatible orders. The program \texttt{check\_direct.py} is an independent Python implementation of the same definition, with its own subspace enumeration and coefficient computation.
+
+\subsection*{Comparison with rule orders} The program \texttt{families.py} constructs every parameter set for $q\in\{2,3\}$, builds $\le_{X,b}$ for the standard basis, transforms it to its canonical representative (Corollary~\ref{cor:canon}) and compares the resulting set with the enumerated representatives.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrc@{}}
+\toprule
+$q$ & $n$ & orbits & compatible orderings & rule orbits \\
+\midrule
+2 & 1 & 2 & 2 & --- \\
+2 & 2 & 2 & 12 & --- \\
+2 & 3 & 60 & 10\,080 & 8 \\
+2 & 4 & 8 & 161\,280 & 8 \\
+2 & 5 & 8 & 79\,994\,880 & 8 \\
+2 & 6 & 8 & 161\,269\,678\,080 & 8 \\
+3 & 1 & 3 & 6 & --- \\
+3 & 2 & 1\,872 & 89\,856 & --- \\
+3 & 3 & 3\,112 & 34\,953\,984 & 600 \\
+3 & 4 & 600 & 14\,556\,672\,000 & 600 \\
+3 & 5 & 600 & 285\,339\,884\,544\,000 & 600 \\
+4 & 3 & 27\,149\,760 & 4\,926\,052\,454\,400 & 1\,695\,936 \\
+\bottomrule
+\end{tabular}
+\caption{Numbers of compatible orderings of $\FF_q^n$ and their $\GL(n,q)$-orbits (exhaustive enumeration), and the number of orbits of rule orders for $n\ge3$ (Corollary~\ref{cor:count}).}
+\label{tab:data}
+\end{table}
+
+\subsection*{Results} The enumeration results are in Table~\ref{tab:data}. The following checks were made.
+\begin{itemize}
+\item The two programs \texttt{compat.c} and \texttt{check\_direct.py} give identical counts for $q=2$, $2\le n\le5$, and for $q=3$, $2\le n\le4$.
+\item For $(q,n)\in\{(2,4),(2,5),(2,6),(3,4),(3,5)\}$ the set of enumerated canonical representatives \emph{equals} the set of canonical forms of rule orders. For $(2,3)$ and $(3,3)$ the rule orders give $8$ and $600$ distinct canonical forms, a proper subset of the $60$ and $3112$ enumerated ones. The distinctness at $(2,3)$ is the input used in Theorem~\ref{thm:inj} for $q=2$.
+\item The $600$ representatives for $(3,4)$ have pairwise distinct restrictions to $\lin{e_1,e_2,e_3}$, and the same holds for $(2,4)$. So each compatible $3$-type that extends to dimension $4$ does so uniquely.
+\item Lexicographic orders are rule orders (Example~\ref{ex:lex}), and their canonical forms are among the enumerated ones for $(2,4)$, $(3,4)$ and $(3,5)$.
+\item As a sanity check of Theorem~\ref{thm:inj}, random parameter sets and single-parameter perturbations of them were compared on $\FF_q^3$ for $q=3,4,5$ ($45\,000$ pairs). Two canonical forms coincided exactly when the parameter sets agreed up to scaling. On $\FF_4^2$ there were coincidences of the kind described in the Remark after Theorem~\ref{thm:inj}.
+\end{itemize}
+The enumerations for $q\le3$ take at most a few seconds on one core; for example, $(3,4)$ takes $0.03$ seconds and $(3,5)$ less than one second. The case $(4,3)$ took less than half an hour on one core. The $n=2$ counts agree with the formula in Remark~\ref{rem:n2}.
+
+\section{Proofs of the main theorems}\label{sec:proofs}
+
+\begin{theorem}\label{thm:reduction}
+Let $q$ be a prime power such that every compatible ordering of $\FF_q^4$ is a rule order. Then for every $n\ge4$ every compatible ordering of $\FF_q^n$ is a rule order, and $\FF_q^n$ has exactly $c(q)\,|\GL(n,q)|$ compatible orderings.
+\end{theorem}
+
+\begin{proof}
+Let $\le$ be a compatible ordering of $V=\FF_q^n$, $n\ge4$, and fix a $4$-dimensional subspace $Y$. The restriction $\le|_Y$ is compatible, hence by hypothesis equal to $\le_{X,y}$ for a parameter set $X$ and a basis $y$ of $Y$. By Proposition~\ref{prop:restriction}, every subspace $W\le Y$ with $1\le\dim W\le3$ carries an order of the form $\le_{X,w}$. Since $\le$ is compatible, every subspace $W'\le V$ of the same dimension is the image of such a $W$ under a linear order-preserving map $\phi$, and by~\eqref{eq:equivariant} $\le|_{W'}=\ \le_{X,\phi w}$. Theorem~\ref{thm:local} now gives $\le\ =\ \le_{X,b}$ for some basis $b$ of $V$. Conversely, rule orders are compatible (Corollary~\ref{cor:compatible}), and their number is $c(q)\,|\GL(n,q)|$ by Corollary~\ref{cor:count}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Part (1) is Corollary~\ref{cor:compatible}. Part (2) is Corollary~\ref{cor:count} with Proposition~\ref{prop:formula}. Part (3) is Theorem~\ref{thm:reduction}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $q\in\{2,3\}$ the enumeration of Section~\ref{sec:computation} shows that the canonical representatives of compatible orderings of $\FF_q^4$ are exactly the canonical forms of rule orders. Hence every compatible ordering of $\FF_q^4$ is a rule order, and Theorem~\ref{thm:reduction} applies with $c(2)=8$ and $c(3)=600$.
+\end{proof}
+
+\section{Small dimensions and larger fields}\label{sec:open}
+
+\begin{remark}[Dimensions $1$ and $2$]\label{rem:n2}
+For $n=1$ there is no proper nonzero subspace, so all $q!$ orders are compatible. For $n=2$ the condition says only that all $q+1$ lines have the same $1$-type. There are $(q-1)!/(q-1)=(q-2)!$ possible $1$-types in which $0$ is the $z$-th element. A line can carry a given $1$-type in exactly $q-1$ ways (Lemma~\ref{lem:free}), and the $q+1$ resulting chains, which share only the element $0$, can be interleaved arbitrarily below and above $0$. Hence the number of compatible orderings of $\FF_q^2$ is
+\[
+(q-2)!\,(q-1)^{q+1}\sum_{z=1}^{q}\frac{\bigl((q+1)(z-1)\bigr)!}{\bigl((z-1)!\bigr)^{q+1}}\cdot\frac{\bigl((q+1)(q-z)\bigr)!}{\bigl((q-z)!\bigr)^{q+1}},
+\]
+which gives $12$ and $89\,856$ for $q=2,3$, in agreement with Table~\ref{tab:data}. Cameron's problem pages state that formulae for $n\le2$ are known; we did not find them in print and include this one for completeness.
+\end{remark}
+
+\begin{remark}[Dimension $3$]
+For $n=3$ the compatible orderings are not all rule orders (Table~\ref{tab:data}). The proof of Theorem~\ref{thm:reduction} explains why dimension $4$ suffices: it uses only the $1$-, $2$- and $3$-types, and these are rule types as soon as some $4$-dimensional subspace carries a rule order. For $q\le3$, all compatible orderings of $\FF_q^3$ that are not rule orders fail to extend to $\FF_q^4$.
+\end{remark}
+
+\subsection*{What is missing for \texorpdfstring{$q\ge4$}{q>=4}} By Theorem~\ref{thm:general}, for every $q$:
+\begin{itemize}
+\item the rule orders are compatible and number exactly $c(q)\,|\GL(n,q)|$ for $n\ge3$;
+\item for $n\ge4$ the classification is equivalent to the single finite statement
+\begin{center}
+$(\mathrm{R}_q)$: every compatible ordering of $\FF_q^4$ is a rule order.
+\end{center}
+\end{itemize}
+Equivalently, by Theorem~\ref{thm:local}, $(\mathrm{R}_q)$ says that the $3$-type of every compatible ordering of $\FF_q^4$ is the $3$-type of a rule order. We verified $(\mathrm{R}_2)$ and $(\mathrm{R}_3)$. For $q=4$, the $3$-dimensional enumeration finishes and gives $27\,149\,760$ orbits, of which $1\,695\,936$ are rule orbits. What remains open is which of these $3$-types extend to $\FF_4^4$. Since every rule order on $\FF_4^4$ is compatible and there are exactly $c(4)$ rule orbits, $(\mathrm{R}_4)$ is equivalent to the statement that $\FF_4^4$ has exactly $c(4)=1\,695\,936$ orbits of compatible orderings. This is a finite computation, which we have not completed: a run of \texttt{compat.c} on $\FF_4^4$ produced about $6\times10^4$ canonical compatible orderings in its first $9$ minutes, and at least $c(4)\approx1.7\times10^6$ must be produced, so the direct enumeration would need at least several CPU-hours and probably much more. A more economical route would be to test, for each of the $27\,149\,760-1\,695\,936$ non-rule $3$-types, whether some ordering of $\FF_4^4$ has all its hyperplanes of that type. We conjecture that $(\mathrm{R}_q)$ holds for every $q$.
+
+\begin{conjecture}
+For every prime power $q$ and every $n\ge4$, the number of compatible orderings of $\FF_q^n$ is $c(q)\,|\GL(n,q)|$.
+\end{conjecture}
+
+The non-rule compatible orderings of $\FF_q^3$ might be the source of a counterexample for larger fields. For $q\le3$ none of them extends, but we have no conceptual proof of this, so the conjecture for $q\ge4$ rests only on the analogy.
+
+\section{Use of AI tools}\label{sec:ai}
+The rule-order family, the proofs, the programs and the first draft of this paper were produced by an AI system (Anthropic Claude) under the author's direction. The proofs were re-checked line by line, and the computations were re-run and cross-checked with independent implementations, in separate AI-assisted sessions. The author takes responsibility for the content. The computational part of Theorem~\ref{thm:main}, the statement that every compatible ordering of $\FF_2^4$ and $\FF_3^4$ is a rule order, rests on the correctness of the enumeration programs. That correctness is supported by the agreement of two independent implementations.
+
+\section*{Data availability}
+The programs (\texttt{compat.c}, \texttt{check\_direct.py}, \texttt{families.py}, \texttt{formula.py}, \texttt{restr.py}, \texttt{lexcheck.py}, \texttt{injcheck.py}) and the lists of canonical representatives are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{cameron-orderings}. The orbit counts are reproduced by \texttt{compat q n} and \texttt{check\_direct.py q n}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

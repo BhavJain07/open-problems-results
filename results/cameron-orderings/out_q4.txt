@@ -1,0 +1,1 @@
+q=4 n=1: orbits=8  orders=24  (types of V_0 that extend: 1/1; multiplicities [8])

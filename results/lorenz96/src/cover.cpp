@@ -15,10 +15,14 @@
 //
 // Input (stdin):
 //   n  formula(one token, CAPD syntax, no spaces)  k  c  dir(+1|-1)  order  step(0=adaptive)
+//   [only if the formula starts with "par:"]  npar ; for each parameter: name lo hi
+//        (the parameter is the closed interval [lo,hi]; lo,hi are read as decimal strings and enclosed
+//         outward, so e.g. "7.9" means an interval containing the real number 7.9)
 //   m
 //   nsets ; for each set: center (n numbers), E (n rows of n-1 numbers), radii (n-1 numbers)
 //   nrel  ; for each relation: i j K Ke    (K = pieces in q0 for (A), Ke = pieces per stable dir on edges)
 #include <cstdio>
+#include <cmath>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -26,17 +30,26 @@
 using namespace capd;
 using namespace std;
 
-struct HSet { DVector c; DMatrix E; DVector r; IMatrix B; };
+// With an interval parameter F the h-set moves with F:  N(F) = { c + (F - Fc) dc + E q : q in R }  (dc in the section).
+struct HSet { DVector c; DMatrix E; DVector r; IMatrix B; DVector dc; };
 
 int n, K_IDX, dirn, m;
 bool MEANVALUE = getenv("COV_MV") != nullptr;
 bool PROJFLOW = getenv("COV_NOFLOW") == nullptr;
 double cval;
+struct Par { string name; interval val; double mid; };
+vector<Par> PARS;
+bool EXT = false;
+// outward enclosure of a decimal string (rigorous: the real number denoted by the string lies in the result)
+interval decEnclose(const string& t) { double d = atof(t.c_str()); return interval(nextafter(d, -INFINITY), nextafter(d, INFINITY)); }
 
 IVector imageCoords(IPoincareMap& pm, const HSet& S, const IVector& qbox, const HSet& T, interval& rt) {
   // initial set: c + E*qmid + E*(q - qmid); represent as C0HOTripletonSet(x, C, r0)
   int d = n - 1;
-  IVector x(n); IMatrix C(n, n); IVector r0(n);
+  // with an interval parameter (EXT), the ODE is extended by the variable F with F' = 0 (last coordinate), so the
+  // parameter enters the Lohner-type set as one more (linear) direction instead of as a wrapped interval constant.
+  int ne = EXT ? n + 1 : n;
+  IVector x(ne); IMatrix C(ne, ne); IVector r0(ne);
   DVector qm(d);
   for (int a = 0; a < d; a++) qm[a] = qbox[a].mid().leftBound();
   for (int i = 0; i < n; i++) {
@@ -53,7 +66,37 @@ IVector imageCoords(IPoincareMap& pm, const HSet& S, const IVector& qbox, const 
   IVector cj(n);
   for (int i = 0; i < n; i++) cj[i] = T.c[i];
   IVector q;
-  if (!MEANVALUE) {
+  if (EXT) {
+    // F = Fc + phi, phi in [F] - Fc; the source set is c + phi dc + E q, so phi enters through the column (dc, 1)
+    interval Fm(PARS[0].mid);
+    x[n] = Fm; C[n][n] = 1.; r0[n] = PARS[0].val - Fm;
+    for (int i = 0; i < n; i++) C[i][n] = S.dc[i];
+    IVector cje(ne); IMatrix Be(ne, ne);
+    for (int i = 0; i < n; i++) { cje[i] = cj[i]; for (int l = 0; l < n; l++) Be[i][l] = T.B[i][l]; }
+    cje[n] = Fm; Be[n][n] = 1.;
+    // target coordinates B (y - c - phi dc) = B (y - c) - (B dc) phi
+    IVector Bdc = T.B * IVector(T.dc);
+    for (int i = 0; i < n; i++) Be[i][n] = -Bdc[i];
+    IVector qe;
+    if (!MEANVALUE) {
+      C0HOTripletonSet set(x, C, r0);
+      qe = pm(set, cje, Be, rt, m);
+    } else {
+      // mean value form in the extended space (x, F): P(X) in P(xbar) + [DP(X)] (X - xbar), X = xbar + C r0 convex.
+      C0HOTripletonSet cs(x);
+      interval rt0;
+      IVector yc = pm(cs, rt0, m);
+      C1Rect2Set c1(x, C, r0);
+      IMatrix DF(ne, ne);
+      IVector yX = pm(c1, DF, rt, m);
+      IMatrix DP = pm.computeDP(yX, DF);
+      IMatrix M = Be * DP * C;
+      qe = Be * (yc - cje) + M * r0;
+      IVector q2 = Be * (yX - cje);
+      for (int i = 0; i < ne; i++) { interval z; if (intersection(qe[i], q2[i], z)) qe[i] = z; }
+    }
+    q = IVector(n); for (int i = 0; i < n; i++) q[i] = qe[i];
+  } else if (!MEANVALUE) {
     C0HOTripletonSet set(x, C, r0);
     q = pm(set, cj, T.B, rt, m);
   } else {
@@ -83,6 +126,15 @@ int main() {
   string formula; double step;
   int order;
   cin >> n >> formula >> K_IDX >> cval >> dirn >> order >> step;
+  if (formula.rfind("par:", 0) == 0) {
+    int np; cin >> np;
+    for (int p = 0; p < np; p++) { Par P; string lo, hi; string fc; cin >> P.name >> lo >> hi >> fc;
+      interval a = decEnclose(lo), b = decEnclose(hi);
+      if (lo == hi) P.val = a; else P.val = interval(a.leftBound(), b.rightBound());
+      P.mid = atof(fc.c_str());   // expansion point Fc (a double)
+      PARS.push_back(P);
+      printf("parameter %s in [%.17g, %.17g]\n", P.name.c_str(), P.val.leftBound(), P.val.rightBound()); }
+  }
   cin >> m;
   int ns; cin >> ns;
   vector<HSet> H(ns);
@@ -91,6 +143,9 @@ int main() {
     for (int i = 0; i < n; i++) cin >> S.c[i];
     for (int i = 0; i < n; i++) for (int a = 0; a < n - 1; a++) cin >> S.E[i][a];
     for (int a = 0; a < n - 1; a++) cin >> S.r[a];
+    S.dc = DVector(n);
+    if (!PARS.empty()) { for (int i = 0; i < n; i++) cin >> S.dc[i];
+      if (S.dc[K_IDX] != 0.) { printf("dc not in section\n"); return 1; } }
     if (S.c[K_IDX] != cval) { printf("center not on section\n"); return 1; }
     for (int a = 0; a < n - 1; a++) if (S.E[K_IDX][a] != 0.) { printf("frame not in section\n"); return 1; }
     IMatrix M(n, n);
@@ -98,16 +153,31 @@ int main() {
     // this gives tau = 0 and q = the domain parametrisation, so the chart is consistent with N = {c + E q}.
     // Projecting along v (instead of e_k) makes the crossing-time smear of the Poincare map enclosure (which lies
     // along the flow direction) fall mostly into the discarded tau coordinate. Any v transverse to the section is valid.
-    DMap fd(formula); DVector v = fd(S.c);
+    DMap fd(formula); for (auto& P : PARS) fd.setParameter(P.name, P.mid); DVector v = fd(S.c);
     if (!PROJFLOW) { for (int i = 0; i < n; i++) v[i] = (i == K_IDX) ? 1. : 0.; }
     if (v[K_IDX] == 0.) { printf("v not transverse\n"); return 1; }
     for (int i = 0; i < n; i++) { M[i][0] = v[i]; for (int a = 0; a < n - 1; a++) M[i][a + 1] = S.E[i][a]; }
     S.B = capd::matrixAlgorithms::gaussInverseMatrix(M);
   }
-  IMap f(formula);
+  // Extended system for an interval parameter: "par:F;var:x..;fun:f..;" -> "var:x..,F;fun:f..,0;"
+  string fext = formula;
+  if (!PARS.empty()) {
+    if (PARS.size() != 1) { printf("only one parameter supported\n"); return 1; }
+    EXT = true;
+    string pre = "par:" + PARS[0].name + ";";
+    if (fext.rfind(pre, 0) != 0) { printf("formula must start with %s\n", pre.c_str()); return 1; }
+    fext = fext.substr(pre.size());
+    size_t pf = fext.find(";fun:");
+    fext.insert(pf, "," + PARS[0].name);
+    size_t pe = fext.rfind(';');
+    fext.insert(pe, ",0");
+    printf("extended vector field: %s\n", fext.c_str());
+  }
+  int ne = EXT ? n + 1 : n;
+  IMap f(fext);
   IOdeSolver solver(f, order);
   if (step > 0) { solver.setStep(interval(step)); solver.turnOffStepControl(); }
-  ICoordinateSection section(n, K_IDX, interval(cval));
+  ICoordinateSection section(ne, K_IDX, interval(cval));
   IPoincareMap pm(solver, section, dirn > 0 ? poincare::MinusPlus : poincare::PlusMinus);
   int d = n - 1;
 
@@ -128,7 +198,10 @@ int main() {
         IVector y(n);
         for (int l = 0; l < n; l++) { interval s = H[j].c[l]; for (int a = 0; a < d; a++) s += interval(H[j].E[l][a]) * qq[a]; y[l] = s; }
         IVector ci(n); for (int l = 0; l < n; l++) ci[l] = H[i].c[l];
-        IVector q = H[i].B * (y - ci);
+        IVector dy = y - ci;
+        if (EXT) { interval phi = PARS[0].val - interval(PARS[0].mid);   // the sets move with F: add phi (dc_j - dc_i)
+          for (int l = 0; l < n; l++) dy[l] += phi * (interval(H[j].dc[l]) - interval(H[i].dc[l])); }
+        IVector q = H[i].B * dy;
         bool ok1 = false;
         for (int a = 0; a < d; a++) { interval u = q[a + 1] / interval(H[i].r[a]); if (u.leftBound() > 1 || u.rightBound() < -1) { which = a; ok1 = true; break; } }
         if (!ok1) all = false;

@@ -1,0 +1,2 @@
+q=3 n=1: orbits=3  orders=6  (types of V_0 that extend: 1/1; multiplicities [3])
+q=3 n=2: orbits=1872  orders=89856  (types of V_1 that extend: 3/3; multiplicities [192, 840])
