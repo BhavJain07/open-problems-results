@@ -1,0 +1,236 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Kf}{\log K_f}
+\newcommand{\dfH}{\Delta_f H}
+\newcommand{\dfG}{\Delta_f G}
+\newcommand{\tn}[1]{\texttt{#1}}
+
+\title{An exact, machine-checked consistency audit of the NIST-JANAF thermochemical tables}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 80A10; Secondary 68V15, 90C05}
+\keywords{NIST-JANAF, thermochemical tables, data auditing, Farkas lemma, interval arithmetic, Lean 4}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+We audit all 1795 NIST-JANAF thermochemical text tables for internal consistency at face value. Every printed decimal is read as the exact rational interval given by its last printed digit, and we ask whether any assignment of true values inside these intervals can satisfy the identities that define the columns. We test six families of identities: the row identity for $-[G-H(T_r)]/T$, $\log K_f$ against $\Delta_fG$, the second law between consecutive rows (assuming $C_p\ge 0$), formation enthalpy and Gibbs energy against the reference-element tables, and composite $(\mathrm{cr,l})$ tables against the single-phase tables. Of $401{,}259$ checks, $3{,}971$ are impossible, in $526$ of the $1795$ tables. Each is certified by an exact rational Farkas vector, and a corresponding statement of impossibility is proved in Lean~4 ($1552$ theorems). The findings fall into four groups. (a) In $457$ tables the website has dropped the minus signs of $\Delta_fH$, $\Delta_fG$ and $\log K_f$ in the first data row after a phase-transition or fugacity line, while the printed book is correct. (b) Three web tables differ from the printed book. (c) Nine printed-book defects, confirmed on page images, include sign and digit errors and physically impossible entries. (d) Cr, W and S reference-element tables appear to be stale relative to the compound tables; this is an interpretation and not proved. We found no published errata list for the fourth edition.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The NIST-JANAF Thermochemical Tables~\cite{Chase98} are the standard compilation of heat capacity, entropy, enthalpy increment, Gibbs energy function, enthalpy and Gibbs energy of formation, and equilibrium constant for more than a thousand substances. The site janaf.nist.gov serves the 1795 tables of the fourth edition as text and HTML files, and many programs read them directly. The site describes itself as an archive of the printed fourth edition and points to Active Thermochemical Tables (ATcT) for current values.
+
+Each table is redundant. The columns are tied together by exact definitions, so a table of $C_p$, $S$, $-[G-H(T_r)]/T$, $H-H(T_r)$, $\dfH$, $\dfG$ and $\log K_f$ over a grid of temperatures satisfies many identities that can be tested without any outside data. The values are, however, printed to a fixed number of decimals, so every identity holds only up to rounding, and a naive test with a tolerance either misses real errors or raises false alarms. We therefore do the test exactly. A check is reported only when \emph{no} assignment of true values inside all printed rounding intervals satisfies the identity. The witness is a Farkas certificate over the rationals, and the same statement is proved in Lean~4.
+
+\subsection*{Summary of results}
+Across $401{,}259$ checks, $3{,}971$ are impossible, in $526$ of the $1795$ tables; $1269$ tables pass every check. The dominant cause is not in the book at all: it is a transcription defect in the online renditions that drops minus signs (Section~\ref{sec:web}). We also certify a small number of defects in the printed book itself (Section~\ref{sec:book}). Every claim is a statement about the published numbers; none says which number is wrong, and the attribution to web, book or stale reference data comes from inspection of the page images and from residual patterns (Section~\ref{sec:claims}).
+
+\section{Method}\label{sec:method}
+
+\subsection{Rounding intervals}
+A printed token with $k$ decimals and value $d$ is read as the interval $[d-\tfrac12 10^{-k},\,d+\tfrac12 10^{-k}]$. Tabulated temperatures are exact grid values or $298.15$; transition temperatures with printed decimals also receive intervals. All arithmetic uses Python \texttt{fractions}; no floating point enters any check.
+
+\subsection{Identities}
+Let $T_r=298.15$ K. The checks are the following.
+\begin{itemize}
+\item[A] \emph{Row identity.} $-[G-H(T_r)]/T = S - 1000\,(H-H(T_r))/T$, with $H$ in kJ mol$^{-1}$ and the other quantities in J K$^{-1}$ mol$^{-1}$.
+\item[B] \emph{Equilibrium constant.} $\log K_f = -1000\,\dfG/(R\,T\ln 10)$ for \emph{any} $R\in[8.3142,\,8.3146]$. Back-solving from every row with $|\log K_f|>200$ gives an effective $R$ of $8.31430$ for JANAF, and the range covers all CODATA values, so the result does not depend on the choice of constant.
+\item[C] \emph{Second law between consecutive rows.} For rows at $T_1<T_2$, $T_1(S_2-S_1)\le 1000(H_2-H_1)\le T_2(S_2-S_1)$. This assumes $C_p\ge 0$ between the rows and that latent heats are non-negative.
+\item[D1] \emph{Formation enthalpy.} $\dfH(T)-\dfH(T_r) = [H-H(T_r)]_{\mathrm{species}} - \sum\nu\,[H-H(T_r)]_{\mathrm{ref}}$, using the reference-element tables (and the electron-gas table for ions).
+\item[D2] \emph{Formation Gibbs energy.} $\dfG = \dfH - T\,(S_{\mathrm{species}}-\sum\nu S_{\mathrm{ref}})/1000$.
+\item[E] \emph{Composite tables.} $C_p$ and $S$ of each $(\mathrm{cr,l})$ composite table equal the same-temperature value in the single-phase $(\mathrm{cr})$ or $(\mathrm{l})$ table.
+\end{itemize}
+Eleven formulas could not be parsed for the D checks. The second-law check uses consecutive rows only; a chained check over a whole table could find more.
+
+\subsection{Farkas certificates}
+Each of A--D is a linear (or, for B, bilinear after fixing the product $R\ln 10$ in its enclosure) relation among printed quantities. Infeasibility of the printed intervals together with the relation is witnessed by a multiplier $\lambda=\pm1$ on the identity and bound multipliers $|\lambda a_j|$ on the interval endpoints, which sum to an exact positive slack; this slack is the ``gap'' reported below. Our independent program \texttt{certs.py} re-derives and verifies all $3925$ linear and $\log K_f$ certificates from the printed tokens ($3925$ of $3925$ verified). The $46$ composite findings are pairwise disjointness of two intervals and are checked only in Lean.
+
+\subsection{Lean theorems and trust base}
+For every table-and-family finding we state in Lean~4 with Mathlib a theorem of the form: there are no true values that each round to the printed string and satisfy the identity. For D1 and D2 the theorem is given for the one row per table with the largest gap, whereas \texttt{certificates.json} has a certificate for every row. The files (generated by \texttt{gen\_lean.py}, except \texttt{Log10.lean} and \texttt{Basic.lean}) contain $18+472+28+494+494+46=1552$ theorems: row identity ($18$), $\log K_f$ ($472$), second law ($28$), formation enthalpy ($494$), formation Gibbs ($494$) and composite ($46$). The bilinear relation in B uses the real $\log 10$, proved to lie in $(2.302585092,\,2.302585094)$ from the Mercator series and Mathlib's remainder bound. The proofs are \texttt{nlinarith} with McCormick products and \texttt{linarith}. All files were checked with \texttt{lake env lean} with $0$ errors (composite file: linter warnings only); \texttt{Log10} and \texttt{Basic} were built as modules, and there was no full project build.
+
+The trust base is: the Lean kernel and Mathlib (the \texttt{linarith} and \texttt{nlinarith} certificates are re-checked by the kernel; no \texttt{native\_decide} is used); the transcription of printed tokens into Lean literals, which is done by the generator and in which each docstring quotes the raw line of the table; and the modelling statements, namely the column definitions, $C_p\ge0$ and nonnegative latent heats for C, and JANAF's reference-state and electron conventions for D. As a negative control, the same statement for a \emph{consistent} row (H$_2$O(g), 1000 K) fails to prove, as it must.
+
+
+\subsection{A worked certificate}
+Take K$_2$B$_4$O$_7$(l) at $1900$ K (table B-116, family A). The row identity at $T=1900$ reads $-S+\bigl(-[G-H(T_r)]/T\bigr)+\tfrac{10}{19}\,(H-H(T_r))=0$, because $1000/1900=10/19$. The printed values are $S=888.108$, $-[G-H(T_r)]/T=541.207$ and $H-H(T_r)=661.013$, each with half-unit $1/2000$. The multiplier on the identity is $\lambda=1$; the bound multipliers are $1$ (upper bound of $S$), $1$ (lower bound of the second term) and $10/19$ (lower bound of the third). Evaluated at the printed midpoints the left side is $1.00058\ldots$, and the three half-units remove at most $\tfrac1{2000}(2+\tfrac{10}{19})$, leaving the exact positive slack $18987/19000=0.999316\ldots$ that no choice of true values can close. The same certificate, as the Lean statement for Al-010, has the following shape.
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\begin{verbatim}
+theorem janaf_Al_010_B_400 :
+    not (exists G K R : Real,
+      Rnd G 471.592 (1/2000) and Rnd K 61.584 (1/2000)
+      and RRange R and K * (R * 400 * Real.log 10) = -1000 * G)
+\end{verbatim}
+\end{minipage}
+\end{center}
+(the verbatim text is a transliteration into ASCII of the Lean statement, which uses $\neg\exists$, $\wedge$ and $\mathbb R$)
+Its proof generalises $R\log 10$ to a single variable $P$ with the proved bounds, and closes the bilinear term by \texttt{nlinarith} with the four McCormick products of $K$ and $P$ against their bounds. The docstring of each theorem quotes the printed row from the source file, so a reader can compare the literals with the raw table.
+
+\subsection{Why the tolerance matters}
+A tolerance test would not do this job. The column values are printed to $10^{-3}$, but the gaps in the checks range from $10^{-4}$ (the Fe(cr) $\log K_f$ rounding case, $9\times10^{-4}$) through $0.0355$ log units for the sign drop of Al(cr,l) to $1699.54$ kJ mol$^{-1}$ for web HBO$_2$(cr). Reading the printed rounding exactly lets us set the threshold to zero: a finding is a strict impossibility, whatever its size, and the magnitude of the gap is reported afterwards as information and not used as a threshold.
+
+\section{Results}\label{sec:results}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Family & Identity & Checks & Impossible & Tables\\
+\midrule
+A & row identity & 82,651 & 18 & 12\\
+B & $\log K_f$ against $\dfG$ & 80,310 & 472 & 457\\
+C & second law, consecutive rows & 82,198 & 28 & 22\\
+D1 & formation enthalpy & 70,841 & 1,775 & 494\\
+D2 & formation Gibbs energy & 72,577 & 1,632 & 494\\
+E & composite against single phase & 12,682 & 46 & 7\\
+\midrule
+ & Total & 401,259 & 3,971 & 526\\
+\bottomrule
+\end{tabular}
+\caption{Checks by family. The table counts per family overlap, and the total is the number of distinct tables with at least one impossible check, out of $1795$.}
+\end{table}
+
+The $3971$ impossible checks split as $3925$ linear and $\log K_f$ checks with certificates plus $46$ composite checks. By cause they are: web sign drops $1466$; stale-reference patterns for W $1011$ and for Cr $570$; other formation-column inconsistencies $786$; web tables that differ from the book $49$; and row or sequence defects (typos and numerical defects) $43$. The first and last of these groups are the subject of the next three subsections; the interpretation of the middle groups is more tentative.
+
+\section{Dropped minus signs on the website}\label{sec:web}
+
+In the online text and HTML renditions, the first data row after every phase-transition line or \texttt{FUGACITY = 1 bar} line has its $\dfH$, $\dfG$ and $\log K_f$ columns separated by spaces rather than tabs, and the minus signs are missing. This affects $472$ rows in $457$ tables, $25\%$ of the database.
+
+\begin{remark}[Example: AlBr$_3$(cr), table Al-010]
+The web file reads, at $400$ K after the line \tn{CRYSTAL <--> LIQUID} at $370.600$ K,
+\begin{center}
+\tn{400  117.780  211.773  184.330  10.977  554.791  471.592 61.584}
+\end{center}
+that is $\dfH=554.791$ and $\dfG=471.592$ kJ mol$^{-1}$ with $\log K_f=61.584$. The next row, at $500$ K, reads $\dfH=-550.784$, $\dfG=-451.247$ and $\log K_f=47.141$ with the sign intact. The printed book has $-554.791$ and $-471.592$ at $400$ K. The two quantities $\dfG=471.592$ and $\log K_f=61.584$ cannot be related by the defining equation for any admissible $R$; the exact gap is $123.165$ log units (theorem \tn{janaf\_Al\_010\_B\_400}). A second example, checked against the book, is Al(cr,l) at $2800$ K, where the book has $-293.901$ and $-0.018$ and the web has $293.901$ and $0.018$ (gap $0.0355$ log units, \tn{janaf\_Al\_004\_B\_2800}).
+\end{remark}
+
+The Al-010 file was fetched again from janaf.nist.gov on 2026-12-08 and still has the unsigned values. Re-signing these rows mechanically (\texttt{repair\_check.py}) removes $469$ of the $472$ $\log K_f$ violations and $1458$ of the $1466$ sign-row violations.
+
+\emph{Consequence for scrapers.} Software that reads janaf.nist.gov silently obtains wrong-sign formation data at these rows, with no parse error to flag them, and a plausible-looking positive $\dfG$ in the middle of a negative column. A user of the site should either use the printed book or run a sign check like ours (identity B detects each of them) before use.
+
+\section{Three web tables that differ from the book, and defects in the printed book}\label{sec:book}
+
+\subsection{(b) Web tables that are not the printed table}
+For HBO$_2$(cr) (B-049), NaAlCl$_4$(cr) (Al-030) and K$_2$B$_8$O$_{13}$(l) (B-133), the web file has $\dfG$ and $\log K_f$ columns, and for B-133 also $S$ and $\dfH$, that differ from the book page. The web versions are inconsistent; the book pages are not. For example, web HBO$_2$(cr) has $\dfG(298.15)=-486.201$ whereas the book has $-734.994$, which is exactly what $\dfH-T\Delta_fS$ gives; the gap in D2 reaches $1699.54$ kJ mol$^{-1}$ at $1500$ K. Web NaAlCl$_4$(cr) has $-996.454$ where the book has $-1041.574$ (gap up to $149.942$ kJ mol$^{-1}$). For B-133 the row identity at $600$ K has gap $4.9975$ and $\log K_f$ at $300$ K has gap $6.33$.
+
+\subsection{(c) Printed-book errors confirmed on page images}
+We compared $13$ findings with the scanned pages of the fourth edition and kept the crops (\texttt{data/pdf/}). Those that are defects of the printed book itself are:
+\begin{itemize}
+\item \textbf{Hf(ref, cr, cr,l):} $-[G-H(T_r)]/T$ is printed as $-65.394$ at $100$ K (and $-45.871$ at $200$ K). The identity requires $+65.393$; gap $130.781$ J K$^{-1}$ mol$^{-1}$.
+\item \textbf{S$_3$--S$_7$(g):} $-[G-H(T_r)]/T$ should equal $S$ at $T=T_r$ by definition, but S$_3$ prints $304.899$ against $S=269.517$. The gaps are $35.381$, $77.694$, $168.774$, $168.802$ and $209.491$ for S$_3$ to S$_7$.
+\item \textbf{K$_2$B$_4$O$_7$(l):} $S(1900)$ is printed as $888.108$; the row identity, both neighbouring rows and the $(\mathrm{cr,l})$ composite table all require $889.108$ (gap $18987/19000$).
+\item \textbf{N$_2^+$(g):} the $200$ K row repeats the $298.15$ K values of $C_p$ and $S$ (gap $2857.2$ J mol$^{-1}$).
+\item \textbf{NaAlO$_2$(cr):} $H(298)-H(0)=23.794$ kJ mol$^{-1}$ but $S(298)=70.400$ J K$^{-1}$ mol$^{-1}$. Since $H(298)-H(0)=\int T\,dS\le 298.15\,S(298)=20.99$ kJ mol$^{-1}$, this is impossible for any $C_p\ge0$ (gap $11376.5$ J mol$^{-1}$ at $0\to100$ K).
+\item \textbf{H$_2$O$_2$(g):} $S(200)=210.632$ is inconsistent with $S(298.15)$ and $H(298.15)-H(200)$ under $C_p\ge 0$ (gap $802.1$ J mol$^{-1}$); the low-temperature block is off by several J K$^{-1}$ mol$^{-1}$.
+\item \textbf{Cs(g), Cs(ref):} second-law violations of $17$ to $27$ J mol$^{-1}$ at $4400$--$4500$ K and $5100$--$5200$ K.
+\end{itemize}
+For K$_2$B$_4$O$_7$, Hf, N$_2^+$, NaAlO$_2$, H$_2$O$_2$ and Cs the printed page agrees with the web file, so the defect is in the book.
+
+Other defects of the same kind were certified but their pages were \emph{not} inspected, and we do not classify them: high-temperature second-law violations of $4$ to $11$ J mol$^{-1}$ for K, Rb and Mn; the $0\to100$ K offset of $H(0)$ against $S(100)$ in NH$_4$Cl(cr), Mg(OH)$_2$(cr), SrCl$_2$(cr,l) and CH$_3$SiF$_3$(g); transition-row typos in Hf(l) at $2500$ K (printed $\Delta H=66.307$, where the row identity needs $63.307$), KBO$_2$(l) at $1220$ K, and a few others; and one $\log K_f$ rounding inconsistency of $9\times10^{-4}$ in Fe(cr) at $1200$ K.
+
+\section{(d) Probable stale reference-element data}\label{sec:stale}
+
+\emph{This section is an interpretation, not a proof.} The certificates show only that the formation columns of a compound cannot be reproduced from the compound table and its reference-element tables. The explanation below is the most plausible one we found from the residual pattern.
+\begin{itemize}
+\item \textbf{Cr (12 compound tables).} For $T\ge400$ K, $\dfH(T)$ is off by a \emph{constant} $0.1025$ kJ per Cr atom: $0.103$ kJ for CrN and the CrO$_x$ tables, $0.206$ for Cr$_2$O$_3$ and Cr$_2$N, $0.31$ for Cr$_3$C$_2$, $0.72$ for Cr$_7$C$_3$ and $2.38$ for Cr$_{23}$C$_6$ (the last is the gap $2379/1000$ at $1700$ K). Such a constant offset is what one expects if the compounds were computed against a different Cr(ref) between $298$ and $400$ K. The current Cr(ref) contains the $311.5$ K N\'eel $\lambda$-anomaly.
+\item \textbf{W (22 gaseous tungsten-compound tables).} Small systematic violations ($0.002$--$0.05$ kJ mol$^{-1}$) above $3600$ K, near the melting point of W ($3680$ K), where the W(ref) table changed. A representative case is O$_{12}$W$_4$(g) at $5200$ K (gap $0.0435$).
+\item \textbf{S.} For HS(g) and S$_2$O(g) the residual is exactly proportional to the number of S atoms, which suggests that the S(ref) table is stale. For HS(g) the printed book was checked and agrees with the web, so the inconsistency is in the published book. The gaps at $6000$ K are $90.70$ kJ mol$^{-1}$ (D1) and $515.9$ (D2) for HS(g), and $1031.8$ (D2) for S$_2$O(g).
+\end{itemize}
+A further $13$ tables show large mismatches in $\dfH$ and $\dfG$ that grow with $T$ (up to hundreds of kJ mol$^{-1}$): H$_2$P(g), Be$_4$O$_4$(g), PbCl$_4$(g), KH(cr), CH$^+$(g), CH$_3$SiCl$_3$(g), CH$_3$SiF$_3$(g), Hg$_2$F$_2$(cr), CsOH(l), Na$_3$AlF$_6$(l), HS(g), S$_2$O(g) and one ICl/B$_4$C row. We have no explanation for those beyond the S cases above.
+
+\section{Prior work}\label{sec:prior}
+
+\emph{Active Thermochemical Tables.} ATcT, developed by Ruscic and coworkers~\cite{Ruscic04,Ruscic05}, builds a network of thermochemical determinations (reported as $3350+$ species and about $35{,}000$ determinations~\cite{RuscicBross25}) and finds its consistent solution by iterative statistical analysis, identifying ``offenders'' whose uncertainties are too optimistic and widening or removing them. It is the closest work to ours in aim, but it differs in kind. ATcT is statistical and works on the \emph{raw determinations}; we are exact and work on the \emph{published compiled table}. The two ask different questions, and our findings, namely transcription errors, lost signs and stale reference data inside a compiled table, are of a kind that a network analysis of the underlying determinations would not see.
+
+\emph{Single-row and raw-data tools.} The CHNOSZ package~\cite{Dick19} has checks (\texttt{check.GHS}, \texttt{check.EOS}) that compare $G$ with $H-TS$ at $25^\circ$C for its aqueous database, with a floating-point tolerance. NIST's ThermoData Engine applies consistency tests to raw experimental data, and CHEMThermo compares two CHEMKIN/NASA-polynomial databases. We know of no tool that tests a published table against its defining identities in every column and at every temperature, that includes the cross-table formation identities, or that reasons about printed rounding exactly. These characterisations of other tools come from our literature search, which was not exhaustive; we have not tested the tools.
+
+\emph{Errata.} The fourth edition states that it contains numerous corrections to typographical and numerical errors of the third edition, and the site describes itself as a historic archive. We found no public errata list for the fourth edition or for the online text and HTML renditions. The online files are known to be transcriptions of a scanned book; the defect in Section~\ref{sec:web} may be known informally to heavy users of the data, but we found no list of them. We found nothing that applies Lean, Coq or Isabelle, or Farkas certificates, to thermochemical tables.
+
+\section{What is and is not claimed}\label{sec:claims}
+
+The theorems are certified contradictions \emph{among the published numbers}. They do not say which number is wrong. The labels web, book, typo and stale reference come from a human comparison of $13$ printed pages and from residual patterns, and are not formal. The checks C and D rely on the tables' own conventions: C assumes $C_p\ge0$ and nonnegative latent heats, and D assumes JANAF's reference-state and electron conventions. In particular the stale-reference explanation is a hypothesis about how the tables were produced and not a statement about their history. Only $13$ findings were checked against the book; the web-sign classification of the remaining sign rows rests on the pattern (position after a transition line, missing sign, space separation) and on the checks against the book at Al-010 and Al-004.
+
+\section{Limitations and future work}\label{sec:limits}
+
+\begin{itemize}
+\item \emph{No cross-database Hess-law checks.} We did not compare JANAF with ATcT, Burcat or WebBook through interval Hess-law networks. JANAF's stated uncertainties of $\dfH$ appear only in the scanned page images, not in the machine-readable files, so a meaningful network needs OCR of about $1800$ headers or scraping beyond the small number of requests we allowed ourselves. The interval semantics, certificate emitter and Lean generator would carry over.
+\item \emph{Whole-table second law.} The second-law check uses consecutive rows only. A linear program over a whole table, with $C_p\ge0$ as a single global constraint, can find more violations.
+\item \emph{Eleven unparsed formulas} were skipped in D, and D1/D2 give a Lean theorem for the worst row per table only.
+\item \emph{No full Lean build} was run; each file was checked separately.
+\item The classification of the findings into web, book and stale-reference categories is only partly verified (Section~\ref{sec:claims}).
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The programs, the Lean generator, the certificates and the first drafts of the text were produced by an AI system (Anthropic Claude) under the author's direction. The claims and references were re-checked in separate AI-assisted sessions. The Lean proofs are checked by the Lean kernel, but the correctness of the modelling statements and of the transcription of the printed numbers rests on the generator, on the raw line quoted in each docstring and on the independent re-derivation of the certificates; the comparison with the printed book was done by eye on page crops.
+
+\section*{Data availability}
+The parser, the check and certificate programs, \texttt{findings.csv}, \texttt{certificates.json}, the Lean files and the page crops are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{thermo-farkas}. The raw tables were fetched from \url{https://janaf.nist.gov/tables/} on 2026-12-08.
+
+\appendix
+\section{Representative findings}\label{app:table}
+
+One or more findings for each category. ``Gap'' is the exact certificate slack, in the unit of the family (A: J K$^{-1}$ mol$^{-1}$; B: $\log_{10}$ units; C: J mol$^{-1}$; D: kJ mol$^{-1}$). Lean theorem names are in namespace \texttt{ThermoFarkas}.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{1.9cm}p{2.5cm}p{3.6cm}p{2.9cm}p{3.4cm}@{}}
+\toprule
+Species (table) & Check & Printed & Exact gap & Lean theorem\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{(a) Web sign drop (book correct)}}\\
+AlBr$_3$(cr) (Al-010) & B, 400 K & $\dfG=471.592$, $\log K_f=61.584$ & $123.165$ & \tn{janaf\_Al\_010\_B\_400}\\
+Al(cr,l) (Al-004) & B, 2800 K & $0.968$ / $0.018$ & $0.0355483$ & \tn{janaf\_Al\_004\_B\_2800}\\
+\multicolumn{5}{@{}l}{\emph{(b) Web table differs from the book}}\\
+HBO$_2$(cr) (B-049) & D2, 1500 K & $\dfG(298.15)=-486.201$ & $1699.54$ (13596299/8000) & \tn{janaf\_B\_049\_D2\_1500}\\
+NaAlCl$_4$(cr) (Al-030) & D2, 1000 K & $\dfG=-996.454$ & $149.942$ (59977/400) & \tn{janaf\_Al\_030\_D2\_1000}\\
+K$_2$B$_8$O$_{13}$(l) (B-133) & A, 600 K; B, 300 K & $399.165$; $966.926$ & $4.9975$ (1999/400); $6.33238$ & \tn{janaf\_B\_133\_A\_600}, \tn{janaf\_B\_133\_B\_300}\\
+\multicolumn{5}{@{}l}{\emph{(c) Printed-book error (page image checked)}}\\
+K$_2$B$_4$O$_7$(l) (B-116) & A, 1900 K & $S=888.108$ & $0.999316$ (18987/19000) & \tn{janaf\_B\_116\_A\_1900}\\
+Hf(ref) (Hf-001) & A, 100 K & $-[G-H]/T=-65.394$ & $130.781$ (130781/1000) & \tn{janaf\_Hf\_001\_A\_100}\\
+S$_3$(g) (S-016) & A, 298.15 K & $304.899$ vs $S=269.517$ & $35.381$ (35381/1000) & \tn{janaf\_S\_016\_A\_298\_15}\\
+S$_7$(g) (S-020) & A, 298.15 K & & $209.491$ (209491/1000) & \tn{janaf\_S\_020\_A\_298\_15}\\
+N$_2^+$(g) (N-024) & C, 200 to 298.15 K & $S$ identical in both rows & $2857.2$ (57144037/20000) & \tn{janaf\_N\_024\_C\_200\_298\_15}\\
+NaAlO$_2$(cr) (Al-073) & C, 0 to 100 K & $H(298)-H(0)=23.794$, $S=70.400$ & $11376.5$ (227531/20) & \tn{janaf\_Al\_073\_C\_0\_100}\\
+H$_2$O$_2$(g) (H-070) & C, 200 to 298.15 K & $S(200)=210.632$ & $802.1$ (8021/10) & \tn{janaf\_H\_070\_C\_200\_298\_15}\\
+Cs(g) (Cs-005) & C, 4400 to 4500 K & $S=237.756$ & $17$ & \tn{janaf\_Cs\_005\_C\_4400\_4500}\\
+\multicolumn{5}{@{}l}{\emph{(d) Probable stale reference data (interpretation)}}\\
+Cr$_{23}$C$_6$(cr) (C-151) & D1, 1700 K & & $2.379$ (2379/1000) & \tn{janaf\_C\_151\_D1\_1700}\\
+O$_{12}$W$_4$(g) (O-096) & D1, 5200 K & & $0.0435$ (87/2000) & \tn{janaf\_O\_096\_D1\_5200}\\
+HS(g) (H-046) & D1, 6000 K & & $90.7013$ (72561/800) & \tn{janaf\_H\_046\_D1\_6000}\\
+S$_2$O(g) (O-011) & D2, 6000 K & & $1031.79$ (2063577/2000) & \tn{janaf\_O\_011\_D2\_6000}\\
+\multicolumn{5}{@{}l}{\emph{Other (typo in a transition row, not classified against the page)}}\\
+Hf(l) (Hf-004) & A, 2500 K & $\Delta H=66.307$ & $1.19959$ & \tn{janaf\_Hf\_004\_A\_2500\_000}\\
+\bottomrule
+\end{tabular}
+\caption{Representative findings. The gap for the B-133 B check and the other irrational-looking values are exact rationals in \texttt{findings.csv}.}
+\end{table}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

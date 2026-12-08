@@ -28,6 +28,14 @@ import Formal.SignedRecon.Defs
 import Formal.SignedRecon.Examples
 import Formal.Soltes.Basic
 import Formal.Soltes.C11
+import Formal.ThermoFarkas.Basic
+import Formal.ThermoFarkas.Composite
+import Formal.ThermoFarkas.FormationEnthalpy
+import Formal.ThermoFarkas.FormationGibbs
+import Formal.ThermoFarkas.Log10
+import Formal.ThermoFarkas.LogK
+import Formal.ThermoFarkas.RowIdentity
+import Formal.ThermoFarkas.SecondLaw
 import Formal.UnionClosed.Bernstein
 import Formal.UnionClosed.Ceiling
 import Formal.UnionClosed.Reduction
