@@ -1,0 +1,17 @@
+TX single40 12000: SNAP jan PE 298.00 ours 298.00 | dec PE 306.00 | PTC PE 0.00 ours-linear 0.00 ours-trunc 0.00
+TX single40 20000: SNAP jan PE 184.00 ours 183.90 | dec PE 201.00 | PTC PE 7759.26 ours-linear 7759.26 ours-trunc 7759.26
+TX single40 25000: SNAP jan PE 75.00 ours 75.55 | dec PE 87.00 | PTC PE 7023.31 ours-linear 7014.34 ours-trunc 7023.31
+TX single40 40000: SNAP jan PE 0.00 ours 0.00 | dec PE 0.00 | PTC PE 4742.46 ours-linear 4735.27 ours-trunc 4742.46
+TX single60 62600: SNAP jan PE 0.00 ours 0.00 | dec PE 0.00 | PTC PE 11134.58 ours-linear 11134.58 ours-trunc 11134.58
+TX single60 62601: SNAP jan PE 0.00 ours 0.00 | dec PE 0.00 | PTC PE 0.00 ours-linear 0.00 ours-trunc 11134.48
+TX parent1 20000: SNAP jan PE 432.00 ours 431.90 | dec PE 457.00 | PTC PE 0.00 ours-linear 0.00 ours-trunc 0.00
+TX parent2 30000: SNAP jan PE 412.00 ours 412.55 | dec PE 439.00 | PTC PE 6634.20 ours-linear 6634.20 ours-trunc 6634.20
+TX parent2 45000: SNAP jan PE 0.00 ours 0.00 | dec PE 0.00 | PTC PE 4988.28 ours-linear 4969.72 ours-trunc 4988.28
+TX couple2 50000: SNAP jan PE 61.00 ours 60.90 | dec PE 91.00 | PTC PE 13426.24 ours-linear 13413.69 ours-trunc 13426.24
+PA single40 15000: SNAP jan PE 283.00 ours 283.90 | dec PE 301.00 | PTC PE 0.00 ours-linear 0.00 ours-trunc 0.00
+PA single40 25000: SNAP jan PE 83.00 ours 83.90 | dec PE 101.00 | PTC PE 4958.45 ours-linear 4949.48 ours-trunc 4958.45
+PA parent1 35000: SNAP jan PE 132.00 ours 131.90 | dec PE 157.00 | PTC PE 3710.79 ours-linear 3702.62 ours-trunc 3710.79
+PA parent2 40000: SNAP jan PE 236.00 ours 236.15 | dec PE 262.00 | PTC PE 3754.34 ours-linear 3752.53 ours-trunc 3754.34
+PA parent2 60000: SNAP jan PE 0.00 ours 0.00 | dec PE 0.00 | PTC PE 918.34 ours-linear 915.23 ours-trunc 918.34
+PA couple2 50000: SNAP jan PE 151.00 ours 151.45 | dec PE 183.00 | PTC PE 9477.47 ours-linear 9464.91 ours-trunc 9477.47
+PA couple2 100000: SNAP jan PE 0.00 ours 0.00 | dec PE 0.00 | PTC PE 1732.97 ours-linear 1732.97 ours-trunc 1732.97

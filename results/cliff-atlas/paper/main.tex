@@ -1,0 +1,302 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\net}{\mathrm{net}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[A machine-checked atlas of benefit cliffs]{A machine-checked atlas of benefit cliffs: federal tax, ACA premium credits, SNAP and Medicaid/CHIP in Texas and Pennsylvania, 2026}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 8, 2026}
+\subjclass[2020]{Primary 68V15; Secondary 91B64, 68V20}
+\keywords{benefit cliffs, premium tax credit, SNAP, Medicaid, Lean 4, formal verification, effective marginal tax rate}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+A benefit cliff is an earnings level at which one more dollar of earnings lowers a household's net resources. We encode the 2026 rules for federal income tax (with the EITC and child tax credit), employee FICA, the ACA premium tax credit (\S36B), SNAP, Medicaid/CHIP and, for Pennsylvania, the personal income tax, as an executable model over exact rational numbers in Lean~4. For two states (Texas, Pennsylvania) and five stylised households we prove, for whole-dollar earnings in $[0,\$150{,}000]$, \emph{completeness theorems}: the listed earnings levels are exactly those at which earning one more dollar reduces net resources. We also prove the exact size of each of the 57 cliffs and the earnings needed to break even. The model reproduces KFF's \$10{,}389 example for a 60-year-old at \$65{,}000; we explain that this figure is the effect of the expiry of the enhanced credits, whereas the 2026 earnings cliff at 400\% of the poverty line is a separate quantity (\$9{,}679.04 at the US-average benchmark premium, and \$10{,}608.87 for a single 60-year-old in Texas). All cliffs are single-dollar jumps; no stretch of earnings has an effective marginal tax rate above 100\%. The per-cliff sizes are checked by the Lean kernel; the completeness and break-even theorems use \lean{native\_decide} and so also trust the Lean compiler. The model is validated against PolicyEngine-US at 17 points. This is statutory modelling of stylised households, not individual advice, and the proofs show that conclusions follow from the encoding, not that the encoding is the law.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{benefit cliff} arises when a small increase in earnings makes a household lose a benefit or credit worth more than the increase, so that net resources fall. Cliffs matter because they are invisible in the usual marginal-rate summaries: they are not slopes but jumps, and they sit at thresholds written into different statutes administered by different agencies.
+
+The topic is timely in 2026. The enhanced premium tax credit schedule of \S36B(b)(3)(A)(iii) and the suspension of the 400\% income cap in \S36B(c)(1)(E) apply only to tax years ``beginning after December 31, 2020, and before January 1, 2026''~\cite{USC36B}. For 2026 the cap of \S36B(c)(1)(A), which limits eligibility to household income of at most 400\% of the poverty line, is back, so a household just above the line loses the entire credit. KFF illustrated the effect with a 60-year-old earning \$65{,}000 who ``pays \$10{,}389 more annually'' than under the previous rules~\cite{KFFOlder}.
+
+\smallskip
+\noindent\textbf{What this paper does.} We build a computable Lean~4~\cite{Lean4} model of the 2026 rules for federal income tax, FICA, the \S36B credit, SNAP, Medicaid/CHIP and Pennsylvania's income tax, with every parameter tied to a primary source (Section~\ref{sec:model}). For each of 10 state--household pairs we then prove in Lean:
+\begin{itemize}
+\item \textbf{Completeness} (Theorem~\ref{thm:complete}): the explicit list of earnings levels $e\in[0,150000)$ at which $\net(e+1)<\net(e)$ is complete.
+\item \textbf{Size and break-even} (Theorems~\ref{thm:size}, \ref{thm:recover}): the exact rational size of each of the 57 cliffs, and the smallest earnings at which net resources recover.
+\item \textbf{KFF reproduced} (Theorem~\ref{thm:kff}), with the clarification that KFF's figure is a policy-change effect, distinct from the 2026 earnings cliff.
+\end{itemize}
+A consequence is that no stretch of earnings has an effective marginal tax rate above 100\% in any of the ten cases; every loss is a single-dollar jump.
+
+\smallskip
+\noindent\textbf{Scope.} This is statutory modelling of stylised households. It is not individual advice, an eligibility determination, or a tax calculator. All assumptions are listed in Section~\ref{sec:assump}.
+
+\section{Prior work and what is new}\label{sec:prior}
+
+\emph{Lexifina.} The closest prior work is the Lean~4 work of Lexifina. Its \texttt{lean-us-law} repository is a structural model of the U.S.\ Code, the CFR and the Constitution whose theorems concern cross-references and drafting faults~\cite{LexifinaLaw}. Its \texttt{lean-tax-models} repository contains a computable 2026 \S36B credit with the Rev.\ Proc.\ 2025-25 table and the 400\% cap, but, as of 2026-12-08, an empty ``Properties: 2026'' section, so no 2026 premium-credit cliff theorem is published~\cite{LexifinaTax}. Tax-only cliff theorems for 2025 law (an EITC investment-income cliff, a Saver's Credit tier cliff, marriage penalties) are proved by \lean{decide} in an archived directory of Lexifina's \texttt{global-law} repository, and their blog post gives cliff examples only for the EITC and the Saver's Credit~\cite{LexifinaBlog}. I searched the Lexifina organisation for SNAP, Medicaid and CHIP and found only statute text. Lexifina publishes frequently, so this status may change.
+
+\emph{PolicyEngine and the Atlanta Fed.} PolicyEngine-US models SNAP, Medicaid, CHIP and the premium credit in Python~\cite{PolicyEngine}. Its cliff variables are a finite difference at a single \$1{,}000 step: a numerical check at one point, not an enumeration or a proof. The Atlanta Fed's Policy Rules Database~\cite{AtlantaPRD} (R code) and CLIFF tools~\cite{AtlantaCLIFF} are simulation tools that evaluate benefits on grids; I found no formal verification in either. We use PolicyEngine-US as an independent check (Section~\ref{sec:valid}).
+
+\emph{Catala and formal methods for law.} Catala~\cite{Catala21} is a programming language for legislation; its public examples repository contains only US~\S121 and \S132 among US rules, together with French, Polish and Australian (NSW) material, and no US benefit program or cross-program proof~\cite{CatalaExamples}. Merigoux used an SMT solver on a French tax-and-benefit model and found effective marginal rates above 100\% as satisfiable witnesses~\cite{MerigouxBlog}; this is the closest conceptual precedent, but it concerns France and does not list all cliffs. I also searched GitHub and the web for ``benefit cliff'' with Lean, Coq, Isabelle, SMT and Z3 and found only calculators. Part of this survey (Catala's third-party SNAP module, Merigoux's work, the CLIFF tools) rests on page descriptions rather than inspection of the code.
+
+\medskip
+\noindent\textbf{What is new.} To my knowledge, this is the first work with machine-checked cliff theorems that span federal tax, the \S36B credit, SNAP and Medicaid/CHIP together, and the first to prove \emph{completeness} of a list of cliffs over an earnings range. The claim is a negative search result as of 2026-12-08; I cannot exclude unpublished or unindexed work.
+
+\section{The model}\label{sec:model}
+
+Earnings $e$ are whole dollars of annual wages. Net resources are
+\[
+\net(e)=e-\mathrm{FICA}-\mathrm{FedTax}+12\cdot\mathrm{SNAP}-\mathrm{PATax}-\mathrm{Health},
+\]
+where $\mathrm{FedTax}$ is federal income tax after the child tax credit and EITC (negative if a net refund), $\mathrm{PATax}$ applies in Pennsylvania only, and $\mathrm{Health}$ is the annual cost of covering \emph{every} household member with benchmark-equivalent coverage (assumption A5). All arithmetic is exact over \lean{Rat}. The code is in \texttt{Model.lean}; the parameters, with quotations, are in the repository file \texttt{SOURCES.md}.
+
+\subsection{Households and states}
+The five households are: a single adult aged 40; a single adult aged 60; a head-of-household parent aged 30 with a child aged 4; the same parent with children aged 4 and 8; and a married couple aged 35 and 35 with one earner and children aged 4 and 8 (A1). The states are Texas (no Medicaid expansion, no income tax, SNAP broad-based categorical eligibility (BBCE) at 165\% of the poverty line) and Pennsylvania (expansion, flat income tax, BBCE at 200\%).
+
+\subsection{Sources, section by section}
+\begin{itemize}
+\item \textbf{Poverty guidelines.} The 2025 HHS guidelines, \$15{,}650 plus \$5{,}500 per extra person~\cite{FR2025poverty}, are used for the 2026 credit, because 26 C.F.R.\ \S1.36B-1(h) uses the guidelines most recently published as of the first day of open enrollment, and for SNAP FY2026. The 2026 guidelines, \$15{,}960 plus \$5{,}680 per extra person~\cite{FR2026poverty}, are used for Medicaid/CHIP.
+\item \textbf{Federal income tax.} Rate schedules (\S4.01), standard deductions (\S4.14), EITC parameters (\S4.06; 26 U.S.C.\ \S32(b)) and child tax credit amounts (\S4.05; 26 U.S.C.\ \S24 as amended by Pub.\ L.\ 119-21 \S70104) are from Rev.\ Proc.\ 2025-32~\cite{RP2025-32}: for example a \$2{,}200 credit per child, of which at most \$1{,}700 is refundable and at most 15\% of earned income above \$2{,}500 (\S24(h)(6)).
+\item \textbf{FICA.} 6.2\% plus 1.45\% (26 U.S.C.\ \S3101); the 2026 wage base of \$184{,}500 lies above the range studied.
+\item \textbf{Premium tax credit.} The applicable-percentage table is Rev.\ Proc.\ 2025-25 \S3.01~\cite{RP2025-25}: 2.10\% below 133\% of the poverty line, rising linearly within the bands 133--150 (3.14 to 4.19), 150--200 (4.19 to 6.60), 200--250 (6.60 to 8.44), 250--300 (8.44 to 9.96), and constant at 9.96\% from 300 to 400. The linear interpolation within bands is \S36B(b)(3)(A)(i); the cap is \S36B(c)(1)(A)~\cite{USC36B}. The credit is the benchmark premium minus the applicable percentage times income, not below zero. Benchmark premiums are KFF's 2026 state averages for a 40-year-old, \$661 per month in Texas and \$572 in Pennsylvania~\cite{KFFPremiums}, scaled by the CMS federal default age curve~\cite{CMSage} (factors 1.135 at age 30, 1.222 at 35, 1.278 at 40, 2.714 at 60, 0.765 for ages 0--14).
+\item \textbf{SNAP.} FY2026 FNS tables~\cite{FNSCOLA}: maximum allotments \$298, \$546, \$785, \$994 for sizes 1--4; standard deduction \$209 (\$223 for size 4); excess-shelter cap \$744; minimum benefit \$24 for households of one or two. The benefit rule follows 7 C.F.R.\ \S273.10(e)~\cite{CFR7-273-10}: the maximum allotment minus 30\% of net income, with a 20\% earned-income deduction (\S273.9(d)(2)) and an excess shelter deduction above 50\% of income after other deductions. BBCE limits are 165\% (Texas) and 200\% (Pennsylvania)~\cite{FNSBBCE}; for categorically eligible households 7 C.F.R.\ \S273.9(a) exempts them from the federal gross and net tests, so only the BBCE gross test is applied.
+\item \textbf{Medicaid/CHIP.} MAGI limits with the 5-point disregard of 42 C.F.R.\ \S435.603(d)(4). Texas~\cite{TWH}: children aged 1--5 to 144\%, aged 6--18 to 133\%, CHIP to 201\%; parents under the fixed-dollar TP~08 limits (\$196, \$230, \$277 or \$285 per month for sizes 2, 3, 4); CHIP enrollment fee \$0, \$35 or \$50 per year above 151\% and 186\%. Pennsylvania~\cite{PACHIP}: expansion adults to 133\% (138\% with the disregard); children to 157\% (ages 1--5) and 133\% (6--18); CHIP to 314\%; monthly premium per child \$0 up to 208\%, \$65, \$91, \$104 above 208, 262, 288\%.
+\item \textbf{Pennsylvania income tax.} 3.07\% with no standard deduction (72 P.S.\ \S7302), Tax Forgiveness (72 P.S.\ \S7304~\cite{PAforgive}): full forgiveness up to \$6{,}500 (unmarried) or \$13{,}000 (married) plus \$9{,}500 per dependent, then 10 points less for each further \$250; and the Working Pennsylvanians Tax Credit, a refundable 10\% of the federal EITC~\cite{PAWPTC}.
+\end{itemize}
+
+\subsection{Exact arithmetic}
+Premium credits, tax and SNAP are computed as rationals, with no rounding (simplification S1). Consequently each cliff size is an exact rational; for instance the 400\% cliff for a 60-year-old in Texas is $4519380749/426000$ dollars. Rounding practices of the IRS and USDA are examined as sensitivity variants in Section~\ref{sec:sens}.
+
+\section{Theorems}\label{sec:thms}
+
+\subsection{The KFF milestone}
+Let $B=\$15{,}914$ be KFF's US-average 2026 benchmark premium for a 60-year-old, and let $\mathrm{ptc}$ and $\mathrm{ptc}^{\mathrm{enh}}$ denote the credit under 2026 law and under the expired 2021--2025 rules (8.5\% cap, no 400\% limit).
+
+\begin{theorem}[\lean{kff\_10389}, \lean{kff\_cliff400}]\label{thm:kff}
+For one person with income \$65{,}000, $\mathrm{ptc}=0$ and $\mathrm{ptc}^{\mathrm{enh}}=B-0.085\cdot 65000=10389$; so the net premium rises by exactly \$10{,}389. Separately, $\mathrm{ptc}(62600)=B-0.0996\cdot62600=9679.04$ while $\mathrm{ptc}(62601)=0$.
+\end{theorem}
+
+\begin{remark}[Two different quantities]
+KFF's \$10{,}389 compares two \emph{laws} at a fixed income. It is a policy-change effect. The earnings cliff is the loss from earning one more dollar \emph{within} 2026 law, and it occurs at exactly 400\% of the 2025 poverty line for one person, \$62{,}600. Under the US-average premium it is \$9{,}679.04. The two numbers are close in this example only because the old rules gave a similar credit at that income. With state benchmark premiums and the full model, the 60-year-old single adult loses \$10{,}608.87 in Texas and \$8{,}340.87 in Pennsylvania by earning \$62{,}601 instead of \$62{,}600 (\lean{single60\_TX\_400}, \lean{single60\_PA\_400}). The \$65{,}000 in KFF's example is 415.3\% of the poverty line (\lean{kff\_fpl}), already past the cliff.
+\end{remark}
+
+\subsection{Completeness}
+\begin{theorem}[\lean{complete\_S\_H}]\label{thm:complete}
+For each state $S\in\{\mathrm{TX},\mathrm{PA}\}$ and household $H$ among the five, there is an explicit finite list $L_{S,H}\subset\mathbb{N}$ such that
+\[
+\forall e<150000,\quad \net_{S,H}(e+1)<\net_{S,H}(e)\iff e\in L_{S,H}.
+\]
+\end{theorem}
+The lists are those of Table~\ref{tab:tx} and Table~\ref{tab:pa}. The proof evaluates $\net$ at all 150{,}000 whole-dollar steps for each of the ten pairs and uses a generic lemma (\lean{complete\_of\_drops}) to convert the computed list into the quantified statement. A cliff ``at $a$'' means that earning $a+1$ rather than $a$ loses the stated amount.
+
+\begin{theorem}[\lean{cliff\_S\_H\_a}]\label{thm:size}
+For each of the 57 cliffs $a\in L_{S,H}$, $\net(a)-\net(a+1)=q$ for the exact rational $q$ recorded in Lean (the dollar amounts in the tables are $q$ rounded to cents).
+\end{theorem}
+
+\begin{theorem}[\lean{recover\_S\_H\_a}]\label{thm:recover}
+For each of the 57 cliffs $a$ there is $r>a$ such that $\net(e)<\net(a)$ for all $a<e<r$ and $\net(r)\ge \net(a)$. Thus a raise from $a$ leaves the household no worse off only if it reaches at least $r$.
+\end{theorem}
+
+\subsection{Trust base}\label{sec:trust}
+The theorems are checked by two different tactics, and the distinction matters.
+\begin{itemize}
+\item \textbf{Kernel-checked} (\lean{decide +kernel}): the KFF theorems (\lean{KFF.lean}) and the 57 \lean{cliff\_*} size theorems. Their axioms are only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and no compiler is trusted.
+\item \textbf{\lean{native\_decide}}: the 10 \lean{complete\_*} theorems and the 57 \lean{recover\_*} theorems. These compile the evaluation to native code and so additionally trust the Lean compiler and its runtime. A kernel-only completeness proof would take about 7 CPU-hours at the measured 17\,ms per evaluation point (simplification S12); I have not done it.
+\end{itemize}
+In addition, all theorems assume the model: the definitions in \texttt{Model.lean} are the specification. The proofs establish that the listed facts follow from the definitions, not that the definitions match the law.
+
+The build is reproduced by \texttt{lake build Formal.CliffAtlas.Model}, and by elaborating \texttt{KFF.lean} (about 5\,s) and \texttt{Atlas.lean} (about 2.5 minutes on one core), with Lean~4 version 4.36.0 and without Mathlib for the model module.
+
+\section{Results}\label{sec:results}
+
+Tables~\ref{tab:tx} and~\ref{tab:pa} list the major cliffs. Loss is $\net(a)-\net(a+1)$ in dollars; break-even is $r$ of Theorem~\ref{thm:recover}. ``Gap'' denotes the coverage gap, in which a Texas parent without Medicaid has income below 100\% of the poverty line and so receives no premium credit.
+
+\begin{table}[h]
+\centering\small
+\caption{Texas. Cliffs on $[0,\$150{,}000]$ (all cliffs, per Theorem~\ref{thm:complete}).}\label{tab:tx}
+\begin{tabular}{@{}llrrp{5.6cm}@{}}
+\toprule
+Household & Cliff at \$ & Loss \$ & Break-even \$ & Rule responsible \\
+\midrule
+Single, 40 & 20{,}814 & 215.95 & 21{,}277 & \S36B 133\% step (2.10\%$\to$3.14\%) \\
+ & 25{,}824 & 609.27 & 26{,}706 & SNAP BBCE gross 165\% \\
+ & 62{,}600 & 1{,}696.24 & 64{,}713 & \S36B 400\% cap \\
+Single, 60 & 20{,}814 & 215.95 & 21{,}277 & \S36B 133\% step \\
+ & 25{,}824 & 609.27 & 26{,}706 & SNAP 165\% \\
+ & 62{,}600 & \textbf{10{,}608.87} & 77{,}127 & \S36B 400\% cap \\
+Parent, child 4 & 3{,}434 & \textbf{7{,}043.05} & 8{,}418 & Parent loses Medicaid; gap \\
+ & 28{,}129 & 292.21 & 29{,}148 & \S36B 133\% step \\
+ & 32{,}676 & 34.81 & 32{,}866 & CHIP fee \$0$\to$\$35 (151\%) \\
+ & 34{,}908 & 315.19 & 35{,}500 & SNAP 165\% \\
+ & 40{,}250 & 14.49 & 40{,}280 & CHIP fee \$35$\to$\$50 (186\%) \\
+ & 84{,}600 & 3{,}365.52 & 88{,}790 & \S36B 400\% cap \\
+Parent, children 4, 8 & 4{,}126 & \textbf{7{,}042.99} & 8{,}907 & Parent loses Medicaid; gap \\
+ & 35{,}444 & 368.44 & 38{,}217 & \S36B 133\% step \\
+ & 41{,}253 & 34.87 & 41{,}515 & CHIP fee 151\% \\
+ & 50{,}815 & 14.56 & 50{,}850 & CHIP fee 186\% \\
+ & 106{,}600 & 5{,}922.45 & 115{,}020 & \S36B 400\% cap \\
+Couple, 1 earner, children 4, 8 & 5{,}070 & \textbf{15{,}167.39} & 15{,}532 & Both parents lose Medicaid; gap \\
+ & 42{,}759 & 444.51 & 46{,}105 & \S36B 133\% step \\
+ & 49{,}830 & 34.75 & 49{,}968 & CHIP fee 151\% \\
+ & 61{,}380 & 14.56 & 61{,}415 & CHIP fee 186\% \\
+ & 128{,}600 & \textbf{11{,}855.56} & 144{,}828 & \S36B 400\% cap \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Pennsylvania. Cliffs on $[0,\$150{,}000]$. ``10 notches'' denotes the ten Tax Forgiveness steps at consecutive multiples of \$250 starting at the first value shown.}\label{tab:pa}
+\begin{tabular}{@{}p{2.3cm}p{2.6cm}p{1.9cm}p{1.9cm}p{4.2cm}@{}}
+\toprule
+Household & Cliff at \$ & Loss \$ & Break-even \$ & Rule responsible \\
+\midrule
+Single, 40 & 6{,}500, 6{,}750, \dots, 8{,}750 & 18.95--25.97 & $a{+}20$ to $a{+}31$ & PA Tax Forgiveness (10 notches) \\
+ & 22{,}024 & 796.25 & 23{,}891 & Medicaid expansion limit $\to$ Marketplace \\
+ & 31{,}320 & 287.37 & 31{,}776 & SNAP BBCE gross 200\% \\
+ & 62{,}600 & 628.27 & 63{,}414 & \S36B 400\% cap \\
+Single, 60 & (same first 12 as single, 40) & & & \\
+ & 62{,}600 & \textbf{8{,}340.87} & 74{,}419 & \S36B 400\% cap \\
+Parent, child 4 & 16{,}000, \dots, 18{,}250 & 48.44--55.37 & & Tax Forgiveness (10 notches) \\
+ & 29{,}863 & \textbf{1{,}088.62} & 34{,}164 & Parent loses Medicaid (138\%) \\
+ & 42{,}312 & 287.54 & 42{,}944 & SNAP 200\% \\
+ & 45{,}011 & 779.55 & 46{,}765 & CHIP premium \$0$\to$\$65 (208\%) \\
+ & 56{,}696 & 311.40 & 57{,}216 & CHIP premium \$65$\to$\$91 (262\%) \\
+ & 62{,}323 & 155.23 & 62{,}525 & CHIP premium \$91$\to$\$104 (288\%) \\
+ & 84{,}600 & 1{,}041.03 & 85{,}949 & \S36B 400\% cap \\
+Parent, children 4, 8 & 25{,}500, \dots, 27{,}750 & 77.84--84.77 & & Tax Forgiveness (10 notches) \\
+ & 37{,}701 & \textbf{1{,}380.90} & 49{,}808 & Parent loses Medicaid \\
+ & 56{,}825 & 1{,}559.61 & 60{,}021 & CHIP premiums at 208\% \\
+ & 71{,}578 & 623.23 & 72{,}386 & CHIP 262\% \\
+ & 78{,}681 & 311.23 & 79{,}085 & CHIP 288\% \\
+ & 87{,}150 & 87.50 & 87{,}281 & Children leave subsidised CHIP \\
+ & 106{,}600 & 2{,}221.93 & 109{,}904 & \S36B 400\% cap \\
+Couple, 1 earner, children 4, 8 & 32{,}000, \dots, 34{,}250 & 97.79--104.73 & & Tax Forgiveness (10 notches) \\
+ & 45{,}540 & \textbf{1{,}673.14} & 57{,}327 & Both parents lose Medicaid \\
+ & 68{,}640 & 1{,}559.38 & 71{,}155 & CHIP 208\% \\
+ & 86{,}460 & 623.40 & 87{,}501 & CHIP 262\% \\
+ & 95{,}040 & 311.42 & 95{,}575 & CHIP 288\% \\
+ & 128{,}600 & \textbf{7{,}061.13} & 138{,}443 & \S36B 400\% cap \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Headline findings}
+\begin{enumerate}
+\item \textbf{Texas coverage-gap notch.} Texas parents lose Medicaid at about \$3{,}400--\$5{,}100 of annual earnings, because the TP~08 dollar limits have been frozen since 2015. Below 100\% of the poverty line there is no premium credit. Under the ``cover everyone'' convention (A5) the family's health cost then jumps by about \$7{,}000 per adult, \$15{,}167 for a one-earner couple with two children, who must earn about \$10{,}500 more (\$15{,}532) to break even. If uninsurance is valued at \$0, this notch disappears; it is a consequence of the valuation convention and I flag it as such (Section~\ref{sec:sens}).
+\item \textbf{The 400\% cliff dominates above \$60{,}000.} A one-earner Texas couple with two children loses \$11{,}856 at \$128{,}600 and does not recover until \$144{,}828; a 60-year-old single adult in Texas loses \$10{,}609 at \$62{,}600 and recovers at \$77{,}127.
+\item \textbf{Pennsylvania's Medicaid-to-Marketplace transition is small but long.} The notch at 138\% is \$1{,}089--\$1{,}673, but the household then sits where phase-outs stack, so break-even requires \$4{,}300--\$12{,}100 of extra earnings. A single parent of two earning \$37{,}702 rather than \$37{,}701 is worse off at every earnings level up to \$49{,}808.
+\item \textbf{Pennsylvania Tax Forgiveness} produces 10 small notches per household, of \$19--\$105 each.
+\end{enumerate}
+
+\subsection{No marginal rate above 100\%}
+\begin{theorem}[consequence of Theorem~\ref{thm:complete}]
+For each of the ten state--household pairs and every whole-dollar $e<150000$, either $\net(e+1)\ge\net(e)$, or $e$ is one of the listed cliff points. In particular there is no interval of earnings on which an extra dollar costs more than a dollar through a continuous phase-out.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:complete} lists all $e$ with $\net(e+1)<\net(e)$. Each such $e$ is an isolated point (the tables show no two consecutive $e$), so the points are single-dollar jumps. Elsewhere the effective marginal rate $1-(\net(e+1)-\net(e))$ is at most 100\%.
+\end{proof}
+Phase-out rates do stack (FICA 7.65\%, the 12\% bracket, the EITC phase-out of up to 21.06\%, SNAP's 24\% and the credit's contribution slope) but they stay below 100\%. The statement is at one-dollar resolution and within the model, so it says nothing about sub-dollar variation or about programs outside the model. The economically large losses come from the jumps and from the length of recovery after them.
+
+\section{Validation against PolicyEngine-US}\label{sec:valid}
+
+I ran PolicyEngine-US locally (a wheel installed on 2026-12-08) for Harris County, Texas and Philadelphia County, Pennsylvania, at 17 earnings points; the harness is in \texttt{validation/}. The public API returned HTTP 403 to plain requests, so a local installation was used.
+
+\begin{table}[h]
+\centering\small
+\caption{Agreement with PolicyEngine-US.}
+\begin{tabular}{@{}p{3.6cm}p{3.4cm}p{6.2cm}@{}}
+\toprule
+Component & Agreement & Note \\
+\midrule
+Federal income tax after credits & 17/17 exact & includes EITC and ACTC \\
+EITC & 17/17 exact & \\
+CTC (total) & 17/17 exact & PE reports the non-refundable part before the tax-liability limit, so the split differs but the sum agrees \\
+PA income tax & 7/7 exact & forgiveness and WPTC \\
+Medicaid/CHIP eligibility & all 47 person-points & \\
+SNAP, January 2026 & 17/17 within \$0.90/month & residual is SNAP rounding (7 C.F.R.\ \S273.10(e)) \\
+SNAP, calendar year & differs by 1--12\% & PE applies FY2027 parameters for Oct--Dec 2026 \\
+\S36B credit & 5/13 nonzero points exact; others differ by \$2--\$19 & Form 8962 whole-percent rounding \\
+Benchmark premium & differs & PE uses county premiums \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Explained differences.} (i) PolicyEngine truncates income as a percentage of the poverty line to a whole percent before interpolating the applicable percentage, following Form 8962 practice, whereas the model follows the statute's linear scale. Replacing the model's formula by the truncated one reproduces PolicyEngine to the cent at every nonzero point (\texttt{validation/pe\_monthly.txt}). (ii) PolicyEngine applies SNAP rounding (7 C.F.R.\ \S273.10(e)(1)(ii), (e)(2)(ii)(A)) which the statute-level model omits, and uses FY2027 parameters for the last three months of 2026, whereas the model uses FY2026 parameters for all twelve months (S5). (iii) PolicyEngine uses county second-lowest-cost silver premiums (for a 40-year-old, \$681.6 per month in Harris County and \$509.5 in Philadelphia) while the model uses the KFF state averages (\$661 and \$572). The validation checks the encoding of tax and credit formulas against an independent implementation; it does not validate eligibility interpretations that both tools may share.
+
+\section{Sensitivity and interpretive choices}\label{sec:sens}
+
+The following variants are computed in Python only (\texttt{sensitivity.txt}) and are not proved in Lean. They report the cliffs of \$100 or more.
+
+\begin{itemize}
+\item \textbf{V1: Form 8962 truncation.} Truncating the poverty-line percentage replaces the continuous applicable-percentage slope by a staircase, adding about 167 micro-notches per Marketplace household, each under \$100. Every cliff of \$100 or more stays at the same point, with size within about \$20 and break-even within about \$160.
+\item \textbf{V2: SNAP rounding.} Rounding the 30\% of net income up to a dollar makes each whole-dollar crossing cost \$1 per month, adding about 250 to 1{,}000 micro-notches per household (251 for a Texas single adult, 1{,}009 for the Pennsylvania couple). Major cliffs change by less than \$10 in size.
+\item \textbf{V3: Texas net-income test.} One reading of the Texas handbook (TWH B-471) applies the 100\% net-income test to BBCE households. This adds two large cliffs: a single parent of two at \$39{,}795 (loss \$1{,}423.92, break-even \$42{,}796) and a one-earner couple with two children at \$44{,}595 (loss \$2{,}279.51, break-even \$49{,}268). Which reading Texas applies is the most important open interpretive question for Texas; I have not resolved it.
+\item \textbf{V4: rent \$0.} All cliffs of \$100 or more are unchanged.
+\end{itemize}
+
+\emph{Valuation of health coverage.} The cliffs at Medicaid thresholds depend on the convention (A5) of valuing coverage at its cost. Under this convention losing Medicaid is a cost equal to the benchmark premium minus any credit; under a convention valuing uninsurance at \$0, the Texas coverage-gap notch disappears, and other health-driven steps would change. The convention is not a theorem and results involving Medicaid should be read with it in mind. It also undervalues Medicaid's lower cost-sharing. \emph{IRS rounding}: the model omits IRS tax and EITC tables (\$50 bands); V1 treats only the Form 8962 element.
+
+\section{Assumptions and limitations}\label{sec:assump}
+
+The assumptions A1--A7 are baked into $\net$ and are hypotheses of every theorem.
+\begin{itemize}
+\item \textbf{A1} Households as in Section~\ref{sec:model}; U.S.\ citizens with SSNs, not disabled or pregnant, no other income, assets below limits; children qualify for the EITC and CTC.
+\item \textbf{A2} Wages only, whole dollars, steady over 12 months (monthly $=$ annual$/12$); MAGI $=$ AGI $=$ household income $=$ earnings.
+\item \textbf{A3} SNAP: rent \$1{,}000 per month, heating/cooling billed separately (standard utility allowance TX \$445, PA \$857); no dependent-care, child-support or medical deductions; work requirements met; assets under limits.
+\item \textbf{A4} Every eligible member enrolls in Medicaid/CHIP; others buy the benchmark silver plan; the credit is reconciled at actual income (no repayment); no employer coverage offer; SNAP taken up.
+\item \textbf{A5} Health-cost valuation as above; in Pennsylvania above 314\% of the poverty line children take the cheaper of full-cost CHIP and the Marketplace.
+\item \textbf{A6} State-average benchmark premiums, scaled by the federal age curve.
+\item \textbf{A7} The 5-point disregard is added to every Medicaid and CHIP eligibility limit; CHIP premium tiers use the published percentages without it.
+\end{itemize}
+The simplifications S1--S12 are:
+\begin{enumerate}
+\item[\textbf{S1}] Statute-level arithmetic, no rounding (drops IRS tables, Form 8962 truncation, SNAP rounding, PA rounding to the cent).
+\item[\textbf{S2}] Earnings are whole dollars; a threshold at a non-integer value (e.g.\ 133\% of the poverty line, \$20{,}814.50) is reported at the integer step that contains it.
+\item[\textbf{S3}] Only the listed programs are modelled. TANF, WIC, school meals, housing assistance, LIHEAP, childcare subsidies, the CDCTC, local wage taxes, the Saver's Credit, Lifeline and cost-sharing reductions are omitted.
+\item[\textbf{S4}] The 2026 poverty guidelines are used for Medicaid/CHIP all year, though Texas switches on April 1 and Pennsylvania on March 1.
+\item[\textbf{S5}] FY2026 SNAP parameters are used for all twelve months.
+\item[\textbf{S6}] SNAP counts only the BBCE gross test (Texas's handbook is ambiguous, see V3); the \$24 minimum applies to one- and two-person households; households of three or more with a benefit of zero or less get none; no initial-month proration.
+\item[\textbf{S7}] The ABAWD time limit is ignored (the single adult is assumed compliant or exempt).
+\item[\textbf{S8}] Texas parent Medicaid uses the TP~08 dollar limits plus the 5-point disregard, read from an HTML table whose header was garbled; this reading is flagged as uncertain.
+\item[\textbf{S9}] No continuous-eligibility, 12-month CHIP enrollment or transitional Medicaid rules. Transitional Medicaid in particular would delay the Texas and Pennsylvania Medicaid notches by up to 12 months; results are steady-state annual comparisons.
+\item[\textbf{S10}] State-average premiums; age curve as in A6.
+\item[\textbf{S11}] The Working Pennsylvanians Tax Credit is assumed to continue in tax year 2026.
+\item[\textbf{S12}] The completeness and break-even theorems use \lean{native\_decide} (Section~\ref{sec:trust}).
+\end{enumerate}
+
+\emph{Further limits.} The finding that H.R.~1834 has not been enacted and that no extension of the enhanced credits is in force rests on secondary reporting, together with the unamended Cornell text of \S36B~\cite{USC36B}. The 200\% SNAP gross limits for Pennsylvania are twice the FNS 100\% table, as given in a state agency memorandum, a secondary source. Ten state--household pairs are a small sample of American households; results do not transfer to other states or compositions. This paper is not advice to any household.
+
+\section{Use of AI tools}\label{sec:ai}
+The model, the Lean theorems, the generator and validation scripts, the sensitivity analysis and the first draft of this paper were produced by an AI system (Anthropic Claude) under the author's direction. The references and the factual claims were re-checked in AI-assisted sessions: references were checked against Crossref or by retrieving their URLs. The Lean theorems are checked by Lean, with the trust base of Section~\ref{sec:trust}; but whether the encoded statutes, handbooks and tables are the law as applied rests on my reading of the sources and on agreement with PolicyEngine-US.
+
+\section*{Data availability}
+The Lean files, the Python mirror, the generator, the PolicyEngine validation harness and the sensitivity logs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{cliff-atlas}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,584 @@
+[
+ {
+  "state": "TX",
+  "hh": "single40",
+  "e": 12000,
+  "pe": {
+   "income_tax": -576.7899780273438,
+   "income_tax_before_credits": 0.0,
+   "eitc": 576.7899780273438,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 0.0,
+   "slcsp": 0.0,
+   "state_income_tax": 0.0,
+   "snap": 3600.0,
+   "is_medicaid_eligible": [
+    false
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": -576.79,
+   "income_tax_before_credits": 0.0,
+   "eitc": 576.79,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 3576.0,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 0.0
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "single40",
+  "e": 20000,
+  "pe": {
+   "income_tax": 390.0,
+   "income_tax_before_credits": 390.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 7759.25830078125,
+   "slcsp": 8179.25830078125,
+   "state_income_tax": 0.0,
+   "snap": 2259.0,
+   "is_medicaid_eligible": [
+    false
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": 390.0,
+   "income_tax_before_credits": 390.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 2206.8,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 7759.258426966292
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "single40",
+  "e": 25000,
+  "pe": {
+   "income_tax": 890.0,
+   "income_tax_before_credits": 890.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 7023.30810546875,
+   "slcsp": 8179.25830078125,
+   "state_income_tax": 0.0,
+   "snap": 936.0,
+   "is_medicaid_eligible": [
+    false
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": 890.0,
+   "income_tax_before_credits": 890.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 906.6,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 7014.338299170765
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "single40",
+  "e": 40000,
+  "pe": {
+   "income_tax": 2620.0,
+   "income_tax_before_credits": 2620.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 4742.4580078125,
+   "slcsp": 8179.25830078125,
+   "state_income_tax": 0.0,
+   "snap": 0.0,
+   "is_medicaid_eligible": [
+    false
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": 2620.0,
+   "income_tax_before_credits": 2620.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 0.0,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 4735.271206519008
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "single60",
+  "e": 62600,
+  "pe": {
+   "income_tax": 5332.0,
+   "income_tax_before_credits": 5332.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 11134.5810546875,
+   "slcsp": 17369.541015625,
+   "state_income_tax": 0.0,
+   "snap": 0.0,
+   "is_medicaid_eligible": [
+    false
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": 5332.0,
+   "income_tax_before_credits": 5332.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 0.0,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 11134.580983606558
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "single60",
+  "e": 62601,
+  "pe": {
+   "income_tax": 5332.1201171875,
+   "income_tax_before_credits": 5332.1201171875,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 0.0,
+   "slcsp": 17369.541015625,
+   "state_income_tax": 0.0,
+   "snap": 0.0,
+   "is_medicaid_eligible": [
+    false
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": 5332.12,
+   "income_tax_before_credits": 5332.12,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 0.0,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 0.0
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "parent1",
+  "e": 20000,
+  "pe": {
+   "income_tax": -6127.0,
+   "income_tax_before_credits": 0.0,
+   "eitc": 4427.0,
+   "refundable_ctc": 1700.0,
+   "non_refundable_ctc": 500.0,
+   "aca_ptc": 0.0,
+   "slcsp": 0.0,
+   "state_income_tax": 0.0,
+   "snap": 5259.0,
+   "is_medicaid_eligible": [
+    false,
+    true
+   ],
+   "is_chip_eligible": [
+    false,
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": -6127.0,
+   "income_tax_before_credits": 0.0,
+   "eitc": 4427.0,
+   "refundable_ctc": 1700.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 5182.8,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 0.0
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "parent2",
+  "e": 30000,
+  "pe": {
+   "income_tax": -9429.234375,
+   "income_tax_before_credits": 585.0,
+   "eitc": 6029.23388671875,
+   "refundable_ctc": 3400.0,
+   "non_refundable_ctc": 1000.0,
+   "aca_ptc": 6634.1953125,
+   "slcsp": 7264.1953125,
+   "state_income_tax": 0.0,
+   "snap": 5025.0,
+   "is_medicaid_eligible": [
+    false,
+    true,
+    true
+   ],
+   "is_chip_eligible": [
+    false,
+    false,
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": -9429.234,
+   "income_tax_before_credits": 585.0,
+   "eitc": 6029.234,
+   "refundable_ctc": 3400.0,
+   "non_refundable_ctc": 585.0,
+   "snap": 4950.6,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 6634.19540229885
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "parent2",
+  "e": 45000,
+  "pe": {
+   "income_tax": -5122.23388671875,
+   "income_tax_before_credits": 2148.0,
+   "eitc": 2870.23388671875,
+   "refundable_ctc": 2252.0,
+   "non_refundable_ctc": 2148.0,
+   "aca_ptc": 4988.275390625,
+   "slcsp": 7264.1953125,
+   "state_income_tax": 0.0,
+   "snap": 0.0,
+   "is_medicaid_eligible": [
+    false,
+    false,
+    false
+   ],
+   "is_chip_eligible": [
+    false,
+    true,
+    true
+   ]
+  },
+  "ours": {
+   "income_tax": -5122.234,
+   "income_tax_before_credits": 2148.0,
+   "eitc": 2870.234,
+   "refundable_ctc": 2252.0,
+   "non_refundable_ctc": 2148.0,
+   "snap": 0.0,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 4969.718854456449
+  }
+ },
+ {
+  "state": "TX",
+  "hh": "couple2",
+  "e": 50000,
+  "pe": {
+   "income_tax": -5968.2958984375,
+   "income_tax_before_credits": 1780.0,
+   "eitc": 3348.2958984375,
+   "refundable_ctc": 2620.0,
+   "non_refundable_ctc": 1780.0,
+   "aca_ptc": 13426.2412109375,
+   "slcsp": 15641.7412109375,
+   "state_income_tax": 0.0,
+   "snap": 822.0,
+   "is_medicaid_eligible": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "is_chip_eligible": [
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  "ours": {
+   "income_tax": -5968.296,
+   "income_tax_before_credits": 1780.0,
+   "eitc": 3348.296,
+   "refundable_ctc": 2620.0,
+   "non_refundable_ctc": 1780.0,
+   "snap": 730.8,
+   "state_income_tax": 0.0,
+   "aca_ptc_at_pe_slcsp": 13413.685188912268
+  }
+ },
+ {
+  "state": "PA",
+  "hh": "single40",
+  "e": 15000,
+  "pe": {
+   "income_tax": -347.2900085449219,
+   "income_tax_before_credits": 0.0,
+   "eitc": 347.2900085449219,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 0.0,
+   "slcsp": 0.0,
+   "state_income_tax": 425.77099609375,
+   "snap": 3450.0,
+   "is_medicaid_eligible": [
+    true
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": -347.29,
+   "income_tax_before_credits": 0.0,
+   "eitc": 347.29,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 3406.8,
+   "state_income_tax": 425.771,
+   "aca_ptc_at_pe_slcsp": 0.0
+  }
+ },
+ {
+  "state": "PA",
+  "hh": "single40",
+  "e": 25000,
+  "pe": {
+   "income_tax": 890.0,
+   "income_tax_before_credits": 890.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "aca_ptc": 4958.4462890625,
+   "slcsp": 6114.396484375,
+   "state_income_tax": 767.5,
+   "snap": 1050.0,
+   "is_medicaid_eligible": [
+    false
+   ],
+   "is_chip_eligible": [
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": 890.0,
+   "income_tax_before_credits": 890.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 0.0,
+   "snap": 1006.8,
+   "state_income_tax": 767.5,
+   "aca_ptc_at_pe_slcsp": 4949.4764239286105
+  }
+ },
+ {
+  "state": "PA",
+  "hh": "parent1",
+  "e": 35000,
+  "pe": {
+   "income_tax": -3766.6220703125,
+   "income_tax_before_credits": 1085.0,
+   "eitc": 2651.6220703125,
+   "refundable_ctc": 1115.0,
+   "non_refundable_ctc": 1085.0,
+   "aca_ptc": 3710.791748046875,
+   "slcsp": 5430.341796875,
+   "state_income_tax": 809.3377685546875,
+   "snap": 1659.0,
+   "is_medicaid_eligible": [
+    false,
+    true
+   ],
+   "is_chip_eligible": [
+    false,
+    false
+   ]
+  },
+  "ours": {
+   "income_tax": -3766.622,
+   "income_tax_before_credits": 1085.0,
+   "eitc": 2651.622,
+   "refundable_ctc": 1115.0,
+   "non_refundable_ctc": 1085.0,
+   "snap": 1582.8,
+   "state_income_tax": 809.3378,
+   "aca_ptc_at_pe_slcsp": 3702.6160038303856
+  }
+ },
+ {
+  "state": "PA",
+  "hh": "parent2",
+  "e": 40000,
+  "pe": {
+   "income_tax": -6738.23388671875,
+   "income_tax_before_credits": 1585.0,
+   "eitc": 3923.23388671875,
+   "refundable_ctc": 2815.0,
+   "non_refundable_ctc": 1585.0,
+   "aca_ptc": 3754.341796875,
+   "slcsp": 5430.341796875,
+   "state_income_tax": 835.6766357421875,
+   "snap": 2910.0,
+   "is_medicaid_eligible": [
+    false,
+    true,
+    false
+   ],
+   "is_chip_eligible": [
+    false,
+    false,
+    true
+   ]
+  },
+  "ours": {
+   "income_tax": -6738.234,
+   "income_tax_before_credits": 1585.0,
+   "eitc": 3923.234,
+   "refundable_ctc": 2815.0,
+   "non_refundable_ctc": 1585.0,
+   "snap": 2833.8,
+   "state_income_tax": 835.6766,
+   "aca_ptc_at_pe_slcsp": 3752.5331417579023
+  }
+ },
+ {
+  "state": "PA",
+  "hh": "parent2",
+  "e": 60000,
+  "pe": {
+   "income_tax": -452.0,
+   "income_tax_before_credits": 3948.0,
+   "eitc": 0.0,
+   "refundable_ctc": 452.0,
+   "non_refundable_ctc": 3948.0,
+   "aca_ptc": 918.341796875,
+   "slcsp": 5430.341796875,
+   "state_income_tax": 1842.0,
+   "snap": 0.0,
+   "is_medicaid_eligible": [
+    false,
+    false,
+    false
+   ],
+   "is_chip_eligible": [
+    false,
+    true,
+    true
+   ]
+  },
+  "ours": {
+   "income_tax": -452.0,
+   "income_tax_before_credits": 3948.0,
+   "eitc": 0.0,
+   "refundable_ctc": 452.0,
+   "non_refundable_ctc": 3948.0,
+   "snap": 0.0,
+   "state_income_tax": 1842.0,
+   "aca_ptc_at_pe_slcsp": 915.2348303132496
+  }
+ },
+ {
+  "state": "PA",
+  "hh": "couple2",
+  "e": 50000,
+  "pe": {
+   "income_tax": -5968.2958984375,
+   "income_tax_before_credits": 1780.0,
+   "eitc": 3348.2958984375,
+   "refundable_ctc": 2620.0,
+   "non_refundable_ctc": 1780.0,
+   "aca_ptc": 9477.4677734375,
+   "slcsp": 11692.9677734375,
+   "state_income_tax": 1200.17041015625,
+   "snap": 1908.0,
+   "is_medicaid_eligible": [
+    false,
+    false,
+    true,
+    false
+   ],
+   "is_chip_eligible": [
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  "ours": {
+   "income_tax": -5968.296,
+   "income_tax_before_credits": 1780.0,
+   "eitc": 3348.296,
+   "refundable_ctc": 2620.0,
+   "non_refundable_ctc": 1780.0,
+   "snap": 1817.4,
+   "state_income_tax": 1200.1704,
+   "aca_ptc_at_pe_slcsp": 9464.911754377163
+  }
+ },
+ {
+  "state": "PA",
+  "hh": "couple2",
+  "e": 100000,
+  "pe": {
+   "income_tax": 3240.0,
+   "income_tax_before_credits": 7640.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 4400.0,
+   "aca_ptc": 1732.9677734375,
+   "slcsp": 11692.9677734375,
+   "state_income_tax": 3070.0,
+   "snap": 0.0,
+   "is_medicaid_eligible": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "is_chip_eligible": [
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  "ours": {
+   "income_tax": 3240.0,
+   "income_tax_before_credits": 7640.0,
+   "eitc": 0.0,
+   "refundable_ctc": 0.0,
+   "non_refundable_ctc": 4400.0,
+   "snap": 0.0,
+   "state_income_tax": 3070.0,
+   "aca_ptc_at_pe_slcsp": 1732.967741935484
+  }
+ }
+]

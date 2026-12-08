@@ -6,7 +6,7 @@
 // The output is an input file for cover.cpp in which F is the interval [Flo, Fhi]. Nothing here is rigorous:
 // cover.cpp checks everything.
 //
-// usage: design4 F Flo Fhi A B au as b d K Ke  < guess   (guess: p (4 numbers) and t (1 number))
+// usage: design4 F Flo Fhi A B au as b d K Ke  < guess   (guess: p (4 numbers), t (1 number), optionally dt/dF)
 //   au, as : u- and s-radius of N0 ;  b, d : u- and s-radius of every H_j ; K, Ke : subdivision for cover.cpp
 //   t : the homoclinic point is q0 = G^3(p + t e_u) (e_u normalised with e_u[0] > 0); t is refined near the guess.
 // stderr: diagnostics and a line "NEXT p1 p2 p3 p4 t" with the continued data.
@@ -67,11 +67,11 @@ int main(int argc, char** argv) {
   // solve(Fv): periodic point p, eigenframe, homoclinic orbit q_0..q_L at parameter Fv (guesses p, tg are updated)
   auto solve = [&](double Fv, bool verbose) -> bool {
   sol.getVectorField().setParameter("F", Fv);
-  for (int it = 0; it < 8; it++) {
+  for (int it = 0; it < 5; it++) {
     DVector r = Pn(p, 2) - p; DMatrix D = DPn(p, 2, 1e-7);
     for (int i = 0; i < 4; i++) D[i][i] -= 1;
     p = p - capd::matrixAlgorithms::gauss(D, r);
-    if (it == 7 && verbose) fprintf(stderr, "newton |r|=%g\n", nrm(r));
+    if (it == 4 && verbose) fprintf(stderr, "newton |r|=%g\n", nrm(r));
   }
   D = DPn(p, 2, 1e-7);
   eu = powerIt(D); if (eu[0] < 0) eu = -eu;
@@ -100,7 +100,7 @@ int main(int argc, char** argv) {
     for (int it = 0; it < 80; it++) { double tm = 0.5 * (t1 + t2); double gm = gk(tm, k); if (gm * g1 > 0) { t1 = tm; g1 = gm; } else t2 = tm; }
     ts = 0.5 * (t1 + t2); return true; };
   double t6;
-  if (!rootnear(tg, 2e-3, 6, 400, t6)) { fprintf(stderr, "no homoclinic sign change (g6) near t=%g\n", tg); return false; }
+  if (!rootnear(tg, 2e-3, 6, 120, t6)) { fprintf(stderr, "no homoclinic sign change (g6) near t=%g\n", tg); return false; }
   // refine: q0 = q0of(t6) + s w (w = tangent of W^u), s = root of the u-coordinate of G^8(q0) (adding s w to a point
   // of size O(1) avoids the loss of precision of p + t e_u with t ~ 1e-7)
   DVector qc = q0of(t6);
@@ -127,17 +127,21 @@ int main(int argc, char** argv) {
   // Step 1: dt/dF from a tiny step (the root t is well conditioned); step 2: centres at F +- hF with hF = 1e-4
   // (the positions q_j have numerical noise ~1e-7 in the unstable direction, so hF must not be too small).
   DVector p0 = p; double t0 = tg;
-  double h1 = 1e-7;
-  if (!solve(F + h1, false)) return 1; double tP = tg; p = p0; tg = t0;
-  if (!solve(F - h1, false)) return 1; double tM = tg; p = p0; tg = t0;
-  double dtdF = (tP - tM) / (2 * h1);
+  double dtdF;
+  if (scanf("%lf", &dtdF) != 1) {   // no guess for dt/dF given: estimate it with a tiny step
+    double h1 = 1e-7;
+    if (!solve(F + h1, false)) return 1; double tP = tg; p = p0; tg = t0;
+    if (!solve(F - h1, false)) return 1; double tM = tg; p = p0; tg = t0;
+    dtdF = (tP - tM) / (2 * h1);
+  }
   double hF = 1e-4;
   tg = t0 + dtdF * hF;
   if (!solve(F + hF, false)) return 1;
-  DVector pP = p; std::vector<DVector> qP = q;
+  DVector pP = p; std::vector<DVector> qP = q; double tPh = tg;
   p = p0; tg = t0 - dtdF * hF;
   if (!solve(F - hF, false)) return 1;
-  DVector pM = p; std::vector<DVector> qM = q;
+  DVector pM = p; std::vector<DVector> qM = q; double tMh = tg;
+  dtdF = (tPh - tMh) / (2 * hF);
   p = p0; tg = t0;
   if (!solve(F, true)) return 1;
   double ts = tg;
@@ -178,10 +182,16 @@ int main(int argc, char** argv) {
     printf("%.17g %.17g %.17g %.17g\n", ru, rs, rs, rs);
     printf("0"); for (int i = 0; i < 4; i++) printf(" %.17g", dc[i]); printf("\n"); };
   emit(p, Fp, au, as, dp);
-  for (int j = A; j <= B; j++) emit(q[j], frame(U[j], S[j]), b, d, dq[j]);
+  // optional per-set scaling of the s-radius: DESIGN_DSCALE="j:factor,j:factor" (j = index of q_j)
+  std::vector<double> dsc(B + 1, 1.0);
+  if (const char* e = getenv("DESIGN_DSCALE")) { std::string str(e); size_t pos = 0;
+    while (pos < str.size()) { size_t c = str.find(':', pos), k = str.find(',', pos); if (k == std::string::npos) k = str.size();
+      int j = atoi(str.substr(pos, c - pos).c_str()); double fct = atof(str.substr(c + 1, k - c - 1).c_str());
+      if (j >= 0 && j <= B) dsc[j] = fct; pos = k + 1; } }
+  for (int j = A; j <= B; j++) emit(q[j], frame(U[j], S[j]), b, d * dsc[j], dq[j]);
   int nH = B - A + 1;
   printf("%d\n0 0 %d %d\n0 1 %d %d\n", nH + 2, K, Ke, K, Ke);
   for (int j = 1; j < nH; j++) printf("%d %d %d %d\n", j, j + 1, K, Ke);
-  printf("%d 0 %d %d\n", nH, K, Ke);
+  printf("%d 0 %d %d\nhalf 2\n", nH, K, Ke);
   return 0;
 }

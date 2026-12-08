@@ -1,5 +1,8 @@
 import Formal.AllEven.HalfTurn
 import Formal.Berndt.S
+import Formal.CliffAtlas.Atlas
+import Formal.CliffAtlas.KFF
+import Formal.CliffAtlas.Model
 import Formal.CoveringVizingGraph.Averaging
 import Formal.CoveringVizingGraph.Packing
 import Formal.CoveringVizingGraph.Path

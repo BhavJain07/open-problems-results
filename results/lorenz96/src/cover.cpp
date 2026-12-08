@@ -43,7 +43,7 @@ bool EXT = false;
 // outward enclosure of a decimal string (rigorous: the real number denoted by the string lies in the result)
 interval decEnclose(const string& t) { double d = atof(t.c_str()); return interval(nextafter(d, -INFINITY), nextafter(d, INFINITY)); }
 
-IVector imageCoords(IPoincareMap& pm, const HSet& S, const IVector& qbox, const HSet& T, interval& rt) {
+IVector imageCoords(IPoincareMap& pm, const HSet& S, const IVector& qbox, const HSet& T, interval& rt, int m = ::m) {
   // initial set: c + E*qmid + E*(q - qmid); represent as C0HOTripletonSet(x, C, r0)
   int d = n - 1;
   // with an interval parameter (EXT), the ODE is extended by the variable F with F' = 0 (last coordinate), so the
@@ -216,6 +216,29 @@ int main() {
     if (!disj) { printf("disjoint(N%d,N%d): FAIL\n", i, j); allok = false; } else ndis++;
   }
   printf("pairwise disjointness: %d of %d pairs certified\n", ndis, ns * (ns - 1) / 2);
+  // transversality of the h-sets themselves: the section coordinate of the vector field has the crossing sign
+  // (dirn) on every N_i (for every F in the parameter interval). The set N_i is enclosed in 4^d sub-boxes.
+  {
+    int nf = 0;
+    for (int i = 0; i < ns; i++) {
+      bool okf = true; const int k = 4; long tot = 1; for (int a = 0; a < d; a++) tot *= k;
+      interval phi = EXT ? PARS[0].val - interval(PARS[0].mid) : interval(0.);
+      for (long id = 0; id < tot && okf; id++) {
+        long t = id; IVector qq(d);
+        for (int a = 0; a < d; a++) { int ia = t % k; t /= k; qq[a] = interval(-H[i].r[a] + 2 * H[i].r[a] * ia / k, -H[i].r[a] + 2 * H[i].r[a] * (ia + 1) / k);
+          if (ia == 0) qq[a].setLeftBound(-H[i].r[a]); if (ia == k - 1) qq[a].setRightBound(H[i].r[a]); }
+        IVector y(ne);
+        for (int l = 0; l < n; l++) { interval s = H[i].c[l] + phi * interval(H[i].dc[l]); for (int a = 0; a < d; a++) s += interval(H[i].E[l][a]) * qq[a]; y[l] = s; }
+        if (EXT) y[n] = PARS[0].val;
+        interval fk = f(y)[K_IDX];
+        if (!(dirn > 0 ? fk.leftBound() > 0 : fk.rightBound() < 0)) okf = false;
+      }
+      if (okf) nf++; else { printf("transversality of N%d: FAIL\n", i); allok = false; }
+    }
+    printf("sets transversal to the section (crossing direction): %d of %d certified\n", nf, ns);
+  }
+  if (getenv("COV_CHECKONLY")) { printf(allok ? "CHECKS OK\n" : "CHECKS FAILED\n"); return allok ? 0 : 2; }
+  interval rtGlobal(0.); bool firstGlobal = true;
   int nr; cin >> nr;
   for (int t = 0; t < nr; t++) {
     int i, j, K, Ke; cin >> i >> j >> K >> Ke;
@@ -276,11 +299,55 @@ int main() {
       stack.push_back({{lo, mid}, depth + 1});
     }
     if (!(smax < 1)) ok = false;
+    if (ok) { rtGlobal = firstGlobal ? rtAll : intervalHull(rtGlobal, rtAll); firstGlobal = false; }
     printf("rel N%d=>N%d: %d image pieces evaluated, %d meet |Q0|<=1, max|Qs| there = %.6g, return time in [%.6g, %.6g]  => %s\n",
            i, j, nev, nin, smax, rtAll.leftBound(), rtAll.rightBound(), ok ? "COVERS" : "FAIL");
     fflush(stdout);
     if (!ok) allok = false;
   }
+  // Half-step disjointness (used for the entropy of the flow): P(N_i) and N_j are disjoint for all i, j, where P is the
+  // first return map (one crossing). N_i is split into HALFK pieces in q0; each image piece must miss N_j in some
+  // normalised coordinate. Enabled when the input contains a final line "half HALFK".
+  string tag; int halfK = 0;
+  if (cin >> tag && tag == "half") cin >> halfK;
+  if (halfK > 0) {
+    // enclosure of P(piece) as a box in R^n (C0 Lohner set, F as an extra variable when EXT), then for each N_j the
+    // normalised chart coordinates B_j (y - c_j - phi dc_j) / r_j of that box must miss [-1,1] in some coordinate.
+    int ne = EXT ? n + 1 : n;
+    vector<bool> pairOk(ns * ns, true);
+    for (int i = 0; i < ns; i++) {
+      for (int p = 0; p < halfK; p++) {
+        double lo = -H[i].r[0] + 2 * H[i].r[0] * p / halfK, hi = -H[i].r[0] + 2 * H[i].r[0] * (p + 1) / halfK;
+        if (p == 0) lo = -H[i].r[0]; if (p == halfK - 1) hi = H[i].r[0];
+        IVector x(ne); IMatrix C(ne, ne); IVector r0(ne);
+        DVector qm(d); IVector qb(d); qb[0] = interval(lo, hi);
+        for (int a = 1; a < d; a++) qb[a] = interval(-H[i].r[a], H[i].r[a]);
+        for (int a = 0; a < d; a++) qm[a] = qb[a].mid().leftBound();
+        for (int l = 0; l < n; l++) { interval s = interval(H[i].c[l]); for (int a = 0; a < d; a++) s += interval(H[i].E[l][a]) * interval(qm[a]);
+          x[l] = s; C[l][0] = (l == K_IDX) ? 1. : 0.; for (int a = 0; a < d; a++) C[l][a + 1] = H[i].E[l][a]; }
+        x[K_IDX] = interval(cval);
+        r0[0] = 0.; for (int a = 0; a < d; a++) r0[a + 1] = qb[a] - interval(qm[a]);
+        interval phi(0.);
+        if (EXT) { interval Fm(PARS[0].mid); phi = PARS[0].val - Fm; x[n] = Fm; C[n][n] = 1.; r0[n] = phi;
+          for (int l = 0; l < n; l++) C[l][n] = H[i].dc[l]; }
+        IVector Y;
+        try { C0HOTripletonSet set(x, C, r0); interval rt; Y = pm(set, rt, 1); }
+        catch (exception& ex) { printf("half-step %d piece %d: exception %s\n", i, p, ex.what()); for (int j = 0; j < ns; j++) pairOk[i * ns + j] = false; continue; }
+        for (int j = 0; j < ns; j++) {
+          IVector dy(n); for (int l = 0; l < n; l++) dy[l] = Y[l] - interval(H[j].c[l]) - phi * interval(H[j].dc[l]);
+          IVector q = H[j].B * dy;
+          bool miss = false;
+          for (int a = 0; a < d; a++) { interval u = q[a + 1] / interval(H[j].r[a]); if (u.leftBound() > 1 || u.rightBound() < -1) miss = true; }
+          if (!miss) pairOk[i * ns + j] = false;
+        }
+      }
+    }
+    int nh = 0;
+    for (int i = 0; i < ns; i++) for (int j = 0; j < ns; j++) {
+      if (pairOk[i * ns + j]) nh++; else { printf("half-step disjointness P(N%d) vs N%d: FAIL\n", i, j); allok = false; } }
+    printf("half-step disjointness P(N_i) cap N_j = empty: %d of %d pairs certified\n", nh, ns * ns);
+  }
+  printf("return time of G on the union of the N_i: [%.10g, %.10g]\n", rtGlobal.leftBound(), rtGlobal.rightBound());
   printf(allok ? "ALL VERIFIED\n" : "NOT ALL VERIFIED\n");
   return allok ? 0 : 2;
 }
