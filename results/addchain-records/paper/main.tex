@@ -4,6 +4,7 @@
 \usepackage{lmodern}
 \usepackage{amssymb}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
@@ -15,58 +16,146 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[Shorter addition chains for cryptographic exponents]{Shorter addition chains for scalar inversion on P-256, P-384 and Curve25519 and for square roots on BLS12-381 and BN254}
+\title[Addition chains in deployed elliptic-curve libraries]{Addition chains for scalar inversion in deployed elliptic-curve libraries: an audit, and a shorter chain for Ed448}
 \author{Bhav Jain}
 \address{Boca Raton, Florida, USA}
 \email{bhavjain7@gmail.com}
-\date{December 10, 2026}
-\subjclass[2020]{Primary 11Y16; Secondary 94A60, 68W30, 90C27}
-\keywords{addition chains, modular inversion, square roots, elliptic curve cryptography, simulated annealing, formal verification}
+\date{December 10, 2026. Version 2; corrects and supersedes version 1}
+\subjclass[2020]{Primary 11Y16; Secondary 94A60, 68W30}
+\keywords{addition chains, modular inversion, square roots, elliptic curve cryptography, Ed448, formal verification}
 
 \begin{document}
 \sloppy
 
 \begin{abstract}
-Cryptographic libraries compute inverses and square roots in prime fields as fixed powers $x\mapsto x^N$, using a hand-optimised or machine-generated addition chain for $N$. The cost is the number of squarings plus multiplications. We give shorter chains for eleven such exponents in wide deployment. Scalar inversion ($N=n-2$) costs $289$ instead of $292$ for the order of NIST P-256, $430$ instead of $433$ for the order of P-384, and $281$ instead of $283$ for the order of Curve25519. The previous chains are Brian Smith's for P-256 and P-384, used in BoringSSL, OpenSSL, Go and ring, and \texttt{addchain}'s for Curve25519 (curve25519-dalek uses a chain of length $284$). For the square-root exponents $(p+1)/4$ and $(p-3)/4$ of the BLS12-381 and BN254 base fields, the costs improve by $3$ to $4$ over the chains in gnark-crypto, Constantine and blst. The Tonelli--Shanks exponents of both scalar fields improve by $2$ and $4$. Inversion modulo the Ed448 group order costs $498$, compared with $504$ for \texttt{addchain} and $551$ for libdecaf. Every new chain also uses fewer multiplications than the chain it replaces. The chains were found by simulated annealing over a dictionary of intermediate powers, combined with an exact dynamic program for the final windowed pass. Each chain was checked by two independent evaluators. The eleven chains of Table~\ref{tab:main} are also checked in Lean~4, together with a general theorem that the program computes $x^N$ in every monoid.
+Cryptographic libraries compute inverses and square roots in prime fields as fixed powers $x\mapsto x^N$, using a hard-coded addition chain for $N$. The cost is the number of squarings $S$ plus multiplications $M$. Version~1 of this note claimed new records for eleven such exponents. Ten of those claims are wrong: shorter chains were already public for all ten, and for two of them (P-256 and P-384 scalar inversion) our chains only tie code already deployed in ring. This version is a correction. It makes two contributions. First, it gives an addition chain of length $498=445S+53M$ for inversion modulo the order $q$ of the Ed448 group (exponent $q-2$). The shortest chain we find in deployed code is libtorsion's ($507=443S+64M$), and the shortest public chain we find is the output of \texttt{addchain} ($504$). The chain is checked by two independent evaluators and in Lean~4. Second, it gives an audit, with commit hashes, of the fixed-exponent chains that fourteen major libraries ship for eleven exponents: scalar inversion on P-256, P-384, Curve25519 and Ed448, and square roots and inversion on the BLS12-381 and BN254 fields. Deployed code lags the best public chains by $8$ to $15$ operations in every case. For example, BoringSSL, AWS-LC, OpenSSL and Go use $292$ operations for P-256 scalar inversion, while a $281$-operation chain is public, and curve25519-dalek uses $284$ for Curve25519 while $275$ is public.
 \end{abstract}
 
 \maketitle
+
+\section*{Correction to version 1}
+
+Version~1 of this note~\cite{v1}, posted on 10 December 2026, claimed that eleven of our chains were ``shorter than every public chain'' for their exponents. This claim was false for ten of the eleven.
+\begin{itemize}
+\item For all ten exponents, shorter chains were already public. Brian Smith supplied a collection of scalar-inversion chains to Neill Clift on 1 November 2026, published on Clift's \emph{Large chains} page~\cite{Clift,SmithNov}. These include $281$ for the P-256 order, $419$ for the P-384 order and $275$ for the Curve25519 order. The GitHub user VerifyHash published chains for P-256 ($281$), P-384 ($418$), Curve25519 ($275$) and all seven BLS12-381 and BN254 exponents on GitHub and Zenodo earlier on 10 December 2026, before our upload~\cite{VHscalar,VHbls,VHbn}. These are also on Clift's page. TTaoGaming's repository~\cite{TTao} had a $421$-step P-384 chain from September 2026.
+\item For P-256 and P-384 scalar inversion, our chains ($289$ and $430$) do not even improve on deployed code. They tie the chains that ring has shipped since 2024 and March 2026, respectively~\cite{ring}, and are $8$ and $12$ longer than the best public chains.
+\item Only the Ed448 claim (exponent $q-2$, length $498$) still holds, as far as we can find (Section~\ref{sec:ed448}).
+\end{itemize}
+The cause was an incomplete check of prior art. We compared against Smith's 2017 web page~\cite{Smith}, the results page of \texttt{addchain}~\cite{addchain} (last changed in 2024), and the chains in library source code. We did not consult Clift's page, which is the current record table for these exponents, or recent preprints and repositories. We also made several factual errors, corrected here:
+\begin{itemize}
+\item We wrote that ring uses Smith's chains of length $292$ (P-256) and $433$ (P-384). It does not: ring ships its own chains of length $289=254S+35M$ and $430=382S+48M$.
+\item We gave the lengths of blst's chains as $461$ ($p-2$) and $458$ ($(p-3)/4$). They are $460$ and $457$.
+\item We wrote that every new chain uses fewer multiplications than the chain it replaces. This is false in three cases: ring's P-256 chain ($35M$, ours $36M$), ring's P-384 chain ($48M$, ours $49M$), and the zkcrypto Tonelli--Shanks chain for BLS12-381 ($42M$, ours $43M$).
+\item We cited curve25519-dalek's $284$ as the deployed Curve25519 scalar chain. Zig's standard library ships a shorter one, of length $283$.
+\item We gave libdecaf's Ed448 scalar inversion as $442S+109M$. The total of $551$ is right, but one table entry is a squaring, so the split is $443S+108M$.
+\end{itemize}
+We thank Brian Smith, VerifyHash and Neill Clift, whose chains and records page supersede most of version~1.
 
 \section{Introduction}
 
 An \emph{addition chain} for $N$ is a sequence $1=a_0<a_1<\dots<a_r=N$ in which every $a_i$ ($i\ge 1$) is a sum $a_j+a_k$ with $j,k<i$~\cite{Knuth2}. Read multiplicatively, it computes $x^N$ in any monoid with $r$ operations. A step with $j=k$ is a squaring and the other steps are multiplications. Finding a shortest chain is hard in general. The closely related problem for addition sequences is NP-complete~\cite{DLS81}, and exact lengths are known only for comparatively small $N$~\cite{Clift11}.
 
-In elliptic-curve and pairing-based cryptography the same few exponents are used billions of times. Fermat inversion $x^{p-2}$ is popular in constant-time code because its running time is independent of $x$. Square roots use $x^{(p+1)/4}$ or $x^{(p-3)/4}$ when $p\equiv 3 \pmod 4$, and Tonelli--Shanks needs $x^{(t-1)/2}$ where $p-1=2^s t$ with $t$ odd. For these fixed exponents, chains have been optimised by hand and by machine. Brian Smith's chains~\cite{Smith} for the field and group orders of Curve25519, P-256, P-384 and secp256k1 are used verbatim in BoringSSL, OpenSSL, Go and ring. The tool \texttt{addchain}~\cite{addchain} runs many heuristics (Bos--Coster~\cite{BosCoster89}, continued fractions, run-length and dictionary methods) and keeps the best result. Its results page lists Smith's chains as the best known lengths, and it generates the chains in gnark-crypto~\cite{gnark}. Constantine~\cite{constantine} and blst~\cite{blst} ship their own generated chains for the BLS12-381 and BN254 fields.
+In elliptic-curve and pairing-based cryptography the same few exponents are used billions of times. Fermat inversion $x^{p-2}$ is popular in constant-time code because its running time does not depend on $x$. Square roots use $x^{(p+1)/4}$ or $x^{(p-3)/4}$ when $p\equiv 3\pmod 4$, and Tonelli--Shanks needs $x^{(t-1)/2}$ where $p-1=2^s t$ with $t$ odd. Chains for these exponents have been optimised by hand~\cite{Smith}, by generic tools such as \texttt{addchain}~\cite{addchain}, and, in 2026, by large searches~\cite{Clift,SmithNov,VHscalar,VHbls,VHbn,TTao}. We use the usual cost measure, $S+M$, which is the length of the chain.
 
-We use the usual cost measure: the number of squarings $S$ plus the number of multiplications $M$, which is the length of the chain.
+This note does two things.
+\begin{enumerate}
+\item It gives a chain of length $498$ for Ed448 scalar inversion. As far as we can find, this is shorter than every public or deployed chain for this exponent (Section~\ref{sec:ed448}).
+\item It records what fourteen widely used libraries actually ship today for eleven exponents, and compares this with the best public chains (Section~\ref{sec:audit}). This audit was done to correct version~1. Its main finding is useful to implementers: deployed code is $8$ to $15$ operations behind the best public chains for every exponent we examined.
+\end{enumerate}
+
+\section{A shorter chain for Ed448 scalar inversion}\label{sec:ed448}
+
+Let $q=2^{446}-13818066809895115352007386748515426880336692474882178609894547503885$ be the prime order of the Ed448 group. Inversion modulo $q$ is used in some signature and threshold protocols and in scalar blinding.
 
 \begin{theorem}\label{thm:main}
-For each exponent $N$ in Table~\ref{tab:main} there is an addition chain for $N$ with the stated numbers of squarings and multiplications. Each of these chains is shorter than every public chain for $N$ that we know of (Section~\ref{sec:prior}). Each also uses fewer multiplications.
+There is an addition chain for $q-2$ of length $498$, with $445$ squarings and $53$ multiplications. It is given in Appendix~\ref{app:chains}.
 \end{theorem}
 
+The proof is the chain itself, checked as described in Section~\ref{sec:verify}. Table~\ref{tab:ed448} lists every other chain for this exponent that we found.
+
 \begin{table}[ht]
-\caption{New chains. $S$ = squarings, $M$ = multiplications. For the previous chains the source is given; the length is recomputed from the source code.}\label{tab:main}
+\caption{Ed448 scalar inversion ($q-2$). Lengths of deployed code are recounted from source at the stated commit.}\label{tab:ed448}
 \small
-\begin{tabular}{@{}lllr@{}}
+\begin{tabular}{@{}llr@{}}
 \toprule
-exponent $N$ & previous best (source) & new $S+M$ & $\Delta$\\
+source & method & $S+M$\\
 \midrule
-P-256 order $n$: $n-2$ & $254+38=292$ (Smith; BoringSSL, OpenSSL, Go) & $253+36=289$ & $-3$\\
-P-384 order $n$: $n-2$ & $381+52=433$ (Smith; ring) & $381+49=430$ & $-3$\\
-Curve25519 order $\ell$: $\ell-2$ & $283$ (\texttt{addchain}); $250+34=284$ (Smith; dalek) & $248+33=281$ & $-2$\\
-BLS12-381 $p$: $(p+1)/4$ & $373+76=449$ (gnark-crypto) & $373+73=446$ & $-3$\\
-BLS12-381 $p$: $(p-3)/4$ & $374+75=449$ (gnark, Constantine); $458$ (blst) & $375+71=446$ & $-3$\\
-BLS12-381 $p$: $p-2$ & $450$ (\texttt{addchain}); $461$ (blst) & $380+68=448$ & $-2$\\
-BN254 $p$: $(p+1)/4$ & $246+54=300$ (gnark-crypto) & $249+48=297$ & $-3$\\
-BN254 $p$: $(p-3)/4$ & $245+56=301$ (gnark, Constantine) & $250+47=297$ & $-4$\\
-BLS12-381 $r$: $(t-1)/2$ & $217+47=264$ (gnark-crypto) & $219+43=262$ & $-2$\\
-BN254 $r$: $(t-1)/2$ & $221+49=270$ (gnark-crypto) & $222+44=266$ & $-4$\\
-Ed448 order $q$: $q-2$ & $504$ (\texttt{addchain}); $551$ (libdecaf) & $445+53=498$ & $-6$\\
+libtorsion~\cite{libtorsion} (\texttt{q448\_sc\_invert}) & fixed chain & $443+64=507$\\
+\texttt{addchain search} 0.4.0~\cite{addchain} & best of its heuristics & $504$\\
+libdecaf~\cite{decaf} (\texttt{scalar\_invert}) & sliding window, width $3$ & $443+108=551$\\
+RustCrypto \texttt{ed448-goldilocks}~\cite{rustcrypto} & binary square-and-multiply & $445+328=773$\\
+OpenSSL, BoringSSL, circl & no scalar inversion & ---\\
+\midrule
+this note & dictionary search (Section~\ref{sec:method}) & $445+53=498$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Since the new chains use fewer multiplications in every case, they are also cheaper under any cost weighting in which a squaring is at most as expensive as a multiplication. The improvements are small in relative terms, $0.7$--$1.5\%$ of the operations of a fixed-exponent power. They cost nothing at run time, however, and the inversion and square-root routines are on the hot paths of signing, hashing to curves and point decompression.
+The new chain is $9$ operations shorter than libtorsion's and $6$ shorter than \texttt{addchain}'s. Compared with libtorsion it uses two more squarings and eleven fewer multiplications, so it is cheaper whenever a squaring costs less than $5.5$ multiplications, which covers every realistic implementation.
+
+\emph{Prior-art check for this exponent.} On 10 December 2026 we checked the following. Clift's page~\cite{Clift} lists scalar inversions only for P-256, Curve25519, secp256k1, P-384 and P-521; its table of further exponents (VerifyHash's 32 contributions) has no Ed448 entry. Smith's 2017 page covers the Goldilocks field prime but not the group order. VerifyHash's GitHub repositories and Zenodo records cover P-256, P-384, Curve25519, secp256k1, BLS12-377, BLS12-381, BN254, BW6-761, the Pasta curves, Jubjub, Bandersnatch and BabyJubjub, but not Ed448. The \texttt{addchain} results page and issue tracker have no Ed448 scalar entry. A GitHub code search for the hexadecimal digits of $q-2$ finds only RustCrypto's binary-exponentiation code, copies and derivatives of it, and test vectors. A shorter chain may still exist in a source we did not find.
+
+The same search also improves \texttt{addchain}'s output for three other Ed448 scalar-field exponents: $(q+1)/4$ ($497$ vs.\ $502$), $(q-3)/4$ ($497$ vs.\ $501$) and $(q-1)/2$ ($499$ vs.\ $503$). We know of no library that uses a fixed chain for these, so we do not claim them as records.
+
+\section{What deployed libraries ship}\label{sec:audit}
+
+We counted the chains in fourteen libraries by transcribing or parsing the shipped code into an exponent tracker: a squaring doubles the exponent and adds $1$ to $S$, and a multiplication adds two exponents and adds $1$ to $M$. Copies and Montgomery conversions are not counted. Every final exponent was checked against the target computed from the curve constants. Public chains were downloaded and replayed with exact integers. Table~\ref{tab:libs} lists the libraries, and Table~\ref{tab:audit} compares them with the best public chains.
+
+\begin{table}[ht]
+\caption{Libraries examined, with the commit read and what each ships for the exponents of Table~\ref{tab:audit}. ``Generic'' means a variable-exponent routine rather than a fixed chain; safegcd is the method of~\cite{BY19}.}\label{tab:libs}
+\footnotesize
+\begin{tabular}{@{}l l p{0.62\textwidth}@{}}
+\toprule
+library & commit & what it ships ($S+M$)\\
+\midrule
+BoringSSL~\cite{boringssl} & \texttt{1d2d3f51} & P-256 order: Smith's 2017 chain, $254+38=292$. P-384: generic windowed exponentiation.\\
+AWS-LC~\cite{awslc} & \texttt{e92948bd} & Same P-256 chain as BoringSSL ($292$). P-384: generic.\\
+OpenSSL~\cite{openssl} & \texttt{4def4d14} & P-256 order: $292$. P-384: \texttt{BN\_mod\_exp\_mont}. Curve448: no scalar inversion.\\
+Go~\cite{golang} & \texttt{aeff46ae} & P-256 order: $254+38=292$. P-384: generic \texttt{bigmod} exponentiation.\\
+ring~\cite{ring} & \texttt{b287c58f} & P-256 order: $254+35=289$ (since 2024, in release 0.17.14). P-384 order: $382+48=430$ (since March 2026).\\
+RustCrypto~\cite{rustcrypto} & \texttt{42d76c29} & \texttt{p256}, \texttt{p384}: safegcd. \texttt{ed448-goldilocks}: binary, $445+328=773$.\\
+curve25519-dalek~\cite{dalek} & \texttt{0040d7b0} & Curve25519 order: $250+34=284$.\\
+Zig std~\cite{zig} & \texttt{18ce961f} & Curve25519 order: $249+34=283$.\\
+gnark-crypto~\cite{gnark} & \texttt{b9ff0436} & BLS12-381 $p$: $(p+1)/4$ $373+76=449$, $(p-3)/4$ $374+75=449$. BN254 $p$: $246+54=300$, $245+56=301$. Tonelli--Shanks: BLS12-381 $r$ $217+47=264$, BN254 $r$ $221+49=270$.\\
+Constantine~\cite{constantine} & \texttt{fef3be67} & $(p-3)/4$: BLS12-381 $374+75=449$, BN254 $245+56=301$. Inversion: GCD.\\
+blst~\cite{blst} & \texttt{4135abfb} & BLS12-381 $p$: $p-2$ $379+81=460$ (default inversion is safegcd), $(p-3)/4$ $377+80=457$.\\
+zkcrypto \texttt{bls12\_381}~\cite{zkcrypto} & \texttt{24f6b89c} & BLS12-381 $p$: $(p+1)/4$ $381+71=452$, $p-2$ $382+73=455$, $(p-3)/4$ $381+72=453$; $r$: $(t-1)/2$ $221+42=263$ (chains added 11 November 2026).\\
+libtorsion~\cite{libtorsion} & \texttt{64eb3cb7} & Orders: P-256 $292$, P-384 $433$, Curve25519 $284$, Ed448 $443+64=507$.\\
+libdecaf~\cite{decaf} & \texttt{41f5d283} & Ed448 order: sliding window, $443+108=551$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Best deployed chain (Table~\ref{tab:libs}) against the best public chain, with the gap, and our version-1 chain with its status. All lengths are $S+M$.}\label{tab:audit}
+\footnotesize
+\begin{tabular}{@{}l l l r l l@{}}
+\toprule
+exponent & best deployed & best public & gap & our v1 chain & status\\
+\midrule
+P-256 $n-2$ & $289$ ring; $292$ others & $281$ \cite{SmithNov,VHscalar} & $8$ & $253+36=289$ & tie with ring\\
+P-384 $n-2$ & $430$ ring & $418$ \cite{VHscalar} & $12$ & $381+49=430$ & tie with ring\\
+Curve25519 $\ell-2$ & $283$ Zig; $284$ dalek & $275$ \cite{SmithNov,VHscalar} & $8$ & $248+33=281$ & superseded\\
+Ed448 $q-2$ & $507$ libtorsion & $498$ (this note) & $9$ & $445+53=498$ & \textbf{new}\\
+BLS12-381 $p$: $(p+1)/4$ & $449$ gnark & $437$ \cite{VHbls} & $12$ & $373+73=446$ & superseded\\
+BLS12-381 $p$: $(p-3)/4$ & $449$ gnark, Constantine & $437$ \cite{VHbls} & $12$ & $375+71=446$ & superseded\\
+BLS12-381 $p$: $p-2$ & $455$ zkcrypto & $440$ \cite{VHbls} & $15$ & $380+68=448$ & superseded\\
+BN254 $p$: $(p+1)/4$ & $300$ gnark & $291$ \cite{VHbn} & $9$ & $249+48=297$ & superseded\\
+BN254 $p$: $(p-3)/4$ & $301$ gnark, Constantine & $291$ \cite{VHbn} & $10$ & $250+47=297$ & superseded\\
+BLS12-381 $r$: $(t-1)/2$ & $263$ zkcrypto & $255$ \cite{VHbls} & $8$ & $219+43=262$ & superseded\\
+BN254 $r$: $(t-1)/2$ & $270$ gnark & $260$ \cite{VHbn} & $10$ & $222+44=266$ & superseded\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The S/M splits of the best public chains are: P-256 $252+29$ (Smith) and $253+28$ (VerifyHash); P-384 $379+39$; Curve25519 $243+32$ (Smith) and $249+26$ (VerifyHash); BLS12-381 $p$ $375+62$ (square roots) and $378+62$ ($p-2$); BN254 $p$ $250+41$; BLS12-381 $r$ $220+35$; BN254 $r$ $221+39$. Each of these has fewer multiplications than the deployed chain it would replace, so it is cheaper under any cost weighting in which a squaring costs no more than a multiplication.
+
+\subsection*{Findings for implementers}
+\begin{itemize}
+\item \emph{Deployed code lags the public records.} For every exponent in Table~\ref{tab:audit} the gap is $8$ to $15$ operations, or about $2$ to $3.5\%$ of a fixed-exponent power. The P-256 order chain in BoringSSL, AWS-LC, OpenSSL and Go ($292$) is $11$ operations longer than the public $281$, and ring's $289$ is $8$ longer. curve25519-dalek's $284$ is $9$ longer than $275$. Most of the shorter public chains appeared in November and December 2026, so this lag is expected. But the chains are drop-in replacements: each computes the same power, and a fixed chain is constant-time by construction.
+\item \emph{Many libraries do not use a fixed chain at all} for some of these exponents. RustCrypto's \texttt{p256} and \texttt{p384} use safegcd. BoringSSL, AWS-LC, OpenSSL and Go invert modulo the P-384 order with generic exponentiation. blst's default inversion is safegcd. For these, a fixed chain matters only where a branch-free sequence of field operations is preferred.
+\item \emph{Ed448 scalar inversion is poorly served.} The deployed costs range from $507$ (libtorsion) to $773$ (RustCrypto, binary exponentiation). The chain of Theorem~\ref{thm:main} would save $9$ operations over libtorsion and $53$ over libdecaf.
+\end{itemize}
 
 \section{Method}\label{sec:method}
 
@@ -93,11 +182,11 @@ We use simulated annealing~\cite{KGV83} over $D$. A move does one of the followi
 \item deletes an element;
 \item replaces an element by a new window.
 \end{itemize}
-The temperature decreases geometrically from $4$ to $0.25$. Evaluating one dictionary takes about $0.2$\,ms for $256$-bit exponents. The P-256 chain was found in a run of $1.5\cdot 10^6$ iterations. The other chains in Table~\ref{tab:main} were found with $1.5\cdot 10^5$ iterations and two random seeds per exponent.
+The temperature decreases geometrically from $4$ to $0.25$. The Ed448 chain was found with $1.5\cdot 10^5$ iterations and two random seeds. The method is close to the dictionary method that Clift's page describes for its earlier P-256 and P-384 chains (lengths $286$ and $431$). Those chains, like ours, were later beaten by evolutionary and dynamic-programming searches~\cite{Clift,SmithNov}. We expect the same to be possible for Ed448.
 
 \section{Verification}\label{sec:verify}
 
-Every chain is written in the text format of \texttt{addchain} (Appendix~\ref{app:chains}) and checked in three ways.
+The Ed448 chain, and each of the ten superseded chains of version~1, is written in the text format of \texttt{addchain} and checked in three ways.
 \begin{enumerate}
 \item \texttt{addchain eval} (v0.4.0) recomputes each chain, its final value and its numbers of doublings and additions.
 \item An independent Python evaluator of the same language recomputes the value and the counts $S$ and $M$.
@@ -105,49 +194,33 @@ Every chain is written in the text format of \texttt{addchain} (Appendix~\ref{ap
 \begin{itemize}
 \item that every operation refers only to earlier values;
 \item that the result equals $N$;
-\item that $N$ has the stated relation to the prime (for example $N=p-2$);
+\item that $N$ has the stated relation to the prime (for example $N=q-2$);
 \item the exact counts $S$ and $M$.
 \end{itemize}
 \end{enumerate}
+All eleven Lean files check without \texttt{sorry} or \texttt{native\_decide}. These checks establish that each chain is correct. They say nothing about whether a chain is a record. For the ten superseded chains, the checks remain valid but the chains are of no practical interest, since shorter chains are public.
 
-\section{Prior chains}\label{sec:prior}
-
-For each exponent we took the previous chains from the source code or the web page in which they are published and recomputed their lengths with our evaluators. These are the sources:
-\begin{itemize}
-\item Brian Smith's page~\cite{Smith}, which converted to the \texttt{addchain} format reproduces the lengths $265,266,396,269$ (field) and $284,292,433,290$ (scalar) quoted by \texttt{addchain}'s results page. These are the chains in curve25519-dalek (scalar inversion), BoringSSL and OpenSSL (P-256 order), Go \texttt{crypto/internal/fips140/nistec} (P-256 order), and ring.
-\item The \texttt{addchain search} command (v0.4.0), run by us on every exponent.
-\item gnark-crypto~\cite{gnark}: the \texttt{element\_exp.go} files of BLS12-381 and BN254, whose ``Operations'' comments we confirmed.
-\item Constantine~\cite{constantine}: the \texttt{invsqrt\_addchain} procedures, evaluated by a small interpreter.
-\item blst~\cite{blst}: \texttt{recip-addchain.h} and \texttt{sqrt-addchain.h}.
-\item libdecaf~\cite{decaf}: its Ed448 scalar inversion is a sliding window of width~$3$. Simulating it exactly, with the table counted, gives $442+109=551$ operations.
-\end{itemize}
-Several other implementations use no fixed chain for these exponents:
-\begin{itemize}
-\item libsodium (current) and the RustCrypto \texttt{p256} and \texttt{k256} crates invert scalars with safegcd~\cite{BY19};
-\item the RustCrypto Ed448 crate uses binary square-and-multiply;
-\item OpenSSL's curve448 code has no scalar inversion.
-\end{itemize}
-We also searched the literature and the web for shorter chains for these exponents and found none.
+The counts of deployed code in Section~\ref{sec:audit} were made with separate transcriptions of each library routine. The public chains were replayed with exact integers: each element is the sum of two earlier elements, the last element is the stated exponent, and the stated $S$ and $M$ match.
 
 \section{Remarks and limitations}
 
 \begin{itemize}
-\item No optimality is claimed. For the scalar orders the lower bound of Sch\"onhage~\cite{Schonhage75} is $\log_2 N+\log_2\nu(N)-2.13$, where $\nu(N)$ is the number of one bits. For the P-256 order it gives only $\ge 262$.
-\item \emph{Unimproved targets.} For the structured field primes (Curve25519, P-256, P-384, P-521, secp256k1 and Ed448 base fields), the same search did not improve on the best known chains: it ties or comes within $2$. For the secp256k1 group order it reaches $290$, which ties Smith's chain but does not beat it.
-\item \emph{Other targets.} We also improved \texttt{addchain}'s output for 36 further deployed exponents, for example P-521 $n-2$ ($578$ vs.\ $583$) and the Pallas and Vesta $p-2$ (by $2$ each). We know of no hand-optimised chains for these exponents, so they are not claimed as records. The full table is part of the data.
-\item Only the number of operations is optimised. The number of temporaries is not, and the new chains use dictionaries of about $10$--$20$ stored powers, similar to the previous ones.
-\item Inverting by an addition chain is not always the fastest method: safegcd~\cite{BY19} is faster on many platforms. Fixed-exponent chains remain in use where a short, branch-free sequence of field operations is preferred, and they remain the standard method for square roots.
+\item No optimality is claimed. Sch\"onhage's lower bound~\cite{Schonhage75} is $\log_2 N+\log_2\nu(N)-2.13$, where $\nu(N)$ is the number of one bits; for $q-2$ it is far below $498$.
+\item \emph{Other exponents from version 1.} Version~1 also listed 36 exponents on which our search beat \texttt{addchain}'s output, without claiming records. Public chains now beat most of these as well. Examples are P-521 $n-2$ (ours $578$, Smith $563$), the Pallas and Vesta $p-2$ (ours $281$ and $280$, VerifyHash $276$ and $275$), and the BLS12-381 and BN254 scalar-field inversions. We withdraw that list as a contribution.
+\item \emph{Coverage of the audit.} We did not count arkworks, mcl, wolfSSL, HACL*, openHiTLS or Firedancer. A GitHub search for the P-256 $n-2$ constant in these found no chain shorter than $289$. Code search covers default branches only. TTaoGaming's $279$-step Curve25519 certificate was not replayed. secp256k1 was not studied.
+\item Only the number of operations is counted. The number of temporaries is not optimised; the Ed448 chain stores about $20$ powers.
+\item Inverting by an addition chain is not always the fastest method; safegcd~\cite{BY19} is faster on many platforms. Fixed chains remain in use where a short, branch-free sequence of field operations is preferred, and they remain the standard method for square roots.
 \end{itemize}
 
 \section{Use of AI tools}\label{sec:ai}
-The search program, the evaluators, the Lean formalisation, the comparison with library sources and the first draft of this note were produced by an AI system (Anthropic Claude) under the author's direction. The correctness of the chains does not depend on this: each chain is a finite object, checked by \texttt{addchain eval}, by a second evaluator and by the Lean kernel.
+The search program, the evaluators, the Lean formalisation, the comparison with library sources, the audit of version~1 and the drafts of both versions of this note were produced by an AI system (Anthropic Claude) under the author's direction. The prior-art error of version~1 arose in that process: the literature check stopped at older sources and was not cross-checked against the current record table. The correctness of the chains does not depend on the AI system: each chain is a finite object, checked by \texttt{addchain eval}, by a second evaluator and by the Lean kernel. The library counts can be reproduced from the listed commits.
 
 \section*{Data availability}
-All chains (in \texttt{addchain} format), the search program, the evaluators, the extracted library chains, the comparison table and the Lean files are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/addchain-records}. Running \texttt{addchain eval} on any chain file reproduces its length and value.
+All chains (in \texttt{addchain} format), the search program, the evaluators, the extracted library chains, the comparison tables, the audit of version~1 (\texttt{BASELINE\_AUDIT.md}) and the Lean files are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/addchain-records}. Running \texttt{addchain eval} on any chain file reproduces its length and value.
 
 \appendix
-\section{The three scalar-inversion chains}\label{app:chains}
-The notation is that of \texttt{addchain}. The literal \texttt{1} is the base. \texttt{x << k} denotes $k$ squarings, \texttt{2*x} one squaring, and \texttt{+} one multiplication.
+\section{The Ed448 scalar-inversion chain}\label{app:chains}
+The notation is that of \texttt{addchain}. The literal \texttt{1} is the base. \texttt{x << k} denotes $k$ squarings, \texttt{2*x} one squaring, and \texttt{+} one multiplication. The ten superseded chains of version~1 are in the data repository.
 
 \input{chains}
 

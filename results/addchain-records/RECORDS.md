@@ -1,5 +1,22 @@
 # Addition-chain costs: prior vs. found (cost = squarings + multiplications)
 
+> **CORRECTION (2026-12-10).** See `BASELINE_AUDIT.md`, which is authoritative. 10 of the 11 "shorter than every public chain" claims below are wrong. Shorter public chains already existed for all ten:
+> - Brian Smith's chains on Neill Clift's page https://additionchains.com/LargeChains.html, supplied 1 Nov 2026: P-256 281, P-384 419, Curve25519 275.
+> - VerifyHash's chains on GitHub and Zenodo, 10 Dec 2026, before our upload: P-256 281, P-384 418, Curve25519 275, BLS12-381 Fp 437/437/440, BN254 Fp 291/291, BLS12-381 Fr TS 255, BN254 Fr TS 260.
+>
+> P-256 (289) and P-384 (430) only **tie** ring's deployed chains. ring does not use Smith's 292/433.
+>
+> **Only Ed448 q-2 = 498 (445S+53M) still stands.** It was re-checked on 2026-12-10 against Clift's page, VerifyHash's repos and Zenodo records, addchain's results and issues, and a GitHub code search. Deployed best is libtorsion 507 (443S+64M); addchain gives 504; libdecaf 551 (443S+108M).
+>
+> Other corrections:
+> - blst counts are 460 (p-2) and 457 ((p-3)/4), not 461/458.
+> - The claim "fewer multiplications" is false for ring P-256, ring P-384 and zkcrypto BLS12-381 Fr TS.
+> - Zig std ships a 283 Curve25519 scalar chain.
+> - Most "category B" improvements over addchain are also beaten by public chains: P-521 n-2 (Smith 563), Pallas/Vesta p-2 (VerifyHash 276/275), and the BLS12-381/BN254 scalar-field inversions.
+>
+> The paper was rewritten as version 2: "Addition chains for scalar inversion in deployed elliptic-curve libraries: an audit, and a shorter chain for Ed448" (`paper/main.tex`). The text below is the original, uncorrected record.
+
+
 Prior sources: `addchain search` v0.4.0 run locally (baseline/), Brian Smith's hand-optimised chains
 (re-evaluated from his page; used verbatim by curve25519-dalek, BoringSSL, Go crypto/internal/nistec, ring),
 gnark-crypto `element_exp.go` (addchain-generated, deployed), blst `*-addchain.h`, Constantine `*_sqrt.nim`

@@ -7,25 +7,35 @@
 \providecommand{\href}[2]{#2}
 \begin{thebibliography}{10}
 
+\bibitem{awslc}
+{Amazon Web Services}, \emph{Aws-lc}, \url{https://github.com/aws/aws-lc},
+  Commit e92948bd; \texttt{crypto/fipsmodule/ec/p256-nistz.c}.
+
 \bibitem{BY19}
 Daniel~J. Bernstein and Bo-Yin Yang, \emph{Fast constant-time gcd computation
   and modular inversion}, IACR Trans. Cryptogr. Hardw. Embed. Syst.
   \textbf{2019} (2019), no.~3, 340--398.
 
-\bibitem{BosCoster89}
-Jurjen Bos and Matthijs Coster, \emph{Addition chain heuristics}, Advances in
-  Cryptology -- CRYPTO '89, Lecture Notes in Comput. Sci., vol. 435, Springer,
-  1990, pp.~400--407.
+\bibitem{Clift}
+Neill~Michael Clift, \emph{Large addition chains},
+  \url{https://additionchains.com/LargeChains.html}, Includes Brian Smith's
+  scalar-inversion chains supplied 1 November 2026 (files dated 2 November
+  2026) and the VerifyHash chains checked 10 December 2026; accessed 10
+  December 2026.
 
 \bibitem{Clift11}
-Neill~Michael Clift, \emph{Calculating optimal addition chains}, Computing
-  \textbf{91} (2011), no.~3, 265--284.
+\bysame, \emph{Calculating optimal addition chains}, Computing \textbf{91}
+  (2011), no.~3, 265--284.
 
 \bibitem{gnark}
 {Consensys}, \emph{gnark-crypto},
-  \url{https://github.com/Consensys/gnark-crypto}, Files
-  \texttt{ecc/*/fp/element\_exp.go}, \texttt{ecc/*/fr/element\_exp.go};
-  accessed December 2026.
+  \url{https://github.com/Consensys/gnark-crypto}, Commit b9ff0436; files
+  \texttt{ecc/*/fp/element\_exp.go}, \texttt{ecc/*/fr/element\_exp.go}.
+
+\bibitem{dalek}
+{dalek-cryptography}, \emph{curve25519-dalek},
+  \url{https://github.com/dalek-cryptography/curve25519-dalek}, Commit
+  0040d7b0; \texttt{src/scalar.rs}, \texttt{montgomery\_invert}.
 
 \bibitem{Lean4}
 Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
@@ -36,11 +46,24 @@ Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
 Peter Downey, Benton Leong, and Ravi Sethi, \emph{Computing sequences with
   addition chains}, SIAM J. Comput. \textbf{10} (1981), no.~3, 638--646.
 
+\bibitem{boringssl}
+{Google}, \emph{Boringssl}, \url{https://boringssl.googlesource.com/boringssl},
+  Commit 1d2d3f51; \texttt{crypto/fipsmodule/ec/p256-nistz.cc.inc}.
+
 \bibitem{decaf}
 Mike Hamburg, \emph{libdecaf / {Ed448-Goldilocks}},
-  \url{https://sourceforge.net/p/ed448goldilocks/}, Function
-  \texttt{scalar\_invert} in \texttt{src/per\_curve/scalar.tmpl.c}; accessed
-  December 2026.
+  \url{https://sourceforge.net/p/ed448goldilocks/}, Commit 41f5d283; function
+  \texttt{scalar\_invert} in \texttt{src/per\_curve/scalar.tmpl.c}.
+
+\bibitem{v1}
+Bhav Jain, \emph{Shorter addition chains for scalar inversion on {P-256},
+  {P-384} and {Curve25519} and for square roots on {BLS12-381} and {BN254}},
+  Zenodo, version 1, 2026, Superseded by the present version.
+
+\bibitem{libtorsion}
+Christopher Jeffrey, \emph{libtorsion},
+  \url{https://github.com/bcoin-org/libtorsion}, Commit 64eb3cb7;
+  \texttt{src/fields/scalar.h}.
 
 \bibitem{KGV83}
 S.~Kirkpatrick, C.~D. Gelatt, and M.~P. Vecchi, \emph{Optimization by simulated
@@ -53,27 +76,86 @@ Donald~E. Knuth, \emph{The art of computer programming, vol. 2: Seminumerical
 \bibitem{addchain}
 Michael~B. McLoughlin, \emph{addchain: Cryptographic addition chain generation
   in {Go}}, \url{https://github.com/mmcloughlin/addchain}, Version 0.4.0;
-  results page \texttt{doc/results.md}.
+  results page \texttt{doc/results.md}, last changed 2024.
 
 \bibitem{constantine}
 Mamy-Andr{\'e} Ratsimbazafy, \emph{Constantine: modular, high-performance,
   zero-dependency cryptography stack},
-  \url{https://github.com/mratsim/constantine}, Files
-  \texttt{constantine/named/constants/*\_sqrt.nim}; accessed December 2026.
+  \url{https://github.com/mratsim/constantine}, Commit fef3be67; files
+  \texttt{constantine/named/constants/*\_sqrt.nim}.
+
+\bibitem{rustcrypto}
+{RustCrypto}, \emph{elliptic-curves},
+  \url{https://github.com/RustCrypto/elliptic-curves}, Commit 42d76c29; crates
+  \texttt{p256}, \texttt{p384}, \texttt{ed448-goldilocks}.
 
 \bibitem{Schonhage75}
 Arnold Sch{\"o}nhage, \emph{A lower bound for the length of addition chains},
   Theoret. Comput. Sci. \textbf{1} (1975), no.~1, 1--12.
 
 \bibitem{Smith}
-Brian Smith, \emph{{ECC} inversion addition chains},
-  \url{https://briansmith.org/ecc-inversion-addition-chains-01}, Accessed
+Brian Smith, \emph{The most efficient known addition chains for field element
+  and scalar inversion},
+  \url{https://briansmith.org/ecc-inversion-addition-chains-01}, 2017, Accessed
   December 2026.
+
+\bibitem{SmithNov}
+\bysame, \emph{Scalar-inversion addition chains for {P-256}, {P-384},
+  {Curve25519} and secp256k1},
+  \url{https://additionchains.com/p256-scalar-inverse-example.txt} and
+  companion files, 2026, Supplied to N.~M.~Clift on 1 November 2026; published
+  on Clift's Large Chains page.
+
+\bibitem{ring}
+Brian Smith et~al., \emph{ring}, \url{https://github.com/briansmith/ring},
+  Commit b287c58f; \texttt{src/ec/suite\_b/ops/p256.rs}, \texttt{p384.rs}.
 
 \bibitem{blst}
 {Supranational}, \emph{blst: multilingual {BLS12-381} signature library},
-  \url{https://github.com/supranational/blst}, Files
-  \texttt{src/recip-addchain.h}, \texttt{src/sqrt-addchain.h}; accessed
-  December 2026.
+  \url{https://github.com/supranational/blst}, Commit 4135abfb; files
+  \texttt{src/recip-addchain.h}, \texttt{src/sqrt-addchain.h}.
+
+\bibitem{golang}
+{The Go Authors}, \emph{The {Go} standard library},
+  \url{https://github.com/golang/go}, Commit aeff46ae;
+  \texttt{src/crypto/internal/fips140/nistec/p256\_ordinv.go}.
+
+\bibitem{openssl}
+{The OpenSSL Project}, \emph{Openssl},
+  \url{https://github.com/openssl/openssl}, Commit 4def4d14;
+  \texttt{crypto/ec/ecp\_nistz256.c}.
+
+\bibitem{TTao}
+{TTaoGaming}, \emph{addition-chain-search},
+  \url{https://github.com/TTaoGaming/addition-chain-search}, P-384 certificate
+  \texttt{chains/p384/certificates/p384\_421.txt}, committed 29 September 2026.
+
+\bibitem{VHbls}
+{VerifyHash}, \emph{{BLS12-381}: constant-time addition chains for base- and
+  scalar-field inversion and square root}, Zenodo, 2026,
+  \url{https://github.com/verifyhash/bls12-381-addition-chains}, 10 December
+  2026.
+
+\bibitem{VHbn}
+\bysame, \emph{{BN254} (alt\_bn128) and {Grumpkin}: constant-time addition
+  chains for base- and scalar-field inversion and square root}, Zenodo, 2026,
+  \url{https://github.com/verifyhash/bn254-addition-chains}, 10 December 2026.
+
+\bibitem{VHscalar}
+\bysame, \emph{Scalar-inversion addition chains: {P-256} (281), {P-384} (418),
+  {Curve25519} (275)}, \url{https://github.com/verifyhash/p256-scalar-inv-281},
+  \url{https://github.com/verifyhash/p384-scalar-inv-418},
+  \url{https://github.com/verifyhash/curve25519-scalar-inv-275}, 2026,
+  Repositories created 10 December 2026, 04:35--11:44 UTC; Zenodo
+  10.5281/zenodo.25033597 (Curve25519).
+
+\bibitem{zig}
+{Zig Software Foundation}, \emph{The {Zig} standard library},
+  \url{https://github.com/ziglang/zig}, Commit 18ce961f;
+  \texttt{lib/std/crypto/25519/scalar.zig}.
+
+\bibitem{zkcrypto}
+{zkcrypto}, \emph{bls12\_381}, \url{https://github.com/zkcrypto/bls12_381},
+  Commit 24f6b89c; \texttt{src/chains/*.rs} (added 11 November 2026).
 
 \end{thebibliography}
