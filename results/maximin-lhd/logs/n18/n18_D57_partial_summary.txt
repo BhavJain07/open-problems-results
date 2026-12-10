@@ -1,0 +1,8 @@
+root_index=43 rc=0 root 7 8 nodes=3946055 sols=0 RESULT NONE n=18 D=57 metric=0 part=43/45 nodes=3946055 sols=0
+root_index=44 rc=0 root 8 8 nodes=4518547 sols=0 RESULT NONE n=18 D=57 metric=0 part=44/45 nodes=4518547 sols=0
+root_index=42 rc=0 root 7 7 nodes=3151036 sols=0 RESULT NONE n=18 D=57 metric=0 part=42/45 nodes=3151036 sols=0
+root_index=41 rc=0 root 6 8 nodes=5692212 sols=0 RESULT NONE n=18 D=57 metric=0 part=41/45 nodes=5692212 sols=0
+root_index=40 rc=0 root 6 7 nodes=9872356 sols=0 RESULT NONE n=18 D=57 metric=0 part=40/45 nodes=9872356 sols=0
+root_index=39 rc=0 root 6 6 nodes=10978848 sols=0 RESULT NONE n=18 D=57 metric=0 part=39/45 nodes=10978848 sols=0
+root_index=38 rc=0 root 5 8 nodes=49068138 sols=0 RESULT NONE n=18 D=57 metric=0 part=38/45 nodes=49068138 sols=0
+root_index=37 rc=0 root 5 7 nodes=87053856 sols=0 RESULT NONE n=18 D=57 metric=0 part=37/45 nodes=87053856 sols=0

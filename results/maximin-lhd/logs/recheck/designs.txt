@@ -1,0 +1,15 @@
+n=4 claimed=6 OK n=4 k=3 metric=l2 min_dist=6
+n=5 claimed=11 OK n=5 k=3 metric=l2 min_dist=11
+n=6 claimed=14 OK n=6 k=3 metric=l2 min_dist=14
+n=7 claimed=17 OK n=7 k=3 metric=l2 min_dist=17
+n=8 claimed=21 OK n=8 k=3 metric=l2 min_dist=21
+n=9 claimed=22 OK n=9 k=3 metric=l2 min_dist=22
+n=10 claimed=27 OK n=10 k=3 metric=l2 min_dist=27
+n=11 claimed=30 OK n=11 k=3 metric=l2 min_dist=30
+n=12 claimed=36 OK n=12 k=3 metric=l2 min_dist=36
+n=13 claimed=41 OK n=13 k=3 metric=l2 min_dist=41
+n=14 claimed=42 OK n=14 k=3 metric=l2 min_dist=42
+n=15 claimed=48 OK n=15 k=3 metric=l2 min_dist=48
+n=16 claimed=50 OK n=16 k=3 metric=l2 min_dist=50
+n=17 claimed=56 OK n=17 k=3 metric=l2 min_dist=56
+OK n=18 k=3 metric=l2 min_dist=56

@@ -1,0 +1,99 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Berge16}
+Pierre Berg\'e, Kaourintin Le~Guiban, Arpad Rimmel, and Joanna Tomasik,
+  \emph{On simulated annealing dedicated to maximin {L}atin hypercube designs},
+  arXiv:1608.07225, 2016.
+
+\bibitem{Biere20}
+Armin Biere, Katalin Fazekas, Mathias Fleury, and Maximilian Heisinger,
+  \emph{{CaDiCaL}, {Kissat}, {Paracooba}, {Plingeling} and {Treengeling}
+  entering the {SAT} competition 2020}, Proceedings of SAT Competition 2020:
+  Solver and Benchmark Descriptions, Department of Computer Science Report
+  Series B, vol. B-2020-1, University of Helsinki, 2020, pp.~51--53.
+
+\bibitem{CruzFilipe17}
+Lu{\'\i}s Cruz-Filipe, Marijn J.~H. Heule, Warren~A. Hunt, Matt Kaufmann, and
+  Peter Schneider-Kamp, \emph{Efficient certified {RAT} verification},
+  Automated Deduction -- CADE 26, Lecture Notes in Computer Science, 2017,
+  pp.~220--236.
+
+\bibitem{GrossoJamaliLocatelli09}
+A.~Grosso, A.~R. M. J.~U. Jamali, and M.~Locatelli, \emph{Finding maximin latin
+  hypercube designs by {I}terated {L}ocal {S}earch heuristics}, European J.
+  Oper. Res. \textbf{197} (2009), no.~2, 541--547.
+
+\bibitem{Husslage06}
+Bart Husslage, Gijs Rennen, Edwin~R. van Dam, and Dick den Hertog,
+  \emph{Space-filling {L}atin hypercube designs for computer experiments},
+  CentER Discussion Paper 2006-18, CentER, Tilburg University, 2006.
+
+\bibitem{Husslage11}
+Bart G.~M. Husslage, Gijs Rennen, Edwin~R. van Dam, and Dick den Hertog,
+  \emph{Space-filling {L}atin hypercube designs for computer experiments},
+  Optim. Eng. \textbf{12} (2011), no.~4, 611--630.
+
+\bibitem{JohnsonMooreYlvisaker90}
+M.~E. Johnson, L.~M. Moore, and D.~Ylvisaker, \emph{Minimax and maximin
+  distance designs}, J. Statist. Plann. Inference \textbf{26} (1990), no.~2,
+  131--148.
+
+\bibitem{LeGuiban18}
+Kaourintin Le~Guiban, Arpad Rimmel, Marc-Antoine Weisser, and Joanna Tomasik,
+  \emph{The first approximation algorithm for the maximin {L}atin hypercube
+  design problem}, Oper. Res. \textbf{66} (2018), no.~1, 253--266.
+
+\bibitem{McKay79}
+M.~D. McKay, R.~J. Beckman, and W.~J. Conover, \emph{A comparison of three
+  methods for selecting values of input variables in the analysis of output
+  from a computer code}, Technometrics \textbf{21} (1979), no.~2, 239--245.
+
+\bibitem{MorrisMitchell95}
+Max~D. Morris and Toby~J. Mitchell, \emph{Exploratory designs for computational
+  experiments}, J. Statist. Plann. Inference \textbf{43} (1995), no.~3,
+  381--402.
+
+\bibitem{RimmelTeytaud14}
+Arpad Rimmel and Fabien Teytaud, \emph{A survey of meta-heuristics used for
+  computing maximin {L}atin hypercube}, Evolutionary Computation in
+  Combinatorial Optimisation (EvoCOP 2014), Lecture Notes in Computer Science,
+  Springer, 2014, pp.~25--36.
+
+\bibitem{SFD}
+\emph{Space-filling designs (website, {T}ilburg {U}niversity)},
+  \url{https://www.spacefillingdesigns.nl}, Website; not reachable (HTTP 503)
+  in December 2026.
+
+\bibitem{TanHeuleMyreen21}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{{cake\_lpr}:
+  verified propagation redundancy checking in {CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in
+  Computer Science, 2021, pp.~223--241.
+
+\bibitem{vanDam07}
+Edwin~R. van Dam, Bart Husslage, Dick den Hertog, and Hans Melissen,
+  \emph{Maximin {L}atin hypercube designs in two dimensions}, Oper. Res.
+  \textbf{55} (2007), no.~1, 158--169.
+
+\bibitem{vanDam09}
+Edwin~R. van Dam, Gijs Rennen, and Bart Husslage, \emph{Bounds for maximin
+  {L}atin hypercube designs}, Oper. Res. \textbf{57} (2009), no.~3, 595--608.
+
+\bibitem{VazquezXu24}
+Alan Vazquez and Hongquan Xu, \emph{An integer programming algorithm for
+  constructing maximin distance designs from good lattice point sets}, Statist.
+  Sinica, 2024.
+
+\bibitem{WangXiaoXu18}
+Lin Wang, Qian Xiao, and Hongquan Xu, \emph{Optimal maximin {$L_1$}-distance
+  {L}atin hypercube designs based on good lattice point designs}, Ann. Statist.
+  \textbf{46} (2018), no.~6B, 3741--3766.
+
+\end{thebibliography}

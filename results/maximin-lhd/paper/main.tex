@@ -1,0 +1,188 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dist}{\operatorname{d}}
+\newcommand{\fold}{\operatorname{fold}}
+
+\title[Optimal maximin Latin hypercube designs]{Optimal three-dimensional maximin Latin hypercube designs with \texorpdfstring{$16$}{16} and \texorpdfstring{$17$}{17} points}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 10, 2026}
+\subjclass[2020]{Primary 62K05; Secondary 05B15, 90C27, 68R05}
+\keywords{Latin hypercube designs, maximin distance, computer experiments, exhaustive search, symmetry breaking, computer-assisted proof}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+A three-dimensional Latin hypercube design with $n$ points is a set of $n$ points in $\{0,\dots,n-1\}^3$ whose three coordinates are each a permutation of $\{0,\dots,n-1\}$. We determine the largest possible minimum squared Euclidean distance between two points of such a design for $n=16$ and $n=17$: it is $50$ and $56$ respectively. Both values were known as best values found by heuristics; optimality had been established only for $n\le 15$. The proofs are exhaustive searches that use the full symmetry group of the cube (of order $48$) through a canonical form based on the six face points of a design. For both values of $n$ the search was run by two independently written programs, which agree. The search method was validated against brute force and against the known optimal values for $n\le 15$. For $n\le 12$ we also give SAT-based proofs whose LRAT certificates are checked by the formally verified checker \texttt{cake\_lpr}. For $n=18$, where the best known value is $57$, a search for designs with minimum squared distance $58$ has excluded $23$ of the $45$ canonical starting points.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Latin hypercube designs~\cite{McKay79} are widely used to choose the input points of computer experiments. Among them, \emph{maximin} designs, which maximize the smallest distance between two design points~\cite{JohnsonMooreYlvisaker90,MorrisMitchell95}, are a standard choice. Normalising the grid, a $k$-dimensional Latin hypercube design (LHD) with $n$ points is a set $P\subset\{0,\dots,n-1\}^k$ of $n$ points such that, for each coordinate, the $n$ values taken by the points are all distinct. For $k=3$ and the squared Euclidean distance
+\[
+\dist(p,q)=\sum_{i=1}^3 (p_i-q_i)^2,
+\]
+we write
+\[
+D^*(n)=\max_P\ \min_{p\ne q\in P}\dist(p,q),
+\]
+the maximum being over all three-dimensional LHDs with $n$ points.
+
+For $k=2$, van Dam, Husslage, den Hertog and Melissen~\cite{vanDam07} determined maximin LHDs completely for several distance measures. For $k\ge 3$ exact values are known only for small $n$. Upper bounds are given by van Dam, Rennen and Husslage~\cite{vanDam09}. According to Husslage, Rennen, van Dam and den Hertog~\cite{Husslage11}, the three-dimensional designs with up to $15$ points have been verified to be optimal by branch and bound, with reference to~\cite{vanDam09}. Beyond that, the tabulated values are the best ones found by heuristics: periodic designs and simulated annealing in~\cite{Husslage06,Husslage11}, iterated local search~\cite{GrossoJamaliLocatelli09}, and further metaheuristics~\cite{RimmelTeytaud14,Berge16}. The table of~\cite[Table~3]{Husslage06} lists $50$ for $n=16$ and $53$ for $n=17$. Later heuristic work improved the latter: the table of best scores in Berg\'e et al.~\cite[Table~4]{Berge16} lists $50$, $56$ and $57$ for $n=16,17,18$, and states that for $k=3$ the previous results of~\cite{RimmelTeytaud14} were not improved. Related exact and constructive work for other distances includes~\cite{WangXiaoXu18,VazquezXu24} for the $L_1$ distance; approximation algorithms are studied in~\cite{LeGuiban18}.
+
+\begin{theorem}\label{thm:main}
+$D^*(16)=50$ and $D^*(17)=56$.
+\end{theorem}
+
+The lower bounds are attained by the designs in Table~\ref{tab:designs}. The upper bounds state that there is no three-dimensional LHD with $16$ points and minimum squared distance at least $51$, and none with $17$ points and minimum squared distance at least $57$. They are proved by an exhaustive search (Sections~\ref{sec:sym}--\ref{sec:search}). For both values of $n$ it was carried out by two independently written programs, which agree (Section~\ref{sec:runs}).
+
+The design for $n=17$ in Table~\ref{tab:designs} was found by our exhaustive search itself, not by a heuristic; it has the same value as the best design reported in~\cite{Berge16}, and we have not compared the two designs. The same method reproduces all values $D^*(n)$ for $4\le n\le 15$ (Table~\ref{tab:results}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}c@{\qquad}c@{}}
+\toprule
+$n=16$, min.\ squared distance $50$ & $n=17$, min.\ squared distance $56$\\
+\midrule
+\begin{tabular}[t]{@{}l@{}}
+$(0,7,11)$, $(1,2,5)$, $(2,13,3)$, $(3,14,10)$,\\
+$(4,1,12)$, $(5,6,0)$, $(6,8,7)$, $(7,9,14)$,\\
+$(8,0,4)$, $(9,12,2)$, $(10,15,9)$, $(11,3,15)$,\\
+$(12,5,1)$, $(13,4,8)$, $(14,10,13)$, $(15,11,6)$
+\end{tabular}
+&
+\begin{tabular}[t]{@{}l@{}}
+$(0,2,6)$, $(1,9,11)$, $(2,6,0)$, $(3,13,5)$,\\
+$(4,16,12)$, $(5,3,13)$, $(6,0,2)$, $(7,7,7)$,\\
+$(8,10,14)$, $(9,11,1)$, $(10,14,8)$, $(11,1,9)$,\\
+$(12,4,16)$, $(13,5,3)$, $(14,8,10)$, $(15,15,15)$,\\
+$(16,12,4)$
+\end{tabular}\\
+\bottomrule
+\end{tabular}
+\caption{Optimal designs. Each list contains $n$ points; each coordinate runs through $\{0,\dots,n-1\}$.}
+\label{tab:designs}
+\end{table}
+
+\section{Symmetry and a canonical form}\label{sec:sym}
+
+Let $R=n-1$. The hyperoctahedral group $G$ of order $48$ acts on $\{0,\dots,R\}^3$ by permuting the three coordinates and by reflections $c\mapsto R-c$ of individual coordinates. It maps LHDs to LHDs and preserves all pairwise distances, hence the minimum distance.
+
+Let $P$ be an LHD. For each axis $i\in\{1,2,3\}$ and each side $s\in\{0,R\}$ there is exactly one point of $P$ whose $i$-th coordinate equals $s$; we call it the \emph{face point} of the face $(i,s)$. Put $\fold(c)=\min(c,R-c)$. If the other two coordinates of the face point are $u$ and $v$, the \emph{face key} of $(i,s)$ is the pair
+\[
+\kappa(i,s)=\bigl(\min(\fold u,\fold v),\ \max(\fold u,\fold v)\bigr),
+\]
+and keys are compared lexicographically.
+
+\begin{lemma}[Canonical form]\label{lem:canon}
+Every $G$-orbit of LHDs contains a design $P$ such that
+\begin{enumerate}
+\item the face $x=0$ has the smallest face key among the six faces, and
+\item its face point is $(0,y_0,z_0)$ with $y_0\le z_0\le \lfloor R/2\rfloor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every $g\in G$ maps faces to faces, and the key of the face $g(F)$ in $g(P)$ equals the key of $F$ in $P$: a reflection of one of the two other coordinates does not change $\fold$; a reflection of the face's own axis exchanges the face with the opposite face but leaves the other two coordinates of its face point unchanged; and a permutation of the axes only reorders the pair, which the key sorts. Choose a face $F$ of minimal key. Since $G$ acts transitively on the six faces, some $g$ maps $F$ to the face $x=0$, which gives (1). Now apply elements fixing this face: reflect the $y$-coordinate if $y_0>R-y_0$ and the $z$-coordinate if $z_0>R-z_0$, so that $y_0=\fold(y_0)$ and $z_0=\fold(z_0)$, and then exchange $y$ and $z$ if $y_0>z_0$. These steps do not change any key, so (1) still holds, and now (2) holds.
+\end{proof}
+
+So if some LHD has minimum distance at least $D$, then some LHD in canonical form does. In a canonical design every face point other than $(0,y_0,z_0)$ has key at least $(y_0,z_0)$. This restricts the face point with $x=R$, the face points with $y\in\{0,R\}$ and those with $z\in\{0,R\}$. For $n=17$ there are $45$ admissible pairs $(y_0,z_0)$, against $17^2=289$ choices of the first point without symmetry breaking, and the key condition removes further cells on all six faces.
+
+\section{The exhaustive search}\label{sec:search}
+
+To decide whether an LHD with minimum distance at least $D$ exists, the program \texttt{dfs} fills the points in the order of their first coordinate $x=0,1,\dots,R$; the point of row $x$ is $(x,y_x,z_x)$, and row $0$ is fixed to a root $(0,y_0,z_0)$ as in Lemma~\ref{lem:canon}. For every unfilled row $x$ and every $y$ it maintains a bit set $F[x][y]$ of forbidden values of $z$.
+
+\begin{lemma}[Invariant]\label{lem:inv}
+When row $x$ is about to be filled, bit $z$ of $F[x][y]$ is set if and only if the cell $(x,y,z)$ violates a key condition of Lemma~\ref{lem:canon}, or lies at squared distance less than $D$ from an already placed point.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Key violations are set once, before the search. When a point $(x',y',z')$ is placed, the program marks, in each row $x'+\delta$ with $1\le\delta\le W$, the cells $(x'+\delta,y'\pm\varepsilon,z)$ with $|z-z'|\le h(\delta,\varepsilon)$, where $h(\delta,\varepsilon)$ is the largest $t\ge0$ with $\delta^2+\varepsilon^2+t^2<D$ (and the row is skipped if there is none). For fixed $\delta,\varepsilon$ the set of such $t$ is an interval $[0,h]$, since the distance increases with $|z-z'|$, and $h$ is non-increasing in $\varepsilon$, so the scan over $\varepsilon$ may stop at the first $\varepsilon$ without such $t$. Here $W$ is the largest $\delta$ for which any cell is at distance less than $D$, so rows further away are not affected. The modified rows are saved and restored on backtracking.
+\end{proof}
+
+A cell is a candidate for row $x$ if its $y$ and $z$ values are unused and its bit is clear. Every pair of points is checked when the later one is placed, so every leaf is an LHD in canonical form with minimum distance at least $D$. The search prunes a branch in two cases only: (a) some row within distance $W$ below the current row has no candidate left; (b) when all remaining rows are within that window, some unused value of $y$ has no candidate cell in any remaining row. Forbidden sets only grow along a branch, so in both cases the branch has no completion. Hence, if the search over all admissible roots ends without a solution, there is no canonical design with minimum distance at least $D$, and by Lemma~\ref{lem:canon} no design at all.
+
+\subsection*{The second program}
+The program \texttt{dfs2} was written separately and shares no code or data structures with \texttt{dfs}. It keeps, for every cell, a counter of placed points at distance less than $D$, updated by explicit distance evaluations; it checks the key conditions when a point is placed rather than in advance; and its forward check scans all remaining rows. It has a second mode that breaks only the $8$ reflections, by requiring $y_0<y_R$, $z_0<z_R$ and $y_0+y_R\le R$. (Given any design, reflect $y$ or $z$ to obtain the first two conditions; if then $y_0+y_R>R$, apply the central inversion, which keeps the first two and replaces $y_0+y_R$ by $2R-(y_0+y_R)<R$.)
+
+\subsection*{SAT certificates for \texorpdfstring{$n\le 12$}{n<=12}}
+For $n\le 12$ the nonexistence statements were also proved by a SAT solver. The two permutations $x\mapsto y_x$ and $x\mapsto z_x$ are encoded by permutation matrices. For each pair of rows, order-encoded variables state that $|y_i-y_j|\le t$ and $|z_i-z_j|\le t$, and one clause for each pair of thresholds excludes the combinations with distance less than $D$. The reflection breaking of \texttt{dfs2} is added. CaDiCaL~\cite{Biere20} produced LRAT proofs~\cite{CruzFilipe17} of unsatisfiability, which were checked with \texttt{cake\_lpr}~\cite{TanHeuleMyreen21}. Beyond $n=12$ this is much slower than the direct search; for instance, for $n=13$ a single cube of the instance took about $10$ seconds, while the whole search with \texttt{dfs} takes about half a second.
+
+\section{Validation}\label{sec:valid}
+
+\begin{itemize}
+\item \emph{Brute force.} For $n=4,5,6$ and several $D$, a Python script enumerates all $(n!)^2$ designs and counts those with minimum distance at least $D$; the counts agree exactly with the solutions listed by \texttt{dfs} with symmetry breaking switched off.
+\item \emph{Orbits.} For $n\in\{7,9,10\}$ and several $D$, all solutions without symmetry breaking were enumerated and grouped into $G$-orbits (up to $39{,}672$ solutions in $849$ orbits). Every orbit contains a design found by \texttt{dfs} with symmetry breaking, and every design found is a genuine solution. This checks Lemma~\ref{lem:canon} and its implementation empirically.
+\item \emph{Known values.} For $4\le n\le 15$ both programs exclude $D^*(n)+1$, and a design with value $D^*(n)$ is known to us (found by \texttt{dfs} for $n\le 14$ and by simulated annealing for $n=15$), so the method reproduces the known optimal values (Table~\ref{tab:results}).
+\item \emph{Designs.} Every design was checked by a separate short script that verifies the permutation property and computes all pairwise distances.
+\end{itemize}
+
+\section{Computations}\label{sec:runs}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrlll@{}}
+\toprule
+$n$ & $D^*(n)$ & previous status & exclusion of $D^*(n)+1$ & nodes (\texttt{dfs}) \\
+\midrule
+4--12 & see text & proved optimal~\cite{Husslage11} & \texttt{dfs}, \texttt{dfs2}, LRAT & \\
+13 & 41 & proved optimal~\cite{Husslage11} & \texttt{dfs}, \texttt{dfs2} & $1.2\times10^6$ \\
+14 & 42 & proved optimal~\cite{Husslage11} & \texttt{dfs}, \texttt{dfs2} & $2.5\times10^7$ \\
+15 & 48 & proved optimal~\cite{Husslage11} & \texttt{dfs}, \texttt{dfs2} & $1.1\times10^8$ \\
+16 & \textbf{50} & best known~\cite{Berge16} & \texttt{dfs}, \texttt{dfs2} & $3.25\times10^9$ \\
+17 & \textbf{56} & best known~\cite{Berge16} & \texttt{dfs}, \texttt{dfs2} & $1.95\times10^9$ \\
+18 & $\ge 57$ & best known $57$~\cite{Berge16} & $23/45$ roots (Section~\ref{sec:n18}) & \\
+\bottomrule
+\end{tabular}
+\caption{Values for $k=3$ and squared Euclidean distance. For $n=4,\dots,12$ the values are $6,11,14,17,21,22,27,30,36$.}
+\label{tab:results}
+\end{table}
+
+The runs for $n=16$ and $n=17$ were split by root into two parts. For $n=16$ and $D=51$, \texttt{dfs} visited $3.25\times10^9$ nodes in about $15.5$ CPU minutes; for $n=17$ and $D=57$ it visited $1.95\times10^9$ nodes in about $11$ CPU minutes. In the face-key mode \texttt{dfs2} visited $1.97\times10^9$ nodes for $n=17$, $D=57$ (about $2.2$ CPU hours); the slight difference in node counts comes from the different forward checks. For $n=16$, $D=51$, \texttt{dfs2} in face-key mode visited $3.31\times10^9$ nodes (about $2.8$ CPU hours per part, run at low priority on a shared machine) and found no design. Thus both programs agree on every instance with $n\le 17$. For $n=17$ the search for $D=55$ (run before the value was known) found the design of Table~\ref{tab:designs}, which has minimum distance $56$. For this note the designs, the LRAT certificates for $n\le 12$ and the runs of both programs for $n\le 15$ were repeated, with the same verdicts.
+
+The search tree is widest at mid-depth (for $n=15$ at rows $6$--$7$). The pruning acts only within $W$ rows of the last placed point, and for $D\approx 50$ this window is $W=7$ rows, so for $n\ge 18$ most branches survive until late. This is why $n=18$ is much harder.
+
+\subsection{The case \texorpdfstring{$n=18$}{n=18}}\label{sec:n18}
+The best value known for $n=18$ is $57$~\cite[Table~4]{Berge16}; our simulated annealing found only $56$. To decide whether $D^*(18)=57$ one has to exclude $D=58$. With $R=17$ there are $45$ canonical roots $(0,y_0,z_0)$, $y_0\le z_0\le 8$. At the time of writing \texttt{dfs} has completed $23$ roots, namely the $21$ roots with $y_0\ge 3$ and the roots $(2,7)$ and $(2,8)$, about $5.9\times10^9$ nodes in total, and found no design with minimum distance at least $58$. The remaining $22$ roots, with $y_0\le 2$, are the largest: the root sizes grow quickly as $y_0$ decreases (from $8.0\times10^8$ nodes for $(3,3)$ to $1.4\times10^9$ for $(2,7)$), and by extrapolation from $n=17$ the remaining work is of the order of $10^{11}$ nodes, that is several CPU days. So whether $D^*(18)=57$ remains open; we only claim that no design with minimum distance at least $58$ has a canonical form with one of the completed roots.
+
+\section{Remarks and limitations}
+
+\begin{itemize}
+\item The proof of Theorem~\ref{thm:main} is a computer search without an independently checkable certificate. Its correctness rests on Lemmas~\ref{lem:canon} and~\ref{lem:inv}, on the agreement of two independently written programs (for $n=17$; for $n=16$ only one program has completed), and on the validation of Section~\ref{sec:valid}. The LRAT certificates cover only $n\le 12$.
+\item The values $50$ and $56$ were already known as best heuristic values; the contribution here is the proof of optimality. We state the previous status as found in~\cite{Husslage06,Berge16}. The website~\cite{SFD}, which hosts the tables of best known designs, could not be reached while this note was written, and archived copies do not contain the tables, so we could not check whether it lists the same values.
+\item We did not consult the branch-and-bound computations of~\cite{vanDam09} directly; the statement that $D^*(n)$ was known for $n\le 15$ is taken from~\cite{Husslage11}.
+\item Only the squared Euclidean distance in dimension $3$ was treated. The programs also support the $L_1$ and $L_\infty$ distances, but no results for them are claimed here.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The search programs, the SAT encoding, the validation scripts and the first drafts of the proofs and of this note were produced by an AI system (Anthropic Claude) under the author's direction. The claims and the references were re-checked in separate AI-assisted sessions. The correctness of the computation rests on the arguments given above and on the agreement of the independent programs and of the validation runs.
+
+\section*{Data availability}
+The designs, both search programs, the SAT encoder, the LRAT logs, the validation scripts and the logs of all runs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/maximin-lhd}. The search for $n=17$ is repeated with \texttt{dfs 17 57 0 p 2} for $p=0,1$ and should print \texttt{RESULT NONE} twice.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

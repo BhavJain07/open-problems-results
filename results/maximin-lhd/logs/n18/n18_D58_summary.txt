@@ -1,0 +1,26 @@
+root_index=44 rc=0 root 8 8 nodes=2742819 sols=0 RESULT NONE n=18 D=58 metric=0 part=44/45 nodes=2742819 sols=0
+root_index=43 rc=0 root 7 8 nodes=2194308 sols=0 RESULT NONE n=18 D=58 metric=0 part=43/45 nodes=2194308 sols=0
+root_index=42 rc=0 root 7 7 nodes=1571359 sols=0 RESULT NONE n=18 D=58 metric=0 part=42/45 nodes=1571359 sols=0
+root_index=41 rc=0 root 6 8 nodes=2179740 sols=0 RESULT NONE n=18 D=58 metric=0 part=41/45 nodes=2179740 sols=0
+root_index=40 rc=0 root 6 7 nodes=2547805 sols=0 RESULT NONE n=18 D=58 metric=0 part=40/45 nodes=2547805 sols=0
+root_index=39 rc=0 root 6 6 nodes=1254604 sols=0 RESULT NONE n=18 D=58 metric=0 part=39/45 nodes=1254604 sols=0
+root_index=38 rc=0 root 5 8 nodes=10121138 sols=0 RESULT NONE n=18 D=58 metric=0 part=38/45 nodes=10121138 sols=0
+root_index=37 rc=0 root 5 7 nodes=14904348 sols=0 RESULT NONE n=18 D=58 metric=0 part=37/45 nodes=14904348 sols=0
+root_index=36 rc=0 root 5 6 nodes=10035391 sols=0 RESULT NONE n=18 D=58 metric=0 part=36/45 nodes=10035391 sols=0
+root_index=35 rc=0 root 5 5 nodes=8692384 sols=0 RESULT NONE n=18 D=58 metric=0 part=35/45 nodes=8692384 sols=0
+root_index=34 rc=0 root 4 8 nodes=37587773 sols=0 RESULT NONE n=18 D=58 metric=0 part=34/45 nodes=37587773 sols=0
+root_index=33 rc=0 root 4 7 nodes=46834347 sols=0 RESULT NONE n=18 D=58 metric=0 part=33/45 nodes=46834347 sols=0
+root_index=32 rc=0 root 4 6 nodes=77572436 sols=0 RESULT NONE n=18 D=58 metric=0 part=32/45 nodes=77572436 sols=0
+root_index=31 rc=0 root 4 5 nodes=93063569 sols=0 RESULT NONE n=18 D=58 metric=0 part=31/45 nodes=93063569 sols=0
+root_index=30 rc=0 root 4 4 nodes=114105244 sols=0 RESULT NONE n=18 D=58 metric=0 part=30/45 nodes=114105244 sols=0
+root_index=29 rc=0 root 3 8 nodes=218455992 sols=0 RESULT NONE n=18 D=58 metric=0 part=29/45 nodes=218455992 sols=0
+root_index=28 rc=0 root 3 7 nodes=316742221 sols=0 RESULT NONE n=18 D=58 metric=0 part=28/45 nodes=316742221 sols=0
+root_index=27 rc=0 root 3 6 nodes=495172976 sols=0 RESULT NONE n=18 D=58 metric=0 part=27/45 nodes=495172976 sols=0
+root_index=26 rc=0 root 3 5 nodes=602612107 sols=0 RESULT NONE n=18 D=58 metric=0 part=26/45 nodes=602612107 sols=0
+root_index=25 rc=0 root 3 4 nodes=713580569 sols=0 RESULT NONE n=18 D=58 metric=0 part=25/45 nodes=713580569 sols=0
+root_index=24 rc=0 root 3 3 nodes=798374350 sols=0 RESULT NONE n=18 D=58 metric=0 part=24/45 nodes=798374350 sols=0
+root_index=23 rc=0 root 2 8 nodes=972362908 sols=0 RESULT NONE n=18 D=58 metric=0 part=23/45 nodes=972362908 sols=0 cpu_user 460.03
+root_index=22 rc=0 root 2 7 nodes=1402978571 sols=0 RESULT NONE n=18 D=58 metric=0 part=22/45 nodes=1402978571 sols=0 cpu_user 650.60
+root_index=19 rc=143 time: command terminated abnormally  cpu_user 7.61
+root_index=21 rc=143 time: command terminated abnormally  cpu_user 731.63
+root_index=20 rc=143 time: command terminated abnormally  cpu_user 272.13

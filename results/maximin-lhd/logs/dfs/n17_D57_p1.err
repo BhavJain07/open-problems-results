@@ -1,0 +1,25 @@
+root 0 1 nodes=135129445 sols=0
+root 0 3 nodes=133776562 sols=0
+root 0 5 nodes=130921088 sols=0
+root 0 7 nodes=137265453 sols=0
+root 1 1 nodes=139622703 sols=0
+root 1 3 nodes=98215801 sols=0
+root 1 5 nodes=62846551 sols=0
+root 1 7 nodes=42460984 sols=0
+root 2 2 nodes=31011482 sols=0
+root 2 4 nodes=23397971 sols=0
+root 2 6 nodes=12538156 sols=0
+root 2 8 nodes=5272970 sols=0
+root 3 4 nodes=4615290 sols=0
+root 3 6 nodes=2001547 sols=0
+root 3 8 nodes=737188 sols=0
+root 4 5 nodes=257973 sols=0
+root 4 7 nodes=138957 sols=0
+root 5 5 nodes=26064 sols=0
+root 5 7 nodes=111842 sols=0
+root 6 6 nodes=78210 sols=0
+root 6 8 nodes=107614 sols=0
+root 7 8 nodes=177730 sols=0
+real 353.08
+user 334.76
+sys 4.59
