@@ -1,0 +1,115 @@
+@book{Knuth2,
+  author    = {Knuth, Donald E.},
+  title     = {The Art of Computer Programming, Vol. 2: Seminumerical Algorithms},
+  edition   = {3rd},
+  publisher = {Addison-Wesley},
+  year      = {1997}
+}
+@article{DLS81,
+  author  = {Downey, Peter and Leong, Benton and Sethi, Ravi},
+  title   = {Computing sequences with addition chains},
+  journal = {SIAM J. Comput.},
+  volume  = {10},
+  number  = {3},
+  year    = {1981},
+  pages   = {638--646},
+  doi     = {10.1137/0210047}
+}
+@article{Clift11,
+  author  = {Clift, Neill Michael},
+  title   = {Calculating optimal addition chains},
+  journal = {Computing},
+  volume  = {91},
+  number  = {3},
+  year    = {2011},
+  pages   = {265--284},
+  doi     = {10.1007/s00607-010-0118-8}
+}
+@article{Schonhage75,
+  author  = {Sch{\"o}nhage, Arnold},
+  title   = {A lower bound for the length of addition chains},
+  journal = {Theoret. Comput. Sci.},
+  volume  = {1},
+  number  = {1},
+  year    = {1975},
+  pages   = {1--12},
+  doi     = {10.1016/0304-3975(75)90008-0}
+}
+@inproceedings{BosCoster89,
+  author    = {Bos, Jurjen and Coster, Matthijs},
+  title     = {Addition chain heuristics},
+  booktitle = {Advances in Cryptology -- CRYPTO '89},
+  series    = {Lecture Notes in Comput. Sci.},
+  volume    = {435},
+  publisher = {Springer},
+  year      = {1990},
+  pages     = {400--407},
+  doi       = {10.1007/0-387-34805-0_37}
+}
+@article{KGV83,
+  author  = {Kirkpatrick, S. and Gelatt, C. D. and Vecchi, M. P.},
+  title   = {Optimization by simulated annealing},
+  journal = {Science},
+  volume  = {220},
+  number  = {4598},
+  year    = {1983},
+  pages   = {671--680},
+  doi     = {10.1126/science.220.4598.671}
+}
+@article{BY19,
+  author  = {Bernstein, Daniel J. and Yang, Bo-Yin},
+  title   = {Fast constant-time gcd computation and modular inversion},
+  journal = {IACR Trans. Cryptogr. Hardw. Embed. Syst.},
+  volume  = {2019},
+  number  = {3},
+  year    = {2019},
+  pages   = {340--398},
+  doi     = {10.13154/tches.v2019.i3.340-398}
+}
+@inproceedings{Lean4,
+  author    = {de Moura, Leonardo and Ullrich, Sebastian},
+  title     = {The {L}ean 4 theorem prover and programming language},
+  booktitle = {Automated Deduction -- CADE 28},
+  series    = {Lecture Notes in Comput. Sci.},
+  volume    = {12699},
+  publisher = {Springer},
+  year      = {2021},
+  pages     = {625--635},
+  doi       = {10.1007/978-3-030-79876-5_37}
+}
+@misc{Smith,
+  author = {Smith, Brian},
+  title  = {{ECC} inversion addition chains},
+  howpublished = {\url{https://briansmith.org/ecc-inversion-addition-chains-01}},
+  note   = {Accessed December 2026}
+}
+@misc{addchain,
+  author = {McLoughlin, Michael B.},
+  title  = {addchain: Cryptographic addition chain generation in {Go}},
+  howpublished = {\url{https://github.com/mmcloughlin/addchain}},
+  note   = {Version 0.4.0; results page \texttt{doc/results.md}}
+}
+@misc{gnark,
+  author = {{Consensys}},
+  title  = {gnark-crypto},
+  howpublished = {\url{https://github.com/Consensys/gnark-crypto}},
+  note   = {Files \texttt{ecc/*/fp/element\_exp.go}, \texttt{ecc/*/fr/element\_exp.go}; accessed December 2026}
+}
+@misc{constantine,
+  author = {Ratsimbazafy, Mamy-Andr{\'e}},
+  title  = {Constantine: modular, high-performance, zero-dependency cryptography stack},
+  howpublished = {\url{https://github.com/mratsim/constantine}},
+  note   = {Files \texttt{constantine/named/constants/*\_sqrt.nim}; accessed December 2026}
+}
+@misc{blst,
+  author = {{Supranational}},
+  title  = {blst: multilingual {BLS12-381} signature library},
+  howpublished = {\url{https://github.com/supranational/blst}},
+  note   = {Files \texttt{src/recip-addchain.h}, \texttt{src/sqrt-addchain.h}; accessed December 2026}
+}
+@misc{decaf,
+  author = {Hamburg, Mike},
+  title  = {libdecaf / {Ed448-Goldilocks}},
+  howpublished = {\url{https://sourceforge.net/p/ed448goldilocks/}},
+  note   = {Function \texttt{scalar\_invert} in \texttt{src/per\_curve/scalar.tmpl.c}; accessed December 2026}
+}

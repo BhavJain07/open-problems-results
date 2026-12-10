@@ -1,3 +1,15 @@
+import Formal.AddChain.BLS12381FpInv
+import Formal.AddChain.BLS12381FpInvSqrt
+import Formal.AddChain.BLS12381FpSqrt
+import Formal.AddChain.BLS12381FrTonelliShanks
+import Formal.AddChain.BN254FpInvSqrt
+import Formal.AddChain.BN254FpSqrt
+import Formal.AddChain.BN254FrTonelliShanks
+import Formal.AddChain.Basic
+import Formal.AddChain.Curve25519ScalarInv
+import Formal.AddChain.Ed448ScalarInv
+import Formal.AddChain.P256ScalarInv
+import Formal.AddChain.P384ScalarInv
 import Formal.AllEven.HalfTurn
 import Formal.Berndt.S
 import Formal.CanadaBilingual.ITA_122_51
@@ -45,3 +57,5 @@ import Formal.ThermoFarkas.SecondLaw
 import Formal.UnionClosed.Bernstein
 import Formal.UnionClosed.Ceiling
 import Formal.UnionClosed.Reduction
+import Formal.ZKField.Monty31
+import Formal.ZKField.Probe

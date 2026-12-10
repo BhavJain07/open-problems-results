@@ -1,0 +1,110 @@
+{
+ "babybear/ts": [
+  [
+   "gnark-crypto",
+   4
+  ]
+ ],
+ "bls12_381_p/inv": [
+  [
+   "blst",
+   461
+  ]
+ ],
+ "bls12_381_p/isqrt": [
+  [
+   "gnark-crypto",
+   449
+  ],
+  [
+   "blst",
+   458
+  ],
+  [
+   "constantine",
+   449
+  ]
+ ],
+ "bls12_381_p/sqrt": [
+  [
+   "gnark-crypto",
+   449
+  ]
+ ],
+ "bls12_381_r/ts": [
+  [
+   "gnark-crypto",
+   264
+  ]
+ ],
+ "bn254_p/isqrt": [
+  [
+   "gnark-crypto",
+   301
+  ],
+  [
+   "constantine",
+   301
+  ]
+ ],
+ "bn254_p/sqrt": [
+  [
+   "gnark-crypto",
+   300
+  ]
+ ],
+ "bn254_r/ts": [
+  [
+   "gnark-crypto",
+   270
+  ]
+ ],
+ "curve25519_l/inv": [
+  [
+   "briansmith",
+   284
+  ]
+ ],
+ "curve25519_p/inv": [
+  [
+   "briansmith",
+   265
+  ]
+ ],
+ "goldilocks/ts": [
+  [
+   "gnark-crypto",
+   37
+  ]
+ ],
+ "koalabear/ts": [
+  [
+   "gnark-crypto",
+   8
+  ]
+ ],
+ "p256_n/inv": [
+  [
+   "briansmith",
+   292
+  ]
+ ],
+ "p384_n/inv": [
+  [
+   "briansmith",
+   433
+  ]
+ ],
+ "secp256k1_n/inv": [
+  [
+   "briansmith",
+   290
+  ]
+ ],
+ "stark252/ts": [
+  [
+   "gnark-crypto",
+   59
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+BEST 4 S 1 M 3
+d1 = 2*1
+d2 = d1 + 1
+d3 = d2 + d1
+d4 = d3 + d1
+return d4

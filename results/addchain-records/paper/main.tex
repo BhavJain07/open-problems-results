@@ -1,0 +1,157 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Shorter addition chains for cryptographic exponents]{Shorter addition chains for scalar inversion on P-256, P-384 and Curve25519 and for square roots on BLS12-381 and BN254}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 10, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 94A60, 68W30, 90C27}
+\keywords{addition chains, modular inversion, square roots, elliptic curve cryptography, simulated annealing, formal verification}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Cryptographic libraries compute inverses and square roots in prime fields as fixed powers $x\mapsto x^N$, using a hand-optimised or machine-generated addition chain for $N$. The cost is the number of squarings plus multiplications. We give shorter chains for eleven such exponents in wide deployment. Scalar inversion ($N=n-2$) costs $289$ instead of $292$ for the order of NIST P-256, $430$ instead of $433$ for the order of P-384, and $281$ instead of $283$ for the order of Curve25519. The previous chains are Brian Smith's for P-256 and P-384, used in BoringSSL, OpenSSL, Go and ring, and \texttt{addchain}'s for Curve25519 (curve25519-dalek uses a chain of length $284$). For the square-root exponents $(p+1)/4$ and $(p-3)/4$ of the BLS12-381 and BN254 base fields, the costs improve by $3$ to $4$ over the chains in gnark-crypto, Constantine and blst. The Tonelli--Shanks exponents of both scalar fields improve by $2$ and $4$. Inversion modulo the Ed448 group order costs $498$, compared with $504$ for \texttt{addchain} and $551$ for libdecaf. Every new chain also uses fewer multiplications than the chain it replaces. The chains were found by simulated annealing over a dictionary of intermediate powers, combined with an exact dynamic program for the final windowed pass. Each chain was checked by two independent evaluators. The eleven chains of Table~\ref{tab:main} are also checked in Lean~4, together with a general theorem that the program computes $x^N$ in every monoid.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+An \emph{addition chain} for $N$ is a sequence $1=a_0<a_1<\dots<a_r=N$ in which every $a_i$ ($i\ge 1$) is a sum $a_j+a_k$ with $j,k<i$~\cite{Knuth2}. Read multiplicatively, it computes $x^N$ in any monoid with $r$ operations. A step with $j=k$ is a squaring and the other steps are multiplications. Finding a shortest chain is hard in general. The closely related problem for addition sequences is NP-complete~\cite{DLS81}, and exact lengths are known only for comparatively small $N$~\cite{Clift11}.
+
+In elliptic-curve and pairing-based cryptography the same few exponents are used billions of times. Fermat inversion $x^{p-2}$ is popular in constant-time code because its running time is independent of $x$. Square roots use $x^{(p+1)/4}$ or $x^{(p-3)/4}$ when $p\equiv 3 \pmod 4$, and Tonelli--Shanks needs $x^{(t-1)/2}$ where $p-1=2^s t$ with $t$ odd. For these fixed exponents, chains have been optimised by hand and by machine. Brian Smith's chains~\cite{Smith} for the field and group orders of Curve25519, P-256, P-384 and secp256k1 are used verbatim in BoringSSL, OpenSSL, Go and ring. The tool \texttt{addchain}~\cite{addchain} runs many heuristics (Bos--Coster~\cite{BosCoster89}, continued fractions, run-length and dictionary methods) and keeps the best result. Its results page lists Smith's chains as the best known lengths, and it generates the chains in gnark-crypto~\cite{gnark}. Constantine~\cite{constantine} and blst~\cite{blst} ship their own generated chains for the BLS12-381 and BN254 fields.
+
+We use the usual cost measure: the number of squarings $S$ plus the number of multiplications $M$, which is the length of the chain.
+
+\begin{theorem}\label{thm:main}
+For each exponent $N$ in Table~\ref{tab:main} there is an addition chain for $N$ with the stated numbers of squarings and multiplications. Each of these chains is shorter than every public chain for $N$ that we know of (Section~\ref{sec:prior}). Each also uses fewer multiplications.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{New chains. $S$ = squarings, $M$ = multiplications. For the previous chains the source is given; the length is recomputed from the source code.}\label{tab:main}
+\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+exponent $N$ & previous best (source) & new $S+M$ & $\Delta$\\
+\midrule
+P-256 order $n$: $n-2$ & $254+38=292$ (Smith; BoringSSL, OpenSSL, Go) & $253+36=289$ & $-3$\\
+P-384 order $n$: $n-2$ & $381+52=433$ (Smith; ring) & $381+49=430$ & $-3$\\
+Curve25519 order $\ell$: $\ell-2$ & $283$ (\texttt{addchain}); $250+34=284$ (Smith; dalek) & $248+33=281$ & $-2$\\
+BLS12-381 $p$: $(p+1)/4$ & $373+76=449$ (gnark-crypto) & $373+73=446$ & $-3$\\
+BLS12-381 $p$: $(p-3)/4$ & $374+75=449$ (gnark, Constantine); $458$ (blst) & $375+71=446$ & $-3$\\
+BLS12-381 $p$: $p-2$ & $450$ (\texttt{addchain}); $461$ (blst) & $380+68=448$ & $-2$\\
+BN254 $p$: $(p+1)/4$ & $246+54=300$ (gnark-crypto) & $249+48=297$ & $-3$\\
+BN254 $p$: $(p-3)/4$ & $245+56=301$ (gnark, Constantine) & $250+47=297$ & $-4$\\
+BLS12-381 $r$: $(t-1)/2$ & $217+47=264$ (gnark-crypto) & $219+43=262$ & $-2$\\
+BN254 $r$: $(t-1)/2$ & $221+49=270$ (gnark-crypto) & $222+44=266$ & $-4$\\
+Ed448 order $q$: $q-2$ & $504$ (\texttt{addchain}); $551$ (libdecaf) & $445+53=498$ & $-6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since the new chains use fewer multiplications in every case, they are also cheaper under any cost weighting in which a squaring is at most as expensive as a multiplication. The improvements are small in relative terms, $0.7$--$1.5\%$ of the operations of a fixed-exponent power. They cost nothing at run time, however, and the inversion and square-root routines are on the hot paths of signing, hashing to curves and point decompression.
+
+\section{Method}\label{sec:method}
+
+\subsection*{Shift-add dictionaries}
+A chain is represented in two parts. The first part is a \emph{dictionary} $D$: a set of integers below $2^{127}$ containing $1$, in which every element $v>1$ comes with a recipe $v=(a\ll k)+b$ where $a,b\in D\cup\{0\}$ and $a,b<v$. Such a recipe costs $k$ squarings plus one multiplication if $b\ne 0$. Because recipes are arbitrary shift-adds, the dictionary is a general directed acyclic graph of powers. It contains the usual odd windows, the run values $2^m-1$, and less regular intermediate values.
+
+The second part is a \emph{Horner pass}. It starts from a top value $\lfloor N/2^{i_0}\rfloor\in D$, then repeatedly updates $h\leftarrow (h\ll (j-i))+w$, where $w$ is either $0$ or the integer given by bits $[i,j)$ of $N$ and $w\in D$.
+
+\begin{lemma}
+For fixed $D$, the cheapest Horner pass can be found by a dynamic program over bit positions in $O(\nu\, W \log|D|)$ time. Here $\nu$ is the bit length of $N$ and $W\le 127$ is the largest window width.
+\end{lemma}
+
+\begin{proof}
+Let $c(i)$ be the minimum cost of computing $\lfloor N/2^i\rfloor$ by a pass of the stated form. Then $c(i)=0$ if $\lfloor N/2^i\rfloor\in D$. Otherwise $c(i)$ is the minimum, over $j>i$ with $w=N[i,j)\in D\cup\{0\}$ (with $w=0$ only for $j=i+1$), of $c(j)+(j-i)+[w\ne 0]$. Every pass ends with a step of this form, so the recursion is exact. Each of the $\nu W$ pairs $(i,j)$ needs one dictionary lookup.
+\end{proof}
+
+The total cost is the cost of the Horner pass plus the recipe costs of the dictionary elements that are actually used, directly or through other recipes. Each recipe is chosen as the cheapest single shift-add among the smaller elements of $D$. This is recomputed after every change.
+
+\subsection*{Search}
+We use simulated annealing~\cite{KGV83} over $D$. A move does one of the following:
+\begin{itemize}
+\item inserts a random substring of the bits of $N$, together with up to three helper values if it is not reachable in one shift-add;
+\item inserts a concatenation $(a\ll \mathrm{bitlen}(b))+b$ or a random shift-add of two elements;
+\item deletes an element;
+\item replaces an element by a new window.
+\end{itemize}
+The temperature decreases geometrically from $4$ to $0.25$. Evaluating one dictionary takes about $0.2$\,ms for $256$-bit exponents. The P-256 chain was found in a run of $1.5\cdot 10^6$ iterations. The other chains in Table~\ref{tab:main} were found with $1.5\cdot 10^5$ iterations and two random seeds per exponent.
+
+\section{Verification}\label{sec:verify}
+
+Every chain is written in the text format of \texttt{addchain} (Appendix~\ref{app:chains}) and checked in three ways.
+\begin{enumerate}
+\item \texttt{addchain eval} (v0.4.0) recomputes each chain, its final value and its numbers of doublings and additions.
+\item An independent Python evaluator of the same language recomputes the value and the counts $S$ and $M$.
+\item In Lean~4 with Mathlib~\cite{Lean4}, a chain is a list of operations \texttt{dbl i} and \texttt{add i j} acting on a growing list of values that starts at $[1]$. A general theorem, proved by induction, states that running the same program in any monoid from $[x]$ yields $x^{\mathrm{result}}$. For each chain the Lean kernel then evaluates, by \texttt{decide}:
+\begin{itemize}
+\item that every operation refers only to earlier values;
+\item that the result equals $N$;
+\item that $N$ has the stated relation to the prime (for example $N=p-2$);
+\item the exact counts $S$ and $M$.
+\end{itemize}
+\end{enumerate}
+
+\section{Prior chains}\label{sec:prior}
+
+For each exponent we took the previous chains from the source code or the web page in which they are published and recomputed their lengths with our evaluators. These are the sources:
+\begin{itemize}
+\item Brian Smith's page~\cite{Smith}, which converted to the \texttt{addchain} format reproduces the lengths $265,266,396,269$ (field) and $284,292,433,290$ (scalar) quoted by \texttt{addchain}'s results page. These are the chains in curve25519-dalek (scalar inversion), BoringSSL and OpenSSL (P-256 order), Go \texttt{crypto/internal/fips140/nistec} (P-256 order), and ring.
+\item The \texttt{addchain search} command (v0.4.0), run by us on every exponent.
+\item gnark-crypto~\cite{gnark}: the \texttt{element\_exp.go} files of BLS12-381 and BN254, whose ``Operations'' comments we confirmed.
+\item Constantine~\cite{constantine}: the \texttt{invsqrt\_addchain} procedures, evaluated by a small interpreter.
+\item blst~\cite{blst}: \texttt{recip-addchain.h} and \texttt{sqrt-addchain.h}.
+\item libdecaf~\cite{decaf}: its Ed448 scalar inversion is a sliding window of width~$3$. Simulating it exactly, with the table counted, gives $442+109=551$ operations.
+\end{itemize}
+Several other implementations use no fixed chain for these exponents:
+\begin{itemize}
+\item libsodium (current) and the RustCrypto \texttt{p256} and \texttt{k256} crates invert scalars with safegcd~\cite{BY19};
+\item the RustCrypto Ed448 crate uses binary square-and-multiply;
+\item OpenSSL's curve448 code has no scalar inversion.
+\end{itemize}
+We also searched the literature and the web for shorter chains for these exponents and found none.
+
+\section{Remarks and limitations}
+
+\begin{itemize}
+\item No optimality is claimed. For the scalar orders the lower bound of Sch\"onhage~\cite{Schonhage75} is $\log_2 N+\log_2\nu(N)-2.13$, where $\nu(N)$ is the number of one bits. For the P-256 order it gives only $\ge 262$.
+\item \emph{Unimproved targets.} For the structured field primes (Curve25519, P-256, P-384, P-521, secp256k1 and Ed448 base fields), the same search did not improve on the best known chains: it ties or comes within $2$. For the secp256k1 group order it reaches $290$, which ties Smith's chain but does not beat it.
+\item \emph{Other targets.} We also improved \texttt{addchain}'s output for 36 further deployed exponents, for example P-521 $n-2$ ($578$ vs.\ $583$) and the Pallas and Vesta $p-2$ (by $2$ each). We know of no hand-optimised chains for these exponents, so they are not claimed as records. The full table is part of the data.
+\item Only the number of operations is optimised. The number of temporaries is not, and the new chains use dictionaries of about $10$--$20$ stored powers, similar to the previous ones.
+\item Inverting by an addition chain is not always the fastest method: safegcd~\cite{BY19} is faster on many platforms. Fixed-exponent chains remain in use where a short, branch-free sequence of field operations is preferred, and they remain the standard method for square roots.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The search program, the evaluators, the Lean formalisation, the comparison with library sources and the first draft of this note were produced by an AI system (Anthropic Claude) under the author's direction. The correctness of the chains does not depend on this: each chain is a finite object, checked by \texttt{addchain eval}, by a second evaluator and by the Lean kernel.
+
+\section*{Data availability}
+All chains (in \texttt{addchain} format), the search program, the evaluators, the extracted library chains, the comparison table and the Lean files are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/addchain-records}. Running \texttt{addchain eval} on any chain file reproduces its length and value.
+
+\appendix
+\section{The three scalar-inversion chains}\label{app:chains}
+The notation is that of \texttt{addchain}. The literal \texttt{1} is the base. \texttt{x << k} denotes $k$ squarings, \texttt{2*x} one squaring, and \texttt{+} one multiplication.
+
+\input{chains}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

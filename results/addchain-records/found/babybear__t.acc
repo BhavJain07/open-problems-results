@@ -1,0 +1,4 @@
+BEST 5 S 3 M 2
+d1 = 1 << 1 + 1
+h0 = d1 << 2 + d1
+return h0

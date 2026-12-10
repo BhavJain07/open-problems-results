@@ -1,0 +1,44 @@
+\subsection*{P-256 group order, exponent $n-2$ (289 operations)}
+{\footnotesize
+\begin{verbatim}
+d1 = 2*1; d2 = d1 + 1; d3 = d2 + d1; d4 = 2*d3; d5 = d4 + 1; d6 = d4 + d3; d7 = d5 + d4;
+d8 = d7 + d2; d9 = d8 + d6; d12 = d8 << 3 + d9; d13 = d12 + d8; d14 = d13 << 8 + d13;
+d22 = d14 << 16 + d14; h0 = d22 << 64 + d22; h1 = h0 << 32 + d22; h2 = h1 << 3 + d3;
+h3 = h2 << 8 + d12; h4 = h3 << 4 + d2; h5 = h4 << 5 + d6; h6 = h5 << 5 + d7; h7 = h6 << 5 + d5;
+h8 = h7 << 3 + d2; h9 = h8 << 7 + d9; h10 = h9 << 6 + d3; h11 = h10 << 8 + d12;
+h12 = h11 << 3 + d3; h13 = h12 << 10 + d9; h14 = h13 << 6 + d9; h15 = h14 << 9 + d12;
+h16 = h15 << 7 + d7; h17 = h16 << 1 + 1; h18 = h17 << 8 + d5; h19 = h18 << 4 + d6;
+h20 = h19 << 5 + d2; h21 = h20 << 5 + d2; h22 = h21 << 3 + 1; h23 = h22 << 7 + d7;
+h24 = h23 << 6 + d6; return h24;
+\end{verbatim}
+}
+\subsection*{P-384 group order, exponent $n-2$ (430 operations)}
+{\footnotesize
+\begin{verbatim}
+d1 = 2*1; d2 = d1 + 1; d3 = d2 + d1; d4 = d3 + d1; d5 = d4 + d1; d6 = d5 + d1; d7 = d6 + d1;
+d8 = d6 << 1 + d2; d9 = d8 + d1; d10 = d9 << 1 + d3; d12 = d10 << 1 + d4; d14 = d12 << 1 + d3;
+d19 = d14 << 8 + d14; d20 = d19 << 2 + d2; d27 = d20 << 16 + d19; d28 = d27 << 3 + d4;
+d30 = d28 << 7; d34 = d30 << 11 + d20; d36 = d34 << 8 + d14; d43 = d36 << 34 + d27;
+h0 = d43 << 97 + d43; h1 = h0 << 9 + d10; h2 = h1 << 7 + d7; h3 = h2 << 7 + d9;
+h4 = h3 << 13 + d12; h5 = h4 << 9 + d9; h6 = h5 << 4 + d5; h7 = h6 << 6 + d9; h8 = h7 << 1 + 1;
+h9 = h8 << 8 + d12; h10 = h9 << 3 + d2; h11 = h10 << 10 + d7; h12 = h11 << 10 + d9;
+h13 = h12 << 6 + d8; h14 = h13 << 6 + d5; h15 = h14 << 7 + d6; h16 = h15 << 7 + d3;
+h17 = h16 << 8 + d10; h18 = h17 << 4 + d7; h19 = h18 << 7 + d10; h20 = h19 << 8 + d10;
+h21 = h20 << 10 + d8; h22 = h21 << 5 + d7; h23 = h22 << 5 + d6; h24 = h23 << 7 + d8;
+h25 = h24 << 1 + 1; h26 = h25 << 6 + d3; h27 = h26 << 5 + d3; h28 = h27 << 6 + d6;
+h29 = h28 << 1 + 1; h30 = h29 << 4 + 1; return h30;
+\end{verbatim}
+}
+\subsection*{Curve25519 group order, exponent $\ell-2$ (281 operations)}
+{\footnotesize
+\begin{verbatim}
+d1 = 2*1; d2 = d1 + 1; d3 = d2 + d1; d4 = 2*d3; d5 = d4 + d2; d6 = d5 + d1; d7 = d6 + 1;
+d8 = d5 + d4; d9 = d8 + d1; d10 = d8 + d7; d11 = d10 + d9; d18 = d11 << 5;
+h0 = d18 << 119 + d3; h1 = h0 << 4 + d2; h2 = h1 << 5 + d6; h3 = h2 << 5 + d6;
+h4 = h3 << 6 + d10; h5 = h4 << 5 + d6; h6 = h5 << 4 + d3; h7 = h6 << 8 + d8; h8 = h7 << 5 + d8;
+h9 = h8 << 6 + d10; h10 = h9 << 6 + d5; h11 = h10 << 6 + d9; h12 = h11 << 3 + d2;
+h13 = h12 << 7 + 1; h14 = h13 << 3 + 1; h15 = h14 << 4 + d2; h16 = h15 << 5 + d2;
+h17 = h16 << 7 + d5; h18 = h17 << 7 + d8; h19 = h18 << 6 + d6; h20 = h19 << 6 + d8;
+h21 = h20 << 7 + d10; h22 = h21 << 4 + d5; h23 = h22 << 3 + d2; return h23;
+\end{verbatim}
+}

@@ -1,0 +1,79 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BY19}
+Daniel~J. Bernstein and Bo-Yin Yang, \emph{Fast constant-time gcd computation
+  and modular inversion}, IACR Trans. Cryptogr. Hardw. Embed. Syst.
+  \textbf{2019} (2019), no.~3, 340--398.
+
+\bibitem{BosCoster89}
+Jurjen Bos and Matthijs Coster, \emph{Addition chain heuristics}, Advances in
+  Cryptology -- CRYPTO '89, Lecture Notes in Comput. Sci., vol. 435, Springer,
+  1990, pp.~400--407.
+
+\bibitem{Clift11}
+Neill~Michael Clift, \emph{Calculating optimal addition chains}, Computing
+  \textbf{91} (2011), no.~3, 265--284.
+
+\bibitem{gnark}
+{Consensys}, \emph{gnark-crypto},
+  \url{https://github.com/Consensys/gnark-crypto}, Files
+  \texttt{ecc/*/fp/element\_exp.go}, \texttt{ecc/*/fr/element\_exp.go};
+  accessed December 2026.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Comput. Sci., vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{DLS81}
+Peter Downey, Benton Leong, and Ravi Sethi, \emph{Computing sequences with
+  addition chains}, SIAM J. Comput. \textbf{10} (1981), no.~3, 638--646.
+
+\bibitem{decaf}
+Mike Hamburg, \emph{libdecaf / {Ed448-Goldilocks}},
+  \url{https://sourceforge.net/p/ed448goldilocks/}, Function
+  \texttt{scalar\_invert} in \texttt{src/per\_curve/scalar.tmpl.c}; accessed
+  December 2026.
+
+\bibitem{KGV83}
+S.~Kirkpatrick, C.~D. Gelatt, and M.~P. Vecchi, \emph{Optimization by simulated
+  annealing}, Science \textbf{220} (1983), no.~4598, 671--680.
+
+\bibitem{Knuth2}
+Donald~E. Knuth, \emph{The art of computer programming, vol. 2: Seminumerical
+  algorithms}, 3rd ed., Addison-Wesley, 1997.
+
+\bibitem{addchain}
+Michael~B. McLoughlin, \emph{addchain: Cryptographic addition chain generation
+  in {Go}}, \url{https://github.com/mmcloughlin/addchain}, Version 0.4.0;
+  results page \texttt{doc/results.md}.
+
+\bibitem{constantine}
+Mamy-Andr{\'e} Ratsimbazafy, \emph{Constantine: modular, high-performance,
+  zero-dependency cryptography stack},
+  \url{https://github.com/mratsim/constantine}, Files
+  \texttt{constantine/named/constants/*\_sqrt.nim}; accessed December 2026.
+
+\bibitem{Schonhage75}
+Arnold Sch{\"o}nhage, \emph{A lower bound for the length of addition chains},
+  Theoret. Comput. Sci. \textbf{1} (1975), no.~1, 1--12.
+
+\bibitem{Smith}
+Brian Smith, \emph{{ECC} inversion addition chains},
+  \url{https://briansmith.org/ecc-inversion-addition-chains-01}, Accessed
+  December 2026.
+
+\bibitem{blst}
+{Supranational}, \emph{blst: multilingual {BLS12-381} signature library},
+  \url{https://github.com/supranational/blst}, Files
+  \texttt{src/recip-addchain.h}, \texttt{src/sqrt-addchain.h}; accessed
+  December 2026.
+
+\end{thebibliography}

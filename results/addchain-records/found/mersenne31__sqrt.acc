@@ -1,0 +1,3 @@
+BEST 29 S 29 M 0
+d1 = 2*1
+return d1 << 28
