@@ -1,0 +1,15 @@
+w=8 cycles=5040 vertices=282240
+d0=0 candidates=19152
+d0=0 done: codes=10 nodes=105610709
+d0=2 candidates=16176
+d0=2 done: codes=10 nodes=69886239
+d0=3 candidates=14048
+d0=3 done: codes=18 nodes=53463150
+d0=4 candidates=11096
+d0=4 done: codes=0 nodes=24357393
+d0=5 candidates=8352
+d0=5 done: codes=137 nodes=10426841
+d0=6 candidates=5552
+d0=6 done: codes=6 nodes=2808183
+d0=7 candidates=2868
+d0=7 done: codes=0 nodes=426222

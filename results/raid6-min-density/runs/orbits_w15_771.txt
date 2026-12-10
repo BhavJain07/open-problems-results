@@ -1,0 +1,1 @@
+TOTAL orbits w=15 k=15 type=7,7,1 orbits=48982 found=0 (sampled)

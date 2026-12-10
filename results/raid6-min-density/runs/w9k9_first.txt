@@ -1,0 +1,4 @@
+D0DONE w=9 k=9 d0=8 part=0/1 codes=0
+TOTAL w=9 k=9 mode=0 d0=8 part=0/1 found=0 nodes=3686436 tests=1813970916 time=155s
+D0DONE w=9 k=9 d0=7 part=0/1 codes=0
+TOTAL w=9 k=9 mode=0 d0=7 part=0/1 found=0 nodes=38828107 tests=15349682150 time=690s

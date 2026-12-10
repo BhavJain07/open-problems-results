@@ -1,0 +1,1 @@
+TOTAL orbits w=9 k=10 type=2,1,1,1,1,1,1,1 orbits=0 found=0

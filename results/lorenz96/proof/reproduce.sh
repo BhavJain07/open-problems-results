@@ -12,4 +12,4 @@ grep VERIFIED rossler.out l96_chain.out l96_chain_par8.out
 # (optional) regenerate the h-sets non-rigorously:
 # ../src/design3 10 2.1670e-7 2.1690e-7 3 3e-5 0 2e-5 0 8 2e-5 6e-5 < ../work/p_guess.txt > l96_chain.in
 #   (then append the line "half 2" to enable the half-step check P(N_i) cap N_j = empty)
-# and the parameter sweep: cd param && ../../src/sweep.py 8 1 0.00016 625 . up < guess_F8.txt (and with -1 ... dn)
+# and the parameter sweep: see the table of tags and geometries in RESULT.md (src/sweep.py with SWEEP_GEOM, DESIGN_DSCALE)

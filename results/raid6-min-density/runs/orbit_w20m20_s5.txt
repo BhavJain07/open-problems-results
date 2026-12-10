@@ -1,0 +1,1 @@
+TOTAL orbit w=20 m=20 k=21 found=0 bit-tested=28500

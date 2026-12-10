@@ -1,0 +1,1 @@
+TOTAL orbit w=9 m=9 k=10 found=0 bit-tested=0

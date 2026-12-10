@@ -1,4 +1,4 @@
-# Lorenz-96 (N = 5) has positive topological entropy for all F in [{{FM}}, {{FP}}]: a computer-assisted proof
+# Lorenz-96 (N = 5) has positive topological entropy for all F in [7.96752, 8.07944]: a computer-assisted proof
 
 Status: **certified** (F = 8: 2026-12-07; parameter interval and complete entropy proofs: 2026-12-08). All covering
 relations, disjointness and transversality conditions are verified in interval arithmetic with CAPD 6, reused
@@ -14,12 +14,13 @@ the direction ẋ_0 > 0; G = P² with return time τ. Graph A: edges 0→0, 0→
 **Theorem 1 (F = 8).** The ten parallelepipeds N_0, …, N_9 ⊂ Π in `proof/l96_chain.in` satisfy (H1)–(H4) below,
 with return times τ ∈ [2.8335, 2.9725]. Output: `proof/l96_chain.out` (ALL VERIFIED, about 20 s).
 
-**Theorem 2 (parameter interval).** For every F ∈ [{{FM}}, {{FP}}] there are ten parallelepipeds N_i(F) ⊂ Π satisfying
-(H1)–(H4) for G_F with the same graph A, with return times τ ∈ [{{TMIN}}, {{TMAX}}]. The interval is the union of
-{{NSUB}} closed subintervals [F_k^−, F_k^+] with decimal endpoints (consecutive ones share an endpoint). On subinterval
+**Theorem 2 (parameter interval).** For every F ∈ [7.96752, 8.01968] there are ten parallelepipeds N_i(F) ⊂ Π satisfying
+(H1)–(H4) for G_F with the same graph A. For every F ∈ [8.01968, 8.07944] there are nine, with graph A′: edges
+0→0, 0→1, …, 7→8, 8→0, cycle lengths 1 and 9, ρ′ = 1.21315, log ρ′ = 0.19322. In both cases with return times τ ∈ [2.8081, 2.9850]. The interval is the union of
+750 closed subintervals [F_k^−, F_k^+] with decimal endpoints (consecutive ones share an endpoint). On subinterval
 k the sets are N_i(F) = c_{k,i} + (F − F_k) d_{k,i} + E_{k,i} R_{k,i} (they move with F), given in
 `proof/param/{up,dn}_NNNN.in`; outputs in the matching `.out` files, each ending in ALL VERIFIED.
-`src/check_param.py proof/param` checks that the verified subintervals tile [{{FM}}, {{FP}}] without gaps.
+`src/check_param.py proof/param` checks that the verified subintervals tile [7.96752, 8.07944] without gaps.
 
 Hypotheses (all certified by `src/cover.cpp`):
 - (H1) the N_i are pairwise disjoint, and the vector field crosses Π upwards on them: (f_F)_0 > 0 on every N_i;
@@ -41,10 +42,10 @@ Proof of (e): the map (x, s) ↦ φ_s(x) from the suspension of (Λ_A, G) under 
 conjugacy. Injectivity is exactly where (H1), (H2) and (H4) are needed. Then apply the variational principle for G,
 Abramov's formula h_μ(ψ_1) = h_ν(G)/∫τ dν for the special flow, and the variational principle for ψ_1.
 
-**Corollary.** For every F ∈ [{{FM}}, {{FP}}]:
+**Corollary.** For every F ∈ [7.96752, 8.07944]:
 - h_top(G|Λ_A) ≥ log ρ = 0.1802;
 - h_top(P|K) ≥ 0.0901;
-- h_top(φ_1|X) ≥ log ρ / {{TMAX}} ≥ {{HFLOW}} (at F = 8: log ρ / 2.9725 > 0.0606);
+- h_top(φ_1|X) ≥ log ρ / 2.9850 ≥ 0.0603 (at F = 8: log ρ / 2.9725 > 0.0606);
 - G has a fixed point in N_0, which by (H4) has minimal period 2 for P.
 
 X lies in the global attractor, so the time-one map on the attractor has positive entropy.
@@ -59,6 +60,26 @@ X lies in the global attractor, so the time-one map on the attractor has positiv
    - The **sets move with F**: N_i(F) = c_i + (F − F_c) d_i + E_i R_i, where d_i ≈ dc_i/dF comes from central
      differences of the continued periodic point and homoclinic orbit (`src/design4.cpp`). The target chart is
      B (y − c − (F − F_c) d), computed in the same affine form, so the parameter enters only at second order.
+   - Geometry along the sweep. Tags in `proof/param/` and their radii, given as (u, s) for N_0 and (u, s) for the
+     chain sets:
+
+     | tag | F range | N_0 (u, s) | chain sets (u, s) | sets | other changes |
+     |---|---|---|---|---|---|
+     | `dn`, `up` | [7.99232, 8.01968] | (4e-5, 6e-5) | (2.5e-5, 5e-5) | 10 | none |
+     | `dnb` | [7.98536, 7.99232] | (4e-5, 6e-5) | (2.5e-5, 5e-5) | 10 | s-radius of N_4 ×1.6 (= 8e-5) |
+     | `dnc` | [7.96752, 7.98536] | (6e-5, 6e-5) | (3e-5, 5e-5) | 10 | N_4 s-radius 8e-5 |
+     | `upb` | [8.01968, 8.07944] | (1e-4, 6e-5) | (2.5e-5, 5e-5) | 9 | N_4 s-radius 8e-5 |
+
+     In `upb` the chain starts at q_1, because q_0 slides towards p as F grows and the box at q_0 would hit N_0.
+   - Why the sweep stopped:
+     - below 7.96752, both halves of a subinterval failed;
+     - above 8.07944, the non-rigorous homoclinic continuation lost the orbit ("BAD homoclinic orbit").
+
+     Neither is evidence against chaos there. The design would need rework to go further. Margins are thin
+     near the ends: 45 of 750 subintervals have some max|Q_s| ≥ 0.99. This is still a proof, because the
+     comparison with 1 is strict on outward-rounded bounds.
+   - Superseded runs are in `work/superseded/` and are not part of the proof.
+   - Restart states for the continuation are `proof/param/*.state` and `guess_F*.txt`.
    - The remaining limit is Lohner wrapping (∝ set diameter², and the φ-direction adds diameter |d|·ΔF). With
      radii (4e-5, 6e-5) for N_0 and (2.5e-5, 5e-5) for N_1..N_9, one design verifies a subinterval of width
      1.6e-4. `src/sweep.py` continues the homoclinic orbit along F, redesigns at every midpoint, verifies, and on a
@@ -110,9 +131,9 @@ X lies in the global attractor, so the time-one map on the attractor has positiv
   - With an interval parameter, the extended vector field (x, F) has F' = 0.
 - **Margins.**
   - F = 8: edges |Q_u| ≥ 4.79, max |Q_s| ≤ 0.397.
-  - Over the whole parameter interval: edges |Q_u| ≥ {{EDGE}}, max |Q_s| ≤ {{QS}}.
+  - Over the whole parameter interval: edges |Q_u| ≥ 1.010, max |Q_s| ≤ < 1 (strictly; the closest cases print as 0.99999 or 1 at 6 digits).
 - **Consistency check.** `proof/l96_chain_par8.in` contains the F = 8 sets run through the extended-system code
-  path, with F ∈ [8 − ulp, 8 + ulp] and d = 0. It verifies with the same margins as the fixed-parameter run.
+  path, with F ∈ [8 − ulp, 8 + ulp] and d = 0. It verifies with essentially the same margins as the fixed-parameter run (max |Q_s| 0.3969 vs 0.3966).
 
 ## Validation on a known case
 
@@ -122,12 +143,12 @@ boxes, so h_top(P) ≥ ½ log 2, reproducing Zgliczyński 1997 (`proof/rossler.i
 ## Files and how to re-run
 
 - `proof/reproduce.sh` rebuilds and reruns Rössler, Theorem 1 and the F = 8 extended-system check (about 1 min).
-- `proof/reproduce_param.sh` reruns all {{NSUB}} subintervals of Theorem 2 from the stored inputs, then the tiling
-  check. It takes about 20 s per subinterval; use `JOBS=2` for 2 cores, about {{HOURS}} h. Results go to
+- `proof/reproduce_param.sh` reruns all 750 subintervals of Theorem 2 from the stored inputs, then the tiling
+  check. It takes about 20 s per subinterval; use `JOBS=2` for 2 cores, about 2.3 h. Results go to
   `proof/param_rerun/`.
 - `python3 src/check_param.py proof/param` re-checks the tiling and the margins of the stored outputs (instant).
-- `proof/param/`: inputs and outputs per subinterval, sweep logs `up.log` and `dn.log`, and the starting guess
-  `guess_F8.txt`. Files named `*_failed.*` are subintervals that failed and were then covered by their two halves
+- `proof/param/`: inputs and outputs per subinterval, sweep logs `{up,dn,dnb,dnc,upb}.log` (the logs also list
+  failed attempts), and the starting guesses `guess_F*.txt`. Files named `*_failed.*` are subintervals that failed and were then covered by their two halves
   `*_h0`, `*_h1`; they are not part of the proof.
 - Sources:
   - `src/cover.cpp`: the rigorous verifier;
@@ -143,5 +164,8 @@ boxes, so h_top(P) ≥ ½ log 2, reproducing Zgliczyński 1997 (`proof/rossler.i
   - a shorter excursion cycle, which needs larger N_0, and wrapping limits that;
   - a second homoclinic excursion;
   - N = 4 or 6.
-- **Parameter range.** The range is limited by computing time (≈ 20 s per 1.6e-4 of F), not by a failure. The sweep
-  log shows where the computation stopped.
+- **Parameter range.** The interval [7.96752, 8.07944] is limited by the set designs and the homoclinic continuation (see
+  above), not by a failure of chaos. The target [7.9, 8.1] was not reached.
+- **Bug found and fixed (2026-12-09).** `check_param.py` and `sweep.py` treated "NOT ALL VERIFIED" as containing
+  "ALL VERIFIED". The sweep had also required exit code 0, so it was not fooled; `check_param.py` was. Both now
+  require the exact final line. The tiling above was computed after the fix.

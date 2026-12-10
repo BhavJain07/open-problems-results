@@ -3,6 +3,8 @@
 a8799e19c4919094cc905752b0f4450a5f2806d7ad76491727aa0ed9db66e51f  ./results/erdos-475/certs/cert_p41_sample_hard.txt
 65a8b0be57be03558f7812d1d90008876a391e847eac0e9ec9d9670aa540689c  ./results/erdos-475/certs/cert_p29.txt
 5bca72ba2208a5fb8a9186d65c9111f8932cca315e799b9b971d954fb60374fb  ./results/stackability/Fbest_AAABB_123x012.bin
+b0cdb60d377b0e7282b64b38e960cbead2a69853bb0bb03326383e58065d2ec5  ./results/raid6-min-density/runs/ts_w9_dump.err
+2d887979f2a38361827f5d725f7e8bf8760f276f0318a9c6c80b7cae0d8f3b7f  ./results/raid6-min-density/runs/ts_w9k9.err
 d94a20444db0cb447805e90d9f5d8fe81d156a7137d25b3a5de30e9a06ff431a  ./results/words/closedrich/big.bin
 a185586186bdc0cf2936a1acd570c7e167e159c514ed67971107db97c42592e5  ./results/words/Walnut/build/libs/Walnut-all.jar
 95b240ec15083fc820364525b0f4fcaf54757c8b53524d98d7b20c3a21e3b37a  ./results/kourovka-20.51/results/list_a.txt.gz

@@ -21,7 +21,7 @@ for fin in sorted(glob.glob(os.path.join(d, "*.in"))):
     if not os.path.exists(fout):
         continue
     out = open(fout).read()
-    if "ALL VERIFIED" not in out:
+    if "\nALL VERIFIED" not in "\n" + out or "NOT ALL VERIFIED" in out:   # exact line, not "NOT ALL VERIFIED"
         continue
     par = open(fin).read().split("\n")[1].split()
     lo, hi = Decimal(par[2]), Decimal(par[3])
@@ -52,6 +52,6 @@ if not runs:
 print("verified subintervals: %d" % len(runs))
 print("union: [%s, %s] %s" % (runs[0][0], runs[-1][1], "(contiguous)" if ok else "(NOT contiguous)"))
 print("return time of G over all F: [%.6f, %.6f]" % (min(r[2] for r in runs), max(r[3] for r in runs)))
-print("max |Qs| over all relations and F: %.4f   (required < 1)" % max(r[4] for r in runs))
-print("min edge |Q0| over all relations and F: %.4f   (required > 1)" % min(r[5] for r in runs))
+print("max |Qs| over all relations and F: %.6f   (required < 1)" % max(r[4] for r in runs))
+print("min edge |Q0| over all relations and F: %.6f   (required > 1)" % min(r[5] for r in runs))
 sys.exit(0 if ok else 1)

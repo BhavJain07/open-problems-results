@@ -1,0 +1,18 @@
+w=9 k=10 cycles=40320 vertices=2903040 part 0/1
+d0=0 candidates=162624
+  top 50/18912 (row 2) found=0 nodes=968028 tests=1300985144 t=49s
+  top 100/18912 (row 2) found=0 nodes=1998892 tests=2690260238 t=105s
+  top 150/18912 (row 2) found=0 nodes=2875434 tests=3863058489 t=149s
+  top 200/18912 (row 2) found=0 nodes=3664863 tests=4876374047 t=185s
+  top 250/18912 (row 2) found=0 nodes=4559759 tests=6039520883 t=227s
+  top 300/18912 (row 2) found=0 nodes=5479286 tests=7262790381 t=270s
+  top 350/18912 (row 2) found=0 nodes=6287102 tests=8308644070 t=307s
+  top 400/18912 (row 2) found=0 nodes=7256623 tests=9564682800 t=352s
+  top 450/18912 (row 2) found=0 nodes=8271116 tests=10947851153 t=403s
+  top 500/18912 (row 2) found=0 nodes=9191966 tests=12183062453 t=443s
+  top 550/18912 (row 2) found=0 nodes=9972433 tests=13200452574 t=476s
+  top 600/18912 (row 2) found=0 nodes=10980488 tests=14510063001 t=518s
+  top 650/18912 (row 2) found=0 nodes=11987733 tests=15836732203 t=563s
+  top 700/18912 (row 2) found=0 nodes=12997021 tests=17170337595 t=611s
+  top 750/18912 (row 2) found=0 nodes=14038973 tests=18599696589 t=681s
+  top 800/18912 (row 2) found=0 nodes=15077160 tests=20025068861 t=749s

@@ -1,0 +1,7 @@
+D0DONE w=7 k=8 d0=0 part=0/1 codes=0
+D0DONE w=7 k=8 d0=2 part=0/1 codes=0
+D0DONE w=7 k=8 d0=3 part=0/1 codes=0
+D0DONE w=7 k=8 d0=4 part=0/1 codes=0
+D0DONE w=7 k=8 d0=5 part=0/1 codes=0
+D0DONE w=7 k=8 d0=6 part=0/1 codes=0
+TOTAL w=7 k=8 mode=1 d0=-1 part=0/1 found=0 nodes=10309 tests=3777644 time=0s

@@ -1,0 +1,5 @@
+D0DONE w=5 k=6 d0=0 part=0/1 codes=0
+D0DONE w=5 k=6 d0=2 part=0/1 codes=0
+D0DONE w=5 k=6 d0=3 part=0/1 codes=0
+D0DONE w=5 k=6 d0=4 part=0/1 codes=0
+TOTAL w=5 k=6 mode=1 d0=-1 part=0/1 found=0 nodes=32 tests=829 time=0s

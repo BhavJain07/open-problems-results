@@ -22,16 +22,15 @@
 \newcommand{\htop}{h_{\mathrm{top}}}
 \newcommand{\cov}{\Rightarrow}
 % results of the parameter sweep (filled in from src/check_param.py)
-\newcommand{\Fm}{7.9}
-\newcommand{\Fp}{8.1}
-\newcommand{\Nsub}{1250}
-\newcommand{\Tmin}{2.83}
-\newcommand{\Tmax}{2.99}
-\newcommand{\hflowpar}{0.060}
-\newcommand{\QsPar}{0.93}
-\newcommand{\EdgePar}{2.6}
+\newcommand{\Fm}{7.96752}
+\newcommand{\Fp}{8.07944}
+\newcommand{\Nsub}{750}
+\newcommand{\Tmin}{2.8081}
+\newcommand{\Tmax}{2.9850}
+\newcommand{\hflowpar}{0.0603}
+\newcommand{\EdgePar}{1.010}
 
-\title[Lorenz-96 has positive topological entropy]{The Lorenz-96 system with $N=5$ has positive topological entropy for all $F\in[\Fm,\Fp]$: a computer-assisted proof}
+\title[Lorenz-96 has positive topological entropy]{The Lorenz-96 system with $N=5$ has positive topological entropy for all $F\in[7.9675,\,8.0794]$: a computer-assisted proof}
 \author{Bhav Jain}
 \address{Boca Raton, Florida, USA}
 \email{bhavjain7@gmail.com}
@@ -43,7 +42,7 @@
 \sloppy
 
 \begin{abstract}
-We prove, with interval arithmetic, that the Lorenz-96 system $\dot x_i=(x_{i+1}-x_{i-2})x_{i-1}-x_i+F$ ($i\bmod N$) with $N=5$ has positive topological entropy for every forcing $F\in[\Fm,\Fp]$. On the Poincar\'e section $\{x_0=2,\dot x_0>0\}$ we exhibit ten pairwise disjoint four-dimensional parallelepipeds $N_0,\dots,N_9$, depending on $F$, such that the second return map $G=P^2$ satisfies the covering relations $N_0\Rightarrow N_0$ and $N_0\Rightarrow N_1\Rightarrow\dots\Rightarrow N_9\Rightarrow N_0$ in the sense of Gidea and Zgliczy\'nski. The parameter enters the validated integration as an additional state variable and the sets move with $F$; the interval is covered by $\Nsub$ verified subintervals. For each such $F$ this gives a semiconjugacy of $G$ on a compact invariant set onto a subshift of finite type, periodic orbits for every periodic itinerary, $\htop(G)\ge\log\rho\approx0.180$ with $\rho^{10}=\rho^9+1$, $\htop(P)\ge0.090$, and $\htop(\varphi_1)\ge\log\rho/\Tmax\ge\hflowpar$ for the time-one map of the flow on a compact invariant set. We give complete proofs of the passage from covering relations to these entropy bounds, including the flow, via a conjugacy with a suspension flow and Abramov's formula. To our knowledge this is the first rigorous proof of chaos for the deterministic Lorenz-96 system. The verification uses the CAPD library; there is no second independent verifier.
+We prove, with interval arithmetic, that the Lorenz-96 system $\dot x_i=(x_{i+1}-x_{i-2})x_{i-1}-x_i+F$ ($i\bmod N$) with $N=5$ has positive topological entropy for every forcing $F\in[\Fm,\Fp]$. On the Poincar\'e section $\{x_0=2,\dot x_0>0\}$ we exhibit ten pairwise disjoint four-dimensional parallelepipeds $N_0,\dots,N_9$, depending on $F$, such that the second return map $G=P^2$ satisfies the covering relations $N_0\Rightarrow N_0$ and $N_0\Rightarrow N_1\Rightarrow\dots\Rightarrow N_9\Rightarrow N_0$ in the sense of Gidea and Zgliczy\'nski (for $F\ge8.01968$ the excursion is one step shorter and nine sets are used). The parameter enters the validated integration as an additional state variable and the sets move with $F$; the interval is covered by $\Nsub$ verified subintervals. For each such $F$ this gives a semiconjugacy of $G$ on a compact invariant set onto a subshift of finite type, periodic orbits for every periodic itinerary, $\htop(G)\ge\log\rho\approx0.180$ with $\rho^{10}=\rho^9+1$, $\htop(P)\ge0.090$, and $\htop(\varphi_1)\ge\log\rho/\Tmax\ge\hflowpar$ for the time-one map of the flow on a compact invariant set. We give complete proofs of the passage from covering relations to these entropy bounds, including the flow, via a conjugacy with a suspension flow and Abramov's formula. To our knowledge this is the first rigorous proof of chaos for the deterministic Lorenz-96 system. The verification uses the CAPD library; there is no second independent verifier.
 \end{abstract}
 
 \maketitle
@@ -234,7 +233,7 @@ The periodic point and the homoclinic orbit move with $F$ at speed $|dp/dF|\appr
 \[
 N_i(F)=c_i+(F-F_c)\,d_i+E_i\textstyle\prod_a[-r_{i,a},r_{i,a}],\qquad d_i\in\{x_0=0\},
 \]
-so that $N_i(F)\subset\Pi$ exactly. Since $G_F(c_i(F))=c_{i+1}(F)$ along the exact homoclinic orbit, the parameter enters the covering checks only at second order, up to the (small) errors of the numerical derivatives. The radii are $r_u=4\cdot10^{-5}$, $r_s=6\cdot10^{-5}$ for $N_0$ and $r_u=2.5\cdot10^{-5}$, $r_s=5\cdot10^{-5}$ for $N_1,\dots,N_9$. The interval is cut into subintervals of width $1.6\cdot10^{-4}$, each with its own design; a subinterval that fails is split once into halves. Two adjustments were needed along the way. Below $F=7.99232$ the margin of $N_3\Rightarrow N_4$ shrank, and the $s$-radius of $N_4$ was raised to $8\cdot10^{-5}$. Above $F\approx8.0195$ the homoclinic point $q_0$ slides towards $p$ ($|u(q_0)|$ decreases from $1.3\cdot10^{-4}$ at $F=8$ to about $6\cdot10^{-5}$), so the box at $q_0$ can no longer be separated from $N_0$; for $F\ge8.01968$ the chain therefore starts one step later, at $q_1$, with nine sets $N_0$ (now with $u$-radius $10^{-4}$) and boxes at $q_1,\dots,q_8$. This gives the graph $A'$, whose excursion cycle is one step shorter. Again the design is non-rigorous, and only the verification below matters.
+so that $N_i(F)\subset\Pi$ exactly. Since $G_F(c_i(F))=c_{i+1}(F)$ along the exact homoclinic orbit, the parameter enters the covering checks only at second order, up to the (small) errors of the numerical derivatives. The radii are $r_u=4\cdot10^{-5}$, $r_s=6\cdot10^{-5}$ for $N_0$ and $r_u=2.5\cdot10^{-5}$, $r_s=5\cdot10^{-5}$ for $N_1,\dots,N_9$. The interval is cut into subintervals of width $1.6\cdot10^{-4}$, each with its own design; a subinterval that fails is split once into halves. Two adjustments were needed along the way. Below $F=7.99232$ the margin of $N_3\Rightarrow N_4$ shrank, and the $s$-radius of $N_4$ was raised to $8\cdot10^{-5}$. Above $F\approx8.0195$ the homoclinic point $q_0$ slides towards $p$ ($|u(q_0)|$ decreases from $1.3\cdot10^{-4}$ at $F=8$ to about $6\cdot10^{-5}$), so the box at $q_0$ can no longer be separated from $N_0$; for $F\ge8.01968$ the chain therefore starts one step later, at $q_1$, with nine sets $N_0$ (now with $u$-radius $10^{-4}$) and boxes at $q_1,\dots,q_8$. This gives the graph $A'$, whose excursion cycle is one step shorter. In the opposite direction $q_0$ moves away from $p$, and below $F=7.98536$ the $u$-radii were raised to $6\cdot10^{-5}$ ($N_0$) and $3\cdot10^{-5}$ ($N_1,\dots,N_9$). The sweep stopped at the end points of Theorem~\ref{thm:param} for these reasons: below $F=7.96752$ both halves of a subinterval failed with these geometries, and above $F=8.07944$ the non-rigorous continuation of the homoclinic point lost track of the orbit. Neither is evidence that chaos disappears there; a redesign of the chain (other radii, or the chain started at a different point of the homoclinic orbit) would very likely extend the interval. Again the design is non-rigorous, and only the verification below matters.
 
 \subsection{The flow-direction chart}
 CAPD's Poincar\'e map returns an enclosure of $P^n(X)$ in which the crossing time is only enclosed at $C^0$ accuracy; projecting the enclosure on the section along a coordinate axis (we first tried $e_0$) leaves a first-order ``smear'' from the uncertainty of the crossing time, and the covering checks failed. We therefore read target coordinates through the chart
@@ -259,7 +258,7 @@ The verifier is the C++ program \texttt{src/cover.cpp}. It uses the CAPD library
 
 \smallskip\noindent\textbf{Results for $F=8$.} All $11$ relations, all $45$ pairs, all $10$ transversality checks and all $100$ half-step pairs are certified; the program prints \texttt{ALL VERIFIED} in about $20$\,s. The measured values of $|Q_u|$ on the edges are between $4.79$ and $28.7$ against the required $1$; on the accepted pieces that meet $\{|Q_u|\le1\}$ the maximum of $\|Q_s\|_\infty$ is at most $0.397$ against the required $1$; and the return time of $G$ lies in $[2.83357,\,2.97247]$ (Table~\ref{tab:cov}).
 
-\smallskip\noindent\textbf{Results for $F\in[\Fm,\Fp]$.} The interval is covered by $\Nsub$ consecutive closed subintervals with decimal end points; consecutive subintervals share an end point, so their outward enclosures overlap and the union is the whole interval. For each subinterval the program prints \texttt{ALL VERIFIED}; the script \texttt{src/check\_param.py} checks that the verified subintervals tile $[\Fm,\Fp]$ without gaps. Over all subintervals the edge values satisfy $|Q_u|\ge\EdgePar$, the values $\|Q_s\|_\infty$ on accepted pieces are at most $\QsPar$, and the return time of $G$ lies in $[\Tmin,\Tmax]$. Each subinterval takes about $20$\,s.
+\smallskip\noindent\textbf{Results for $F\in[\Fm,\Fp]$.} The interval is covered by $\Nsub$ consecutive closed subintervals with decimal end points; consecutive subintervals share an end point, so their outward enclosures overlap and the union is the whole interval. For each subinterval the program prints \texttt{ALL VERIFIED}; the script \texttt{src/check\_param.py} checks that the verified subintervals tile $[\Fm,\Fp]$ without gaps. Over all subintervals the edge values satisfy $|Q_u|\ge\EdgePar$, every value of $\|Q_s\|_\infty$ on an accepted piece is strictly below $1$, and the return time of $G$ lies in $[\Tmin,\Tmax]$. The margins are thin near the ends of the interval: in $45$ of the $750$ subintervals some relation has $\|Q_s\|_\infty\ge0.99$, and in the worst case the printed value rounds to $1$ at six digits. This does not weaken the proof, since the program compares the outward-rounded upper bound of the interval enclosure with $1$ strictly; it shows, however, that the chosen sets are close to the limit of what they can do at those parameters. Each subinterval takes about $20$\,s.
 
 \begin{table}[t]
 \caption{The h-sets $N_0,\dots,N_9$ for $F=8$ (from \texttt{proof/l96\_chain.in}): centre $(x_1,x_2,x_3,x_4)$ ($x_0=2$ for all), $u$-radius and $s$-radius (the same radius in the three stable directions of the frame). The frame matrices are in the data file.}\label{tab:hsets}
@@ -312,14 +311,14 @@ To test the verifier we ran the same program (same code paths) on the R\"ossler 
 
 \begin{itemize}
 \item \emph{Trusted base.} The proof trusts CAPD's rigorous Poincar\'e map and interval arithmetic, the compiler and floating-point rounding mode, and our verifier \texttt{cover.cpp}, including the correctness of Lemma~\ref{lem:EA}'s encoding. There is no second, independent verifier (another package or a formally checked one); this is the main weakness.
-\item \emph{Parameters.} Only $N=5$ and $F\in[\Fm,\Fp]$ are covered. Other $N$ are not treated.
+\item \emph{Parameters.} Only $N=5$ and $F\in[\Fm,\Fp]$ are covered. The interval is limited by our set designs and the homoclinic continuation (Section~\ref{sec:paramdesign}), and the covering margins are thin near its ends. Other $N$ are not treated.
 \item \emph{Weak bound.} $\htop(P)\ge0.090$ and the flow bound $\hflowpar$ are far below the leading Lyapunov exponent $\lambda_1\approx0.477$ at $F=8$. Longer chains, several homoclinic excursions or a $2$-shift on $P^{2k}$ would raise the bound.
 \item \emph{Scope.} The theorem gives a horseshoe on an invariant set of $G$, not that this set is attracting or that the horseshoe carries the natural measure.
 \end{itemize}
 
 \section{Reproducibility}
 
-Everything is in the repository \url{https://github.com/BhavJain07/open-problems-results}, directory \texttt{lorenz96}. The script \texttt{proof/reproduce.sh} rebuilds the programs and reruns the R\"ossler validation and the $F=8$ verification (about $45$\,s in total on one core); \texttt{proof/reproduce\_param.sh} reruns the verification of all $\Nsub$ parameter subintervals from the stored input files (several hours on one core; it can be split across cores) and then runs \texttt{src/check\_param.py}. Both require a CAPD build. The exact h-sets are \texttt{proof/l96\_chain.in} and \texttt{proof/param/*.in}, the certified outputs are the corresponding \texttt{.out} files, and the non-rigorous design code is \texttt{src/design3.cpp} ($F=8$) and \texttt{src/design4.cpp}, \texttt{src/sweep.py} (parameter interval).
+Everything is in the repository \url{https://github.com/BhavJain07/open-problems-results}, directory \texttt{lorenz96}. The script \texttt{proof/reproduce.sh} rebuilds the programs and reruns the R\"ossler validation and the $F=8$ verification (about $45$\,s in total on one core); \texttt{proof/reproduce\_param.sh} reruns the verification of all $\Nsub$ parameter subintervals from the stored input files (about $4.5$\,h on one core; it can be split across cores) and then runs \texttt{src/check\_param.py}. Both require a CAPD build. The exact h-sets are \texttt{proof/l96\_chain.in} and \texttt{proof/param/*.in}, the certified outputs are the corresponding \texttt{.out} files, and the non-rigorous design code is \texttt{src/design3.cpp} ($F=8$) and \texttt{src/design4.cpp}, \texttt{src/sweep.py} (parameter interval).
 
 \section*{Use of AI tools}
 The numerical exploration, the design of the h-sets, the verifier program, the covering criterion (Lemma~\ref{lem:EA}), the proofs in Section~\ref{sec:entropy} and the first drafts of this text were produced by an AI system (Anthropic Claude) under the author's direction. The claims and references were re-checked in separate AI-assisted sessions. The result depends on the correctness of CAPD and of the verifier code, which have not been independently re-implemented; the validation on the R\"ossler horseshoe is the only external check.

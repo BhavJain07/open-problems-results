@@ -40,7 +40,7 @@ def run_one(lo, hi, state, name, log, tag):
     open(name + ".in", "w").write(d.stdout)
     c = subprocess.run(["nice", COVER], input=d.stdout, capture_output=True, text=True)
     open(name + ".out", "w").write(c.stdout)
-    ok = "ALL VERIFIED" in c.stdout and c.returncode == 0
+    ok = c.returncode == 0 and "NOT ALL VERIFIED" not in c.stdout and "\nALL VERIFIED" in "\n" + c.stdout
     rt = [l for l in c.stdout.splitlines() if l.startswith("return time of G")]
     log.write("%s [%s, %s] %s %s\n" % (tag, lo, hi, "VERIFIED" if ok else "FAIL", rt[0] if rt else ""))
     log.flush()

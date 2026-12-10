@@ -1,0 +1,231 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+
+\title[Minimum-density RAID-6 codes]{Minimum-density RAID-6 codes: new word sizes, a maximum for \texorpdfstring{$w=9$}{w=9}, and a correction for \texorpdfstring{$w=8$}{w=8}}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 9, 2026}
+\subjclass[2020]{Primary 94B05; Secondary 05B15, 68P30}
+\keywords{RAID-6, minimum density codes, MDS bit-matrix codes, Liberation codes, Liber8tion, row-Hamiltonian Latin squares, exhaustive search}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+A minimum-density RAID-6 code with word size $w$ and $k$ data disks is a binary MDS bit-matrix code whose Q block has the smallest possible number $kw+k-1$ of ones. Liberation, Blaum--Roth and Liber8tion codes cover $k\le w$ for $w$ prime, for $w+1$ prime, and for $w=8$. We show that for $w=8$ there are codes with $k=9=w+1$, and that the exhaustive census of $k=8$ codes has $52$ classes, not $48$: four classes with a symmetry of order $7$ are missing from the published list. For $w=9$ we show by exhaustive search that the maximum is $k=8$. We give explicit codes with $k=w+1$ for $w=10,12,14$ and codes with $k=14$ for $w=15$; the cases $w=14,15$ were open. We prove the structure theory behind the search: each non-identity block is a single $w$-cycle plus one bit, the ratios of any two have at most two cycles, $k\le w+1$ always, and $k\le w$ for odd $w$, where a code with $k=w$ is a row-Hamiltonian Latin square (a perfect $1$-factorisation of $K_{w,w}$) carrying extra bits. All codes were checked by a program that shares no code with the searches. The $w=9$ result may overlap with an unobtained 2014 master's thesis.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+RAID-6 stores $k$ data disks together with two parity disks so that any two disk failures can be repaired. In the bit-matrix formulation each disk holds $w$ bits per stripe. The P disk is the XOR of the data disks, and the Q disk is $Q=\sum_{i=1}^{k}X_id_i$, where $d_i\in\FF_2^w$ is the content of disk $i$ and $X_i\in\FF_2^{w\times w}$. The code survives every double erasure if and only if every $X_i$ and every sum $X_i+X_j$ ($i\ne j$) is invertible over $\FF_2$ (it is MDS). Since the cost of encoding and of updating is proportional to the number of ones, one asks for the least possible number of ones. Blaum and Roth~\cite{BlaumRoth99} showed that the Q block, $[X_1\ \cdots\ X_k]$, has at least $kw+k-1$ ones (Lemma~\ref{lem:normal} below recovers this), and called codes meeting this bound \emph{minimum density} (Plank counts the whole coding matrix, including the P block, which gives $2kw+k-1$).
+
+Known minimum-density families are: the Blaum--Roth codes, for $w+1$ prime and $k\le w$~\cite{BlaumRoth99}; the Liberation codes, for $w$ prime and $k\le w$~\cite{PlankLiberation08}; and the Liber8tion code for $w=8$ and $k\le 8$, found by a pruned exhaustive search~\cite{PlankLiber8tionNCA08,PlankLiber8tion09}. The survey~\cite{PlankBVZ11} describes these three families. Word sizes for which none applies are $w=9,14,15,20,21,24,\dots$ (both $w$ and $w+1$ composite, $w\ne 8$). A 2014 master's thesis~\cite{Burke14} attacks $w=9$ by parallel exhaustive search; we could not obtain it (Section~\ref{sec:novelty}).
+
+\subsection*{Results}
+Let $k_{\max}(w)$ be the largest $k$ for which a minimum-density code with word size $w$ exists. Subsets of a code are codes, so every $k\le k_{\max}(w)$ is attainable.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] For $w=8$ there are minimum-density codes with $k=9=w+1$; exhaustively there are $18$ normalised codes, forming $3$ classes. Hence $k_{\max}(8)=9$.
+\item[(b)] For $w=8$ and $k=8$ there are $181$ normalised codes forming $52$ classes (under simultaneous conjugation by permutations and reordering of the disks), not $48$. The four classes missing from Plank's list each have an automorphism of order $7$.
+\item[(c)] $k_{\max}(9)=8$.
+\item[(d)] $k_{\max}(14)=15=w+1$, with $2$ classes found at $k=15$.
+\item[(e)] $k_{\max}(15)\ge 14$ and $k_{\max}(15)\le 15$; $20$ classes were found at $k=14$.
+\item[(f)] $k_{\max}(10)=11$ and $k_{\max}(12)=13$.
+\item[(g)] For every $w$, $k\le w+1$, and $k\le w$ if $w$ is odd.
+\end{enumerate}
+\end{theorem}
+
+Parts (a)--(c) and the values for $w\le 7$ are exhaustive. Parts (d)--(f) are by explicit codes (the upper bounds are from (g)); no completeness is claimed for the codes at $w=14,15$. Table~\ref{tab:kmax} gives $k_{\max}(w)$ for $3\le w\le 9$ together with the number of conjugation classes at $k_{\max}$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+$w$ & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$k_{\max}(w)$ & 3 & 5 & 5 & 7 & 7 & 9 & 8\\
+classes at $k_{\max}$ & 1 & 1 & 1 & 3 & 5 & 3 & $\ge16$\\
+\bottomrule
+\end{tabular}
+\caption{Maximum $k$ by exhaustive search. For $w=9$ the sixteen classes were found by the orbit ansatz of Section~\ref{sec:comp} and the list is not claimed to be complete.}\label{tab:kmax}
+\end{table}
+
+For every even $w$ that we tested ($4,6,8$ exhaustively and $10,12,14$ by explicit codes) $k=w+1$ is attained. For odd $w$ the maximum is at most $w$. We conjecture that $k_{\max}(w)=w+1$ for all even $w$ (Section~\ref{sec:open}). Jerasure and Plank use these codes only with $k\le w$; we did not check whether Blaum--Roth's original paper already allows $k=p=w+1$ when $w+1=p$ is prime.
+
+The paper is organised as follows. Section~\ref{sec:structure} proves the structure theory. Section~\ref{sec:comp} describes the searches and the independent checker. Sections~\ref{sec:w8}--\ref{sec:w1415} give the results for each $w$. Section~\ref{sec:novelty} discusses novelty and Section~\ref{sec:open} lists open problems. The appendix lists one code for every new $(w,k)$ as bit matrices.
+
+\section{Structure theory}\label{sec:structure}
+
+Throughout, permutations $\tau$ act on rows and $P_\tau$ is the permutation matrix with a one in row $a$ and column $\tau(a)$. A code is $(X_1,\dots,X_k)$ with all $X_i$ and all $X_i+X_j$ ($i\neq j$) invertible over $\FF_2$ and exactly $kw+k-1$ ones in total. Replacing every $X_i$ by $AX_i$, for an invertible $A$, preserves the MDS property, and so does simultaneous conjugation $X_i\mapsto SX_iS^{-1}$ by a permutation matrix and transposition of all $X_i$; reordering the disks is also allowed. These generate the equivalence used for counting classes.
+
+\begin{lemma}[Normal form]\label{lem:normal}
+Every minimum-density code is equivalent, by left multiplication by $X_1^{-1}$, to one with $X_1=I$ and $X_i=P_{\tau_i}+e_{r_ic_i}$ for $i\ge2$, where $e_{rc}$ is the matrix unit with its one in row $r$, column $c$. In particular the number of ones is at least $kw+k-1$.
+\end{lemma}
+\begin{proof}
+Each invertible $X_i$ has at least $w$ ones. If $X_i$ and $X_j$ both have exactly $w$ ones, then both are permutation matrices (each row and column has a one) and every row of $X_i+X_j$ has even weight, so the all-ones vector lies in the kernel of $X_i+X_j$, a contradiction. So at most one $X_i$ has $w$ ones and the others have at least $w+1$, giving at least $kw+k-1$ ones. In a code meeting this, one $X_i$ has exactly $w$ ones, and so is a permutation matrix, and the others have exactly $w+1$ ones. An invertible matrix has nonzero determinant, so its expansion contains a permutation term, i.e.\ it contains a permutation matrix; with $w+1$ ones it is a permutation matrix plus one further one. Relabel so that $X_1$ is the permutation matrix and multiply on the left by $X_1^{-1}$; this keeps the number of ones in each block, since $X_1^{-1}$ is a permutation matrix.
+\end{proof}
+
+In the normal form the extra bit satisfies $c_i\ne\tau_i(r_i)$, as otherwise it would cancel a one of $P_{\tau_i}$ and $X_i$ would have only $w$ ones.
+
+\begin{lemma}[Rank of $P+I$]\label{lem:rank}
+For a permutation $\tau$ with $\mathrm{cyc}(\tau)$ cycles, $\mathrm{rank}(P_\tau+I)=w-\mathrm{cyc}(\tau)$, and the kernel consists of the vectors constant on the cycles of $\tau$. More generally $\mathrm{rank}(P_\sigma+P_\tau)=w-\mathrm{cyc}(\sigma^{-1}\tau)$ (here and below, the ratio of two permutations is taken in either order, which has the same cycle type up to conjugation and inversion).
+\end{lemma}
+\begin{proof}
+$(P_\tau+I)x=0$ means $x_{\tau(a)}=x_a$ for all $a$. The second statement follows by factoring $P_\sigma+P_\tau=P_\sigma(I+P_\sigma^{-1}P_\tau)$.
+\end{proof}
+
+\begin{lemma}[L1: each block is a $w$-cycle plus a bit]\label{lem:cycle}
+In the normal form, $X_i+I$ invertible implies that $\tau_i$ is a single $w$-cycle. Conversely, if $\tau_i$ is a $w$-cycle and $c_i\ne\tau_i(r_i)$, then $X_i$ and $X_i+I$ are both invertible.
+\end{lemma}
+\begin{proof}
+$X_i+I=(P_{\tau_i}+I)+e_{r_ic_i}$, and adding a matrix of rank one raises the rank by at most one. So $w\le w-\mathrm{cyc}(\tau_i)+1$, i.e.\ $\mathrm{cyc}(\tau_i)\le1$. Conversely let $\tau_i$ be a $w$-cycle. The image of $P_\tau+I$ consists of vectors of even weight, because each column of $P_\tau+I$ has two ones. If $(X_i+I)x=0$, then $(P_\tau+I)x=x_{c_i}e_{r_i}$; the left side has even weight and $e_{r_i}$ has odd weight, so $x_{c_i}=0$ and $(P_\tau+I)x=0$. By Lemma~\ref{lem:rank}, $x\in\{0,\mathbf 1\}$, and $x_{c_i}=0$ forces $x=0$. For $X_i$ itself: the rows $a\ne r_i$ of $X_i$ are the unit vectors $e_{\tau(a)}$, which span all coordinates except $\tau(r_i)$; row $r_i$ is $e_{\tau(r_i)}+e_{c_i}$ with $c_i\ne\tau(r_i)$, and $e_{c_i}$ is in the span, so $e_{\tau(r_i)}$ is obtained. Hence the rows span $\FF_2^w$.
+\end{proof}
+
+\begin{lemma}[L2: distinct rows and columns]\label{lem:rows}
+For $i\ne j$ in $\{2,\dots,k\}$ we have $r_i\ne r_j$ and $c_i\ne c_j$. Consequently $k\le w+1$ for every $w$.
+\end{lemma}
+\begin{proof}
+Suppose $r_i=r_j=r$. Every row of $P_{\tau_i}+P_{\tau_j}$ has weight $0$ or $2$, and adding $e_{rc_i}+e_{rc_j}$ changes only row $r$, by a vector of even weight. So every row of $X_i+X_j$ has even weight, the all-ones vector is in the kernel, and $X_i+X_j$ is singular. The same argument on columns (apply it to the transposes) gives $c_i\ne c_j$. The $k-1$ values $r_2,\dots,r_k$ are pairwise distinct elements of $\{0,\dots,w-1\}$, so $k-1\le w$.
+\end{proof}
+
+\begin{lemma}[L3: ratios have at most two cycles]\label{lem:ratio}
+For $i\ne j$ in $\{2,\dots,k\}$ the permutation $\tau_j^{-1}\tau_i$ has at most two cycles.
+\end{lemma}
+\begin{proof}
+$X_i+X_j=(P_{\tau_i}+P_{\tau_j})+e_{r_ic_i}+e_{r_jc_j}$ differs from $P_{\tau_i}+P_{\tau_j}$ by a matrix of rank at most $2$. By Lemma~\ref{lem:rank}, invertibility needs $w\le w-\mathrm{cyc}(\tau_j^{-1}\tau_i)+2$.
+\end{proof}
+
+\begin{lemma}[L4: parity]\label{lem:parity}
+For $i\ne j$ in $\{2,\dots,k\}$ the permutation $\tau_j^{-1}\tau_i$ is even, and its number $c$ of cycles satisfies $c\equiv w\pmod 2$. Hence for odd $w$ every such ratio is a single $w$-cycle, and for even $w$ every such ratio has exactly two cycles.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:cycle} each $\tau_i$ is a $w$-cycle, of sign $(-1)^{w-1}$. A ratio of two of them has sign $+1$. A permutation with $c$ cycles has sign $(-1)^{w-c}$, so $c\equiv w\pmod2$. Together with $1\le c\le2$ (Lemma~\ref{lem:ratio}) this gives $c=1$ for odd $w$ and $c=2$ for even $w$.
+\end{proof}
+
+\begin{theorem}[Odd word size]\label{thm:odd}
+If $w$ is odd, then $k\le w$. For $k=w$, the permutations $\tau_1=\mathrm{id},\tau_2,\dots,\tau_w$ form the rows of a Latin square of order $w$ in which the composition of any two rows is a single $w$-cycle (a row-Hamiltonian Latin square); equivalently the $1$-factors $F_i=\{(a,\tau_i(a))\}$ form a perfect $1$-factorisation of $K_{w,w}$.
+\end{theorem}
+\begin{proof}
+A single $w$-cycle with $w>1$ has no fixed point, so by Lemma~\ref{lem:parity} for $i\ne j$ in $\{2,\dots,k\}$ we have $\tau_i(a)\ne\tau_j(a)$ for all $a$, and by Lemma~\ref{lem:cycle} $\tau_i(a)\ne a=\tau_1(a)$. So for each $a$ the $k$ values $\tau_i(a)$ are pairwise distinct elements of a $w$-set, whence $k\le w$. If $k=w$, then the array with entries $\tau_i(a)$ in row $i$ and column $a$ has distinct entries in each column and in each row, so it is a Latin square. The $F_i$ are $1$-factors of $K_{w,w}$ partitioning its edges, and $F_i\cup F_j$ is a disjoint union of cycles, one of length $2m$ for each cycle of length $m$ of $\tau_j^{-1}\tau_i$. It is Hamiltonian exactly when the ratio is a single $w$-cycle; the ratios with $\tau_1=\mathrm{id}$ are single $w$-cycles by Lemma~\ref{lem:cycle}.
+\end{proof}
+
+Row-Hamiltonian Latin squares and perfect $1$-factorisations are studied in~\cite{Wanless99}. The theorem shows that for odd $w$ the Latin square is a necessary condition, not a sufficient one: the extra bits must also be placed. In particular $k=15$ at $w=15$ requires a row-Hamiltonian Latin square of order $15$. According to our notes such squares exist (one arises from a perfect $1$-factorisation of $K_{16}$) but none of them has been shown to carry extra bits; we have not re-derived this existence statement here.
+
+\begin{remark}[Fast invertibility test]\label{rem:crit}
+Let $Q=\tau_j^{-1}\tau_i$. The searches use a purely combinatorial criterion (Criterion~C in our notes) for the invertibility of $X_i+X_j$. If $Q$ has two cycles, $X_i+X_j$ is invertible iff $r_i$ and $r_j$ lie in different cycles of $Q$ and $\tau_i^{-1}(c_i)$, $\tau_i^{-1}(c_j)$ lie in different cycles. If $Q$ is a single cycle, it is invertible iff the positions of $\tau_i^{-1}(c_i)$ and $\tau_i^{-1}(c_j)$ fall on different arcs of the cycle cut at $r_i$ and $r_j$. We do not give a proof here. The criterion was compared with Gaussian elimination on $3{,}170{,}000$ (3.17 million) random cases with $3\le w\le16$ and showed no mismatch. The non-existence result for $w=9$ does not depend on it, because it is re-checked by rank computations alone (Section~\ref{sec:w9}).
+\end{remark}
+
+Finally, the orbit label of a single block under conjugation, $d=\mathrm{pos}(c)-\mathrm{pos}(r)\pmod w$ along the cycle $\tau$, is invariant and is used to organise the search.
+
+\section{Computation}\label{sec:comp}
+
+\subsection{Searches}
+All searches are in C and single-threaded; times are on an M3 Pro laptop. Using Lemmas~\ref{lem:normal}--\ref{lem:ratio} the searches enumerate normalised codes.
+\begin{itemize}
+\item \texttt{mdsearch} (v1) is a plain index-order depth-first clique search, slow and used as a cross-check.
+\item \texttt{mdsearch2} (v2) is exhaustive, uses an explicit rank test and branches on rows by exact cover.
+\item \texttt{mdsearch3} (v3) adds the combinatorial criterion of Remark~\ref{rem:crit} and branches on rows and columns.
+\item \texttt{twostage} first enumerates sets of permutations and then places bits (Section~\ref{sec:w9}); \texttt{bitstage\_rank} repeats the bit stage using elimination only.
+\item \texttt{orbit} and \texttt{orbits} implement the orbit ansatz: the code is $I$ together with one orbit (respectively a union of orbits) of a block $X$ under conjugation by a permutation $\varphi$. The orbit of $X$ has $k-1$ elements, so $\varphi$ is a $(k-1)$-cycle (for $k=w+1$ a $w$-cycle, for $k=w$ a $(w-1)$-cycle fixing a point, and so on); the permutation $\tau$ and the position of the extra bit are sampled at random. This is a heuristic that proves existence only.
+\end{itemize}
+
+\subsection{The independent checker}
+\texttt{check.py} shares no code with the searches. For a code it checks: the number of ones ($kw+k-1$) in the Q block; the full $\FF_2$ rank of every $X_i$ and of every $X_i+X_j$, by two separate elimination routines; and the $2w\times 2w$ decoding system for every pair of erased data disks. It also computes conjugation classes. All codes reported here pass it, including every file in \texttt{codes/}. The same checker reads Plank's $48$ codes for $w=8$, as parsed from the technical report, and accepts all of them. A separate brute-force canonical form over all $8!$ conjugations, using none of the lemmas, gives the same class counts.
+
+\section{The case \texorpdfstring{$w=8$}{w=8}}\label{sec:w8}
+
+\subsection{Census of $k=8$}
+Exhaustive enumeration with v2 (216 s) gives $181$ normalised codes in $52$ classes under conjugation and reordering ($31$ if transposition is also allowed). Plain depth-first search (v1) and v3 give the same numbers $181$ and $52$, and the brute-force canonical form over $8!$ confirms $52$. Plank's list of $48$ classes (technical report UT-CS-08-611, see~\cite{PlankLiber8tionNCA08,PlankLiber8tion09}) is contained in ours, and \textbf{four classes are missing from it}; they are stored as \texttt{codes/w8\_k8\_new\_classes.txt}. Each of the four has automorphism group $C_7$, generated by a $7$-cycle fixing a point; in total $8$ of the $52$ classes have automorphism group $C_7$ and the rest are trivial. The four missing classes are therefore exactly those with the $7$-fold symmetry (two of them up to transposition). We do not know why the original search missed them; the published search was pruned and it is plausible that a symmetry assumption or pruning rule excluded them, but we have not checked.
+
+\subsection{$k=9=w+1$}
+Exhaustive runs of v2 (128 s) and v3 (67 s) both give $18$ normalised codes in $3$ classes at $k=9$, and the brute-force canonical form over $8!$ agrees. Two classes have trivial automorphism group and one has an automorphism group of order $4$. Liber8tion as published has $k\le8$, so this gives one more data disk at minimum density. One code is given in the appendix; the other two are in \texttt{codes/w8\_k9.txt}. By Lemma~\ref{lem:rows}, $k=9$ is the maximum.
+
+\section{The case \texorpdfstring{$w=9$}{w=9}: \texorpdfstring{$k_{\max}=8$}{kmax = 8}}\label{sec:w9}
+
+\subsection{Existence for $k=8$}
+The orbit ansatz with a $7$-cycle fixing $2$ points ($\texttt{orbit 9 7}$) finds codes immediately. There are $16$ conjugation classes ($8$ up to transposition), all invariant under a $7$-cycle fixing two points. One is given in the appendix.
+
+\subsection{Non-existence for $k=9$}
+By Theorem~\ref{thm:odd}, for $k=9$ the permutations $\{\mathrm{id},\tau_2,\dots,\tau_9\}$ form a row-Hamiltonian Latin square of order $9$. By Lemma~\ref{lem:cycle} we may conjugate so that $\tau_2=\sigma=(0\,1\,\cdots\,8)$. The search has two stages.
+
+\emph{Stage 1} (\texttt{twostage}) is an exact cover on the $63$ cells $\{(i,a)\}$ that remain. There are $8064$ nine-cycles compatible with both $\mathrm{id}$ and $\sigma$ (their ratios with both are single $9$-cycles), and exactly \textbf{28,224} sets of permutations that complete $\{\mathrm{id},\sigma\}$ to a row-Hamiltonian Latin square. This takes $11$ s.
+
+\emph{Stage 2} asks, for each of the $28{,}224$ sets, whether extra bits $e_{r_ic_i}$ exist so that all $X_i$, $X_i+X_j$ are invertible. Using the combinatorial criterion, none of the sets admits bits ($1415$ s in total). An independent implementation, \texttt{bitstage\_rank}, uses only $\FF_2$ elimination and no criterion, and also finds $0$ of $28{,}224$ sets with a code.
+
+\emph{Cross-check of stage 1.} A plain clique search over the $8064$ permutations without the Latin-square cover (\texttt{twostage 9 9 0 1 1}, $926$ s) finds the same $28{,}224$ sets.
+
+\emph{Validation of the pipeline.} The same two-stage pipeline gives, at $w=5$, $1$ set with $1$ code and, at $w=7$, $50$ sets of which $8$ carry a code, forming $5$ classes. These agree with the separate exhaustive searches v1--v4.
+
+\emph{Further evidence.} The orbit-union ansatz over all $29$ nontrivial cycle types of $\varphi\in S_9$ gives no code with $k=9$ or $k=10$, and the bit-level exhaustive searches v2 and v3 (with the first-orbit parameter $d_0=8$ complete) found none either.
+
+Together with Theorem~\ref{thm:odd} (which forbids $k\ge10$) this gives $k_{\max}(9)=8$. The proof is by exhaustive computation with two independent bit-stage implementations; it is not a DRAT-style certificate. The $28{,}224$ sets are stored in the repository so that stage 2 can be re-checked.
+
+\section{The cases \texorpdfstring{$w=10,12,14,15$}{w=10, 12, 14, 15}}\label{sec:w1415}
+
+For these $w$ exhaustive search is out of reach and we use the orbit ansatz.
+
+\begin{itemize}
+\item $w=14$, $k=15$. The ansatz with $\varphi$ a $14$-cycle and a randomly sampled $\tau$ (\texttt{orbit 14 14 20 100000000 11}) gives $2$ classes with $k=15=w+1$. By Lemma~\ref{lem:rows} this is optimal, so $k_{\max}(14)=15$. For $k=14$ (with $\varphi$ a $13$-cycle fixing a point) there are $4$ classes.
+\item $w=15$, $k=14$. With $\varphi$ a $13$-cycle fixing two points (\texttt{orbit 15 13 20 100000000 11}) we find $20$ classes with $k=14$. By Theorem~\ref{thm:odd} $k\le15$. The question $k=15$ is open: a single $14$-orbit gave nothing in $1.3\cdot10^8$ samples and a two-orbit ansatz of type $(7,7,1)$ gave nothing in $2\cdot10^7$ samples.
+\item $w=10$ and $w=12$: codes with $k=w+1$ are found with the same ansatz ($30{,}000{,}000$ samples, seed $3$), one class each.
+\item $w=16,18$: the single-orbit ansatz found no code in $3\cdot10^7$ samples; this says nothing about existence.
+\item $w=20,21$: the orbit ansatz found nothing in $10^9$ samples ($w=20$) and $3\cdot10^7$ samples ($w=21$).
+\end{itemize}
+
+One representative code for each new $(w,k)$ is in the appendix; all codes of this section are in \texttt{codes/}. These are verified objects, not classifications.
+
+\section{Novelty and caveats}\label{sec:novelty}
+
+\begin{itemize}
+\item \textbf{Burke's thesis.} B.~Burke's 2014 master's thesis at the University of Tennessee~\cite{Burke14} extends the $w=8$ approach to $w=9$ by parallel exhaustive search. We could not obtain the document (the repository host refused access, and archive copies were not reachable). The thesis is not cited with a $w=9$ code in anything we found, and Jerasure has no minimum-density code for $w=9$, but the $w=9$ result here may overlap with the thesis and should be read as independently established, with machine-checkable data, rather than as first. The results for $w=8$ (the census correction and $k=9$) and for $w=14,15$ do not depend on it; they are independent of it.
+\item \textbf{Survey coverage.} The ACM TOS survey~\cite{PlankBVZ11} was read only through its abstract (the full text was not accessible to us). A web, arXiv and GitHub search on 2026-12-08 found no later paper with minimum-density codes for $w=9,14,15,20,\dots$ or with non-existence results.
+\item \textbf{Completeness.} The $w=9$ non-existence is a computation, not a certificate. The $w=14,15$ results are existence results from a sampled ansatz.
+\item \textbf{Fast criterion.} Remark~\ref{rem:crit} is validated empirically only; results that rely on it are cross-checked by rank computations.
+\end{itemize}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \textbf{$w=15$, $k=15$.} By Theorem~\ref{thm:odd} this needs a row-Hamiltonian Latin square of order $15$ and extra bits. Is there one?
+\item \textbf{Even word sizes.} Conjecture: for every even $w$ there is a minimum-density code with $k=w+1$. Evidence: $w=4,6,8$ exhaustive, $w=10,12,14$ explicit; no code was found at $w=16,18$ by the single-orbit ansatz, so the conjecture is not supported there by data.
+\item \textbf{$w=20,21$} and larger composite cases remain without any code found, and $k_{\max}(w)$ for odd $w\ge11$ is unknown (for odd primes $w$ it is $w$ by the Liberation codes).
+\item A proof of Criterion~C in Remark~\ref{rem:crit}, and an explanation of the pattern $k_{\max}(w)=w$ for the odd values $w=3,5,7$ versus $k_{\max}(9)=8$.
+\end{enumerate}
+
+\section{Use of AI tools}\label{sec:ai}
+The searches, the checker, the structure lemmas and the first drafts of the proofs were produced by an AI system (Anthropic Claude) under the author's direction. The references were checked against Crossref and the claims were re-checked in separate AI-assisted sessions. The exhaustive results are validated by two independent implementations and by an independent checker, but they are computations rather than certified proofs, and Remark~\ref{rem:crit} is not proved.
+
+\section*{Data availability}
+The codes, the programs, the logs and the $28{,}224$ permutation sets for $w=9$ are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/raid6-min-density}. The file \texttt{rerun.sh} reproduces every computation.
+
+\appendix
+\section{One code for each new \texorpdfstring{$(w,k)$}{(w,k)}}
+Each code is $X_1=I,X_2,\dots,X_k$ as $w\times w$ bit matrices (every $X_i$, $i\ge2$, has $w+1$ ones). They are the first line of the corresponding file in \texttt{codes/}; the compact form $[p_0,\dots,p_{w-1};r,c]$ is in the files and in the repository.
+\input{appendix_gen}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,1 @@
+TOTAL twostage w=9 k=9 perm-cliques=28224 cliques-with-code=0 codes(labelled)=0 time=926s

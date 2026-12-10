@@ -1,0 +1,1 @@
+TOTAL orbit w=18 m=18 k=19 found=0 bit-tested=153000
