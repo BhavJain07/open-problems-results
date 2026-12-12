@@ -120,6 +120,10 @@ import Formal.Parrondo.Reduction
 import Formal.RCVStatutes.Core
 import Formal.RCVStatutes.MultiSeat
 import Formal.RCVStatutes.Witnesses
+import Formal.Sentencing.CriminalHistory
+import Formal.Sentencing.Drugs
+import Formal.Sentencing.Grouping
+import Formal.Sentencing.Table
 import Formal.SignedRecon.Defs
 import Formal.SignedRecon.Examples
 import Formal.SocialSecurity.PIA

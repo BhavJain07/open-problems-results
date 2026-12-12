@@ -1,0 +1,562 @@
+{
+ "D1_crack_combination": [
+  {
+   "crack_g": "25200",
+   "level_alone": 38,
+   "cdw_alone": "89989200",
+   "cdw_threshold": "90000000",
+   "slack_g_cdw": "10800",
+   "affected_crack_window_g": [
+    "25200",
+    "25203.0244"
+   ],
+   "added": "1 g heroin",
+   "level_combined": 36,
+   "min_drop_months_by_CHC": [
+    47,
+    52,
+    57,
+    62,
+    68,
+    36
+   ]
+  },
+  {
+   "crack_g": "8400",
+   "level_alone": 36,
+   "cdw_alone": "29996400",
+   "cdw_threshold": "30000000",
+   "slack_g_cdw": "3600",
+   "affected_crack_window_g": [
+    "8400",
+    "8401.0081"
+   ],
+   "added": "1 g heroin",
+   "level_combined": 34,
+   "min_drop_months_by_CHC": [
+    37,
+    42,
+    47,
+    52,
+    57,
+    62
+   ]
+  },
+  {
+   "crack_g": "2800",
+   "level_alone": 34,
+   "cdw_alone": "9998800",
+   "cdw_threshold": "10000000",
+   "slack_g_cdw": "1200",
+   "affected_crack_window_g": [
+    "2800",
+    "2800.3360"
+   ],
+   "added": "1 g heroin",
+   "level_combined": 32,
+   "min_drop_months_by_CHC": [
+    30,
+    33,
+    37,
+    42,
+    47,
+    52
+   ]
+  },
+  {
+   "crack_g": "840",
+   "level_alone": 32,
+   "cdw_alone": "2999640",
+   "cdw_threshold": "3000000",
+   "slack_g_cdw": "360",
+   "affected_crack_window_g": [
+    "840",
+    "840.1008"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 30,
+   "min_drop_months_by_CHC": [
+    24,
+    27,
+    30,
+    33,
+    37,
+    42
+   ]
+  },
+  {
+   "crack_g": "280",
+   "level_alone": 30,
+   "cdw_alone": "999880",
+   "cdw_threshold": "1000000",
+   "slack_g_cdw": "120",
+   "affected_crack_window_g": [
+    "280",
+    "280.0336"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 28,
+   "min_drop_months_by_CHC": [
+    19,
+    21,
+    24,
+    25,
+    21,
+    28
+   ]
+  },
+  {
+   "crack_g": "196",
+   "level_alone": 28,
+   "cdw_alone": "699916",
+   "cdw_threshold": "700000",
+   "slack_g_cdw": "84",
+   "affected_crack_window_g": [
+    "196",
+    "196.0235"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 26,
+   "min_drop_months_by_CHC": [
+    15,
+    17,
+    19,
+    18,
+    20,
+    20
+   ]
+  },
+  {
+   "crack_g": "112",
+   "level_alone": 26,
+   "cdw_alone": "399952",
+   "cdw_threshold": "400000",
+   "slack_g_cdw": "48",
+   "affected_crack_window_g": [
+    "112",
+    "112.0134"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 24,
+   "min_drop_months_by_CHC": [
+    12,
+    13,
+    15,
+    15,
+    18,
+    20
+   ]
+  },
+  {
+   "crack_g": "28",
+   "level_alone": 24,
+   "cdw_alone": "99988",
+   "cdw_threshold": "100000",
+   "slack_g_cdw": "12",
+   "affected_crack_window_g": [
+    "28",
+    "28.0034"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 22,
+   "min_drop_months_by_CHC": [
+    10,
+    11,
+    12,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "crack_g": "112/5",
+   "level_alone": 22,
+   "cdw_alone": "399952/5",
+   "cdw_threshold": "80000",
+   "slack_g_cdw": "48/5",
+   "affected_crack_window_g": [
+    "112/5",
+    "22.4027"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 20,
+   "min_drop_months_by_CHC": [
+    8,
+    9,
+    10,
+    12,
+    14,
+    14
+   ]
+  },
+  {
+   "crack_g": "84/5",
+   "level_alone": 20,
+   "cdw_alone": "299964/5",
+   "cdw_threshold": "60000",
+   "slack_g_cdw": "36/5",
+   "affected_crack_window_g": [
+    "84/5",
+    "16.8020"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 18,
+   "min_drop_months_by_CHC": [
+    6,
+    7,
+    8,
+    10,
+    12,
+    13
+   ]
+  },
+  {
+   "crack_g": "56/5",
+   "level_alone": 18,
+   "cdw_alone": "199976/5",
+   "cdw_threshold": "40000",
+   "slack_g_cdw": "24/5",
+   "affected_crack_window_g": [
+    "56/5",
+    "11.2013"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 16,
+   "min_drop_months_by_CHC": [
+    6,
+    6,
+    6,
+    8,
+    10,
+    11
+   ]
+  },
+  {
+   "crack_g": "28/5",
+   "level_alone": 16,
+   "cdw_alone": "99988/5",
+   "cdw_threshold": "20000",
+   "slack_g_cdw": "12/5",
+   "affected_crack_window_g": [
+    "28/5",
+    "5.6007"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 14,
+   "min_drop_months_by_CHC": [
+    6,
+    6,
+    6,
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "crack_g": "14/5",
+   "level_alone": 14,
+   "cdw_alone": "49994/5",
+   "cdw_threshold": "10000",
+   "slack_g_cdw": "6/5",
+   "affected_crack_window_g": [
+    "14/5",
+    "2.8003"
+   ],
+   "added": "1 g marihuana",
+   "level_combined": 12,
+   "min_drop_months_by_CHC": [
+    5,
+    6,
+    6,
+    6,
+    6,
+    7
+   ]
+  }
+ ],
+ "D2_flunitrazepam": [
+  {
+   "units": 312,
+   "alone": 12,
+   "plus_100_schedIV_tablets": 10,
+   "cdw": "19993/4"
+  },
+  {
+   "units": 156,
+   "alone": 10,
+   "plus_100_schedIV_tablets": 10,
+   "cdw": "10009/4"
+  }
+ ],
+ "D3_hashish": {
+  "hashish_4500g_alone": 14,
+  "hashish_4500g_as_cdw": 16,
+  "marihuana_22500g": 16,
+  "hashish_oil_450g_alone": 14,
+  "hashish_oil_450g_as_cdw": 16,
+  "ranges_14": [
+   "15-21",
+   "18-24",
+   "21-27",
+   "27-33",
+   "33-41",
+   "37-46"
+  ],
+  "ranges_16": [
+   "21-27",
+   "24-30",
+   "27-33",
+   "33-41",
+   "41-51",
+   "46-57"
+  ]
+ },
+ "D4_cdw_caps": [
+  {
+   "sched3_units": 0,
+   "sched4_units": 160000,
+   "sched5_units": 400000,
+   "cdw_text_g": "9990",
+   "cdw_example_g": "12480",
+   "level_text": 12,
+   "level_example": 14
+  },
+  {
+   "sched3_units": 50000,
+   "sched4_units": 160000,
+   "sched5_units": 400000,
+   "cdw_text_g": "59990",
+   "cdw_example_g": "62480",
+   "level_text": 18,
+   "level_example": 20
+  },
+  {
+   "sched3_units": 76000,
+   "sched4_units": 200000,
+   "sched5_units": 600000,
+   "cdw_text_g": "79990",
+   "cdw_example_g": "79990",
+   "level_text": 20,
+   "level_example": 20
+  }
+ ],
+ "D4_example_iv_intermediate": {
+  "published": "88.48 kg",
+  "text_reading_kg": "8599/100"
+ },
+ "grouping": {
+  "G1_raise_top": {
+   "groups": [
+    30,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "combined_2025": 35,
+   "raised": [
+    31,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "combined_2025_raised": 31,
+   "ranges_before": [
+    "168-210",
+    "188-235",
+    "210-262",
+    "235-293",
+    "262-327",
+    "292-365"
+   ],
+   "ranges_after": [
+    "108-135",
+    "121-151",
+    "135-168",
+    "151-188",
+    "168-210",
+    "188-235"
+   ],
+   "min_drop_months": [
+    60,
+    67,
+    75,
+    84,
+    94,
+    104
+   ],
+   "combined_2026_before": 35,
+   "combined_2026_after": 36
+  },
+  "G2_add_count": {
+   "groups": [
+    30,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "added": 31,
+   "before": 35,
+   "after": 33,
+   "min_drop_months": [
+    33,
+    37,
+    42,
+    47,
+    52,
+    57
+   ]
+  },
+  "G2_add_count_min": {
+   "groups": [
+    30,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "added": 31,
+   "before": 34,
+   "after": 33,
+   "min_drop_months": [
+    16,
+    17,
+    20,
+    22,
+    25,
+    27
+   ]
+  },
+  "G3_example1": {
+   "levels": [
+    22,
+    22,
+    22,
+    28
+   ],
+   "y2025": 31,
+   "y2026": 32,
+   "r2025": [
+    "108-135",
+    "121-151",
+    "135-168",
+    "151-188",
+    "168-210",
+    "188-235"
+   ],
+   "r2026": [
+    "121-151",
+    "135-168",
+    "151-188",
+    "168-210",
+    "188-235",
+    "210-262"
+   ]
+  },
+  "G4_new_harsher_max": {
+   "levels": [
+    30,
+    21,
+    21,
+    21,
+    21,
+    21
+   ],
+   "y2025": 30,
+   "y2026": 35,
+   "min_diff_months": [
+    71,
+    80,
+    89,
+    100,
+    111,
+    124
+   ]
+  },
+  "G5_new_lenient_max": {
+   "levels_distinct_guidelines": [
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ],
+   "y2025": 27,
+   "y2026": 22,
+   "min_diff_months": [
+    29,
+    32,
+    36,
+    37,
+    43,
+    46
+   ]
+  },
+  "G6_b2_reading": {
+   "robbery": [
+    22,
+    22
+   ],
+   "assault": [
+    14,
+    14
+   ],
+   "R1": 24,
+   "R2p": 26,
+   "min_diff_months": [
+    12,
+    13,
+    15,
+    15,
+    18,
+    20
+   ]
+  },
+  "G7_same_occasion_counting": {
+   "counts": "robbery V1 (occasion 1), conspiracy V1 (occasion 1), robbery V2; all level 22",
+   "count_all": 25,
+   "count_distinct": 24,
+   "min_diff_months": [
+    6,
+    6,
+    7,
+    7,
+    8,
+    10
+   ]
+  }
+ },
+ "acceptance_plateau": {
+  "12": 10,
+  "13": 11,
+  "14": 12,
+  "15": 13,
+  "16": 13,
+  "17": 14,
+  "18": 15,
+  "19": 16
+ },
+ "order_if_4C1_before_3E1_level17": {
+  "manual_order": 12,
+  "reversed": 13
+ }
+}

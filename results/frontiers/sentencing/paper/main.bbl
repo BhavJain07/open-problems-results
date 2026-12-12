@@ -1,0 +1,72 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The Lean 4 Theorem Prover and
+  Programming Language}}, CADE-28, LNCS, vol. 12699, 2021, pp.~625--635.
+
+\bibitem{CUTECat}
+Pierre Goutagny, Aymeric Fromherz, and Rapha{\"e}l Monat, \emph{{CUTECat:
+  Concolic Execution for Computational Law}}, arXiv:2410.18212, 2024.
+
+\bibitem{TaxLean}
+\emph{{Law and Order: Tax Law Autoformalization}}, arXiv:2610.02792, 2026.
+
+\bibitem{Lawsky}
+Sarah~B. Lawsky, \emph{{A Logic for Statutes}}, Florida Tax Review \textbf{21}
+  (2017), 60--80.
+
+\bibitem{Catala}
+Denis Merigoux, Nicolas Chataing, and Jonathan Protzenko, \emph{{Catala: A
+  Programming Language for the Law}}, Proceedings of the ACM on Programming
+  Languages (ICFP), vol.~5, 2021, pp.~77:1--77:29.
+
+\bibitem{Korean}
+\emph{{Neuro-Symbolic AI for Korean Criminal Law: Sentencing Prediction and
+  Document Drafting}}, arXiv:2607.19740, 2026.
+
+\bibitem{Peugh}
+{Supreme Court of the United States}, \emph{{Peugh v. United States}}, U.S.
+  \textbf{569} (2013), 530.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{{The Lean Mathematical Library}},
+  \url{https://github.com/leanprover-community/mathlib4}, 2020.
+
+\bibitem{USC994}
+{United States Code}, \emph{{28 U.S.C. \S~994(b)(2)}}, 2024.
+
+\bibitem{FCPIAA}
+{United States Congress}, \emph{{Federal Civil Penalties Inflation Adjustment
+  Act of 1990, Pub. L. 101-410, \S~5(a)}}, 1990.
+
+\bibitem{GLM2018}
+{United States Sentencing Commission}, \emph{{Guidelines Manual (November 1,
+  2018), Chapter Two, Part D}}, \url{https://www.ussc.gov}, 2018.
+
+\bibitem{GLM2025}
+\bysame, \emph{{Guidelines Manual (November 1, 2025)}},
+  \url{https://www.ussc.gov/guidelines/guidelines-archive/2025-guidelines-manual},
+  2025.
+
+\bibitem{AIB2026}
+\bysame, \emph{{2026 Amendments in Brief: Multiple Counts}},
+  \url{https://www.ussc.gov/policymaking/amendments/2026-multiple-counts-amendment},
+  2026.
+
+\bibitem{GLM2026}
+\bysame, \emph{{Guidelines Manual (November 1, 2026)}},
+  \url{https://www.ussc.gov/guidelines/2026-guidelines-manual}, 2026.
+
+\bibitem{AppC2026}
+\bysame, \emph{{Supplement to Appendix C (November 1, 2026): Amendments
+  837--843}}, \url{https://www.ussc.gov/guidelines/2026-guidelines-manual},
+  2026.
+
+\end{thebibliography}
