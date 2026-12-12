@@ -1,0 +1,148 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[A machine-checked audit of public engineering standards]{A machine-checked arithmetic and dimensional audit of public engineering standards: NIST SP~811, NIST Handbook~44, MIL-HDBK-217F and the U.S.\ Standard Atmosphere}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\keywords{conversion factors, units of measurement, dimensional analysis, reliability prediction, standard atmosphere, legal metrology, formal verification, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Engineers copy conversion factors, factor tables and worked examples from public standards. We recomputed, in exact rational arithmetic and from each document's own definitions, every derivable entry of the conversion-factor appendix of NIST Special Publication~811 (889 rows), the conversion matrices of Appendix~C of NIST Handbook~44 (661 cells, plus selected equivalents), 1\,145 entries of 19 formula-generated factor tables of MIL-HDBK-217F (Notice~2), and about $25\,600$ table entries of the U.S.\ Standard Atmosphere, 1976 against its defining equations. Units are modelled as typed quantities over a dimension vector, so every conversion is also checked dimensionally. We find, among others: an exponent error of a factor $10^4$ in SP~811 (thermal resistivity, thermochemical Btu basis) that persists in NIST's current web edition; in Handbook~44 (2026), which is adopted into U.S.\ state weights-and-measures law, and identically in Handbook~133 (2027), a decimal shift by a factor $10$ (avoirdupois dram to troy ounce), a missing decimal point that turns $6.4516$ into ``$6\,451\,6$'' square centimetres per square inch, and a water-ton equivalent ($270.91$ U.S.\ gallons) that contradicts the exact equivalent printed in the same cell ($224$ imperial gallons $=269.013$ U.S.\ gallons); in the 1976 Standard Atmosphere a thermal-conductivity column that is $0.144\%$ too high throughout, besides several exponent errors in its constants and conversion tables; and in MIL-HDBK-217F a PIN-diode power-rating factor whose formula is negative for every rating below about $2.15$\,W. By contrast, the MIL-HDBK-217F factor tables themselves are correct to their printed precision in every entry we checked. The key discrepancies, and the dimensional consistency of the affected rows, are proved in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Public engineering standards are used as ground truth: their conversion factors are copied into software and textbooks, their factor tables are typed into reliability tools, and their worked examples are used to validate implementations. Errors there propagate silently. This note reports a systematic, machine-checked audit of four such documents. The approach follows two earlier audits by the author's project, of bilingual statutory formulas and of thermochemical tables, in which each reported discrepancy is a theorem about the printed numbers: \emph{no} value inside the printed rounding interval agrees with the document's own defining relation.
+
+\subsection*{Documents} NIST SP~811~\cite{SP811}, Appendix~B (conversion factors; the federal reference for unit conversion); NIST Handbook~44~\cite{HB44}, Appendix~C (general tables of units; adopted by U.S.\ states for commercial weighing and measuring) and its twin, Handbook~133~\cite{HB133}, Appendix~E; MIL-HDBK-217F with Notices~1 and~2~\cite{MIL217F} (reliability prediction of electronic equipment, still the most used such handbook in defense and aerospace); and the U.S.\ Standard Atmosphere, 1976~\cite{USSA76}. All are freely available. The two MIL-HDBK-217F distribution points of the Department of Defense (ASSIST, NAVSEA) reject scripted downloads, so we used a public mirror of the Distribution~A document.
+
+\subsection*{Prior work} Criticism of MIL-HDBK-217F concerns its \emph{methodology}~\cite{PechtNash94}; we found no audit of its tables against its own formulas. For the 1976 Standard Atmosphere, errors in its table of constants and a factor $10^3$ in the thermal-conductivity column are recorded in a reader letter appended to the NASA NTRS copy, and the conductivity exponent error was also noted in a Wolfram Community discussion (2020). For SP~811 we found an errata sheet for the 1991 edition only; for Handbook~44 the yearly editorial-change lists do not mention the entries below. Units-of-measure type systems are classical~\cite{Kennedy97}, but we know of no use of them, or of a proof assistant, to audit published tables.
+
+\section{Method}
+
+\subsection*{Exact unit model} Every unit is an exact rational multiple of the coherent SI unit of its dimension, times a power of $\pi$ where needed (degree, circular mil, oersted, footlambert), together with an integer dimension vector over (length, mass, time, current, temperature, amount, luminous intensity, plane angle). Customary units are built from the exact 1959 definitions (1\,in $=0.0254$\,m, 1\,lb $=0.453\,592\,37$\,kg), $g_n=9.806\,65$\,m\,s$^{-2}$, the U.S.\ gallon of $231$\,in$^3$, the imperial gallon of $4.546\,09$\,L, the U.S.\ survey foot $1200/3937$\,m, the calories $\mathrm{cal_{IT}}=4.1868$\,J and $\mathrm{cal_{th}}=4.184$\,J, and the British thermal units $\mathrm{Btu}=\mathrm{cal}/(\mathrm{g\,K})\times\mathrm{lb}\times\tfrac59\,\mathrm{K}$. For SP~811 the unit expressions are parsed from the printed symbols (with the unit name used only to disambiguate, e.g.\ troy versus avoirdupois ounce); for Handbook~44 the table structure and the underlining that marks exact values were read from NIST's Word source.
+
+\subsection*{Comparison} A printed decimal $v$ whose last place is $u$ stands for the interval $[v-u/2,\,v+u/2]$; values marked exact (bold in SP~811, underlined in Handbook~44) must equal the exact value. Transcendental table values (Arrhenius factors, powers with non-integer exponents) were computed with 40--60 significant digits and, for the entries we formalise, enclosed exactly (Section~\ref{sec:lean}). Every reported discrepancy was confirmed by eye on the page image.
+
+\subsection*{Scanned documents} MIL-HDBK-217F and the 1976 Standard Atmosphere are scans with unusable text layers. For MIL-HDBK-217F we transcribed every audited table by eye from page images (200\,dpi crops for dense tables), together with its formula; for the Standard Atmosphere we used OCR followed by visual confirmation of every flagged entry.
+
+\section{Results}
+
+\subsection{NIST SP 811, Appendix B} All 889 rows of B.8 (alphabetical, 445) and B.9 (by quantity, 444) were extracted; 837 involve only exactly defined units and were recomputed; the remaining 52 are defined by measured data (e.g.\ inch of mercury at $60\,^\circ$F, British thermal unit at $39\,^\circ$F). All 837 rows are dimensionally consistent; 294 exact and 521 rounded factors are correct. The 470 pairs of rows that appear in both B.8 and B.9 were also compared with each other. The discrepancies are:
+
+\begin{enumerate}
+\item \textbf{B.9, Thermal Resistivity} (printed p.~62): degree Fahrenheit hour square foot per British thermal unit$_{\rm th}$ inch to metre kelvin per watt is printed as $6.938\,112\ \mathrm{E{+}04}$. The exact factor is
+\[
+\frac{\mathrm{ft^2\,h\,{}^\circ F}}{\mathrm{Btu_{th}\,in}}\Big/\frac{\mathrm{m\,K}}{\mathrm{W}}=\frac{164\,592\,000\,000}{23\,722\,880\,951}=6.938\,111\,79\ldots,
+\]
+which B.8 prints correctly as $6.938\,112\ \mathrm{E{+}00}$. The B.9 entry is wrong by a factor $10^4$. The error is still present in NIST's web edition of Appendix~B (page updated 18~August~2025).
+\item B.8 (p.~45) labels the thermochemical British thermal unit with the symbol $\mathrm{Btu_{IT}}$; the factor ($1.054\,350$\,E$+03$) is that of $\mathrm{Btu_{th}}$. This is corrected in the web edition.
+\item B.8 and B.9 give the $15\,^\circ$C calorie as $4.185\,80$\,J. The value adopted by the CIPM in 1950 and given by IUPAC~\cite{IUPAC} and ISO~80000-5~\cite{ISO80000-5} is $4.1855$\,J. The difference, $3\times10^{-4}$\,J, is $60$ times the half-width of the printed rounding interval.
+\end{enumerate}
+
+\subsection{NIST Handbook 44 (2026), Appendix C} The conversion matrices of Section~4 contain 661 numerical cells; all were recomputed exactly. Section~5 (``Tables of Equivalents'', about 150 three-decimal equivalents) was screened and the suspicious entries recomputed exactly. All the entries below appear identically in Handbook~133 (2027), Appendix~E.
+
+\begin{enumerate}
+\item \textbf{Units of Mass Not Greater Than Pounds and Kilograms} (p.~C-18): ``1 avoirdupois dram $=0.569\,661\,5$ apothecaries or troy ounces''. Since $1\,\mathrm{dr}=\tfrac{1}{256}\,\mathrm{lb}$ and $1\,\mathrm{oz\,t}=\tfrac{480}{7000}\,\mathrm{lb}$, the factor is $875/15\,360=0.056\,966\,15\ldots$; the printed value is ten times too large. The same row contradicts it: its troy-pound cell, $0.004\,747\,179$, times $12$ gives $0.056\,966$.
+\item \textbf{Units of Area} (p.~C-23): ``1 square inch $=6\,451\,6$ square centimeters (exactly)''. The decimal point is missing; the exact value is $6.4516$. Read as printed (with the document's thin-space digit grouping) the entry is $64\,516$, a factor $10^4$ too large.
+\item \textbf{Units of Capacity or Volume} (p.~C-26): ``1 water ton (English) $=270.91$ U.S.\ gallons; $224$ British Imperial gallons (exactly)''. The second, exact, equivalent gives $224\times4.546\,09/3.785\,411\,784=269.012\,78\ldots$ U.S.\ gallons, so the first is wrong by $1.9$ gallons ($0.7\%$).
+\item \textbf{Units of Length} (p.~C-22): ``1 millimeter $=0.039\,370\,1$ inch (exactly)''; the value $1/25.4=0.039\,370\,078\,7\ldots$ is not a terminating decimal.
+\item \textbf{Units of Pressure} (p.~C-20): the reciprocal entries were evidently computed from rounded values ($6.894\,757$\,kPa per psi, $133.3224$\,Pa per mmHg, $249.082$\,Pa per inH$_2$O) and printed to nine or ten significant figures. With the exact psi and the conventional millimetre of mercury ($13.5951$\,g\,cm$^{-3}\times g_n\times1$\,mm $=133.322\,387\,415$\,Pa), $1$\,kPa $=0.145\,037\,737\,7$\,psi (printed $0.145\,037\,744$) and $1$\,psi $=51.714\,925\,2$\,mmHg (printed $51.714\,918\,1$); twelve cells are affected, with relative errors up to $1.4\times10^{-7}$.
+\item Three Section~5 equivalents are off by more than one unit in the last place (truncated instead of rounded): $1$\,km$^2=247.104$ acres ($247.105\,38$), $1$ bushel $=35.238$\,L ($35.239\,07$), $1$ British fluid ounce $=28.412$\,mL ($28.413\,06$); four more are misrounded by $0.5$--$0.9$ units.
+\end{enumerate}
+
+\subsection{MIL-HDBK-217F, Notice 2} We audited the pages in force after Notice~2: the microcircuit temperature factor $\pi_T$ (Notice~1, p.~5-13; $248$ entries, eight activation energies, silicon and GaAs reference temperatures) and package factor $C_2$ ($72$ entries); the discrete-semiconductor $\pi_T$, $\pi_S$, $\pi_R$, $\lambda_b$ and $\pi_A$ tables of Sections~6.1--6.7; the resistor and capacitor tables of Notice~2 (Sections~9--10); coils, motors (characteristic lives $\alpha_B$, $\alpha_W$), relays, switches and connectors (Sections~11--15); in total $1\,145$ entries in $19$ tables, plus the worked examples of Sections~6.15, 10.2 and 12.1. Every entry was recomputed from the formula printed beside its table.
+
+\emph{No substantive table error was found.} Three entries are last-digit slips (connector insert temperature rise, $22$ gauge at $9$\,A: printed $57$, formula $57.62$; relay $\lambda_b$ at $85\,^\circ$C: printed $0.021$, formula $0.020\,39$; one value exactly at a rounding tie), and the resistor power-factor row labelled $0.13$\,W was computed at $1/8$\,W. The worked examples are correct up to rounding of intermediate values.
+
+The one substantive defect is in a formula. Section~6.2 (p.~6-5) gives, for PIN diodes, the power-rating factor
+\[
+\pi_R=0.326\,\ln P_r-0.25 \qquad(P_r\ \text{in watts}),
+\]
+with a table that assigns $\pi_R=0.50$ to all ratings $P_r\le10$\,W. The formula is negative for every $P_r<e^{0.25/0.326}\approx2.15$\,W (for instance $\pi_R=-0.25$ at $1$\,W), so any implementation that evaluates the formula, rather than the binned table, predicts a negative failure rate for most small-signal PIN diodes; the table's bins hide this.
+
+\subsection{U.S. Standard Atmosphere, 1976}
+The 1976 Standard Atmosphere tabulates about 25\,000 values below 86\,km (Tables~I--III, metric units). We re-implemented the document's defining equations and constants in 40-digit arithmetic and compared every cell that two independent OCR passes of the scan read identically (about $25\,600$ cells, every metric column, 0--86\,km); $3\,894$ cells out of tolerance in either pass were re-read individually, and the $559$ remaining large-deviation candidates were inspected by eye: all were OCR or row misreadings. The small tables (2, 8, 10, 11) and the constants in the text were transcribed by hand and checked in full. The English-unit Tables IV--V and the region above 86\,km were not audited. The findings, each confirmed on the page image, are:
+
+\begin{enumerate}
+\item \textbf{Thermal conductivity, Table III} (printed pp.~100--115). The sea-level entry reads $2.5362\times10^{-5}$\,J\,m$^{-1}$\,s$^{-1}$\,K$^{-1}$, whereas the document's own equation~(53), $k_t=2.646\,38\times10^{-3}\,T^{3/2}/(T+245.4\cdot10^{-12/T})$, gives $0.025\,325\,8$\,W\,m$^{-1}$\,K$^{-1}$. The factor $10^{3}$ in the exponent was reported in a reader letter appended to the NTRS copy, which also asked whether $2.5362$ or $2.5326$ is right. We find that the mantissa error is \emph{systematic}: all $1\,101$ checked entries of the column fit equation~(53) with the coefficient $2.650\,19\times10^{-6}$ instead of $2.646\,38\times10^{-3}/10^3$, i.e.\ the whole column is $0.144\%$ too high. Table~10, by contrast, uses the correct mantissa but prints $k_{t,0}=2.5326\times10^{-3}$\,W\,m$^{-1}$\,K$^{-1}$, an exponent error by a factor $10$.
+\item \textbf{Text, p.~4.} The Sutherland coefficient is printed $\beta=1.458\times10^{6}$\,kg\,s$^{-1}$\,m$^{-1}$\,K$^{-1/2}$; the value is $1.458\times10^{-6}$ (factor $10^{12}$). The same page gives $S=110$\,K, whereas the tables use $S=110.4$\,K (with $110.4$, $779$ of $782$ checked viscosity entries match; with $110$, none do); the latter discrepancy is noted in the reader letter.
+\item \textbf{Table 11} (p.~20, metric-to-English conversion divisors): the number-density divisor $3.531\,466\,672\times10^{2}$ should be $\times10^{1}$ (it is $\mathrm{ft^{-3}}/\mathrm{m^{-3}}=35.314\ldots$), and the thermal-conductivity divisor $6.226\,477\,504\times10^{-3}$ should be $\times10^{3}$.
+\item \textbf{Table 10} (sea-level values): besides $k_{t,0}$, the mean free path $L_0=6.6328\times10^{-8}$\,m and collision frequency $\nu_0=6.9193\times10^{9}$\,s$^{-1}$ disagree with the document's equations (and with the sea-level rows of its own Table~II), which give $6.6332\times10^{-8}$ and $6.9189\times10^{9}$; both are reproduced if $\sigma=3.650\,12\times10^{-10}$\,m is used instead of the stated $3.65\times10^{-10}$. Also $V_{m,0}=23.643$ should be $23.6444$\,m$^3$\,kmol$^{-1}$, and the title reads ``Seal-level''.
+\item \textbf{Table 8} (p.~9, molecular-weight ratio): the entry $M/M_0=0.999\,679$ at $H=84\,500$\,m ($Z=85\,638.4$\,m) exceeds the entry $0.999\,641$ at $Z=85\,500$\,m although $M/M_0$ decreases with altitude; it is about $54$ units in the last place too high.
+\item \textbf{Table 2}: the constants table prints $R^*$, $r_0$ and $\sigma$ with exponents off by $10^{6}$, $10^{3}$ and $10^{9}$, and $S=110$; all are in the reader letter.
+\item \textbf{Conventions} (benign): six columns (pressure in mb, torr and ratio; the viscosity and conductivity ratios) are truncated rather than rounded, the torr column uses $101\,325/760$\,Pa rather than the $133.322$\,Pa of the document's Table~1, and some geometric-altitude pages above 60\,km are off by up to $1.3$ units in the last place, consistent with $H(Z)$ computed slightly low.
+\end{enumerate}
+Apart from the systematic $k_t$ coefficient, no isolated wrong entry was found in Tables I--III between 0 and 86\,km.
+
+\section{Formal verification}\label{sec:lean}
+
+The Lean~4~\cite{Lean4} development (with Mathlib~\cite{Mathlib}) has four parts. \texttt{Units.lean} defines a dimension vector \texttt{Dim} and typed quantities \texttt{Qty d} with exact rational values; multiplication and division act on the index, and the conversion factor \texttt{factor : Qty d \(\to\) Qty d \(\to\) \(\mathbb{Q}\)} only type-checks for two quantities of the same dimension, so that each audited row comes with a proof (by \texttt{decide}) that its two sides have equal dimension. \texttt{NistTables.lean} proves, from the exact unit definitions and with \texttt{norm\_num}, the SP~811 and Handbook~44 discrepancies, each as the statement that the exact factor lies outside the printed rounding interval (and, where relevant, inside the corrected one). \texttt{MilHdbk217F.lean} proves that the PIN-diode $\pi_R$ formula is negative for all $0<P_r\le2$ (using $\ln2<0.693\,147\,180\,9$) and that $0.989\cdot9^{1.85}>57.5$, the latter exactly, by comparing $9^{37}$ with $(57.5/0.989)^{20}$. \texttt{USSA1976.lean} encloses equation~(53) at $288.15$\,K in $(0.025\,325\,7,\,0.025\,326\,0)$ (using $10^{-12/288.15}=y$ with $y^{1921}=10^{-80}$, bracketed by integer-power certificates checked by the kernel) and proves the Table~2, 8, 10, 11 and viscosity statements above. The proofs use only the standard axioms. The theorem names are listed in Table~\ref{tab:lean}.
+
+\begin{table}[ht]
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Finding & Lean theorem(s)\\
+\midrule
+SP 811 B.9 thermal resistivity & \texttt{sp811\_B9\_thermRes\_wrong}, \texttt{sp811\_B8\_thermRes\_ok}, \texttt{thermRes\_dim}\\
+SP 811 calorie (15\,$^\circ$C) & \texttt{sp811\_cal15\_not\_conventional}\\
+HB 44 dram to troy ounce & \texttt{hb44\_dram\_troy\_wrong}, \texttt{hb44\_dram\_troy\_corrected}\\
+HB 44 square inch & \texttt{hb44\_square\_inch}, \texttt{hb44\_square\_inch\_printed\_wrong}\\
+HB 44 water ton & \texttt{hb44\_water\_ton\_wrong}, \texttt{hb44\_water\_ton\_corrected}\\
+HB 44 millimetre ``exactly'' & \texttt{hb44\_mm\_inch\_not\_exact}\\
+HB 44 pressure, equivalents & \texttt{hb44\_kPa\_psi\_wrong}, \texttt{hb44\_psi\_mmHg\_wrong}, \texttt{hb44\_km2\_acres\_wrong}, \dots\\
+MIL-HDBK-217F PIN diode $\pi_R$ & \texttt{pin\_piR\_negative}, \texttt{pin\_piR\_one}\\
+MIL-HDBK-217F connector $\Delta T$ & \texttt{connector\_deltaT\_22ga\_9A}\\
+USSA 1976 $k_t$ (eq.~53, Tables III, 10) & \texttt{kt53\_sea\_level\_bounds}, \texttt{tableIII\_kt\_sea\_level\_wrong}, \texttt{table10\_kt0\_exponent\_off\_by\_10}\\
+USSA 1976 Sutherland $S$ & \texttt{mu0\_with\_S110\_disagrees}, \texttt{mu0\_with\_S110\_4\_agrees}\\
+USSA 1976 Tables 2, 8, 11 & \texttt{table2\_*}, \texttt{table8\_entry\_inconsistent}, \texttt{table11\_N\_factor\_off\_by\_10}, \texttt{table11\_kt\_factor\_off\_by\_1e6}\\
+\bottomrule
+\end{tabularx}
+\caption{Lean theorems (namespace \texttt{StandardsAudit}).}\label{tab:lean}
+\end{table}
+
+\section{Remarks and limitations}
+\begin{itemize}
+\item The arithmetic and the dimensional statements are machine-checked; the \emph{transcription} of each printed value is not. For SP~811 and Handbook~44 the values come from NIST's own digital files and every reported value was compared with the rendered page; for the scanned documents they were read by eye or by OCR and confirmed by eye.
+\item For MIL-HDBK-217F we audited the factor tables that are generated from printed formulas; tables of empirical data (environment and quality factors, base failure rates, the parts-count appendix) cannot be checked this way and were not.
+\item Coverage of Handbook~44, Section~5 was a hand screen followed by exact recomputation of the flagged entries, not an exhaustive scripted check.
+\item We searched for prior reports of each finding and found none except where stated; such searches cannot be exhaustive, and the publishers may hold internal errata.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The extraction and audit scripts, the transcriptions of the scanned tables, the Lean formalisation and the first draft of this note were produced by an AI system (Anthropic's Claude, Claude Opus models used through the Claude Code tool, December 2026) under the author's direction. Every reported discrepancy was confirmed against the page image of the source document, and the key ones are proved in Lean, whose kernel checks the proofs independently of the AI system. The author directed the work, checked the results reported here, and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Data availability.} Scripts, transcriptions, page crops and the Lean files are available from the author.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

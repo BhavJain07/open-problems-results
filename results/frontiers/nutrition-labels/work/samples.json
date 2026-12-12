@@ -1,0 +1,32 @@
+{
+ "(d)(12) standard vertical / side-by-side, and (d)(8) text": [],
+ "(d)(12) vertical with voluntary": [],
+ "(d)(11)(iii) tabular": [],
+ "(d)(13) aggregate: wheat squares": [
+  "potassium: %DV 4% impossible: amount 125 (true in [245/2,255/2]) gives 2.606382978723404-2.7127659574468086% of RDI 4700"
+ ],
+ "(d)(13) aggregate: corn flakes": [
+  "potassium: %DV 1% impossible: amount 25 (true in [45/2,55/2]) gives 0.4787234042553192-0.5851063829787234% of RDI 4700"
+ ],
+ "(d)(13) aggregate: mixed grain flakes": [
+  "potassium: %DV 1% impossible: amount 30 (true in [55/2,65/2]) gives 0.5851063829787234-0.6914893617021277% of RDI 4700"
+ ],
+ "(e)(5) dual forms: dry mix": [],
+ "(e)(5) dual forms: baked": [
+  "sodium 375: not a value permitted by (c) for any true amount"
+ ],
+ "(e)(6) per serving (also tabular (e)(6)(ii))": [],
+ "(e)(6) per container": [],
+ "(e)(6) per 1/2 muffin": [],
+ "(e)(6) per 1 muffin": [],
+ "(f) simplified (oil)": [],
+ "(j)(5)(ii) infants": [],
+ "(j)(5)(iii) children 1-3 [iron row illegible: read 0.6 mg]": [],
+ "(j)(5)(iii) children 1-3 [iron row illegible: read 0.8 mg]": [
+  "iron: %DV 8% impossible: amount 0.8 (true in [3/4,17/20]) gives 10.714285714285714-12.142857142857142% of RDI 7"
+ ],
+ "(j)(13) tabular small package": [],
+ "(j)(13) linear small package (mint)": [],
+ "DUAL (e)(6) per serving (also tabular (e)(6)(ii)) | (e)(6) per container": [],
+ "DUAL (e)(6) per 1/2 muffin | (e)(6) per 1 muffin": []
+}

@@ -1,0 +1,7 @@
+'Conjunction.apsides_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjunction.apsides_pad_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjunction.SGP4.mrt_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjunction.SGP4.el_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjunction.SGP4.sgp4_apsides_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjunction.Instances.oneweb0577_qianfan203' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjunction.Instances.kanopusv5_starlink38010' depends on axioms: [propext, Classical.choice, Quot.sound]

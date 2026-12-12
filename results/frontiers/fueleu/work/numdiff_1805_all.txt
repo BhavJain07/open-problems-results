@@ -1,0 +1,276 @@
+bul L537: EN-only {} other-only {'2': 1}
+bul L585: EN-only {} other-only {'2': 1}
+bul L629: EN-only {'2': 1, '4': 1} other-only {}
+ces L104: EN-only {'20': 1, '12': 1} other-only {}
+ces L382: EN-only {'23': 1} other-only {}
+ces L482: EN-only {} other-only {'2022': 1}
+ces L629: EN-only {'2': 1, '4': 1} other-only {}
+dan L104: EN-only {'20': 1, '12': 1} other-only {}
+dan L118: EN-only {} other-only {'2': 1}
+dan L119: EN-only {} other-only {'2': 1}
+dan L120: EN-only {} other-only {'2': 1}
+dan L121: EN-only {} other-only {'2': 1}
+dan L122: EN-only {} other-only {'2': 1}
+dan L382: EN-only {'23': 1} other-only {}
+dan L481: EN-only {'11': 1, '25': 1} other-only {'11.7': 1, '25.7': 1}
+dan L629: EN-only {'2': 1, '4': 1} other-only {}
+deu L104: EN-only {'12': 1} other-only {'1': 1}
+deu L107: EN-only {} other-only {'1': 1}
+deu L118: EN-only {} other-only {'2': 1}
+deu L119: EN-only {} other-only {'2': 1}
+deu L120: EN-only {} other-only {'2': 1}
+deu L121: EN-only {} other-only {'2': 1}
+deu L122: EN-only {} other-only {'2': 1}
+deu L213: EN-only {} other-only {'1': 1}
+deu L214: EN-only {} other-only {'1': 1, '2': 1}
+deu L278: EN-only {'9': 1} other-only {}
+deu L405: EN-only {} other-only {'1': 1}
+deu L439: EN-only {} other-only {'3': 1}
+deu L459: EN-only {} other-only {'1': 1}
+deu L629: EN-only {'2': 1, '4': 1} other-only {}
+deu L645: EN-only {'7': 1} other-only {'5': 1}
+ell L104: EN-only {'12': 1} other-only {}
+ell L382: EN-only {'23': 1} other-only {}
+ell L537: EN-only {} other-only {'2': 1}
+ell L585: EN-only {} other-only {'2': 1}
+ell L629: EN-only {'2': 1, '4': 1} other-only {}
+est L156: EN-only {'1': 1} other-only {}
+est L218: EN-only {'10': 1} other-only {}
+est L314: EN-only {'9': 1} other-only {'8': 1}
+est L382: EN-only {'23': 1} other-only {}
+est L482: EN-only {} other-only {'2022': 1}
+est L570: EN-only {} other-only {'2021': 1}
+est L571: EN-only {} other-only {'2018': 1, '2021': 1}
+fin L16: EN-only {} other-only {'2022': 1}
+fin L18: EN-only {} other-only {'2030': 1}
+fin L156: EN-only {'1': 1} other-only {}
+fin L218: EN-only {'10': 1} other-only {}
+fin L329: EN-only {'12': 1} other-only {}
+fin L537: EN-only {} other-only {'2': 1}
+fin L582: EN-only {'10': 1} other-only {'18': 1}
+fin L585: EN-only {} other-only {'2': 1}
+fin L669: EN-only {'1': 1} other-only {}
+fin L676: EN-only {'1': 1} other-only {}
+fra L90: EN-only {'1': 1} other-only {}
+fra L104: EN-only {'20': 1, '12': 1} other-only {}
+fra L156: EN-only {'1': 1} other-only {}
+fra L176: EN-only {'18': 1} other-only {}
+fra L218: EN-only {'10': 1} other-only {}
+fra L314: EN-only {'9': 1} other-only {'8': 1}
+fra L347: EN-only {'17': 1} other-only {}
+fra L388: EN-only {'18': 1} other-only {}
+gle L103: EN-only {} other-only {'2': 1}
+gle L157: EN-only {} other-only {'2': 1}
+gle L200: EN-only {} other-only {'2': 1}
+gle L228: EN-only {} other-only {'5': 1}
+gle L233: EN-only {} other-only {'2': 1}
+gle L395: EN-only {} other-only {'2': 1}
+gle L405: EN-only {} other-only {'5': 2}
+gle L414: EN-only {} other-only {'2': 1}
+gle L434: EN-only {} other-only {'2': 2}
+gle L443: EN-only {} other-only {'5': 1}
+gle L463: EN-only {} other-only {'2': 1}
+gle L482: EN-only {} other-only {'2022': 1}
+gle L570: EN-only {} other-only {'2021': 1}
+gle L571: EN-only {} other-only {'2018': 1, '2021': 1}
+gle L629: EN-only {'2': 1, '4': 1} other-only {}
+hrv L104: EN-only {'20': 1, '12': 1} other-only {}
+hrv L482: EN-only {} other-only {'2022': 1}
+hrv L537: EN-only {} other-only {'2': 1}
+hrv L629: EN-only {'2': 1, '4': 1} other-only {}
+hrv L652: EN-only {} other-only {'2': 1}
+hrv L669: EN-only {'41000': 1, '1': 1} other-only {'5.41': 1, '000': 1}
+hun L2: EN-only {'22.9': 1, '2023': 1} other-only {'2023.9': 1, '22': 1}
+hun L104: EN-only {'20': 1, '12': 1} other-only {}
+hun L175: EN-only {'2': 1} other-only {}
+hun L382: EN-only {'23': 1} other-only {}
+hun L480: EN-only {'6.4': 1, '2022': 1} other-only {'2022.4': 1, '6': 1}
+hun L482: EN-only {} other-only {'2022': 1}
+hun L483: EN-only {'2021': 1, '9.7': 1} other-only {'2021.7': 1, '9': 1}
+hun L484: EN-only {'19.10': 1, '2016': 1} other-only {'2016.10': 1, '19': 1}
+hun L486: EN-only {'2023': 1, '16.5': 1} other-only {'2023.5': 1, '16': 1}
+hun L487: EN-only {'2018': 1, '21.12': 1} other-only {'2018.12': 1, '21': 1}
+hun L488: EN-only {'2018': 1, '21.12': 1} other-only {'2018.12': 1, '21': 1}
+hun L489: EN-only {'1998': 1, '28.12': 1} other-only {'1998.12': 1, '28': 1}
+hun L490: EN-only {'2015': 1, '25.4': 1} other-only {'2015.4': 1, '25': 1}
+hun L491: EN-only {'2017': 1, '3.3': 1} other-only {'2017.3': 1, '3': 1}
+hun L492: EN-only {'2015': 1, '19.5': 1} other-only {'2015.5': 1, '19': 1}
+hun L493: EN-only {'1992': 1, '12.12': 1} other-only {'1992.12': 1, '12': 1}
+hun L494: EN-only {'2006': 1, '4.3': 1} other-only {'2006.3': 1, '4': 1}
+hun L495: EN-only {'2014': 1, '28.10': 1} other-only {'2014.10': 1, '28': 1}
+hun L496: EN-only {'2008': 1, '13.8': 1} other-only {'2008.8': 1, '13': 1}
+hun L497: EN-only {'2009': 1, '28.5': 1} other-only {'2009.5': 1, '28': 1}
+hun L498: EN-only {'2009': 1, '28.5': 1} other-only {'2009.5': 1, '28': 1}
+hun L499: EN-only {'2003': 1, '25.10': 1} other-only {'2003.10': 1, '25': 1}
+hun L500: EN-only {'12.5': 1, '2016': 1} other-only {'2016.5': 1, '12': 1}
+hun L501: EN-only {'2011': 1, '28.2': 1} other-only {'2011.2': 1, '28': 1}
+hun L502: EN-only {'2016': 1, '21.5': 1} other-only {'2016.5': 1, '21': 1}
+hun L503: EN-only {'2002': 1, '5.8': 1} other-only {'2002.8': 1, '5': 1}
+hun L504: EN-only {'2002': 1, '29.11': 1} other-only {'2002.11': 1, '29': 1}
+hun L629: EN-only {'2': 1, '4': 1} other-only {}
+ita L156: EN-only {'1': 1} other-only {}
+ita L218: EN-only {'10': 1} other-only {}
+ita L382: EN-only {'23': 1} other-only {}
+ita L629: EN-only {'2': 1, '4': 1} other-only {}
+lav L382: EN-only {'23': 1} other-only {}
+lav L482: EN-only {} other-only {'2022': 1}
+lav L629: EN-only {'2': 1, '4': 1} other-only {}
+lit L2: EN-only {'22.9': 1} other-only {'9': 1, '22': 1}
+lit L382: EN-only {'23': 1} other-only {}
+lit L480: EN-only {'6.4': 1} other-only {'4': 1, '6': 1}
+lit L482: EN-only {} other-only {'2022': 1}
+lit L483: EN-only {'9.7': 1} other-only {'7': 1, '9': 1}
+lit L484: EN-only {'19.10': 1} other-only {'10': 1, '19': 1}
+lit L486: EN-only {'16.5': 1} other-only {'5': 1, '16': 1}
+lit L487: EN-only {'21.12': 1} other-only {'12': 1, '21': 1}
+lit L488: EN-only {'21.12': 1} other-only {'12': 1, '21': 1}
+lit L489: EN-only {'28.12': 1} other-only {'12': 1, '28': 1}
+lit L490: EN-only {'25.4': 1} other-only {'4': 1, '25': 1}
+lit L491: EN-only {'3.3': 1} other-only {'3': 2}
+lit L492: EN-only {'19.5': 1} other-only {'5': 1, '19': 1}
+lit L493: EN-only {'12.12': 1} other-only {'12': 2}
+lit L494: EN-only {'4.3': 1} other-only {'3': 1, '4': 1}
+lit L495: EN-only {'28.10': 1} other-only {'10': 1, '28': 1}
+lit L496: EN-only {'13.8': 1} other-only {'8': 1, '13': 1}
+lit L497: EN-only {'28.5': 1} other-only {'5': 1, '28': 1}
+lit L498: EN-only {'28.5': 1} other-only {'5': 1, '28': 1}
+lit L499: EN-only {'25.10': 1} other-only {'10': 1, '25': 1}
+lit L500: EN-only {'12.5': 1} other-only {'5': 1, '12': 1}
+lit L501: EN-only {'28.2': 1} other-only {'2': 1, '28': 1}
+lit L502: EN-only {'21.5': 1} other-only {'5': 1, '21': 1}
+lit L503: EN-only {'5.8': 1} other-only {'8': 1, '5': 1}
+lit L504: EN-only {'29.11': 1} other-only {'11': 1, '29': 1}
+lit L596: EN-only {} other-only {'0': 1}
+lit L597: EN-only {} other-only {'0': 1}
+lit L629: EN-only {'2': 1, '4': 1} other-only {}
+mlt L669: EN-only {'1': 1} other-only {}
+mlt L676: EN-only {'1': 1} other-only {}
+nld L16: EN-only {'0.5': 1} other-only {'500000': 1}
+nld L104: EN-only {'20': 1, '12': 1} other-only {}
+nld L239: EN-only {} other-only {'1974': 1}
+nld L382: EN-only {'23': 1} other-only {}
+nld L596: EN-only {'121': 1} other-only {}
+nld L629: EN-only {'2': 1, '4': 1} other-only {}
+pol L135: EN-only {} other-only {'1': 1}
+pol L218: EN-only {'10': 1} other-only {}
+pol L225: EN-only {'9': 1} other-only {}
+pol L229: EN-only {'9': 1, '10': 1} other-only {'9.10': 1}
+pol L277: EN-only {'8': 1} other-only {}
+pol L278: EN-only {'8': 1} other-only {}
+pol L382: EN-only {'23': 1} other-only {}
+pol L482: EN-only {'10.2771': 1, '793264': 1} other-only {'156': 1, '11': 1, '01': 1}
+pol L581: EN-only {'10': 1} other-only {}
+pol L676: EN-only {} other-only {'15': 1}
+por L482: EN-only {} other-only {'2022': 1}
+por L537: EN-only {} other-only {'2': 1}
+por L585: EN-only {} other-only {'2': 1}
+por L627: EN-only {} other-only {'2018': 1, '2001': 1}
+por L629: EN-only {'2': 1, '4': 1} other-only {}
+por L652: EN-only {} other-only {'2': 1}
+ron L382: EN-only {'23': 1} other-only {}
+slk L382: EN-only {'23': 1} other-only {}
+slk L482: EN-only {'10.2771': 1, '793264': 1} other-only {'2022': 1, '156': 1, '11': 1, '01': 1}
+slk L629: EN-only {'2': 1, '4': 1} other-only {}
+slk L661: EN-only {} other-only {'5': 1, '3': 1}
+slv L104: EN-only {'20': 1} other-only {}
+slv L482: EN-only {} other-only {'2022': 1}
+slv L531: EN-only {'100': 1} other-only {}
+slv L537: EN-only {} other-only {'2': 1}
+slv L629: EN-only {'2': 1, '4': 1} other-only {}
+spa L16: EN-only {'0.5': 1, '183.9': 1} other-only {'2022': 1, '500000': 1, '183900000000': 1}
+spa L43: EN-only {'25': 1, '30': 1} other-only {}
+spa L104: EN-only {'12': 1} other-only {}
+spa L176: EN-only {'18': 1} other-only {}
+spa L218: EN-only {'10': 1} other-only {}
+spa L314: EN-only {'9': 1} other-only {'8': 1}
+spa L382: EN-only {'23': 1} other-only {}
+spa L388: EN-only {'18': 1} other-only {}
+spa L570: EN-only {} other-only {'2021': 1}
+spa L571: EN-only {} other-only {'2018': 1, '2021': 1}
+swe L8: EN-only {'100': 1, '2': 1} other-only {'100.2': 1}
+swe L16: EN-only {'0.5': 1} other-only {'2022': 1, '500000': 1}
+swe L24: EN-only {'15': 1, '2': 1} other-only {'15.2': 1}
+swe L32: EN-only {'2': 1, '1': 1} other-only {'2.1': 1}
+swe L75: EN-only {} other-only {'2': 1}
+swe L104: EN-only {'20': 1, '12': 1} other-only {}
+swe L107: EN-only {'29': 1, '3': 1} other-only {'29.3': 1}
+swe L118: EN-only {'2': 1, '33': 1} other-only {'2.33': 1}
+swe L119: EN-only {'2': 1, '28': 1} other-only {'2.28': 1}
+swe L120: EN-only {'2': 1, '35': 1} other-only {'2.35': 1}
+swe L121: EN-only {'2': 1, '36': 1} other-only {'2.36': 1}
+swe L122: EN-only {'2': 1, '40': 1} other-only {'2.40': 1}
+swe L126: EN-only {'2': 2} other-only {'2.2': 1}
+swe L148: EN-only {'6': 2, '1': 1, '5': 1} other-only {'6.1': 1, '6.5': 1}
+swe L155: EN-only {'2': 1, '5': 1} other-only {'2.5': 1}
+swe L180: EN-only {'29': 1, '3': 1} other-only {'29.3': 1}
+swe L188: EN-only {'29': 1, '3': 1} other-only {'29.3': 1}
+swe L202: EN-only {'3': 1, '10': 1} other-only {'3.10': 1}
+swe L208: EN-only {'3': 1, '7': 1} other-only {'3.7': 1}
+swe L211: EN-only {'29': 1, '3': 1} other-only {'29.3': 1}
+swe L214: EN-only {'29': 1, '3': 1} other-only {'29.3': 1}
+swe L218: EN-only {'10': 1} other-only {}
+swe L225: EN-only {'1': 1, '2': 1} other-only {'2.1': 1}
+swe L238: EN-only {'6': 1, '4': 1} other-only {'6.4': 1}
+swe L251: EN-only {'29': 1, '3': 1} other-only {'29.3': 1}
+swe L260: EN-only {'11': 1, '1': 1} other-only {'11.1': 1}
+swe L265: EN-only {'1': 1, '4': 1} other-only {'4.1': 1}
+swe L267: EN-only {'25': 1, '2': 1} other-only {'25.2': 1}
+swe L269: EN-only {'4': 1, '1': 1, '30': 1, '5': 1, '6': 1} other-only {'4.1': 1, '30.5': 1, '30.6': 1}
+swe L270: EN-only {'30': 1, '5': 1, '6': 1} other-only {'30.5': 1, '30.6': 1}
+swe L272: EN-only {'29': 1, '3': 1} other-only {'29.3': 1}
+swe L278: EN-only {'2': 1, '9': 1} other-only {'9.2': 1}
+swe L287: EN-only {'6': 1, '9': 1} other-only {'6.9': 1}
+swe L288: EN-only {'10': 1, '3': 1} other-only {'10.3': 1}
+swe L300: EN-only {'15': 1, '3': 2, '29': 1} other-only {'15.3': 1, '29.3': 1}
+swe L312: EN-only {'1': 1, '2': 1} other-only {'2.1': 1}
+swe L314: EN-only {'6': 3, '1': 1, '5': 1, '9': 1} other-only {'6.5': 1, '6.9': 1, '6.1': 1}
+swe L322: EN-only {'7': 1, '4': 1} other-only {'7.4': 1}
+swe L335: EN-only {'6': 1, '9': 1} other-only {'6.9': 1}
+swe L345: EN-only {'16': 1, '4': 1} other-only {'16.4': 1}
+swe L347: EN-only {'1': 1, '17': 1} other-only {'17.1': 1}
+swe L357: EN-only {'6': 1, '5': 1} other-only {'6.5': 1}
+swe L359: EN-only {'3': 1, '29': 1} other-only {'29.3': 1}
+swe L362: EN-only {'16': 1, '4': 2, '2': 1, '5': 1, '3': 1} other-only {'16.4': 1, '4.2': 1, '5.3': 1}
+swe L363: EN-only {'16': 1, '4': 1} other-only {'16.4': 1}
+swe L364: EN-only {'2': 1, '4': 1} other-only {'4.2': 1}
+swe L367: EN-only {'23': 1, '2': 1} other-only {'23.2': 1}
+swe L370: EN-only {'4': 2, '2': 1, '5': 2, '3': 2, '16': 1} other-only {'4.2': 1, '5.3': 2, '16.4': 1}
+swe L374: EN-only {'4': 2, '16': 2} other-only {'16.4': 2}
+swe L376: EN-only {'20': 1, '1': 1} other-only {'20.1': 1}
+swe L377: EN-only {'20': 1, '2': 1} other-only {'20.2': 1}
+swe L382: EN-only {'2': 1, '23': 2, '5': 1} other-only {'23.2': 1, '23.5': 1}
+swe L390: EN-only {'29': 1, '2': 1} other-only {'29.2': 1}
+swe L393: EN-only {'16': 1, '4': 2, '2': 1, '5': 1, '3': 1} other-only {'16.4': 1, '4.2': 1, '5.3': 1}
+swe L394: EN-only {'5': 1, '3': 1} other-only {'5.3': 1}
+swe L395: EN-only {'2': 1, '4': 1, '5': 1, '3': 1} other-only {'4.2': 1, '5.3': 1}
+swe L396: EN-only {'20': 1, '4': 1} other-only {'20.4': 1}
+swe L397: EN-only {'4': 1, '16': 1} other-only {'16.4': 1}
+swe L419: EN-only {'1': 1, '22': 1} other-only {'22.1': 1}
+swe L430: EN-only {'4': 2, '5': 2, '7': 1, '6': 2, '14': 1, '23': 1, '10': 1} other-only {'4.4': 1, '5.7': 1, '6.6': 1, '14.5': 1, '23.10': 1}
+swe L431: EN-only {'4': 2, '5': 2, '7': 1, '6': 2, '14': 1, '23': 1, '10': 1} other-only {'4.4': 1, '5.7': 1, '6.6': 1, '14.5': 1, '23.10': 1}
+swe L434: EN-only {'6': 2, '4': 2, '5': 2, '7': 1, '14': 1, '23': 1, '10': 1} other-only {'4.4': 1, '5.7': 1, '6.6': 1, '14.5': 1, '23.10': 1}
+swe L439: EN-only {'5': 1, '4': 1} other-only {'5.4': 1}
+swe L445: EN-only {'2': 2, '1': 2} other-only {'2.1': 2}
+swe L446: EN-only {'4': 1, '2': 1} other-only {'4.2': 1}
+swe L447: EN-only {'6': 2, '1': 2} other-only {'6.1': 2}
+swe L448: EN-only {'6': 1, '5': 1} other-only {'6.5': 1}
+swe L537: EN-only {} other-only {'2': 1}
+swe L539: EN-only {'30': 1, '5': 1, '6': 1, '10': 1, '4': 1} other-only {'30.5': 1, '30.6': 1, '10.4': 1}
+swe L560: EN-only {'10': 1, '5': 1} other-only {'10.5': 1}
+swe L575: EN-only {'10': 1, '4': 1, '5': 1} other-only {'10.4': 1, '10.5': 1}
+swe L582: EN-only {'10': 1, '5': 1} other-only {'10.5': 1}
+swe L628: EN-only {'4': 1, '1': 2, '28': 1, '5': 1, '10': 1, '2': 1} other-only {'4.1': 1, '28.5': 1, '10.1': 1, '10.2': 1}
+swe L629: EN-only {'2': 1, '4': 1} other-only {}
+swe L636: EN-only {'3': 1, '7': 1} other-only {'3.7': 1}
+swe L638: EN-only {'3': 1, '7': 1} other-only {'3.7': 1}
+swe L644: EN-only {'3': 1, '7': 1, '6': 2} other-only {'3.7': 1, '6.6': 1}
+swe L645: EN-only {'6': 3, '7': 1} other-only {'6.6': 1, '6.7': 1}
+swe L647: EN-only {'23': 1, '2': 1} other-only {'23.2': 1}
+swe L649: EN-only {'4': 1, '2': 1} other-only {'4.2': 1}
+swe L653: EN-only {'4': 1, '2': 1} other-only {'4.2': 1}
+swe L658: EN-only {'5': 1, '3': 1} other-only {'5.3': 1}
+swe L661: EN-only {'5': 1, '3': 1} other-only {'5.3': 1}
+swe L663: EN-only {'23': 1, '2': 1} other-only {'23.2': 1}
+swe L664: EN-only {'23': 1, '2': 1} other-only {'23.2': 1}
+swe L665: EN-only {'4': 1, '2': 1} other-only {'4.2': 1}
+swe L671: EN-only {'5': 1, '3': 1, '23': 1, '2': 1} other-only {'5.3': 1, '23.2': 1}

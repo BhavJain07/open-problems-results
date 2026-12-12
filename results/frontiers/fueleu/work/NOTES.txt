@@ -1,0 +1,19 @@
+Working notes (2026-12-12)
+- Texts: Cellar XHTML, 24 languages, dl/eurlex/1805_*.xhtml; text work/1805_*.txt line-aligned (725 lines).
+- Formula images extracted work/img_<lang>/imgNN.jpg; EN sheets work/sheet_eng_[abc].png
+- Annex IV CB energy = sum Mi LCVi + sum Ek (no RWD). GHGIE denominator has RWD.
+- CB_RFNBO = 0.02*sum Mi LCVi - sum_RFNBO Mi LCVi (positive = deficit; penalty if >0) - opposite sign convention; excludes OPS.
+- Penalty = |CB|/(GHGIE_actual*41000)*2400.
+- Annex I: Eq(1) includes f_wind, text then says "multiplying the result of Equation (1) by the reward factor" -> f_wind^2 literal.
+- RWD wording: "Where the fuel is of non-biological origin" (Art 5(1) says RFNBO).
+- f_wind table: 0.99@0.05, 0.97@0.1, 0.95@>=0.15; undefined <0.05 and between points.
+- Csf_CH4 = 1 for every fuel (slip counted as methane); H2 Cslip '-' in table.
+- MRV (Del. Reg 2023/2776) same Cf table; GWP via Del Reg 2020/1044 (AR5: CH4 28, N2O 265); FuelEU via RED Annex V C(4) (25, 298).
+- Original MRV 2015/757 had NO Cf table (IPCC via Reg 601/2012), yet FuelEU col 6 says "values as specified in 2015/757".
+- Language divergences (Annex II): NL NH3 WtT '121' missing (','); LT NH3 CH4 Cf '0' (EN N/A) and Cslip 'TBM' (EN N/A) both rows;
+  SK Annex IV CBRFNBO line has stray English residue; MT Eq2 'CO_eq TtW,slip' missing 2; IT Eq2 'RRWD'; DE Annex III Art 6(5)/(6) vs EN 6(6)/(7);
+  FR/ES Art 16? L314 Art 6(8) vs EN 6(9); ron has 41 images (one formula missing?) - check.
+- N/A fallback: NH3 CH4 N/A -> highest fossil-class value 0.00005 gCH4/g for carbon-free fuel.
+- Paradoxes to prove: OPS replacing low-carbon fuel lowers CB (a < T(1-eta)); efficiency/solar lowers CB for fuels below T; burning more green fuel raises CB;
+  wind with savings can lower surplus CB; f_wind and RWD worsen intensity when GHGIE<0 (manure bio-LNG); RWD: GHGIE < min fuel intensity; penalty per t CO2e decreasing in A.
+- Stoichiometry: CH4 2.7432 vs 2.750; MeOH 1.3735 vs 1.375; EtOH 1.9106 vs 1.913; propane 2.9940 vs 3.000; butane 3.0287 vs 3.030 (mixed integer/accurate atomic masses).

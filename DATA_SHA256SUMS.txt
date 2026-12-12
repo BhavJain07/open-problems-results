@@ -47,6 +47,9 @@ d99a7f15082e2056e40c72345af00257afd88cdd4ed482d7ba7d55aabe88e712  ./results/kour
 554123f4669c5fce69a6b3ddc460ad5c12765ed43989dcfc76f418284719de60  ./results/kourovka-20.51/results/list_b.txt.gz
 bbeefc10917b66af8b4c0699971b7ca63d51af81f7de7603433e85bfea45745e  ./results/kourovka-20.51/audit/alist_b.txt.gz
 1756d64a30dd801ec4df3a5fec9a24d34cfeb3afdd18c13839cc22f376207bb2  ./results/kourovka-20.51/audit/alist_a.txt.gz
+0bdbbbd8ee33d233b7c559282b3a8f44e29ad5c3ea65bd67af197679e3d3be10  ./results/frontiers/conjunction-filters/results/conj7_5km.csv
+551a03f29ababdb4a71305c26a00aee69658407eede1d110ab133578e415fb30  ./results/frontiers/conjunction-filters/results/op_survey.csv
+c4689179230ef1bcd6ad5211c620059169dd03235abb9e92a72ceb9aa0f395df  ./results/frontiers/conjunction-filters/results/ap_survey.csv
 ac1e4e139ad5f8ff6446cc2a681f330df3445bfba1bb27e8a05d3f8f4c095d8d  ./results/erdos-719/cert/n8_T36.lrat.gz
 c05a8c06a3b897afc008e1e619680b45ce7a4d81679013c599b44b131e0afd3c  ./results/erdos-719/cert/thr_n8_m46_k4.lrat.gz
 dd9c003f29d4d84b9b8a8b66ec83d01cb71b29861357039994f99a721f68ccf0  ./results/erdos-719/cert/thr_n8_m40_k2.lrat.gz

@@ -1,0 +1,858 @@
+{
+ "ME_overvote_rule_vs_statute": {
+  "juris": "Maine 21-A s.723-A(1)(D),(2) vs 29-250 CMR ch.535 s.4(2)(B)(1)",
+  "profile": [
+   [
+    4,
+    [
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      1
+     ]
+    ]
+   ]
+  ],
+  "R1": "statute (overvote at highest continuing ranking)",
+  "W1": [
+   "D"
+  ],
+  "R2": "SoS rule / RCTab exhaustImmediately (overvote truncates)",
+  "W2": [
+   "E"
+  ]
+ },
+ "AK_stop_vs_truncate": {
+  "juris": "Alaska AS 15.15.350(e)(1),(g)(2): Stop vs Truncate",
+  "profile": [
+   [
+    4,
+    [
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      1
+     ]
+    ]
+   ]
+  ],
+  "R1": "Stop",
+  "W1": [
+   "D"
+  ],
+  "R2": "Truncate (published Alaska reports / RCTab)",
+  "W2": [
+   "E"
+  ]
+ },
+ "HI_ME_revival": {
+  "juris": "Hawaii HRS 11-100(b)(2),(e); Maine 723-A(2): stateless vs Stop",
+  "profile": [
+   [
+    3,
+    [
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      2,
+      3
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      2
+     ]
+    ]
+   ]
+  ],
+  "R1": "stateless (each round from scratch)",
+  "W1": [
+   "B"
+  ],
+  "R2": "Stop (inactive stays inactive)",
+  "W2": [
+   "A"
+  ]
+ },
+ "ME_overvote_count": {
+  "juris": "Maine/Alaska/Hawaii: overvote counts eliminated marks or not",
+  "profile": [
+   [
+    4,
+    [
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3
+     ]
+    ]
+   ]
+  ],
+  "R1": "overvote = >1 candidate marked",
+  "W1": [
+   "D"
+  ],
+  "R2": "overvote = >1 continuing candidate marked",
+  "W2": [
+   "B"
+  ]
+ },
+ "ME_2A_vs_D": {
+  "juris": "Maine 723-A(2-A) vs (1)(D) (PL 2025 c.363)",
+  "profile": [
+   [
+    2,
+    [
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      8
+     ],
+     [],
+     [],
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      1
+     ]
+    ]
+   ]
+  ],
+  "R1": "2-A overrides (count for next continuing)",
+  "W1": [
+   "B"
+  ],
+  "R2": "definition D (two skips exhaust) = RCTab",
+  "W2": [
+   "A"
+  ]
+ },
+ "MPLS_repeat": {
+  "juris": "Minneapolis 167.20 \"repeat candidate ranking\" + 167.60(c)(2)",
+  "profile": [
+   [
+    2,
+    [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      0
+     ]
+    ]
+   ]
+  ],
+  "R1": "only later repeats passed over",
+  "W1": [
+   "B"
+  ],
+  "R2": "every ranking of a repeated candidate passed over",
+  "W2": [
+   "C"
+  ]
+ },
+ "MPLS_vs_rctab_cfg": {
+  "juris": "Minneapolis 167.60(c)(2) vs RCTab 2013_minneapolis_mayor config",
+  "profile": [
+   [
+    2,
+    [
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      0,
+      2
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      1
+     ]
+    ]
+   ]
+  ],
+  "R1": "ordinance (skip overvotes, no skip limit)",
+  "W1": [
+   "B"
+  ],
+  "R2": "RCTab test config (exhaustImmediately, maxSkip=1)",
+  "W2": [
+   "A"
+  ]
+ },
+ "NYC_batch_P_vs_L": {
+  "juris": "NYC Charter 1057-g(a) \"votes that could possibly be transferred\"",
+  "profile": [
+   [
+    2,
+    [
+     [
+      3
+     ],
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      4
+     ],
+     [
+      2
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      0
+     ],
+     [
+      3
+     ]
+    ]
+   ]
+  ],
+  "R1": "ballot-level reading",
+  "W1": [
+   "D"
+  ],
+  "R2": "aggregate reading",
+  "W2": [
+   "E"
+  ]
+ },
+ "HI_batch_P_vs_none": {
+  "juris": "Hawaii HRS 11-100(d)(2),(e) batch (ballot-level reading, clause (2)) vs no batch",
+  "profile": [
+   [
+    2,
+    [
+     [
+      3
+     ],
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      4
+     ],
+     [
+      2
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      0
+     ],
+     [
+      3
+     ]
+    ]
+   ]
+  ],
+  "R1": "batch elimination (ballot-level reading)",
+  "W1": [
+   "D"
+  ],
+  "R2": "one-at-a-time",
+  "W2": [
+   "E"
+  ]
+ },
+ "MPLS_batch_P_vs_L": {
+  "juris": "Minneapolis 167.20 \"mathematically impossible\" + 167.60(c)(1)b",
+  "profile": [
+   [
+    1,
+    [
+     [
+      0
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      3
+     ],
+     [
+      2
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      4
+     ],
+     [
+      0
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      2
+     ],
+     [
+      4
+     ],
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ]
+   ]
+  ],
+  "R1": "ballot-level reading",
+  "W1": [
+   "E"
+  ],
+  "R2": "aggregate reading",
+  "W2": [
+   "A"
+  ]
+ },
+ "NYC_batch_le_vs_rctab": {
+  "juris": "NYC Charter 1057-g(a),(e)(2)(b) vs RCTab batch elimination",
+  "profile": [
+   [
+    1,
+    [
+     [
+      0
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      1
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      4
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ]
+   ]
+  ],
+  "R1": "Charter (aggregate reading, \"not enough to surpass\")",
+  "W1": [
+   "B"
+  ],
+  "R2": "RCTab batchElimination",
+  "W2": [
+   "B",
+   "E"
+  ]
+ },
+ "STOP_batch_strict": {
+  "juris": "Stop reading (Alaska-style) with strict bottom-block batch vs one at a time (Hawaii permits batch)",
+  "profile": [
+   [
+    2,
+    [
+     [
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    7,
+    [
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    6,
+    [
+     [
+      4
+     ]
+    ]
+   ]
+  ],
+  "R1": "Stop + strict batch",
+  "W1": [
+   "E"
+  ],
+  "R2": "Stop, one at a time",
+  "W2": [
+   "D"
+  ]
+ },
+ "RCTAB_batch_multicont": {
+  "juris": "RCTab: batchElimination on/off with overvoteRule=exhaustIfMultipleContinuing",
+  "profile": [
+   [
+    2,
+    [
+     [
+      0
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      4
+     ]
+    ]
+   ],
+   [
+    6,
+    [
+     [
+      1
+     ]
+    ]
+   ],
+   [
+    7,
+    [
+     [
+      3
+     ]
+    ]
+   ]
+  ],
+  "R1": "batch elimination (RCTab rule)",
+  "W1": [
+   "B"
+  ],
+  "R2": "one at a time",
+  "W2": [
+   "D"
+  ]
+ },
+ "HI_batch_L_le_vs_none": {
+  "juris": "Hawaii HRS 11-100(d)(2): batch (aggregate, \"not enough to surpass\") vs one-at-a-time",
+  "profile": [
+   [
+    2,
+    [
+     [
+      3
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      2
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      3
+     ]
+    ]
+   ]
+  ],
+  "R1": "batch elimination",
+  "W1": [
+   "D"
+  ],
+  "R2": "one-at-a-time with lot",
+  "W2": [
+   "B",
+   "D"
+  ]
+ },
+ "UT_multi": {
+  "W1": [
+   [
+    "A",
+    "C"
+   ]
+  ],
+  "W2": [
+   [
+    "B",
+    "C"
+   ]
+  ]
+ },
+ "UT_den": {
+  "W1": [
+   [
+    "A"
+   ]
+  ],
+  "W2": [
+   [
+    "NONE"
+   ]
+  ]
+ },
+ "MPLS_STV_one_vs_simul": {
+  "mpls": [
+   [
+    "A",
+    "D",
+    "E"
+   ]
+  ],
+  "mpls_exact": [
+   [
+    "A",
+    "D",
+    "E"
+   ]
+  ],
+  "one": [
+   [
+    "A",
+    "D",
+    "E"
+   ]
+  ],
+  "one_exact": [
+   [
+    "A",
+    "D",
+    "E"
+   ]
+  ],
+  "simul": [
+   [
+    "C",
+    "D",
+    "E"
+   ]
+  ],
+  "simul_exact": [
+   [
+    "C",
+    "D",
+    "E"
+   ]
+  ]
+ },
+ "MPLS_STV_batch_underfill": {
+  "mpls": [
+   [
+    "C",
+    "E",
+    "UNDERFILL"
+   ]
+  ],
+  "mpls_exact": [
+   [
+    "C",
+    "E",
+    "UNDERFILL"
+   ]
+  ],
+  "one": [
+   [
+    "C",
+    "D",
+    "E"
+   ]
+  ],
+  "one_exact": [
+   [
+    "C",
+    "D",
+    "E"
+   ]
+  ],
+  "simul": [
+   [
+    "B",
+    "C",
+    "E"
+   ]
+  ],
+  "simul_exact": [
+   [
+    "B",
+    "C",
+    "E"
+   ]
+  ]
+ }
+}

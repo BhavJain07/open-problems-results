@@ -1,0 +1,128 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ABAAFMA14}
+{Australian Bankers' Association and Australian Financial Markets Association},
+  \emph{Comment on the {BCBS} consultative document ``fundamental review of the
+  trading book: A revised market risk framework''}, Bank for International
+  Settlements, 2014.
+
+\bibitem{BCBS352}
+{Basel Committee on Banking Supervision}, \emph{Minimum capital requirements
+  for market risk}, Bank for International Settlements,
+  \url{https://www.bis.org/bcbs/publ/d352.pdf}, 2016, January 2016.
+
+\bibitem{BCBS457}
+\bysame, \emph{Minimum capital requirements for market risk}, Bank for
+  International Settlements, \url{https://www.bis.org/bcbs/publ/d457.pdf},
+  2019, January 2019.
+
+\bibitem{MAR21}
+\bysame, \emph{The {B}asel {F}ramework, {MAR21}: Standardised approach:
+  sensitivities-based method},
+  \url{https://www.bis.org/basel_framework/chapter/MAR/21.htm}, 2026, Version
+  effective 1 January 2023, last updated 23 March 2026.
+
+\bibitem{BMA}
+{Bermuda Monetary Authority}, \emph{Insurance (group supervision) amendment
+  rules 2024: Bermuda solvency capital requirement}, BR 17/2024, 2024.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, LNCS, vol. 12699,
+  2021, pp.~625--635.
+
+\bibitem{SII}
+{European Commission}, \emph{Commission delegated regulation ({EU}) 2015/35
+  supplementing directive 2009/138/{EC} ({S}olvency {II}), as amended by
+  delegated regulation ({EU}) 2026/269}, Consolidated texts of 14 November 2024
+  and 30 January 2027, EUR-Lex, 2026.
+
+\bibitem{CRR}
+{European Parliament and Council}, \emph{Regulation ({EU}) no 575/2013 on
+  prudential requirements for credit institutions, as amended by regulation
+  ({EU}) 2024/1623}, Consolidated text of 29 June 2025, Articles 325f--325ay,
+  \url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0575-20250629},
+  2025.
+
+\bibitem{Higham02}
+Nicholas~J. Higham, \emph{Computing the nearest correlation matrix---a problem
+  from finance}, IMA J. Numer. Anal. \textbf{22} (2002), no.~3, 329--343.
+
+\bibitem{ICS}
+{International Association of Insurance Supervisors}, \emph{Insurance capital
+  standard: Level 1 and level 2 texts},
+  \url{https://www.iais.org/uploads/2024/12/ICS-Level-1-and-Level-2-texts.pdf},
+  2024.
+
+\bibitem{SIMM29}
+{International Swaps and Derivatives Association}, \emph{{ISDA SIMM}
+  methodology, version 2.9 (calibrated to june 2026)},
+  \url{https://www.isda.org/a/ZYxiE/ISDA-SIMM_v2.92606_PUBLIC.pdf}, 2026,
+  Effective 5 December 2026.
+
+\bibitem{Milhaud18}
+Xavier Milhaud, Victorien Poncelet, and Cl\'ement Saillard, \emph{Operational
+  choices for risk aggregation in insurance: {PSD}ization and {SCR}
+  sensitivity}, Risks \textbf{6} (2018), no.~2, 36.
+
+\bibitem{NAIC}
+{National Association of Insurance Commissioners}, \emph{Risk-based capital
+  forecasting and instructions: Life, property and casualty, health}, NAIC,
+  2024.
+
+\bibitem{USNPR2023}
+{OCC, Federal Reserve Board, FDIC}, \emph{Regulatory capital rule: Large
+  banking organizations and banking organizations with significant trading
+  activity}, 88 Fed. Reg. 64028, proposed \S\S\,\_\_.206--\_\_.209, 2023.
+
+\bibitem{USNPR2026}
+\bysame, \emph{Regulatory capital rule: Category {I} and {II} banking
+  organizations, banking organizations with significant trading activity, and
+  optional adoption for other banking organizations}, 91 Fed. Reg. 14952,
+  proposed \S\S\,\_\_.206--\_\_.209, 2026.
+
+\bibitem{Polya49}
+George P\'olya, \emph{Remarks on characteristic functions}, Proc. Berkeley
+  Symp. Math. Statist. Probab., 1949, pp.~115--123.
+
+\bibitem{PRA}
+{Prudential Regulation Authority}, \emph{{PRA} rulebook: Market risk: Advanced
+  standardised approach ({CRR}) part},
+  \url{https://www.prarulebook.co.uk/pra-rules/market-risk-advanced-standardised-approach-crr},
+  2027, Version in force from 1 January 2027.
+
+\bibitem{RebonatoJaeckel99}
+Riccardo Rebonato and Peter J\"ackel, \emph{The most general methodology to
+  create a valid correlation matrix for risk management and option pricing
+  purposes}, J. Risk \textbf{2} (1999), no.~2, 17--27.
+
+\bibitem{Reshko18}
+Michael Reshko, \emph{Comment on the {BCBS} consultative document ``revisions
+  to the minimum capital requirements for market risk''},
+  \url{https://www.bis.org/2026-07/michaelreshko.pdf}, 2018.
+
+\bibitem{Schoenberg38}
+I.~J. Schoenberg, \emph{Metric spaces and positive definite functions}, Trans.
+  Amer. Math. Soc. \textbf{44} (1938), no.~3, 522--536.
+
+\bibitem{RiskTrace}
+Y.~Sui and Z.~Tang, \emph{{RiskTrace}: Exact attribution for nonsmooth
+  financial risk, capital, and margin frameworks}, arXiv:2609.32238, 2026.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proc. 9th ACM
+  SIGPLAN Int. Conf. Certified Programs and Proofs (CPP 2020), 2020,
+  pp.~367--381.
+
+\bibitem{Zhan21}
+James Zhan, \emph{Model risk of {FRTB} standardized approach: {I}. sensitivity
+  based method}, SSRN 3934013, 2021.
+
+\end{thebibliography}

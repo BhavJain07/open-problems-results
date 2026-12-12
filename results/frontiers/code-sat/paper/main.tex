@@ -1,0 +1,281 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\sect}{\S}
+
+\title[Is the building code satisfiable?]{Is the building code satisfiable? Machine-checked conflicts and ambiguities in the 2010 ADA Standards for Accessible Design}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 68V15; Secondary 03B70, 68V20, 90C90}
+\keywords{accessibility standards, building codes, satisfiability modulo theories, Lean, formal verification of regulations, legal ambiguity}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+We treat the dimensional requirements of the 2010 ADA Standards for Accessible Design as a system of linear and polynomial real constraints. Where the text admits more than one reading, we encode each reading separately. We use the SMT solver z3 to search for configurations that are required by law but cannot meet all applicable requirements, and for concrete designs on which two readings disagree. We re-prove every reported conflict and witness in Lean~4 with exact arithmetic.
+
+We find the following. (i) Read literally, the ambulatory accessible toilet compartment is unsatisfiable. \sect604.8.2.2 makes its door subject to \sect404, the compartment is at most 37\,in wide, and every row of Table~404.2.4.1 needs either 44\,in along the door wall or 42\,in perpendicular to it. Even under the Access Board's interpretation that gravity hinges are not closers, a compartment of the 60-in minimum depth complies only if the water closet projects at most 12\,in. (ii) The minimum wheelchair accessible compartment with a closer and latch cannot contain a push-side maneuvering clearance once the bowl projects more than 11\,in. (iii) Read literally, the bottom handrail extension of \sect505.10.3 cannot be at a ``consistent height'' above the walking surface (\sect505.4) on any stair with risers of at least 4\,in. (iv) The text does not say whether door maneuvering clearance may overlap the water-closet clearance. This choice changes the smallest compliant single-user toilet room with a circular turning space from 34.6 to 44.8\,ft$^2$ (no closer), and from 36.3 to 53.4\,ft$^2$ (closer and latch), under stated fixture sizes. Under the strict reading the Department of Justice's own 2008 ``minimum'' 7'$\times$5' plan is impossible whatever the fixtures. We grade each finding as known, known by implication, or new, and as practically relevant or artificial.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Accessibility standards are applied to millions of buildings by architects, plan reviewers and courts. They are written as natural-language rules with exact dimensions: ``60 inches minimum'', ``4 inches maximum'', ``shall not swing into''. Taken together they form a constraint system. Two questions about such a system are mathematical. Is every legally required configuration satisfiable? And does every concrete design get the same verdict under every reasonable reading of the text?
+
+Automated code-compliance checking has a long history. Most of it checks a \emph{design} against a code, from Fenves's decision tables and SASE~\cite{FenvesGaylordGoel69,SASE87} to BIM rule checkers~\cite{Eastman09}, motion-planning checks of wheelchair routes~\cite{HanLawKunz02}, and logic-programming checkers~\cite{Arias22}. SASE also checked the \emph{standard} itself for completeness and uniqueness of its decision tables. That logic was propositional, and it never asked whether a set of geometric requirements could be met by any layout. Formalisations of statutes in Catala~\cite{Catala21} and other languages target computation rather than geometry. A Lean proof has exposed a tax-form/statute discrepancy~\cite{Bailey22}. We found no machine-checked satisfiability analysis of an accessibility code, nor of any building code's geometric requirements (Section~\ref{sec:prior}).
+
+This note does that for selected sections of the 2010 ADA Standards~\cite{ADA2010}:
+\begin{itemize}
+\item \sect304 (turning space);
+\item \sect305--306 (clear floor space, knee and toe clearance);
+\item \sect303 (changes in level);
+\item \sect404 (doors);
+\item \sect405 (ramps);
+\item \sect504--505 (stairs, handrails);
+\item \sect603--604 and \sect609 (toilet rooms, water closets, compartments, grab bars).
+\end{itemize}
+All dimensions are in inches. A z3~\cite{z3} model is used for search. Every statement reported as a theorem below is proved in Lean~4 with Mathlib (\texttt{Formal/CodeSat/ADA.lean}: 22 theorems, no \texttt{sorry}) by \texttt{norm\_num}, \texttt{linarith} and case splits.
+
+The Standards do not fix fixture sizes, so we keep physical assumptions apart from the law. A theorem that needs a bowl projection $p$ carries it as a hypothesis. The room searches use a 14-in-wide bowl projecting 28\,in (floor-mounted) or 24\,in (wall-hung), and a 20$\times$20\,in wall-hung lavatory with compliant knee and toe space under its full depth.
+
+Two conventions of the Standards matter. First, \sect104.3: ``Unless specifically stated otherwise, figures are provided for informational purposes only.'' So a figure can show the intended reading but cannot make the text unambiguous. Second, \sect104.1.1: industry tolerances do not apply ``where the requirement is stated as a range with specific minimum and maximum end points.''
+
+\section{The encoding}
+
+\subsection{Doors}
+Table 404.2.4.1 has seven rows. Each row gives a minimum dimension perpendicular to the doorway and a minimum dimension parallel to it, beyond the latch side; the hinge-approach push row is measured beyond the hinge side. Two adders apply:
+\begin{itemize}
+\item ``Add 12 inches if closer and latch are provided'' (front approach, push side);
+\item ``Add 6 inches if closer [and latch] are provided'' (other rows).
+\end{itemize}
+By \sect404.2.4, the clearance ``shall extend the full width of the doorway and the required latch side or hinge side clearance''. We encode it as a rectangle that covers the opening plus the parallel dimension on the designated side, and extends the perpendicular dimension into the space. The side of the door that the leaf swings away from is the push side. With the clear opening $w\ge 32$ (\sect404.2.3), the minimum parallel extent with closer and latch is at least $32+12=44$ for every row, and the perpendicular extent is at least $42$ for every row (Lean: \texttt{par\_ge\_12}, \texttt{perp\_ge\_42}).
+
+\subsection{Overlap}
+Each required space is a rectangle, or a disc for the 60-in turning circle of \sect304.3.1. Fixtures are rectangles. A required space must be disjoint from every fixture, with two exceptions: \sect304.3.1 and \sect305.4 let the turning space and clear floor space include knee and toe clearance. Required spaces may overlap each other when the text says so (\sect603.2.2, \sect604.3.2). Where the text is silent we encode both readings (Section~\ref{sec:room}).
+
+\subsection{Readings}
+Each ambiguous phrase becomes a Boolean switch. A finding is either a reading under which a required configuration is unsatisfiable, or a concrete design on which two readings give different verdicts.
+
+\section{Toilet compartments}\label{sec:comp}
+
+\sect604.8.1.2 and \sect604.8.2.2 say that ``Toilet compartment doors, including door hardware, shall comply with 404''. They also say: ``The door shall be self-closing. A door pull complying with 404.2.7 shall be placed on both sides of the door near the latch. Toilet compartment doors shall not swing into the minimum required compartment area.'' The Access Board Guide confirms, for ambulatory compartments, that ``all other applicable door criteria, including maneuvering clearances, must be met''~\cite{GuideCh6}. Its figures place the door in the end partition, swinging out, so the interior is the push side.
+
+\begin{theorem}[Ambulatory compartment]\label{thm:amb}
+Let a compartment satisfy \sect604.8.2.1: width $35\le W\le 37$ and depth $D\ge 60$. Let its door have a closer and a latch. Then no maneuvering clearance of Table 404.2.4.1 fits inside the compartment. This holds for every door position (end or side partition), hinge side, swing direction and table row.
+\end{theorem}
+\begin{proof}
+End partition: the clearance runs along the door wall for at least $w+12\ge 44>37\ge W$. Side partition: it runs perpendicular to the wall for at least $42>37\ge W$. These are \texttt{ambulatory\_end\_door} and \texttt{ambulatory\_side\_door}. z3 confirms that none of the 42 discrete configurations (3 walls, 2 hinge sides, and the push or pull rows matching each swing direction) is satisfiable.
+\end{proof}
+
+The Guide removes the adders for compartment doors by declaring that ``spring and gravity hinges \dots are not `closers' for purposes of specifying door maneuvering clearance''~\cite{GuideCh6}. Even so, the depth requirement remains.
+
+\begin{theorem}
+Without the closer-and-latch adders, the only row whose parallel dimension fits in the at most $5$\,in left by a 32-in door in a 37-in compartment is front approach, push side (48 perpendicular). Let the water closet have centerline $c\in[17,19]$ (\sect604.2) and occupy $[c-a,c+a]\times[0,p]$ with $a\ge 0$. Then the clearance clears the water closet only if $p\le D-48$. At the minimum depth $D=60$ of \sect604.8.2.1 and Figure~604.8.2, this means $p\le 12$.
+\end{theorem}
+\begin{proof}
+The first claim is \texttt{ambulatory\_only\_front\_push}, by cases on the row. For the second, the clearance spans the opening $[o,o+w]$ with $o\le 5$ and $o+w\ge 32$, so it covers $[5,32]\ni c$ horizontally and must lie above the bowl. This is \texttt{ambulatory\_wc\_projection}.
+\end{proof}
+
+Commercial water closets typically project more than 20\,in, so the figure's 60-in compartment does not comply under the Guide's own reading. Ambulatory compartments are mandatory wherever six or more compartments, or six or more water closets and urinals, are provided (\sect213.3.1). ICC A117.1-2017 \sect604.10.3, Exception~2, states that ``within the ambulatory accessible toilet compartment, maneuvering clearances at the door shall not be required to comply with Section 404.'' That exception shows the drafting problem is recognised. The 2010 ADA Standards contain no such exception.
+
+\begin{theorem}[Wheelchair compartment at minimum width]\label{thm:wcc}
+Consider a compartment $60$ wide and $D$ deep (\sect604.8.1.1: $D\ge 59$ floor-mounted, $D\ge56$ wall-hung). Let its door have a closer and a latch and lie in the front partition with its opening at most 4 from the far side wall, or in the far side wall with its opening at most 4 from the front partition (\sect604.8.1.2). At minimum size it must swing out. Let the water closet have centerline $16\le c\le 18$ and half-width $a>0$. If the bowl projects $p>D-48$ (front door) or $p>D-44$ (side door), then no push-side clearance of Table 404.2.4.1 fits inside.
+\end{theorem}
+\begin{proof}
+Every push-side row with closer and latch has perpendicular $\ge48$ and parallel $\ge12$ (\texttt{push\_rows}).
+
+Front door. Suppose the extra width lies toward the water closet. Then the clearance starts at $o-12\le 60-32-12=16\le c$, so it overlaps the bowl horizontally, and it reaches down to $D-48<p$. Suppose instead it lies toward the far wall. Then it needs $12\le 4$.
+
+Side door. The clearance reaches $60-48=12<c+a$, so it must lie above the bowl, which requires $o-12\ge p$ with $o\le D-32$. These are \texttt{wheelchair\_front\_door} and \texttt{wheelchair\_side\_door}.
+\end{proof}
+
+For $D=59$ the thresholds are 11 and 15\,in. For $D=56$ they are 8 and 12\,in. Without the adders, z3 finds that the front-approach push-side clearance fits at $60\times59$ whenever $c+a\le 28$. So the verdict on the standard compartment depends on whether its self-closing hinge counts as a ``closer''. With a true closer and a $15\times28$ bowl, the smallest compartment that complies literally (z3, integer search) is $68\times59$, 13\% larger than the minimum. Figure~\ref{fig:comp} shows both cases.
+
+\begin{figure}[t]
+\centering
+\input{../figs/f1_ambulatory.tikz}\qquad\qquad
+\input{../figs/f2_wheelchair.tikz}
+\caption{Left: ambulatory compartment, 37$\times$60. The push-side clearance with closer and latch needs 12\,in beyond the opening, which is outside the partition. Right: 60$\times$59 wheelchair compartment. The 48-deep clearance with 12\,in beyond the latch overlaps the water closet (red).}\label{fig:comp}
+\end{figure}
+
+\section{Stair handrail extensions}
+
+\sect505.10.3: ``At the bottom of a stair flight, handrails shall extend at the slope of the stair flight for a horizontal distance at least equal to one tread depth beyond the last riser nosing.'' \sect505.4: ``Top of gripping surfaces of handrails shall be 34 inches minimum and 38 inches maximum vertically above walking surfaces, stair nosings, and ramp surfaces. Handrails shall be at a consistent height above walking surfaces, stair nosings, and ramp surfaces.''
+
+Let the risers be $R\in[4,7]$ and the treads $T\ge 11$ (\sect504.2). Let the rail stand $h$ above the nosings. At horizontal distance $x\in(0,T]$ past the last nosing, the surface below is the landing, and the rail stands $h+R-(R/T)x$ above it.
+
+\begin{theorem}\label{thm:stair}
+Under the reading ``height above the walking surface vertically below'':
+\begin{enumerate}
+\item if the height stays in $[34,38]$ over the whole extension, then $R=4$ and $h=34$ exactly;
+\item ``consistent height'' cannot be met on any stair.
+\end{enumerate}
+Under the reading ``height above the nosing line (extended)'', every stair with $34\le h\le38$ complies.
+\end{theorem}
+\begin{proof}
+For (1), $x=T$ gives $h\le38$. If $h+R>38$, take $x=\varepsilon T/(2R)$ with $\varepsilon=h+R-38\in(0,R]$. Then the height is $38+\varepsilon/2$, which is too high. So $h+R\le 38$ and $h\ge34$, which force $R\le4$, hence $R=4$ and $h=34$.
+
+For (2), equal heights at $x=T/2$ and $x=T$ give $R=0$.
+
+Lean: \texttt{stair\_extension\_range}, \texttt{stair\_extension\_consistent}, \texttt{stair\_extension\_nosing\_line}.
+\end{proof}
+
+For example, $R=7$, $T=11$, $h=36$ puts the rail $43-7/110>42.9$\,in above the landing just past the nosing (\texttt{stair\_witness}; Figure~\ref{fig:stair}). The Guide's figure measures ``above nosing'', and nobody builds otherwise. We therefore regard this finding as an artificial textual defect. It is still a real gap in a text whose figures are not binding.
+
+\begin{figure}[t]
+\centering
+\input{../figs/f3_stair.tikz}
+\caption{Bottom extension of a 7/11 stair with the rail 36\,in above the nosing line. Above the landing the rail falls from 43 to 36\,in.}\label{fig:stair}
+\end{figure}
+
+\section{Single-user toilet rooms}\label{sec:room}
+
+The relevant provisions are:
+\begin{itemize}
+\item \sect603.2.2: ``Required clear floor spaces, clearance at fixtures, and turning space shall be permitted to overlap.''
+\item \sect604.3.2: the water-closet clearance ``shall be permitted to overlap the water closet, associated grab bars, dispensers, sanitary napkin disposal units, coat hooks, shelves, accessible routes, clear floor space and clearances required at other fixtures, and the turning space. No other fixtures or obstructions shall be located within the required water closet clearance.''
+\end{itemize}
+Door maneuvering clearance appears in neither list. Advisory 604.3.2 forbids the water closet \emph{fixture} inside the door clearance. The Guide allows clear floor spaces to overlap door clearances (ch.~3), but says ``no elements can overlap door maneuvering clearances'' (ch.~6)~\cite{GuideCh3,GuideCh6}. We therefore encode two readings:
+\begin{itemize}
+\item \emph{permissive}: overlap is allowed unless forbidden;
+\item \emph{strict}: \emph{expressio unius}, so the door clearance may not overlap the $60\times56$ water-closet clearance (\sect604.3.1) or the lavatory's clear floor space.
+\end{itemize}
+
+The model has the following parts:
+\begin{itemize}
+\item a rectangular room;
+\item a water closet in a corner;
+\item a wall-hung lavatory on any wall, outside the water-closet clearance (\sect604.3.2), with a forward-approach $30\times48$ clear floor space reaching 17--20\,in under it (\sect306.2.3);
+\item a 32-in door in any wall, at any position and with any hinge side, clear of the grab-bar walls (\sect604.5);
+\item every row of Table 404.2.4.1;
+\item a 60-in turning circle.
+\end{itemize}
+z3 decides each integer room size exactly (linear real arithmetic for out-swinging doors). We report the smallest area.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+reading & no closer & closer and latch (\sect213.2.1 requires a privacy latch)\\
+\midrule
+permissive & $83\times60$ = 34.6 ft$^2$ & $87\times60$ = 36.3 ft$^2$\\
+strict & $62\times104$ = 44.8 ft$^2$ & $74\times104$ = 53.4 ft$^2$\\
+\bottomrule
+\end{tabular}
+\caption{Smallest single-user toilet rooms with an out-swinging door and a circular turning space, under the fixture assumptions of the introduction. The numbers are the same for 24- and 28-in bowls.}\label{tab:room}
+\end{table}
+
+The Department of Justice published ``minimum'' plans in its 2008 rulemaking~\cite{DOJplans}. Plan 1B ($7'0''\times5'0''$, out-swinging) complies in our model only under the permissive reading and without a closer. Plan 2B ($7'0''\times6'6''$, in-swinging under \sect603.2.3 Exception~2) complies under the permissive reading and fails under the strict one (z3). Under the strict reading Plan 1B fails for any fixtures:
+
+\begin{theorem}\label{thm:strict}
+In a room of $84\times60$ or $60\times84$, no rectangle of size at least $32\times42$ (in either orientation) lies inside the room and is disjoint from a $60\times56$ water-closet clearance anchored in a corner.
+\end{theorem}
+\begin{proof}
+The complement of the clearance has a strip of thickness $84-60=24$ and a strip of thickness $60-56=4$ (or $84-56=28$ in the other orientation). All are less than 32. This is \texttt{strict\_84x60} and \texttt{strict\_60x84}.
+\end{proof}
+
+\begin{proposition}[witness]
+The following $83\times60$ layout satisfies every encoded requirement under the permissive reading and violates the strict one:
+\begin{itemize}
+\item water closet $[9,23]\times[0,28]$, with clearance $[0,60]\times[0,56]$;
+\item lavatory $[63,83]\times[22,42]$, with clear floor space $[35,83]\times[17,47]$;
+\item door $[31,63]$ in the wall $y=60$, with push-side clearance $[31,63]\times[12,60]$;
+\item turning circle centred at $(53,30)$.
+\end{itemize}
+(Lean: \texttt{witness\_permissive}, \texttt{witness\_strict\_fails}; Figure~\ref{fig:room}.)
+\end{proposition}
+
+The permissive reading is the one practised, and it is the one the Guide leans to. The point is that the most-copied minimum plans depend on a reading the text does not state. A tribunal applying \emph{expressio unius} would add 30--47\% to the minimum room.
+
+\begin{figure}[t]
+\centering
+\input{../figs/f4_room_permissive.tikz}\qquad\qquad
+\input{../figs/f4_room_strict.tikz}
+\caption{Left: the $83\times60$ witness. The door clearance (orange) overlaps the water-closet clearance (blue) and the lavatory clear floor space (purple). Right: the strict-reading optimum, $62\times104$.}\label{fig:room}
+\end{figure}
+
+\section{Smaller items}
+
+\begin{itemize}
+\item \emph{Dispenser above the grab bar} (\sect604.7, \sect609.3, \sect609.4). The outlet must lie in $[45,48]$, and a 36-in bar forces exactly 48 (\texttt{dispenser}). The Guide states this; we include it as a check of the method.
+\item \emph{A 1/4-in vertical lip} lies in both \sect303.2 (``permitted to be vertical'') and \sect303.3 (``between 1/4 inch high minimum and 1/2 inch high maximum shall be beveled''). The verdict depends on precedence (\texttt{quarter\_inch\_both}). This is trivial.
+\item \emph{Doors in series} (\sect404.2.6: ``48 inches minimum plus the width of doors or gates swinging into the space''). Take a 36-in leaf with 33.5\,in clear width and an 82-in vestibule. It complies if ``width'' means clear width and fails if it means leaf width. Physically, the leaf leaves only 46\,in (\texttt{doors\_in\_series}).
+\item \emph{Examined without conflict} (by hand, not machine-checked): ramp landings, change of direction, and handrail extensions (\sect405.7, \sect505.10.1); the side grab bar ($12+42=54$, \sect604.5.1); and the knee-clearance taper ($11-18/6=8$, \sect306.3).
+\end{itemize}
+
+\section{Prior work and novelty}\label{sec:prior}
+
+Fenves and co-workers formulated the AISC specification as decision tables and checked them for completeness and uniqueness~\cite{FenvesGaylordGoel69,SASE87}. This is the closest precedent for checking a standard rather than a design. BIM-based checkers~\cite{Eastman09,Arias22}, including accessibility checkers~\cite{HanLawKunz02}, check designs. Recent work detects textual contradictions in codes with language models and ontologies. Legal formalisation in Catala~\cite{Catala21}, and Lean applied to tax forms~\cite{Bailey22}, does not address geometry.
+
+We found no formal analysis of the ADA Standards. Our status for each finding is as follows:
+\begin{itemize}
+\item Theorem~\ref{thm:amb} is \emph{known by implication}: A117.1-2017 added an exception. The unsatisfiability proof, and the failure at 60\,in under the Guide's hinge reading, appear to be new.
+\item Theorem~\ref{thm:wcc} and Theorem~\ref{thm:stair} appear to be new.
+\item The overlap question of Section~\ref{sec:room} is a known gray area. Its quantification and the dependence of the DOJ plans on it appear to be new.
+\item The dispenser window is known.
+\end{itemize}
+The searches were web-based and not exhaustive.
+
+\section{Limitations}
+
+\begin{itemize}
+\item Fixture sizes are assumptions. The compartment theorems state them as explicit hypotheses; the room minima do not.
+\item Only the circular turning space was searched. A T-shaped turning space (\sect304.3.2) may give smaller rooms.
+\item The in-swing minimum-room search did not finish, because door arcs make the problem nonlinear. Only specific sizes were checked.
+\item Minimality in Table~\ref{tab:room} is a z3 result. Only Theorem~\ref{thm:strict} is a Lean proof of infeasibility.
+\item The HUD Fair Housing Accessibility Guidelines, ICC A117.1 and state codes were not formalised.
+\item We report what the text says, not how agencies enforce it. The Guide is non-binding, and courts may apply it.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The constraint models, the z3 search scripts, the Lean proofs, the drawings and the first draft of this note were produced by an AI system (Anthropic Claude) under the author's direction. The literature search was AI-assisted. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026. It was used to read and encode the Standards, to write and run the programs, to find and draft the arguments, and to draft the text. Every theorem stated here is checked by the Lean kernel. The quoted provisions were extracted programmatically from the Department of Justice's published text. The author directed the work, takes full responsibility for the content, and notes that this is not legal advice. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The z3 models, logs, drawings, quoted provisions and the Lean file \texttt{Formal/CodeSat/ADA.lean} are available from the author.
+
+\begin{thebibliography}{99}
+\bibitem{ADA2010} U.S. Department of Justice, \emph{2010 ADA Standards for Accessible Design}, \url{https://www.ada.gov/law-and-regs/design-standards/2010-stds/}.
+\bibitem{GuideCh3} U.S. Access Board, \emph{Guide to the ADA Accessibility Standards}, Chapter 3: Clear floor or ground space and turning space, \url{https://www.access-board.gov/ada/guides/chapter-3-clear-floor-or-ground-space-and-turning-space/}.
+\bibitem{GuideCh6} U.S. Access Board, \emph{Guide to the ADA Accessibility Standards}, Chapter 6: Toilet rooms, \url{https://www.access-board.gov/ada/guides/chapter-6-toilet-rooms/}.
+\bibitem{DOJplans} U.S. Department of Justice, 2008 NPRM, single-user toilet room plans 1A--3, \url{https://archive.ada.gov/archive/NPRM2008/longdesc/plan1b.html}.
+\bibitem{FenvesGaylordGoel69} S.~J. Fenves, E.~H. Gaylord, S.~K. Goel, \emph{Decision table formulation of the 1969 AISC Specification}, Civil Engineering Studies SRS-347, University of Illinois, 1969.
+\bibitem{SASE87} S.~J. Fenves, R.~N. Wright, F.~I. Stahl, K.~A. Reed, \emph{Introduction to SASE: Standards Analysis, Synthesis, and Expression}, NBSIR 87-3513, National Bureau of Standards, 1987.
+\bibitem{Eastman09} C.~Eastman, J.~Lee, Y.~Jeong, J.~Lee, Automatic rule-based checking of building designs, \emph{Automation in Construction} 18 (2009), 1011--1033.
+\bibitem{HanLawKunz02} C.~S. Han, K.~H. Law, J.-C. Latombe, J.~C. Kunz, A performance-based approach to wheelchair accessible route analysis, \emph{Advanced Engineering Informatics} 16 (2002).
+\bibitem{Arias22} J.~Arias, S.~T\"orm\"a, M.~Carro, G.~Gupta, Building information modeling using constraint logic programming, \emph{Theory and Practice of Logic Programming} 22 (2022); arXiv:2205.08572.
+\bibitem{Catala21} D.~Merigoux, N.~Chataing, J.~Protzenko, Catala: a programming language for the law, \emph{Proc. ACM Program. Lang.} 5 (ICFP) (2021).
+\bibitem{Bailey22} C.~Bailey, Debugging tax forms with formal verification, ProLaLa workshop, 2022.
+\bibitem{z3} L.~de Moura, N.~Bj{\o}rner, Z3: an efficient SMT solver, \emph{TACAS 2008}, LNCS 4963, 337--340.
+\end{thebibliography}
+
+\end{document}

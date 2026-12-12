@@ -1,0 +1,175 @@
+=== 3 (114-161)
+Article 3
+Definitions
+For the purposes of this Regulation, the following definitions apply:
+(1)	‘greenhouse gas emissions’ or ‘GHG emissions’ means the release of carbon dioxide (CO2), methane (CH4) and nitrous oxide (N2O) into the atmosphere;
+(2)	‘biofuels’ means biofuels as defined in Article 2, second paragraph, point (33), of Directive (EU) 2018/2001;
+(3)	‘biogas’ means biogas as defined in Article 2, second paragraph, point (28), of Directive (EU) 2018/2001;
+(4)	‘recycled carbon fuels’ means recycled carbon fuels as defined in Article 2, second paragraph, point (35), of Directive (EU) 2018/2001;
+(5)	‘renewable fuels of non-biological origin’ (RFNBO) means renewable fuels of non-biological origin as defined in Article 2, second paragraph, point (36), of Directive (EU) 2018/2001;
+(6)	‘food and feed crops’ means food and feed crops as defined in Article 2, second paragraph, point (40), of Directive (EU) 2018/2001;
+(7)	‘zero-emission technology’ means a technology that, when used to provide energy, does not result in the release of the following greenhouse gases and air pollutants into the atmosphere by ships: carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), sulphur oxides (SOx), nitrogen oxides (NOx) and particulate matter (PM);
+(8)	‘substitute sources of energy’ means renewable energy generated on board or electricity supplied from OPS;
+(9)	‘wind-assisted propulsion’ means propulsion, whether partial or full, of a ship by wind energy harnessed by means of wind-assistance propulsion systems such as, inter alia, rotor sails, kites, hard or rigid sails, soft sails, suction wings or turbines;
+(10)	‘port of call’ means a port where ships stop to load or unload cargo or to embark or disembark passengers with the exclusion of stops for the sole purposes of refuelling, obtaining supplies, relieving the crew, going into dry-dock or making repairs to the ship, its equipment or both; stops in port because the ship is in need of assistance or in distress; ship-to-ship transfers carried out outside ports; stops for the sole purpose of taking shelter from adverse weather or rendered necessary by search and rescue activities; and stops of containerships in a neighbouring container transhipment port listed in the implementing act adopted pursuant to Article 2(2);
+(11)	‘voyage’ means voyage as defined in Article 3, point (c), of Regulation (EU) 2015/757;
+(12)	‘outermost region’ means a territory referred to in Article 349 TFEU;
+(13)	‘company’ means the shipowner or any other organisation or person such as the manager or the bareboat charterer, which has assumed the responsibility for the operation of the ship from the shipowner and has agreed to take over all the duties and responsibilities imposed by the International Management Code for the Safe Operation of Ships and for Pollution Prevention;
+(14)	‘gross tonnage’ (GT) means gross tonnage as defined in Article 3, point (e), of Regulation (EU) 2015/757;
+(15)	‘ship at berth’ means ship at berth as defined in Article 3, point (n), of Regulation (EU) 2015/757;
+(16)	‘ship at anchorage’ means a ship at berth which is not moored at the quayside;
+(17)	‘energy used on board’ means the amount of energy, expressed in mega joules (MJ), used by a ship for propulsion and for the operation of any onboard equipment, at sea or at berth;
+(18)	‘well-to-wake’ means a method for calculating emissions that takes into account the GHG impact of energy production, transport, distribution and use on board, including during combustion;
+(19)	‘GHG intensity of the energy used on board’ means the amount of GHG emissions, expressed in grams of CO2 equivalent established on a well-to-wake basis, per MJ of energy used on board;
+(20)	‘emission factor’ means the average emission rate of a GHG relative to the activity data of a source stream, assuming complete oxidation for combustion and complete conversion for all other chemical reactions;
+(21)	‘ice class’ means the notation assigned to the ship by the competent national authorities of the flag state or an organisation recognised by that state, showing that the ship has been designed for navigation in sea-ice conditions;
+(22)	‘ice edge’ means the demarcation at any given time between the open sea and sea ice of any kind, whether fast or drifting, as set out in paragraph 4.4.8 of the World Meteorological Organisation Sea-Ice Nomenclature, March 2014;
+(23)	‘sailing in ice conditions’ means the sailing by an ice-class ship in a sea area within the ice edge;
+(24)	‘on-shore power supply’ (OPS) means the system to supply electricity to ships at berth, at low or high voltage, alternate or direct current, including ship-side and port-side installations, when feeding directly the ship main distribution switchboard for powering hotel and service workloads or charging secondary batteries;
+(25)	‘electrical power demand at berth’ means the demand for electricity of a ship at berth for meeting all energy needs based on electricity on board;
+(26)	‘established total electrical power demand of the ship at berth’ means the highest value, expressed in kilowatts, of the total demand for electricity of a ship at berth, including hotel and cargo handling workloads;
+(27)	‘verifier’ means a legal entity carrying out verification activities, which is accredited by a national accreditation body pursuant to Regulation (EC) No 765/2008 and this Regulation;
+(28)	‘FuelEU document of compliance’ means a document specific to a ship, issued to a company by a verifier, which confirms that that ship has complied with this Regulation for a specific reporting period;
+(29)	‘passenger ship’ means a passenger ship as defined in Article 2, point (i), of Directive (EU) 2016/802 of the European Parliament and of the Council (23);
+(30)	‘cruise passenger ship’ means a passenger ship that has no cargo deck and is designed exclusively for commercial transportation of passengers in overnight accommodation on a sea voyage;
+(31)	‘containership’ means a ship designed exclusively for the carriage of containers in holds and on deck;
+(32)	‘non-compliant port call’ means a port call during which the ship does not comply with the requirement set out in Article 6(1), and to which none of the exceptions provided for in Article 6(5) apply;
+(33)	‘least favourable pathway’ means the most carbon-intensive production pathway used for any given fuel;
+(34)	‘CO2 equivalent’ means the metric measure used to compute the emissions from CO2, CH4 and N2O on the basis of their global-warming potential, by converting amounts of CH4 and N2O to the equivalent amount of CO2 with the same global warming potential;
+(35)	‘compliance balance’ means the measure of a ship’s over- or under-compliance with regard to the limits for the yearly average GHG intensity of the energy used on board by a ship or the RFNBO subtarget, which is calculated in accordance with Part A of Annex IV;
+(36)	‘compliance surplus’ means a compliance balance with a positive value;
+(37)	‘compliance deficit’ means a compliance balance with a negative value;
+(38)	‘total pool compliance balance’ means the sum of the compliance balances of all ships included in the pool;
+(39)	‘managing body of the port’ means managing body of the port as defined in Article 2, point (5), of Regulation (EU) 2017/352;
+(40)	‘administering State’ means a Member State determined by applying Article 3gf(1) of Directive 2003/87/EC in relation to a company within the meaning of this Regulation, without prejudice to the choice of the competent authorities in charge within the relevant Member State;
+(41)	‘reporting period’ means a period from 1 January to 31 December of the year during which information referred to in this Regulation is monitored and recorded, where data for voyages starting and ending in two different calendar years is accounted under the calendar year concerned;
+(42)	‘verification period’ means the calendar year directly following the reporting period.
+Chapter II
+Requirements for energy used on board by ships
+=== 4 (161-173)
+Article 4
+GHG intensity limit on energy used on board by a ship
+1. The yearly average GHG intensity of the energy used on board by a ship during a reporting period shall not exceed the limit set out in paragraph 2.
+2. The limit referred to in paragraph 1 shall be calculated by reducing the reference value of 91,16 grams of CO2 equivalent per MJ by the following percentage:
+—	2 % from 1 January 2025;
+—	6 % from 1 January 2030;
+—	14,5 % from 1 January 2035;
+—	31 % from 1 January 2040;
+—	62 % from 1 January 2045;
+—	80 % from 1 January 2050.
+3. The GHG intensity of the energy used on board by a ship shall be calculated as the amount of GHG emissions per unit of energy in accordance with the methodology set out in Annex I.
+4. The Commission is empowered to adopt delegated acts in accordance with Article 28 to amend Annex II in order to include the well-to-wake emission factors related to any new sources of energy or to adapt the existing emission factors to ensure consistency with future international standards or Union legal acts in the field of energy, in accordance with the best available scientific and technical knowledge.
+=== 5 (173-191)
+Article 5
+Use of Renewable Fuels of Non-Biological Origin
+1. For the calculation of the GHG intensity of the energy used on board by a ship, from 1 January 2025 to 31 December 2033 a multiplier of ‘2’ can be used to reward the ship for the use of RFNBO. The methodology for this calculation is set out in Annex I.
+2. The Commission shall monitor, calculate and annually publish, on the basis of the data recorded in the FuelEU database referred to in Article 19 and at the latest 18 months after the end of each reporting period, the share of RFNBO in the yearly energy used on board by ships falling under the scope of this Regulation.
+3. If the share of RFNBO referred to in paragraph 2 is less than 1 % for the reporting period 2031, a subtarget of 2 % shall apply for such fuels in the yearly energy used on board by a ship from 1 January 2034, subject to paragraph 5.
+4. Paragraph 3 shall not apply where the monitoring results provided for in paragraph 2 that are available before 1 January 2033 demonstrate that the share referred to in paragraph 2 is more than 2 %.
+5. If, based on the monitoring activities referred to in paragraph 2 and following the Commission’s assessment, there is evidence of insufficient production capacity and availability of RFNBO to the maritime sector, uneven geographical distribution or a too high price of those fuels, the subtarget provided for in paragraph 3 shall not apply.
+6. The Commission shall adopt implementing acts specifying the criteria for the assessment provided for in paragraph 5 and the method for calculating the factor of price difference between RFNBO and fossil fuels used in cell 14 of the table in Part B of Annex IV. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 29(3).
+7. The Commission is empowered to adopt delegated acts in accordance with Article 28 to:
+(a)	supplement paragraph 5 of this Article with additional elements;
+(b)	inform about the non-applicability of the subtarget referred to in paragraph 3 of this Article, resulting from the monitoring referred to in paragraph 2 of this Article or the assessment referred to in paragraph 5 of this Article.
+8. Where the subtarget referred to in paragraph 3 of this Article applies, the Commission shall adopt, by 31 December 2033, implementing acts to further specify the rules for the application of paragraph 3 of this Article as regards:
+(a)	verification and calculation as referred to in Article 16;
+(b)	applicable flexibility mechanisms set out in Articles 20 and 21;
+(c)	applicable FuelEU penalties as referred to in Article 23 and Annex IV.
+Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 29(3).
+9. The subtarget referred to in paragraph 3 of this Article, if applicable, shall not apply to a ship which demonstrates that the same share of the yearly energy used on board is met by other fuels that provide equivalent GHG emissions savings and are certified pursuant to Article 10 of this Regulation, excluding biofuels referred to in Part B of Annex IX to Directive (EU) 2018/2001.
+10. This Article shall not apply to the share of yearly energy used on board by ships from OPS.
+=== 6 (191-223)
+Article 6
+Additional zero-emission requirements for energy used at berth
+1. From 1 January 2030, a ship moored at the quayside in a port of call which is covered by Article 9 of Regulation (EU) 2023/1804 and which is under the jurisdiction of a Member State shall connect to OPS and use it for all its electrical power demand at berth.
+2. From 1 January 2035, a ship moored at the quayside in a port of call which is not covered by Article 9 of Regulation (EU) 2023/1804, which is under the jurisdiction of a Member State and where the quay is equipped with available OPS shall connect to that OPS and use it for all its electrical power demand at berth.
+3. From 1 January 2030 and until 31 December 2034, and after consulting relevant stakeholders, including, where appropriate, the managing body of the port, a Member State may decide that a ship moored at the quayside in a port of call under its jurisdiction which is not covered by Article 9 of Regulation (EU) 2023/1804, or in certain parts of such port, shall connect to OPS and use it for all its electrical power demand at berth. The Member State shall notify its decision imposing such requirement to the Commission a year prior to the application thereof. Such decision must apply from the beginning of a reporting period. The Commission shall publish the information in the Official Journal of
+4. Paragraphs 1, 2 and 3 shall apply to:
+(a)	containerships;
+(b)	passenger ships.
+5. Paragraphs 1, 2 and 3 shall not apply to ships that:
+(a)	are moored at the quayside for less than two hours, calculated on the basis of time of arrival and time of departure monitored and recorded in accordance with Article 15;
+(b)	use zero-emission technologies which comply with the general requirements for such technologies provided for in Annex III and are listed and specified in the delegated and implementing acts adopted in accordance with paragraphs 6 and 7 of this Article, for all their electrical power demand at berth, while moored at the quayside;
+(c)	due to unforeseen circumstances beyond the control of the ship, have to make an unscheduled port call, which is not made on a systematic basis, for reasons of safety or saving life at sea, other than those already excluded under Article 3, point (10);
+(d)	are unable to connect to OPS due to the unavailability of OPS connection points in a port;
+(e)	are unable to connect to OPS because exceptionally the electrical grid stability is at risk, due to insufficient available shore-power to satisfy the ship’s required electrical power demand at berth;
+(f)	are unable to connect to OPS because the shore installation at the port is not compatible with the onboard on-shore power equipment, provided that the installation for shore-connection on board the ship is certified in accordance with the technical specifications set out in Annex II to Regulation (EU) 2023/1804 for the shore-connection systems of seagoing ships;
+(g)	for a limited period of time, require the use of onboard energy generation, under emergency situations representing immediate risk to life, the ship or the environment or for other reasons of force majeure;
+(h)	while remaining connected to OPS, for a period of time limited to what is strictly necessary, require the use of onboard energy generation for maintenance tests or for functional tests carried out at the request of an officer of a competent authority or the representative of a recognised organisation undertaking a survey or inspection.
+6. The Commission is empowered to adopt and regularly update delegated acts in accordance with Article 28 in order to amend the non-exhaustive table set out in Annex III by adding other zero-emission technologies, within the meaning of Article 3, point (7).
+7. The Commission may adopt implementing acts to establish the detailed criteria for acceptance, including the definition of system boundaries and certification requirements, to be considered as fulfilling the general requirements for zero-emission technologies provided for in Annex III, including its future updates.
+For the list of existing technologies provided for in Annex III, those implementing acts shall be adopted by 30 June 2024, where applicable. For any new technologies, those implementing acts shall be adopted, where other technologies as referred to in Annex III become available, without undue delay.
+Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 29(3).
+8. Ships shall inform in advance the competent authority of the Member State of the port of call or any duly authorised entity prior to entry into ports about their intention to connect to OPS or their intention to use a zero-emission technology in application of paragraph 5, point (b). Ships that intend to connect to OPS shall also indicate the amount of power they expect to require during that port call.
+Upon receipt of the information from a ship regarding the connection to OPS referred to in the first subparagraph, the competent authority of the Member State of the port of call or any duly authorised entity shall confirm to the ship whether connection to OPS is available.
+The Commission shall adopt implementing acts specifying the information to be provided in accordance with the first and second subparagraphs, as well as the procedure for providing that information. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 29(3).
+9. The competent authority of the Member State of the port of call or any duly authorised entity, after consulting the managing body of the port where appropriate, shall determine and record in the FuelEU database, without delay, the following information:
+(a)	the application of an exception set out in paragraph 5;
+(b)	the non-compliance of a ship with the requirements set out in paragraphs 1, 2 and 3 where none of the exceptions set out in paragraph 5 apply.
+10. From 1 January 2035, in ports falling under the requirements of Article 9 of Regulation (EU) 2023/1804, it shall only be possible to apply the exceptions provided for in paragraph 5, points (d), (e) and (f) to a maximum number of port calls corresponding to 10 % of a ship’s total number of port calls that took place during a reporting period, rounded up to the nearest whole number, where relevant, or to a maximum of 10 port calls during the relevant reporting period, whichever is lower.
+A port call shall not be counted for the purposes of compliance with this provision where the company demonstrates, on the basis of the exchange of information provided for in paragraph 8, that it could not have reasonably known that the ship would be unable to connect to OPS for any of the reasons referred to in paragraph 5, points (d), (e) or (f).
+11. A Member State may decide that, in a port or in certain parts of a port under its jurisdiction, containerships or passenger ships at anchorage are covered by the same obligations set out in this Regulation applicable to ships moored at the quayside. The Member State shall notify its decision imposing such requirement to the Commission a year prior to the application thereof. Such decision must apply from the beginning of a reporting period. The Commission shall publish the information in the Official Journal of the European Union and make publicly available an updated list of the ports concerned. Such list shall be easily accessible.
+Chapter III
+Common principles and certification
+=== 9 (252-263)
+Article 9
+Modifications to the monitoring plan
+1. Companies shall check regularly, and at least annually, whether a ship’s monitoring plan reflects the nature and functioning of the ship and whether any of the data it contains can be improved, corrected or updated.
+2. Companies shall modify the monitoring plan without undue delay where any of the following situations occurs:
+(a)	a change of company;
+(b)	new energy conversion systems, new types of energy, new systems for connection to OPS, or new substitute sources of energy or new zero-emission technologies enter into use;
+(c)	a change in availability of data, due to the use of new types of measuring equipment, new sampling methods or analysis methods, or for other reasons, may affect the accuracy of the data collected;
+(d)	companies, verifiers or competent authorities have found that data resulting from the monitoring method applied are incorrect;
+(e)	verifiers have identified any part of the monitoring plan as not being in conformity with the requirements of this Regulation and the company is required by the verifier to revise it in accordance with Article 11(1);
+(f)	companies, verifiers or competent authorities have found that the methods to prevent data gaps and identify data errors are inadequate to ensure data accuracy, completeness and transparency.
+3. Companies shall notify to the verifiers without undue delay any proposals for modification of the monitoring plan.
+=== 10 (263-275)
+Article 10
+Certification of fuels and emission factors
+1. Where biofuels, biogas, RFNBO and recycled carbon fuels, as defined in Directive (EU) 2018/2001, are to be taken into account for the purposes referred to in Article 4(1) of this Regulation, the following rules apply:
+(a)	biofuels and biogas that do not comply with the sustainability and GHG emissions saving criteria set out in Article 29 of Directive (EU) 2018/2001 or that are produced from food and feed crops shall be considered to have the same emission factors as the least favourable fossil fuel pathway for that type of fuel;
+(b)	RFNBO and recycled carbon fuels that do not comply with the GHG emissions savings threshold set out in Article 25(2) of Directive (EU) 2018/2001 shall be considered to have the same emission factors as the least favourable fossil fuel pathway for that type of fuel.
+2. Fuels not covered in paragraph 1 shall be considered to have the same emission factors as the least favourable fossil fuel pathway for the type of fuel in question, unless they have been certified in accordance with Union legal acts concerning the internal markets in renewable and natural gases and in hydrogen, establishing a GHG emissions savings threshold and an associated methodology to calculate GHG emissions from production of such fuels.
+3. On the basis of the fuel bunker delivery notes complemented in accordance with Annex I to this Regulation, companies shall provide accurate, complete and reliable data on the GHG emission intensity and the sustainability characteristics of fuels to be taken into account for the purposes referred to in Article 4(1) of this Regulation that have been certified under a scheme that is recognised by the Commission in accordance with Article 30(5) and (6) of Directive (EU) 2018/2001 or, where applicable, the relevant provisions of Union legal acts concerning the internal markets in renewable and natural gases and in hydrogen.
+4. Companies shall not diverge from the default values for the well-to-tank emission factors set out in Annex II to this Regulation for fossil fuels. Without prejudice to paragraph 1, companies shall be entitled to diverge from the default values for the well-to-tank emission factors set out in Annex II to this Regulation provided that actual values are certified under a scheme that is recognised by the Commission. That certification shall be done, for biofuels, biogas, RFNBO and recycled carbon fuels, in accordance with Article 30(5) and (6) of Directive (EU) 2018/2001 or, where applicable, in accordance with the relevant provisions of Union legal acts concerning the internal markets in ren
+5. Companies shall be entitled to diverge from the default values for the tank-to-wake emission factors set out in Annex II, with the exception of tank-to-wake CO2 emission factors for fossil fuels, provided that actual values are certified by means of laboratory testing or direct emissions measurements.
+6. The Commission shall adopt implementing acts in order to specify which international standards and certification references are accepted for demonstration of actual tank-to-wake emission factors. Those implementing acts shall be adopted in accordance with the examination procedure referred to in Article 29(3).
+Chapter IV
+Verification and accreditation
+=== 20 (360-368)
+Article 20
+Banking and borrowing of compliance surplus between reporting periods
+1. On the basis of the calculations undertaken in accordance with Article 16(4), where the ship has, for the reporting period, a compliance surplus on its GHG intensity as referred to in Article 4(2) or, if applicable, on the RFNBO subtarget as referred to in Article 5(3), the company may bank it to the same ship’s compliance balance for the following reporting period. The company shall record the banking of the compliance surplus to the following reporting period in the FuelEU database subject to approval by its verifier. The company may no longer bank the compliance surplus once the FuelEU document of compliance has been issued.
+2. On the basis of the calculations undertaken in accordance with Article 16(4), where the ship has, for the reporting period, a compliance deficit, the company may borrow an advance compliance surplus of the corresponding amount from the following reporting period. The advance compliance surplus shall be added to the ship’s compliance balance in the reporting period and the advance compliance surplus multiplied by 1,1 shall be subtracted from the same ship’s compliance balance in the following reporting period. The advance compliance surplus may not be borrowed:
+(a)	for an amount exceeding by more than 2 % the limit set out in Article 4(2), multiplied by the energy consumption of the ship calculated in accordance with Annex I;
+(b)	for two consecutive reporting periods.
+3. By 30 April of the verification period, the company shall record the advance compliance surplus, following approval by its verifier, in the FuelEU database.
+4. Where a ship does not have any port call in the Union during the reporting period and borrowed an advance compliance surplus in the previous reporting period, the competent authority of the administering State shall notify by 1 June of the verification period to the company concerned the amount of the FuelEU penalty as referred to in Article 23(2) that it initially avoided by means of borrowing that advance compliance surplus, multiplied by 1,1.
+=== 21 (368-379)
+Article 21
+Pooling of compliance
+1. The compliance balances for GHG intensity referred to in Article 4(2) and, if applicable, the RFNBO subtarget as referred to in Article 5(3) of two or more ships, as calculated in accordance with Article 16(4), may be pooled for the purposes of complying with the requirements set out in Article 4 and, if applicable, Article 5(3). A ship’s compliance balance may not be included in more than one pool in the same reporting period.
+Two separate pools may be used for GHG intensity target and for the subtarget for RFNBO.
+2. The company shall register in the FuelEU database its intention to include the ship’s compliance balance in a pool, the allocation of the total pool compliance balance to each individual ship, and the choice of the verifier selected for verifying that allocation.
+3. Where the ships participating in the pool are controlled by two or more companies, the pool details registered in the FuelEU database, including the allocation of the total pool compliance balance to the pool’s ships and the choice of the verifier selected for verifying the allocation of the total compliance balance of the pool to each individual ship, shall be validated in the FuelEU database by all the companies concerned in the pool.
+4. A pool is valid only if the total pooled compliance is positive, if ships which had a compliance deficit as calculated in accordance with Article 16(4) do not have a higher compliance deficit after the allocation of the pooled compliance, and if ships which had a compliance surplus as calculated in accordance with Article 16(4) do not have a compliance deficit after the allocation of the pooled compliance.
+5. A ship shall not be included in a pool if it does not comply with the obligation set out in Article 24.
+6. If the total pool compliance balance results in a compliance surplus for an individual ship, Article 20(1) shall apply.
+7. Article 20(2) shall not apply to a ship participating in the pool.
+8. By 30 April of the verification period, the selected verifier shall record in the FuelEU database the definitive composition of the pool and allocation of the total pool compliance balance to each individual ship.
+=== 23 (391-406)
+Article 23
+FuelEU penalties
+1. Before 1 May of the verification period, on the basis of the calculations undertaken pursuant to Article 16(4) and after possible application of Articles 20 and 21, the verifier shall record in the FuelEU database the verified compliance balances of the ship for GHG intensity as referred to in Article 4(2) and, if applicable, for the subtarget for RFNBO as referred to in Article 5(3).
+If a ship has a compliance deficit for the subtarget for RFNBO as referred to in Article 5(3), the FuelEU penalty shall be calculated in accordance with the formula specified in Part B of Annex IV.
+2. The administering State in respect of a company shall ensure that, for any of its ships having a compliance deficit for GHG intensity as referred to in Article 4(2) or, if applicable, for the subtarget for RFNBO as referred to in Article 5(3) on 1 June of the verification period, after a possible validation by its competent authority, the company shall pay by 30 June of the verification period an amount equal to the FuelEU penalty resulting from the application of the formulas specified in Part B of Annex IV. If a ship has a compliance deficit for two consecutive reporting periods or more, that amount shall be multiplied by 1 + (n -1)/10, where n is the number of consecutive reporting per
+3. The administering State in respect of a company shall ensure that, for any of its ships which is in the situation referred to in Article 20(4), the company pays by 30 June of the verification period an amount equal to the FuelEU penalty notified pursuant to that paragraph.
+4. Before 1 May of the verification period, where applicable on the basis of the calculations undertaken in accordance with Article 16(4), the verifier shall record in the FuelEU database the total number of hours spent moored at the quayside by the ship in non-compliance with the requirements set out in Article 6.
+5. The administering State in respect of a company shall ensure that for any of its ships which made at least one non-compliant port call, after a possible validation by its competent authority, the company shall pay by 30 June of the verification period an amount equal to the FuelEU penalty resulting from the multiplication of EUR 1,5 by the established total electrical power demand of the ship at berth and by the total number of hours rounded up to the nearest whole hour, spent at berth by the ship in non-compliance with the requirements set out in Article 6.
+6. Member States shall have the necessary legal and administrative framework in place at national level to ensure the fulfilment of the obligations concerning the imposition, payment and collection of the FuelEU penalties.
+7. The actions referred to in this Article as well as the proof of the payments of FuelEU penalties shall be recorded without delay in the FuelEU database by the entities that performed those actions or made that payment.
+8. The company shall remain responsible for the payment of the FuelEU penalties, without prejudice to the possibility for the company to conclude contractual agreements with the commercial operators of the ship that provide for the liability of the commercial operators to reimburse the company for the payment of the FuelEU penalties, when the responsibility for the purchase of the fuel or the operation of the ship is assumed by the commercial operator. For the purposes of this paragraph, operation of the ship shall mean determining the cargo carried, the route and the speed of the ship.
+9. The company shall remain responsible for the payment of the FuelEU penalties, without prejudice to the possibility for the company to conclude contractual agreements with fuel suppliers that provide for the liability of the fuel suppliers to reimburse the company for the payment of the FuelEU penalties.
+10. The Commission is empowered to adopt delegated acts in accordance with Article 28 to amend Annex IV in order to adapt the factor indicated in cell 7 and, where applicable, cell 14 of the table in Part B of that Annex and used in the formula referred to in paragraph 1 of this Article, based on the developments in the cost of energy, and to amend the multiplication factor laid down in paragraph 5 of this Article, based on the indexation of the average cost of electricity in the Union.
+11. Member States shall endeavour to ensure that the revenue generated from the FuelEU penalties, or its equivalent financial value, is used to support the rapid deployment and the use of renewable and low-carbon fuels in the maritime sector, by stimulating the production of greater quantities of renewable and low-carbon fuels for the maritime sector, facilitating the construction of appropriate bunkering facilities or OPS infrastructure in ports, and supporting the development, testing and deployment of the most innovative technologies in the fleet to achieve significant emission reductions.
+By 30 June 2030, and every five years thereafter, Member States shall make public a report on the use of revenue generated from the Fuel EU penalties over the five-year period preceding the year of every such report, including information on the beneficiaries and the level of expenditure concerning the objectives listed in the first subparagraph.

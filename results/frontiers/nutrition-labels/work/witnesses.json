@@ -1,0 +1,375 @@
+{
+ "calorie_methods": [
+  {
+   "food": "12 g insoluble fiber",
+   "E_B": "48",
+   "labels_B": [
+    "50"
+   ],
+   "E_C": "0",
+   "labels_C": [
+    "0"
+   ]
+  },
+  {
+   "food": "30 g erythritol",
+   "E_B": "120",
+   "labels_B": [
+    "120"
+   ],
+   "E_C": "0",
+   "labels_C": [
+    "0"
+   ]
+  },
+  {
+   "food": "bran-like P4 C23 (fib 9+1) F1",
+   "E_B": "117",
+   "labels_B": [
+    "120"
+   ],
+   "E_C": "79",
+   "labels_C": [
+    "80"
+   ]
+  }
+ ],
+ "per_container": {
+  "multiserving_no_container_column": {
+   "fat/sat/trans (shall be 0)": {
+    "unit": "g",
+    "sup_per_container_by_declared_servings": {
+     "2": "9/8",
+     "5/2": "11/8",
+     "3": "13/8",
+     "5": "11/4",
+     "8": "17/4",
+     "10": "21/4",
+     "17": "35/4",
+     "64": "129/4",
+     "100": "201/4"
+    }
+   },
+   "total/added sugars (may be 0)": {
+    "unit": "g",
+    "sup_per_container_by_declared_servings": {
+     "2": "9/8",
+     "5/2": "11/8",
+     "3": "13/8",
+     "5": "11/4",
+     "8": "17/4",
+     "10": "21/4",
+     "17": "35/4",
+     "64": "129/4",
+     "100": "201/4"
+    }
+   },
+   "sodium (shall be 0)": {
+    "unit": "mg",
+    "sup_per_container_by_declared_servings": {
+     "2": "45/4",
+     "5/2": "55/4",
+     "3": "65/4",
+     "5": "55/2",
+     "8": "85/2",
+     "10": "105/2",
+     "17": "175/2",
+     "64": "645/2",
+     "100": "1005/2"
+    }
+   },
+   "calories (may be 0)": {
+    "unit": "kcal",
+    "sup_per_container_by_declared_servings": {
+     "2": "45/4",
+     "5/2": "55/4",
+     "3": "65/4",
+     "5": "55/2",
+     "8": "85/2",
+     "10": "105/2",
+     "17": "175/2",
+     "64": "645/2",
+     "100": "1005/2"
+    }
+   },
+   "cholesterol (may be 0; cfr nearest-5)": {
+    "unit": "mg",
+    "sup_per_container_by_declared_servings": {
+     "2": "45/8",
+     "5/2": "55/8",
+     "3": "65/8",
+     "5": "55/4",
+     "8": "85/4",
+     "10": "105/4",
+     "17": "175/4",
+     "64": "645/4",
+     "100": "1005/4"
+    }
+   }
+  },
+  "dual_column_k3": {
+   "fat/sat/trans (shall be 0)": {
+    "max_per_container_decl_with_0_per_serving_(k=3)": "3/2",
+    "x": "417/1000",
+    "unit": "g"
+   },
+   "total/added sugars (may be 0)": {
+    "max_per_container_decl_with_0_per_serving_(k=3)": "1",
+    "x": "167/1000",
+    "unit": "g"
+   },
+   "sodium (shall be 0)": {
+    "max_per_container_decl_with_0_per_serving_(k=3)": "15",
+    "x": "417/100",
+    "unit": "mg"
+   },
+   "calories (may be 0)": {
+    "max_per_container_decl_with_0_per_serving_(k=3)": "15",
+    "x": "417/100",
+    "unit": "kcal"
+   },
+   "cholesterol (may be 0; cfr nearest-5)": {
+    "max_per_container_decl_with_0_per_serving_(k=3)": "5",
+    "x": "167/200",
+    "unit": "mg"
+   }
+  }
+ },
+ "off": [
+  {
+   "case": "method B, carbohydrate all dietary fiber (declared)",
+   "carb=fiber": 8,
+   "label_kcal": "30",
+   "OFF_computed": "48"
+  },
+  {
+   "case": "method C, carbohydrate all insoluble fiber",
+   "carb=fiber": 3,
+   "label_kcal": "0",
+   "OFF_computed": "18"
+  },
+  {
+   "case": "method C/(F): erythritol, sugar alcohol not declared",
+   "carb": 4,
+   "label_kcal": "0",
+   "OFF_computed": "16"
+  },
+  {
+   "case": "bran-like, method C",
+   "label_kcal": "80",
+   "OFF_computed": "137",
+   "error": true
+  }
+ ],
+ "pct_basis": {
+  "adult/fat": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "39/100",
+    "0",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "1",
+   "zero_witness": "39/100"
+  },
+  "adult/satfat": {
+   "max_disagreement_points": "2",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "3/10",
+    "0",
+    "2",
+    "0"
+   ],
+   "max_pct_next_to_zero": "2",
+   "zero_witness": "3/10"
+  },
+  "adult/cholesterol": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "3/2",
+    "0",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "1",
+   "zero_witness": "3/2"
+  },
+  "adult/sodium": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "23/2",
+    "10",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "0",
+   "zero_witness": "0"
+  },
+  "adult/carb": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "11/8",
+    "1",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "0",
+   "zero_witness": "0"
+  },
+  "adult/fiber": {
+   "max_disagreement_points": "2",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "21/50",
+    "0",
+    "2",
+    "0"
+   ],
+   "max_pct_next_to_zero": "2",
+   "zero_witness": "21/50"
+  },
+  "adult/added": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "1/4",
+    "0",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "1",
+   "zero_witness": "1/4"
+  },
+  "adult/protein": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "1/4",
+    "0",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "1",
+   "zero_witness": "1/4"
+  },
+  "child13/fat": {
+   "max_disagreement_points": "2",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "1287/200",
+    "6",
+    "17",
+    "15"
+   ],
+   "max_pct_next_to_zero": "1",
+   "zero_witness": "39/200"
+  },
+  "child13/satfat": {
+   "max_disagreement_points": "5",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "9/20",
+    "0",
+    "5",
+    "0"
+   ],
+   "max_pct_next_to_zero": "5",
+   "zero_witness": "9/20"
+  },
+  "child13/cholesterol": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "3/2",
+    "0",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "1",
+   "zero_witness": "3/2"
+  },
+  "child13/sodium": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "285/2",
+    "140",
+    "10",
+    "9"
+   ],
+   "max_pct_next_to_zero": "0",
+   "zero_witness": "0"
+  },
+  "child13/carb": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "1/2",
+    "1",
+    "0",
+    "1"
+   ],
+   "max_pct_next_to_zero": "0",
+   "zero_witness": "0"
+  },
+  "child13/fiber": {
+   "max_disagreement_points": "4",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "49/100",
+    "0",
+    "4",
+    "0"
+   ],
+   "max_pct_next_to_zero": "4",
+   "zero_witness": "49/100"
+  },
+  "child13/added": {
+   "max_disagreement_points": "2",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "3/8",
+    "0",
+    "2",
+    "0"
+   ],
+   "max_pct_next_to_zero": "2",
+   "zero_witness": "3/8"
+  },
+  "child13/protein": {
+   "max_disagreement_points": "4",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "91/200",
+    "0",
+    "4",
+    "0"
+   ],
+   "max_pct_next_to_zero": "4",
+   "zero_witness": "91/200"
+  },
+  "infant/fat": {
+   "max_disagreement_points": "2",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "9/20",
+    "0",
+    "2",
+    "0"
+   ],
+   "max_pct_next_to_zero": "2",
+   "zero_witness": "9/20"
+  },
+  "infant/carb": {
+   "max_disagreement_points": "1",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "19/40",
+    "0",
+    "1",
+    "0"
+   ],
+   "max_pct_next_to_zero": "1",
+   "zero_witness": "19/40"
+  },
+  "infant/protein": {
+   "max_disagreement_points": "5",
+   "witness_actual_declared_pctActual_pctDeclared": [
+    "99/200",
+    "0",
+    "5",
+    "0"
+   ],
+   "max_pct_next_to_zero": "5",
+   "zero_witness": "99/200"
+  }
+ }
+}

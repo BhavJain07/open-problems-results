@@ -1,0 +1,75 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The {Lean} 4 theorem prover and programming
+  language}, Automated Deduction -- CADE 28, Lecture Notes in Computer Science,
+  vol. 12699, 2021, pp.~625--635.
+
+\bibitem{Jumpertz13}
+R.~Jumpertz, C.~A. Venti, D.~S. Le, J.~Michaels, S.~Parrington, J.~Krakoff, and
+  S.~Votruba, \emph{Food label accuracy of common snack foods}, Obesity
+  \textbf{21} (2013), no.~1, 164--169.
+
+\bibitem{Catala21}
+D.~Merigoux, N.~Chataing, and J.~Protzenko, \emph{Catala: a programming
+  language for the law}, Proceedings of the ACM on Programming Languages,
+  vol.~5, 2021, pp.~77:1--77:29.
+
+\bibitem{NPR09}
+{National Public Radio}, \emph{Trans fat: When zero isn't really zero},
+  \url{https://www.npr.org/2009/03/26/102351941/trans-fat-when-zero-isnt-really-zero},
+  2009.
+
+\bibitem{OFF}
+{Open Food Facts}, \emph{openfoodfacts-server,
+  lib/productopener/dataqualityfood.pm and nutrition.pm},
+  \url{https://github.com/openfoodfacts/openfoodfacts-server}, commit 80dd1a4d,
+  2026.
+
+\bibitem{mathlib}
+{The mathlib Community}, \emph{The {Lean} mathematical library},
+  \url{https://github.com/leanprover-community/mathlib4}, 2026.
+
+\bibitem{Urban10}
+L.~E. Urban, G.~E. Dallal, L.~M. Robinson, L.~M. Ausman, E.~Saltzman, and S.~B.
+  Roberts, \emph{The accuracy of stated energy contents of reduced-energy,
+  commercially prepared foods}, Journal of the American Dietetic Association
+  \textbf{110} (2010), no.~1, 116--123.
+
+\bibitem{FDAdb}
+{U.S. Food and Drug Administration}, \emph{Guidance for industry: Guide for
+  developing and using data bases for nutrition labeling}, March 1998; web page
+  content current as of 09/20/2018, 1998.
+
+\bibitem{FLG}
+\bysame, \emph{Guidance for industry: A food labeling guide}, Revised January
+  2013, Appendix H, \url{https://www.fda.gov/media/81606/download}, 2013.
+
+\bibitem{FDAsmall}
+\bysame, \emph{{FDA's} policy on declaring small amounts of nutrients and
+  dietary ingredients on nutrition labels: Guidance for industry}, Docket
+  FDA-2015-D-1839, \url{https://www.fda.gov/media/98834/download}, 2016.
+
+\bibitem{FR2016}
+\bysame, \emph{Food labeling: Revision of the nutrition and supplement facts
+  labels}, Federal Register \textbf{81} (2016), 33741--33999.
+
+\bibitem{FR2018}
+\bysame, \emph{Food labeling: Revision of the nutrition and supplement facts
+  labels; technical amendments}, Federal Register \textbf{83} (2018),
+  65493--65506.
+
+\bibitem{CFR1019}
+\bysame, \emph{21 {CFR} 101.9, nutrition labeling of food}, Code of Federal
+  Regulations, Title 21, vol.~2, annual edition 2025 (govinfo),
+  \url{https://www.govinfo.gov/app/details/CFR-2025-title21-vol2/CFR-2025-title21-vol2-sec101-9},
+  2025.
+
+\end{thebibliography}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=0.0657cm,y=0.0657cm]
+\path[draw={rgb,255:red,85;green,85;blue,85},line width=0.4pt,fill={rgb,255:red,221;green,221;blue,221},fill opacity=1.0] (22,0) rectangle (33,7);
+\path[draw={rgb,255:red,85;green,85;blue,85},line width=0.4pt,fill={rgb,255:red,221;green,221;blue,221},fill opacity=1.0] (11,0) rectangle (22,14);
+\path[draw={rgb,255:red,85;green,85;blue,85},line width=0.4pt,fill={rgb,255:red,221;green,221;blue,221},fill opacity=1.0] (0,0) rectangle (11,21);
+\draw[draw={rgb,255:red,0;green,0;blue,0},line width=1.2000000000000002pt] (33,0) -- (70,0);
+\draw[draw={rgb,255:red,0;green,102;blue,204},line width=1.2000000000000002pt] (0,64.0) -- (44,36.0);
+\draw[draw={rgb,255:red,0;green,102;blue,204},line width=0.4pt,dashed] (0,28.0) -- (44,0.0);
+\draw[draw={rgb,255:red,153;green,153;blue,153},line width=0.32000000000000006pt,dashed] (33,0) -- (33,43.0);
+\draw[draw={rgb,255:red,153;green,153;blue,153},line width=0.32000000000000006pt,dashed] (44,0) -- (44,36.0);
+\node[text={rgb,255:red,0;green,0;blue,0},font=\tiny,inner sep=1pt] at (60,4) {landing};
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (31,7) -- (31,43);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (29.5,7) -- (32.5,7);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (29.5,43) -- (32.5,43);
+\node[anchor=east,text={rgb,255:red,204;green,0;blue,0},font=\tiny,inner sep=1pt] at (29,25.0) {36 above nosing};
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (35,0) -- (35,43);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (33.5,0) -- (36.5,0);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (33.5,43) -- (36.5,43);
+\node[anchor=west,text={rgb,255:red,204;green,0;blue,0},font=\tiny,inner sep=1pt] at (37,30) {43 above landing};
+\node[anchor=west,text={rgb,255:red,204;green,0;blue,0},font=\tiny,inner sep=1pt] at (37,26) {just past last nosing};
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (46,0) -- (46,36);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (44.5,0) -- (47.5,0);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (44.5,36) -- (47.5,36);
+\node[anchor=west,text={rgb,255:red,204;green,0;blue,0},font=\tiny,inner sep=1pt] at (48,18) {36 at end};
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (33,-5) -- (44,-5);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (33,-6.5) -- (33,-3.5);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (44,-6.5) -- (44,-3.5);
+\node[text={rgb,255:red,204;green,0;blue,0},font=\tiny,inner sep=1pt] at (38.5,-2) {one tread (11)};
+\node[text={rgb,255:red,0;green,102;blue,204},font=\tiny,inner sep=1pt] at (22,56) {rail (blue) and nosing line (dashed)};
+\end{tikzpicture}

@@ -1,0 +1,93 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Alarcon04}
+J.~R. Alarc{\'o}n-Rodr{\'\i}guez, F.~M. Mart{\'\i}nez-Fadrique, and
+  H.~Klinkrad, \emph{Development of a collision risk assessment tool}, Advances
+  in Space Research \textbf{34} (2004), no.~5, 1120--1124.
+
+\bibitem{AlfanoFinkleman14}
+Salvatore Alfano and David Finkleman, \emph{On selecting satellite conjunction
+  filter parameters}, Acta Astronautica \textbf{99} (2014), 193--200.
+
+\bibitem{STKCAT}
+{Ansys Government Initiatives}, \emph{{STK} conjunction analysis tools:
+  filters}, \url{https://help.agi.com/stk/Content/cat/Cat02-04.htm}, accessed
+  2026-12-11.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {Lean} 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, LNCS, vol. 12699,
+  2021, pp.~625--635.
+
+\bibitem{leanexe}
+{exaspec}, \emph{leanexe: verified executable artifacts compiled from a subset
+  of {Lean}, {Demos/Screening} and {Demos/Sgp4}},
+  \url{https://github.com/exaspec/leanexe}, 2026, accessed 2026-12-11.
+
+\bibitem{HCR84}
+Felix~R. Hoots, Linda~L. Crawford, and Ronald~L. Roehrich, \emph{An analytic
+  method to determine future close approaches between satellites}, Celestial
+  Mechanics \textbf{33} (1984), 143--158.
+
+\bibitem{STR3}
+Felix~R. Hoots and Ronald~L. Roehrich, \emph{Models for propagation of {NORAD}
+  element sets}, Spacetrack Report~3, Aerospace Defense Command, Peterson AFB,
+  1980.
+
+\bibitem{celestrak}
+T.~S. Kelso, \emph{{CelesTrak} {GP} element sets},
+  \url{https://celestrak.org/NORAD/elements/}, snapshot downloaded 2026-12-11
+  23:38 UTC.
+
+\bibitem{keepout}
+{Kyrtap1309}, \emph{keepout: spacecraft conjunction assessment in {Python}},
+  \url{https://github.com/Kyrtap1309/keepout}, 2026, file
+  src/keepout/propagation/\_sgp4\_radius.py, accessed 2026-12-11.
+
+\bibitem{sgp4py}
+Brandon Rhodes, \emph{sgp4: {Python} version of the {SGP4} satellite position
+  library}, \url{https://pypi.org/project/sgp4/}, 2025, version 2.25.
+
+\bibitem{Rivero24}
+Ana~S. Rivero, Giulio Ba{\`u}, Rafael Vazquez, and Claudio Bombardelli, \emph{A
+  novel conjunction filter based on the minimum distance between perturbed
+  trajectories}, arXiv:2410.20928, 2024.
+
+\bibitem{Rivero23}
+Ana~S. Rivero, Claudio Bombardelli, and Rafael Vazquez, \emph{Short-term space
+  occupancy and conjunction filter}, arXiv:2309.02379, 2023.
+
+\bibitem{Srinivas26}
+Vedant Srinivas, Grace~Ra Kim, Duncan Eddy, and Mykel~J. Kochenderfer,
+  \emph{Scalable {LEO} conjunction screening using adaptive
+  synthetic-covariance thresholds}, arXiv:2610.11645, 2026.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {Lean} mathematical library}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and
+  Proofs, 2020, pp.~367--381.
+
+\bibitem{mpmath}
+{The mpmath development team}, \emph{mpmath: a {Python} library for
+  arbitrary-precision floating-point arithmetic}, \url{https://mpmath.org},
+  version 1.4.1.
+
+\bibitem{Vallado06}
+David~A. Vallado, Paul Crawford, Richard Hujsak, and T.~S. Kelso,
+  \emph{Revisiting spacetrack report \#3}, AIAA/AAS Astrodynamics Specialist
+  Conference, 2006, AIAA 2006-6753.
+
+\bibitem{Woodburn09}
+James Woodburn, Vincent Coppola, and Frank Stoner, \emph{A description of
+  filters for minimizing the time required for orbital conjunction
+  computations}, AAS/AIAA Astrodynamics Specialist Conference, 2009, AAS
+  09-372.
+
+\end{thebibliography}

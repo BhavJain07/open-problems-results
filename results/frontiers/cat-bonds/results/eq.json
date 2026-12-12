@@ -1,0 +1,389 @@
+{
+ "rounding_global_M6.5": {
+  "n": 1720,
+  "with_hundredths": 4,
+  "exact_ties": 0,
+  "halfup_vs_halfeven_disagree": 0,
+  "halfup_vs_float_disagree": 0,
+  "examples_ties": [],
+  "examples_float": []
+ },
+ "rounding_mexico_M5": {
+  "n": 1531,
+  "with_hundredths": 36,
+  "exact_ties": 1,
+  "halfup_vs_halfeven_disagree": 1,
+  "halfup_vs_float_disagree": 1,
+  "examples_ties": [
+   [
+    "2021-06-05T17:55:58.820Z",
+    "5.25",
+    "mw",
+    "11km W of Calipatria, CA",
+    "5.3",
+    "5.2",
+    "5.2"
+   ]
+  ],
+  "examples_float": [
+   [
+    "2021-06-05T17:55:58.820Z",
+    "5.25",
+    "mw",
+    "11km W of Calipatria, CA",
+    "5.3",
+    "5.2"
+   ]
+  ]
+ },
+ "gridline_mexico_M5": {
+  "n": 1531,
+  "on_half_degree_line": 3,
+  "examples": [
+   [
+    "2026-07-17T16:01:26.633Z",
+    "14.5",
+    "-92.5525",
+    "5.1",
+    "28 km SSW of Puerto Madero, Mexico"
+   ],
+   [
+    "2016-07-19T13:42:44.700Z",
+    "17.5",
+    "-98.7382",
+    "5.1",
+    "4 km NNW of Copanatoyac, Mexico"
+   ],
+   [
+    "2008-08-07T02:18:13.830Z",
+    "26.64",
+    "-111",
+    "5.5",
+    "77 km NNE of Loreto, Mexico"
+   ]
+  ]
+ },
+ "gridline_global_M6.5": {
+  "n": 1720,
+  "on_half_degree_line": 4,
+  "examples": [
+   [
+    "1992-10-22T23:08:27.180Z",
+    "-30.125",
+    "-177",
+    "6.5",
+    "Kermadec Islands, New Zealand"
+   ],
+   [
+    "1995-12-01T05:20:28.830Z",
+    "10.16",
+    "-104",
+    "6.6",
+    "northern East Pacific Rise"
+   ],
+   [
+    "1996-07-22T14:19:35.770Z",
+    "1",
+    "120.45",
+    "7",
+    "220 km NNE of Palu, Indonesia"
+   ],
+   [
+    "2007-09-26T12:36:26.890Z",
+    "-4.99",
+    "153.5",
+    "6.8",
+    "154 km ESE of Kokopo, Papua New Guinea"
+   ]
+  ]
+ },
+ "chiapas2017": [
+  {
+   "update": "2017-09-08T05:08:47Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "15.0286",
+   "lon": "-93.8070",
+   "depth": "35",
+   "depth_le_120": true,
+   "depth_band": "shallow(0,60]",
+   "box_half_deg": [
+    30,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:17.820Z"
+  },
+  {
+   "update": "2017-09-08T05:52:32Z",
+   "mag": "8.1",
+   "magType": "mww",
+   "mag_halfup": "8.1",
+   "lat": "15.0678",
+   "lon": "-93.7150",
+   "depth": "69.65",
+   "depth_le_120": true,
+   "depth_band": "deep(60,120]",
+   "box_half_deg": [
+    30,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:21.410Z"
+  },
+  {
+   "update": "2017-10-03T22:15:58Z",
+   "mag": "8.1",
+   "magType": "mww",
+   "mag_halfup": "8.1",
+   "lat": "15.0356",
+   "lon": "-93.9067",
+   "depth": "56.67",
+   "depth_le_120": true,
+   "depth_band": "shallow(0,60]",
+   "box_half_deg": [
+    30,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:20.000Z"
+  },
+  {
+   "update": "2017-10-18T22:02:59Z",
+   "mag": "8.2",
+   "magType": "mww",
+   "mag_halfup": "8.2",
+   "lat": "15.0430",
+   "lon": "-93.8874",
+   "depth": "48.38",
+   "depth_le_120": true,
+   "depth_band": "shallow(0,60]",
+   "box_half_deg": [
+    30,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:19.340Z"
+  },
+  {
+   "update": "2017-10-18T22:07:34Z",
+   "mag": "8.2",
+   "magType": "mww",
+   "mag_halfup": "8.2",
+   "lat": "15.0480",
+   "lon": "-93.8933",
+   "depth": "50.13",
+   "depth_le_120": true,
+   "depth_band": "shallow(0,60]",
+   "box_half_deg": [
+    30,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:19.520Z"
+  },
+  {
+   "update": "2017-10-27T21:44:51Z",
+   "mag": "8.2",
+   "magType": "mww",
+   "mag_halfup": "8.2",
+   "lat": "15.0222",
+   "lon": "-93.8993",
+   "depth": "47.39",
+   "depth_le_120": true,
+   "depth_band": "shallow(0,60]",
+   "box_half_deg": [
+    30,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:19.180Z"
+  },
+  {
+   "update": "2017-12-07T20:00:19Z",
+   "mag": "8.2",
+   "magType": "mww",
+   "mag_halfup": "8.2",
+   "lat": "15.0222",
+   "lon": "-93.8993",
+   "depth": "47.39",
+   "depth_le_120": true,
+   "depth_band": "shallow(0,60]",
+   "box_half_deg": [
+    30,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:19.180Z"
+  },
+  {
+   "update": "2022-05-03T18:42:57Z",
+   "mag": "8.23",
+   "magType": "mw",
+   "mag_halfup": "8.2",
+   "lat": "14.97",
+   "lon": "-93.853",
+   "depth": "59.1",
+   "depth_le_120": true,
+   "depth_band": "shallow(0,60]",
+   "box_half_deg": [
+    29,
+    -188
+   ],
+   "origin_time": "2017-09-08T04:49:19.590Z"
+  }
+ ],
+ "peru2019": [
+  {
+   "update": "2019-05-26T07:59:30Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "-5.8107",
+   "lon": "-75.2382",
+   "depth": "114.98",
+   "depth_le_120": true,
+   "depth_band": "deep(60,120]",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:14.470Z"
+  },
+  {
+   "update": "2019-05-26T08:14:55Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "-5.7960",
+   "lon": "-75.2975",
+   "depth": "109.88",
+   "depth_le_120": true,
+   "depth_band": "deep(60,120]",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:14.044Z"
+  },
+  {
+   "update": "2019-05-31T04:54:48Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "-5.8074",
+   "lon": "-75.2638",
+   "depth": "122.82",
+   "depth_le_120": false,
+   "depth_band": ">120",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:15.157Z"
+  },
+  {
+   "update": "2019-06-23T12:12:48Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "-5.8132",
+   "lon": "-75.2775",
+   "depth": "122.4",
+   "depth_le_120": false,
+   "depth_band": ">120",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:15.058Z"
+  },
+  {
+   "update": "2019-07-03T06:48:50Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "-5.8119",
+   "lon": "-75.2697",
+   "depth": "122.57",
+   "depth_le_120": false,
+   "depth_band": ">120",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:15.073Z"
+  },
+  {
+   "update": "2019-08-03T04:50:10Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "-5.8119",
+   "lon": "-75.2697",
+   "depth": "122.57",
+   "depth_le_120": false,
+   "depth_band": ">120",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:15.073Z"
+  },
+  {
+   "update": "2019-08-13T14:30:38Z",
+   "mag": "8.0",
+   "magType": "mww",
+   "mag_halfup": "8.0",
+   "lat": "-5.8119",
+   "lon": "-75.2697",
+   "depth": "122.57",
+   "depth_le_120": false,
+   "depth_band": ">120",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:15.073Z"
+  },
+  {
+   "update": "2025-12-22T18:09:59Z",
+   "mag": "7.99",
+   "magType": "mw",
+   "mag_halfup": "8.0",
+   "lat": "-5.898",
+   "lon": "-75.243",
+   "depth": "133.0",
+   "depth_le_120": false,
+   "depth_band": ">120",
+   "box_half_deg": [
+    -12,
+    -151
+   ],
+   "origin_time": "2019-05-26T07:41:15.210Z"
+  }
+ ],
+ "risk_period": {
+  "start_utc": "2024-04-25T04:00:00+00:00",
+  "end_utc": "2028-04-18T06:59:59+00:00",
+  "witnesses": [
+   {
+    "case": "start_window",
+    "utc": "2024-04-25T02:30:00+00:00",
+    "reading_instant": false,
+    "reading_utc_date": true,
+    "unix_ms": 1714012200000
+   },
+   {
+    "case": "end_window",
+    "utc": "2028-04-18T03:00:00+00:00",
+    "reading_instant": true,
+    "reading_utc_date": false,
+    "unix_ms": 1839639600000
+   },
+   {
+    "case": "last_second",
+    "utc": "2028-04-18T06:59:59.500000+00:00",
+    "reading_instant": false,
+    "reading_utc_date": false,
+    "unix_ms": 1839653999500
+   }
+  ],
+  "disagreement_hours_total": 11,
+  "disagreement_fraction": 0.0003151952803104457
+ }
+}

@@ -1,0 +1,60 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, LNCS, vol. 12699,
+  2021, pp.~625--635.
+
+\bibitem{ISO80000-5}
+{ISO}, \emph{{ISO} 80000-5: Quantities and units --- part 5: Thermodynamics},
+  2019.
+
+\bibitem{IUPAC}
+{IUPAC}, \emph{Compendium of chemical terminology (the ``gold book''), entry
+  ``calorie''}, \url{https://goldbook.iupac.org/terms/view/C00784}.
+
+\bibitem{Kennedy97}
+Andrew Kennedy, \emph{Relational parametricity and units of measure},
+  Proceedings of POPL '97, 1997, pp.~442--455.
+
+\bibitem{HB44}
+{National Institute of Standards and Technology}, \emph{Specifications,
+  tolerances, and other technical requirements for weighing and measuring
+  devices}, Tech. Report Handbook 44, 2026 Edition, NIST, 2025.
+
+\bibitem{HB133}
+\bysame, \emph{Checking the net contents of packaged goods}, Tech. Report
+  Handbook 133, 2027 Edition, Appendix E, NIST, 2026.
+
+\bibitem{USSA76}
+{NOAA, NASA, USAF}, \emph{U.s. standard atmosphere, 1976}, Tech. Report
+  NOAA-S/T 76-1562; NASA-TM-X-74335, U.S. Government Printing Office, 1976.
+
+\bibitem{PechtNash94}
+Michael~G. Pecht and Francis~R. Nash, \emph{Predicting the reliability of
+  electronic equipment}, Proceedings of the IEEE \textbf{82} (1994), no.~7,
+  992--1004.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
+  CPP 2020 (2020), 367--381.
+
+\bibitem{SP811}
+Ambler Thompson and Barry~N. Taylor, \emph{Guide for the use of the
+  international system of units ({SI})}, Tech. Report Special Publication 811,
+  2008 Edition, National Institute of Standards and Technology, 2008, Web
+  edition of Appendix B updated 18 August 2025.
+
+\bibitem{MIL217F}
+{U.S. Department of Defense}, \emph{Military handbook: Reliability prediction
+  of electronic equipment}, Tech. Report MIL-HDBK-217F (2 December 1991),
+  Notice 1 (10 July 1992), Notice 2 (28 February 1995), DoD, 1995.
+
+\end{thebibliography}

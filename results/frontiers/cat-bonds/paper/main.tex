@@ -1,0 +1,220 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CCP}{\mathrm{CCP}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Certified audit of parametric cat-bond triggers]{When does the box pay? A certified audit of the trigger definitions in sovereign parametric catastrophe bonds}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 91G40; Secondary 68V15, 65D18, 86A15, 86A10}
+\keywords{catastrophe bonds, parametric insurance, basis risk, cat-in-a-box, computational geometry, formal verification, Lean, tropical cyclones, earthquake magnitude}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Sovereign parametric catastrophe bonds issued by the World Bank pay a country when an agency-reported physical index (an earthquake's magnitude, depth and epicentre, or a hurricane's central pressure along its track) falls inside geographic boxes with given thresholds. We treat the published trigger clauses of three such bonds (Jamaica 2024, Mexico 2024 and Chile 2023) as formal objects. We check them with exact rational arithmetic and certify the findings in the Lean~4 proof assistant (35 theorems; 34 checked by the kernel).
+
+We find four things.
+First, two of the coordinate lists printed in the Mexico 2024 documents are self-intersecting polygons in the order given. The Atlantic one is a ``bow-tie'' that omits $48\%$ of the intended area. The six Pacific vertices admit five different simple polygons. The Mexican earthquake covered area also contains parts of Nevada, Cuba and Costa Rica, although its clause says it lies within a list of jurisdictions that excludes them.
+Second, the common rule that assigns boundary points to boxes is sound on aligned grids but leaves gaps or double assignments under partial adjacency, depending on how ``contiguous'' is read.
+Third, readings that the clauses permit give opposite outcomes. The Mexico 2024 clause has no rounding tie rule; Chile's has one. For the 17 July 2026 $M_w\,7.3$ near miss in Mexico, applying the Hanks--Kanamori conversion to the USGS's own Mwc moment gives $7.4$, the reported threshold, while the IASPEI conversion gives $7.3$. Mexico's Risk Period mixes Eastern and Pacific time, while the Date of Occurrence is a reported (UTC) date. USGS depth revisions for the 2019 Peru and 2017 Chiapas earthquakes cross the $120$\,km and $60$\,km cut-offs used in these contracts.
+Fourth, we replay Jamaica's cover exactly on both the operational and the final NHC tracks. Hurricane Beryl's non-payout (2024) was $8.3$\,mb from the nearest pressure threshold but only $7.0$\,km, measured perpendicular to the track, from a corner where the payout would have jumped from $0$ to $30.5\%$ (US\$45.8 million). That distance is well within the NHC's stated position uncertainty. Hurricane Melissa's full payout (2025) was robust by $36$\,mb.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Since 2017 the World Bank has transferred several billion US dollars of disaster risk to capital markets for Mexico, Chile, Colombia, Peru, the Philippines, Jamaica and others through \emph{parametric} catastrophe bonds. The bond pays the country when a published physical index crosses a threshold, not when losses are assessed. The appeal is speed and objectivity. The well-known drawback is \emph{basis risk}, the mismatch between index and loss, and it is the subject of a substantial literature on trigger design~\cite{Franco10,Goda13,Franco24}. Jamaica's 2024 bond did not pay after Hurricane Beryl, which caused about US\$1 billion of damage. That outcome drew public criticism of ``hard and specific'' triggers~\cite{V20}. The same bond paid in full after Hurricane Melissa in 2025~\cite{WB2025,CAS26}.
+
+This note is about a different and more elementary risk: whether the trigger is \emph{well defined}. A trigger is a function from an agency's report to a payout percentage, written in legal English and in coordinate lists. We ask:
+\begin{itemize}
+\item whether the polygons are valid;
+\item whether boundary and tie rules decide every case;
+\item whether admissible readings of the clauses can give opposite payouts;
+\item how close historical decisions were to a discontinuity (a ``cliff''), measured against the agency's own stated uncertainty.
+\end{itemize}
+We answer each question with exact rational computation and Lean~4~\cite{Lean4} certificates.
+
+\subsection*{Documents and inputs}
+We use the public offering documents of three bonds: IBRD CAR~136 for Jamaica~\cite{JamPS}, IBRD CAR Mexico 2024 Classes A--D~\cite{MexPS,MexD}, and IBRD Chile 2023~\cite{ChilePS}. We also use NHC best-track and operational data~\cite{ATCF} and complete USGS ComCat revision histories~\cite{ComCat}. The authoritative box coordinates and thresholds are in a confidential ``AIR Data File'' distributed to investors. The public prospectus therefore does not by itself determine the payout function.
+\begin{itemize}
+\item For Jamaica the thresholds are printed in a figure. We certify that they agree with the prospectus's own table of simulated payouts (Theorem~\ref{thm:table3}). The sub-area coordinates were digitised from the figure to within $0.01^\circ$.
+\item For the 2026 Mexico event we take the box threshold from secondary reporting~\cite{ArtemisMex26,ActuaryInfo26}.
+\end{itemize}
+Every claim below states which of these inputs it uses.
+
+\subsection*{Prior work}
+\begin{itemize}
+\item Design-oriented basis-risk studies~\cite{Franco10,Goda13,Franco24} optimise boxes against modelled losses.
+\item Guy Carpenter~\cite{GuyCarp22} warns that USGS ShakeMaps have no final version and that contracts must fix one.
+\item Contemporary analyses of Beryl report the pressure miss (about 9\,mb) and note qualitatively that a nearby box had a 960\,mb threshold~\cite{ArtemisBeryl}.
+\item Reporting on the 2026 Mexico event compares the USGS and the Mexican SSN magnitudes~\cite{ArtemisMex26}.
+\end{itemize}
+We found no previous verification of the clauses themselves: polygon validity, consistency of coordinates with text, boundary, tie and time-zone rules, or exact replays with certified margins.
+
+\section{Polygon validity}\label{sec:poly}
+
+Edges are straight segments in the (longitude, latitude) plane. For the polygons below, all vertices are multiples of $0.001^\circ$, so the Lean file works in integer millidegrees and every statement is decided by the kernel (\lean{Polygons.lean}).
+
+\begin{theorem}[Mexico 2024, Atlantic Covered Area]\label{thm:atl}
+The clause~\cite[PT-19]{MexPS} defines the region ``delineated by the following latitudes/longitudes: (i) $+30/-98$, (ii) $+30/-86$, (iii) $+19/-98$, (iv) $+15/-91$ and (v) $+15/-86$''.
+In the order printed, edge (ii)$\to$(iii) crosses edge (v)$\to$(i) at $(615/26,\,-1208/13)\approx(23.654^\circ\mathrm{N},92.923^\circ\mathrm{W})$.
+Of the $12$ cyclic orders of the five vertices, exactly one is simple: (i), (iii), (iv), (v), (ii), a pentagon of area $166\ \mathrm{deg}^2$.
+The printed (bow-tie) polygon covers $86.15\ \mathrm{deg}^2$. The points $(21,-87)$ (offshore Canc\'un) and $(25,-90)$ are inside the pentagon but have winding number $0$ for the printed polygon.
+\end{theorem}
+
+\begin{theorem}[Mexico 2024, Pacific Covered Area]\label{thm:pac}
+The Class D clause~\cite{MexD} lists (i) $+33/-118$, (ii) $+33/-112$, (iii) $+14/-118$, (iv) $+10/-87.5$, (v) $+19/-102$, (vi) $+16.25/-94$. In this order edge (ii)$\to$(iii) crosses edge (vi)$\to$(i). Five of the $60$ cyclic orders give simple polygons, with areas $344.5$, $318.56$, $318.31$, $252.31$ and $208.56\ \mathrm{deg}^2$, and some points lie inside some of these and outside others.
+\end{theorem}
+
+\begin{theorem}[Mexico 2024, Earthquake Covered Area]\label{thm:eqarea}
+The polygon $(36,-120.5)$, $(36,-112)$, $(27,-96)$, $(27,-84)$, $(11,-84)$, $(11,-120.5)$ is simple. It contains Searchlight, Nevada $(35.465,-114.919)$, Sandino, Pinar del R\'io, Cuba $(22.081,-84.209)$, and La Cruz and Los Chiles, Costa Rica $(11.073,-85.630)$, $(11.033,-84.714)$. The clause~\cite[PT-17]{MexPS} says the area ``is within the regions of'' Mexico, Guatemala, Belize, El Salvador, Nicaragua, Honduras, California, Arizona, New Mexico and Texas.
+\end{theorem}
+
+The Atlantic Covered Area enters the contract through the Date of Occurrence (the first NHC watch, warning or advisory ``with respect to the Covered Area'') and the requirement that Named Storm Boxes lie within it. The payout itself is computed on separate boxes. So the practical effect is limited to these clauses, but there the printed definition and the intended one disagree on about half the region. That the witness places lie in the named countries is a gazetteer fact, not a theorem. The Chile 2023 rectangle and the Jamaica grid (Section~\ref{sec:jam}) have no such defects.
+
+\section{The boundary rule for earthquake boxes}\label{sec:box}
+
+Chile 2023 and Mexico 2024 share the following clause. A location ``must be on or within the boundary of an Earthquake Box Location (excluding on the northernmost latitude and easternmost longitude boundary \dots); provided, that if there is no other Earthquake Box Location contiguous to the northernmost \dots or easternmost \dots boundary \dots, then such \dots boundary \dots will not be excluded; provided further that if through the application of the proviso above, the Location of the Earthquake could fall in two different Earthquake Box Locations, the easternmost longitudinal boundary of the relevant Earthquake Box Locations will be excluded.''
+
+We formalise three readings of ``contiguous to the boundary'':
+\begin{description}
+\item[any] another box's southern (western) edge overlaps it in positive length;
+\item[full] it is entirely covered by such edges;
+\item[point] the point itself lies on such an edge.
+\end{description}
+
+\begin{proposition}[\lean{BoxRule.lean}]\label{prop:box}
+\begin{enumerate}
+\item On each of the $511$ layouts of a uniform $3\times3$ grid, both \textbf{any} and \textbf{full} assign every point of the union to exactly one box. The same holds in a Python check of all $19{,}682$ layouts that combine $1^\circ$ boxes with complete $2\times2$ blocks of $0.5^\circ$ boxes, which is the structure of Chile's figure.
+\item Let a $1^\circ$ box have a $0.5^\circ$ box on the western half of its northern edge. Under \textbf{any}, points on the uncovered half of that edge lie in no box. Under \textbf{full}, points on the covered half lie in two boxes, and the second proviso, which removes only eastern edges, does not resolve this.
+\item Under \textbf{point}, two boxes touching only at a corner both disclaim the corner. This happens on $232$ of the $511$ uniform layouts.
+\end{enumerate}
+\end{proposition}
+
+Part (1) is a robustness result: as drawn, the grids are consistent with the rule under its natural readings. Part (1) for the uniform grid is certified with \lean{native\_decide}. Its reduction to finitely many probe points uses the fact that membership is constant on the open cells, open edges and vertices of the lattice. Epicentres do land on half-degree lines at USGS's reported precision: 3 of 1,531 $M\ge5$ events in the Mexican area since 2000.
+
+\section{Magnitude, depth and time: readings with opposite payouts}\label{sec:eq}
+
+\subsection{Rounding}
+Mexico 2024 defines Magnitude as the reported moment magnitude ``rounded to the nearest tenth''~\cite[PT-21]{MexPS}, with no tie rule. Chile 2023 adds ``if the second decimal number is five or greater, then the first decimal number shall be increased by one''~\cite[PT-14]{ChilePS}. At $7.25$, half-up gives $7.3$ and half-even gives $7.2$. Two-decimal values occur in ComCat's preferred magnitudes, including an exact tie inside the Mexican covered area: $5.25$, near Calipatria, California, 5 June 2021 (\lean{tie\_calipatria}). We found no tie among the $1{,}720$ events of magnitude $\ge6.5$ since 1990, so this ambiguity is real but rare at payout magnitudes.
+
+\subsection{Which moment magnitude? The 17 July 2026 event}
+On 17 July 2026 an $M_w\,7.3$ earthquake struck off Chiapas (ComCat us7000t1bu, depth 22\,km). It is reported to have missed the 25\% first rung of Mexico's US\$70 million Class B notes, whose threshold in that box is $7.4$, by $0.1$~\cite{ArtemisMex26,ActuaryInfo26}. ComCat carries two USGS moment tensors:
+\begin{itemize}
+\item the preferred Mww 7.3, with scalar moment $M_0=1.1\times10^{20}$\,N\,m;
+\item an Mwc 7.3, with $M_0=1.28\times10^{20}$\,N\,m.
+\end{itemize}
+Two standard conversions are in use. IASPEI's~\cite{IASPEI13}, which USGS uses, is $M_w=\tfrac23(\log_{10}M_0-9.1)$. Hanks and Kanamori's~\cite{HanksKanamori79}, which Global CMT uses, is $M_w=\tfrac23\log_{10}M_0[\mathrm{dyn\,cm}]-10.7$. Global CMT is the first Back-up Reporting Source.
+
+\begin{theorem}[\lean{Readings.lean}]\label{thm:mw}
+For $M_0=1.28\times10^{20}$\,N\,m, and indeed for every $M_0\in[1.275,1.285)\times10^{20}$, the Hanks--Kanamori magnitude lies in $[7.35,7.45)$ and the IASPEI magnitude lies in $[7.25,7.35)$. For the preferred Mww moment ($M_0\in[1.05,1.15)\times10^{20}$), both conventions give values in $[7.25,7.35)$.
+\end{theorem}
+
+In Lean each bound appears in its exact integer form. For example, $1.28^{40}\ge10^3$ is equivalent to $\log_{10}1.28\ge0.075$. The most natural reading, the preferred Mww, gives $7.3$ and no payout, as reported. The clause, however, names neither the solution nor the conversion: it speaks of ``the moment magnitude as reported'', and of a conversion ``as calculated by the Event Calculation Agent'' if the source does not report one. Under an admissible alternative reading the payout is US\$17.5 million.
+
+As a measure of the cliff exposure, USGS states a magnitude error of $0.025$ for the preferred solution. If the unrounded Mww is $7.294$ (IASPEI), the probability under a normal model that it is at least $7.35$ is $1.3\%$. If it is $7.328$ (Hanks--Kanamori), the probability is $18.5\%$.
+
+\subsection{First report versus frozen parameters}
+Both earthquake contracts freeze ``the Event Parameters \dots as most recently reported'' on an Event Parameters Date at least 14 days after the event. ``Any data released or revised after \dots will be disregarded.'' The full ComCat histories show how much is at stake.
+
+\begin{itemize}
+\item \emph{Peru, 26 May 2019, $M\,8.0$.} The USGS depth was 109.88\,km on day~0, 122.82\,km from day~5 (so in force on day~14), and 122.57\,km in the final solution. A reviewed 2025 origin gives 133.0\,km. The Depth Condition of Mexico 2024 (${\le}120$\,km) and Chile's deep range $(60,120]$ are met by the first report and failed by the frozen value (\lean{peru\_depth\_cliff}). Peru's own 2018 terms are not public, and Peru was paid 30\%. The point is that revisions of this size cross the cut-offs used in current contracts.
+\item \emph{Chiapas, 7 September 2017, $M\,8.2$.} The depth went from 35\,km to 69.65\,km (in force from the first hour until 3 October), then to 56.67\,km and finally 47.39\,km. Under Chile-style ranges the event therefore moves from the Shallow range $(0,60]$ to the Deep range and back. Which range applies depends on whether the parameters were fetched before or after 3 October. The magnitude went $8.0\to8.4\to8.1\to8.2$. A reviewed 2022 origin moves the epicentre from $15.0222^\circ$N to $14.97^\circ$N, across a half-degree grid line. We could not obtain the FONDEN 2017 terms and do not re-derive that payout.
+\end{itemize}
+
+\subsection{Time zones}
+The Risk Period of Mexico 2024 Class A runs from ``12:00:00 a.m., Eastern time, on the day after the Issue Date'' to ``11:59:59 p.m., Pacific time, on April 17, 2028''. An Earthquake Event needs ``a Date of Occurrence during the Risk Period'', and the Date of Occurrence is ``the date of such Earthquake as reported by the Earthquake Reporting Source'', which for USGS is a UTC date. Reading the period as a set of instants and reading it by calendar date disagree for 11 hours. For example, 2028-04-18T03:00Z is inside the period as an instant and outside it by date (\lean{end\_window}). The final whole second ``11:59:59'' leaves a sub-second gap before midnight.
+
+\section{Jamaica: exact replays of Beryl and Melissa}\label{sec:jam}
+
+\subsection{The trigger}
+For each of 19 sub-areas, the Calculated Central Pressure $\CCP$ is the lowest central pressure among the track fixes on or within the sub-area and the pressures interpolated where the track enters or leaves it~\cite[PT-15]{JamPS}. With the thresholds $\mathrm{CP1}_k$ and $\mathrm{CP2}_k$ of sub-area $k$, the payout percentage is $0$ if $\CCP>\mathrm{CP1}_k$, $30+70(\mathrm{CP1}_k-\CCP)/(\mathrm{CP1}_k-\mathrm{CP2}_k)$ if $\mathrm{CP2}_k<\CCP\le\mathrm{CP1}_k$, and $100$ otherwise. The bond pays the minimum of $100\%$ and the sum over sub-areas~\cite[PT-12]{JamPS}. Figure~2 of the prospectus prints $\mathrm{CP2}_k=900$\,mb for all $k$ and $\mathrm{CP1}_k$ between 920 and 969\,mb. The highest values, 958, 960 and 969\,mb, are in sub-areas 5, 12 and 13 near Montego Bay and Kingston.
+
+\begin{theorem}[\lean{table3\_reproduced}]\label{thm:table3}
+All 25 (sub-area, $\CCP$, payout\,\%) entries in the prospectus's Table~3 of simulated events equal the half-up rounding of the formula above with the Figure~2 thresholds.
+\end{theorem}
+
+\subsection{Replays}
+We use two tracks for each storm:
+\begin{itemize}
+\item the \emph{final} best track, which is the archived B-deck and is identical to HURDAT2;
+\item the \emph{operational} real-time analyses (ATCF A-deck \texttt{CARQ}, $\tau=0$), the closest public proxy for the B-deck that existed when the contract froze its parameters.
+\end{itemize}
+Segments are straight in latitude and longitude, and pressures are interpolated linearly along each segment. The contract's haversine-distance interpolation changes every $\CCP$ by less than $0.001$\,mb on these tracks. The great-circle reading moves the track by $0.19$\,km.
+
+\begin{theorem}[\lean{Jamaica.lean}, kernel-checked]\label{thm:beryl}
+\begin{enumerate}
+\item Beryl (2--4 July 2024) has payout $0$ on both tracks. It crosses sub-areas 10, 11, 16, 17, 18 and 19, matching the ``six of the 19 sub-areas'' reported by Plenum~\cite{ArtemisBeryl}. The smallest pressure margin is in sub-area 18, where $\CCP=958.3$ against $\mathrm{CP1}=950$.
+\item Shifted $0.066^\circ$ north, the final track still pays $0$. Shifted $0.067^\circ$ north, it touches the south-west corner of sub-area 12 ($\mathrm{CP1}=960$) with $\CCP=959.566$ and pays $30.506\%$, about US\$45.8 million. On the operational track (17.2$^\circ$N rather than 17.3$^\circ$N at 18 UTC on 3 July) the corresponding shift is $0.110^\circ$.
+\item Melissa (26--30 October 2025) pays $100\%$ on both tracks, with $\CCP=892.7$\,mb in sub-area 16.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Beryl, 2024 & pressure margin & distance to the cliff & stated NHC average error\\
+\midrule
+Final best track & $8.3$\,mb (sub-area 18) & $7.0$\,km (sub-area 12 corner) & $3.9$\,mb; $20.7$\,km\\
+Operational track & $8.3$\,mb & $11.3$\,km & \\
+\bottomrule
+\end{tabular}
+\caption{Beryl's margins and the NHC's average best-track errors for major hurricanes observed by aircraft~\cite[Table~2]{LandseaFranklin13}. Distances are measured perpendicular to the 18--00\,UTC track segment.}
+\label{tab:beryl}
+\end{table}
+
+Beryl's non-payout is therefore robust in pressure: a uniform drop of $8.3$\,mb is about $2.1$ times the NHC's average error, with probability about $4.5\%$ under a normal model. It is fragile in position: $7.0$\,km is about a third of the NHC's average position error. Under an isotropic normal model of that error, the probability of an error at least that large toward the corner is about $34\%$. Rigid translation of the whole track is a simplification. What matters is the position of the 18--00\,UTC segment near $77.65^\circ$W.
+
+The final best track placed Beryl \emph{closer} to the cliff than the operational track did. The contract freezes the operational data (``the Event Parameters determined as of the Event Parameters Date shall not be revised''), so the later revision could not have changed the outcome. It does show that ``first report'' and ``final'' differ on the axis that matters.
+
+Melissa's payout would have dropped below $100\%$ only if every pressure had been $36.4$\,mb higher. Our digitised coordinates carry an error of up to $0.01^\circ$ (about 1.1\,km), which moves the Beryl cliff by at most that amount. The authoritative coordinates are confidential.
+
+\section{Remarks and limitations}
+\begin{itemize}
+\item We audited three bonds. The FONDEN 2017 and Pacific Alliance 2018 prospectuses were not found online, and CCRIF's modelled-loss policies are outside the scope.
+\item The decisive coordinates and thresholds are confidential. Our Jamaica results use a digitised reconstruction, validated against the prospectus's own Table~3. The 2026 Mexico threshold of $7.4$ comes from secondary reporting.
+\item Several findings are about readings, not errors. We do not claim that any calculation agent misapplied a contract. We claim that the printed text admits the readings shown and that they lead to different payouts. Calculation agents presumably work from the confidential data file and internal conventions, which may resolve some of these points. Those conventions are not part of the public terms.
+\item The probabilities use normal error models built from \emph{average} errors~\cite{LandseaFranklin13} and from USGS's stated magnitude error. They are indicative only.
+\item The certificates cover the arithmetic and geometry. Gazetteer facts, the log-to-integer reformulation in Theorem~\ref{thm:mw}, and the probe-point argument of Proposition~\ref{prop:box}(1) are argued in the text.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The data collection, the Python audit, the Lean formalisation and the first drafts of the arguments and of this note were produced by an AI system (Anthropic Claude) under the author's direction. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026. It was used to locate and read the public documents, to write and run the programs and the Lean proofs, and to draft the text, because this made an exhaustive, exactly checked audit feasible for a single author. The correctness of the computational claims rests on the Lean kernel checks and on the independent cross-check of Theorem~\ref{thm:table3}. The author directed the work, checked the results reported here against these checks, and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} All inputs are public: the offering documents, NHC ATCF/HURDAT2 and USGS ComCat. The scripts, the extracted data and the Lean files (\texttt{Formal/CatBonds/\{Polygons,BoxRule,Readings,Jamaica\}.lean}; each checks standalone with \texttt{lake env lean}) are in the author's repository.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

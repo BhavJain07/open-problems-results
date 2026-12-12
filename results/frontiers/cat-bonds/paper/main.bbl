@@ -1,0 +1,111 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ActuaryInfo26}
+{actuary.info}, \emph{Mexico {M}7.3 earthquake: parametric cat bond near miss
+  and basis risk}, 2026,
+  \url{https://actuary.info/insights/mexico-m73-earthquake-parametric-cat-bond-near-miss-basis-risk}.
+
+\bibitem{V20}
+Sara~Jane Ahmed and Jwala Rambarran, \emph{Insights: financial protection}, V20
+  / Climate Vulnerable Forum report, 2024,
+  \url{https://cvfv20.org/wp-content/uploads/2024/09/Insights-Financial-Protection.pdf}.
+
+\bibitem{ArtemisBeryl}
+{Artemis.bm}, \emph{Jamaica battered by {H}urricane {B}eryl, {IBRD} catastrophe
+  bond appears safe; {H}urricane {B}eryl not expected to trigger {J}amaica cat
+  bond loss, {P}lenum confirms}, 2024, July 2024.
+
+\bibitem{ArtemisMex26}
+\bysame, \emph{Near-miss for {M}exico's parametric catastrophe bond on
+  {F}riday's {M}7.3 earthquake}, 2026, July 2026.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, CADE-28, LNCS 12699, 2021, pp.~625--635.
+
+\bibitem{Franco10}
+Guillermo Franco, \emph{Minimization of trigger error in cat-in-a-box
+  parametric earthquake catastrophe bonds with an application to {C}osta
+  {R}ica}, Earthquake Spectra \textbf{26} (2010), no.~4.
+
+\bibitem{Franco24}
+Guillermo Franco et~al., \emph{Typology and design of parametric cat-in-a-box
+  and cat-in-a-grid triggers for tropical cyclone risk transfer}, Mathematics
+  \textbf{12} (2024), no.~11, 1768.
+
+\bibitem{Goda13}
+Katsuichiro Goda, \emph{Basis risk of earthquake catastrophe bond trigger using
+  scenario-based versus station intensity-based approaches: a case study for
+  southwestern {B}ritish {C}olumbia}, Earthquake Spectra \textbf{29} (2013),
+  no.~3.
+
+\bibitem{GuyCarp22}
+{Guy Carpenter}, \emph{Use of {USGS} {S}hake{M}ap for parametric earthquake
+  transactions}, 2022,
+  \url{https://www.guycarp.com/insights/2022/10/use-USGS-ShakeMap-for-parametric-earthquake-transactions.html}.
+
+\bibitem{HanksKanamori79}
+Thomas~C. Hanks and Hiroo Kanamori, \emph{A moment magnitude scale}, Journal of
+  Geophysical Research \textbf{84} (1979), no.~B5, 2348--2350.
+
+\bibitem{IASPEI13}
+{IASPEI}, \emph{Summary of magnitude working group recommendations on standard
+  procedures for determining earthquake magnitudes from digital data}, 2013.
+
+\bibitem{ChilePS}
+{International Bank for Reconstruction and Development}, \emph{Listing
+  document: {US}\$350,000,000 floating rate catastrophe-linked capital at risk
+  notes due march 31, 2026 ({C}hile)}, 2023,
+  \url{https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0328/2023032800239.pdf}.
+
+\bibitem{MexD}
+\bysame, \emph{Final terms dated may 1, 2024: {US}\$175,000,000 class {D}
+  floating rate catastrophe-linked capital at risk notes due april 24, 2028},
+  2024,
+  \url{https://thedocs.worldbank.org/en/doc/7b710a0079ee5024b4c976e4c26a3943-0340022024/original/ft2024-XS2809694198.pdf}.
+
+\bibitem{MexPS}
+\bysame, \emph{Prospectus supplement dated april 3, 2024: Class {A}, {B} and
+  {C} floating rate catastrophe-linked capital at risk notes due april 24, 2028
+  ({M}exico)}, 2024,
+  \url{https://thedocs.worldbank.org/en/doc/5cbd575a1d088a7f093b3e93bc996ba0-0340022024/original/ft2024-XS2799645788.pdf}.
+
+\bibitem{JamPS}
+\bysame, \emph{Prospectus supplement: {US}\$150,000,000 floating rate
+  catastrophe-linked capital at risk notes due december 29, 2027 ({G}overnment
+  of {J}amaica)}, 2024, HKEX listing document;
+  \url{https://thedocs.worldbank.org/en/doc/2744f96ba4d88e82921b654480991fe4-0340022024/original/ft2024-XS2806459314.pdf}.
+
+\bibitem{LandseaFranklin13}
+Christopher~W. Landsea and James~L. Franklin, \emph{Atlantic hurricane database
+  uncertainty and presentation of a new database format}, Monthly Weather
+  Review \textbf{141} (2013), 3576--3592.
+
+\bibitem{ATCF}
+{National Hurricane Center}, \emph{{ATCF} best-track and guidance archives;
+  {HURDAT2}; tropical cyclone reports {AL022024} ({B}eryl) and {AL132025}
+  ({M}elissa)}, \url{https://ftp.nhc.noaa.gov/atcf/archive/},
+  \url{https://www.nhc.noaa.gov/data/hurdat/}.
+
+\bibitem{ComCat}
+{U.S. Geological Survey}, \emph{{ANSS} comprehensive earthquake catalog
+  ({ComCat}), {FDSN} event web service},
+  \url{https://earthquake.usgs.gov/fdsnws/event/1/}, accessed December 2026.
+
+\bibitem{WB2025}
+{World Bank}, \emph{Hurricane {M}elissa triggers 100\% payout of \$150 million
+  {W}orld {B}ank catastrophe bond for {J}amaica}, Press release, 2025, November
+  7, 2025.
+
+\bibitem{CAS26}
+Xuan You, \emph{Beryl missed, {M}elissa paid}, Actuarial Review, Casualty
+  Actuarial Society, 2026, May--June 2026.
+
+\end{thebibliography}

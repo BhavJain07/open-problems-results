@@ -1,0 +1,75 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{FuelEUCor}
+{Council of the European Union}, \emph{Corrigendum to {R}egulation ({EU})
+  2023/1805 ({FR} version), council doc.~14357/23}, CELEX 32023R1805R(01),
+  2023.
+
+\bibitem{MRV2776}
+{European Commission}, \emph{Commission {D}elegated {R}egulation ({EU})
+  2023/2776 of 12 october 2023 amending {R}egulation ({EU}) 2015/757 as regards
+  the rules for monitoring greenhouse gas emissions and other relevant
+  information from maritime transport}, OJ L, 2023/2776, 14.12.2023, 2023.
+
+\bibitem{COM2026620}
+\bysame, \emph{Proposal for a {R}egulation amending {R}egulations ({EU})
+  2015/757 and ({EU}) 2023/1805 to simplify and streamline monitoring,
+  reporting and verification and to align with revisions of the {EU}
+  {E}missions {T}rading {S}ystem, {COM}(2026) 620 final and annex}, Council
+  docs.~12074/26 and 12074/26 ADD 1, 20 July 2026, 2026.
+
+\bibitem{ECQA}
+{European Commission, DG MOVE}, \emph{Questions and answers on {R}egulation
+  ({EU}) 2023/1805 on the use of renewable and low-carbon fuels in maritime
+  transport}, Web page, snapshot of 22 July 2024, 2024.
+
+\bibitem{RED}
+{European Parliament and Council}, \emph{Directive ({EU}) 2018/2001 on the
+  promotion of the use of energy from renewable sources (recast)}, OJ L 328,
+  21.12.2018, p.~82, 2018.
+
+\bibitem{FuelEU}
+\bysame, \emph{Regulation ({EU}) 2023/1805 of 13 september 2023 on the use of
+  renewable and low-carbon fuels in maritime transport, and amending
+  {D}irective 2009/16/{EC}}, Official Journal of the European Union, L 234,
+  22.9.2023, p.~48--100, 2023.
+
+\bibitem{ESSF}
+{European Sustainable Shipping Forum, SAPS WS1}, \emph{{FuelEU} calculation
+  methodologies (working draft, not approved by the {C}ommission)}, May 2025,
+  115 pp., 2025.
+
+\bibitem{Comillas}
+{Instituto de Investigaci\'on Tecnol\'ogica, Universidad Pontificia Comillas},
+  \emph{Working paper {IIT}-26-113{WP} on {FuelEU} {M}aritime compliance},
+  2026.
+
+\bibitem{IMOLCA}
+{International Maritime Organization}, \emph{2024 {G}uidelines on life cycle
+  {GHG} intensity of marine fuels (2024 {LCA} {G}uidelines), resolution
+  {MEPC}.391(81)}, MEPC 81/16/Add.1, Annex 10, 2024.
+
+\bibitem{CanadaAudit}
+Bhav Jain, \emph{English--{F}rench divergences in {C}anadian federal statutes
+  (draft)}, 2026.
+
+\bibitem{CIAAW}
+T.~Prohaska et~al., \emph{Standard atomic weights of the elements 2021 ({IUPAC}
+  {T}echnical {R}eport)}, Pure Appl. Chem. \textbf{94} (2022), no.~5, 573--600.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, 2020,
+  pp.~367--381.
+
+\bibitem{TE2022}
+{Transport \& Environment}, \emph{{FuelEU} {M}aritime: {T\&E} analysis and
+  recommendations}, 2022.
+
+\end{thebibliography}

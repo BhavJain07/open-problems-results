@@ -1,0 +1,53 @@
+fra L90: EN-only {'1': 1} other-only {}
+fra L104: EN-only {'20': 1, '12': 1} other-only {}
+fra L156: EN-only {'1': 1} other-only {}
+fra L176: EN-only {'18': 1} other-only {}
+fra L218: EN-only {'10': 1} other-only {}
+fra L314: EN-only {'9': 1} other-only {'8': 1}
+fra L347: EN-only {'17': 1} other-only {}
+fra L388: EN-only {'18': 1} other-only {}
+deu L104: EN-only {'12': 1} other-only {'1': 1}
+deu L107: EN-only {} other-only {'1': 1}
+deu L118: EN-only {} other-only {'2': 1}
+deu L119: EN-only {} other-only {'2': 1}
+deu L120: EN-only {} other-only {'2': 1}
+deu L121: EN-only {} other-only {'2': 1}
+deu L122: EN-only {} other-only {'2': 1}
+deu L213: EN-only {} other-only {'1': 1}
+deu L214: EN-only {} other-only {'1': 1, '2': 1}
+deu L278: EN-only {'9': 1} other-only {}
+deu L405: EN-only {} other-only {'1': 1}
+deu L439: EN-only {} other-only {'3': 1}
+deu L459: EN-only {} other-only {'1': 1}
+deu L629: EN-only {'2': 1, '4': 1} other-only {}
+deu L645: EN-only {'7': 1} other-only {'5': 1}
+ita L156: EN-only {'1': 1} other-only {}
+ita L218: EN-only {'10': 1} other-only {}
+ita L382: EN-only {'23': 1} other-only {}
+ita L629: EN-only {'2': 1, '4': 1} other-only {}
+spa L16: EN-only {'0.5': 1, '183.9': 1} other-only {'2022': 1, '500000': 1, '183900000000': 1}
+spa L43: EN-only {'25': 1, '30': 1} other-only {}
+spa L104: EN-only {'12': 1} other-only {}
+spa L176: EN-only {'18': 1} other-only {}
+spa L218: EN-only {'10': 1} other-only {}
+spa L314: EN-only {'9': 1} other-only {'8': 1}
+spa L382: EN-only {'23': 1} other-only {}
+spa L388: EN-only {'18': 1} other-only {}
+spa L570: EN-only {} other-only {'2021': 1}
+spa L571: EN-only {} other-only {'2018': 1, '2021': 1}
+nld L16: EN-only {'0.5': 1} other-only {'500000': 1}
+nld L104: EN-only {'20': 1, '12': 1} other-only {}
+nld L239: EN-only {} other-only {'1974': 1}
+nld L382: EN-only {'23': 1} other-only {}
+nld L596: EN-only {'121': 1} other-only {}
+nld L629: EN-only {'2': 1, '4': 1} other-only {}
+pol L135: EN-only {} other-only {'1': 1}
+pol L218: EN-only {'10': 1} other-only {}
+pol L225: EN-only {'9': 1} other-only {}
+pol L229: EN-only {'9': 1, '10': 1} other-only {'9.10': 1}
+pol L277: EN-only {'8': 1} other-only {}
+pol L278: EN-only {'8': 1} other-only {}
+pol L382: EN-only {'23': 1} other-only {}
+pol L482: EN-only {'10.2771': 1, '793264': 1} other-only {'156': 1, '11': 1, '01': 1}
+pol L581: EN-only {'10': 1} other-only {}
+pol L676: EN-only {} other-only {'15': 1}

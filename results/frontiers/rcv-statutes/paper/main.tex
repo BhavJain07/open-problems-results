@@ -1,0 +1,393 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ov}[1]{\{#1\}}
+\newcommand{\bl}{\_}
+
+\title[Ranked-choice statutes that do not fix the winner]{Ranked-choice voting statutes that do not determine the winner: machine-checked ballot profiles for six US jurisdictions}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 91B12; Secondary 03B70, 68V15}
+\keywords{ranked-choice voting, instant-runoff voting, single transferable vote, election law, statutory interpretation, formal verification, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+US ranked-choice voting (RCV) laws spell out the tabulation algorithm in words: what an overvote or a skipped ranking does to a ballot, when a ballot is exhausted, when several candidates may be eliminated at once, and how surpluses move. We formalise the tabulation clauses of Maine, Alaska, Hawaii, New York City, Minneapolis, Utah's municipal pilot act, San Francisco and Portland (Oregon). Each contested clause becomes a parameter. We search small ballot profiles for cases in which two readings of the same text, or a text and the open-source tabulator RCTab, elect different candidates. Such profiles exist for every jurisdiction in this list except San Francisco and Portland. We find $16$ such profiles, with $3$ to $18$ ballots. Examples:
+\begin{itemize}
+\item Maine's statute and the Secretary of State's rule treat overvotes differently.
+\item Maine's 2025 clause on excluded candidates contradicts its own definition of an exhausted ballot.
+\item The definitions of ``mathematically impossible to be elected'' used for batch elimination in New York City, Hawaii and Minneapolis admit a reading under which a candidate who could win is eliminated. The ``not enough to surpass'' wording eliminates candidates who can still win by lot. New York City's Charter and RCTab apply different batch predicates.
+\item Minneapolis's multi-seat ordinance can leave a seat unfilled.
+\item Utah's at-large procedure admits two readings that elect different councils.
+\end{itemize}
+Every profile is checked in Lean~4 by evaluation (\texttt{decide}) of a transcription of the tabulation procedure.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In ranked-choice voting by instant runoff, ballots are counted in rounds. In each round every active ballot counts for its highest-ranked continuing candidate, and the last-place candidate is eliminated. Multi-seat versions (single transferable vote, STV) also elect candidates who reach a quota and transfer their surplus. The procedure looks fully mechanical. The statutes that adopt it, however, must also say what happens to ballots that deviate from a clean ranking. A voter may mark two candidates at one rank (an \emph{overvote}), leave ranks blank, or rank one candidate twice. A candidate may have withdrawn. Several candidates may be so weak that they can be eliminated together. These clauses are written in English by different drafters in each jurisdiction, and they are implemented by configurable software such as RCTab~\cite{RCTab}.
+
+We ask whether the texts determine a unique winner for every ballot profile. In the usual sense they do not, since the laws send exact ties to lot. Our question is sharper: are there profiles on which two \emph{readings of the words} give different winners? We also compare a text with the behaviour of a tabulator configured for it.
+
+\subsection*{Results}
+Table~\ref{tab:summary} lists the witnesses. Each one is a theorem of the form
+\[
+\texttt{winners}\ R_1\ P = [x], \qquad \texttt{winners}\ R_2\ P = [y], \qquad x\neq y,
+\]
+where $P$ is an explicit profile, $R_1$ and $R_2$ are readings, and \texttt{winners} returns every candidate who can win when each tie sent to lot may go either way. Section~\ref{sec:lean} describes the Lean development.
+
+The witnesses fall into three groups.
+\begin{enumerate}
+\item \emph{Ballot-reading clauses} (Section~\ref{sec:ballot}):
+  \begin{itemize}
+  \item overvotes at the ``highest continuing ranking'' (Maine, Alaska, Hawaii);
+  \item whether an exhausted ballot stays exhausted;
+  \item what counts as an overvote;
+  \item Maine's excluded-candidate clause;
+  \item Minneapolis's repeat rankings;
+  \item a tabulator configuration that departs from the Minneapolis ordinance.
+  \end{itemize}
+\item \emph{Batch elimination} (Section~\ref{sec:batch}). The statutory definitions of ``mathematically impossible to be elected'' fail in two ways:
+  \begin{itemize}
+  \item under a ballot-level reading they are unsound;
+  \item with the word ``surpass'' they eliminate candidates who can still win by lot.
+  \end{itemize}
+  In contrast, the rule RCTab implements (and San Francisco's Charter states) never changes the winner when ballots are read without memory (Proposition~\ref{prop:safe}). Even that rule changes the winner under the ``Stop'' reading and under RCTab's own \texttt{exhaustIfMultipleContinuing} option.
+\item \emph{Multi-seat counting} (Section~\ref{sec:multi}):
+  \begin{itemize}
+  \item Utah's at-large procedure;
+  \item Utah's majority denominator;
+  \item Minneapolis's one-surplus-at-a-time rule against simultaneous transfer;
+  \item an under-filled Minneapolis council.
+  \end{itemize}
+\end{enumerate}
+
+\subsection*{What is not claimed}
+These are statements about texts. We do not claim that any jurisdiction counted a real election under the ``other'' reading. Two documented exceptions show that the gap between text and practice is real:
+\begin{itemize}
+\item Alaska's published results follow one overvote reading~\cite{Horowitz26}.
+\item In November 2022 Alameda County mis-configured the treatment of skipped rankings, and the certified winner of the Oakland Unified District~4 school-board race was wrong until the count was corrected~\cite{AlamedaNews}.
+\end{itemize}
+Some readings are more plausible than others. We grade them in Section~\ref{sec:limits}.
+
+\subsection*{Prior work}
+Horowitz~\cite{Horowitz26} recently formalised Alaska's RCV statute in Lean~4.
+\begin{itemize}
+\item She distinguishes the overvote readings \emph{Stop} and \emph{Truncate}, and three readings of Alaska's duplicate-ranking regulation.
+\item She discusses and rejects a stateless reading.
+\item On the cast-vote records of $115$ Alaska contests she finds $75$ ballots counted differently from the statutory reading, with no winner changed.
+\end{itemize}
+Our witnesses~1--3 for Alaska and Maine are winner-changing instances of her distinctions. Her paper lists Maine and the generation of distinguishing examples as future work.
+
+Free \& Fair's \texttt{formal-rcv} formalised San Francisco's law in Coq and noted an ambiguity in its overvote rule (see~\cite{Horowitz26}). Verified vote counting has a longer history~\cite{PattinsonSchurmann15,GhaleGorePattinson18,Beckert14}. That line of work verifies an implementation against one fixed specification, whereas here the specification itself is in question.
+
+Batch elimination is generally presented as an outcome-neutral shortcut~\cite{FairVoteBatch,Multco26}. That is true of the rule those sources describe when ballots are read without memory (Proposition~\ref{prop:safe}). It is not true of every statutory definition, nor under every ballot reading.
+
+\begin{table}
+\small
+\begin{tabular}{@{}rllll@{}}
+\toprule
+\# & Text & Reading 1 & Reading 2 & Ballots\\
+\midrule
+1 & Maine \S723-A(1)(D) vs.\ Rule 535 \S4(2)(B)(1) & D & E & 10\\
+1$'$ & Alaska \S15.15.350(e)(1),(g)(2): Stop vs.\ Truncate & D & E & 10\\
+2 & Hawaii \S11-100(b), Maine \S723-A(2): stateless vs.\ Stop & B & A & 8\\
+3 & ``overvote'': all marks vs.\ continuing marks & D & B & 9\\
+4 & Maine \S723-A(2-A) vs.\ (1)(D) & B & A & 5\\
+5 & Minneapolis \S167.20 ``repeat candidate ranking'' & B & C & 3\\
+6 & Minneapolis \S167.60(c)(2) vs.\ RCTab test configuration & B & A & 5\\
+7 & NYC \S1057-g(a): ballot-level vs.\ aggregate & D & E & 8\\
+7$'$ & Hawaii \S11-100(d)(2): batch vs.\ one-at-a-time & D & E & 8\\
+8 & Minneapolis \S167.20: ballot-level vs.\ aggregate & E & A & 9\\
+9 & NYC Charter batch vs.\ RCTab batch & $\{B\}$ & $\{B,E\}$ & 6\\
+10 & Hawaii batch vs.\ one-at-a-time & $\{D\}$ & $\{B,D\}$ & 4\\
+11 & Utah \S20A-4-603(7)--(8), two seats & C, A & C, B & 5\\
+12 & Utah \S20A-4-603(1)--(2), denominator & A & none & 9\\
+13 & Minneapolis \S167.70 vs.\ simultaneous surplus, three seats & A, D, E & C, D, E & 11\\
+14 & Minneapolis \S167.70 batch, three seats & C, E (seat unfilled) & C, D, E & 5\\
+15 & Stop reading: strict batch vs.\ one-at-a-time (Hawaii permits batch) & E & D & 18\\
+16 & RCTab \texttt{exhaustIfMultipleContinuing}: batch on vs.\ off & B & D & 18\\
+\bottomrule
+\end{tabular}
+\caption{Witness profiles. Single letters are unique winners. Braces are sets of possible winners when lot is involved.}
+\label{tab:summary}
+\end{table}
+
+\section{The model}\label{sec:model}
+
+Candidates are $A,B,C,\dots$. A ballot is a list of ranks, and each rank is a set of marked candidates. We write $A>\ov{B,C}>D$ for the ballot with $A$ first, $B$ and $C$ both second, and $D$ third, and \bl{} for a blank rank. A profile is a multiset of ballots. A \emph{reading} fixes how a ballot is read in a round, given the set $K$ of continuing candidates:
+\begin{description}
+\item[state] Apply the statutory definition of an exhausted (``inactive'') ballot afresh in every round. The ballot counts for the unique continuing candidate at its highest continuing ranking, unless that ranking is an overvote or is preceded by two consecutive blank ranks.
+\item[stop] As \textbf{state}, but a ballot that is once inactive stays inactive. This is Horowitz's \emph{Stop}.
+\item[truncate] Scan the ranks in order. An overvote ends the ballot. This is Horowitz's \emph{Truncate}, and RCTab's \texttt{exhaustImmediately}.
+\item[skipov] Scan the ranks in order and pass over overvoted ranks (Minneapolis, Portland).
+\item[multicont] Scan the ranks in order. An overvote ends the ballot only if it holds two or more continuing candidates, and a ballot that ends stays ended (RCTab's \texttt{exhaustIfMultipleContinuing}).
+\end{description}
+Further parameters are:
+\begin{itemize}
+\item the number of consecutive blank ranks tolerated;
+\item whether an overvote counts eliminated marks;
+\item the treatment of repeated candidates;
+\item Maine's excluded-candidate rule;
+\item the batch-elimination predicate.
+\end{itemize}
+After each tally, if at most two candidates continue, the one with most votes wins. Otherwise the last-place candidate is eliminated, or a batch is. When several candidates tie for last place, every branch is explored. The output is the set of candidates who win on some branch. For one seat, stopping when a candidate has a majority of continuing ballots gives the same winners as counting down to two, so we use the latter throughout.
+
+\section{Ballot-reading clauses}\label{sec:ballot}
+
+\subsection{Maine: statute against rule (witness 1)}
+21-A M.R.S.\ \S723-A(1)(D)~\cite{MaineStat} reads:
+\begin{quote}
+``Exhausted ballot'' means a ballot that does not rank any continuing candidate, contains an overvote at the highest continuing ranking or contains 2 or more sequential skipped rankings before its highest continuing ranking.
+\end{quote}
+The Secretary of State's rule~\cite{MaineRule}, 29-250 C.M.R.\ ch.~535 \S4(2)(B)(1), says instead:
+\begin{quote}
+An overvote invalidates the overvoted rankings and all subsequent rankings marked for that contest on the ballot.
+\end{quote}
+Consider the profile
+\[
+4\times E,\quad 3\times D,\quad 2\times A>\ov{B,C}>D,\quad 1\times B.
+\]
+$C$ and then $B$ are eliminated, and then $A$. Now the overvoted rank holds no continuing candidate, so under the statute the highest continuing ranking of $A>\ov{B,C}>D$ is the third rank, and the two ballots go to $D$. $D$ then wins $5$--$4$. Under the rule the two ballots are dead, and $E$ wins $4$--$3$. RCTab's \texttt{exhaustImmediately} setting, which its Maine and Alaska test configurations use, agrees with the rule.
+
+The Alaska text (AS~15.15.350(e)(1) and (g)(2)~\cite{AlaskaStat}) has the same structure. On this profile Horowitz's Stop reading gives $D$ and Truncate gives $E$ (witness~1$'$).
+
+\subsection{Can an exhausted ballot come back? (witness 2)}
+Maine \S723-A(2) and Hawaii HRS \S11-100(b)(2)~\cite{HawaiiStat} both say:
+\begin{quote}
+In each round, the number of votes for each continuing candidate shall be counted, with each continuing ballot counting as one vote for its highest-ranked continuing candidate for that round.
+\end{quote}
+Read as a count from scratch in each round, this applies the state predicate ``inactive'' afresh every round. The ballot $\ov{C,D}>B$ is then inactive while $C$ or $D$ continues and counts for $B$ once both are gone. Consider
+\[
+3\times A,\quad 2\times B,\quad 2\times \ov{C,D}>B,\quad 1\times C.
+\]
+Under the stateless reading $B$ wins $4$--$3$ in the final round. If inactive ballots stay inactive, $A$ wins $3$--$2$. Horowitz rejects the stateless reading for Alaska because Alaska defines an inactive ballot as one ``no longer tabulated''~\cite{Horowitz26}. Maine and Hawaii have no such words.
+
+\subsection{What is an overvote? (witness 3)}
+Maine defines an overvote as ``a circumstance in which a voter has ranked more than one candidate at the same ranking''. Alaska and Hawaii use similar words. Is the rank $\ov{B,C}$ of $A>\ov{B,C}>D$ still an overvote once $C$ has been eliminated? Take the profile
+\[
+4\times D,\quad 3\times B,\quad 2\times A>\ov{B,C}>D.
+\]
+If eliminated marks count, $D$ wins. If only continuing marks count, which is RCTab's \texttt{exhaustIfMultipleContinuing}, $B$ wins.
+
+\subsection{Maine's excluded candidates (witness 4)}
+Public Law 2025, c.~363 added \S723-A(2-A):
+\begin{quote}
+a ballot on which an excluded candidate is the highest-ranked candidate must be counted for the next-highest-ranked continuing candidate.
+\end{quote}
+This clause and definition (1)(D) disagree on the ballot $X>\bl>\bl>B$, where $X$ died or withdrew. Under (2-A) the ballot counts for $B$. Under (1)(D) it has two sequential skipped rankings before its highest continuing ranking, so it is exhausted. RCTab, which treats excluded candidates as never continuing, gives the same answer as (1)(D). With
+\[
+2\times A,\quad 2\times X>\bl>\bl>B,\quad 1\times B,
+\]
+(2-A) elects $B$ ($3$--$2$) and (1)(D) elects $A$ ($2$--$1$). This is the smallest tie-free witness.
+
+\subsection{Minneapolis (witnesses 5 and 6)}
+Minneapolis Code \S167.20~\cite{MplsCode} defines:
+\begin{quote}
+Repeat candidate ranking occurs when a voter ranks the same candidate at multiple rankings.
+\end{quote}
+Section~167.60(c)(2) requires that a ballot
+\begin{quote}
+count towards the highest continuing ranking that is not a skipped ranking, an overvote or repeat candidate ranking.
+\end{quote}
+If every ranking of a repeatedly ranked candidate is a ``repeat candidate ranking'', then $B>B>C$ never counts for $B$. On $2\times B>B>C$, $1\times A$ the two readings elect $B$ and $C$. This literal reading is uncharitable. It is included because the words do not exclude it.
+
+The configuration named \texttt{2013\_minneapolis\_mayor} in RCTab's test suite sets \texttt{overvoteRule = exhaustImmediately} and \texttt{maxSkippedRanksAllowed = 1}, whereas the ordinance passes over overvotes and imposes no skip limit. On
+\[
+2\times A,\quad 2\times \ov{A,C}>B,\quad 1\times B,
+\]
+the ordinance elects $B$ and the configuration elects $A$. The configuration is a test fixture, not a certified jurisdiction configuration. The witness shows that a mis-set option changes the result, as happened in Alameda County in 2022.
+
+\section{Batch elimination}\label{sec:batch}
+
+Several laws allow candidates ``for whom it is mathematically impossible to be elected'' to be eliminated together. The New York City Charter, \S1057-g(a)~\cite{NYCCharter}, defines:
+\begin{quote}
+The term ``election is mathematically impossible'' applies to a candidate who cannot be elected because such candidate's vote total in a round, plus all votes that could possibly be transferred to such candidate in future rounds from candidates who received a fewer or an equal number of votes, would not be enough to surpass that of the candidate with the next highest vote total in such round.
+\end{quote}
+Under \S1057-g(e)(2)(b), batch elimination ``shall occur at the same time as'' the elimination of the last-place candidate, unless it would leave a single candidate.
+
+Hawaii (\S11-100(e)) uses the same definition and adds:
+\begin{quote}
+(2) The candidate has a lower vote total than a candidate described in paragraph (1).
+\end{quote}
+Hawaii makes batch elimination optional (\S11-100(d)(2): candidates ``may be defeated simultaneously''). Minneapolis (\S167.20) has clause~(2) and the words ``equal or surpass''. Maine had a similar definition until 2023, and Maine Rule 535 \S4(2)(B)(6)--(7) still cites it.
+
+\begin{proposition}\label{prop:safe}
+Let $t$ be the tallies of a round. Let $L$ be a set of continuing candidates such that every candidate outside $L$ has more votes than every candidate in $L$, and $\sum_{j\in L} t_j < \min_{k\notin L} t_k$. Then eliminating $L$ at once yields the same final distribution of ballots, and hence the same winners, as eliminating its members one at a time. This holds for every \emph{memoryless} reading, that is, one under which the way a ballot is read in a round depends only on the current set of continuing candidates. The stateless, Truncate and skip-overvote readings of Section~\ref{sec:model} are memoryless.
+\end{proposition}
+
+\begin{proof}
+While any member of $L$ continues, the members of $L$ together hold at most $\sum_{j\in L} t_j$ votes, which is less than the tally of any candidate outside $L$. Outside tallies do not decrease. So in one-at-a-time elimination the last-place candidate always lies in $L$ until $L$ is exhausted. Ties for last place inside $L$ do not matter, since all of $L$ goes. When the last member of $L$ is eliminated, the continuing set equals $K\setminus L$ in both procedures. Under a memoryless reading each ballot is then read in the same way in both procedures.
+\end{proof}
+
+This is RCTab's rule (\texttt{runBatchElimination}) and San Francisco's (\S13.102(e): ``less than the number of votes credited to the candidate with the next highest number of votes'').
+
+\begin{remark}[witnesses 15 and 16]
+Memorylessness is needed. Under Stop, take $2\times A>\ov{B,C}>E$, $3\times B$, $7\times D$, $6\times E$.
+\begin{itemize}
+\item One at a time, $A$ is eliminated while $B$ is still continuing. The overvote ballots die, and $D$ wins $7$--$6$.
+\item Eliminating the block $\{A,B,C\}$ at once, which the strict rule permits ($5<6$), lets those ballots reach $E$, who wins $8$--$7$.
+\end{itemize}
+Hawaii permits batch elimination, so if Hawaii's inactivity clause is read as Stop, the option changes the winner.
+
+Likewise, with RCTab's \texttt{exhaustIfMultipleContinuing}, take $2\times A>\ov{B,E}>D$, $3\times E$, $6\times B$, $7\times D$.
+\begin{itemize}
+\item Turning batch elimination on elects $B$.
+\item Turning it off elects $D$.
+\end{itemize}
+\end{remark}
+
+The statutory definitions differ from this rule in two ways.
+
+\subsection{``Surpass'' admits winners by lot (witnesses 9, 10)}
+``Not enough to surpass'' means the candidate can at best \emph{tie}, and a tie is resolved by lot. Under Hawaii's text, on
+\[
+2\times D>B>C,\quad 1\times B>D>C,\quad 1\times C>B>D,
+\]
+candidate $B$ (with $1+1\le 2$) is ``mathematically impossible'' and is batch-eliminated, so $D$ wins. Under one-at-a-time elimination, if the lot between $B$ and $C$ eliminates $C$, the count reaches a final tie, and $B$ can win.
+
+For New York City, on
+\[
+A>C,\quad 2\times B>E,\quad 2\times E>B>C,\quad C>B>A,
+\]
+the Charter batch-eliminates $A$, $C$ and $D$ in round~1, and $B$ wins. RCTab's strict rule eliminates only $D$, reaches a three-way tie, and can elect $E$ by random draw. RCTab is the tabulator New York City uses with batch elimination~\cite{Multco26}.
+
+\subsection{A ballot-level reading is unsound (witnesses 7, 7$'$, 8)}
+A vote for a candidate whose ballot does not rank $X$ cannot ``possibly be transferred'' to $X$. Read at the level of ballots, ``all votes that could possibly be transferred to such candidate'' then counts only the ballots that rank $X$. On its own, clause~(1) under that reading removes only candidates who cannot win; it is sound up to ties. Two things break it.
+\begin{itemize}
+\item In New York City, the removed candidate need not be at the bottom.
+\item In Hawaii and Minneapolis, clause~(2) then removes everyone below the hopeless candidate, including candidates who could win.
+\end{itemize}
+Consider the profile
+\[
+2\times D>C>E,\quad 3\times E>C>A,\quad 1\times B>A,\quad 2\times A>D,
+\]
+with first-round tallies $A=2$, $B=1$, $C=0$, $D=2$, $E=3$.
+\begin{itemize}
+\item Under the ballot-level reading, $A$ can collect only the single $B>A$ ballot. Since $2+1\le 3$, $A$ is ``impossible'', and so is $B$. New York eliminates $A$, $B$ and $C$, after which $D$ beats $E$ $4$--$3$.
+\item Under the aggregate reading only $B$ and $C$ go, and $E$ wins.
+\end{itemize}
+The same profile separates Hawaii's batch elimination from its one-at-a-time count. Witness~8 shows the same effect for Minneapolis with strict inequality.
+
+\section{Multi-seat counting}\label{sec:multi}
+
+\subsection{Utah (witnesses 11, 12)}
+Utah's municipal pilot act, Utah Code \S20A-4-603~\cite{UtahCode} (version effective May~7, 2025, with a stated sunset of January~1, 2026), elects at-large councils by repeated instant runoff. Subsection (7)(b) says:
+\begin{quote}
+repeating the process ... for all candidates that are not declared elected until another candidate is declared elected.
+\end{quote}
+Subsection (8) says:
+\begin{quote}
+add to the ranking totals the next valid preference vote of each voter whose ranking was counted for a candidate already declared elected.
+\end{quote}
+On
+\[
+2\times B>A,\quad 2\times C>A>B,\quad 1\times A>C
+\]
+with two seats, $C$ wins the first pass. A fresh pass among all non-elected candidates elects $A$; this is RCTab's \texttt{multiPassIrv}. Continuing from the state at which $C$ was elected, with $A$ already excluded, elects $B$.
+
+Subsections (1)(c) and (2) declare elected the first candidate with ``more than 50\% of the valid rankings counted''. If that means every ranking counted so far, then on $4\times A$, $3\times B$, $2\times C$ no candidate is ever elected: $A$ ends with $4$ of $9$. If it means rankings counted for remaining candidates, $A$ wins.
+
+\subsection{Minneapolis STV (witnesses 13, 14)}
+Minneapolis \S167.70(c)(1)d reads:
+\begin{quote}
+The candidate with the largest surplus is declared elected and that candidate's surplus is transferred.
+\end{quote}
+Other candidates above the threshold therefore stay continuing and can receive part of that surplus. Portland (City Code 2.08.030(C)~\cite{PortlandCode}) and RCTab's \texttt{multiWinnerAllowMultipleWinnersPerRound} instead elect every candidate at or above the threshold together and transfer their surpluses simultaneously. RCTab's test configuration \texttt{2013\_minneapolis\_park} uses this mode. Both texts truncate surplus fractions and transfer values to four decimals. With three seats and
+\[
+4\times D>E>C,\ C>E>B,\ 2\times A>D>B,\ 3\times E>A>D,\ C>D>E,
+\]
+the ordinance elects $A,D,E$ and simultaneous transfer elects $C,D,E$. Exact rational arithmetic gives the same outcomes.
+
+Minneapolis applies batch elimination before surplus transfer, using the single-seat comparison with ``the candidate with the next higher current vote total''. With three seats and $2\times E>C>D$, $3\times C>E>B$ the threshold is $2$, and $C$ and $E$ reach it. Each of $A$, $B$ and $D$ has $0$ votes. Adding the surplus votes ($1$) still leaves each below the next higher total ($2$), so all three are ``mathematically impossible'' and are defeated together. Only $C$ and $E$ remain for three seats, and the ordinance's stopping conditions (\S167.70(c)(1)f) are never met. Without batch elimination the ordinance elects $C,D,E$. Simultaneous transfer elects $B,C,E$.
+
+\section{Formal verification}\label{sec:lean}
+
+The tabulators are written in Lean~4 (v4.36) without Mathlib. The files are \texttt{Formal/RCVStatutes/Core.lean} (single seat), \texttt{Witnesses.lean} and \texttt{MultiSeat.lean}.
+\begin{itemize}
+\item Candidates are natural numbers, a rank is a \texttt{List Nat}, and a profile is a list of (multiplicity, ballot) pairs.
+\item Every parameter of Section~\ref{sec:model} is a field of a \texttt{Rules} structure. The batch predicates are transcribed clause by clause, with the statute text in the docstrings.
+\item Recursion is structural on a fuel argument that bounds the number of rounds. Lot is modelled by exploring every branch. STV values are natural numbers in units of $10^{-4}$, with the truncations of both texts.
+\end{itemize}
+Each of the $37$ witness theorems is proved by \texttt{decide}, that is, by kernel evaluation. All of them type-check in a few seconds and depend only on the axiom \texttt{propext}. The Lean code transcribes a Python implementation (\texttt{src/rcv.py}, \texttt{utah.py}, \texttt{stv.py}), which was used for the searches. The two agree on every witness.
+
+The Lean theorems certify the stated outcome of each reading \emph{as formalised}. That each formal reading matches its English reading is argued in the text and is not machine-checked.
+
+\subsection*{Search}
+For witnesses 1--6 we enumerated all multisets of $N$ ballots, for increasing $N$, from a fixed universe:
+\begin{itemize}
+\item all strict rankings of length at most $3$, plus the relevant malformed ballots;
+\item for 1--3, single-candidate ballots plus one overvoted ballot type.
+\end{itemize}
+We required that no tie arises on any branch of either reading. The profiles reported are therefore the smallest tie-free witnesses in their universes. Witnesses 7--14 and 16 come from random search over supports of at most five ballot types, followed by greedy shrinking. Witness 15 and the final form of witness 16 were constructed by hand. None of these is claimed to be minimal.
+
+\section{Remarks and limitations}\label{sec:limits}
+\begin{itemize}
+\item \emph{How plausible the readings are.}
+  \begin{itemize}
+  \item Witnesses 1 and 4 are conflicts between two operative texts.
+  \item Witnesses 2, 3, 7 and 11 separate readings that a court could adopt.
+  \item Witnesses 5 and 12 rest on literal readings that most administrators would reject.
+  \item Witness 14 follows the ordinance literally to an under-filled council.
+  \item Witnesses 9 and 10 concern exact ties only. They show that the statutory predicate is not the outcome-neutral shortcut it is meant to be, and that it differs from RCTab's rule.
+  \end{itemize}
+\item \emph{Texts.} Utah's pilot act carried a sunset of January~1, 2026, and we did not confirm whether it was extended. For New York City and San Francisco we used the texts as enacted in 2019 and 2002. Maine's rule is quoted from the Legal Information Institute's copy, which still cites statutory paragraphs repealed in 2023. Oakland's and Berkeley's texts could not be retrieved and were not analysed.
+\item \emph{Negative results.} We found no winner-changing ambiguity in San Francisco \S13.102~\cite{SFCharter} or in Portland's 2.08.030 within our parameter space. San Francisco's batch rule is the safe one of Proposition~\ref{prop:safe}. Portland's arithmetic is fully specified and matches RCTab's as read from its source.
+\item \emph{RCTab.} Our statements about RCTab come from reading its source (commit \texttt{0baae66}) and its test configurations. We transcribed the relevant logic into Python and Lean rather than running RCTab itself.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The statute retrieval, the Python and Lean formalisations, the searches and the first draft of this note were produced by an AI system (Anthropic Claude, Claude Opus models used through the Claude Code tool, December 2026) under the author's direction. The quotations were taken from the retrieved texts. The witness profiles are checked by the Lean kernel. The correspondence between each formal reading and the statutory words is argued in the text and should be checked by readers. The author directed the work, checked the results reported here, and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The Lean files, Python programs, retrieved statute texts and witness traces are available from the author on request.
+
+\begin{thebibliography}{99}
+\bibitem{AlamedaNews} ABC7 News, \emph{Error in ballot counting in Alameda Co.\ changes outcome in Oakland school board race}, December 2022.
+\bibitem{AlaskaStat} Alaska Statutes \S15.15.350, Alaska Legislature, retrieved 12 December 2026.
+\bibitem{Beckert14} B.~Beckert, R.~Gor\'e, C.~Sch\"urmann, T.~Bormer, J.~Wang, \emph{Verifying voting schemes}, J.\ Inf.\ Secur.\ Appl.\ 19 (2014).
+\bibitem{FairVoteBatch} FairVote, \emph{Explaining batch elimination in ranked choice voting elections}.
+\bibitem{GhaleGorePattinson18} M.~K.~Ghale, R.~Gor\'e, D.~Pattinson, \emph{Modular formalisation and verification of STV algorithms}, E-Vote-ID 2018.
+\bibitem{HawaiiStat} Hawaii Revised Statutes \S11-100 [L 2022, c 47, \S2].
+\bibitem{Horowitz26} L.~Horowitz, \emph{Counting by the book: verifying Alaska's ranked-choice elections}, arXiv:2610.36494, 2026.
+\bibitem{MaineRule} Maine Department of the Secretary of State, 29-250 C.M.R.\ ch.~535 \S4, \emph{Rules governing the administration of elections determined by ranked-choice voting}.
+\bibitem{MaineStat} Maine Revised Statutes, Title 21-A, \S723-A (as amended through P.L.\ 2025, c.~363).
+\bibitem{MplsCode} Minneapolis Code of Ordinances, Title 8.5, Chapter 167 (through Ord.\ 2013-Or-055).
+\bibitem{Multco26} Multnomah County Elections Division, \emph{Batch elimination in Multnomah County ranked choice voting contests}, 6 July 2026.
+\bibitem{NYCCharter} New York City Charter \S1057-g, as approved 5 November 2019 (2019 Charter Revision Commission, Final Report).
+\bibitem{PattinsonSchurmann15} D.~Pattinson, C.~Sch\"urmann, \emph{Vote counting as mathematical proof}, AI 2015, LNCS 9457.
+\bibitem{PortlandCode} Portland City Code, Chapter 2.08 (Ord.\ 191973, effective 1 January 2025).
+\bibitem{RCTab} Ranked Choice Voting Resource Center, \emph{RCTab}, \url{https://github.com/BrightSpots/rcv}, commit 0baae66.
+\bibitem{SFCharter} San Francisco Charter \S13.102 (Proposition A, 2002).
+\bibitem{UtahCode} Utah Code \S20A-4-603 (effective 7 May 2025).
+\end{thebibliography}
+
+\end{document}

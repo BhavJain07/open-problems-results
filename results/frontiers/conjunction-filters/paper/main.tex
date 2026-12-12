@@ -1,0 +1,350 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RE}{R_\oplus}
+
+\title[Sound apogee/perigee filters for SGP4]{When are satellite conjunction filters sound? A machine-checked SGP4 radial envelope and certified counterexamples from the public catalog}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 70F15; Secondary 65G40, 68V15, 70M20}
+\keywords{conjunction screening, apogee/perigee filter, SGP4, two-line elements, space situational awareness, interval arithmetic, Lean, formal verification}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Catalog-wide conjunction screening discards most of the $O(n^2)$ satellite pairs with cheap geometric pre-filters, chief among them the apogee/perigee filter of Hoots, Crawford and Roehrich. Each filter is exact for Kepler orbits. Under the SGP4 model that is then used to compute the close approaches, it can discard a pair that does come within the screening distance, so it is used with an empirical pad (5, 20 and 30~km are published or default values). We give a machine-checked answer to the question of which pad makes the filter sound for SGP4.
+
+(i) In Lean~4 with Mathlib we prove a closed-form envelope for the radius of the near-Earth SGP4 position. It holds for every value of every angle, so it does not depend on the Kepler solver. Over a window, only bounds on the mean semi-major axis and on the eccentricity enter. With this envelope, the apogee/perigee filter needs no empirical pad and is provably sound for SGP4. We also prove that the pad $\delta_1+\delta_2$ for radial deviations $\delta_k$ cannot be lowered.
+
+(ii) On the public CelesTrak catalog of 11~December 2026 (17{,}681 near-Earth objects, 7-day window) the sound filter never rejects any of the 684{,}906 SGP4 approaches below 5~km. It also rejects $69.1\%$ of all pairs, more than the classical filter with a 20~km pad ($66.4\%$) or a 30~km pad ($64.1\%$).
+
+(iii) Those padded classical filters are not sound. In interval arithmetic we certify real pairs that SGP4 brings within 5~km although the classical filter rejects them. A pair of objects with negligible drag breaks a 13.5~km pad when the filter uses SGP4's own mean elements at both ends of the window. An orbit-raising object breaks pads up to 35.7~km, which is above the 30~km default, with drag-projected mean elements, and up to 85.2~km with the TLE mean motion. A 30-minute sampled SGP4 envelope with a 5~km pad also fails.
+
+(iv) For the orbit-path filter we certify two failures. The start/middle/end mean-element configuration with its recommended 30~km pad fails; a certified breaking pad is 110~km. Even a snapshot of SGP4's mean elements taken at the moment of closest approach needs a pad above 15~km (certified; about 19~km in the survey).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A catalog of $n\approx 2\times 10^4$ tracked objects has about $2\times10^8$ pairs. Screening services therefore prune pairs before propagating them in detail. The classical pre-filters of Hoots, Crawford and Roehrich~\cite{HCR84} are:
+\begin{itemize}
+\item the \emph{apogee/perigee filter}: reject a pair if the larger perigee radius exceeds the smaller apogee radius by more than the screening distance~$D$;
+\item the \emph{orbit-path filter}: reject a pair if the two orbits never come within~$D$;
+\item the \emph{time filter}: reject a pair if the two objects never pass the relative nodes together.
+\end{itemize}
+Variants include the smart sieve~\cite{Alarcon04} and more recent perturbed filters~\cite{Rivero23,Rivero24}. Each classical filter is exact for two Kepler ellipses. The trajectories that are screened afterwards are not Kepler ellipses, and the filters are known to discard real close approaches. Woodburn, Coppola and Stoner~\cite{Woodburn09} found such cases in the 2009 catalog and recommended a pad of about 30~km per satellite; 30~km is also the default pad of STK's conjunction tools~\cite{STKCAT}. Alfano and Finkleman~\cite{AlfanoFinkleman14} chose 20~km pads from operating characteristics on eight historical catalogs. A recent screening pipeline uses an SGP4 radius envelope sampled every 30 minutes with a 5~km pad~\cite{Srinivas26}. All these pads are empirical, and every study notes that misses may remain.
+
+Two very recent open-source projects come closest to a guarantee.
+\begin{itemize}
+\item The Lean development \texttt{leanexe}~\cite{leanexe} proves the classical filters sound for \emph{Kepler} trajectories, with a pad $P$ supplied by the caller. Its documentation states that no theorem bounds the distance of an SGP4 trajectory from its Kepler trajectory.
+\item The Python package \texttt{keepout}~\cite{keepout} derives closed-form bounds on SGP4's radius from SGP4's equations, the same algebra as Section~\ref{sec:envelope}. It validates them empirically and does not prove them.
+\end{itemize}
+
+This note closes the gap for the apogee/perigee filter and quantifies the problem for the fixed-pad filters. The reference model throughout is SGP4~\cite{STR3,Vallado06} applied to the public general-perturbations element sets. This is the model used by public screening services, and it is the model in which the filtered pairs are subsequently screened. We do not claim that SGP4 predicts the true motion; the question is whether a filter is consistent with the propagator downstream of it.
+
+\subsection*{Contributions}
+\begin{enumerate}
+\item \textbf{Exact soundness condition (Lean).} A padded apogee/perigee filter is sound for all trajectories whose radii leave the nominal bands by at most $\delta_1$, $\delta_2$ exactly when the pad is at least $\delta_1+\delta_2$ (Theorems~\ref{thm:padsound} and~\ref{thm:sharp}).
+\item \textbf{SGP4 radial envelope (Lean).} A closed-form two-sided bound on the norm of the near-Earth SGP4 position (Theorem~\ref{thm:envelope}). It holds for all values of the eccentric longitude, argument of latitude, node and inclination. The resulting filter is provably sound for SGP4 (Theorem~\ref{thm:sgp4sound}).
+\item \textbf{Certified counterexamples.} Real catalog pairs whose SGP4 miss distance is enclosed below 5~km in rigorous interval arithmetic, while the classical filter rejects them for every pad below a certified value. The values beat each published pad (Table~\ref{tab:cex}). The filter side of two of them is also checked in Lean.
+\item \textbf{Catalog survey.} On the December 2026 catalog the sound filter has no false negatives (as it must) and prunes more pairs than the unsound padded filters (Table~\ref{tab:prune}).
+\end{enumerate}
+
+\section{Setting}\label{sec:setting}
+
+\subsection*{SGP4}
+For a near-Earth object (period below 225 minutes), SGP4 first computes from the element set and the time $t$ since epoch a set of mean quantities:
+\begin{itemize}
+\item the semi-major axis $a_m(t)=a_0\,\tau(t)^2$, where $\tau(t)=1-C_1t-D_2t^2-D_3t^3-D_4t^4$ is the drag polynomial;
+\item the eccentricity $e_m(t)=\max(e_0-B^*C_4t-B^*C_5(\sin M_m-\sin M_0),10^{-6})$;
+\item the angles $\omega_m,\Omega_m,M_m$.
+\end{itemize}
+It adds the $J_3$ long-period terms to obtain the equinoctial components
+\[
+a_{xN}=e_m\cos\omega_m,\qquad a_{yN}=e_m\sin\omega_m+\frac{A_{y}}{a_m(1-e_m^2)},\qquad A_y=-\tfrac12\frac{J_3}{J_2}\sin i_0 .
+\]
+It then solves an equinoctial Kepler equation for the eccentric longitude~$E$ and applies the $J_2$ short-period corrections. In the reference code~\cite{Vallado06} the radius (in Earth radii) is
+\begin{equation}\label{eq:mrt}
+r=r_l\Bigl(1-\tfrac34 J_2\,\beta_l\,\frac{3\cos^2 i_0-1}{p_l^2}\Bigr)+\tfrac14 J_2\,\frac{\sin^2 i_0}{p_l}\cos 2u ,
+\end{equation}
+where
+\begin{itemize}
+\item $e_l^2=a_{xN}^2+a_{yN}^2$, $p_l=a_m(1-e_l^2)$, $\beta_l=\sqrt{1-e_l^2}$;
+\item $r_l=a_m(1-a_{xN}\cos E-a_{yN}\sin E)$;
+\item $\cos 2u=1-2\sin^2u$, with $\sin u$ the expression of the reference code.
+\end{itemize}
+The TEME position is $\RE\, r$ times a unit vector built from the corrected argument of latitude, node and inclination.
+
+\subsection*{Filters and element conventions}
+For object $k$ a filter uses a nominal radius band $[q_k,Q_k]$. With screening distance $D$ and pad $P$, it rejects the pair when
+\[
+\max(q_1,q_2)-\min(Q_1,Q_2)>D+P .
+\]
+The band depends on the elements fed to the filter. We consider the conventions found in the literature and in public code:
+\begin{itemize}
+\item[K] TLE mean elements read as Kepler elements, with $a=(\mu/n^2)^{1/3}$ from the TLE (Kozai) mean motion and $[q,Q]=[a(1-e),a(1+e)]$. This is the most common implementation.
+\item[B] SGP4's un-Kozai'd $a_0$ with the TLE eccentricity. These are the quantities exposed as \texttt{altp}/\texttt{alta} by the \texttt{sgp4} Python library~\cite{sgp4py}.
+\item[M0] SGP4's mean $a_m(1\pm e_m)$ at the start of the window.
+\item[Mw] The hull of M0 and of the same quantities at the end of the window. This is a drag-projected band in the spirit of HCR, who project perigee and apogee across the window.
+\item[O0] The osculating Kepler apsides of the SGP4 state at the start of the window. This is the convention of the failing case in~\cite[Table~1]{Woodburn09}.
+\item[S$_h$] The minimum and maximum of the SGP4 radius sampled every $h$ minutes over the window (cf.\ the sampled variants of~\cite{Woodburn09,Srinivas26}).
+\end{itemize}
+For a pair that SGP4 brings within $D$ we call $p^*=\max(q_1,q_2)-\min(Q_1,Q_2)-D$ its \emph{breaking pad}. If $p^*>0$, the filter rejects the pair for every pad $P<p^*$, so it is unsound for every such pad.
+
+\section{The apogee/perigee lemma and its sharp pad}\label{sec:pad}
+
+All statements in this section and the next are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}. Section~\ref{sec:lean} lists the files. Positions take values in an arbitrary real normed space~$V$.
+
+\begin{theorem}[\texttt{apsides\_sound}]\label{thm:padsound}
+Let $r_1,r_2\colon\mathbb R\to V$ and $T\subseteq\mathbb R$. Suppose $q_k\le Q_k$, $D,\delta_k\ge 0$, and $q_k-\delta_k\le\|r_k(t)\|\le Q_k+\delta_k$ for all $t\in T$. If $\max(q_1,q_2)-\min(Q_1,Q_2)>D+\delta_1+\delta_2$, then $\|r_1(t)-r_2(t)\|>D$ for all $t\in T$.
+\end{theorem}
+The proof is the triangle inequality $|\|x\|-\|y\||\le\|x-y\|$ and a case split.
+
+\begin{theorem}[\texttt{apsides\_pad\_sharp}]\label{thm:sharp}
+Let $\|u\|=1$, $q_1\le Q_1<q_2\le Q_2$, $q_1\ge\delta_1\ge0$, $\delta_2,D\ge 0$ and $q_2-Q_1\le D+\delta_1+\delta_2$. Then there are $x,y\in V$ with $\|x\|\in[q_1-\delta_1,Q_1+\delta_1]$, $\|y\|\in[q_2-\delta_2,Q_2+\delta_2]$ and $\|x-y\|\le D$.
+\end{theorem}
+Thus a pad below $\delta_1+\delta_2$ is unsound for some trajectories that obey the radial bounds. A sound pad has to bound the actual radial excursion of the propagator. For SGP4 that is the content of the next section.
+
+\section{A radial envelope for SGP4}\label{sec:envelope}
+
+The Lean development transcribes the map from the instantaneous mean quantities $(a_m,a_{xN},a_{yN})$ and an arbitrary angle $E$ to the radius~\eqref{eq:mrt}, exactly as written in the reference code.
+
+\begin{lemma}[\texttt{abs\_ecose\_le}, \texttt{sinu\_sq\_add\_cosu\_sq}]\label{lem:unit}
+For every real $E$:
+\begin{enumerate}
+\item $|a_{xN}\cos E+a_{yN}\sin E|\le e_l$;
+\item if $a_m\neq0$ and $e_l<1$, then the quantities $\sin u$, $\cos u$ computed by SGP4 satisfy $\sin^2u+\cos^2u=1$. In particular $|\cos 2u|\le1$.
+\end{enumerate}
+\end{lemma}
+Part~(2) is an identity in $E$; Kepler's equation is not needed. The proof reduces it to $e_s^2+e_c^2=e_l^2$ and $e_l^2=(1-\beta_l)(1+\beta_l)$, where $e_c=a_{xN}\cos E+a_{yN}\sin E$ and $e_s=a_{xN}\sin E-a_{yN}\cos E$; one \texttt{linear\_combination} certificate suffices.
+
+\begin{theorem}[\texttt{mrt\_envelope}, \texttt{position\_norm\_envelope}]\label{thm:envelope}
+Let $J_2\ge0$ and $\sin^2 i_0\ge0$. Let $0<A_{\min}\le a_m\le A_{\max}$ and $e_l\le E_{\max}<1$. Put
+\begin{itemize}
+\item $p_{\min}=A_{\min}(1-E_{\max}^2)$, $\beta_{\min}=\sqrt{1-E_{\max}^2}$, $c=3\cos^2 i_0-1$;
+\item $S=\tfrac14 J_2\sin^2 i_0/p_{\min}$;
+\item $k_U=\tfrac34J_2c/p_{\min}^2$ and $k_L=\tfrac34J_2c\beta_{\min}/A_{\max}^2$ if $c\ge0$;
+\item $k_U=\tfrac34J_2c\beta_{\min}/A_{\max}^2$ and $k_L=\tfrac34J_2c/p_{\min}^2$ if $c<0$.
+\end{itemize}
+Assume $\tfrac34J_2|c|/p_{\min}^2\le1$. Then for every $E$ the radius~\eqref{eq:mrt} satisfies
+\[
+r_{\min}:=A_{\min}(1-E_{\max})(1-k_U)-S\ \le\ r\ \le\ A_{\max}(1+E_{\max})(1-k_L)+S=:r_{\max} .
+\]
+For any angles $u'$, $\Omega'$, $i'$ of the SGP4 unit vector, the SGP4 position has norm in $[\RE r_{\min},\RE r_{\max}]$ (provided $r_{\min}\ge0$).
+\end{theorem}
+
+\begin{lemma}[\texttt{el\_le}]\label{lem:el}
+If $e_m\ge0$, then $e_l\le e_m+|A_y|/(a_m(1-e_m^2))$.
+\end{lemma}
+
+\begin{theorem}[\texttt{sgp4\_apsides\_sound}]\label{thm:sgp4sound}
+Suppose two trajectories are SGP4-generated on $T$ with data $(A_{\min},A_{\max},E_{\max})_k$; that is, at each $t\in T$ each equals the SGP4 position formula for some $a_m\in[A_{\min},A_{\max}]$, some $(a_{xN},a_{yN})$ with $e_l\le E_{\max}$ and arbitrary angles. If $\RE r_{\min,2}-\RE r_{\max,1}>D$, the two positions stay more than $D$ apart on $T$.
+\end{theorem}
+
+\subsection*{Instantiation}
+Only $A_{\min}$, $A_{\max}$ and $E_{\max}$ depend on the window. For each object and the window $[t_0,t_1]$ (exact times since epoch), we compute them in outward-rounded interval arithmetic (mpmath~\cite{mpmath}, 120-bit) by the following steps.
+\begin{enumerate}
+\item Enclose $a_0\tau(t)^2$ on 64 subintervals of the window.
+\item Bound $e_m$ by $\max\bigl(e_0-B^*C_4t+|B^*C_5|(1+|\sin M_0|),10^{-6}\bigr)$.
+\item Apply Lemma~\ref{lem:el} with $a_m\ge A_{\min}$.
+\end{enumerate}
+The SGP4 constants $a_0$, $C_1,C_4,C_5,D_2,D_3,D_4$ and $A_y$ come from an interval port of \texttt{sgp4init} (Section~\ref{sec:cert}). Theorem~\ref{thm:sgp4sound} then gives a filter that is sound for SGP4 without any empirical pad.
+
+\begin{remark}
+The envelope is not tight; the $J_2$ short-period and $J_3$ terms are bounded by their amplitudes. On the December 2026 catalog, the median envelope extends $7.6$~km below the K-perigee and $6.9$~km above the K-apogee. For decaying or orbit-raising objects it is much wider, because SGP4's drag polynomial moves $a_m$ by tens of kilometres within a week. On 76 sampled objects the sampled SGP4 radius came, in the median, within $0.14$~km of $r_{\min}$ and within $2.9$~km of $r_{\max}$.
+\end{remark}
+
+\section{Certified counterexamples}\label{sec:cert}
+
+\subsection*{Interval SGP4}
+We ported the near-Earth branch of the reference SGP4 (\texttt{initl}, \texttt{sgp4init}, \texttt{sgp4}) line by line to mpmath interval arithmetic. Every TLE field is read as an exact decimal. The WGS-72 constants are exact decimals and $x_{ke}=60/\sqrt{\RE^3/\mu}$. Times since epoch are exact rationals. The Kepler equation is solved exactly: a verified interval Newton step encloses its unique root. Every branch of the code is decided unambiguously by the intervals or the port raises an error. The reduction of angles modulo $2\pi$ is omitted, since only sines and cosines of the angles are used.
+
+Against the C++ SGP4 in the \texttt{sgp4} package~\cite{sgp4py} the port agrees to $6\times10^{-9}$~km on 270 positions of random catalog objects over 7 days, and to $5\times10^{-14}$~km/s in velocity. The interval widths are below $10^{-27}$~km.
+
+\subsection*{What is certified}
+For a pair and a rational time $t^\ast$ in the window, we enclose $\|r_1(t^\ast)-r_2(t^\ast)\|$. Its upper end being below $D=5$~km proves that the SGP4 minimum distance over the window is below $D$; no sampling is involved in this claim. For the filter side we enclose the band gap in the same arithmetic. Each convention has its own ingredient:
+\begin{itemize}
+\item K: $(\mu/n^2)^{1/3}$ with $\mu=398600.8$;
+\item B: $a_0$;
+\item Mw: $a_m$, $e_m$ at both window ends;
+\item O0: the osculating apsides from the interval SGP4 state;
+\item S$_{30}$: the radius at all 337 sample times.
+\end{itemize}
+For two pairs, the K-convention rejection is also proved in Lean (\texttt{Instances.lean}), for every $\mu\in[398600,398601]$ km$^3$/s$^2$ (covering WGS-72 and WGS-84). There $\pi$ is bounded by Mathlib's six-digit bounds, and $a$ is characterised by Kepler's third law.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llcrrrrrr}
+\toprule
+Object 1 & Object 2 & miss (km) & K & B & O0 & Mw & S$_{30}$\\
+\midrule
+ONEWEB-0577 (56066) & QIANFAN-203 (69802) & 4.4158 & \textbf{85.22} & 85.29 & 60.01 & -- & \\
+KANOPUS-V 5 (43876) & STARLINK-38010 (69727) & 3.1608 & 46.79 & 46.82 & 29.62 & \textbf{35.71} & \\
+TIANHUI 2-02A (49071) & IXPE (49954) & 4.2628 & 4.57 & \textbf{13.98} & 2.78 & 13.58 & \\
+TIANHUI 2-02B (49072) & IXPE (49954) & 4.6786 & 4.52 & 13.92 & 2.90 & 13.52 & \\
+YAOGAN-10 (36834) & ASTROSAT (40930) & 2.0480 & -- & 7.08 & -- & 7.01 & \\
+YAOGAN-8 (36121) & ONEWEB-0704 (61609) & 4.3419 & -- & -- & \textbf{23.20} & -- & \\
+KUIPER-00221 (67147) & FENGYUN 1C DEB (31180) & 4.1355 & & & & & \textbf{7.48}\\
+GEESAT-1 06 (52790) & FENGYUN 1C DEB (32357) & 2.7830 & & & & & 6.31\\
+\bottomrule
+\end{tabular}
+\caption{Certified counterexamples (window 2026-12-12 00:00 UTC + 7 days, $D=5$~km). Miss: certified upper bound on the SGP4 distance at a rational time $t^\ast$. Other columns: certified lower bounds on the breaking pad, in km, per convention; the filter rejects the pair for every pad below the value. ``--'': the filter keeps the pair; blank: not evaluated. All values are rounded down.}
+\label{tab:cex}
+\end{table}
+
+Reading Table~\ref{tab:cex}:
+\begin{itemize}
+\item TIANHUI~2-02A and IXPE both have negligible drag: SGP4's $a_m$ varies by less than 0.5~km over the week for each. Their failure comes from the periodic terms alone. IXPE is near-equatorial ($c\approx2$), so its $J_2$ offset in~\eqref{eq:mrt} is about $-9.5$~km.
+\item YAOGAN-8 and ONEWEB-0704 break a 23.2~km pad with osculating elements. This exceeds the 20~km pad of~\cite{AlfanoFinkleman14}.
+\item STARLINK-38010 is raising its orbit. Its element set has $B^\ast=-0.071$, and SGP4's quartic drag polynomial raises $a_m$ by 40~km and lowers it again within the window. Start/end sampling (Mw) therefore misses the peak, and the 30~km default pad of~\cite{Woodburn09,STKCAT} is exceeded.
+\item The two S$_{30}$ cases involve eccentric Fengyun-1C debris ($e\approx0.05$). For these, 30-minute sampling of the radius misses the perigee by more than the 5~km pad of~\cite{Srinivas26}.
+\end{itemize}
+
+\section{Catalog survey}\label{sec:survey}
+
+\subsection*{Data and search}
+\begin{itemize}
+\item Data: CelesTrak GP element sets~\cite{celestrak}, groups \texttt{active} and the four debris groups, downloaded 2026-12-11 23:38 UTC. This gives 18{,}453 objects, of which 17{,}681 are near-Earth.
+\item Window: 2026-12-12 00:00 UTC plus 7 days.
+\item Search: all positions at 5~s steps with the C++ SGP4; pairs within 60~km found with a $k$-d tree. Pairs whose linearised closest approach within $\pm2.5$~s is below 10~km are refined by bounded scalar minimisation.
+\item Result: 684{,}906 transient approaches below 5~km between 292{,}657 pairs. We excluded 932 persistent co-located pairs, such as docked modules with copied element sets.
+\end{itemize}
+The search is a sampled search. Its counts are lower bounds and are not certified; only the entries of Table~\ref{tab:cex} are.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+pad (km) & 0 & 1 & 2 & 5 & 10 & 20 & 30\\
+\midrule
+K  & 11994 & 4746 & 3268 & 2709 & 1792 & 1068 & 618\\
+B  & 62174 & 51740 & 22007 & 4411 & 2077 & 1089 & 601\\
+M0 & 61485 & 51267 & 21737 & 3985 & 1655 & 959 & 474\\
+O0 & 10261 & 7782 & 6206 & 3187 & 1124 & 414 & 174\\
+Mw & 52164 & 34679 & 14667 & 936 & 67 & 43 & 2\\
+S$_{30}$ & 3 & 2 & 2 & 2 & 0 & 0 & 0\\
+S$_{10}$ & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+envelope (Thm.~\ref{thm:sgp4sound}) & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Number of the 684{,}906 sub-5~km SGP4 approaches that the apogee/perigee filter with threshold $D=5$~km wrongly rejects, by convention and pad. Largest breaking pads: K 85.2, B 85.3, M0 76.1, O0 74.2, Mw 35.7~km. Restricted to pairs of objects whose $a_m$ varies by less than 0.5~km: K 4.6, B 14.0, Mw 13.6, O0 23.2~km.}
+\label{tab:survey}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+filter & pairs rejected\\
+\midrule
+sound SGP4 envelope (Theorem~\ref{thm:sgp4sound}), no pad & $69.08\%$\\
+classical K, pad 0 / 5 / 10~km (unsound) & $84.09\%$ / $79.96\%$ / $77.45\%$\\
+classical K, pad 20 / 30~km (unsound) & $66.40\%$ / $64.14\%$\\
+classical K, pad 50 / 90~km & $60.19\%$ / $53.01\%$\\
+\bottomrule
+\end{tabular}
+\caption{Pruning power on all $1.563\times10^8$ near-Earth pairs ($D=5$~km). The minimum envelope gap over all 684{,}906 approaches is $8.5$~km below $D$; that is, no approach comes close to being wrongly rejected.}
+\label{tab:prune}
+\end{table}
+
+Three observations stand out.
+\begin{itemize}
+\item On today's catalog, no uniform pad below 85.2~km makes the common K-filter sound for SGP4. This value is certified by the first row of Table~\ref{tab:cex}.
+\item A uniform pad of 90~km rejects only 53\% of the pairs, while the per-object envelope rejects 69\% with a proof.
+\item Even for objects without significant drag, the conventions that use SGP4's mean elements (B, M0, Mw) need pads of about 14~km. This comes from the Kozai/Brouwer difference and the $J_2$ offset in~\eqref{eq:mrt}, which have opposite signs and are both proportional to $3\cos^2i-1$. The K convention partly cancels the two terms; that is why its quiet-object breaking pad is only 4.6~km.
+\end{itemize}
+
+\section{The orbit-path filter}\label{sec:op}
+The idealised orbit-path filter rejects a pair when the minimum distance between the two Kepler ellipses (MOID) exceeds $D+P$. Every Kepler-sound orbit-path filter rejects at most the pairs that this filter rejects. We evaluate it on three element conventions:
+\begin{itemize}
+\item[K] TLE epoch elements;
+\item[M3] SGP4 mean elements at the start, middle and end of the window; the pair is rejected only if all three MOIDs exceed $D+P$. This is the ``OP'' configuration of~\cite[Table~4]{Woodburn09}, who use a 30~km pad.
+\item[Mt] SGP4 mean elements at the time of closest approach itself. This is the most favourable single snapshot.
+\end{itemize}
+
+\subsection*{Survey}
+Among the 292{,}657 pairs with an approach below 5~km, we preselect with a vectorised upper bound on the MOID (the radial gap at the two mutual nodes), then compute the MOID numerically. The float counts of wrongly rejected pairs at pads $0/5/10/20/30/50$~km are:
+\begin{itemize}
+\item K: $43606/9057/6599/4020/2611/1211$;
+\item M3: $54171/9361/599/194/95/31$.
+\end{itemize}
+The largest breaking pads are 406~km (K, where many element sets are days old and the planes have precessed) and 110~km (M3). For Mt, evaluated on the 9{,}361 pairs with an M3 breaking pad above 5~km, the counts at pads $0/5/10/20$~km are $8269/8131/36/0$, and the largest breaking pad is 19.0~km. So even an orbit-path filter evaluated with SGP4's mean elements at the exact time of the approach needs a pad of about 19~km. This is the size of SGP4's three-dimensional periodic deviation from its mean ellipse.
+
+\subsection*{Certified}
+We prove MOID lower bounds by branch and bound over the two eccentric anomalies, with the Lipschitz bound $\|\partial r/\partial E\|\le a$ and interval centre values.
+\begin{itemize}
+\item PODSAT (43229) and HULIANWANG DIGUI-110 (66920) have a certified SGP4 miss of at most $4.8802$~km. Their mean-element MOIDs at the start, middle and end of the window all exceed $115.0$~km. Woodburn's OP configuration therefore rejects the pair for every pad below 110~km.
+\end{itemize}
+\begin{itemize}
+\item QIANFAN-46 (62247) and FENGYUN 1C DEB (41005) have a certified SGP4 miss of at most $1.1132$~km, while their TLE-epoch MOID exceeds $410.5$~km. The K convention therefore rejects the pair for every pad below 405.5~km.
+\item TIANHUI 2-02A (49071) and IXPE (49954), whose SGP4 miss is at most $4.2628$~km, have a MOID of their SGP4 mean ellipses \emph{at the approach time $t^\ast$} above $19.5$~km. TIANHUI 2-02B (49072) and IXPE, with a miss of at most $4.6786$~km, have one above $20.0$~km. A snapshot orbit-path filter therefore rejects these pairs at every pad below 14.5~km and 15.0~km respectively, even with the snapshot taken at the approach. All three objects have negligible drag.
+\end{itemize}
+The two TIANHUI--IXPE pairs are rejected by both the apogee/perigee filter (B, Mw; Table~\ref{tab:cex}) and the orbit-path filter. The certificate records are \texttt{results/cert\_op\_*.json}.
+
+\section{Lean development}\label{sec:lean}
+The files are in \texttt{Formal/Conjunction/} (Lean 4.36, Mathlib), 575 lines in total:
+\begin{itemize}
+\item \texttt{Apsides.lean}: Theorems~\ref{thm:padsound} and~\ref{thm:sharp}.
+\item \texttt{SGP4Envelope.lean}: Lemmas~\ref{lem:unit} and~\ref{lem:el}, Theorem~\ref{thm:envelope}, and the norm of the SGP4 unit vector.
+\item \texttt{Sound.lean}: the closed-form envelope ends, the predicate ``SGP4-generated'', and Theorem~\ref{thm:sgp4sound}.
+\item \texttt{Instances.lean}: the K-convention rejections of the first two rows of Table~\ref{tab:cex}.
+\end{itemize}
+All theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and there is no \texttt{sorry}.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Trusted base.} Lean checks the algebra. The following are not checked in Lean:
+  \begin{itemize}
+  \item the transcription of SGP4's formulas into Lean and into the interval port. Both were done by hand from the reference code; the port is validated numerically against the C++ code;
+  \item the per-object window bounds $A_{\min},A_{\max},E_{\max}$ and the SGP4 constants. They are computed in mpmath interval arithmetic, whose correctness we assume;
+  \item the SGP4 miss enclosures of Table~\ref{tab:cex}.
+  \end{itemize}
+  The Lean model treats SGP4 in real arithmetic. The double-precision code differs from it by rounding, below $10^{-8}$~km in our tests, which is far below every margin reported.
+\item \textbf{Reference model.} Counterexamples are relative to SGP4 on public element sets. Several of the largest involve objects whose element sets extrapolate badly, notably orbit raising with negative $B^\ast$. The SGP4 prediction is then not physical, but it is what an SGP4-based screening downstream of the filter computes. Operational screening (e.g.\ by the 18th Space Defense Squadron) uses special-perturbations orbits and ellipsoidal screening volumes, to which none of our statements apply directly.
+\item \textbf{Scope.} Only near-Earth SGP4 is covered; deep-space SGP4 adds lunisolar terms. The theorems cover the apogee/perigee filter. For the orbit-path filter, Section~\ref{sec:op} gives only a survey and certified counterexamples, not a sound pad. The time filter is not treated. A sound orbit-path or time filter for SGP4 needs a bound on the full three-dimensional deviation of SGP4 from a Kepler trajectory. With such a bound, the Kepler-level proofs of~\cite{leanexe} would apply.
+\item \textbf{Novelty.} That the classical filters miss real approaches without a pad is known~\cite{Woodburn09,AlfanoFinkleman14,Rivero23}. The closed-form SGP4 radius bound has the same algebra as the unpublished, unproved bound in~\cite{keepout}. New here are the machine-checked proofs, the certified counterexamples against named pads, and the pruning comparison.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The literature search, the programs (catalog search, interval SGP4 port, certification scripts), the Lean formalisation and the first draft of this note were produced by an AI system (Anthropic Claude) under the author's direction. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026; it was used to search the literature, to write and run the programs, to write the Lean proofs and to draft the text. The correctness of the formal results rests on the Lean kernel. The certified numerical results rest on the interval computations and the validation described in Section~\ref{sec:cert}. The author directed the work and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The following accompany this note:
+\begin{itemize}
+\item the CelesTrak snapshot;
+\item the screening, survey and certification scripts;
+\item the JSON certificate records, which contain both element sets of each pair, the time $t^\ast$ and the position enclosures;
+\item the Lean sources.
+\end{itemize}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

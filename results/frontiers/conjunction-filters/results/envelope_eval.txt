@@ -1,0 +1,13 @@
+conjunctions checked 684906 envelope-filter false negatives 0 max (gap-D) -8.549441000000115
+objects 17681 pairs 156300040
+sound envelope filter (pad 0): rejects 0.6908 of pairs
+classical K filter pad  0 km: rejects 0.8409 of pairs
+classical K filter pad  5 km: rejects 0.7996 of pairs
+classical K filter pad 10 km: rejects 0.7745 of pairs
+classical K filter pad 20 km: rejects 0.6640 of pairs
+classical K filter pad 30 km: rejects 0.6414 of pairs
+classical K filter pad 50 km: rejects 0.6019 of pairs
+classical K filter pad 90 km: rejects 0.5301 of pairs
+band width median: envelope 20.34 km, K 2.43 km
+envelope excess below qK: median 7.58, 99% 68.91, max 4560.88 km
+envelope excess above QK: median 6.89, 99% 10.55, max 121.18 km

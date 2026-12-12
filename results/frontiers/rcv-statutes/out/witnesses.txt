@@ -1,0 +1,283 @@
+== ME_overvote_rule_vs_statute: Maine 21-A s.723-A(1)(D),(2) vs 29-250 CMR ch.535 s.4(2)(B)(1)  (candidates ABCDE, 10 ballots)
+   4 x E
+   3 x D
+   2 x A > {BC} > D
+   1 x B
+   [statute (overvote at highest continuing ranking)] winners=['D'] tie_free=True
+      R1: A=2, B=1, C=0, D=3, E=4, inactive=0
+      eliminate C
+      R2: A=2, B=1, D=3, E=4, inactive=0
+      eliminate B
+      R3: A=2, D=3, E=4, inactive=1
+      eliminate A
+      R4: D=5, E=4, inactive=1
+      winner D
+   [SoS rule / RCTab exhaustImmediately (overvote truncates)] winners=['E'] tie_free=True
+      R1: A=2, B=1, C=0, D=3, E=4, inactive=0
+      eliminate C
+      R2: A=2, B=1, D=3, E=4, inactive=0
+      eliminate B
+      R3: A=2, D=3, E=4, inactive=1
+      eliminate A
+      R4: D=3, E=4, inactive=3
+      winner E
+== AK_stop_vs_truncate: Alaska AS 15.15.350(e)(1),(g)(2): Stop vs Truncate  (candidates ABCDE, 10 ballots)
+   4 x E
+   3 x D
+   2 x A > {BC} > D
+   1 x B
+   [Stop] winners=['D'] tie_free=True
+      R1: A=2, B=1, C=0, D=3, E=4, inactive=0
+      eliminate C
+      R2: A=2, B=1, D=3, E=4, inactive=0
+      eliminate B
+      R3: A=2, D=3, E=4, inactive=1
+      eliminate A
+      R4: D=5, E=4, inactive=1
+      winner D
+   [Truncate (published Alaska reports / RCTab)] winners=['E'] tie_free=True
+      R1: A=2, B=1, C=0, D=3, E=4, inactive=0
+      eliminate C
+      R2: A=2, B=1, D=3, E=4, inactive=0
+      eliminate B
+      R3: A=2, D=3, E=4, inactive=1
+      eliminate A
+      R4: D=3, E=4, inactive=3
+      winner E
+== HI_ME_revival: Hawaii HRS 11-100(b)(2),(e); Maine 723-A(2): stateless vs Stop  (candidates ABCD, 8 ballots)
+   3 x A
+   2 x B
+   2 x {CD} > B
+   1 x C
+   [stateless (each round from scratch)] winners=['B'] tie_free=True
+      R1: A=3, B=2, C=1, D=0, inactive=2
+      eliminate D
+      R2: A=3, B=2, C=1, inactive=2
+      eliminate C
+      R3: A=3, B=4, inactive=1
+      winner B
+   [Stop (inactive stays inactive)] winners=['A'] tie_free=True
+      R1: A=3, B=2, C=1, D=0, inactive=2
+      eliminate D
+      R2: A=3, B=2, C=1, inactive=2
+      eliminate C
+      R3: A=3, B=2, inactive=3
+      winner A
+== ME_overvote_count: Maine/Alaska/Hawaii: overvote counts eliminated marks or not  (candidates ABCD, 9 ballots)
+   4 x D
+   3 x B
+   2 x A > {BC} > D
+   [overvote = >1 candidate marked] winners=['D'] tie_free=True
+      R1: A=2, B=3, C=0, D=4, inactive=0
+      eliminate C
+      R2: A=2, B=3, D=4, inactive=0
+      eliminate A
+      R3: B=3, D=4, inactive=2
+      winner D
+   [overvote = >1 continuing candidate marked] winners=['B'] tie_free=True
+      R1: A=2, B=3, C=0, D=4, inactive=0
+      eliminate C
+      R2: A=2, B=3, D=4, inactive=0
+      eliminate A
+      R3: B=5, D=4, inactive=0
+      winner B
+== ME_2A_vs_D: Maine 723-A(2-A) vs (1)(D) (PL 2025 c.363)  (candidates ABC, 5 ballots)
+   2 x A
+   2 x X > _ > _ > B
+   1 x B
+   [2-A overrides (count for next continuing)] winners=['B'] tie_free=True
+      R1: A=2, B=3, C=0, inactive=0
+      eliminate C
+      R2: A=2, B=3, inactive=0
+      winner B
+   [definition D (two skips exhaust) = RCTab] winners=['A'] tie_free=True
+      R1: A=2, B=1, C=0, inactive=2
+      eliminate C
+      R2: A=2, B=1, inactive=2
+      winner A
+== MPLS_repeat: Minneapolis 167.20 "repeat candidate ranking" + 167.60(c)(2)  (candidates ABC, 3 ballots)
+   2 x B > B > C
+   1 x A
+   [only later repeats passed over] winners=['B'] tie_free=True
+      R1: A=1, B=2, C=0, inactive=0
+      eliminate C
+      R2: A=1, B=2, inactive=0
+      winner B
+   [every ranking of a repeated candidate passed over] winners=['C'] tie_free=True
+      R1: A=1, B=0, C=2, inactive=0
+      eliminate B
+      R2: A=1, C=2, inactive=0
+      winner C
+== MPLS_vs_rctab_cfg: Minneapolis 167.60(c)(2) vs RCTab 2013_minneapolis_mayor config  (candidates ABC, 5 ballots)
+   2 x A
+   2 x {AC} > B
+   1 x B
+   [ordinance (skip overvotes, no skip limit)] winners=['B'] tie_free=True
+      R1: A=2, B=3, C=0, inactive=0
+      eliminate C
+      R2: A=2, B=3, inactive=0
+      winner B
+   [RCTab test config (exhaustImmediately, maxSkip=1)] winners=['A'] tie_free=True
+      R1: A=2, B=1, C=0, inactive=2
+      eliminate C
+      R2: A=2, B=1, inactive=2
+      winner A
+== NYC_batch_P_vs_L: NYC Charter 1057-g(a) "votes that could possibly be transferred"  (candidates ABCDE, 8 ballots)
+   2 x D > C > E
+   3 x E > C > A
+   1 x B > A
+   2 x A > D
+   [ballot-level reading] winners=['D'] tie_free=True
+      R1: A=2, B=1, C=0, D=2, E=3, inactive=0
+      eliminate A,B,C
+      R2: D=4, E=3, inactive=1
+      winner D
+   [aggregate reading] winners=['E'] tie_free=True
+      R1: A=2, B=1, C=0, D=2, E=3, inactive=0
+      eliminate B,C
+      R2: A=3, D=2, E=3, inactive=0
+      eliminate D
+      R3: A=3, E=5, inactive=0
+      winner E
+== HI_batch_P_vs_none: Hawaii HRS 11-100(d)(2),(e) batch (ballot-level reading, clause (2)) vs no batch  (candidates ABCDE, 8 ballots)
+   2 x D > C > E
+   3 x E > C > A
+   1 x B > A
+   2 x A > D
+   [batch elimination (ballot-level reading)] winners=['D'] tie_free=True
+      R1: A=2, B=1, C=0, D=2, E=3, inactive=0
+      eliminate A,B,C
+      R2: D=4, E=3, inactive=1
+      winner D
+   [one-at-a-time] winners=['E'] tie_free=True
+      R1: A=2, B=1, C=0, D=2, E=3, inactive=0
+      eliminate C
+      R2: A=2, B=1, D=2, E=3, inactive=0
+      eliminate B
+      R3: A=3, D=2, E=3, inactive=0
+      eliminate D
+      R4: A=3, E=5, inactive=0
+      winner E
+== MPLS_batch_P_vs_L: Minneapolis 167.20 "mathematically impossible" + 167.60(c)(1)b  (candidates ABCDE, 9 ballots)
+   1 x A > D
+   1 x D > C > E
+   2 x E > A > D
+   2 x C > E > B
+   3 x A > C
+   [ballot-level reading] winners=['E'] tie_free=True
+      R1: A=4, B=0, C=2, D=1, E=2, inactive=0
+      eliminate B,C,D
+      R2: A=4, E=5, inactive=0
+      winner E
+   [aggregate reading] winners=['A'] tie_free=True
+      R1: A=4, B=0, C=2, D=1, E=2, inactive=0
+      eliminate B,D
+      R2: A=4, C=3, E=2, inactive=0
+      eliminate E
+      R3: A=6, C=3, inactive=0
+      winner A
+== NYC_batch_le_vs_rctab: NYC Charter 1057-g(a),(e)(2)(b) vs RCTab batch elimination  (candidates ABCDE, 6 ballots)
+   1 x A > C
+   2 x B > E
+   2 x E > B > C
+   1 x C > B > A
+   [Charter (aggregate reading, "not enough to surpass")] winners=['B'] tie_free=True
+      R1: A=1, B=2, C=1, D=0, E=2, inactive=0
+      eliminate A,C,D
+      R2: B=3, E=2, inactive=1
+      winner B
+   [RCTab batchElimination] winners=['B', 'E'] tie_free=False
+      R1: A=1, B=2, C=1, D=0, E=2, inactive=0
+      eliminate D
+      R2: A=1, B=2, C=1, E=2, inactive=0
+      eliminate A
+      R3: B=2, C=2, E=2, inactive=0
+      eliminate B
+      R4: C=2, E=4, inactive=0
+      winner E
+== STOP_batch_strict: Stop reading (Alaska-style) with strict bottom-block batch vs one at a time (Hawaii permits batch)  (candidates ABCDE, 18 ballots)
+   2 x A > {BC} > E
+   3 x B
+   7 x D
+   6 x E
+   [Stop + strict batch] winners=['E'] tie_free=True
+      R1: A=2, B=3, C=0, D=7, E=6, inactive=0
+      eliminate A,B,C
+      R2: D=7, E=8, inactive=3
+      winner E
+   [Stop, one at a time] winners=['D'] tie_free=True
+      R1: A=2, B=3, C=0, D=7, E=6, inactive=0
+      eliminate C
+      R2: A=2, B=3, D=7, E=6, inactive=0
+      eliminate A
+      R3: B=3, D=7, E=6, inactive=2
+      eliminate B
+      R4: D=7, E=6, inactive=5
+      winner D
+== RCTAB_batch_multicont: RCTab: batchElimination on/off with overvoteRule=exhaustIfMultipleContinuing  (candidates ABCDE, 18 ballots)
+   2 x A > {BE} > D
+   3 x E
+   6 x B
+   7 x D
+   [batch elimination (RCTab rule)] winners=['B'] tie_free=True
+      R1: A=2, B=6, C=0, D=7, E=3, inactive=0
+      eliminate A,C,E
+      R2: B=8, D=7, inactive=3
+      winner B
+   [one at a time] winners=['D'] tie_free=True
+      R1: A=2, B=6, C=0, D=7, E=3, inactive=0
+      eliminate C
+      R2: A=2, B=6, D=7, E=3, inactive=0
+      eliminate A
+      R3: B=6, D=7, E=3, inactive=2
+      eliminate E
+      R4: B=6, D=7, inactive=5
+      winner D
+== HI_batch_L_le_vs_none: Hawaii HRS 11-100(d)(2): batch (aggregate, "not enough to surpass") vs one-at-a-time  (candidates ABCD, 4 ballots)
+   2 x D > B > C
+   1 x B > D > C
+   1 x C > B > D
+   [batch elimination] winners=['D'] tie_free=True
+      R1: A=0, B=1, C=1, D=2, inactive=0
+      eliminate A,B,C
+      R2: D=4, inactive=0
+      winner D
+   [one-at-a-time with lot] winners=['B', 'D'] tie_free=False
+      R1: A=0, B=1, C=1, D=2, inactive=0
+      eliminate A
+      R2: B=1, C=1, D=2, inactive=0
+      eliminate B
+      R3: C=1, D=3, inactive=0
+      winner D
+== UT_multi_restart_vs_continue: Utah 20A-4-603(7)-(8), 2 seats, candidates ABCD
+   2 x B > A
+   2 x C > A > B
+   1 x A > C
+   [restart (fresh IRV among non-elected)] [['A', 'C']]
+   [continue (excluded stay excluded)]   [['B', 'C']]
+== UT_denominator: Utah 20A-4-603(1)-(2) 'more than 50% of the valid rankings counted'
+   4 x A
+   3 x B
+   2 x C
+   [continuing rankings] [['A']]   [all rankings counted] [['NONE']]
+== MPLS_STV_one_vs_simul: Minneapolis 167.70 vs simultaneous (Portland 2.08.030(C) / RCTab multiWinnerAllowMultipleWinnersPerRound), 3 seats
+   4 x D > E > C
+   1 x C > E > B
+   2 x A > D > B
+   3 x E > A > D
+   1 x C > D > E
+   [mpls] [['A', 'D', 'E']]
+   [mpls_exact] [['A', 'D', 'E']]
+   [one] [['A', 'D', 'E']]
+   [one_exact] [['A', 'D', 'E']]
+   [simul] [['C', 'D', 'E']]
+   [simul_exact] [['C', 'D', 'E']]
+== MPLS_STV_batch_underfill: Minneapolis 167.70 vs simultaneous (Portland 2.08.030(C) / RCTab multiWinnerAllowMultipleWinnersPerRound), 3 seats
+   2 x E > C > D
+   3 x C > E > B
+   [mpls] [['C', 'E', 'UNDERFILL']]
+   [mpls_exact] [['C', 'E', 'UNDERFILL']]
+   [one] [['C', 'D', 'E']]
+   [one_exact] [['C', 'D', 'E']]
+   [simul] [['B', 'C', 'E']]
+   [simul_exact] [['B', 'C', 'E']]

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=0.0442cm,y=0.0442cm]
+\path[draw={rgb,255:red,0;green,0;blue,0},line width=1.2000000000000002pt] (0,0) rectangle (62,104);
+\path[draw={rgb,255:red,51;green,153;blue,255},line width=0.6000000000000001pt,fill={rgb,255:red,51;green,153;blue,255},fill opacity=0.12,dashed] (0,0) rectangle (60,56);
+\node[text={rgb,255:red,0;green,0;blue,0},font=\tiny,inner sep=1pt] at (30,50) {WC clearance 60x56};
+\path[draw={rgb,255:red,0;green,0;blue,0},line width=0.6000000000000001pt,fill={rgb,255:red,204;green,204;blue,204},fill opacity=1.0] (9,0) rectangle (23,28);
+\node[text={rgb,255:red,0;green,0;blue,0},font=\tiny,inner sep=1pt] at (16.0,14.0) {WC};
+\path[draw={rgb,255:red,0;green,0;blue,0},line width=0.6000000000000001pt,fill={rgb,255:red,204;green,204;blue,204},fill opacity=1.0] (5,84) rectangle (25,104);
+\node[text={rgb,255:red,0;green,0;blue,0},font=\tiny,inner sep=1pt] at (15.0,94.0) {lav};
+\path[draw={rgb,255:red,170;green,51;blue,204},line width=0.6000000000000001pt,dashed] (0,56) rectangle (30,104);
+\path[draw={rgb,255:red,255;green,136;blue,0},line width=0.6000000000000001pt,fill={rgb,255:red,255;green,136;blue,0},fill opacity=0.25,dashed] (30,56) rectangle (62,104);
+\node[text={rgb,255:red,0;green,0;blue,0},font=\tiny,inner sep=1pt] at (46,70) {maneuvering 32x48};
+\path[draw=none,line width=0.0pt,fill={rgb,255:red,255;green,255;blue,255},fill opacity=1.0] (30,103.5) rectangle (62,104.5);
+\draw[draw={rgb,255:red,34;green,170;blue,102},dashed,line width=0.6pt] (32,74) circle (30);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (0,-6) -- (62,-6);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (0,-7.5) -- (0,-4.5);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (62,-7.5) -- (62,-4.5);
+\node[text={rgb,255:red,204;green,0;blue,0},font=\tiny,inner sep=1pt] at (31.0,-3) {62};
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (-6,0) -- (-6,104);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (-7.5,0) -- (-4.5,0);
+\draw[draw={rgb,255:red,204;green,0;blue,0},line width=0.4pt] (-7.5,104) -- (-4.5,104);
+\node[anchor=east,text={rgb,255:red,204;green,0;blue,0},font=\tiny,inner sep=1pt] at (-8,52.0) {104};
+\end{tikzpicture}
