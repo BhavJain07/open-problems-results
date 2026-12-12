@@ -1,0 +1,43 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{BlaumRoth99}
+Mario Blaum and Ron~M. Roth, \emph{On lowest density {MDS} codes}, IEEE Trans.
+  Inform. Theory \textbf{45} (1999), no.~1, 46--59.
+
+\bibitem{Burke14}
+B.~Burke, \emph{Minimal-density, {RAID-6} codes: an approach for $w=9$},
+  Master's thesis, University of Tennessee, Knoxville, 2014, Master's thesis;
+  not obtained, see Section~\ref{sec:novelty}.
+
+\bibitem{PlankLiber8tionNCA08}
+James~S. Plank, \emph{A new minimum density {RAID-6} code with a word size of
+  eight}, 2008 Seventh IEEE International Symposium on Network Computing and
+  Applications, 2008, pp.~85--92.
+
+\bibitem{PlankLiberation08}
+\bysame, \emph{The {RAID-6} {Liberation} codes}, Proceedings of the 6th USENIX
+  Conference on File and Storage Technologies (FAST 2008), USENIX Association,
+  2008, Not indexed by Crossref; bibliographic data taken from the author's
+  publication page.
+
+\bibitem{PlankLiber8tion09}
+\bysame, \emph{The {RAID-6} {Liber8tion} code}, Int. J. High Perform. Comput.
+  Appl. \textbf{23} (2009), no.~3, 242--251.
+
+\bibitem{PlankBVZ11}
+James~S. Plank, Adam~L. Buchsbaum, and Bradley~T. Vander~Zanden, \emph{Minimum
+  density {RAID-6} codes}, ACM Trans. Storage \textbf{6} (2011), no.~4, 1--22.
+
+\bibitem{Wanless99}
+Ian~M. Wanless, \emph{Perfect factorisations of bipartite graphs and {Latin}
+  squares without proper subrectangles}, Electron. J. Combin. \textbf{6}
+  (1999), no.~1, R9.
+
+\end{thebibliography}

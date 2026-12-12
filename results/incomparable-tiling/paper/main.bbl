@@ -1,0 +1,44 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{CFG91}
+Hallard~T. Croft, Kenneth~J. Falconer, and Richard~K. Guy, \emph{Unsolved
+  problems in geometry}, Problem Books in Mathematics, Springer-Verlag, New
+  York, 1991, Problem C5, pp.\ 85--87.
+
+\bibitem{Geo26}
+George~M. Georgiou, \emph{The smallest square tileable by pairwise incomparable
+  integer rectangles}, Preprint, 2026, arXiv:2609.19536v2 [math.CO], 21
+  November 2026.
+
+\bibitem{Guy84}
+Richard~K. Guy, \emph{A couple of cubic conundrums}, Amer. Math. Monthly
+  \textbf{91} (1984), no.~10, 624--629.
+
+\bibitem{Jep86}
+Charles~H. Jepsen, \emph{Tiling with incomparable cuboids}, Math. Mag.
+  \textbf{59} (1986), no.~5, 283--292.
+
+\bibitem{Knu00}
+Donald~E. Knuth, \emph{Dancing links}, Preprint, 2000, arXiv:cs/0011047;
+  appeared in \emph{Millenial Perspectives in Computer Science} (2000),
+  187--214.
+
+\bibitem{TanHeuleMyreen21}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{{cake\_lpr}:
+  verified propagation redundancy checking in {CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in
+  Computer Science, 2021, pp.~223--241.
+
+\bibitem{ZblJep}
+{zbMATH Open}, \emph{Review of {C. H. Jepsen}, {T}iling with incomparable
+  cuboids, {Math. Mag.} 59 (1986) 283--292}, Online review, Zbl 0664.05016,
+  \url{https://zbmath.org/?q=an:0664.05016}.
+
+\end{thebibliography}

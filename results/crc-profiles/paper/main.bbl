@@ -1,0 +1,49 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{Castagnoli93}
+Guy Castagnoli, Stefan Br\"auer, and Martin Herrmann, \emph{Optimization of
+  cyclic redundancy-check codes with 24 and 32 parity bits}, IEEE Trans.
+  Commun. \textbf{41} (1993), no.~6, 883--892.
+
+\bibitem{ZooBest}
+Philip Koopman, \emph{Best {CRC} polynomials},
+  \url{https://users.ece.cmu.edu/~koopman/crc/index.html}, Accessed December
+  2026.
+
+\bibitem{ZooCRC64}
+\bysame, \emph{{CRC} polynomial zoo: 64-bit {CRC}s},
+  \url{https://users.ece.cmu.edu/~koopman/crc/crc64.html}, Page marked ``under
+  construction'', last updated November 2019; accessed December 2026.
+
+\bibitem{Koopman02}
+\bysame, \emph{32-bit cyclic redundancy codes for {I}nternet applications},
+  Proceedings International Conference on Dependable Systems and Networks (DSN
+  2002), 2002, pp.~459--468.
+
+\bibitem{KoopmanChakravarty04}
+Philip Koopman and Tridib Chakravarty, \emph{Cyclic redundancy code ({CRC})
+  polynomial selection for embedded networks}, International Conference on
+  Dependable Systems and Networks (DSN 2004), 2004, pp.~145--154.
+
+\bibitem{MacWilliams63}
+Jessie MacWilliams, \emph{A theorem on the distribution of weights in a
+  systematic code}, Bell System Tech. J. \textbf{42} (1963), no.~1, 79--94.
+
+\bibitem{NVMeNVM}
+{NVM Express, Inc.}, \emph{{NVM Express} {NVM} command set specification,
+  revision 1.0d}, \url{https://nvmexpress.org/specifications/}, 2023, December
+  2023.
+
+\bibitem{PohligHellman78}
+Stephen~C. Pohlig and Martin~E. Hellman, \emph{An improved algorithm for
+  computing logarithms over {$GF(p)$} and its cryptographic significance}, IEEE
+  Trans. Inform. Theory \textbf{24} (1978), no.~1, 106--110.
+
+\end{thebibliography}

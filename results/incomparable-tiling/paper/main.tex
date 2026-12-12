@@ -41,7 +41,7 @@ A \emph{box} is a set $[0,a]\times[0,b]\times[0,c]$ with positive integers $a,b,
 
 For rectangles, Reingold's problem on tilings by pairwise incomparable rectangles led to a long line of work. The question for boxes was posed by Grosek: how few pairwise incomparable boxes tile a cube? It is recorded as Problem~C5 in the book of Croft, Falconer and Guy~\cite{CFG91}, with the reference to Guy's article~\cite{Guy84}. Jepsen~\cite{Jep86} treated the three-dimensional case. According to Georgiou~\cite{Geo26}, Jepsen showed that no cube has a tiling by six incomparable boxes and gave a tiling of the $10\times10\times10$ cube by seven. Georgiou also calls this tiling \emph{non-trivial}, meaning that not every piece has the full cube edge among its dimensions, and he writes that whether $10$ is the smallest cube with a non-trivial incomparable tiling ``appears to be open''~\cite[Section~5]{Geo26}. His paper proves that the smallest square tileable by pairwise incomparable rectangles has side $27$~\cite[Theorem~1]{Geo26}.
 
-We answer the cube question for small sizes. We do not use Jepsen's paper, which we could not obtain; we rely on Georgiou's description of it.
+The review of Jepsen's paper in zbMATH Open~\cite{ZblJep} agrees: it reports that a $3\times5\times9$ box has an incomparable tiling of smallest volume, that at least six tiles are required, and that a cube of side $10$ has a tiling with seven tiles, and it ends ``Whether this is the smallest cube remains open.'' We answer the cube question for small sizes. We have not been able to read Jepsen's paper itself; we rely on Georgiou's description of it and on this review.
 
 \begin{theorem}\label{thm:main}
 Let $1\le n\le 9$. The $n\times n\times n$ cube cannot be tiled by $k\ge 2$ pairwise incomparable integer boxes.
@@ -55,7 +55,7 @@ The smallest cube that can be tiled by two or more pairwise incomparable integer
 
 \noindent\emph{Relation to ``non-trivial''.} Theorem~\ref{thm:main} excludes all tilings with at least two pieces, whether or not they are non-trivial in Georgiou's sense. So it is formally stronger than the statement that no cube of side at most $9$ has a non-trivial tiling, and that statement follows from it. We do not need to treat the trivial tilings separately, and our search does not distinguish them. (If all pieces have a full edge in the same direction, the tiling is a tiling of the $n\times n$ square by incomparable rectangles, which is impossible for $n\le 26$ by Georgiou's Theorem~1. We do not use this.)
 
-To our knowledge, and as stated open by Georgiou~\cite{Geo26}, Theorem~\ref{thm:main} and Corollary~\ref{cor:ten} are new. We cannot exclude that Jepsen's paper or other recreational literature already contains them.
+To our knowledge, and as stated open by Georgiou~\cite{Geo26} and by the review~\cite{ZblJep} of Jepsen's paper, Theorem~\ref{thm:main} and Corollary~\ref{cor:ten} are new. We cannot exclude that Jepsen's paper or other recreational literature already contains them.
 
 \medskip
 The proof is a search. Section~\ref{sec:search} describes it and proves that its two pruning rules are sound. Section~\ref{sec:second} describes a second program, and Section~\ref{sec:results} gives the results, including the smallest tileable boxes. Section~\ref{sec:caveats} lists what has not been checked. Section~\ref{sec:ai} describes the use of AI tools.
@@ -145,7 +145,7 @@ $9\times9\times9$ & the one box & none \\
 \end{table}
 
 \subsection{Three explicit tilings}
-Each tiling below has six pieces. A piece is written $(x,y,z;\,d_x,d_y,d_z)$, giving the corner with the least coordinates and the extents along the three axes. Each was checked by \texttt{verify.py}.
+Each tiling below has six pieces. A piece is written $(x,y,z;\,d_x,d_y,d_z)$, giving the corner with the least coordinates and the extents along the three axes. Each was checked by \texttt{verify.py}. According to the review~\cite{ZblJep}, Jepsen already showed that the $3\times5\times9$ box has an incomparable tiling of smallest volume; we include our tiling of it for completeness.
 
 \medskip\noindent\textbf{The box $3\times5\times9$} ($W=3$, $H=5$, $D=9$):
 \[
@@ -182,18 +182,24 @@ The $7\times7\times8$ tiling extends to a seven-piece tiling of $7\times7\times9
 \begin{itemize}
 \item The pruned mode, with volume pruning and symmetry breaking, was compared against the plain search only for boxes of size at most $7\times7\times7$, where every outcome was zero. The proof of Theorem~\ref{thm:main} for $n=8$ and $n=9$ depends on the soundness arguments of Section~\ref{sec:search}, which we believe are correct, and on the implementation of them. Section~\ref{sec:verify2} gives an independent confirmation for every $n\le9$ that does not depend on these arguments. Its $n=9$ SAT certificates cover $4007$ of the $4329$ candidate sets; the remaining $322$ are decided only by the DLX program.
 \item The sweep for boxes with $c=9$ is incomplete: only $28$ of the $44$ non-cube boxes, and the cube, were run.
-\item Jepsen's paper~\cite{Jep86} was not available to us. We rely on Georgiou~\cite{Geo26} for the statements that Jepsen has a seven-piece tiling of the $10$-cube and that no cube has a six-piece tiling. We did not reproduce his tiling. Corollary~\ref{cor:ten} depends on his construction.
+\item Jepsen's paper~\cite{Jep86} was not available to us. We rely on Georgiou~\cite{Geo26} and on the zbMATH review~\cite{ZblJep} for the statement that Jepsen has a seven-piece tiling of the $10$-cube, and on Georgiou alone for the statement that no cube has a six-piece tiling. We did not reproduce his tiling. Corollary~\ref{cor:ten} depends on his construction.
 \item All programs and proofs were written with AI assistance (Section~\ref{sec:ai}). The two search programs are separate code, but not the work of separate people.
 \item The programs use a fixed maximum side length ($16$ for the first, $12$ for the second) and were not run beyond the sizes stated.
 \end{itemize}
 
 \section{Use of AI tools}\label{sec:ai}
 
-This work was done with the AI system Claude (Anthropic) under the author's direction. The AI system found the approach, drafted the search programs and the proofs of soundness, ran the computations and drafted this text. The second implementation, the exact cover program, and the checker \texttt{verify.py} were written in separate AI-assisted sessions from the first program. ``Separately written'' means separate code, written without reusing the logic of the first; it does not mean written by different people. The author directed the project and takes responsibility for the claims, but did not verify the programs line by line.
+This work was done with the AI system Claude (Anthropic) under the author's direction. The AI system found the approach, drafted the search programs and the proofs of soundness, ran the computations and drafted this text. The second implementation, the exact cover program, and the checker \texttt{verify.py} were written in separate AI-assisted sessions from the first program. ``Separately written'' means separate code, written without reusing the logic of the first; it does not mean written by different people. The author directed the project and takes responsibility for the claims, but did not verify the programs line by line. The tool was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026. It was used because it made an exhaustive search with a separately written second program, and a certificate check, feasible for a single author. No AI tool is an author.
 
 \section*{Data and code availability}
-All sources, logs and the tilings are in the folder \texttt{incomparable-tiling} (sources in \texttt{src}, logs in \texttt{logs}, the cross-check script in \texttt{scripts}) of the public repository
+All sources, logs and the tilings are in the folder \texttt{results/incomparable-tiling} (sources in \texttt{src}, logs in \texttt{logs}, the cross-check script in \texttt{scripts}) of the public repository
 \begin{center}\url{https://github.com/BhavJain07/open-problems-results}\end{center}
+
+\section*{Disclosure statement}
+No potential conflict of interest was reported by the author.
+
+\section*{Funding}
+No funding was received for this work.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

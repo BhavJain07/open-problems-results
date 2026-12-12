@@ -1,0 +1,66 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AmirzadeSadeghi17}
+Farzane Amirzade and Mohammad-Reza Sadeghi, \emph{Lower bounds on the lifting
+  degree of single-edge and multiple-edge {QC-LDPC} codes by difference
+  matrices}, 2017, arXiv:1709.00825.
+
+\bibitem{Biere20}
+Armin Biere, Katalin Fazekas, Mathias Fleury, and Maximilian Heisinger,
+  \emph{{CaDiCaL}, {Kissat}, {Paracooba}, {Plingeling} and {Treengeling}
+  entering the {SAT} competition 2020}, Proceedings of SAT Competition 2020:
+  Solver and Benchmark Descriptions, Department of Computer Science Report
+  Series B, vol. B-2020-1, University of Helsinki, 2020.
+
+\bibitem{Fossorier04}
+Marc P.~C. Fossorier, \emph{Quasi-cyclic low-density parity-check codes from
+  circulant permutation matrices}, IEEE Trans. Inform. Theory \textbf{50}
+  (2004), no.~8, 1788--1793.
+
+\bibitem{KarimiBanihashemi13}
+Mohsen Karimi and Amir~H. Banihashemi, \emph{On the girth of quasi-cyclic
+  protograph {LDPC} codes}, IEEE Trans. Inform. Theory \textbf{59} (2013),
+  no.~7, 4542--4552.
+
+\bibitem{RichardsonKudekar18}
+Thomas Richardson and Shrinivas Kudekar, \emph{Design of low-density parity
+  check codes for {5G} new radio}, IEEE Commun. Mag. \textbf{56} (2018), no.~3,
+  28--34.
+
+\bibitem{TanHeuleMyreen21}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{{cake\_lpr}:
+  verified propagation redundancy checking in {CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in
+  Computer Science, 2021, pp.~223--241.
+
+\bibitem{TBS16}
+Alireza Tasdighi, Amir~H. Banihashemi, and Mohammad-Reza Sadeghi,
+  \emph{Efficient search of girth-optimal {QC-LDPC} codes}, IEEE Trans. Inform.
+  Theory \textbf{62} (2016), no.~4, 1552--1564.
+
+\bibitem{TBS17}
+\bysame, \emph{Symmetrical constructions for regular girth-8 {QC-LDPC} codes},
+  IEEE Trans. Commun. \textbf{65} (2017), no.~1.
+
+\bibitem{TasdighiBoutillon20}
+Alireza Tasdighi and Emmanuel Boutillon, \emph{Integer ring sieve for
+  constructing compact {QC-LDPC} codes with girths 8, 10, and 12}, 2020,
+  arXiv:2003.08707.
+
+\bibitem{XWMY24}
+Haoran Xiong, Guanghui Wang, Zhiming Ma, and Guiying Yan, \emph{On the lifting
+  degree of girth-8 {QC-LDPC} codes}, 2024, arXiv:2412.02526.
+
+\bibitem{ZSLF24}
+Guohua Zhang, Aijing Sun, Ling Liu, and Yi~Fang, \emph{Short regular girth-8
+  {QC-LDPC} codes from exponent matrices with vertical symmetry}, 2024,
+  arXiv:2404.14962.
+
+\end{thebibliography}

@@ -1,0 +1,211 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb}
+\let\proof\relax\let\endproof\relax
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Nmin}{N_{\min}}
+\setcounter{MaxMatrixCols}{12}
+
+\begin{document}
+\title{Exact Minimum Circulant Sizes for Fully Connected QC-LDPC Codes of Girth 8 and 10}
+\author{Bhav~Jain%
+\thanks{B. Jain is an independent researcher, Boca Raton, FL, USA (e-mail: bhavjain7@gmail.com).}}
+\markboth{IEEE Communications Letters (submitted)}{Jain: Exact Minimum Circulant Sizes for QC-LDPC Codes of Girth 8 and 10}
+\maketitle
+
+\begin{abstract}
+A fully connected quasi-cyclic LDPC code is given by a $J\times L$ exponent matrix modulo $p$. Let $\Nmin(J,L,g)$ be the smallest circulant size $p$ for which some exponent matrix has Tanner-graph girth at least $g$. By exhaustive search with a symmetry reduction proved sound, we show $\Nmin(3,7,10)=133$, so the matrix of Tasdighi and Boutillon is optimal; $\Nmin(3,10,8)=35$, $\Nmin(3,11,8)=40$, $\Nmin(4,4,8)=15$; $\Nmin(4,5,8)=20$, $\Nmin(4,6,8)=21$, $\Nmin(4,8,8)=35$, improving the best known sizes; $\Nmin(4,7,8)=29$; and $\Nmin(4,9,8)\ge 36$. Published values are reproduced. The lower bounds are computational, not formally certified.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Low-density parity-check (LDPC) codes, quasi-cyclic codes, girth, lifting degree, exhaustive search.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Quasi-cyclic low-density parity-check (QC-LDPC) codes are used in 5G New Radio~\cite{RichardsonKudekar18}, in Wi-Fi and in storage systems, because their parity-check matrices are built from circulant permutation matrices and can be encoded and decoded with simple hardware. The code is specified by an exponent matrix $E=(e_{rj})\in\Z_p^{J\times L}$: block $(r,j)$ of the parity-check matrix is the $p\times p$ circulant permutation matrix that cyclically shifts by $e_{rj}$. We consider the fully connected case, in which the base matrix is all ones and every block is a single circulant. The Tanner graph has $Lp$ variable nodes of degree $J$ and $Jp$ check nodes of degree $L$. Short cycles in the Tanner graph harm iterative decoding, so one wants girth at least $8$ or $10$.
+
+Fossorier~\cite{Fossorier04} gave the condition under which a cycle exists in terms of alternating sums of exponents. The circulant size $p$ is also the lifting degree, and it controls block length, memory and latency. Let
+\begin{multline*}
+\Nmin(J,L,g)=\min\{p:\ \text{some } E\in\Z_p^{J\times L}\\ \text{has Tanner-graph girth}\ge g\}.
+\end{multline*}
+Existence is not monotone in $p$ in general, so the minimum is over those $p$ for which a matrix exists, and ``$p<\Nmin$ is excluded'' means that every $p$ from the starting bound to $\Nmin-1$ was excluded separately.
+
+The classical lower bounds are as follows. For girth $8$, $p\ge (J-1)(L-1)+1$ (Fossorier; Karimi and Banihashemi~\cite{KarimiBanihashemi13}), which is $2L-1$ for $J=3$. For $J=3$ and girth $10$, counting the $3L(L-1)$ distinct differences gives $p\ge 3L(L-1)+1$ (Amirzade and Sadeghi~\cite{AmirzadeSadeghi17}). For $(3,L)$ at girth $8$ there is also a quadratic bound due to Xiong, Wang, Ma and Yan~\cite{XWMY24}.
+
+Tasdighi, Banihashemi and Sadeghi~\cite{TBS16} reported exhaustive minima for $(3,n)$: girth $8$ for $n=4,\dots,9$ and girth $10$ for $n=4,5,6$ (values $37,61,91$). I did not have access to the text of that paper; the values from it that I use are as quoted in later literature (for example in~\cite{AmirzadeSadeghi17}), and I reproduce them independently. Tasdighi and Boutillon~\cite{TasdighiBoutillon20} gave the best known sizes for larger parameters by a greedy sieve (upper bounds only), among them $133$ for $(3,7)$ at girth $10$ and corrected a lower bound for $J>3$ at girth $10$. For $J=4$ at girth $8$, the best published sizes come from~\cite{TBS17} and~\cite{ZSLF24}; I found no exhaustive minima for $J=4$, and no certified (SAT or ILP) value for any cell, in the 2025--2026 literature I searched.
+
+\section{Results}
+
+\begin{theorem}\label{thm:main}
+The following hold, where $\Nmin=\Nmin(J,L,g)$.
+\begin{enumerate}
+\item $\Nmin(3,7,10)=133$; in particular the matrix of Tasdighi and Boutillon is optimal.
+\item $\Nmin(3,10,8)=35$, $\Nmin(3,11,8)=40$ and $\Nmin(4,4,8)=15$.
+\item $\Nmin(4,5,8)=20$, $\Nmin(4,6,8)=21$ and $\Nmin(4,8,8)=35$.
+\item $\Nmin(4,7,8)=29$.
+\item $\Nmin(4,9,8)\ge 36$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:main} compares with the published values, as recorded in my novelty check. The values in~(3) improve the smallest published sizes ($21$, $24$, $39$ respectively). The size $21$ for $(4,5)$ is the ``current smallest'' of~\cite{ZSLF24}, and $23$ is the value of~\cite{TBS17}; for $(4,7)$ the values $29$ and $30$ come from~\cite{ZSLF24} and~\cite{TBS17}; for $(4,8)$, $39$ is from~\cite{TBS17} and $53$ is a structured construction in~\cite{ZSLF24}; for $(4,9)$, $48$ is from~\cite{TBS17}. The value for $(4,4)$ was not compared with a published upper bound, since I found no table for it. The $J=4$ values of~\cite{TBS17} are quoted as they appear in~\cite{ZSLF24}, Table~I.
+
+\begin{table*}[!t]
+\centering
+\caption{Minimum circulant size $\Nmin(J,L,g)$. ``Before'' is the best published value found (an exhaustive minimum only for the rows marked TBS16). Bold entries are new.}\label{tab:main}
+\small
+\begin{tabular}{@{}llllp{6.2cm}@{}}
+\toprule
+$(J,L)$ & $g$ & Before & This work & Status\\
+\midrule
+$(3,4)$ & 8 & 9 (TBS16) & 9 & reproduced\\
+$(3,5)$ & 8 & 13 (TBS16) & 13 & reproduced\\
+$(3,6)$ & 8 & 18 (TBS16) & 18 & reproduced\\
+$(3,7)$ & 8 & 21 (TBS16) & 21 & reproduced\\
+$(3,8)$ & 8 & 25 (TBS16) & 25 & reproduced\\
+$(3,9)$ & 8 & 30 (TBS16) & 30 & reproduced\\
+$(3,10)$ & 8 & none; lower bound 21~\cite{XWMY24} & \textbf{35} & new exact value\\
+$(3,11)$ & 8 & none; lower bound 23 & \textbf{40} & new exact value\\
+$(4,4)$ & 8 & no table found & \textbf{15} & new exact value\\
+$(4,5)$ & 8 & 21~\cite{ZSLF24}; 23~\cite{TBS17} & \textbf{20} & improved; exact\\
+$(4,6)$ & 8 & 24~\cite{TBS17} & \textbf{21} & improved; exact\\
+$(4,7)$ & 8 & 29~\cite{ZSLF24}; 30~\cite{TBS17} & 29 & $29$ proved optimal\\
+$(4,8)$ & 8 & 39~\cite{TBS17}; 53~\cite{ZSLF24} & \textbf{35} & improved by $4$; exact\\
+$(4,9)$ & 8 & 48~\cite{TBS17} & $\ge \mathbf{36}$ & every $p\in[25,35]$ excluded; window $36$--$48$ open\\
+\midrule
+$(3,4),(3,5),(3,6)$ & 10 & 37, 61, 91 & 37, 61, 91 & reproduced; class counts $1,4,2$\\
+$(3,7)$ & 10 & 133 (upper bound~\cite{TasdighiBoutillon20}) & \textbf{133} & every $p\in[127,132]$ excluded; $133$ optimal\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+For girth $10$ and $(3,4),(3,5),(3,6)$ the search reproduces $37,61,91$. The first $(3,6)$ solution found at $p=91$ is exactly the matrix printed in Table~IV of Amirzade and Sadeghi~\cite{AmirzadeSadeghi17}, and a full enumeration of isomorphism classes gives $1$, $4$, $2$ classes respectively, which agrees with~\cite{AmirzadeSadeghi17}. According to that paper, the counts ($3$ and $1$) given in the 2016 paper for the second and third case are incomplete; as I did not read the 2016 paper, I take this only from~\cite{AmirzadeSadeghi17}. Isomorphism classes were not enumerated at the new exact cells.
+
+\section{The exponent matrices}
+
+Row $0$ and column $0$ are normalised to $0$. Each matrix below was checked by an independent program (Section~\ref{sec:verify}).
+
+Table~\ref{tab:mat} lists the matrices.
+
+
+The $(3,7)$ girth-$10$ matrix is the published one of Tasdighi and Boutillon~\cite{TasdighiBoutillon20} (rows $0$, $g$, $12g$ modulo $133$), re-verified here. The matrices for $(3,4)$--$(3,9)$ are in the data repository.
+
+\section{Method}\label{sec:method}
+
+The search is exhaustive over exponent matrices up to the symmetries below. For each $(J,L,g)$ and each $p$ it decides whether a matrix of girth $\ge g$ exists.
+
+\subsection{Model for \texorpdfstring{$J=3$}{J=3}}
+Normalise row $0$ and column $0$ to $0$. Column $j$ then becomes a point $(x_j,y_j)\in\Z_p^2$ (its entries in rows $1$ and $2$), and we put $z_j=y_j-x_j$. Fossorier's analysis of short cycles translates as follows.
+\begin{itemize}
+\item \emph{No $4$-cycles:} the $x_j$ are distinct, the $y_j$ are distinct, and the $z_j$ are distinct.
+\item \emph{No $6$-cycles:} for distinct columns $i,j,k$, $x_i+z_k\ne y_j$. Geometrically, the vertical line through one point, the horizontal line through a second and the slope-$1$ line through a third are never concurrent.
+\item \emph{No $8$-cycles (girth $10$ only):} the $3L(L-1)$ ordered differences $x_i-x_j$, $y_i-y_j$, $z_i-z_j$ ($i\neq j$) are pairwise distinct. Any two of the three row pairs share a row, so an $8$-cycle through three rows equates differences from two different projections, and an $8$-cycle through two rows equates two differences within one projection. For even $p$, the value $p/2$ is excluded since $d=-d$.
+\end{itemize}
+
+The program \texttt{g3.c} places the points one at a time, keeping bitsets of the forbidden $x$, $y$ and $z$ values. A separate, generic program \texttt{gj.c} handles $J=3,4,5$ at girth $8$: it excludes $6$-cycles via Fossorier's condition on every ordered row triple and every pair of earlier columns, and it was used for all $J=4$ cells. A third program, \texttt{brute.c}, uses no symmetry beyond normalising row $0$ and column $0$ and checks Fossorier's condition literally.
+
+\subsection{Symmetry reduction and soundness}
+The following operations map a solution to a solution (the Tanner graphs are isomorphic): (1) adding a constant to a row or to a column; (2) permuting rows or columns; (3) multiplying every exponent by a unit $u\in\Z_p^\times$, which relabels $r\mapsto ur$ inside each circulant block.
+
+\begin{lemma}[Soundness]\label{lem:sound}
+Suppose some solution $E$ (girth $\ge g$) exists at size $p$. Then the search at $p$ finds a solution.
+\end{lemma}
+\begin{proof}
+Write $f_{rt}(b)=e_{rb}-e_{tb}$ for rows $r\ne t$. After adding constants to columns, a solution is the same as a set of $L$ columns of differences.
+
+\emph{Branch U: some difference $f_{rt}(b)-f_{rt}(a)$ between two columns $a,b$ in some row pair $(r,t)$ is a unit.} Permute rows so that $(r,t)$ becomes $(0,1)$, translate column $a$ to $0$ (and row $0$ to $0$), and scale by the inverse of the difference. Then column $b$ has $e_{1b}=1$. Sort columns $1,\dots,L-1$ by $e_1$ (as integers in $1,\dots,p-1$); then column $1$ has $e_1=1$. Each such \emph{normal form} comes from a triple (ordered column pair, row permutation) of $E$. Among all normal forms of $E$ the search keeps only the one whose column $1$ is lexicographically smallest in $(e_2,\dots,e_{J-1})$. A partial assignment is pruned if some pair of already placed columns, under some row permutation, yields a normal form with strictly smaller column $1$. The kept representative is never pruned: a smaller value from one of its own pairs would contradict its minimality, and pruning inspects only placed columns, whose normal forms are normal forms of the representative itself.
+
+\emph{Branch N (composite $p$ only): no difference is a unit.} Every entry of the normalised matrix is a difference against column $0$, hence a non-unit. The search is run again with all units forbidden among the entries; this is a relaxation of the condition and therefore sound. At girth $10$, branch N is empty by counting whenever the number of non-units is smaller than $3L(L-1)$; this holds for $p=128,\dots,132$ with $L=7$.
+
+\emph{Pruning.} Columns are sorted by $e_1$. A node is cut when fewer admissible $e_1$ values remain above the current one than there are columns left to place; the forbidden sets only grow with depth, so this cut removes no solution extending the node.
+\end{proof}
+
+For each cell, every $p$ from the classical lower bound upward is searched separately; the first $p$ at which a solution is found is $\Nmin$, and it is certified by exhibiting the matrix. This is what ``exact'' means in Table~\ref{tab:main}. The scans start from $2L-1$ for $J=3$ at girth $8$, from $127$ for $(3,7)$ at girth $10$, and from the cell-specific starts recorded in the logs for $J=4$. Typical costs: $(4,8)$ at $p=34$ took $1756$\,s and $8.7\cdot10^8$ nodes; $(3,11)$ at $p=39$ took $867$\,s and $3.8\cdot10^9$ nodes; $(3,7)$ at girth $10$ took about $4.1$ core-hours and $2.5\cdot10^{10}$ nodes in total over $p=127,\dots,132$.
+
+\subsection{Cycle conditions}
+A cycle of length $2k$ in the Tanner graph corresponds to a closed walk through block columns $j_1,\dots,j_k$ and block rows $r_1,\dots,r_k$ with $j_i\ne j_{i+1}$ and $r_i\ne r_{i+1}$ (indices cyclic) such that
+\[
+\sum_{i=1}^{k}\bigl(e_{r_i j_i}-e_{r_{i+1} j_i}\bigr)\equiv 0 \pmod p,
+\]
+which is Fossorier's condition~\cite{Fossorier04}. A matrix has girth $\ge 8$ if this has no solution for $k=2,3$, and girth $\ge 10$ if it has none for $k=2,3,4$. The three bullets of the model above are these conditions specialised to $J=3$ with row $0$ and column $0$ normalised. Note that the third bullet (pairwise distinct differences) is only needed for girth $10$; girth $8$ requires only the first two. The girth-$10$ bound $p\ge 3L(L-1)+1$ follows because the $3L(L-1)$ ordered differences must be distinct nonzero residues.
+
+\subsection{Excluded ranges}
+Table~\ref{tab:ranges} lists, for each new cell, the range of $p$ excluded by exhaustive search (one run per $p$) and the first size at which a matrix exists.
+
+\begin{table}[!t]
+\centering
+\caption{Sizes excluded by exhaustive search and first size with a solution.}\label{tab:ranges}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$(J,L)$ & $g$ & Every $p$ excluded in & First solution\\
+\midrule
+$(3,10)$ & 8 & $[19,34]$ & $35$\\
+$(3,11)$ & 8 & $[21,39]$ & $40$\\
+$(4,4)$ & 8 & $[10,14]$ & $15$\\
+$(4,5)$ & 8 & $[13,19]$ & $20$\\
+$(4,6)$ & 8 & $[16,20]$ & $21$\\
+$(4,7)$ & 8 & $[19,28]$ & $29$\\
+$(4,8)$ & 8 & $[22,34]$ & $35$\\
+$(4,9)$ & 8 & $[25,35]$ & not found; scan stopped\\
+$(3,7)$ & 10 & $[127,132]$ & $133$ (published matrix)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification}\label{sec:verify}
+
+\emph{Independent girth checker.} The script \texttt{verify\_girth.py} expands each exponent matrix into the full binary $Jp\times Lp$ parity-check matrix and computes the girth of the Tanner graph by breadth-first search from every vertex. It does not use Fossorier's condition. It reports girth $8$ for each girth-$8$ matrix above and girth $10$ for the $(3,7)$ matrix. As a negative control, the $(3,10)$ matrix reduced to $p=34$ gives girth $6$, so the checker does detect violations.
+
+\emph{Agreement of three programs.} On $89$ cells ($(3,L)$ at girth $8$, $L=4,\dots,8$, every $p$ from $2L-1$ to about $L^2/2+L$), \texttt{g3} with canonical pruning, \texttt{g3} with the orbit pruning switched off, and \texttt{gj} agree on satisfiability. The symmetry-free \texttt{brute.c} agrees with the others on all $44$ cells for which it finished; two brute-force runs, $(3,6)$ at $p=16$ and $17$, timed out.
+
+\emph{Certified small cases.} An independent CNF encoding (with its own symmetry breaking for prime $p$) was solved with CaDiCaL~\cite{Biere20} and the LRAT proofs were checked with the verified checker \texttt{cake\_lpr}~\cite{TanHeuleMyreen21}. Unsatisfiability is verified for $(3,4)$ at $p=7$, $(3,5)$ at $p=11$, $(3,6)$ at $p=17$, $(3,7)$ at $p=19$ and $(3,8)$ at $p=23$; the last proof is $1.3$\,GB and took $6$ minutes to check, and the proofs were deleted after checking. The same encoding is satisfiable at $(3,4)$, $p=11$; $(3,5)$, $p=13$; $(3,7)$, $p=23$; and $(3,8)$, $p=29$. Proof size grows about $20$ times per step in $L$, so LRAT does not scale to the new cells.
+
+\emph{Reproduction of published results.} The search reproduces $9,13,18,21,25,30$ for $(3,n)$ at girth $8$, $n=4,\dots,9$, which match the values commonly quoted from~\cite{TBS16}, and $37,61,91$ at girth $10$ for $n=4,5,6$, including the isomorphism class counts and the printed matrix mentioned above.
+
+\section{Trust base}
+
+I state plainly what the new results rest on. The lower-bound halves of the new exact values, namely the exclusion of every $p<\Nmin$ for $(3,10)$, $(3,11)$, $(4,4)$--$(4,8)$ and $(3,7)$ at girth $10$, and the bound for $(4,9)$, rest on (i) the exhaustive C search, (ii) the soundness argument of Lemma~\ref{lem:sound} for the symmetry reduction, and (iii) the cross-validation by a second and a third program on smaller cells. They do \emph{not} rest on formal certificates. Formal LRAT certificates exist only for the five small unsatisfiable cases listed above. A bug in the pruning, an error in the soundness argument, or a mistake shared by the programs could invalidate a lower bound. The upper-bound halves (existence at $\Nmin$) are different: they are certified by the matrices printed above and the independent breadth-first-search checker, and anyone can recheck them in seconds. The $(3,11)$ log was produced with two earlier builds of \texttt{g3} implementing the same logic (the build before the viable-$x$ lookahead for $p\le35$, the bitset version for $p\ge36$); all other $(3,L)$ logs at girth $8$ use the final build.
+
+\section{Open cells}
+
+\begin{itemize}
+\item $(3,12)$ at girth $8$ was not attempted: extrapolating about a factor $2$ per unit of $p$, the cost is tens of core-hours.
+\item $(3,8)$ at girth $10$ is open in the window $169\le \Nmin\le 181$ (the upper bound $181$ is from~\cite{TasdighiBoutillon20}); it was not attempted and would cost far more than $(3,7)$.
+\item $(4,9)$ at girth $8$: every $p\in[25,35]$ is excluded (the case $p=35$ took $2346$\,s), so $36\le \Nmin\le 48$. The scan was stopped at $p=36$ for time.
+\end{itemize}
+
+\begin{table*}[!t]
+\centering
+\caption{Exponent matrices attaining $\Nmin$ (row $0$ and column $0$ normalised to $0$).}\label{tab:mat}
+\footnotesize\setlength{\arraycolsep}{3pt}
+\begin{align*}
+&(3,10),\ g=8,\ p=35: &&\begin{pmatrix}0&0&0&0&0&0&0&0&0&0\\0&1&3&12&16&25&27&28&30&33\\0&2&6&32&14&5&9&11&22&24\end{pmatrix}\\[0pt]
+&(3,11),\ g=8,\ p=40: &&\begin{pmatrix}0&0&0&0&0&0&0&0&0&0&0\\0&1&3&5&8&12&16&19&21&23&24\\0&2&7&18&33&15&38&39&10&31&35\end{pmatrix}\\[0pt]
+&(3,7),\ g=10,\ p=133: &&\begin{pmatrix}0&0&0&0&0&0&0\\0&1&3&32&38&42&116\\0&12&36&118&57&105&62\end{pmatrix}
+\end{align*}
+\begin{align*}
+&(4,4),\ p=15: &&\begin{pmatrix}0&0&0&0\\0&1&4&5\\0&2&7&9\\0&3&11&14\end{pmatrix}
+\qquad
+(4,5),\ p=20:\ \begin{pmatrix}0&0&0&0&0\\0&1&6&11&13\\0&2&4&8&5\\0&3&10&19&18\end{pmatrix}\\[0pt]
+&(4,6),\ p=21: &&\begin{pmatrix}0&0&0&0&0&0\\0&1&2&4&12&17\\0&3&8&20&5&9\\0&6&10&16&19&18\end{pmatrix}\\[0pt]
+&(4,7),\ p=29: &&\begin{pmatrix}0&0&0&0&0&0&0\\0&1&5&13&16&23&25\\0&2&12&11&10&15&18\\0&3&17&24&26&9&14\end{pmatrix}\\[0pt]
+&(4,8),\ p=35: &&\begin{pmatrix}0&0&0&0&0&0&0&0\\0&1&4&7&12&13&17&21\\0&2&10&33&16&20&9&32\\0&3&24&5&28&8&26&18\end{pmatrix}
+\end{align*}
+\end{table*}
+\section*{Acknowledgment}
+\emph{Use of AI tools.} The search programs, the symmetry reduction, the CNF encodings and the first drafts of the proofs and of this note were produced by an AI system (Anthropic Claude) under the author's direction. The claims and the references were re-checked in separate AI-assisted sessions, and the bibliographic data were compared with Crossref and arXiv. The girth-checker and the LRAT-checked small cases give independent confirmation of the programs, but, as stated in the section on the trust base, the new lower bounds are not formally certified. The AI system used was Anthropic's Claude (Claude Opus models, through Claude Code, December 2026). It was used throughout the work: for the search programs, the symmetry reduction and its soundness proof (Lemma~\ref{lem:sound}), the CNF encodings, running the computations and drafting the text. The author directed the work, checked the results against the independent checks of Section~\ref{sec:verify}, and takes full responsibility for the content.
+
+\section*{Data Availability}
+The programs, the logs, the exponent matrices and the scripts to reproduce every scan are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/qc-ldpc}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

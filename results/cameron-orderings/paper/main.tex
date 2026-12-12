@@ -339,6 +339,8 @@ $q$ & $n$ & orbits & compatible orderings & rule orbits \\
 \end{itemize}
 The enumerations for $q\le3$ take at most a few seconds on one core; for example, $(3,4)$ takes $0.03$ seconds and $(3,5)$ less than one second. The case $(4,3)$ took less than half an hour on one core. The $n=2$ counts agree with the formula in Remark~\ref{rem:n2}.
 
+\subsection*{Use of AI tools} The programs of this section, the proofs and the first draft of the text were produced with substantial assistance from an AI system; Section~\ref{sec:ai} states exactly how, and what was checked.
+
 \section{Proofs of the main theorems}\label{sec:proofs}
 
 \begin{theorem}\label{thm:reduction}
@@ -388,9 +390,16 @@ For every prime power $q$ and every $n\ge4$, the number of compatible orderings 
 The non-rule compatible orderings of $\FF_q^3$ might be the source of a counterexample for larger fields. For $q\le3$ none of them extends, but we have no conceptual proof of this, so the conjecture for $q\ge4$ rests only on the analogy.
 
 \section{Use of AI tools}\label{sec:ai}
-The rule-order family, the proofs, the programs and the first draft of this paper were produced by an AI system (Anthropic Claude) under the author's direction. The proofs were re-checked line by line, and the computations were re-run and cross-checked with independent implementations, in separate AI-assisted sessions. The author takes responsibility for the content. The computational part of Theorem~\ref{thm:main}, the statement that every compatible ordering of $\FF_2^4$ and $\FF_3^4$ is a rule order, rests on the correctness of the enumeration programs. That correctness is supported by the agreement of two independent implementations.
+The rule-order family, the proofs, the programs and the first draft of this paper were produced by an AI system (Anthropic's Claude, mainly Claude Opus 5.5 used through Claude Code, December 2026) under the author's direction. The proofs were re-checked line by line, and the computations were re-run and cross-checked with independent implementations, in separate AI-assisted sessions. The author takes responsibility for the content. The computational part of Theorem~\ref{thm:main}, the statement that every compatible ordering of $\FF_2^4$ and $\FF_3^4$ is a rule order, rests on the correctness of the enumeration programs. That correctness is supported by the agreement of two independent implementations.
 
-\section*{Data availability}
+\section*{Statements and Declarations}
+\subsection*{Funding} No funding was received for this work.
+
+\subsection*{Competing interests} The author has no competing interests to declare.
+
+\subsection*{Use of AI tools} See Section~\ref{sec:ai} and the end of Section~\ref{sec:computation}.
+
+\subsection*{Data availability}
 The programs (\texttt{compat.c}, \texttt{check\_direct.py}, \texttt{families.py}, \texttt{formula.py}, \texttt{restr.py}, \texttt{lexcheck.py}, \texttt{injcheck.py}) and the lists of canonical representatives are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{cameron-orderings}. The orbit counts are reproduced by \texttt{compat q n} and \texttt{check\_direct.py q n}.
 
 \bibliographystyle{amsplain}

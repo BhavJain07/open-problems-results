@@ -174,10 +174,18 @@ For $(3,8,10)$ the search returns first and second rows; a separate program comp
 \end{itemize}
 
 \section{Use of AI tools}\label{sec:ai}
-The reductions, the programs, the SAT encodings and the first drafts of the proofs were produced by an AI system (Anthropic Claude) under the author's direction. The claims and the references were re-checked in separate AI-assisted sessions. The unsatisfiability proofs are checked by a formally verified checker, but the correctness of the encoding (Lemma~\ref{lem:depth2}) rests on the argument given above and on the agreement of the independent search and of the validation runs.
+The reductions, the programs, the SAT encodings and the first drafts of the proofs were produced by an AI system (Anthropic Claude) under the author's direction. The claims and the references were re-checked in separate AI-assisted sessions. The unsatisfiability proofs are checked by a formally verified checker, but the correctness of the encoding (Lemma~\ref{lem:depth2}) rests on the argument given above and on the agreement of the independent search and of the validation runs. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026; it was used to write and run the programs, to find and draft the arguments, and to draft the text, because this made an exhaustive, independently cross-checked computation feasible for a single author. The author directed the work, checked the results reported here against the independent checks described above, and takes full responsibility for the content. No AI tool is an author.
 
-\section*{Data availability}
-The CNF files, LRAT proofs with checksums, the programs and the logs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{digital-nets}. A proof is checked with \texttt{cake\_lpr formula.cnf proof.lrat}.
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The CNF files, LRAT proofs with checksums, the programs and the logs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/digital-nets}. A proof is checked with \texttt{cake\_lpr formula.cnf proof.lrat}.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

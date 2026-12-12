@@ -1,0 +1,35 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{Barnes79}
+F.~W. Barnes, \emph{Packing the maximum number of {$m\times n$} tiles in a
+  large {$p\times q$} rectangle}, Discrete Math. \textbf{26} (1979), no.~2,
+  93--100.
+
+\bibitem{BLM10}
+E.~G. Birgin, R.~D. Lobato, and R.~Morabito, \emph{An effective recursive
+  partitioning approach for the packing of identical rectangles in a
+  rectangle}, J. Oper. Res. Soc. \textbf{61} (2010), no.~2, 306--320.
+
+\bibitem{LLM03}
+L.~Lins, S.~Lins, and R.~Morabito, \emph{An {$L$}-approach for packing
+  {$(\ell,w)$}-rectangles into rectangular and {$L$}-shaped pieces}, J. Oper.
+  Res. Soc. \textbf{54} (2003), no.~7, 777--789.
+
+\bibitem{Lobato}
+R.~D. Lobato, \emph{Packing identical rectangles in a rectangle: Cover {III}},
+  2026, \url{http://lobato.it/packing/cover3.php}; file
+  \texttt{CoverIIIB\_updated.txt}, last updated 11 February 2009; accessed 7
+  December 2026.
+
+\bibitem{Marenco26}
+Javier Marenco, \emph{Column (and row) generation algorithms for the pallet
+  loading problem}, Discrete Optim. \textbf{59} (2026), Article 100927.
+
+\end{thebibliography}

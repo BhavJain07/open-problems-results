@@ -1,0 +1,56 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{BierbrauerEdelSchmid02}
+J\"urgen Bierbrauer, Yves Edel, and Wolfgang~Ch. Schmid, \emph{Coding-theoretic
+  constructions for $(t,m,s)$-nets and ordered orthogonal arrays}, J. Combin.
+  Des. \textbf{10} (2002), no.~6, 403--418.
+
+\bibitem{Biere20}
+Armin Biere, Katalin Fazekas, Mathias Fleury, and Maximilian Heisinger,
+  \emph{{CaDiCaL}, {Kissat}, {Paracooba}, {Plingeling} and {Treengeling}
+  entering the {SAT} competition 2020}, Proceedings of SAT Competition 2020:
+  Solver and Benchmark Descriptions, Department of Computer Science Report
+  Series B, vol. B-2020-1, University of Helsinki, 2020, pp.~51--53.
+
+\bibitem{CruzFilipe17}
+Lu{\'\i}s Cruz-Filipe, Marijn J.~H. Heule, Warren~A. Hunt, Matt Kaufmann, and
+  Peter Schneider-Kamp, \emph{Efficient certified {RAT} verification},
+  Automated Deduction -- CADE 26, Lecture Notes in Computer Science, 2017,
+  pp.~220--236.
+
+\bibitem{Griesmer60}
+James~H. Griesmer, \emph{A bound for error-correcting codes}, IBM J. Res.
+  Develop. \textbf{4} (1960), no.~5, 532--542.
+
+\bibitem{Niederreiter87}
+Harald Niederreiter, \emph{Point sets and sequences with small discrepancy},
+  Monatsh. Math. \textbf{104} (1987), no.~4, 273--337.
+
+\bibitem{MinT}
+Rudolf Sch\"urer and Wolfgang~Ch. Schmid, \emph{{MinT}: the database of optimal
+  $(t,m,s)$-net, $(t,s)$-sequence, orthogonal array, and linear code
+  parameters}, \url{https://mint.sbg.ac.at}, Database last updated 2024-09-05;
+  accessed December 2026.
+
+\bibitem{SchmidSchuerer05}
+\bysame, \emph{{MinT}: a database for optimal net parameters}, Monte Carlo and
+  Quasi-Monte Carlo Methods 2004, Springer, Berlin, 2006, pp.~457--469.
+
+\bibitem{SchmidSchuerer09}
+\bysame, \emph{{MinT}---new features and new results}, Monte Carlo and
+  Quasi-Monte Carlo Methods 2008, Springer, Berlin, 2009, pp.~171--189.
+
+\bibitem{TanHeuleMyreen21}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{{cake\_lpr}:
+  verified propagation redundancy checking in {CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in
+  Computer Science, 2021, pp.~223--241.
+
+\end{thebibliography}

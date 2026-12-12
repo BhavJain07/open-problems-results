@@ -84,13 +84,13 @@ A counterexample would have to be among the remaining $525$ instances ($683-158$
 \section{Prior work and novelty}
 Lobato's list has not changed since 2009, and a web search on 2026-12-07 found no newer certification of Cover IIIB instances. We know of one recent paper that may overlap: Marenco~\cite{Marenco26} presents column and row generation algorithms for the pallet loading problem and is reported to solve some previously open instances. We could not access the journal full text, so we could not compare its list of instances with ours, and some overlap is possible. Marenco's approach is based on integer programming; ours is exhaustive search with waste bounds. We make no claim that these $158$ instances were open at the time of writing beyond the status of Lobato's page~\cite{Lobato}.
 
-\section{Use of AI tools}
-The solver, checker, scripts and first drafts of this note were produced by an AI system (Anthropic Claude) under the author's direction. The checker has not been formally verified, and the references were checked against Crossref.
+\section{Use of AI tools in the research}
+The solver, checker, scripts and first drafts of this note were produced by an AI system (Anthropic Claude) under the author's direction. The checker has not been formally verified, and the references were checked against Crossref. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026; it was used to write and run the programs, to find and draft the arguments, and to draft the text, because this made an exhaustive, independently cross-checked computation feasible for a single author.
 
 \section*{Data availability}
-The instance list, witness packings, run logs, solver and checker sources are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{pallet-loading}.
+The instance list, witness packings, run logs, solver and checker sources are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/pallet-loading}.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \caption{The $158$ instances proved optimal. For each, columns give $L,W,l,w$ and the optimum $N^*=\mathrm{LB}$; the previous upper bound was $N^*+1$.}\label{tab:list}
 \tiny
@@ -142,6 +142,15 @@ $L$&$W$&$l$&$w$&$N^*$&$L$&$W$&$l$&$w$&$N^*$&$L$&$W$&$l$&$w$&$N^*$&$L$&$W$&$l$&$w
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used Anthropic's Claude (Claude Opus models, through Claude Code) in order to write the solver, the checker and the scripts, to run the computations, and to draft the text of the manuscript, as described in the section on the use of AI tools in the research. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}
