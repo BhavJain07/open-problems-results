@@ -1,0 +1,505 @@
+{
+  "state": "MN",
+  "name": "Minnesota",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "2026 Minnesota Statutes (revisor.mn.gov), including 2023 c 62, 2024 c 112 and 2025 c 39 amendments",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "Minn. Stat. § 645.15; § 645.151",
+    "url": "https://www.revisor.mn.gov/statutes/cite/645.15",
+    "quote": "the time ... shall be computed so as to exclude the first and include the last day of the prescribed or fixed period or duration of time. When the last day of the period falls on Saturday, Sunday, or a legal holiday, that day shall be omitted from the computation.",
+    "notes": "Ch. 645 governs construction of all Minnesota Statutes. 645.151: a filing due on a Saturday, Sunday or legal holiday is timely on the next such day that is not one. 204C.33 subd. 3 has its own rule for the 16th-day state canvass ('If the 16th day falls on a state holiday, the canvassing board shall meet on the next business day')."
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "Minn. Stat. § 645.44, subd. 5",
+      "url": "https://www.revisor.mn.gov/statutes/cite/645.44"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "Minn. Stat. § 645.44, subd. 5",
+      "url": "https://www.revisor.mn.gov/statutes/cite/645.44"
+    },
+    {
+      "name": "Friday after Thanksgiving",
+      "rule": "day after 4th Thu Nov",
+      "observed": "executive branch only; other branches and political subdivisions may opt in",
+      "citation": "Minn. Stat. § 645.44, subd. 5",
+      "url": "https://www.revisor.mn.gov/statutes/cite/645.44"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "Minn. Stat. § 645.44, subd. 5",
+      "url": "https://www.revisor.mn.gov/statutes/cite/645.44"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "Minn. Stat. § 645.44, subd. 5",
+      "url": "https://www.revisor.mn.gov/statutes/cite/645.44"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Absentee ballots (incl. UOCAVA) received after 8 p.m. on election day are late; in-person delivery by 5 p.m.",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. § 203B.08, subds. 1(a), 3",
+      "url": "https://www.revisor.mn.gov/statutes/cite/203B.08",
+      "quote": "If delivered in person, the signature envelope must be submitted to the county auditor or municipal clerk by 5:00 p.m. on election day. ... Signature envelopes received on election day after 8:00 p.m. shall be marked as received late by the county auditor or municipal clerk, and must not be delivered to the ballot board.",
+      "verified": true,
+      "notes": "No separate post-election UOCAVA receipt window was found in 203B.16-203B.27."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "UOCAVA ballots: same 8 p.m. election-day deadline (no post-election window found)",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. § 203B.08, subd. 3",
+      "url": "https://www.revisor.mn.gov/statutes/cite/203B.08",
+      "quote": "Signature envelopes received on election day after 8:00 p.m. shall be marked as received late by the county auditor or municipal clerk, and must not be delivered to the ballot board.",
+      "verified": true,
+      "notes": "Inferred: chapter 203B (sections 203B.16-203B.27) states no separate UOCAVA receipt deadline."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "No provisional-ballot or post-election cure period found (Minnesota uses election-day registration)",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. chs. 203B, 204C (searched)",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C",
+      "quote": "",
+      "verified": false,
+      "notes": "A text search of chapters 203B and 204C (2026) found no 'provisional' ballot provision. Recorded as absent, not as a quoted rule. [Project lead: encoded as E+0 (not applicable) rather than \"none\", because no provisional-ballot cure step exists to delay the canvass; Minnesota is exempt from HAVA provisional voting under 52 U.S.C. 21082 because of election-day registration.]"
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvassing board meets between 3rd and 8th day after election; transmits report to Secretary of State immediately",
+      "kind": "admin",
+      "after": [
+        "mail_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 8,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. § 204C.33, subd. 1",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C.33",
+      "quote": "The county canvassing board must meet at the county auditor's office between the third and eighth days following the state general election. ... The county auditor must transmit a certified copy of the county canvassing board report for state and federal offices to the secretary of state by messenger, express mail, or similar service immediately upon conclusion of the county canvass.",
+      "verified": true,
+      "notes": "204C.37: if the report is not received 'within ten days following the applicable election', the Secretary of State must notify the auditor, who delivers by special messenger."
+    },
+    {
+      "id": "state_canvass",
+      "label": "State Canvassing Board meets on 16th day after election (next business day if a state holiday); declares result within 3 days after completing canvass",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 16,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. § 204C.33, subd. 3; § 208.05",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C.33",
+      "quote": "The State Canvassing Board shall meet ... on the 16th day following the state general election ... If the 16th day falls on a state holiday, the canvassing board shall meet on the next business day. ... Within three days after completing the canvass, the State Canvassing Board shall declare the result and declare the candidates duly elected",
+      "verified": true,
+      "notes": "208.05: the board canvasses presidential elector returns 'at its meeting on the date provided in section 204C.33'. E+16 is always a Thursday. In 2028 (E=Nov 7) it is Thanksgiving (Nov 23); the next business day for an executive-branch board is Mon Nov 27 = E+20, since the Friday after Thanksgiving is an executive-branch holiday (645.44 subd. 5). The result is then declared by E+23."
+    },
+    {
+      "id": "state_declaration",
+      "label": "State Canvassing Board declares presidential electors elected (within 3 days after completing canvass)",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. § 204C.33, subd. 3",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C.33",
+      "quote": "Within three days after completing the canvass, the State Canvassing Board shall declare the result and declare the candidates duly elected who received the highest number of votes for each federal office and for each state office voted on in more than one county.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Presidential elector recount request (publicly funded if margin < 0.25%, or discretionary) by 5 p.m. on day after canvass completed",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "publicly funded only if margin < 0.25% (204C.35 subd. 1(b)(2)); otherwise at the candidate's expense",
+      "citation": "Minn. Stat. § 204C.35, subd. 2b",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C.35",
+      "quote": "Any request for recount for the election of presidential electors, whether publicly funded or discretionary, must be made by 5:00 p.m. on the day after the canvass is completed.",
+      "verified": true,
+      "notes": "There is no automatic recount: even a publicly funded recount requires the candidate's written request. 'Canvass is completed' may mean the 16th-day meeting or the declaration up to 3 days later. 645.15/645.151 rollover applies if that day is a weekend or holiday."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Presidential recount completed and certified no later than six days after request",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount requested",
+      "citation": "Minn. Stat. § 204C.35, subd. 2b",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C.35",
+      "quote": "Any recount of votes under this section for the election of presidential electors must be completed and certified by the canvassing board no later than six days after the recount is requested.",
+      "verified": true,
+      "notes": "204C.35 subd. 1(c): 'A recount must not delay any other part of the canvass.'"
+    },
+    {
+      "id": "recount_judicial",
+      "label": "No statutory judicial review/appeal procedure for recounts (scope limited; contest is the court route)",
+      "kind": "court",
+      "after": [
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no recount appeal provision in 204C.35"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. § 204C.35, subd. 3",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C.35",
+      "quote": "A recount conducted as provided in this section is limited in scope to the determination of the number of votes validly cast for the office or question to be recounted.",
+      "verified": true,
+      "notes": "Recount rules are in Minn. R. ch. 8235 (204C.361); not retrieved."
+    },
+    {
+      "id": "contest_file",
+      "label": "Election contest notice: 7 days after canvass completed (or after recount certification). Chapter 209 does not list presidential electors among contestable offices",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "applicability to presidential electors doubtful (see conflicts)",
+      "citation": "Minn. Stat. § 209.021, subd. 1; § 209.02, subd. 1; § 209.01, subd. 2; § 204C.35, subd. 1(d)",
+      "url": "https://www.revisor.mn.gov/statutes/cite/209.021",
+      "quote": "notice must be served and filed within five days after the canvass is completed in the case of a primary or special primary or within seven days after the canvass is completed in the case of a special or general election.",
+      "verified": true,
+      "notes": "209.02 subd. 1 allows contests only for persons declared elected 'to the senate or the house of representatives of the United States, or to a statewide, county, legislative, municipal, school, or district court office'. 209.01 subd. 2 defines 'statewide office' without presidential electors. 204C.35 subd. 1(d): contest time 'shall begin to run upon certification of the results of the recount'."
+    },
+    {
+      "id": "contest_answer",
+      "label": "Contestee answer within 7 days after service of notice (general election, non-vote-count contests)",
+      "kind": "party",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a contest lies",
+      "citation": "Minn. Stat. § 209.03, subd. 2",
+      "url": "https://www.revisor.mn.gov/statutes/cite/209.03",
+      "quote": "If the contest relates to a general or special election, service of the answer must be made within seven days after service of the notice of contest.",
+      "verified": true,
+      "notes": "Statewide contests are heard in Ramsey County by a three-judge panel (209.045)."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest brought on for trial as soon as practicable within 20 days after filing notice",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a contest lies",
+      "citation": "Minn. Stat. § 209.065",
+      "url": "https://www.revisor.mn.gov/statutes/cite/209.065",
+      "quote": "The contest proceedings must be brought on for trial by either the contestant or contestee as soon as practicable within 20 days after the filing of the notice of contest.",
+      "verified": true,
+      "notes": "This deadline is for bringing the case on for trial. There is no deadline for the decision."
+    },
+    {
+      "id": "contest_decision",
+      "label": "No statutory deadline for district court decision",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a contest lies",
+      "citation": "Minn. Stat. § 209.065; § 209.07",
+      "url": "https://www.revisor.mn.gov/statutes/cite/209.07",
+      "quote": "The court shall proceed in the manner provided for the trial of civil actions so far as practicable.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal of statewide contest decision to Supreme Court no later than 10 days after entry (via 209.09 subd. 2 -> 209.10 subd. 4)",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_decision",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a contest lies",
+      "citation": "Minn. Stat. § 209.09, subd. 2; § 209.10, subd. 4",
+      "url": "https://www.revisor.mn.gov/statutes/cite/209.10",
+      "quote": "The judge's decision may be appealed to the supreme court no later than ten days after its entry in the case of a general election contest ... The record on appeal must be made, certified, and filed in the supreme court within 15 days after service of notice of appeal.",
+      "verified": true,
+      "notes": "209.09 subd. 2: 'Section 209.10, subdivision 4, applies to a contest regarding a statewide office'."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "No statutory deadline for Supreme Court decision",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a contest lies",
+      "citation": "Minn. Stat. § 209.10, subd. 4",
+      "url": "https://www.revisor.mn.gov/statutes/cite/209.10",
+      "quote": "The record on appeal must be made, certified, and filed in the supreme court within 15 days after service of notice of appeal.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "certificate_of_election",
+      "label": "Certificate of election: not until recount completed and not until seven days after canvassing board declares result",
+      "kind": "admin",
+      "after": [
+        "state_declaration"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "earliest-date rule only ('No certificate of election shall be issued until seven days after...'); no latest date"
+      },
+      "presidential_specific": false,
+      "citation": "Minn. Stat. § 204C.40, subds. 1-2; § 208.05",
+      "url": "https://www.revisor.mn.gov/statutes/cite/204C.40",
+      "quote": "If a recount is undertaken by a canvassing board pursuant to section 204C.35, no certificate of election shall be prepared or delivered until after the recount is completed. ... No certificate of election shall be issued until seven days after the canvassing board has declared the result of the election.",
+      "verified": true,
+      "notes": "208.05: 'The governor shall transmit to each person declared elected a certificate of election, signed by the governor, sealed with the state seal, and countersigned by the secretary of state.' Whether 204C.40's 7-day wait governs the 3 U.S.C. 5 certificate of ascertainment is unclear (see conflicts)."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor submits certificate of ascertainment under 3 U.S.C. 5 (no state-law date)",
+      "kind": "admin",
+      "after": [
+        "state_declaration"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "citation": "Minn. Stat. § 208.44",
+      "url": "https://www.revisor.mn.gov/statutes/cite/208.44",
+      "quote": "In submitting this state's certificate of ascertainment as required by United States Code, title 3, section 5, the governor shall certify this state's electors and state in the certificate that:",
+      "verified": true,
+      "notes": "Minnesota statute sets no deadline of its own; the only deadline is the federal one incorporated by reference. No provision makes the certificate wait for a contest. Amended by 2024 c 112 art 2 s 51. [Project lead: flagged federal_only: no state statute dates this act; the E+36 date is federal (3 U.S.C. 5(a)(1)). The state-law worst case treats it as having no state deadline.]",
+      "federal_only": true
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors notify governor by noon the day before and meet at 12:00 p.m. on the day fixed by Congress",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "citation": "Minn. Stat. § 208.06",
+      "url": "https://www.revisor.mn.gov/statutes/cite/208.06",
+      "quote": "The presidential electors and alternate presidential electors, before 12:00 M. on the day before that fixed by Congress for the electors to vote for president and vice president of the United States, shall notify the governor that they are at the State Capitol ... The electors shall meet at 12:00 p.m. in the State Capitol",
+      "verified": true,
+      "notes": "Amended by 2024 c 112 art 2 s 50."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "Minn. Stat. § 204C.40 subd. 1 (no certificate of election until recount completed; 'In case of a contest, the court may invalidate and revoke the certificate as provided in chapter 209'); § 209.07 subd. 1; § 208.44 (no state deadline). No provision makes the certificate of ascertainment wait for a contest, and ch. 209 likely does not reach presidential electors.",
+  "worst_case_notes": "2028 (E=Tue Nov 7): ballots by 8 p.m. E. County canvass E+3..E+8 (Nov 10-15; Veterans Day Sat Nov 11 is observed Fri Nov 10 = E+3). State Canvassing Board fixed day E+16 = Thanksgiving (Nov 23), so it meets the next business day. Friday Nov 24 is an executive-branch holiday, so that is Mon Nov 27 (E+20). Declaration within 3 days: Thu Nov 30 (E+23). Recount request by 5 p.m. the day after the canvass is completed: E+21, or E+24 if 'completed' means the declaration. Recount certified within 6 days: E+27/E+30 (Dec 4/7). Certificate of election not before 7 days after declaration: E+30. If the post-recount certification counts as a new declaration: E+37. If a contest lay: notice within 7 days of recount certification (E+37), answer +7 (E+44), trial within 20 days of notice (E+57), Supreme Court appeal within 10 days of decision; all after the E+42 meeting. 2032 (E=Nov 2): SCB meets Thu Nov 18 (E+16); declaration by Sun Nov 21 rolls to Mon Nov 22 (E+20) under 645.15; recount request E+17..E+21; recount done by about E+27. 2036 (E=Nov 4): SCB Thu Nov 20 (E+16); same pattern. The governor's certificate of ascertainment has no state-law deadline (208.44 only references 3 U.S.C. 5).",
+  "conflicts": [
+    {
+      "description": "Two different request deadlines for the same discretionary presidential recount. Subd. 2b says any presidential-elector recount, 'whether publicly funded or discretionary', must be requested by 5 p.m. the day after the canvass is completed. Subd. 2(a) says a discretionary recount for a 'statewide federal office' must be granted if requested 'during the time for filing notice of contest', i.e. 7 days after the canvass (209.021). Subd. 1(b) is carved out by 'Except as provided in subdivision 2b', but subd. 2(a) has no such carve-out.",
+      "citations": [
+        "Minn. Stat. § 204C.35, subd. 2b",
+        "Minn. Stat. § 204C.35, subd. 2(a)",
+        "Minn. Stat. § 209.021, subd. 1"
+      ],
+      "quotes": [
+        "Any request for recount for the election of presidential electors, whether publicly funded or discretionary, must be made by 5:00 p.m. on the day after the canvass is completed.",
+        "The votes shall be manually recounted as provided in this section if the candidate files a request during the time for filing notice of contest of the primary or election for which a recount is sought."
+      ]
+    },
+    {
+      "description": "Recount and contest provisions assume a contest exists for presidential electors, but chapter 209 does not authorize one. 204C.35 subd. 1(d) restarts contest time after a recount 'for an office which is recounted pursuant to this section', which includes presidential electors under subd. 2b. 204C.35 subd. 2(a) keys recounts to 'the time for filing notice of contest'. Yet 209.02 subd. 1 limits contests to U.S. Senate/House and 'statewide, county, legislative, municipal, school, or district court' offices, and 209.01 subd. 2 defines 'statewide office' without presidential electors.",
+      "citations": [
+        "Minn. Stat. § 204C.35, subd. 1(d)",
+        "Minn. Stat. § 209.02, subd. 1",
+        "Minn. Stat. § 209.01, subd. 2"
+      ],
+      "quotes": [
+        "Time for notice of a contest for an office which is recounted pursuant to this section shall begin to run upon certification of the results of the recount by the canvassing board.",
+        "if that person is declared nominated or elected to the senate or the house of representatives of the United States, or to a statewide, county, legislative, municipal, school, or district court office",
+        "\"statewide office\" means the office of governor, lieutenant governor, attorney general, state auditor, secretary of state, chief justice or associate justice of the supreme court, judge of the court of appeals, or United States senator."
+      ]
+    },
+    {
+      "description": "If chapter 209 does apply to presidential electors, its timetable runs past the federal deadlines. There is no presidential override. In 2028, contest notice can come 7 days after recount certification (about E+37), trial within 20 days after notice (about E+57), plus a 10-day appeal window to the Supreme Court. These dates fall after both E+36 (certificate) and E+42 (electors meet).",
+      "citations": [
+        "Minn. Stat. § 209.021, subd. 1",
+        "Minn. Stat. § 209.065",
+        "Minn. Stat. § 209.10, subd. 4",
+        "Minn. Stat. § 204C.35, subd. 1(d)"
+      ],
+      "quotes": [
+        "within seven days after the canvass is completed in the case of a special or general election",
+        "The contest proceedings must be brought on for trial by either the contestant or contestee as soon as practicable within 20 days after the filing of the notice of contest."
+      ]
+    },
+    {
+      "description": "In 2028 the fixed 16th-day state canvass falls on Thanksgiving (E+16 = Nov 23). The 'next business day' rule moves it to Fri Nov 24, or to Mon Nov 27 (E+20) because the Friday after Thanksgiving is an executive-branch holiday. Add the 3-day declaration window, the next-day recount request, the 6-day recount and 204C.40's 7-day waiting period. If the 7-day wait restarts after the recount's certification, the certificate of election can be pushed to about E+37. That is after the federal E+36 certificate-of-ascertainment deadline, which 208.44 adopts by reference.",
+      "citations": [
+        "Minn. Stat. § 204C.33, subd. 3",
+        "Minn. Stat. § 645.44, subd. 5",
+        "Minn. Stat. § 204C.35, subd. 2b",
+        "Minn. Stat. § 204C.40, subd. 2",
+        "Minn. Stat. § 208.44"
+      ],
+      "quotes": [
+        "If the 16th day falls on a state holiday, the canvassing board shall meet on the next business day.",
+        "No certificate of election shall be issued until seven days after the canvassing board has declared the result of the election."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "Laws 2023, ch. 62, art. 4",
+      "year": 2023,
+      "summary": "Enacted the National Popular Vote compact (208.051, 208.052) and amended 208.05, 204C.33 and 204C.35.",
+      "citation": "Minn. Stat. §§ 204C.33, 204C.35, 208.05, 208.051, 208.052"
+    },
+    {
+      "act": "Laws 2024, ch. 112, art. 2",
+      "year": 2024,
+      "summary": "ECRA-related amendments: presidential recount deadlines (204C.35 subd. 2b: request by 5 p.m. day after canvass; completion within 6 days); 208.06 electors' meeting; 208.44 certificate of ascertainment under 3 U.S.C. 5; 204C.33 canvass dates (county 3rd-8th day; state 16th day; amended 2024 c 112 s 30-31).",
+      "citation": "Minn. Stat. §§ 204C.33, 204C.35, 208.06, 208.44"
+    },
+    {
+      "act": "Laws 2025, ch. 39, art. 8, s. 71",
+      "year": 2025,
+      "summary": "Amended 204C.33 (wording 'shall' to 'must' in subd. 1; dates unchanged compared with 2024 edition).",
+      "citation": "Minn. Stat. § 204C.33"
+    }
+  ],
+  "open_questions": [
+    "Whether ch. 209 permits a contest of presidential electors. The statutory text (209.02 subd. 1, 209.01 subd. 2) suggests not. Case law was not researched.",
+    "Meaning of 'the canvass is completed' in 204C.35 subd. 2b and 209.021 subd. 1: the 16th-day meeting or the declaration up to 3 days later.",
+    "Whether 204C.40 subd. 2's 7-day waiting period applies to the governor's certificate of election for presidential electors under 208.05 or to the 3 U.S.C. 5 certificate of ascertainment (208.44).",
+    "Whether 'statewide federal office' in 204C.35 subd. 1(b)(2) includes presidential electors for the publicly funded 0.25% recount. Subd. 2b implies a publicly funded presidential recount exists.",
+    "No separate UOCAVA post-election receipt deadline or provisional ballot procedure was found in chs. 203B/204C; recount rules (Minn. R. 8235) not retrieved.",
+    "Minnesota is in the National Popular Vote compact (208.051), which is not in effect; if it took effect, the SCB declaration would follow the national total under 208.05."
+  ]
+}

@@ -1,0 +1,6208 @@
+{
+ "cfr_ids_not_in_erg": [
+  {
+   "id": ")",
+   "entries": [
+    {
+     "prefix": "(4",
+     "desc": "(2)",
+     "cls": "(3)",
+     "sp": "(7)",
+     "sym": "(1)"
+    }
+   ]
+  },
+  {
+   "id": "0004",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammonium picrate, dry or wetted with less than 10 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0005",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0006",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, with bursting charge",
+     "cls": "1.1E",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0007",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, with bursting charge",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0009",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, incendiary with or without burster, expelling charge, or propelling charge",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0010",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, incendiary with or without burster, expelling charge, or propelling charge",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0012",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, inert projectile or Cartridges, small arms",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0014",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, blank or Cartridges, small arms, blank or Cartridges for tools, blank",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0015",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, smoke with or without burster, expelling charge or propelling charge",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0016",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, smoke with or without burster, expelling charge or propelling charge",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0018",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, tear-producing with burster, expelling charge or propelling charge",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0019",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, tear-producing with burster, expelling charge or propelling charge",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0020",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, toxic with burster, expelling charge, or propelling charge",
+     "cls": "1.2K",
+     "sp": "",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0021",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, toxic with burster, expelling charge, or propelling charge",
+     "cls": "1.3K",
+     "sp": "",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0027",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Black powder or Gunpowder, granular or as a meal",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    },
+    {
+     "prefix": "NA",
+     "desc": "Black powder for small arms",
+     "cls": "4.1",
+     "sp": "70",
+     "sym": "D"
+    }
+   ]
+  },
+  {
+   "id": "0028",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Black powder, compressed or Gunpowder, compressed or Black powder, in pellets or Gunpowder, in pellets",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0029",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, non-electric, for blasting",
+     "cls": "1.1B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0030",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, electric, for blasting",
+     "cls": "1.1B",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0033",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0034",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, with bursting charge",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0035",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, with bursting charge",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0037",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, photo-flash",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0038",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, photo-flash",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0039",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, photo-flash",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0042",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Boosters, without detonator",
+     "cls": "1.1D",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0043",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bursters, explosive",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0044",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Primers, cap type",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0048",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, demolition",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0049",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, flash",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0050",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, flash",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0054",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, signal",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0055",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cases, cartridge, empty with primer",
+     "cls": "1.4S",
+     "sp": "50",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0056",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, depth",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0059",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, shaped, without detonator",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0060",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, supplementary explosive",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0065",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cord, detonating, flexible",
+     "cls": "1.1D",
+     "sp": "102, 148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0066",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cord, igniter",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0070",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cutters, cable, explosive",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0072",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cyclotrimethylenetrinitramine, wetted or Cyclonite, wetted or Hexogen, wetted or RDX, wetted with not less than 15 percent water by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0073",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators for ammunition",
+     "cls": "1.1B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0074",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Diazodinitrophenol, wetted with not less than 40 percent water or mixture of alcohol and water, by mass",
+     "cls": "1.1A",
+     "sp": "111, 117",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0075",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Diethyleneglycol dinitrate, desensitized with not less than 25 percent non-volatile water-insoluble phlegmatizer, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0076",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Dinitrophenol, dry or wetted with less than 15 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0077",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Dinitrophenolates alkali metals, dry or wetted with less than 15 percent water, by mass",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0078",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Dinitroresorcinol, dry or wetted with less than 15 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0079",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Hexanitrodiphenylamine or Dipicrylamine or Hexyl",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0081",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Explosive, blasting, type A",
+     "cls": "1.1D",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0082",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Explosive, blasting, type B",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0083",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Explosive, blasting, type C",
+     "cls": "1.1D",
+     "sp": "123",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0084",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Explosive, blasting, type D",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0092",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, surface",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0093",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, aerial",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0094",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flash powder",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0099",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fracturing devices, explosive, without detonators for oil wells",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0101",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuse, non-detonating instantaneous or quickmatch",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0102",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cord, detonating or Fuze, detonating metal clad",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0103",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuse, igniter tubular metal clad",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0104",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cord, detonating, mild effect or Fuse, detonating, mild effect metal clad",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0105",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuse, safety",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0106",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, detonating",
+     "cls": "1.1B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0107",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, detonating",
+     "cls": "1.2B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0110",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades, practice, hand or rifle",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0113",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Guanyl nitrosaminoguanylidene hydrazine, wetted with not less than 30 percent water, by mass",
+     "cls": "1.1A",
+     "sp": "111, 117",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0114",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Guanyl nitrosaminoguanyltetrazene, wetted or Tetrazene, wetted with not less than 30 percent water or mixture of alcohol and water, by mass",
+     "cls": "1.1A",
+     "sp": "111, 117",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0118",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Hexolite, or Hexotol dry or wetted with less than 15 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0121",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Igniters",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0124",
+   "entries": [
+    {
+     "prefix": "NA",
+     "desc": "Jet perforating guns, charged oil well with detonator",
+     "cls": "1.1D",
+     "sp": "55, 56",
+     "sym": "D"
+    },
+    {
+     "prefix": "UN",
+     "desc": "Jet perforating guns, charged oil well without detonator",
+     "cls": "1.1D",
+     "sp": "55",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0129",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Lead azide, wetted with not less than 20 percent water or mixture of alcohol and water, by mass",
+     "cls": "1.1A",
+     "sp": "111, 117",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0130",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Lead styphnate, wetted or Lead trinitroresorcinate, wetted with not less than 20 percent water or mixture of alcohol and water, by mass",
+     "cls": "1.1A",
+     "sp": "111, 117",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0131",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Lighters, fuse",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0132",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Deflagrating metal salts of aromatic nitroderivatives, n.o.s.",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0133",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Mannitol hexanitrate, wetted or Nitromannite, wetted with not less than 40 percent water, or mixture of alcohol and water, by mass",
+     "cls": "1.1D",
+     "sp": "121",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0135",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Mercury fulminate, wetted with not less than 20 percent water, or mixture of alcohol and water, by mass",
+     "cls": "1.1A",
+     "sp": "111, 117",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0136",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Mines with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0137",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Mines with bursting charge",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0138",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Mines with bursting charge",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0143",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitroglycerin, desensitized with not less than 40 percent non-volatile water insoluble phlegmatizer, by mass",
+     "cls": "1.1D",
+     "sp": "125",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0144",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitroglycerin, solution in alcohol, with more than 1 percent but not more than 10 percent nitroglycerin",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0146",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitrostarch, dry or wetted with less than 20 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0147",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitro urea",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0150",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Pentaerythrite tetranitrate, wetted or Pentaerythritol tetranitrate, wetted, or PETN, wetted with not less than 25 percent water, by mass, or Pentaerythrite tetranitrate, or Pentaerythritol tetranitrate or PETN, desensitized with not less than 15 percent phlegmatizer by mass",
+     "cls": "1.1D",
+     "sp": "121",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0151",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Pentolite, dry or wetted with less than 15 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0153",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitroaniline or Picramide",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0154",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrophenol or Picric acid, dry or wetted with less than 30 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0155",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrochlorobenzene or Picryl chloride",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0159",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Powder cake, wetted or Powder paste, wetted with not less than 25 percent water, by mass",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0160",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Powder, smokeless",
+     "cls": "1.1C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0161",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Powder, smokeless",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0167",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0168",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with bursting charge",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0169",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with bursting charge",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0171",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, illuminating with or without burster, expelling charge or propelling charge",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0173",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Release devices, explosive",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0174",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rivets, explosive",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0180",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0181",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with bursting charge",
+     "cls": "1.1E",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0182",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with bursting charge",
+     "cls": "1.2E",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0183",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with inert head",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0186",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors",
+     "cls": "1.3C",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0190",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Samples, explosive, other than initiating explosives",
+     "cls": "",
+     "sp": "113",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0191",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signal devices, hand",
+     "cls": "1.4G",
+     "sp": "381",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0192",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, railway track, explosive",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0193",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, railway track, explosive",
+     "cls": "1.4S",
+     "sp": "381",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0194",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, distress, ship",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0195",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, distress, ship",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0196",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, smoke",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0197",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, smoke",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0204",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Sounding devices, explosive",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0207",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Tetranitroaniline",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0208",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrophenylmethylnitramine or Tetryl",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0209",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrotoluene or TNT, dry or wetted with less than 30 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0212",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Tracers for ammunition",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0213",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitroanisole",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0214",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrobenzene, dry or wetted with less than 30 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0215",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrobenzoic acid, dry or wetted with less than 30 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0216",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitro-m-cresol",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0217",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitronaphthalene",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0218",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrophenetole",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0219",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitroresorcinol or Styphnic acid, dry or wetted with less than 20 percent water, or mixture of alcohol and water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0220",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Urea nitrate, dry or wetted with less than 20 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "119",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0221",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Warheads, torpedo with bursting charge",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0222",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammonium nitrate, with more than 0.2 percent combustible substances, including any organic substance calculated as carbon, to the exclusion of any other added substance",
+     "cls": "1.1D",
+     "sp": "370",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0224",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Barium azide, dry or wetted with less than 50 percent water, by mass",
+     "cls": "1.1A",
+     "sp": "111, 117",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0225",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Boosters with detonator",
+     "cls": "1.1B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0226",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cyclotetramethylenetetranitramine, wetted or HMX, wetted or Octogen, wetted with not less than 15 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0234",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Sodium dinitro-o-cresolate, dry or wetted with less than 15 percent water, by mass",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0235",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Sodium picramate, dry or wetted with less than 20 percent water, by mass",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0236",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Zirconium picramate, dry or wetted with less than 20 percent water, by mass",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0237",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, shaped, flexible, linear",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0238",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, line-throwing",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0240",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, line-throwing",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0241",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Explosive, blasting, type E",
+     "cls": "1.1D",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0242",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, propelling, for cannon",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0243",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, incendiary, white phosphorus, with burster, expelling charge or propelling charge",
+     "cls": "1.2H",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0244",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, incendiary, white phosphorus, with burster, expelling charge or propelling charge",
+     "cls": "1.3H",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0245",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition smoke, white phosphorus with burster, expelling charge, or propelling charge",
+     "cls": "1.2H",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0246",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, smoke, white phosphorus with burster, expelling charge, or propelling charge",
+     "cls": "1.3H",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0247",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, incendiary liquid or gel, with burster, expelling charge or propelling charge",
+     "cls": "1.3J",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0248",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Contrivances, water-activated, with burster, expelling charge or propelling charge",
+     "cls": "1.2L",
+     "sp": "",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0249",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Contrivances, water-activated, with burster, expelling charge or propelling charge",
+     "cls": "1.3L",
+     "sp": "",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0250",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors with hypergolic liquids with or without an expelling charge",
+     "cls": "1.3L",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0254",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, illuminating with or without burster, expelling charge or propelling charge",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0255",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, electric, for blasting",
+     "cls": "1.4B",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0257",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, detonating",
+     "cls": "1.4B",
+     "sp": "116",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0266",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Octolite or Octol, dry or wetted with less than 15 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0267",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, non-electric, for blasting",
+     "cls": "1.4B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0268",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Boosters with detonator",
+     "cls": "1.2B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0271",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, propelling",
+     "cls": "1.1C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0272",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, propelling",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0275",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, power device",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0276",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, power device",
+     "cls": "1.4C",
+     "sp": "110",
+     "sym": ""
+    },
+    {
+     "prefix": "NA",
+     "desc": "Model rocket motor",
+     "cls": "1.4C",
+     "sp": "51",
+     "sym": "D"
+    }
+   ]
+  },
+  {
+   "id": "0277",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, oil well",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0278",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, oil well",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0279",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, propelling, for cannon",
+     "cls": "1.1C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0280",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors",
+     "cls": "1.1C",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0281",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors",
+     "cls": "1.2C",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0282",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitroguanidine or Picrite, dry or wetted with less than 20 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0283",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Boosters, without detonator",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0284",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades, hand or rifle, with bursting charge",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0285",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades, hand or rifle, with bursting charge",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0286",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Warheads, rocket with bursting charge",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0287",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Warheads, rocket with bursting charge",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0288",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, shaped, flexible, linear",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0289",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cord, detonating, flexible",
+     "cls": "1.4D",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0290",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cord, detonating or Fuze, detonating metal clad",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0291",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, with bursting charge",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0292",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades, hand or rifle, with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0293",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades, hand or rifle, with bursting charge",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0294",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Mines with bursting charge",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0295",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with bursting charge",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0296",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Sounding devices, explosive",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0297",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, illuminating with or without burster, expelling charge or propelling charge",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0299",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs, photo-flash",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0300",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, incendiary with or without burster, expelling charge or propelling charge",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0301",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, tear-producing with burster, expelling charge or propelling charge",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0303",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, smoke with or without burster, expelling charge or propelling charge",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0305",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flash powder",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0306",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Tracers for ammunition",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0312",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, signal",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0313",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, smoke",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0314",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Igniters",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0315",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Igniters",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0316",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, igniting",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0317",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, igniting",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0318",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades, practice, hand or rifle",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0319",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Primers, tubular",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0320",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Primers, tubular",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0321",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, with bursting charge",
+     "cls": "1.2E",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0322",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors with hypergolic liquids with or without an expelling charge",
+     "cls": "1.2L",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0323",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, power device",
+     "cls": "1.4S",
+     "sp": "110, 347",
+     "sym": ""
+    },
+    {
+     "prefix": "NA",
+     "desc": "Model rocket motor",
+     "cls": "1.4S",
+     "sp": "51",
+     "sym": "D"
+    }
+   ]
+  },
+  {
+   "id": "0324",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with bursting charge",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0325",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Igniters",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0326",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, blank",
+     "cls": "1.1C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0327",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, blank or Cartridges, small arms, blank",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0328",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, inert projectile",
+     "cls": "1.2C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0329",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Torpedoes with bursting charge",
+     "cls": "1.1E",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0330",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Torpedoes with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0331",
+   "entries": [
+    {
+     "prefix": "NA",
+     "desc": "Ammonium nitrate-fuel oil mixture containing only prilled ammonium nitrate and fuel oil",
+     "cls": "1.5D",
+     "sp": "148",
+     "sym": "D"
+    },
+    {
+     "prefix": "UN",
+     "desc": "Explosive, blasting, type B or Agent blasting, Type B",
+     "cls": "1.5D",
+     "sp": "105, 106, 148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0332",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Explosive, blasting, type E or Agent blasting, Type E",
+     "cls": "1.5D",
+     "sp": "105, 106, 148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0333",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fireworks",
+     "cls": "1.1G",
+     "sp": "108",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0334",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fireworks",
+     "cls": "1.2G",
+     "sp": "108",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0335",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fireworks",
+     "cls": "1.3G",
+     "sp": "108",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0336",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fireworks",
+     "cls": "1.4G",
+     "sp": "108, 200",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0337",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fireworks",
+     "cls": "1.4S",
+     "sp": "108",
+     "sym": ""
+    },
+    {
+     "prefix": "NA",
+     "desc": "Toy Caps",
+     "cls": "1.4S",
+     "sp": "382",
+     "sym": "D"
+    }
+   ]
+  },
+  {
+   "id": "0338",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, blank or Cartridges, small arms, blank",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0339",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, inert projectile or Cartridges, small arms",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0340",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitrocellulose, dry or wetted with less than 25 percent water (or alcohol), by mass",
+     "cls": "1.1D",
+     "sp": "196",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0341",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitrocellulose, unmodified or plasticized with less than 18 percent plasticizing substance, by mass",
+     "cls": "1.1D",
+     "sp": "196",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0342",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitrocellulose, wetted with not less than 25 percent alcohol, by mass",
+     "cls": "1.3C",
+     "sp": "196",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0343",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitrocellulose, plasticized with not less than 18 percent plasticizing substance, by mass",
+     "cls": "1.3C",
+     "sp": "196",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0344",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with bursting charge",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0345",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, inert with tracer",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0346",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with burster or expelling charge",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0347",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with burster or expelling charge",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0348",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, with bursting charge",
+     "cls": "1.4F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0349",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.4S",
+     "sp": "101, 148, 347, 382",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0350",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.4B",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0351",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.4C",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0352",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.4D",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0353",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.4G",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0354",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.1L",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0355",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.2L",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0356",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.3L",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0357",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.1L",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0358",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.2L",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0359",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.3L",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0360",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonator assemblies, non-electric for blasting",
+     "cls": "1.1B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0361",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonator assemblies, non-electric, for blasting",
+     "cls": "1.4B",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0362",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, practice",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0363",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, proof",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0364",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators for ammunition",
+     "cls": "1.2B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0365",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators for ammunition",
+     "cls": "1.4B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0366",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators for ammunition",
+     "cls": "1.4S",
+     "sp": "347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0367",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, detonating",
+     "cls": "1.4S",
+     "sp": "116, 347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0368",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, igniting",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0369",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Warheads, rocket with bursting charge",
+     "cls": "1.1F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0370",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Warheads, rocket with burster or expelling charge",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0371",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Warheads, rocket with burster or expelling charge",
+     "cls": "1.4F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0372",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades, practice, hand or rifle",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0373",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signal devices, hand",
+     "cls": "1.4S",
+     "sp": "381",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0374",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Sounding devices, explosive",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0375",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Sounding devices, explosive",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0376",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Primers, tubular",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0377",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Primers, cap type",
+     "cls": "1.1B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0378",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Primers, cap type",
+     "cls": "1.4B",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0379",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cases, cartridges, empty with primer",
+     "cls": "1.4C",
+     "sp": "50",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0380",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, pyrophoric",
+     "cls": "1.2L",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0381",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, power device",
+     "cls": "1.2C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0382",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Components, explosive train, n.o.s.",
+     "cls": "1.2B",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0383",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Components, explosive train, n.o.s.",
+     "cls": "1.4B",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0384",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Components, explosive train, n.o.s",
+     "cls": "1.4S",
+     "sp": "101, 347",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0385",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "5-Nitrobenzotriazol",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0386",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrobenzenesulfonic acid",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0387",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrofluorenone",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0388",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrotoluene and Trinitrobenzene mixtures or TNT and trinitrobenzene mixtures or TNT and hexanitrostilbene mixtures or Trinitrotoluene and hexanitrostilnene mixtures",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0389",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitrotoluene mixtures containing Trinitrobenzene and Hexanitrostilbene or TNT mixtures containing trinitrobenzene and hexanitrostilbene",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0390",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Tritonal",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0391",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "RDX and HMX mixtures, wetted with not less than 15 percent water by mass or RDX and HMX mixtures, desensitized with not less than 10 percent phlegmatizer by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0392",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Hexanitrostilbene",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0393",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Hexotonal",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0394",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Trinitroresorcinol, wetted or Styphnic acid, wetted with not less than 20 percent water, or mixture of alcohol and water by mass",
+     "cls": "1.1D",
+     "sp": "385",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0395",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors, liquid fueled",
+     "cls": "1.2J",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0396",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors, liquid fueled",
+     "cls": "1.3J",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0397",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, liquid fueled with bursting charge",
+     "cls": "1.1J",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0398",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, liquid fueled with bursting charge",
+     "cls": "1.2J",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0399",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs with flammable liquid, with bursting charge",
+     "cls": "1.1J",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0400",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Bombs with flammable liquid, with bursting charge",
+     "cls": "1.2J",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0401",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Dipicryl sulfide, dry or wetted with less than 10 percent water, by mass",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0402",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammonium perchlorate",
+     "cls": "1.1D",
+     "sp": "107",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0403",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, aerial",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0404",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, aerial",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0405",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges, signal",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0406",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Dinitrosobenzene",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0407",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Tetrazol-1-acetic acid",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0408",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, detonating, with protective features",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0409",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, detonating, with protective features",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0410",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Fuzes, detonating, with protective features",
+     "cls": "1.4D",
+     "sp": "116",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0411",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Pentaerythrite tetranitrate or Pentaerythritol tetranitrate or PETN, with not less than 7 percent wax by mass",
+     "cls": "1.1D",
+     "sp": "120",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0412",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, with bursting charge",
+     "cls": "1.4E",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0413",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, blank",
+     "cls": "1.2C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0414",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, propelling, for cannon",
+     "cls": "1.2C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0415",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, propelling",
+     "cls": "1.2C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0417",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cartridges for weapons, inert projectile or Cartridges, small arms",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0418",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, surface",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0419",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, surface",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0420",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, aerial",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0421",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Flares, aerial",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0424",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, inert, with tracer",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0425",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, inert, with tracer",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0426",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with burster or expelling charge",
+     "cls": "1.2F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0427",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with burster or expelling charge",
+     "cls": "1.4F",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0428",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, pyrotechnic for technical purposes",
+     "cls": "1.1G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0429",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, pyrotechnic for technical purposes",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0430",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, pyrotechnic for technical purposes",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0431",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, pyrotechnic for technical purposes",
+     "cls": "1.4G",
+     "sp": "381",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0432",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, pyrotechnic for technical purposes",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0433",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Powder cake, wetted or Powder paste, wetted with not less than 17 percent alcohol by mass",
+     "cls": "1.1C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0434",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with burster or expelling charge",
+     "cls": "1.2G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0435",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Projectiles, with burster or expelling charge",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0436",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with expelling charge",
+     "cls": "1.2C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0437",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with expelling charge",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0438",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with expelling charge",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0439",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, shaped, without detonator",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0440",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, shaped, without detonator",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0441",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, shaped, without detonator",
+     "cls": "1.4S",
+     "sp": "347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0442",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, explosive, commercial without detonator",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0443",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, explosive, commercial without detonator",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0444",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, explosive, commercial without detonator",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0445",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, explosive, commercial without detonator",
+     "cls": "1.4S",
+     "sp": "347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0446",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cases, combustible, empty, without primer",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0447",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cases, combustible, empty, without primer",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0448",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "5-Mercaptotetrazol-1-acetic acid",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0449",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Torpedoes, liquid fueled, with or without bursting charge",
+     "cls": "1.1J",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0450",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Torpedoes, liquid fueled, with inert head",
+     "cls": "1.3J",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0451",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Torpedoes with bursting charge",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0452",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Grenades practice, hand or rifle",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0453",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, line-throwing",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0454",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Igniters",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0455",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, non-electric, for blasting",
+     "cls": "1.4S",
+     "sp": "148, 347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0456",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, electric for blasting",
+     "cls": "1.4S",
+     "sp": "148, 347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0457",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, bursting, plastics bonded",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0458",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, bursting, plastics bonded",
+     "cls": "1.2D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0459",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, bursting, plastics bonded",
+     "cls": "1.4D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0460",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, bursting, plastics bonded",
+     "cls": "1.4S",
+     "sp": "347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0461",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Components, explosive train, n.o.s.",
+     "cls": "1.1B",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0462",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.1C",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0463",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.1D",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0464",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.1E",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0465",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.1F",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0466",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.2C",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0467",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.2D",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0468",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.2E",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0469",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.2F",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0470",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.3C",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0471",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s.",
+     "cls": "1.4E",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0472",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, n.o.s",
+     "cls": "1.4F",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0473",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.1A",
+     "sp": "101, 111",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0474",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.1C",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0475",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.1D",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0476",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.1G",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0477",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.3C",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0478",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.3G",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0479",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.4C",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0480",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.4D",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0481",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s",
+     "cls": "1.4S",
+     "sp": "101, 347",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0482",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, very insensitive, n.o.s. or Substances, EVI, n.o.s.",
+     "cls": "1.5D",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0483",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cyclotrimethylenetrinitramine, desensitized or Cyclonite, desensitized or Hexogen, desensitized or RDX, desensitized",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0484",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Cyclotetramethylenetetranitramine, desensitized or Octogen, desensitized or HMX, desensitized",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0485",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Substances, explosive, n.o.s.",
+     "cls": "1.4G",
+     "sp": "101",
+     "sym": "G"
+    }
+   ]
+  },
+  {
+   "id": "0486",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Articles, explosive, extremely insensitive or Articles, EEI",
+     "cls": "1.6N",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0487",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, smoke",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0488",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Ammunition, practice",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0489",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Dinitroglycoluril or Dingu",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0490",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Nitrotriazolone or NTO",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0491",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Charges, propelling",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0492",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, railway track, explosive",
+     "cls": "1.3G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0493",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, railway track, explosive",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0494",
+   "entries": [
+    {
+     "prefix": "NA",
+     "desc": "Jet perforating guns, charged oil well, with detonator",
+     "cls": "1.4D",
+     "sp": "55, 56",
+     "sym": "D"
+    },
+    {
+     "prefix": "UN",
+     "desc": "Jet perforating guns, charged, oil well, without detonator",
+     "cls": "1.4D",
+     "sp": "55, 114",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0495",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Propellant, liquid",
+     "cls": "1.3C",
+     "sp": "37",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0496",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Octonal",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0497",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Propellant, liquid",
+     "cls": "1.1C",
+     "sp": "37",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0498",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Propellant, solid",
+     "cls": "1.1C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0499",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Propellant, solid",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0500",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonator assemblies, non-electric, for blasting",
+     "cls": "1.4S",
+     "sp": "148, 347",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0501",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Propellant, solid",
+     "cls": "1.4C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0502",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rockets, with inert head",
+     "cls": "1.2C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0503",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Safety devices, pyrotechnic",
+     "cls": "1.4G",
+     "sp": "A200",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0504",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "1H-Tetrazole",
+     "cls": "1.1D",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0505",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, distress, ship",
+     "cls": "1.4G",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0506",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, distress, ship",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0507",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Signals, smoke",
+     "cls": "1.4S",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0508",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "1-Hydroxybenzotriazole, anhydrous, dry or wetted with less than 20 percent water, by mass",
+     "cls": "1.3C",
+     "sp": "",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0509",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Powder, smokeless",
+     "cls": "1.4C",
+     "sp": "16",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0510",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Rocket motors",
+     "cls": "1.4C",
+     "sp": "109",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0511",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, electronic programmable for blasting",
+     "cls": "1.1B",
+     "sp": "148",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0512",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, electronic programmable for blasting",
+     "cls": "1.4B",
+     "sp": "103",
+     "sym": ""
+    }
+   ]
+  },
+  {
+   "id": "0513",
+   "entries": [
+    {
+     "prefix": "UN",
+     "desc": "Detonators, electronic programmable for blasting",
+     "cls": "1.4S",
+     "sp": "148, 347",
+     "sym": ""
+    }
+   ]
+  }
+ ],
+ "erg_ids_not_in_cfr": [
+  "1011",
+  "1012",
+  "1055",
+  "1077",
+  "1327",
+  "1969",
+  "1978",
+  "2455",
+  "2807",
+  "3245",
+  "3258",
+  "3315",
+  "3323",
+  "3324",
+  "3325",
+  "3326",
+  "3330",
+  "3359",
+  "3374",
+  "3492",
+  "3493",
+  "3509",
+  "3550",
+  "3551",
+  "3552",
+  "3553",
+  "3554",
+  "3555",
+  "3556",
+  "3557",
+  "3558",
+  "3559",
+  "3560"
+ ],
+ "cfr_tih_ids": 182,
+ "cfr_tih_entries": 245,
+ "cfr_tih_not_green": [
+  {
+   "id": "1023",
+   "cfr": [
+    {
+     "desc": "Coal gas, compressed",
+     "cls": "2.3",
+     "sp": [
+      "3"
+     ],
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    {
+     "guide": "119",
+     "green": "0",
+     "name": "Coal gas, compressed",
+     "page": "29"
+    }
+   ]
+  },
+  {
+   "id": "1071",
+   "cfr": [
+    {
+     "desc": "Oil gas, compressed",
+     "cls": "2.3",
+     "sp": [
+      "6"
+     ],
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    {
+     "guide": "119",
+     "green": "0",
+     "name": "Oil gas, compressed",
+     "page": "30"
+    }
+   ]
+  },
+  {
+   "id": "3168",
+   "cfr": [
+    {
+     "desc": "Gas sample, non-pressurized, toxic, flammable, n.o.s., not refrigerated liquid",
+     "cls": "2.3",
+     "sp": [
+      "6"
+     ],
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    {
+     "guide": "119",
+     "green": "0",
+     "name": "Gas sample, non-pressurized, poisonous, flammable, n.o.s., not refrigerated liquid",
+     "page": "69"
+    },
+    {
+     "guide": "119",
+     "green": "0",
+     "name": "Gas sample, non-pressurized, toxic, flammable, n.o.s., not refrigerated liquid",
+     "page": "69"
+    }
+   ]
+  },
+  {
+   "id": "3169",
+   "cfr": [
+    {
+     "desc": "Gas sample, non-pressurized, toxic, n.o.s., not refrigerated liquid",
+     "cls": "2.3",
+     "sp": [
+      "6"
+     ],
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    {
+     "guide": "123",
+     "green": "0",
+     "name": "Gas sample, non-pressurized, poisonous, n.o.s., not refrigerated liquid",
+     "page": "69"
+    },
+    {
+     "guide": "123",
+     "green": "0",
+     "name": "Gas sample, non-pressurized, toxic, n.o.s., not refrigerated liquid",
+     "page": "69"
+    }
+   ]
+  },
+  {
+   "id": "9035",
+   "cfr": [
+    {
+     "desc": "Gas identification set",
+     "cls": "2.3",
+     "sp": [
+      "6"
+     ],
+     "prefix": "NA"
+    }
+   ],
+   "erg": [
+    {
+     "guide": "123",
+     "green": "0",
+     "name": "Gas identification set",
+     "page": "86"
+    }
+   ]
+  }
+ ],
+ "cfr_tih_not_in_table1": [
+  "1023",
+  "1071",
+  "3168",
+  "3169",
+  "9035"
+ ],
+ "erg_green_not_cfr_tih": [
+  {
+   "id": "1061",
+   "cfr": [
+    {
+     "desc": "Methylamine, anhydrous",
+     "cls": "2.1",
+     "sp": "N87, T50",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Methylamine, anhydrous"
+   ]
+  },
+  {
+   "id": "1093",
+   "cfr": [
+    {
+     "desc": "Acrylonitrile, stabilized",
+     "cls": "3",
+     "sp": "387, B9, T14, TP2, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Acrylonitrile, stabilized"
+   ]
+  },
+  {
+   "id": "1162",
+   "cfr": [
+    {
+     "desc": "Dimethyldichlorosilane",
+     "cls": "3",
+     "sp": "B77, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Dimethyldichlorosilane"
+   ]
+  },
+  {
+   "id": "1183",
+   "cfr": [
+    {
+     "desc": "Ethyldichlorosilane",
+     "cls": "4.3",
+     "sp": "A2, A7, N34, T14, TP2, TP7, TP13, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Ethyldichlorosilane"
+   ]
+  },
+  {
+   "id": "1196",
+   "cfr": [
+    {
+     "desc": "Ethyltrichlorosilane",
+     "cls": "3",
+     "sp": "A7, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Ethyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1242",
+   "cfr": [
+    {
+     "desc": "Methyldichlorosilane",
+     "cls": "4.3",
+     "sp": "A2, A7, B6, B77, N34, T14, TP2, TP7, TP13, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Methyldichlorosilane"
+   ]
+  },
+  {
+   "id": "1250",
+   "cfr": [
+    {
+     "desc": "Methyltrichlorosilane",
+     "cls": "3",
+     "sp": "A7, B6, B77, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Methyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1295",
+   "cfr": [
+    {
+     "desc": "Trichlorosilane",
+     "cls": "4.3",
+     "sp": "N34, T14, TP2, TP7, TP13, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Trichlorosilane"
+   ]
+  },
+  {
+   "id": "1298",
+   "cfr": [
+    {
+     "desc": "Trimethylchlorosilane",
+     "cls": "3",
+     "sp": "A3, A7, B77, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Trimethylchlorosilane"
+   ]
+  },
+  {
+   "id": "1305",
+   "cfr": [
+    {
+     "desc": "Vinyltrichlorosilane",
+     "cls": "3",
+     "sp": "A3, A7, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Vinyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1340",
+   "cfr": [
+    {
+     "desc": "Phosphorus pentasulfide, free from yellow or white phosphorus",
+     "cls": "4.3",
+     "sp": "A20, B59, IB4, T3, TP33, W31, W40",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Phosphorus pentasulfide, free from yellow and white phosphorus",
+    "Phosphorus pentasulphide, free from yellow and white phosphorus"
+   ]
+  },
+  {
+   "id": "1360",
+   "cfr": [
+    {
+     "desc": "Calcium phosphide",
+     "cls": "4.3",
+     "sp": "A8, A19, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Calcium phosphide"
+   ]
+  },
+  {
+   "id": "1384",
+   "cfr": [
+    {
+     "desc": "Sodium dithionite or Sodium hydrosulfite",
+     "cls": "4.2",
+     "sp": "A19, A20, IB6, IP2, T3, TP33, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Sodium dithionite",
+    "Sodium hydrosulfite",
+    "Sodium hydrosulphite"
+   ]
+  },
+  {
+   "id": "1390",
+   "cfr": [
+    {
+     "desc": "Alkali metal amides",
+     "cls": "4.3",
+     "sp": "A6, A7, A8, A19, A20, IB7, IP2, IP21, T3, TP33, W31, W40",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Alkali metal amides"
+   ]
+  },
+  {
+   "id": "1397",
+   "cfr": [
+    {
+     "desc": "Aluminum phosphide",
+     "cls": "4.3",
+     "sp": "A8, A19, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Aluminum phosphide"
+   ]
+  },
+  {
+   "id": "1419",
+   "cfr": [
+    {
+     "desc": "Magnesium aluminum phosphide",
+     "cls": "4.3",
+     "sp": "A19, N34, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Magnesium aluminum phosphide"
+   ]
+  },
+  {
+   "id": "1432",
+   "cfr": [
+    {
+     "desc": "Sodium phosphide",
+     "cls": "4.3",
+     "sp": "A19, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Sodium phosphide"
+   ]
+  },
+  {
+   "id": "1583",
+   "cfr": [
+    {
+     "desc": "Chloropicrin mixtures, n.o.s",
+     "cls": "6.1",
+     "sp": "5",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Chloropicrin mixtures, n.o.s",
+     "cls": "6.1",
+     "sp": "IB2",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Chloropicrin mixtures, n.o.s",
+     "cls": "6.1",
+     "sp": "IB3",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chloropicrin mixture, n.o.s."
+   ]
+  },
+  {
+   "id": "1614",
+   "cfr": [
+    {
+     "desc": "Hydrogen cyanide, stabilized, with less than 3 percent water and absorbed in a porous inert material",
+     "cls": "6.1",
+     "sp": "5, 387",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Hydrogen cyanide, stabilized (absorbed)"
+   ]
+  },
+  {
+   "id": "1680",
+   "cfr": [
+    {
+     "desc": "Potassium cyanide, solid",
+     "cls": "6.1",
+     "sp": "B69, B77, IB7, IP1, N74, N75, T6, TP33, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Potassium cyanide, solid"
+   ]
+  },
+  {
+   "id": "1689",
+   "cfr": [
+    {
+     "desc": "Sodium cyanide, solid",
+     "cls": "6.1",
+     "sp": "B69, B77, IB7, N74, N75, T6, TP33, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Sodium cyanide, solid"
+   ]
+  },
+  {
+   "id": "1716",
+   "cfr": [
+    {
+     "desc": "Acetyl bromide",
+     "cls": "8",
+     "sp": "B2, IB2, T8, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Acetyl bromide"
+   ]
+  },
+  {
+   "id": "1717",
+   "cfr": [
+    {
+     "desc": "Acetyl chloride",
+     "cls": "3",
+     "sp": "A3, A7, IB1, N34, T8, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Acetyl chloride"
+   ]
+  },
+  {
+   "id": "1724",
+   "cfr": [
+    {
+     "desc": "Allyltrichlorosilane, stabilized",
+     "cls": "8",
+     "sp": "387, A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Allyltrichlorosilane, stabilized"
+   ]
+  },
+  {
+   "id": "1725",
+   "cfr": [
+    {
+     "desc": "Aluminum bromide, anhydrous",
+     "cls": "8",
+     "sp": "IB8, IP2, IP4, T3, TP33",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Aluminum bromide, anhydrous"
+   ]
+  },
+  {
+   "id": "1726",
+   "cfr": [
+    {
+     "desc": "Aluminum chloride, anhydrous",
+     "cls": "8",
+     "sp": "IB8, IP2, IP4, T3, TP33",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Aluminum chloride, anhydrous"
+   ]
+  },
+  {
+   "id": "1728",
+   "cfr": [
+    {
+     "desc": "Amyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Amyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1732",
+   "cfr": [
+    {
+     "desc": "Antimony pentafluoride",
+     "cls": "8",
+     "sp": "A3, A7, A10, IB2, N3, N36, T7, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Antimony pentafluoride"
+   ]
+  },
+  {
+   "id": "1747",
+   "cfr": [
+    {
+     "desc": "Butyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Butyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1753",
+   "cfr": [
+    {
+     "desc": "Chlorophenyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chlorophenyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1758",
+   "cfr": [
+    {
+     "desc": "Chromium oxychloride",
+     "cls": "8",
+     "sp": "A7, B10, N34, T10, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chromium oxychloride"
+   ]
+  },
+  {
+   "id": "1762",
+   "cfr": [
+    {
+     "desc": "Cyclohexenyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Cyclohexenyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1763",
+   "cfr": [
+    {
+     "desc": "Cyclohexyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Cyclohexyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1765",
+   "cfr": [
+    {
+     "desc": "Dichloroacetyl chloride",
+     "cls": "8",
+     "sp": "A3, A7, B2, B6, IB2, N34, T7, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Dichloroacetyl chloride"
+   ]
+  },
+  {
+   "id": "1766",
+   "cfr": [
+    {
+     "desc": "Dichlorophenyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Dichlorophenyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1767",
+   "cfr": [
+    {
+     "desc": "Diethyldichlorosilane",
+     "cls": "8",
+     "sp": "A7, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Diethyldichlorosilane"
+   ]
+  },
+  {
+   "id": "1769",
+   "cfr": [
+    {
+     "desc": "Diphenyldichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Diphenyldichlorosilane"
+   ]
+  },
+  {
+   "id": "1771",
+   "cfr": [
+    {
+     "desc": "Dodecyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Dodecyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1777",
+   "cfr": [
+    {
+     "desc": "Fluorosulfonic acid",
+     "cls": "8",
+     "sp": "A7, A10, B6, B10, N3, N36, T10, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Fluorosulfonic acid",
+    "Fluorosulphonic acid"
+   ]
+  },
+  {
+   "id": "1781",
+   "cfr": [
+    {
+     "desc": "Hexadecyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Hexadecyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1784",
+   "cfr": [
+    {
+     "desc": "Hexyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Hexyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1799",
+   "cfr": [
+    {
+     "desc": "Nonyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Nonyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1800",
+   "cfr": [
+    {
+     "desc": "Octadecyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Octadecyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1801",
+   "cfr": [
+    {
+     "desc": "Octyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Octyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1804",
+   "cfr": [
+    {
+     "desc": "Phenyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Phenyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1806",
+   "cfr": [
+    {
+     "desc": "Phosphorus pentachloride",
+     "cls": "8",
+     "sp": "A7, IB8, IP2, IP4, N34, T3, TP33",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Phosphorus pentachloride"
+   ]
+  },
+  {
+   "id": "1808",
+   "cfr": [
+    {
+     "desc": "Phosphorus tribromide",
+     "cls": "8",
+     "sp": "A3, A7, B2, B25, IB2, N34, N43, T7, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Phosphorus tribromide"
+   ]
+  },
+  {
+   "id": "1815",
+   "cfr": [
+    {
+     "desc": "Propionyl chloride",
+     "cls": "3",
+     "sp": "IB1, T7, TP1",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Propionyl chloride"
+   ]
+  },
+  {
+   "id": "1816",
+   "cfr": [
+    {
+     "desc": "Propyltrichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, B6, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Propyltrichlorosilane"
+   ]
+  },
+  {
+   "id": "1818",
+   "cfr": [
+    {
+     "desc": "Silicon tetrachloride",
+     "cls": "8",
+     "sp": "A3, B2, B6, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Silicon tetrachloride"
+   ]
+  },
+  {
+   "id": "1828",
+   "cfr": [
+    {
+     "desc": "Sulfur chlorides",
+     "cls": "8",
+     "sp": "5, A7, A10, B10, B77, N34, T20, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Sulfur chlorides",
+    "Sulphur chlorides"
+   ]
+  },
+  {
+   "id": "1836",
+   "cfr": [
+    {
+     "desc": "Thionyl chloride",
+     "cls": "8",
+     "sp": "B6, B10, N34, T10, TP2, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Thionyl chloride"
+   ]
+  },
+  {
+   "id": "1898",
+   "cfr": [
+    {
+     "desc": "Acetyl iodide",
+     "cls": "8",
+     "sp": "B2, IB2, T7, TP2, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Acetyl iodide"
+   ]
+  },
+  {
+   "id": "1923",
+   "cfr": [
+    {
+     "desc": "Calcium dithionite or Calcium hydrosulfite",
+     "cls": "4.2",
+     "sp": "A19, A20, IB6, IP2, T3, TP33, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Calcium dithionite",
+    "Calcium hydrosulfite",
+    "Calcium hydrosulphite"
+   ]
+  },
+  {
+   "id": "1929",
+   "cfr": [
+    {
+     "desc": "Potassium dithionite or Potassium hydrosulfite",
+     "cls": "4.2",
+     "sp": "A8, A19, A20, IB6, IP2, T3, TP33, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Potassium dithionite",
+    "Potassium hydrosulfite",
+    "Potassium hydrosulphite"
+   ]
+  },
+  {
+   "id": "1931",
+   "cfr": [
+    {
+     "desc": "Zinc dithionite or Zinc hydrosulfite",
+     "cls": "9",
+     "sp": "IB8, IP3, T1, TP33",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Zinc dithionite",
+    "Zinc hydrosulfite",
+    "Zinc hydrosulphite"
+   ]
+  },
+  {
+   "id": "2004",
+   "cfr": [
+    {
+     "desc": "Magnesium diamide",
+     "cls": "4.2",
+     "sp": "A8, A19, A20, IB6, T3, TP33, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Magnesium diamide"
+   ]
+  },
+  {
+   "id": "2011",
+   "cfr": [
+    {
+     "desc": "Magnesium phosphide",
+     "cls": "4.3",
+     "sp": "A19, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Magnesium phosphide"
+   ]
+  },
+  {
+   "id": "2012",
+   "cfr": [
+    {
+     "desc": "Potassium phosphide",
+     "cls": "4.3",
+     "sp": "A19, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Potassium phosphide"
+   ]
+  },
+  {
+   "id": "2013",
+   "cfr": [
+    {
+     "desc": "Strontium phosphide",
+     "cls": "4.3",
+     "sp": "A19, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Strontium phosphide"
+   ]
+  },
+  {
+   "id": "2285",
+   "cfr": [
+    {
+     "desc": "Isocyanatobenzotrifluorides",
+     "cls": "6.1",
+     "sp": "5, IB2, T7, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Isocyanatobenzotrifluorides"
+   ]
+  },
+  {
+   "id": "2308",
+   "cfr": [
+    {
+     "desc": "Nitrosylsulfuric acid, liquid",
+     "cls": "8",
+     "sp": "A3, A7, B2, IB2, N34, T8, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Nitrosylsulfuric acid, liquid",
+    "Nitrosylsulphuric acid, liquid"
+   ]
+  },
+  {
+   "id": "2353",
+   "cfr": [
+    {
+     "desc": "Butyryl chloride",
+     "cls": "3",
+     "sp": "IB2, T8, TP2, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Butyryl chloride"
+   ]
+  },
+  {
+   "id": "2395",
+   "cfr": [
+    {
+     "desc": "Isobutyryl chloride",
+     "cls": "3",
+     "sp": "IB1, T7, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Isobutyryl chloride"
+   ]
+  },
+  {
+   "id": "2434",
+   "cfr": [
+    {
+     "desc": "Dibenzyldichlorosilane",
+     "cls": "8",
+     "sp": "B2, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Dibenzyldichlorosilane"
+   ]
+  },
+  {
+   "id": "2435",
+   "cfr": [
+    {
+     "desc": "Ethylphenyldichlorosilane",
+     "cls": "8",
+     "sp": "A7, B2, N34, T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Ethylphenyldichlorosilane"
+   ]
+  },
+  {
+   "id": "2437",
+   "cfr": [
+    {
+     "desc": "Methylphenyldichlorosilane",
+     "cls": "8",
+     "sp": "T10, TP2, TP7, TP13",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Methylphenyldichlorosilane"
+   ]
+  },
+  {
+   "id": "2478",
+   "cfr": [
+    {
+     "desc": "Isocyanates, flammable, toxic, n.o.s. or Isocyanate solutions, flammable, toxic, n.o.s. flash point less than 23 degrees C",
+     "cls": "3",
+     "sp": "5, A3, A7, IB2, T11, TP2, TP13, TP27, W31",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Isocyanates, flammable, toxic, n.o.s. or Isocyanate solutions, flammable, toxic, n.o.s. flash point less than 23 degrees C",
+     "cls": "3",
+     "sp": "5, A3, A7, IB3, T7, TP1, TP13, TP28, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Isocyanate solution, flammable, poisonous, n.o.s.",
+    "Isocyanate solution, flammable, toxic, n.o.s.",
+    "Isocyanates, flammable, poisonous, n.o.s.",
+    "Isocyanates, flammable, toxic, n.o.s."
+   ]
+  },
+  {
+   "id": "2495",
+   "cfr": [
+    {
+     "desc": "Iodine pentafluoride",
+     "cls": "5.1",
+     "sp": "",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Iodine pentafluoride"
+   ]
+  },
+  {
+   "id": "2691",
+   "cfr": [
+    {
+     "desc": "Phosphorus pentabromide",
+     "cls": "8",
+     "sp": "A7, IB8, IP2, IP4, N34, T3, TP33",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Phosphorus pentabromide"
+   ]
+  },
+  {
+   "id": "2742",
+   "cfr": [
+    {
+     "desc": "Chloroformates, toxic, corrosive, flammable, n.o.s",
+     "cls": "6.1",
+     "sp": "5, IB1, T7, TP2",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chloroformates, poisonous, corrosive, flammable, n.o.s.",
+    "Chloroformates, toxic, corrosive, flammable, n.o.s."
+   ]
+  },
+  {
+   "id": "2806",
+   "cfr": [
+    {
+     "desc": "Lithium nitride",
+     "cls": "4.3",
+     "sp": "A19, IB4, IP1, N40, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Lithium nitride"
+   ]
+  },
+  {
+   "id": "2965",
+   "cfr": [
+    {
+     "desc": "Boron trifluoride dimethyl etherate",
+     "cls": "4.3",
+     "sp": "A19, T10, TP2, TP7, TP13, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Boron trifluoride dimethyl etherate"
+   ]
+  },
+  {
+   "id": "2977",
+   "cfr": [
+    {
+     "desc": "Radioactive material, uranium hexafluoride, fissile",
+     "cls": "7",
+     "sp": "",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Radioactive material, uranium hexafluoride, fissile",
+    "Uranium hexafluoride, radioactive material, fissile"
+   ]
+  },
+  {
+   "id": "2978",
+   "cfr": [
+    {
+     "desc": "Radioactive material, uranium hexafluoride non fissile or fissile-excepted",
+     "cls": "7",
+     "sp": "",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Radioactive material, uranium hexafluoride, non fissile or fissile-excepted",
+    "Uranium hexafluoride, radioactive material, non fissile or fissile-excepted"
+   ]
+  },
+  {
+   "id": "2985",
+   "cfr": [
+    {
+     "desc": "Chlorosilanes, flammable, corrosive, n.o.s",
+     "cls": "3",
+     "sp": "T14, TP2, TP7, TP13, TP27",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chlorosilanes, flammable, corrosive, n.o.s."
+   ]
+  },
+  {
+   "id": "2986",
+   "cfr": [
+    {
+     "desc": "Chlorosilanes, corrosive, flammable, n.o.s",
+     "cls": "8",
+     "sp": "T14, TP2, TP7, TP13, TP27",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chlorosilanes, corrosive, flammable, n.o.s."
+   ]
+  },
+  {
+   "id": "2987",
+   "cfr": [
+    {
+     "desc": "Chlorosilanes, corrosive, n.o.s",
+     "cls": "8",
+     "sp": "B2, T14, TP2, TP7, TP13, TP27",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chlorosilanes, corrosive, n.o.s."
+   ]
+  },
+  {
+   "id": "2988",
+   "cfr": [
+    {
+     "desc": "Chlorosilanes, water-reactive, flammable, corrosive, n.o.s",
+     "cls": "4.3",
+     "sp": "A2, T14, TP2, TP7, TP13, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chlorosilanes, water-reactive, flammable, corrosive, n.o.s."
+   ]
+  },
+  {
+   "id": "3048",
+   "cfr": [
+    {
+     "desc": "Aluminum phosphide pesticides",
+     "cls": "6.1",
+     "sp": "A8, IB7, IP1, T6, TP33, W31",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Aluminum phosphide pesticide"
+   ]
+  },
+  {
+   "id": "3275",
+   "cfr": [
+    {
+     "desc": "Nitriles, toxic, flammable, n.o.s.",
+     "cls": "6.1",
+     "sp": "5, T14, TP2, TP13, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Nitriles, toxic, flammable, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB2, T11, TP2, TP13, TP27",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Nitriles, poisonous, flammable, n.o.s.",
+    "Nitriles, toxic, flammable, n.o.s."
+   ]
+  },
+  {
+   "id": "3276",
+   "cfr": [
+    {
+     "desc": "Nitriles, liquid, toxic, n.o.s.",
+     "cls": "6.1",
+     "sp": "5, T14, TP2, TP13, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Nitriles, liquid, toxic, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB2, T11, TP2, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Nitriles, liquid, toxic, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB3, T7, TP1, TP28",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Nitriles, liquid, poisonous, n.o.s.",
+    "Nitriles, liquid, toxic, n.o.s.",
+    "Nitriles, poisonous, liquid, n.o.s.",
+    "Nitriles, toxic, liquid, n.o.s."
+   ]
+  },
+  {
+   "id": "3278",
+   "cfr": [
+    {
+     "desc": "Organophosphorus compound, liquid, toxic, n.o.s",
+     "cls": "6.1",
+     "sp": "5, T14, TP2, TP13, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Organophosphorus compound, liquid, toxic, n.o.s",
+     "cls": "6.1",
+     "sp": "IB2, T11, TP2, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Organophosphorus compound, liquid, toxic, n.o.s",
+     "cls": "6.1",
+     "sp": "IB3, T7, TP1, TP28",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Organophosphorus compound, liquid, poisonous, n.o.s.",
+    "Organophosphorus compound, liquid, toxic, n.o.s."
+   ]
+  },
+  {
+   "id": "3279",
+   "cfr": [
+    {
+     "desc": "Organophosphorus compound, toxic, flammable, n.o.s.",
+     "cls": "6.1",
+     "sp": "5, T14, TP2, TP13, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Organophosphorus compound, toxic, flammable, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB2, T11, TP2, TP13, TP27",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Organophosphorus compound, poisonous, flammable, n.o.s.",
+    "Organophosphorus compound, toxic, flammable, n.o.s."
+   ]
+  },
+  {
+   "id": "3280",
+   "cfr": [
+    {
+     "desc": "Organoarsenic compound, liquid, n.o.s.",
+     "cls": "6.1",
+     "sp": "5, T14, TP2, TP13, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Organoarsenic compound, liquid, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB2, T11, TP2, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Organoarsenic compound, liquid, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB3, T7, TP1, TP28",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Organoarsenic compound, liquid, n.o.s."
+   ]
+  },
+  {
+   "id": "3281",
+   "cfr": [
+    {
+     "desc": "Metal carbonyls, liquid, n.o.s.",
+     "cls": "6.1",
+     "sp": "5, T14, TP2, TP13, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Metal carbonyls, liquid, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB2, T11, TP2, TP27",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Metal carbonyls, liquid, n.o.s.",
+     "cls": "6.1",
+     "sp": "IB3, T7, TP1, TP28",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Metal carbonyls, liquid, n.o.s."
+   ]
+  },
+  {
+   "id": "3361",
+   "cfr": [
+    {
+     "desc": "Chlorosilanes, toxic, corrosive, n.o.s",
+     "cls": "6.1",
+     "sp": "T14, TP2, TP7, TP13, TP27",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chlorosilanes, poisonous, corrosive, n.o.s.",
+    "Chlorosilanes, toxic, corrosive, n.o.s."
+   ]
+  },
+  {
+   "id": "3362",
+   "cfr": [
+    {
+     "desc": "Chlorosilanes, toxic, corrosive, flammable, n.o.s",
+     "cls": "6.1",
+     "sp": "T14, TP2, TP7, TP13, TP27",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Chlorosilanes, poisonous, corrosive, flammable, n.o.s.",
+    "Chlorosilanes, toxic, corrosive, flammable, n.o.s."
+   ]
+  },
+  {
+   "id": "3456",
+   "cfr": [
+    {
+     "desc": "Nitrosylsulphuric acid, solid",
+     "cls": "8",
+     "sp": "IB8, IP2, IP4, T3, TP33",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Nitrosylsulfuric acid, solid",
+    "Nitrosylsulphuric acid, solid"
+   ]
+  },
+  {
+   "id": "3492",
+   "cfr": [],
+   "erg": [
+    "Poisonous by inhalation liquid, corrosive, flammable, n.o.s. (Inhalation Hazard Zone A)",
+    "Toxic by inhalation liquid, corrosive, flammable, n.o.s. (Inhalation Hazard Zone A)"
+   ]
+  },
+  {
+   "id": "3493",
+   "cfr": [],
+   "erg": [
+    "Poisonous by inhalation liquid, corrosive, flammable, n.o.s. (Inhalation Hazard Zone B)",
+    "Toxic by inhalation liquid, corrosive, flammable, n.o.s. (Inhalation Hazard Zone B)"
+   ]
+  },
+  {
+   "id": "3494",
+   "cfr": [
+    {
+     "desc": "Petroleum sour crude oil, flammable, toxic",
+     "cls": "3",
+     "sp": "343, T14, TP2, TP13",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Petroleum sour crude oil, flammable, toxic",
+     "cls": "3",
+     "sp": "343, IB2, T7, TP2",
+     "prefix": "UN"
+    },
+    {
+     "desc": "Petroleum sour crude oil, flammable, toxic",
+     "cls": "3",
+     "sp": "343, IB3, T4, TP1",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Petroleum sour crude oil, flammable, poisonous",
+    "Petroleum sour crude oil, flammable, toxic"
+   ]
+  },
+  {
+   "id": "3507",
+   "cfr": [
+    {
+     "desc": "Uranium hexafluoride, radioactive material, excepted package, less than 0.1 kg per package, non-fissile or fissile-excepted",
+     "cls": "6.1",
+     "sp": "369",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Uranium hexafluoride, radioactive material, excepted package, less than 0.1 kg per package, non- fissile or fissile-excepted"
+   ]
+  },
+  {
+   "id": "3539",
+   "cfr": [
+    {
+     "desc": "Articles containing toxic gas, n.o.s.",
+     "cls": "2.3",
+     "sp": "131, 391",
+     "prefix": "UN"
+    }
+   ],
+   "erg": [
+    "Articles containing toxic gas, n.o.s."
+   ]
+  },
+  {
+   "id": "9191",
+   "cfr": [
+    {
+     "desc": "Chlorine dioxide, hydrate, frozen",
+     "cls": "5.1",
+     "sp": "",
+     "prefix": "NA"
+    }
+   ],
+   "erg": [
+    "Chlorine dioxide, hydrate, frozen"
+   ]
+  }
+ ],
+ "cfr_sp13": [
+  {
+   "id": "1005",
+   "desc": [
+    "Ammonia, anhydrous"
+   ],
+   "erg_green": true,
+   "in_t1": true
+  },
+  {
+   "id": "3318",
+   "desc": [
+    "Ammonia solution, relative density less than 0.880 at 15 degrees C in water, with more than 50 percent ammonia"
+   ],
+   "erg_green": true,
+   "in_t1": true
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+[
+ {
+  "party": "India",
+  "sub": "BTR1",
+  "year": 2020,
+  "file": "India/BTR1/IND-CRT-2026-V0.0-2020.xlsx",
+  "key": "MD5E-s3304640--636a61a56dca5274c2fb673b83b784c5.xlsx",
+  "md5": "636a61a56dca5274c2fb673b83b784c5",
+  "md5_ok": true,
+  "cells": {
+   "Summary2!K10": "2411849.3056446332",
+   "Summary2!C10": "1732999.7274038347",
+   "Summary2!D10": "18376.846100430896",
+   "Summary2!E10": "464.68908857824579",
+   "Summary2!F10": "30063.479717692819",
+   "Summary2!G10": "9027.8549759999987",
+   "Summary2!H10": "NA",
+   "Summary2!I10": "8.7827415396000003E-2",
+   "Summary2!J10": "NA"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Paraguay",
+  "sub": "BTR1",
+  "year": 2021,
+  "file": "Paraguay/BTR1/PRY-CRT-2024-V0.2-2021-20241115-140828_started.xlsx",
+  "key": "MD5E-s5396012--ebdce7e175ee0cfcf519044f4bb585c7.xlsx",
+  "md5": "ebdce7e175ee0cfcf519044f4bb585c7",
+  "md5_ok": true,
+  "cells": {
+   "Summary2!K10": "17953.252656773599",
+   "Summary2!K11": "9239.7636855157452",
+   "Summary2!K22": "1399.7024456747615",
+   "Summary2!K31": "18090.748339485996",
+   "Summary2!K42": "4699.3999999999996",
+   "Summary2!K57": "NO"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Algeria",
+  "sub": "BTR1",
+  "year": 2022,
+  "file": "Algeria/BTR1/DZA-CRT-2024-V0.1-2022-20241225-153939_started.xlsx",
+  "key": "MD5E-s3386311--4e83386a88af0073dba8d4dc82d61a5c.xlsx",
+  "md5": "4e83386a88af0073dba8d4dc82d61a5c",
+  "md5_ok": true,
+  "cells": {
+   "Summary2!K10": "228755.25260943937",
+   "Summary2!C10": "181212.01344221405",
+   "Summary2!D10": "43159.202611287794",
+   "Summary2!E10": "4158.082900262135",
+   "Summary2!F10": "127.17225840903001",
+   "Summary2!G10": "NE,NO",
+   "Summary2!H10": "NE,NO",
+   "Summary2!I10": "166.287877133",
+   "Summary2!J10": "NE,NO"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Kenya",
+  "sub": "BTR1",
+  "year": 1990,
+  "file": "Kenya/BTR1/KEN-CRT-2024-V0.4-1990-20250130-151128_awaiting approval.xlsx",
+  "key": "MD5E-s4021380--4ba04f1a41053522de720c7c84959212.xlsx",
+  "md5": "4ba04f1a41053522de720c7c84959212",
+  "md5_ok": true,
+  "cells": {
+   "Table3!J12": "10117.712061429822",
+   "Table3!D12": "357.37463"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "United_States_of_America",
+  "sub": "BTR1",
+  "year": 2022,
+  "file": "United_States_of_America/BTR1/USA-CRT-2024-V0.5-2022-20241218-112924_started.xlsx",
+  "key": "MD5E-s5248455--baf9c18aa31b68aefdd86f5b6c6ad8e7.xlsx",
+  "md5": "baf9c18aa31b68aefdd86f5b6c6ad8e7",
+  "md5_ok": true,
+  "cells": {
+   "Table3!J12": "198484.66422464972",
+   "Table3!D12": "6639.27939375693"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Ecuador",
+  "sub": "BTR1",
+  "year": 2012,
+  "file": "Ecuador/BTR1/ECU-CRT-2024-V0.0-2012-20241227.xlsx",
+  "key": "MD5E-s798949--59c8b81bd7075121205f7cb42672db9e.xlsx",
+  "md5": "59c8b81bd7075121205f7cb42672db9e",
+  "md5_ok": true,
+  "cells": {
+   "Summary1!O44": "38781.252410000001",
+   "Table4!I14": "387812524618043"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Israel",
+  "sub": "BTR1",
+  "year": 2008,
+  "file": "Israel/BTR1/ISR-CRT-2022-V0.0-2008-20250625.xlsx",
+  "key": "MD5E-s734524--e6ea0a394a7c828e90a37c4714bb9202.xlsx",
+  "md5": "e6ea0a394a7c828e90a37c4714bb9202",
+  "md5_ok": true,
+  "cells": {
+   "Summary2!I10": "1088.1473295938254",
+   "Summary1!I10": "1088.1473295938254"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Sweden",
+  "sub": "CRT2026",
+  "year": 2015,
+  "file": "Sweden/CRT2026/SWE-CRT-2026-V0.2-2015-20260112-142137_started.xlsx",
+  "key": "MD5E-s3341505--7643473044c647e5851e3585f7de669e.xlsx",
+  "md5": "7643473044c647e5851e3585f7de669e",
+  "md5_ok": true,
+  "cells": {
+   "Table1!C16": "6754.031337335015",
+   "Table1!C17": "1585.075243598685",
+   "Table1!C18": "88.2772806866336",
+   "Table1!C19": "458.244441463886",
+   "Table1!C20": "603.6206873837513",
+   "Table1!C21": "368.354165015367",
+   "Table1!C22": "1285.703523802593",
+   "Table1!C23": "1749.6471969406643"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "United_States_of_America",
+  "sub": "BTR1",
+  "year": 1996,
+  "file": "United_States_of_America/BTR1/USA-CRT-2024-V0.5-1996-20241218-112924_started.xlsx",
+  "key": "MD5E-s4542918--3716c9f47af10cd90bd646d197c91e8d.xlsx",
+  "md5": "3716c9f47af10cd90bd646d197c91e8d",
+  "md5_ok": true,
+  "cells": {
+   "Table2(I)!F47": "29.328000000000003",
+   "Table2(I)!F63": "IE,NA",
+   "Table2(I)!F64": "IE,NA"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Mexico",
+  "sub": "BTR1",
+  "year": 1990,
+  "file": "Mexico/BTR1/MEX-CRT-2024-V1.2-1990-20250902-121844_started.xlsx",
+  "key": "MD5E-s2675978--c975ef4b429f2e355cb4b2bafa49a936.xlsx",
+  "md5": "c975ef4b429f2e355cb4b2bafa49a936",
+  "md5_ok": true,
+  "cells": {
+   "Table1!J10": "295893.732656366",
+   "Table1!C10": "277798.17809638",
+   "Table1!D10": "562.674243162",
+   "Table1!E10": "8.841688330000002"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Poland",
+  "sub": "CRT2026",
+  "year": 2024,
+  "file": "Poland/CRT2026/POL-CRT-2026-V2.0-2024.xlsx",
+  "key": "MD5E-s3510472--edeb54d6e4be76173a117b4965148480.xlsx",
+  "md5": "edeb54d6e4be76173a117b4965148480",
+  "md5_ok": true,
+  "cells": {
+   "Table4!E10": "11.296411823296836",
+   "Table4!E11": "0.5686960596715197",
+   "Table4!E14": "0.11161491241257618",
+   "Table4!E17": "0.0022003488",
+   "Table4!E20": "0.021719792285714287",
+   "Table4!E23": "8.371032275555848",
+   "Table4!E26": "NO",
+   "Table4!E30": "NA"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "European_Union_(EU)",
+  "sub": "CRT2026",
+  "year": 2015,
+  "file": "European_Union_(EU)/CRT2026/EUA_CRT_2015.xlsx",
+  "key": "MD5E-s671332--10f9f85f86e3840677398489314195cb.xlsx",
+  "md5": "10f9f85f86e3840677398489314195cb",
+  "md5_ok": true,
+  "cells": {
+   "Table1!C16": "413185.09838212951",
+   "Table1!C17": "84907.282495353196",
+   "Table1!C18": "7982.3456485550778",
+   "Table1!C19": "56387.15633222754",
+   "Table1!C20": "22640.75990970304",
+   "Table1!C21": "34555.752431565787",
+   "Table1!C22": "83439.455172664078",
+   "Table1!C23": "122657.2375936173"
+  },
+  "cells_match_cache": true
+ }
+]

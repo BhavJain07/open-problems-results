@@ -1,0 +1,224 @@
+{
+  "state": "WA",
+  "name": "Washington",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Wash. Rev. Code § 29A.40.091, 29A.60.190",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received no later than the day before certification, which is 21 days after a general election ... if postmarked on or before Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Wash. Rev. Code §29A.40.091",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Ballots must be received no later than the day before certification, which is 21 days after a general election and 14 days after a primary.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvassing board completes canvass and certifies",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 21,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RCW 29A.60.190",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.60.190",
+      "quote": "twenty-one days after a general election, the county canvassing board shall complete the canvass and certify the results. Each ballot that was returned before 8:00 p.m. on the day of the special election, general election, primary, or presidential primary, and each ballot bearing a postmark on or before the date of the special election, general election, primary, or presidential primary and received no later than the day before certification, must be included in the canvass report.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "Secretary of State canvasses and certifies general election returns",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RCW 29A.60.250",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.60.250",
+      "quote": "As soon as the returns have been received from all the counties of the state, but not later than the thirtieth day after the election, the secretary of state shall canvass and certify the returns of the general election as to candidates for statewide offices, the United States senate, congress, and all legislative and judicial candidates whose districts extend beyond the limits of a single county.",
+      "verified": true,
+      "notes": "Presidential electors are not named in the list; treated as statewide. E+30."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Mandatory recount conducted; amended abstracts certified",
+      "kind": "admin",
+      "after": [
+        "recount_order"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no completion deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "margin < 2,000 votes and < 0.5%",
+      "citation": "RCW 29A.64.061",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.64",
+      "quote": "Upon completion of the canvass of a recount, the canvassing board shall prepare and certify an amended abstract showing the votes cast in each precinct for which the recount was conducted.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Affidavit of elector alleging error in certification (RCW 29A.68.013)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RCW 29A.68.013",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.68",
+      "quote": "An affidavit of an elector under this subsection shall be filed with the appropriate court no later than ten days following the official certification of the primary or election as provided in RCW 29A.60.190 , 29A.60.240 , or 29A.60.250 or, in the case of a recount, ten days after the official certification of the amended abstract as provided in RCW 29A.64.061 .",
+      "verified": true,
+      "notes": "State certification E+30 -> filing to E+40; after a recount, 10 days after amended abstract (unbounded). No decision deadline found."
+    },
+    {
+      "id": "recount_order",
+      "label": "SOS directs mandatory recount",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 3,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin < 2,000 votes and < 0.5% (manual if < 1,000 and < 0.25% statewide)",
+      "citation": "RCW 29A.64.021(1)(a)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.64.021",
+      "quote": "the secretary of state shall, within three business days of the day that the returns of the primary or election are first certified by the canvassing boards of those counties, direct those boards to recount all votes cast on the position.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount application",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 2,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RCW 29A.64.011",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.64",
+      "quote": "An application for a recount must be filed within two business days after the county canvassing board or secretary of state has declared the official results of the primary or election for the office or issue for which the recount is requested.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor submits certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "RCW 29A.56.086",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=29A.56.086",
+      "quote": "In submitting this state's certificate of ascertainment as required by 3 U.S.C. Sec. 6, the governor shall certify this state's electors",
+      "verified": true,
+      "notes": "No state date; refers to pre-ECRA 3 U.S.C. 6. Federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: county certification E+21 -> SOS certifies not later than E+30 -> mandatory recount directed within 3 business days of county certification, no completion deadline; recount application 2 business days after SOS declaration; RCW 29A.68.013 affidavit up to 10 days after certification (E+40) or after amended abstract.",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Contest decision deadline: none found.",
+    "RCW 29A.56.086 still cites '3 U.S.C. Sec. 6' (pre-ECRA numbering); no post-ECRA conforming amendment found in chapter 29A.56 as retrieved.",
+    "Whether the SOS certification waits for a mandatory recount is not stated."
+  ]
+}

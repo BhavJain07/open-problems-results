@@ -1,0 +1,81 @@
+
+==============================================================================
+W1  App. N: +0.1 ug/m3 in ONE hour turns a 24-h violation (40) into attainment
+==============================================================================
+reading=AQS: day D value before=None after=355 (tenths); cn 300->301; rank 6->7; Q capture [83, 82, 82, 82] (Q4 after: 83)
+   P98(yr1) 80 -> 71/2;  DV 40 -> 25  (level 35): VIOLATION -> ATTAINMENT
+reading=avail: day D value before=None after=501 (tenths); cn 300->301; rank 6->7; Q capture [83, 82, 82, 82] (Q4 after: 83)
+   P98(yr1) 80 -> 501/10;  DV 40 -> 30  (level 35): VIOLATION -> ATTAINMENT
+   general: crossing cn = 50j -> 50j+1 moves the rank from j to j+1, so one extra valid day can replace the j-th by the (j+1)-th highest value; the drop is unbounded in the data.
+
+==============================================================================
+W2  App. N 4.2(b)/4.1(b): an exceedance in an incomplete year validates an ATTAINING DV
+==============================================================================
+   P98 = [48.2, 15.8, 32.8] -> DV 32; yr1 valid via 4.2(b): True -> VALID, meets NAAQS
+   P98 = [35.0, 15.8, 32.8] -> DV 28; yr1 valid via 4.2(b): False -> INVALID (no attainment, no violation)
+   (first row = Lansing-Filley 2023-2025 as published; second row = same site with a cleaner 2023 (P98 35.0) -> the DV loses validity.)
+   annual means [10.968916797232, 6.58952935651305, 7.8166746031746] -> DV 8.5; yr1 valid via 4.1(b): True -> VALID, meets 9.0
+   annual means [8.9, 6.58952935651305, 7.8166746031746] -> DV 7.8; yr1 valid via 4.1(b): False -> INVALID (undetermined)
+
+==============================================================================
+W3  App. N 4.2(c): the 'maximum quarterly value' substitution can LOWER the 24-h statistic
+==============================================================================
+   year 1: cn=333 capture=[100, 100, 65, 100]; P98 = 40 (rank 7)
+   TDV year 1 with 32 substituted 15.0 values: reading A (cn=365, rank 8) = 15;  reading B (rank 7) = 40
+   other years P98 [Fraction(34, 1), Fraction(34, 1)]: DV=36  TDVmax(A)=28  TDVmax(B)=36
+   other years P98 [Fraction(20, 1), Fraction(20, 1)]: DV=27  TDVmax(A)=18  TDVmax(B)=27
+   with other years 34.0: DV 36 > 35 is VALID by 4.2(b) (DV > level) -> violation; the literal 4.2(c)(i) procedure gives TDVmax(A) = 28 <= 35 -> 'deemed to have been met'.
+
+==============================================================================
+W4  App. N 4.1(c)(i): the 'minimum quarterly value' substitution can RAISE the annual DV
+==============================================================================
+   annual means 6.0, 9.5, 9.5; DV = 8.3 (<= 9.0)
+   TDVmin (11 x lowest Q1 value 16 put into the empty Q1) = 9.2 > 9.0
+   -> heading of 4.1(c)(i) ('a DV that is above the level') not met, but the procedure text says 'deemed to have been violated'; reading 1: undetermined, reading 2: violation. The max test is barred (Q1 capture 0% < 50%).
+   30-day precondition: 180 Q1 days available >= 30
+
+==============================================================================
+W5  App. N 4.1(b): is the incomplete year's annual mean rounded before '> level'?
+==============================================================================
+   St. Louis Park City Hall (AQS 27-053-2006) 2021 mean 9.0469280167264: unrounded > 9.0: True; rounded 9.0 > 9.0: False
+   2021-2023 DV = 8.4; EPA lists it VALID -> EPA compares unrounded.
+   TDV rounding: TDVmax 9.04 -> rounded 9.0 passes, unrounded fails.
+
+==============================================================================
+W6  App. U: raising one hourly ozone value by 0.001 ppm turns 'no valid DV' into ATTAINMENT
+==============================================================================
+   reading=AQS: sparse-day max before=None after=71
+     before: yr-3 valid days 137/184 = 0.7446; 3-yr avg 0.9149; DV 0.066 ppm -> no valid DV
+     after: yr-3 valid days 138/184 = 0.7500; 3-yr avg 0.9167; DV 0.066 ppm -> VALID attainment
+   reading=avail: sparse-day max before=None after=113
+     before: yr-3 valid days 137/184 = 0.7446; 3-yr avg 0.9149; DV 0.066 ppm -> no valid DV
+     after: yr-3 valid days 138/184 = 0.7500; 3-yr avg 0.9167; DV 0.066 ppm -> VALID attainment
+
+==============================================================================
+W7  App. U: the value of an 8-h average with <=5 hours is undefined (divisor 8 or n)
+==============================================================================
+   reading=AQS: sparse-day max 71; yr-1 4th highest 71; DV 0.067 -> attainment (complete record)
+   reading=avail: sparse-day max 114; yr-1 4th highest 114; DV 0.081 -> VIOLATION
+
+==============================================================================
+W8  App. S / App. T: strict 'below' vs '<=' at the level
+==============================================================================
+   App. S 3.2(c)(ii)(A)-(B): validate if DV 'below' 100 and TDV 'below' 100; 3.2(c)(i),(iii): DV 'above' 100.
+   -> an incomplete record with DV = 100 ppb (which MEETS the NAAQS, 3.2(a): <= 100) can never be validated by any test; e.g. P98 = 99.0, 100.5, 100.5 -> mean 100.0 -> DV 100
+   App. T 3.1(c)(ii)(A) 'results in a TDV that is below the level' vs (B) 'less than or equal to the level'; TDV = 75 ppb: (A) fails, (B) passes. Same in 3.2(c)(ii) for the annual secondary (TDV = 10 ppb).
+
+==============================================================================
+W9  Rank tables vs. definitions
+==============================================================================
+   App. N/S Table 1 == ceil(cn/50) and App. T Table 1 == ceil(cn/100) for every cn in 1..366
+   literal definition ('smallest value below which no more than 98% fall') = the MINIMUM, for all n;
+   'largest value below which <= 98% fall' = 'smallest value exceeded by < 2%' = Table 1, for all n;
+   the common textbook rank floor(0.02n)+1 differs from Table 1 for 7 of 366 sample sizes (exactly the multiples of 50: 50,100,...,350)
+
+==============================================================================
+W10  How far can selective non-sampling move the statistic while staying 'complete'?
+==============================================================================
+   daily, non-leap: scheduled [90, 91, 92, 92]; min creditable for 75% [68, 68, 69, 69]; skippable [22, 23, 23, 23] (= 91); rank 8 (all) -> 6; P98 can become the 97-th highest true day instead of the 8-th
+   1-in-3: scheduled [30, 31, 31, 30]; min creditable for 75% [23, 24, 24, 23]; skippable [7, 7, 7, 7] (= 28); rank 3 (all) -> 2; P98 can become the 30-th highest true day instead of the 3-th
+   1-in-6: scheduled [15, 15, 16, 15]; min creditable for 75% [12, 12, 12, 12]; skippable [3, 3, 4, 3] (= 13); rank 2 (all) -> 1; P98 can become the 14-th highest true day instead of the 2-th
+   ozone (App. U 4(b)): with season S days, DV<=level needs >=90% on average and >=75% each year; skipping r_y top days per year (sum r_y <= 0.3S, each <= 0.25S) turns the 4th-highest into the (4+r_y)-th highest; e.g. S=184: up to 46 days in one year, 55 in total.

@@ -1,0 +1,74 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{CANUTEC}
+{CANUTEC, Transport Canada}, \emph{Corrections to the emergency response
+  guidebook},
+  \url{https://tc.canada.ca/en/dangerous-goods/canutec/emergency-response-guidebook/corrections},
+  accessed 2026-12-12, 2026.
+
+\bibitem{CFR172101}
+{Code of Federal Regulations}, \emph{49 {CFR} 172.101, purpose and use of
+  hazardous materials table; 172.102, special provisions}, Electronic Code of
+  Federal Regulations, point-in-time versions of 2024-03-01 and 2026-12-10,
+  \url{https://www.ecfr.gov}, 2026.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {Lean} 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{TDG}
+{Government of Canada}, \emph{Transportation of dangerous goods regulations,
+  {SOR}/2001-286, schedule~1}, Justice Canada consolidated XML, current to
+  2026-07-21, 2026.
+
+\bibitem{ANL2025}
+Michael~D. Kaminski, \emph{Development of the table of initial isolation and
+  protective action distances for the 2024 emergency response guidebook}, Tech.
+  Report ANL/SSS-25/11, Argonne National Laboratory, 2025, OSTI 2569588.
+
+\bibitem{ERGchanges}
+{Pipeline and Hazardous Materials Safety Administration}, \emph{{ERG2024}
+  summary of changes}, PHH50-0207-0224; DOT National Transportation Library,
+  ROSAP dot:74109, 2024.
+
+\bibitem{GRE2024}
+{Secretar\'ia de Infraestructura, Comunicaciones y Transportes}, {Transport
+  Canada}, and {U.S. Department of Transportation}, \emph{Gu\'ia de respuesta
+  en caso de emergencia 2024}, 2024, Spanish edition, 392~pp. File used:
+  Transport Canada copy; SHA-256
+  2e42b207ab972432aa36fc09b349d6d3daf71a66232cc0cd52182ec555238aa7.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {Lean} mathematical library}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem{GMU2024}
+{Transport Canada}, {U.S. Department of Transportation}, and {Secretar\'ia de
+  Infraestructura, Comunicaciones y Transportes}, \emph{Guide des mesures
+  d'urgence 2024}, 2024, French edition, 380~pp. File used: Transport Canada
+  copy; SHA-256
+  8fb42e2c01ab73b78ce61b5ee4837c925cf36c57c5ecf9963ba82cd7b80aa2ec.
+
+\bibitem{ERG2020}
+{U.S. Department of Transportation}, {Transport Canada}, and {Secretar\'ia de
+  Comunicaciones y Transportes}, \emph{2020 emergency response guidebook},
+  2020, English edition, 396~pp.
+
+\bibitem{ERG2024}
+{U.S. Department of Transportation, Pipeline and Hazardous Materials Safety
+  Administration}, {Transport Canada}, and {Secretar\'ia de Infraestructura,
+  Comunicaciones y Transportes}, \emph{2024 emergency response guidebook},
+  2024, English edition, 392~pp. File used: Transport Canada copy, identical to
+  DOT National Transportation Library ROSAP dot:74109; SHA-256
+  180eb92e649d1ada7d2f39855da70d5742ff211d6863a8804ed2abb835c96e30.
+
+\end{thebibliography}

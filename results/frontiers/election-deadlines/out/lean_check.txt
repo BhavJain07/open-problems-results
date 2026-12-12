@@ -1,0 +1,54 @@
+== Formal/ElectionDeadlines/StAR.lean
+rc=0
+== Formal/ElectionDeadlines/StAZ.lean
+rc=0
+== Formal/ElectionDeadlines/StCA.lean
+rc=0
+== Formal/ElectionDeadlines/StDE.lean
+rc=0
+== Formal/ElectionDeadlines/StFL.lean
+rc=0
+== Formal/ElectionDeadlines/StGA.lean
+rc=0
+== Formal/ElectionDeadlines/StIL.lean
+rc=0
+== Formal/ElectionDeadlines/StMA.lean
+rc=0
+== Formal/ElectionDeadlines/StMI.lean
+rc=0
+== Formal/ElectionDeadlines/StMN.lean
+rc=0
+== Formal/ElectionDeadlines/StNC.lean
+rc=0
+== Formal/ElectionDeadlines/StND.lean
+rc=0
+== Formal/ElectionDeadlines/StNE.lean
+rc=0
+== Formal/ElectionDeadlines/StNH.lean
+rc=0
+== Formal/ElectionDeadlines/StNJ.lean
+rc=0
+== Formal/ElectionDeadlines/StNM.lean
+rc=0
+== Formal/ElectionDeadlines/StNV.lean
+rc=0
+== Formal/ElectionDeadlines/StNY.lean
+rc=0
+== Formal/ElectionDeadlines/StOH.lean
+rc=0
+== Formal/ElectionDeadlines/StOR.lean
+rc=0
+== Formal/ElectionDeadlines/StPA.lean
+rc=0
+== Formal/ElectionDeadlines/StSC.lean
+rc=0
+== Formal/ElectionDeadlines/StTX.lean
+rc=0
+== Formal/ElectionDeadlines/StUT.lean
+rc=0
+== Formal/ElectionDeadlines/StVA.lean
+rc=0
+== Formal/ElectionDeadlines/StWI.lean
+rc=0
+== Formal/ElectionDeadlines/StWV.lean
+rc=0

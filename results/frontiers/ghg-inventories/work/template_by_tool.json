@@ -1,0 +1,41 @@
+{
+ "P1": {
+  "2024": {
+   "correct": 533,
+   "pattern": 661,
+   "notation key": 181,
+   "n/a": 65
+  },
+  "2025": {
+   "correct": 111,
+   "notation key": 43,
+   "other": 3
+  },
+  "2026": {
+   "correct": 1518,
+   "notation key": 76
+  },
+  "2022": {
+   "n/a": 22
+  }
+ },
+ "P3": {
+  "2024": {
+   "correct": 1216,
+   "pattern": 125,
+   "notation key": 67,
+   "n/a": 32
+  },
+  "2025": {
+   "correct": 150,
+   "notation key": 7
+  },
+  "2026": {
+   "correct": 1524,
+   "notation key": 70
+  },
+  "2022": {
+   "correct": 22
+  }
+ }
+}

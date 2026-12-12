@@ -1,0 +1,90 @@
+\section{Results for the sixteen states read in full}\label{sec:results}
+
+Table~\ref{tab:full} gives the classification. All dates below are for 2028 unless stated otherwise. Except where noted, the same offsets hold in 2032 and 2036.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+State & Certificate path & Litigation & Main driver\\
+ & 2028/32/36 & 2028/32/36 & \\
+\midrule
+WI & A A A & A A A & 2025 Wis. Act 214: every step bounded\\
+MI & C C C & C C C & AG quo warranto, mandamus, UOCAVA extension unbounded\\
+NV & C C C & C C C & NRS 293.424 presidential schedule; appeal unbounded\\
+PA & C C C & C C C & no deadline after unofficial returns\\
+NH & C C C & C C C & no recount-completion or canvass deadline\\
+VA & C K C & C K C & 2032: State Board may sit until $E{+}37$\\
+OH & K K K & A A A & recount start up to $E{+}46$ vs.\ cap $E{+}36$\\
+NY & K K K & I I I & board canvass to $E{+}39$ vs.\ lists $E{+}36$; challenge to $E{+}66$\\
+NC & I I I & A A A & State Board certificate $E{+}37$; governor ``before the meeting''\\
+TX & I I I & K K K & presidential recount begins $\ge E{+}47$; contest window vs.\ $E{+}35$\\
+AZ & C C C & I I I & contest judgment up to $E{+}45$\\
+GA & C C C & I I I & contest hearing up to $E{+}51$\\
+IL & C C C & I I I & contest filing up to $E{+}61$\\
+MN & C C C & I I I$^*$ & contest trial up to $E{+}43$ ($^*$if ch.~209 reaches electors)\\
+FL & C C C & I? I? I? & 30-day appeal (court rule, not verified) to $E{+}54$\\
+CA & I? I? I? & K K K & recount may start $E{+}44$; contest window vs.\ \S~16003 (mirror text)\\
+\bottomrule
+\end{tabular}
+\caption{Classification for 2028, 2032 and 2036. A: always feasible; C: feasible only if courts or officials act faster than the statute requires; K: conflict-dependent; I: a finite statutory timeline overruns the federal date (I?: rests on text not verified on an official site).}
+\label{tab:full}
+\end{table}
+
+\subsection{Infeasible timelines}
+\textbf{North Carolina.} The State Board canvasses on the 21st day after the election but may adjourn for up to ten days, to $E{+}31$. It issues its certificate six days after the canvass, so at $E{+}37$ (Thursday 14~December 2028), one day after the federal certificate deadline. The Governor acts only on receipt of that certificate (G.S.~163-210), and state law requires the certificates to be received only ``before the Electoral College meeting''. A lawful schedule therefore has the State Board certificate at $E{+}37$ and the Governor's certificate at $E{+}41$. This is proved in Lean as \texttt{StNC.lawful\_2028}, \texttt{StNC.overrun\_2028\_state\_certificate} and \texttt{StNC.overrun\_2028\_governor\_certificate}. If a protest is pending, the certificate waits for its final resolution (163-182.15(b)), and no step of the protest has a decision deadline.
+
+\textbf{Texas.} The Governor's state canvass may be as late as $E{+}33$, which is always a Sunday. A recount petition may be filed until the third business day after the canvass ($E{+}36$). Approval may come at $E{+}40$, and the recount may not begin until at least seven days after approval, so $E{+}47$, after the electors meet. No completion deadline exists. A pending recount holds up the electors' certificates of election (67.016(d)), though not the governor's certificate of ascertainment, which no Texas statute dates.
+
+\textbf{Arizona.} A contest is filed within five days after the canvass ($E{+}25$). The hearing must be set within ten days, with one continuance of up to five days ($E{+}40$), and judgment is due within five days after submission: $E{+}45$, Friday 22~December 2028, three days after the electors meet. The trial court's own statutory schedule thus permits a judgment that comes too late to be ``judicial relief granted prior to the date of the meeting''.
+
+\textbf{Georgia, Illinois, Minnesota and New York.} In each, the contest procedure that applies to presidential electors has filing or hearing windows that end after $E{+}41$:
+\begin{itemize}
+\item Georgia: hearing fixed within 20 days after a return day that is at least five days after service, so $E{+}51$;
+\item Illinois: petition within 30 days of the declaration, so $E{+}61$;
+\item Minnesota: trial within 20 days of the notice, so $E{+}43$, provided chapter 209 reaches electors at all, which its definitions leave unclear;
+\item New York: challenge to the state canvass within 30 days, so $E{+}66$.
+\end{itemize}
+None of these states has a presidential-specific override for the contest. Georgia's Governor certifies by $E{+}18$, so in Georgia the contest runs entirely after the certificate.
+
+\subsection{Conflict-dependent timelines}
+\textbf{Ohio.} The Secretary of State's declaration may come at $E{+}31$ (county canvass $E{+}21$ plus ten days). A recount application may then be filed within five days ($E{+}36$), and the recount may be scheduled up to ten days after the application ($E{+}46$). R.C.~3515.041 requires every presidential recount to be completed six days before the electors meet ($E{+}36$). It states that this is ``As required by 3 U.S.C. 5'', a reference to the pre-2022 text. The provisions can be reconciled only by reading 3515.041 as compressing the general windows.
+
+\textbf{New York.} The state board of canvassers meets ``on or before the first Monday after the first Wednesday'' of December ($E{+}34$) and ``may adjourn from day to day, not exceeding a term of five days'' ($E{+}39$). Election Law 12-102 requires the lists, which contain the board's certificate of determination, ``at least six days before'' the meeting ($E{+}36$).
+
+\textbf{Virginia.} Recounts and contests must be completed by $E{+}36$ (24.2-801.1(E), 24.2-805, both ``in accordance with \dots\ 3 U.S.C. \S~5''), but their own procedural steps can extend to $E{+}37$ and $E{+}40$. In 2032 the State Board's meeting rule (first Monday in December, adjournable by three days) itself reaches $E{+}37$ (Thursday 9~December 2032), after the certificate deadline (8~December). In 2028 and 2036 it ends at $E{+}30$. This is the clearest case in which the answer depends on the year.
+
+\textbf{California and Texas (litigation).} California Elections Code \S~16003 requires final judgment in an elector contest six days before the meeting ($E{+}36$), but the filing window (10 days after the result is declared at $E{+}32$) runs to $E{+}42$. Texas requires the Governor to decide a contest by $E{+}35$ (243.012) while the petition window and the answer period run to $E{+}43$ and $E{+}51$.
+
+\subsection{Feasible only if courts or officials act faster than required}
+Pennsylvania, New Hampshire, Michigan and Nevada set no finite statutory period that overruns the federal dates, but each has steps without any statutory limit.
+\begin{itemize}
+\item Pennsylvania: county certification follows an open-ended count. The Secretary tabulates ``forthwith'', the governor's certificate is undated, and contests are decided ``without unnecessary delay''.
+\item New Hampshire: no deadline to complete a recount (RSA 660:5) or the Secretary's canvass, which confirms~\cite{Hamilton23}.
+\item Michigan (after 2023 PA 269 and 2024 PA 74): the unbounded items are an Attorney General quo warranto, mandamus against the Board of State Canvassers, and the day-for-day UOCAVA receipt extension in MCL 168.759a(16).
+\item Nevada (NRS 293.424, 2023): only the appeal from a contest decision is unbounded.
+\end{itemize}
+
+\subsection{Always feasible}
+Wisconsin, after 2025 Wis. Act 214, is the only fully analysed state in which every step is bounded and the worst case fits. The recount determination is due $E{+}22$, the circuit-court appeal must be decided within 7 days, the Supreme Court appeal must be filed within one day, and a Supreme Court order counts only if issued by $E{+}41$. Two drafting edge cases remain:
+\begin{itemize}
+\item the ``2nd day before'' cutoff in 9.01(9m) is always a Sunday (Theorem~\ref{thm:42});
+\item a superseding certificate issued without a court order (9.01(9m)(e)) may not be ``judicial relief'' within 3 U.S.C.~\S~5(c)(1)(B).
+\end{itemize}
+
+\subsection{Other internal inconsistencies}
+Besides the conflicts above, all of which are proved in Lean, the following inconsistencies were found:
+\begin{itemize}
+\item In Arizona, provisional verification is due within five calendar days (16-584(D)), while identification may be supplied through the fifth business day (16-550(A)). That is $E{+}8$ in 2028 and 2036, because Veterans Day 2028 falls on a Saturday and is observed on Friday 10~November, and $E{+}7$ in 2032.
+\item In Michigan, the expedited state canvass ($E{+}13$) precedes the default county deadline ($E{+}14$).
+\item In Florida and Pennsylvania, the automatic-recount trigger is computed from returns that precede the receipt deadline for overseas ballots.
+\item Several states retain stale references to the pre-2022 federal text:
+  \begin{itemize}
+  \item Ohio R.C.~3515.041;
+  \item Virginia 24.2-801.1(E) and 24.2-805;
+  \item Nevada NRS 298.055 and 298.085 (``3 U.S.C. \S~6'');
+  \item North Carolina 163-213 (3 U.S.C.~\S~2, repealed in 2022, and the old \S~5 ``date for settling controversies''), and 163-211, which still uses the old Monday meeting date;
+  \item Illinois 10 ILCS 5/21-3 (certificate to ``the Secretary of State of the United States'').
+  \end{itemize}
+\end{itemize}

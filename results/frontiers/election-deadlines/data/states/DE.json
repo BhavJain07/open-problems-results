@@ -1,0 +1,225 @@
+{
+  "state": "DE",
+  "name": "Delaware",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Del. Code Ann. tit. 15, § 5508",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Del. Code Ann. tit. 15, § 5508",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "Superior Court (board of canvass) convenes and certifies county results",
+      "kind": "court",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "convenes 10 a.m. second day after election; certifies after tabulating, no completion date"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "15 Del. C. § 5701(a)",
+      "url": "https://delcode.delaware.gov/title15/c057/index.html",
+      "quote": "The Superior Court (Court) shall convene in each county on the second day after the general election at 10 a.m., for the performance of the Court’s duties under § 6 of article V of the Delaware Constitution",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "state_canvass",
+      "label": "Governor ascertains electors and proclaims",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "without delay"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "15 Del. C. § 5711",
+      "url": "https://delcode.delaware.gov/title15/c057/index.html",
+      "quote": "The Governor, after receiving the certificates under the seal of the Superior Court, of the results of the election in each county for electors of President and Vice President of the United States, shall without delay examine the certificates and ascertain the electors chosen, and make known the same by proclamation",
+      "verified": true,
+      "notes": "Alternative version of § 5711 applies if the National Popular Vote compact (ch. 43A) governs."
+    },
+    {
+      "id": "contest_file",
+      "label": "Notice of intention to contest electors",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "15 Del. C. § 5921",
+      "url": "https://delcode.delaware.gov/title15/c059/sc02/index.html",
+      "quote": "shall, within 10 days after such declaration by proclamation of the Governor, give written notice of such intention to the person whose election the contesting person intends to contest and also to the Governor, and within 5 days after the delivery of such notice, shall deliver to the person whose election the contesting person contests and to the Governor written specification of the grounds",
+      "verified": true,
+      "notes": "Specification of grounds within 5 more days; answer within 10 days after specification (§ 5922)."
+    },
+    {
+      "id": "recount_request",
+      "label": "Statewide candidate recount application",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "none",
+        "semantics": "before adjournment of the board of canvass"
+      },
+      "presidential_specific": false,
+      "conditional": "margin < 1,000 votes or < 0.5% (whichever is less)",
+      "citation": "15 Del. C. § 5702(c)",
+      "url": "https://delcode.delaware.gov/title15/c057/index.html",
+      "quote": "The request for a recount under this subsection must be presented before the adjournment of the board of canvass for the election in question and any recount that takes place shall not extend beyond the petitioner’s contest.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Special board of canvass (Superior Court, Kent County) convened",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "December 20"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "15 Del. C. § 5927",
+      "url": "https://delcode.delaware.gov/title15/c059/sc02/index.html",
+      "quote": "The Governor whenever a notice of contest is served upon the Governor shall immediately make proclamation convening such Superior Court in special session at the Courthouse in Dover on a day to be by the Governor named, which shall not be later than December 20, next succeeding the day of the election",
+      "verified": true,
+      "notes": "December 20 is after the federal electors' meeting in 2028 (Dec 19), 2032 (Dec 14) and 2036 (Dec 16)."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Court certifies ascertainment of elector vote to Governor",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "January 1"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "15 Del. C. § 5928",
+      "url": "https://delcode.delaware.gov/title15/c059/sc02/index.html",
+      "quote": "The Superior Court, after hearing any contest of election of an elector or electors, shall make out and certify under the seal of the Court the ascertainment of the vote of the State for electors, and also certify the names of the persons chosen as electors, and cause such ascertainment and certificate, together with all the papers and certificates filed in the case, to be delivered to the Governor on or before January 1 next succeeding the day of the election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "§ 5711: the Governor delivers 3 certified lists of electors to the electors 'on or before the day appointed for their meeting'; no state date for the 3 U.S.C. 5 certificate of ascertainment.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: Superior Court board of canvass convenes E+2 (no completion date) -> Governor 'without delay' ascertains and proclaims -> contest notice within 10 days of proclamation, specification 5 days later, answer 10 days later -> special board convened on a day named by the Governor not later than December 20 -> court certifies to Governor by January 1. Litigation schedule permitted by statute runs past the electors' meeting.",
+  "conflicts": [
+    {
+      "description": "The presidential-elector contest schedule (special board convened as late as December 20; certification to the Governor by January 1) extends past the federal electors' meeting (first Tuesday after the second Wednesday in December) and the E+36 certificate deadline.",
+      "citations": [
+        "15 Del. C. § 5927",
+        "15 Del. C. § 5928",
+        "3 U.S.C. §§ 5, 7"
+      ],
+      "quotes": [
+        "which shall not be later than December 20, next succeeding the day of the election",
+        "to be delivered to the Governor on or before January 1 next succeeding the day of the election at which electors were chosen."
+      ]
+    }
+  ],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "State certification: NCSL canvass table says 'Not specified.' Spot-check tit. 15 §§ 5701-5713.",
+    "Automatic recount: NCSL says § 5702(e) applies only to state legislators and county offices; statewide candidate may apply to court if margin < 1,000 votes or 0.5% (§ 5702(c)); window not found.",
+    "Contest decision deadline: none found ('Not specified')."
+  ]
+}

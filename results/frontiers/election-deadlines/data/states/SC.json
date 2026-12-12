@@ -1,0 +1,231 @@
+{
+  "state": "SC",
+  "name": "South Carolina",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.C. Code Ann. § 7-15-420",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 2,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.C. Code Ann. §7-15-700",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by close of business on the business day before the county canvass. The county canvass is conducted on the Friday after the election.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County boards canvass and transmit to State Board",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "Saturday after the election (noon)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.C. Code § 7-17-20",
+      "url": "https://www.scstatehouse.gov/code/t07c017.php",
+      "quote": "shall then proceed to canvass the votes of the county and make such statements of such votes as the nature of the election shall require no later than noon on the Saturday next following the election and at such time shall transmit to the State Board of Canvassers the results of their findings.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "Board of State Canvassers canvasses (incl. presidential electors)",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 25,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.C. Code §§ 7-17-220, 7-17-230",
+      "url": "https://www.scstatehouse.gov/code/t07c017.php",
+      "quote": "the Board of State Canvassers shall convene a meeting scheduled through the office of the Election Commission within ten days after any general election for the purpose of canvassing the vote for all officers voted for at such election, including the vote for the electors for President and Vice President ... The Board shall have power to adjourn from day to day for a term not exceeding fifteen days.",
+      "verified": true,
+      "notes": "Worst case: convene by E+10, adjourn up to 15 days -> E+25. For presidential electors, adjournment awaiting missing county statements is limited to five days (E+15), but the general 15-day adjournment power is not expressly limited for electors."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Mandatory recount ordered 'forthwith'",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "forthwith; no completion deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 1%",
+      "citation": "S.C. Code § 7-17-280",
+      "url": "https://www.scstatehouse.gov/code/t07c017.php",
+      "quote": "shall be not more than one percent of the total votes which were cast for such office therein, the committee or board charged by law with canvassing such votes shall order a recount of such votes to be made forthwith",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Protest/contest filed with State Board chairman",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.C. Code § 7-17-260",
+      "url": "https://www.scstatehouse.gov/code/t07c017.php",
+      "quote": "Any such protest or contest shall be filed in writing with the chairman of the board, together with a copy for each candidate in the race, not later than noon five days following the canvassing of the votes for such offices by the board",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_hearing",
+      "label": "State Board hears protest (judicial capacity)",
+      "kind": "admin",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 25,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.C. Code § 7-17-270",
+      "url": "https://www.scstatehouse.gov/code/t07c017.php",
+      "quote": "The board, acting in a judicial capacity, shall hear the protest or contest not earlier than the fifth nor later than the twenty-fifth day following receipt of the protest.",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "contest_file",
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor transmits certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_auto",
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "S.C. Code § 7-19-70(C),(D)",
+      "url": "https://www.scstatehouse.gov/code/t07c019.php",
+      "quote": "It shall be the duty of the Governor, at least six days before the time fixed for the meeting of the electors, to transmit to the Archivist of the United States by the most expeditious method available a certificate of ascertainment of appointment of electors.",
+      "verified": true,
+      "notes": "State statute (2023 Act No. 27) adopts the federal date. § 7-19-70(C): Secretary of State certifies electors to the Governor upon receipt of the Board's certified determination."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Board decides protest and certifies results",
+      "kind": "admin",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "board remains in session until a conclusion is reached"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.C. Code § 7-17-270",
+      "url": "https://www.scstatehouse.gov/code/t07c017.php",
+      "quote": "Upon the conclusion of the hearing of the protest, the board shall determine all issues by majority vote and forthwith certify the results of the election. The board shall remain in session until a conclusion has been reached.",
+      "verified": true,
+      "notes": "Appeal to the Supreme Court is referenced in § 7-17-275; no appeal deadline found in the sections read."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "S.C. Code § 7-19-70(C) (SOS certifies electors upon receipt of the Board's certified determination); § 7-17-270 (board certifies results upon deciding protest)",
+  "worst_case_notes": "Official text: county E+4 (Saturday) -> state board convenes by E+10, may adjourn up to 15 days (E+25) -> protest by noon 5 days later (E+30) -> hearing 5th-25th day after receipt (up to E+55) -> decision with no deadline. Governor's certificate due at least 6 days before electors meet (E+36) by § 7-19-70(D). The protest schedule alone runs past E+36 even under the five-day presidential adjournment (E+15+5+25 = E+45).",
+  "conflicts": [],
+  "post_2022_changes": [
+    {
+      "act": "2023 Act No. 27 (S.405)",
+      "year": 2023,
+      "summary": "Rewrote § 7-19-70(D) (governor's certificate at least six days before electors meet, to Archivist), added § 7-19-70(E) (court-ordered revised certificates supersede), electors meet first Tuesday after second Wednesday in December (§ 7-19-90).",
+      "citation": "S.C. Code §§ 7-19-70, 7-19-90, 7-19-100"
+    }
+  ],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "NASS says county canvass 'no later than the Friday after the election'; NCSL says noon Saturday.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far.",
+    "Presidential-specific clause: § 7-19-70(E) 'Any certificate of ascertainment of appointment of electors required to be issued or revised by any state or federal judicial relief granted prior to the date of the meeting of electors shall replace and supersede any other certificates'.",
+    "Whether the five-day presidential adjournment limit in § 7-17-230 overrides the general 15-day adjournment power is unclear."
+  ]
+}

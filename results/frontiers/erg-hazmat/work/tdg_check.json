@@ -1,0 +1,124 @@
+{
+ "n_rows": 2359,
+ "n_ids": 2335,
+ "tdg_not_in_erg": [],
+ "tdg_explosives_not_in_erg": 377,
+ "erg_not_in_tdg": [
+  "1169",
+  "1270",
+  "3002",
+  "3245",
+  "3492",
+  "3493",
+  "3551",
+  "3552",
+  "3553",
+  "3554",
+  "3555",
+  "3556",
+  "3557",
+  "3558",
+  "3559",
+  "3560",
+  "8000",
+  "9035",
+  "9191",
+  "9202",
+  "9206",
+  "9260",
+  "9263",
+  "9264",
+  "9269"
+ ],
+ "tdg_sp23_ids": 175,
+ "tdg_sp23_not_green": [
+  {
+   "id": "1023",
+   "tdg": [
+    "COAL GAS, COMPRESSED [2.3 (2.1)]"
+   ],
+   "erg": [
+    [
+     "119",
+     "0",
+     "Coal gas, compressed"
+    ]
+   ]
+  },
+  {
+   "id": "1071",
+   "tdg": [
+    "OIL GAS, COMPRESSED [2.3 (2.1)]"
+   ],
+   "erg": [
+    [
+     "119",
+     "0",
+     "Oil gas, compressed"
+    ]
+   ]
+  },
+  {
+   "id": "3168",
+   "tdg": [
+    "GAS SAMPLE, NON-PRESSURIZED, TOXIC, FLAMMABLE, N.O.S., not refrigerated liquid [2.3 (2.1)]"
+   ],
+   "erg": [
+    [
+     "119",
+     "0",
+     "Gas sample, non-pressurized, poisonous, flammable, n.o.s., not refrigerated liquid"
+    ],
+    [
+     "119",
+     "0",
+     "Gas sample, non-pressurized, toxic, flammable, n.o.s., not refrigerated liquid"
+    ]
+   ]
+  },
+  {
+   "id": "3169",
+   "tdg": [
+    "GAS SAMPLE, NON-PRESSURIZED, TOXIC, N.O.S., not refrigerated liquid [2.3]"
+   ],
+   "erg": [
+    [
+     "123",
+     "0",
+     "Gas sample, non-pressurized, poisonous, n.o.s., not refrigerated liquid"
+    ],
+    [
+     "123",
+     "0",
+     "Gas sample, non-pressurized, toxic, n.o.s., not refrigerated liquid"
+    ]
+   ]
+  },
+  {
+   "id": "3550",
+   "tdg": [
+    "COBALT DIHYDROXIDE POWDER, containing not less than 10% respirable particles [6.1]"
+   ],
+   "erg": [
+    [
+     "151",
+     "0",
+     "Cobalt dihydroxide powder"
+    ]
+   ]
+  }
+ ],
+ "tdg_cls23_not_green": [
+  "1023",
+  "1071",
+  "3168",
+  "3169"
+ ],
+ "tdg_sp23_not_in_t1": [
+  "1023",
+  "1071",
+  "3168",
+  "3169",
+  "3550"
+ ]
+}

@@ -1,0 +1,532 @@
+{
+  "state": "TX",
+  "name": "Texas",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "Texas Constitution and Statutes site (statutes.capitol.texas.gov / tcss.legis.texas.gov), history notes through Acts 2025, 89th Leg., R.S. (e.g. S.B. 2753, S.B. 688, S.B. 1540)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "Tex. Elec. Code 1.006; Tex. Gov't Code 311.014",
+    "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.1.htm#1.006",
+    "quote": "If the last day for performance of an act is a Saturday, Sunday, or legal state or national holiday, the act is timely if performed on the next regular business day, except as otherwise provided by this code. (b) If the last day for performance of an act is extended under Subsection (a), the extended date is used to determine any other dates and deadlines ... that are expressly required to be made on a date or at a time determined in relation to the last day"
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "national holiday under 5 U.S.C. 6103; if Sat/Sun, the in-lieu day counts only if there is no regular U.S. mail delivery (Elec. Code 1.006(f)(1)(B))",
+      "citation": "Tex. Elec. Code 1.006(f)(1); Tex. Gov't Code 662.003(a)(7)",
+      "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm#662.003"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "Tex. Gov't Code 662.003(a)(8)",
+      "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm#662.003"
+    },
+    {
+      "name": "Day after Thanksgiving",
+      "rule": "day after 4th Thu Nov",
+      "observed": "none",
+      "citation": "Tex. Gov't Code 662.003(b)(6); Elec. Code 1.006(f)(2)",
+      "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm#662.003"
+    },
+    {
+      "name": "Christmas Eve",
+      "rule": "12-24",
+      "observed": "none; state holiday under 662.003(b)(7) but NOT a 'state holiday' for Election Code 1.006 (which uses only 662.003(b)(1)-(6))",
+      "citation": "Tex. Gov't Code 662.003(b)(7)",
+      "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm#662.003"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "national holiday; in-lieu day per 1.006(f)(1)(B) if no mail delivery",
+      "citation": "Tex. Gov't Code 662.003(a)(9)",
+      "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm#662.003"
+    },
+    {
+      "name": "December 26",
+      "rule": "12-26",
+      "observed": "none; state holiday under 662.003(b)(8) but NOT a 'state holiday' for Election Code 1.006",
+      "citation": "Tex. Gov't Code 662.003(b)(8)",
+      "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm#662.003"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "national holiday; in-lieu day per 1.006(f)(1)(B) if no mail delivery",
+      "citation": "Tex. Gov't Code 662.003(a)(1)",
+      "url": "https://statutes.capitol.texas.gov/Docs/GV/htm/GV.662.htm#662.003"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Domestic mail ballots: postmarked by 7 p.m. E, received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 86.007(a)(2), (d-1)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.86.htm#86.007",
+      "quote": "not later than 5 p.m. on the day after election day, if the carrier envelope was placed for delivery by mail or common or contract carrier before election day and bears a cancellation mark of a common or contract carrier or a courier indicating a time not later than 7 p.m. at the location of the election on election day.",
+      "verified": true,
+      "notes": "86.007(d): ballots cast from an address outside the United States count if received not later than the fifth day after the election; (d-1) weekend/holiday rollover to next regular business day. Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military/overseas (FPCA) ballots received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 101.057(b)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.101.htm#101.057",
+      "quote": "A ballot voted by a voter described by Section 101.001(2)(A), (B), or (B-1) shall be counted if the ballot arrives at the address on the carrier envelope not later than the sixth day after the date of the election, except that if that date falls on a Saturday, Sunday, or legal state or national holiday, then the deadline is extended to the next regular business day.",
+      "verified": true,
+      "notes": "Applies to military/merchant marine/National Guard voters; overseas civilians (101.001(2)(C)) use the 5th-day rule of 86.007(d). Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Provisional voter ID cure and mail-ballot defect cure",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 65.0541(a); 86.011(e)(2)(B)(ii)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.65.htm#65.0541",
+      "quote": "A voter who is accepted for provisional voting under Section 63.011 because the voter does not meet the identification requirements of Section 63.001(b) may, not later than the sixth day after the date of the election: (1) present a form of identification described by Section 63.0101 to the voter registrar for examination",
+      "verified": true,
+      "notes": "Mail-ballot defects: voter may correct by 'coming to the early voting clerk's office not later than the sixth day after election day' (86.011(e)(2)(B)(ii)). Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "provisional_count",
+      "label": "Early voting ballot board verifies and counts provisional ballots (general election)",
+      "kind": "admin",
+      "after": [
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 65.051(a-1)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.65.htm#65.051",
+      "quote": "Notwithstanding Subsection (a), for an election held on the date of the general election for state and county officers, the early voting ballot board shall verify and count provisional ballots as provided by this subchapter not later than the 13th day after the date of the election.",
+      "verified": true,
+      "notes": "The November presidential election is always held on the date of the general election for state and county officers. Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "county_canvass",
+      "label": "Local (commissioners court) canvass",
+      "kind": "admin",
+      "after": [
+        "mail_receipt",
+        "uocava_receipt",
+        "provisional_count"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 67.003(b)-(c)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.67.htm#67.003",
+      "quote": "In an election described by Section 65.051(a-1), the time for the local canvass may be set not later than the 14th day after election day.",
+      "verified": true,
+      "notes": "67.003(b): not earlier than the later of the 3rd day after E, completion of provisional counting, or counting of timely overseas ballots. Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov).",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 3,
+          "unit": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "county_returns",
+      "label": "County clerk delivers certified county returns to Secretary of State",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 67.007(a), (d)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.67.htm#67.007",
+      "quote": "Not later than 24 hours after completion of the local canvass, the county clerk shall deliver to the secretary of state, in the manner directed by the secretary, the county returns.",
+      "verified": true,
+      "notes": "Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Governor's state canvass of presidential returns (time set by Secretary of State)",
+      "kind": "admin",
+      "after": [
+        "county_returns"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 33,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 67.010(a); 67.012(a)(2)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.67.htm#67.012",
+      "quote": "The governor shall conduct the state canvass at the time set by the secretary of state: (1) not earlier than the 15th or later than the 30th day after election day; or (2) for an election described by Section 65.051(a-1), not earlier than the 18th or later than the 33rd day after election day.",
+      "verified": true,
+      "notes": "67.010(a): returns for 'president and vice-president of the United States shall be canvassed by the governor'. E+33 is always a Sunday; Elec. Code 1.006(a)-(b) extends a last day on a weekend to the next business day (E+34) and cascades to dependent deadlines. 67.016(d): after the canvass the SOS prepares certificates of election for the electors (delayed by a pending recount, 212.0331). Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov).",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 18,
+          "unit": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "recount_request",
+      "label": "Last day to submit initial recount petition (presidential candidate/electors) to Secretary of State",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 3,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if petition filed",
+      "citation": "Tex. Elec. Code 212.023; 212.026(c); 212.028(a), (c)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.212.htm#212.028",
+      "quote": "a petition for an initial recount must be submitted by 5 p.m. of the third business day after the date the canvassing authority to whose presiding officer the petition must be submitted completes its canvass of the original election returns.",
+      "verified": true,
+      "notes": "Grounds: margin < 10% of petitioner's votes etc. (212.022 via 212.023) or, for electronic results, no ground needed for a losing candidate (212.0241). 212.028(c): weekend/holiday deadline moves to 10 a.m. next business day. No automatic recount (ch. 216 only for ties in listed local elections). Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "recount_approval",
+      "label": "Recount coordinator reviews petition (48 h), amendment window, approval",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if petition filed",
+      "citation": "Tex. Elec. Code 212.029(a); 212.030(b)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.212.htm#212.029",
+      "quote": "The recount coordinator shall review the petition for compliance with the applicable requirements not later than 48 hours after receipt of the petition.",
+      "verified": true,
+      "notes": "Amendment due by the petition deadline or '5 p.m. of the second day after the date notice of the defect ... is received', whichever is later (212.030(b)); 4 days = 2 days review + 2 days amendment (approximation). Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "recount_start",
+      "label": "Recount held",
+      "kind": "admin",
+      "after": [
+        "recount_approval"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "order the recount to be held on the later of the seventh day after the date the petition is determined to comply with the applicable requirements or the day after all ballots have been delivered to the general custodian of election records"
+      },
+      "presidential_specific": false,
+      "conditional": "only if petition filed",
+      "citation": "Tex. Elec. Code 212.031(a)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.212.htm#212.031",
+      "quote": "The recount supervisor shall, with the written approval of the recount coordinator, order the recount to be held on the later of the seventh day after the date the petition is determined to comply with the applicable requirements or the day after all ballots have been delivered to the general custodian of election records.",
+      "verified": true,
+      "notes": "Fixed minimum delay of 7 days after approval; the ballot-delivery prong has no deadline. Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov).",
+      "not_before": [
+        {
+          "anchor": "recount_approval",
+          "n": 7,
+          "unit": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount completed and new final canvass by governor",
+      "kind": "admin",
+      "after": [
+        "recount_start"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "As soon as practicable after completion of a recount ... the final canvassing authority shall conduct a canvass"
+      },
+      "presidential_specific": false,
+      "conditional": "only if petition filed",
+      "citation": "Tex. Elec. Code 213.057; 212.0331",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.213.htm#213.057",
+      "quote": "As soon as practicable after completion of a recount that changes the number of votes received for a particular candidate or for or against a measure, the final canvassing authority shall conduct a canvass for the office or measure involved using the recount supervisor's report, instead of the original county election returns, for each county in which a recount was conducted. An original final canvass for the office or measure is void",
+      "verified": true,
+      "notes": "No completion deadline. 212.0331(a): 'The submission of a recount petition delays the issuance of a certificate of election and qualification for the office involved in the recount pending completion of the recount.' No judicial review procedure for recounts in chs. 212-216. Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "contest_file",
+      "label": "Last day to file contest of presidential electors with Secretary of State (heard by Governor)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 221.002(e); 243.003(b)-(c)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.243.htm#243.003",
+      "quote": "The contestant must file the petition with the secretary of state not later than the later of the 10th day after the date the election records are publicly available under Section 1.012 or the official result of the contested election is determined.",
+      "verified": true,
+      "notes": "Official result = completion of the governor's canvass (221.005; E+33/E+34) -> E+43/E+44; if a recount produces a new canvass, the date of that canvass (221.005). Records prong: 1.012(e) electronic records by E+15; 1.012(f) ballot images/CVRs the day after the final canvass; 1.012(g) original voted ballots from the 61st day after E -> possibly E+71. 221.002(e): 'The governor has exclusive jurisdiction of a contest of the election of presidential electors.' Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "contest_answer",
+      "label": "Contestee's answer filed with Secretary of State",
+      "kind": "party",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 8,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 243.005(b)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.243.htm#243.005",
+      "quote": "The contestee must file the answer with the secretary of state not later than the eighth day after the date the petition is filed.",
+      "verified": true,
+      "notes": "Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Governor sets hearing and investigates",
+      "kind": "court",
+      "after": [
+        "contest_answer"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "When the contestee's answer is filed, the governor shall set a time and place for hearing the contest (no deadline)"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 243.006; 243.009",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.243.htm#243.006",
+      "quote": "When the contestee's answer is filed, the governor shall set a time and place for hearing the contest. After notice to the parties, the governor shall investigate the issues raised by the contest, hearing all legal evidence presented by the parties.",
+      "verified": true,
+      "notes": "The hearing is keyed to the answer; the statute gives the contestee the full 8 days. Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Governor decides the contest",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "7 days before first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 243.012(a)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.243.htm#243.012",
+      "quote": "The governor shall determine the outcome of the contested election and render the decision not later than the seventh day before the date set by law for the meeting of the electors.",
+      "verified": true,
+      "notes": "= E+35 for 2028/2032/2036. No appeal or judicial review is provided in ch. 243 (no contest_appeal events). 'date set by law' is dynamic (192.006 / 3 U.S.C. 7). Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor's certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "none in Texas statutes (federal 3 U.S.C. 5(a)(1))",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.192.htm",
+      "quote": "No Texas statute governs the certificate of ascertainment; Election Code ch. 192 and ch. 67 contain no reference to it.",
+      "verified": false,
+      "notes": "Only the SOS certificate of election for each elector (67.016(d)) is provided for. Texas statutes do not say whether the certificate waits for a contest decided by E+35.",
+      "federal_only": true
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors convene at the State Capitol, 2 p.m.",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Tex. Elec. Code 192.006(a)",
+      "url": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.192.htm#192.006",
+      "quote": "The electors shall convene at the State Capitol at 2 p.m. on the first Tuesday after the second Wednesday in December following their election and shall perform their duties as prescribed by federal law.",
+      "verified": true,
+      "notes": "Amended by H.B. 87 (2023) to the ECRA date. Text read from the Legislature's file server tcss.legis.texas.gov/resources/EL/htm/ (backend of statutes.capitol.texas.gov)."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "No Texas statute addresses the certificate of ascertainment. 221.006: a contest filed before the canvass does not affect it ('the result of the election shall be determined and certified as if the contest had not been filed'); 212.0331(a): a recount petition delays the issuance of the certificate of election pending completion of the recount.",
+  "worst_case_notes": "Mail E+1 (overseas civilian E+5, military E+6); cures E+6; provisional counting E+13; local canvass E+14; county returns E+15; governor's canvass E+18..E+33 (Sunday -> E+34 under 1.006). Recount: petition by 5 p.m. 3rd business day after the canvass (about E+37), 48 h review + amendment, recount held at least 7 days after approval (about E+48+), no completion deadline, then a new canvass 'as soon as practicable' that voids the original and re-dates the official result (221.005). Contest (governor): petition up to 10 days after the official result (E+43/E+44, later after a recount, or E+71 if keyed to 1.012(g) ballot availability), answer 8 days after filing, hearing with no deadline, decision by E+35 (7 days before the meeting). No appeal. The certificate of ascertainment has no state deadline (federal E+36).",
+  "conflicts": [
+    {
+      "description": "Presidential-elector contest: the filing deadline (10 days after the official result, up to E+43/E+44, or 10 days after records become public, up to E+71 for original ballots) and the contestee's 8-day answer period run past the governor's decision deadline (7 days before the electors meet = E+35). A petition filed after about E+27 cannot complete the answer period before the decision deadline.",
+      "citations": [
+        "Tex. Elec. Code 243.003(b)",
+        "Tex. Elec. Code 243.005(b)",
+        "Tex. Elec. Code 243.012(a)",
+        "Tex. Elec. Code 67.012(a)(2)",
+        "Tex. Elec. Code 1.012(g)"
+      ],
+      "quotes": [
+        "not later than the later of the 10th day after the date the election records are publicly available under Section 1.012 or the official result of the contested election is determined.",
+        "The contestee must file the answer with the secretary of state not later than the eighth day after the date the petition is filed.",
+        "render the decision not later than the seventh day before the date set by law for the meeting of the electors.",
+        "not earlier than the 18th or later than the 33rd day after election day.",
+        "Beginning on the 61st day after election day, the general custodian of election records shall make available for public inspection election records that are original voted ballots."
+      ]
+    },
+    {
+      "description": "Recount timing runs past the federal dates and holds up elector certificates: the petition is due 3 business days after the governor's canvass (up to about E+37/E+38), the recount is held at least 7 days after approval, there is no completion deadline, and a pending recount delays the certificate of election (for electors issued by the SOS under 67.016(d)). The new canvass voids the original canvass and re-dates the 'official result', which reopens the contest filing window.",
+      "citations": [
+        "Tex. Elec. Code 212.028(a)",
+        "Tex. Elec. Code 212.031(a)",
+        "Tex. Elec. Code 212.0331(a)",
+        "Tex. Elec. Code 213.057",
+        "Tex. Elec. Code 221.005",
+        "Tex. Elec. Code 67.016(d)"
+      ],
+      "quotes": [
+        "must be submitted by 5 p.m. of the third business day after the date the canvassing authority to whose presiding officer the petition must be submitted completes its canvass of the original election returns.",
+        "order the recount to be held on the later of the seventh day after the date the petition is determined to comply with the applicable requirements",
+        "The submission of a recount petition delays the issuance of a certificate of election and qualification for the office involved in the recount pending completion of the recount.",
+        "If a new canvass is conducted following a recount, the date of the official result is the date the authority completes its canvass on the basis of the recount.",
+        "After the canvass of a presidential election, the secretary of state shall prepare a certificate of election for each presidential elector candidate who is elected."
+      ]
+    },
+    {
+      "description": "The latest state canvass date (E+33) is always a Sunday; Elec. Code 1.006(a)-(b) moves it to Monday E+34 and expressly cascades the extension to dependent deadlines (recount petition, contest filing), pushing the contest filing deadline to E+44, two days after the electors meet.",
+      "citations": [
+        "Tex. Elec. Code 67.012(a)(2)",
+        "Tex. Elec. Code 1.006(a)-(b)"
+      ],
+      "quotes": [
+        "not earlier than the 18th or later than the 33rd day after election day.",
+        "the extended date is used to determine any other dates and deadlines, and the dates or times of any related procedures, that are expressly required to be made on a date or at a time determined in relation to the last day for performance of the act."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "H.B. 87, Acts 2023, 88th Leg., R.S., ch. 998",
+      "year": 2023,
+      "summary": "Amended 192.006 (meeting moved to the ECRA date, first Tuesday after second Wednesday in December) and added Subchapters on elector oath/vacancies and 192.065 (per history notes)",
+      "citation": "Tex. Elec. Code 192.006, 192.065, 192.101-192.104"
+    },
+    {
+      "act": "H.B. 5180, Acts 2023, 88th Leg., R.S., ch. 894",
+      "year": 2023,
+      "summary": "Amended 1.012 (public availability of election records), which sets one prong of the 243.003(b) contest filing deadline (per history note)",
+      "citation": "Tex. Elec. Code 1.012"
+    },
+    {
+      "act": "S.B. 825, Acts 2023, 88th Leg., R.S., ch. 248",
+      "year": 2023,
+      "summary": "Amended recount provisions in ch. 212 (per history notes)",
+      "citation": "Tex. Elec. Code ch. 212"
+    },
+    {
+      "act": "S.B. 688, Acts 2025, 89th Leg., R.S., ch. 141",
+      "year": 2025,
+      "summary": "Amended 192.006 (current text quoted; the date is unchanged from H.B. 87)",
+      "citation": "Tex. Elec. Code 192.006"
+    },
+    {
+      "act": "S.B. 2753, Acts 2025, 89th Leg., R.S., ch. 1184",
+      "year": 2025,
+      "summary": "Polling-location tabulation changes in chs. 65 and 67 effective for elections ordered after an SOS report; no change to canvass deadlines",
+      "citation": "Tex. Elec. Code 65.002, 67.004, 67.017"
+    }
+  ],
+  "open_questions": [
+    "Which 'election records' trigger the 243.003(b) records prong (1.012(e) E+15 electronic records vs. 1.012(g) original ballots at E+61): the statute does not specify.",
+    "No Texas statute on the certificate of ascertainment or on judicial review of the governor's contest decision was found in chs. 1, 65, 67, 86, 101, 192, 211-216, 221, 231, 232, 243.",
+    "Recount petition review/amendment timing approximated as 4 days (48-hour review plus amendment by 5 p.m. of the second day after notice)."
+  ]
+}

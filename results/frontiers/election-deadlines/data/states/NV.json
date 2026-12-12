@@ -1,0 +1,429 @@
+{
+  "state": "NV",
+  "name": "Nevada",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "NRS as posted on leg.state.nv.us (chapter 293 page 'Rev. 9/9/2026'; includes 2025 session amendments)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "NRS 293.1275",
+    "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec1275",
+    "quote": "in computing any period of time specified for the execution of an act or event in this title, Saturdays, Sundays, legal holidays and holidays proclaimed by the Governor must be counted. 2. If the last day limited for filing any paper mentioned in this title falls on a Saturday, Sunday, legal holiday or any holiday proclaimed by the Governor, the period so limited must expire on the following business day at 5 p.m.",
+    "notes": "Rollover applies only to 'filing any paper' (e.g., recount demand, statement of contest), not to official acts or ballot receipt. Periods stated in 'working days' exclude weekends/holidays (293.1275(3)). First-day exclusion is not stated in 293.1275; assumed per general practice (NRCP 6(a), not retrieved)."
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "NRS 236.015(1), (3)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-236.html#NRS236Sec015"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "NRS 236.015(1)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-236.html#NRS236Sec015"
+    },
+    {
+      "name": "Family Day",
+      "rule": "day after 4th Thu Nov",
+      "observed": "none",
+      "citation": "NRS 236.015(1)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-236.html#NRS236Sec015"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "NRS 236.015(1), (3)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-236.html#NRS236Sec015"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "NRS 236.015(1), (3)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-236.html#NRS236Sec015"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Mail ballots postmarked by E received by 5 p.m. on 4th day after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "NRS 293.269921(1)(b)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec269921",
+      "quote": "Mailed to the county clerk, and: (1) Postmarked on or before the day of the election; and (2) Received by the clerk not later than 5 p.m. on the fourth day following the election.",
+      "verified": true,
+      "notes": "Unchanged since 2021 per history note. 293.269921(2): ballots with undeterminable postmark received by 5 p.m. on the third day are deemed timely."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military-overseas ballots must be received by close of polls on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "NRS 293D.400",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293D.html#NRS293DSec400",
+      "quote": "A military-overseas ballot must be received by the appropriate local elections official not later than the time set pursuant to NRS 293.273 for closing the polls on election day.",
+      "verified": true,
+      "notes": "UOCAVA deadline (E) is earlier than domestic mail deadline (E+4)."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Mail-ballot signature cure by 5 p.m. on 6th day after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "NRS 293.269927(6)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec269927",
+      "quote": "For the mail ballot to be counted, the voter must provide a signature or a confirmation, as applicable, not later than 5 p.m. on the sixth day following the election.",
+      "verified": true,
+      "notes": "Provisional-ballot ID must be provided by 5 p.m. on the Friday following election day (E+3): NRS 293.3085(3)(b): 'provides the required identification to the county or city clerk not later than 5 p.m. on the Friday following election day'."
+    },
+    {
+      "id": "mail_count_complete",
+      "label": "Mail ballot central counting board completes count",
+      "kind": "admin",
+      "after": [
+        "mail_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "NRS 293.269931(1)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec269931",
+      "quote": "The board must complete the count of all mail ballots on or before the seventh day following the election.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "county_canvass",
+      "label": "Board of county commissioners canvasses returns and transmits certified abstract to SOS",
+      "kind": "admin",
+      "after": [
+        "mail_receipt",
+        "uocava_receipt",
+        "provisional_cure",
+        "mail_count_complete"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "NRS 293.387(1), (3); NRS 293.393(1)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec387",
+      "quote": "The canvass must be completed on or before the 10th day following the election.",
+      "verified": true,
+      "notes": "293.387(3) also requires transmission to SOS 'on or before the 10th day following the election'."
+    },
+    {
+      "id": "recount_request",
+      "label": "Presidential elector candidate demands recount with SOS and deposits costs",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "NRS 293.424(1)(a)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec424",
+      "quote": "A candidate for the office of presidential elector may demand and receive a recount of the vote to determine the number of votes received for the candidate and the number of votes received for the person who won the election if, on or before the 13th day following the election, the candidate who demands the recount: (1) Files in writing a demand with the Secretary of State",
+      "verified": true,
+      "notes": "Added by Stats. 2023 (AB 192, ch. 511, p. 3303). No automatic recount. Filing-of-paper rollover (293.1275(2)) could extend if E+13 is a weekend/holiday (E+13 is always a Monday for a Tuesday election)."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Presidential recount commenced within 1 day of demand and completed within 5 days",
+      "kind": "admin",
+      "after": [
+        "recount_request",
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if demanded",
+      "citation": "NRS 293.424(1)(b)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec424",
+      "quote": "A recount conducted pursuant to this subsection must be commenced within 1 day after the demand is filed and must be completed within 5 days after the recount is begun.",
+      "verified": true,
+      "notes": "6 = 1 + 5. Max E+19, before the Supreme Court canvass (E+21). No separate judicial review of recounts."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Justices of Supreme Court with SOS canvass vote for presidential electors",
+      "kind": "admin",
+      "after": [
+        "county_canvass",
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "fourth Tuesday in November"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "NRS 293.395(2)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec395",
+      "quote": "On the fourth Tuesday of November after each general election, the justices of the Supreme Court, or a majority thereof, shall meet with the Secretary of State, and shall open and canvass the vote for the number of presidential electors to which this State may be entitled",
+      "verified": true,
+      "notes": "E+21 in 2028/2032/2036; E+14 in years when Nov 1 is a Tuesday (e.g., 2044). recount_complete listed as predecessor because the canvass necessarily reflects the recount (which must end by E+19); statute does not say so expressly."
+    },
+    {
+      "id": "contest_file",
+      "label": "Statement of contest for presidential electors filed with district court clerk",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 2,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "NRS 293.424(2)(a); NRS 293.407(2)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec424",
+      "quote": "To contest the election, the candidate or registered voter, as applicable, must file with the clerk of the district court a written statement of contest not more than 2 working days after the canvass of the returns by the Supreme Court.",
+      "verified": true,
+      "notes": "Canvass Tuesday + 2 working days skips Thanksgiving and Family Day -> following Monday (E+27 in 2028)."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Court sets hearing not more than 5 days after filing",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "NRS 293.424(2)(c)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec424",
+      "quote": "The court shall set the matter for a hearing not more than 5 days after the filing of the statement of contest",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "Court determines contest before the 3 U.S.C. 5 certificate deadline",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "NRS 293.424(2)(c)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec424",
+      "quote": "must determine the results of the contest before the deadline to issue and submit the certificate of ascertainment pursuant to 3 U.S.C. § 5.",
+      "verified": true,
+      "notes": "'before the deadline' read strictly = by E+35; encoded as the E+36 deadline itself."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal of contest judgment to Nevada Supreme Court",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no election-specific appeal deadline in NRS 293.407-293.424"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "none found in NRS chapter 293",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-293.html#NRS293Sec417",
+      "quote": "",
+      "verified": false,
+      "notes": "General appellate rule (NRAP 4(a), 30 days after notice of entry) not retrieved."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Nevada Supreme Court decision on appeal",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no statutory deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "none found",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "NRS 293.395(3); NRS 298.055; 3 U.S.C. § 5(a)(1)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-298.html#NRS298Sec055",
+      "quote": "The certificate of ascertainment submitted to the Archivist of the United States pursuant to 3 U.S.C. § 6 must include a statement that: 1. Each nominee for presidential elector shall serve as a presidential elector unless a vacancy occurs",
+      "verified": true,
+      "notes": "Deadline from federal law only; no NRS section dates the certificate of ascertainment. 293.395(3): 'The Governor shall issue certificates of election to and commission the persons having the highest number of votes'. Note stale 3 U.S.C. 6 reference (see conflicts). [Project lead: flagged federal_only: no state statute dates this act; the E+36 date is federal (3 U.S.C. 5(a)(1)). The state-law worst case treats it as having no state deadline.]",
+      "federal_only": true
+    },
+    {
+      "id": "electors_meet",
+      "label": "Meeting of presidential electors, SOS presiding",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "NRS 298.065(1)",
+      "url": "https://www.leg.state.nv.us/NRS/NRS-298.html#NRS298Sec065",
+      "quote": "The Secretary of State shall preside at the meeting of presidential electors held pursuant to 3 U.S.C. § 7.",
+      "verified": true,
+      "notes": "Date by reference to federal law."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "NRS 293.397: 'A certificate of election or commission must not be withheld from the person having the highest number of votes for the office because of any contest of election filed in the election'. NRS 293.424(2)(c) instead requires the contest to be determined before the 3 U.S.C. 5 deadline.",
+  "worst_case_notes": "Mail receipt E+4, signature cure E+6, mail count E+7, county canvass E+10. Presidential recount: demand by E+13, start within 1 day, finish within 5 days (E+19). Supreme Court canvass 4th Tuesday of November (E+21 for 2028/2032/2036). Contest within 2 working days after canvass (Thanksgiving + Family Day push it to E+27), hearing within 5 days (E+32), decision required before the E+36 certificate deadline. Trial-level chain fits; appeal to the Nevada Supreme Court has no statutory deadline and could run past E+41.",
+  "conflicts": [
+    {
+      "description": "Stale federal cross-reference: NRS 298.055 and 298.085 describe the certificate of ascertainment as submitted 'pursuant to 3 U.S.C. § 6' (pre-ECRA numbering; after the ECRA, 3 U.S.C. § 6 is 'Duties of Archivist' and the certificate is issued under § 5), while the 2023 provision NRS 293.424 correctly cites 3 U.S.C. § 5 for the same certificate.",
+      "citations": [
+        "NRS 298.055",
+        "NRS 298.085",
+        "NRS 293.424(2)(c)"
+      ],
+      "quotes": [
+        "The certificate of ascertainment submitted to the Archivist of the United States pursuant to 3 U.S.C. § 6 must include a statement that",
+        "are not the same persons indicated on the certificate of ascertainment submitted to the Archivist of the United States pursuant to 3 U.S.C. § 6",
+        "must determine the results of the contest before the deadline to issue and submit the certificate of ascertainment pursuant to 3 U.S.C. § 5."
+      ]
+    },
+    {
+      "description": "Presidential recount demand deadline (E+13) falls before the statewide canvass that declares 'the person who won the election' (4th Tuesday of November, E+21; E+14 in years like 2044), so the demand must be made on county abstracts before the official statewide result exists.",
+      "citations": [
+        "NRS 293.424(1)(a)",
+        "NRS 293.395(2)"
+      ],
+      "quotes": [
+        "on or before the 13th day following the election, the candidate who demands the recount",
+        "On the fourth Tuesday of November after each general election, the justices of the Supreme Court, or a majority thereof, shall meet with the Secretary of State"
+      ]
+    },
+    {
+      "description": "UOCAVA ballots must arrive by close of polls on E, while domestic mail ballots may arrive through E+4.",
+      "citations": [
+        "NRS 293D.400",
+        "NRS 293.269921(1)(b)"
+      ],
+      "quotes": [
+        "A military-overseas ballot must be received by the appropriate local elections official not later than the time set pursuant to NRS 293.273 for closing the polls on election day.",
+        "Received by the clerk not later than 5 p.m. on the fourth day following the election."
+      ]
+    },
+    {
+      "description": "No appellate timeline: the trial court must decide before the certificate deadline, but nothing bounds an appeal, so a reversal could come after E+41 (after which 3 U.S.C. 5(c)(1)(B) no longer recognizes judicial relief).",
+      "citations": [
+        "NRS 293.424(2)"
+      ],
+      "quotes": [
+        "Election contests take precedence over all regular business of the court in order that results of elections shall be determined as soon as practicable."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "Stats. 2023, ch. 511 (AB 192)",
+      "year": 2023,
+      "summary": "Added NRS 293.424 (presidential-elector recount: demand by E+13, start within 1 day, finish within 5 days; contest: 2 working days after Supreme Court canvass, hearing within 5 days, decision before 3 U.S.C. 5 deadline) and conformed 293.403, 293.405, 293.407, 293.413.",
+      "citation": "NRS 293.424 history '(Added to NRS by 2023, 3303)'"
+    }
+  ],
+  "open_questions": [
+    "Appeal deadline for presidential contests not in NRS; NRAP 4 and Nevada Supreme Court expedited-appeal practice not retrieved.",
+    "Whether NRS 293.1275(2) rollover applies to mail-ballot receipt (not a 'paper' filed) is unclear; for 2028, E+4 = Sat Nov 11 (Veterans Day).",
+    "Enacting bill for NRS 293.424 identified as AB 192 (2023) from search results and history page reference; the chaptered act text was not retrieved."
+  ]
+}

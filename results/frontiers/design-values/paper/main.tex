@@ -1,0 +1,279 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\ugm}{\,$\mu$g/m$^3$}
+\newcommand{\cn}{\mathit{cn}}
+\newcommand{\TDV}{\mathrm{TDV}}
+
+\title[Is the NAAQS design value well defined?]{When pollution certifies attainment: a certified audit of the design-value rules of 40 CFR Part 50}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\keywords{NAAQS, design value, PM$_{2.5}$, ozone, data completeness, data substitution, monotonicity, formal verification, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Whether a US monitoring site meets a National Ambient Air Quality Standard is decided by a \emph{design value} (DV). The DV is computed by the rules in the appendices to 40 CFR Part 50, including the completeness and data-substitution tests that decide whether it is valid. We implemented these rules exactly (rational arithmetic) for PM$_{2.5}$ (Appendix N), ozone (Appendices U and P), NO$_2$ (S) and SO$_2$ (T). We certified concrete witnesses in Lean~4. We also audited EPA's own published PM$_{2.5}$ design values for three report cycles.
+\begin{enumerate}
+\item \emph{Pollution certifies attainment on EPA's published values.} In the 2021--23, 2022--24 and 2023--25 reports, $22$ valid PM$_{2.5}$ DVs at or below the level ($12$ sites) rest on an incomplete year. That year can be valid only because its own mean or 98th percentile \emph{exceeds} the level. In the identical configuration with a clean incomplete year, all $143$ published DVs are invalid. Two of the $22$ sit exactly at the new annual level of $9.0$\ugm. For one of them, unmonitored days averaging $0.15$\ugm\ above the monitored days would have made it a violation.
+\item \emph{The PM$_{2.5}$ rule is not monotone.} Raising one hourly concentration by $0.1$\ugm\ can change a valid 24-hour DV from $40$ (violation) to $25$ (attainment).
+\item \emph{The substitution tests are not conservative.} EPA describes them as ``very conservative''. Yet the ``maximum quarterly value'' test can lower the statistic (from $40.0$ to $15.0$\ugm), and the ``minimum quarterly value'' test can raise it (DV $8.3\to 9.2$). Each case yields two contradictory verdicts from the text.
+\item \emph{Gaps at the level.} Appendix~S can never validate an incomplete NO$_2$ DV of exactly $100$\,ppb, a value that meets the standard. Appendix~T, rewritten in December 2024, says ``below'' in one sentence and ``less than or equal to'' in the next.
+\item \emph{Ozone.} The ozone DV is monotone, but its validity is not: raising one hour by $0.001$\,ppm turns ``no valid DV'' into attainment. Moreover, Appendix~U does not define the value of a sparse 8-hour average. On the same data its two readings give $0.067$ (attain) and $0.081$\,ppm (violate).
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Attainment and nonattainment designations under the Clean Air Act drive permitting, state implementation plans, conformity requirements for transportation funding, and sanctions. Each designation rests on site-level design values computed by the ``interpretation'' appendices of 40 CFR Part 50~\cite{CFR50}. These appendices are algorithms written in prose. They take hourly or daily concentrations, average and truncate or round them, pick order statistics from rank tables, and then decide \emph{validity} by completeness thresholds and by substitution tests on hypothetical data. A DV can therefore show that the standard is violated, show that it is met, or show neither.
+
+We ask whether this algorithm always gives one well-defined answer, and whether that answer responds in the right direction to the data. We look for four things.
+\begin{enumerate}
+\item Non-monotonicity: higher concentrations giving a better outcome.
+\item Undetermined or conflicting verdicts.
+\item Order-of-operations ambiguities at the level.
+\item Behaviour of the rank tables at their boundaries.
+\end{enumerate}
+We also check EPA's published design values~\cite{EPADV}, which are the de facto reference implementation, against the text. Every number is recomputed with exact rationals. PM$_{2.5}$ values are integers in tenths of \ugm\ (App.~N~3.0(b) truncates to $0.1$) and ozone values are integers in ppb (App.~U~3(a)). Every claim marked [Lean] is a theorem of Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}. There are $36$ theorems in four files, with no \texttt{sorry} and no \texttt{native\_decide}; the large witnesses are checked by kernel evaluation (\texttt{decide +kernel}).
+
+\subsection*{Prior work and positioning}
+Strategic behaviour around monitors is well documented empirically:
+\begin{itemize}
+\item siting away from hotspots~\cite{Grainger2018};
+\item worse air on the off-days of 1-in-6 schedules~\cite{Zou2021};
+\item shutdowns ahead of predicted high-pollution days~\cite{MuRubinZou};
+\item satellite evidence of network gaps~\cite{Fowlie2019,Sullivan2018}.
+\end{itemize}
+That the 98th-percentile rank depends on sampling frequency is also well known. EPA added the substitution tests in 2013, calling them ``very conservative approaches to verify that the NAAQS standards are either met or not met''~\cite[p.~3231]{FR2013PM}. The 2015 ozone preamble explains that the 0.567\,ppm shortcut of App.~U relies on truncation~\cite{FR2015O3}. We found no prior analysis of the appendices as algorithms with exact witnesses, and no audit of the published DVs for the effect in Section~\ref{sec:real}. The 2024 PM rule received ``few comments'' on Appendix~N, none on validity logic~\cite{FR2024PM}. We claim novelty only for the witnesses and the empirical finding below.
+
+\section{The rules}\label{sec:rules}
+
+\subsection*{PM$_{2.5}$ (Appendix N)}
+\begin{itemize}
+\item \emph{Daily values.} A day with at least $18$ hourly values is averaged over the hours available. A day with fewer hours is valid only if the zero-substituted mean is at least $35.5$\ugm\ (3.0(c)). The text does not say what the value of such a day is. AQS defines it as $\Sigma/24$~\cite{AQSDict}.
+\item \emph{Capture.} The quarterly capture rate is $100\,\cn/\text{scheduled}$, rounded to the nearest integer, where $\cn$ is the number of creditable samples.
+\item \emph{Annual DV.} The annual mean is the mean of the quarterly means of the quarters with data (Eq.~2). The annual DV is the mean of three annual means, rounded half up to $0.1$.
+\item \emph{24-hour DV.} The annual 98th percentile $P_{98}$ is the $n$-th largest of \emph{all} daily values, where $n$ is read from Table~1 at the \emph{creditable} count $\cn$. The 24-hour DV is the mean of three $P_{98}$, rounded half up to an integer.
+\item \emph{Year validity.} A year is complete if all four quarters have capture of at least $75\%$. In addition (4.1(b), 4.2(b)):
+\begin{quote}\small
+years with at least 11 creditable samples in each quarter shall also be considered valid if the resulting annual mean or resulting annual PM$_{2.5}$ NAAQS DV (rounded according to the conventions of section 4.3) is greater than the level \dots\ years shall be considered valid, notwithstanding quarters with less than complete data (\dots at least one creditable sample must be present for the year), if the resulting annual 98th percentile value or resulting 24-hour NAAQS DV (rounded \dots) is greater than the level.
+\end{quote}
+\item \emph{Substitution tests.} Two tests can validate a DV based on incomplete data (4.1(c), 4.2(c)).
+  \begin{itemize}
+  \item The \emph{minimum quarterly value} test (annual standard only) fills each quarter that has fewer than $11$ samples up to $11$ with the lowest value of that quarter over the three years. If the result $\TDV_{\min}$ exceeds the level, the standard is ``deemed to have been violated''.
+  \item The \emph{maximum quarterly value} test fills every quarter with $50$--$75\%$ capture up to $100\%$ with the highest value of that quarter over the three years. If the result $\TDV_{\max}$ is at most the level, the standard is ``deemed to have been met''. The test is barred if any quarter has less than $50\%$ capture.
+  \end{itemize}
+\end{itemize}
+
+\subsection*{Ozone (Appendix U)}
+\begin{itemize}
+\item \emph{8-hour averages.} An 8-hour average with $6$ or $7$ hours uses that divisor. One with $5$ or fewer hours is valid if the sum exceeds $0.567$\,ppm (zero substitution).
+\item \emph{Daily maximum.} The daily maximum is the largest of the $17$ windows starting at 07:00--23:00. The day is valid if at least $13$ windows are valid or if its maximum exceeds $0.070$.
+\item \emph{Design value.} The DV is the truncated mean of three annual 4th-highest daily maxima.
+\item \emph{Validity.} A DV above the level is always valid. One at or below the level needs at least $90\%$ of season days on average and at least $75\%$ in each year.
+\end{itemize}
+
+\section{Pollution certifies attainment: EPA's published design values}\label{sec:real}
+
+EPA's site-level DV tables~\cite{EPADV} list, for each site and each year of a three-year period, the quarterly capture rates, the creditable counts, the annual statistic and whether the DV is valid. That is enough to identify the route by which App.~N validated a DV. We selected the DVs at or below the level that have exactly one incomplete year in which some quarter has capture between $1$ and $49\%$. For these, the maximum-substitution test is barred and the minimum test is inapplicable, because it can only show a violation. The only textual route to validity is then the clause quoted in Section~\ref{sec:rules}, or the Administrator's discretion under 4.1(d)/4.2(d).
+
+\begin{theorem}[empirical; scripts \texttt{scan\_exceed.py}, \texttt{scan\_contrast.py}]\label{thm:real}
+Across the PM$_{2.5}$ reports for 2021--23, 2022--24 and 2023--25 (both standards), the selection contains $165$ DVs.
+\begin{enumerate}
+\item In $22$ of them ($12$ sites, Table~\ref{tab:real}) the incomplete year's own statistic exceeds the level. All $22$ are published as \emph{valid}, so they establish attainment.
+\item In the other $143$ the incomplete year's statistic is at or below the level. All $143$ are published as \emph{invalid}.
+\end{enumerate}
+\end{theorem}
+
+The split is $22/22$ against $0/143$. EPA's validity flag on an attaining DV is therefore determined by whether the incomplete year was \emph{polluted}. Had the incomplete year at any of the $22$ sites been cleaner, with everything else equal, the site would have had no valid DV. The outcome is non-monotone on real data. For example, Lansing--Filley (MI) 2023--25 has $P_{98}=48.2,15.8,32.8$ with 2023~Q1 capture $26\%$, giving a valid DV of $32$. With a 2023 $P_{98}$ of $35.0$ the DV would be $28$ but invalid [Lean, \lean{w2\_lansing\_published}, \lean{w2\_cleaner\_is\_invalid}, \lean{w2\_raise\_to\_attain}].
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllll}
+\toprule
+Site (AQS id) & Std & Cycle(s) & DV (exact) & Incompl.\ yr: stat. & Capture Q1--Q4 (\%)\\
+\midrule
+Lansing--Filley, MI (26-065-0018) & ann. & 21--23, 22--24, 23--25 & 8.9, 8.3, 8.5 & 2023: 10.97 & 26/81/98/100\\
+ & 24-h & 21--23, 22--24, 23--25 & 30, 28, 32 & 2023: 48.2 & 26/81/98/100\\
+Andersen School, MN (27-053-0963) & ann. & 21--23, 22--24, 23--25 & 8.3, 8.4, \textbf{9.0} (9.043) & 2023: 10.31 & 87/100/43/99\\
+ & 24-h & 21--23, 22--24 & 28, 27 & 2023: 38.4 & 87/100/43/99\\
+Ramsey Health Ctr., MN (27-123-0868) & ann. & 21--23 & \textbf{9.0} (9.008) & 2021: 9.81 & 97/100/80/39\\
+St.\ Louis Park, MN (27-053-2006) & ann. & 21--23 & 8.4 & 2021: 9.047 & 100/100/90/39\\
+Seattle 10th \& Weller, WA (53-033-0030) & ann. & 21--23, 22--24 & 8.3, 8.3 & 2022: 10.53 & 100/100/91/41\\
+Adams Co., CO (08-001-0010) & ann. & 21--23 & 8.5 & 2021: 10.32 & 17/100/100/100\\
+Lee Vining, CA (06-051-0005) & 24-h & 21--23 & 31 & 2021: 69.5 & 61/9/77/75\\
+Killens Pond, DE (10-001-0002) & 24-h & 21--23 & 23 (22.500) & 2023: 39.0 & 81/96/100/49\\
+Stellantis Mack Ave., MI (26-163-1013) & 24-h & 21--23 & 26 & 2023: 39.6 & 68/95/100/0\\
+Five Points, OH (39-153-0023) & 24-h & 21--23 & 28 & 2023: 49.4 & 100/100/45/0\\
+Inland Port, UT (49-035-3016) & 24-h & 21--23 & 32 & 2021: 42.6 & 3/100/97/100\\
+Gillette, WY (56-005-1002) & 24-h & 21--23 & 31 & 2021: 37.2 & 0/2/92/100\\
+\bottomrule
+\end{tabular}
+\caption{Valid attaining PM$_{2.5}$ DVs whose only textual route to validity is an exceedance in the incomplete year. Levels are $9.0$\ugm\ (annual, 2024 standard) and $35$\ugm\ (24-h). Each DV was recomputed exactly from the published annual statistics and agrees with the published value.}\label{tab:real}
+\end{table}
+
+The effect matters most at the level. Andersen School 2023--25 has an unrounded DV of $9.0430$, so it meets $9.0$ by $0.007$. Its Q3~2023 has $40$ creditable days out of $92$. Equation~2 averages quarterly means, so if the $52$ unmonitored days had averaged $0.15$\ugm\ more than the $40$ monitored days, the DV would round to $9.1$ [Lean, \lean{w2\_andersen\_fragile}]. For Ramsey 2021--23 the margin is $0.83$\ugm, over $19$ missing days. The maximum-substitution test was designed to rule out exactly this. It is barred here because capture is below $50\%$, and the exceedance clause takes its place.
+
+Two further observations on the published tables are minor.
+\begin{itemize}
+\item \emph{Rounding in 4.1(b).} St.\ Louis Park's 2021 mean is $9.0469$. It exceeds $9.0$ only before the 4.3 rounding [Lean, \lean{w5\_stlouispark}]. EPA treated the year as valid, so it compares the unrounded mean. The parenthetical ``(rounded according to \dots\ 4.3)'' in 4.1(b) also admits the reading under which this DV is invalid.
+\item \emph{Missing years.} DVs are printed for site-periods with a whole year missing as the mean of the two available years ($115$ annual and $115$ 24-hour DVs in 2023--25; two annual ones are valid, both on the violation side). Equation~3 averages three years and does not define this case.
+\end{itemize}
+
+\begin{remark}
+Read literally, the text does say that such years ``shall also be considered valid''. EPA's tables follow the letter of the rule, and we do not allege a computational error. The defect is in the rule: it lets an exceedance stand in for missing data on the attainment side, so the validity of an attainment finding depends on how polluted the incomplete year was. A clause that validates only \emph{violations} (``\dots if the resulting 24-hour NAAQS DV is greater than the level'') would remove the effect. The DV-based alternative already in the same sentence does exactly that.
+\end{remark}
+
+\section{Non-monotonicity of the PM$_{2.5}$ 24-hour rule}\label{sec:mono}
+
+The 98th percentile uses rank $n=\lceil \cn/50\rceil$ (Section~\ref{sec:rank}). One more creditable sample at $\cn=50j$ moves the rank from $j$ to $j+1$ [Lean, \lean{rank\_jump}]. Whether a day is creditable depends, for hourly monitors, on the \emph{values}: a day with fewer than $18$ hours counts only if its zero-substituted mean reaches $35.5$. Combining the two gives the following.
+
+\begin{theorem}[Lean, \lean{w1\_one\_hour}, \lean{w1\_day\_before}, \lean{w1\_day\_after}, \lean{w1\_cn}, \lean{w1\_p98}, \lean{w1\_flip}]\label{thm:mono}
+Take a continuous FEM sampling daily, with scheduled days $90/91/92/92$ per quarter.
+\begin{itemize}
+\item \emph{Year 1.} It has $75$ valid days in each quarter (capture $83/82/82/82\%$): six days at $80.0$ and $294$ at $10.0$. Day $D$ in Q4 has $17$ hourly values, $16$ at $50.0$ and one at $51.9$.
+\item \emph{Years 2 and 3.} They are complete, with $P_{98}=20.0$.
+\end{itemize}
+Day $D$ is invalid, so $\cn=300$, the rank is $6$, $P_{98}=80.0$ and the DV is $40$: a valid violation. Raise the one hour from $51.9$ to $52.0$. Now $D$ is valid with value $35.5$, so $\cn=301$, the rank is $7$, $P_{98}=35.5$ and the DV is $25$: valid attainment. If $D$'s value is instead taken over its $17$ hours ($50.1$), the DV is $30$, still attainment.
+\end{theorem}
+
+The size of the drop is limited only by the gap between the $j$-th and $(j+1)$-th highest values. Extra (non-creditable) samples cannot produce the effect, which is why App.~N separates them. A creditable sample made valid by a \emph{higher} concentration can.
+
+\section{The substitution tests are not conservative}\label{sec:subst}
+
+\begin{theorem}[maximum test lowers the statistic; Lean, \lean{w3\_capture}, \lean{w3\_values}, \lean{w3\_conflict}]\label{thm:max}
+Year 1 has the following data.
+\begin{itemize}
+\item Q1: seven days at $40.0$ and $83$ at $12.0$.
+\item Q2 and Q4: complete at $12.0$.
+\item Q3: $60$ of $92$ days at $10.0$ (capture $65\%$).
+\end{itemize}
+Then $\cn=333$ and $P_{98}=40.0$ (rank $7$). Suppose the highest Q3 value over the three years is $15.0$, and fill the $32$ missing Q3 days with it. If the filled days count towards $\cn$, then $\cn=365$, the rank is $8$ and the test year has $P_{98}=15.0$. If they do not, $P_{98}=40.0$. With years 2 and 3 at $34.0$, the DV is $36>35$, which is valid under 4.2(b): a violation. The test value is $\TDV_{\max}=28\le 35$, and 4.2(c)(i) then says the standard is ``deemed to have been met''.
+\end{theorem}
+
+The 2013 preamble calls the tests ``very conservative''. Under the reading in which substituted days count as data, which is the natural reading of ``to make those quarters 100 percent complete'', substituting \emph{high} values lowers the statistic whenever the quarter's three-year maximum is below the year's $P_{98}$. AQS's field definition computes $\TDV_{\max}$ only for DVs at or below the level~\cite{AQSWorkfile}, which removes the conflict in Theorem~\ref{thm:max}. It does not remove the non-conservativeness for attaining DVs: with years 2 and 3 at $20.0$, the DV is $27$ and $\TDV_{\max}$ is $18$.
+
+\begin{theorem}[minimum test raises the statistic; Lean, \lean{w4\_min\_test\_raises}]\label{thm:min}
+Year 1 has an empty Q1 and Q2--Q4 at $6.0$; by Eq.~2 its annual mean is $6.0$. Years 2 and 3 have Q1 at $16.0$ and Q2--Q4 at $7,7,8$, so their means are $9.5$. Then the DV is $8.3\le 9.0$. The minimum test fills the empty Q1 with $11$ copies of the lowest Q1 value of the three years, which is $16.0$. This gives $\TDV_{\min}=9.2>9.0$. The heading of 4.1(c)(i) (``a DV that is above the level'') makes the result undetermined, while its procedure sentence (``deemed to have been violated'') makes it a violation. The maximum test is barred because Q1 has $0\%$ capture.
+\end{theorem}
+
+Both effects come from the same structure. The statistic is not a monotone function of the \emph{set} of daily values: the rank depends on the count, and the annual mean weights each quarter equally whatever its sample size. A substitution that adds high values, or adds a quarter of low but above-average values, can move it in the ``wrong'' direction. Two kinds of test would be conservative by construction:
+\begin{itemize}
+\item one that holds $\cn$ fixed while adding values;
+\item one that substitutes, in an empty quarter, a value no larger than the year's own lowest quarterly mean.
+\end{itemize}
+
+\section{NO$_2$ and SO$_2$: gaps at the level}\label{sec:s}
+
+\begin{proposition}[Lean, \lean{s1\_example}, \lean{s1\_gap}]
+In Appendix~S, the 1-hour NO$_2$ standard is met when the DV is at most $100$\,ppb (3.2(a)). An incomplete DV is validated only:
+\begin{itemize}
+\item if it is ``above the level'' ((c)(i), (c)(iii)); or
+\item if the DV and its test DV are both ``below the level'' ((c)(ii)(A)--(B)).
+\end{itemize}
+An incomplete record whose DV is exactly $100$\,ppb therefore cannot be validated for any test design value. This happens, for example, with annual $P_{98}$ values $99.0$, $100.5$, $100.5$.
+\end{proposition}
+
+\begin{proposition}[Lean, \lean{t1\_conflict}, \lean{t1\_conflict\_annual}]
+Appendix~T was rewritten in December 2024~\cite{FR2024SO2}. Its 3.1(c)(ii)(A) validates a DV ``equal to or below the level'' if the test ``results in a `test design value' that is below the level''. Its 3.1(c)(ii)(B) validates if the test DV is ``less than or equal to the level''. At a test DV of exactly $75$\,ppb the two sentences disagree. The same holds in 3.2(c)(ii) at $10$\,ppb.
+\end{proposition}
+
+Design values are whole ppb, so these boundary values are not measure-zero events.
+
+\section{Ozone}\label{sec:o3}
+
+\begin{proposition}[monotone value]
+With the set of available hours fixed, the App.~U design value is a non-decreasing function of the hourly concentrations.
+\end{proposition}
+\begin{proof}
+Each 8-hour average with $6$ or $7$ hours is monotone. Truncation is monotone. The validity of a $\le5$-hour window and of a sparse day can only switch from invalid to valid as values rise, and adding a candidate never lowers a maximum or a $k$-th largest value. The 4th-highest value, the mean of three values and the final truncation are monotone. (This argument is not formalised.)
+\end{proof}
+
+Validity, by contrast, is not monotone.
+
+\begin{theorem}[Lean, \lean{o1\_one\_hour}, \lean{o1\_day}, \lean{o1\_flip}]
+Take a $184$-day season in which years 1 and 2 are fully valid with 4th-highest value $0.066$. In year 3 there are $137$ other valid days (four at $0.068$ and the rest at $0.060$), and one day with only five hours, 12:00--16:00: $0.113,0.113,0.113,0.114,0.114$, summing to $0.567$. That day has no valid window, so year 3 has $137/184=74.5\%$ valid days and the DV of $0.066$ is not valid. Raise the last hour to $0.115$. The sum is now $0.568$, four windows become valid with value $0.071>0.070$, and the day becomes valid. Year 3 then has $138/184=75\%$, the 4th-highest value is unchanged, and the DV of $0.066$ is valid attainment. The same holds if the window value uses divisor $5$.
+\end{theorem}
+
+\begin{theorem}[undefined value; Lean, \lean{o2\_values}, \lean{o2\_dv}]
+App.~U~3(b) states when a window with $\le 5$ hours is \emph{valid} but not what its value is. Take a day with five hours at $0.114$. Its value is $0.071$ with divisor $8$, the zero-substituted mean that AQS uses~\cite{AQSDict}, and $0.114$ with divisor $5$. Suppose year 1 has four such days and its other days at $0.060$, and years 2 and 3 have 4th-highest values $0.065$. Then the same data give a DV of $0.067$ (attainment) or $0.081$ (violation).
+\end{theorem}
+
+Two smaller points concern ozone documentation and text.
+\begin{itemize}
+\item The AQS dictionary documents half-MDL substitution for incomplete 8-hour ozone averages, which is the App.~P (2008) rule, whereas App.~U prescribes zero. We could not check which one AQS applies to the 2015 standard.
+\item App.~U does not say whether completeness percentages are rounded, unlike App.~N.
+\end{itemize}
+EPA's tables print integers; the printed tables cannot settle the question.
+
+\section{Rank tables and the definition of the 98th percentile}\label{sec:rank}
+
+\begin{proposition}[Lean, \lean{tableN\_eq\_ceil}, \lean{tableT\_eq\_ceil}, \lean{textbook\_rank\_differs}, \lean{literal\_def\_selects\_min}, \lean{literal\_vs\_table\_example}]
+\leavevmode
+\begin{enumerate}
+\item App.~N/S Table~1 equals $\lceil \cn/50\rceil$, and App.~T Table~1 equals $\lceil \cn/100\rceil$, for every $1\le\cn\le366$.
+\item The textbook rank $\lfloor 0.02\,n\rfloor+1$ differs from Table~1 exactly at $n=50,100,\dots,350$.
+\item App.~N defines the 98th percentile as ``the smallest daily value \dots\ below which no more than 98 percent of all daily values fall''. Read literally, this is the \emph{minimum} of the data, because the minimum always qualifies. ``The \emph{largest} such value'' and ``the smallest value exceeded by fewer than $2\%$ of values'' both coincide with Table~1.
+\end{enumerate}
+\end{proposition}
+This is a drafting defect without practical effect, since Table~1 governs. The definition also counts all values, while Table~1 counts creditable ones.
+
+\section{How much can selective non-sampling move a design value?}\label{sec:gaps}
+
+With the App.~N rounded capture rate, a daily sampler stays ``complete'' while skipping up to $22,23,23,23$ scheduled days in its four quarters. That is $91$ days, and it lowers $\cn$ from $365$ to $274$, so the rank falls from $8$ to $6$. If the skipped days are the highest ones, which is possible when they fall within the quarterly quotas, $P_{98}$ becomes the $97$th-highest true day instead of the $8$th. On 1-in-3 and 1-in-6 schedules it becomes the $30$th and the $14$th instead of the $3$rd and the $2$nd. For ozone with a $184$-day season, a DV at or below the level stays valid after skipping up to $46$ days in one year and $55$ in total; the 4th-highest value becomes the $(4+r)$-th. These bounds quantify, at the rule level, the strategic-shutdown concern documented empirically in~\cite{MuRubinZou,Zou2021}.
+
+\section{Remarks and limitations}
+\begin{itemize}
+\item Lean certifies the arithmetic and the logic once the model is fixed. The transcription of each rule into code was checked by hand against the eCFR text; Lean does not check it.
+\item Section~\ref{sec:real} infers the validation route from the published columns. EPA may have exercised the Administrator's discretion of 4.1(d)/4.2(d) for some of the $22$ DVs. The spreadsheets carry no footnote saying so, and the $22/0$ against $0/143$ split is exactly what the literal clause predicts.
+\item The synthetic witnesses are constructed. We do not claim that Theorems~\ref{thm:mono}--\ref{thm:min} have occurred, which would require daily data we did not process.
+\item Some items are trivia, and we say so: the definition of the 98th percentile, the AQS documentation, and the missing-year averaging. The 0.567\,ppm shortcut is known~\cite{FR2015O3} and is not claimed.
+\item No EPA design-value code is public. Our ``reference implementation'' is the set of published DV tables and the AQS documentation.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The AI system used was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026, working under the author's direction. It downloaded and parsed the eCFR text, the Federal Register preambles and EPA's design-value spreadsheets. It wrote and ran the exact-arithmetic programs and the scans of the published data, wrote the Lean proofs, and drafted this text. This made a complete, machine-checked audit of five appendices and three report cycles feasible for a single author. The legal texts and published values were read in the primary documents. The Lean files were checked by the Lean kernel. The author directed the work and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The following are available from the author:
+\begin{itemize}
+\item the eCFR extract and EPA's spreadsheets, as downloaded;
+\item the scripts (\texttt{witnesses.py}, \texttt{scan\_exceed.py}, \texttt{scan\_contrast.py}, \texttt{robustness.py} and others);
+\item their outputs;
+\item the Lean sources (\texttt{Formal/DesignValues/\{RankTable,PM25,Ozone,NO2SO2\}.lean}).
+\end{itemize}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

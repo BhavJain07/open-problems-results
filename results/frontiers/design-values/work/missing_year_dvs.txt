@@ -1,0 +1,8 @@
+pm25_siteann_2023.tsv DVs printed with a missing year: valid 0 invalid 113 equal to mean of available years: 92
+pm25_site24_2023.tsv DVs printed with a missing year: valid 0 invalid 113 equal to mean of available years: 113
+VALID pm25_siteann_2024.tsv 170311016 Village Hall DV 11 stats ['11.276848864993999', '10.7915476190476', ''] mean-of-available 11.0 True
+pm25_siteann_2024.tsv DVs printed with a missing year: valid 1 invalid 111 equal to mean of available years: 88
+pm25_site24_2024.tsv DVs printed with a missing year: valid 0 invalid 111 equal to mean of available years: 111
+VALID pm25_siteann.tsv 481410055 Ascarate Park Se DV 14.6 stats ['', '12.425410375395501', '16.800795788513799'] mean-of-available 14.6 True
+pm25_siteann.tsv DVs printed with a missing year: valid 1 invalid 114 equal to mean of available years: 93
+pm25_site24.tsv DVs printed with a missing year: valid 0 invalid 115 equal to mean of available years: 114

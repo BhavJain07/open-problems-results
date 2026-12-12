@@ -1,0 +1,179 @@
+{
+  "state": "NM",
+  "name": "New Mexico",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.M. Stat. Ann. § 1-6-10(B)",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 7 p.m. on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.M. Stat. Ann. §1-6B-8, 1-6-10",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvassing board",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.M. Stat. Ann. § 1-13-2(B), 1-13-13",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Within 10 days after the election. (N.M. Stat. Ann. § 1-13-2(B)) or not later than 13 days after the election for counties over 150,000 population. (N.M. Stat. Ann. § 1-13-13)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "State canvassing board declares results",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "third Tuesday after the election"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.M. Stat. Ann. § 1-13-15",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Third Tuesday after the election. (N.M. Stat. Ann. § 1-13-15)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic recount",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "within 10 days after receiving a request for or notice of automatic recount"
+      },
+      "presidential_specific": false,
+      "conditional": "margin < 0.25% (federal/statewide)",
+      "citation": "N.M. Stat. Ann. § 1-14-24, § 1-14-16",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-recounts",
+      "quote": "Less than 0.25% of the total votes cast in the election for a federal or statewide office ... | Within 10 days after receiving a request for or notice of automatic recount.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Certificates of election issued",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.M. Stat. Ann. § 1-13-16(B)",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-certification-deadlines",
+      "quote": "Certificates of election for all candidates must be issued upon approval of the state's canvassing board, but no earlier than the 31st day after the election (N.M. Stat. Ann. § 1-13-16(B)).",
+      "verified": false,
+      "notes": "Compilation (NCSL) says certificates of election issue 'no earlier than the 31st day after the election' (§ 1-13-16(B)); encoded as a minimum delay (not_before E+31). No state date for the governor's 3 U.S.C. 5 certificate found; federal deadline only. Whether § 1-13-16(B) applies to presidential electors is unverified.",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 31
+        }
+      ],
+      "federal_only": true
+    },
+    {
+      "id": "contest_file",
+      "label": "Contest filed",
+      "kind": "party",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "governor_certificate",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.M. Stat. Ann. §1-14-3",
+      "url": "https://www.ncsl.org/elections-and-campaigns/contested-election-deadlines",
+      "quote": "No later than 30 days after the issuance of the certificate of election. (N.M. Stat. Ann. §1-14-3)",
+      "verified": false,
+      "notes": ""
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SPOT-CHECK NOT POSSIBLE: the official New Mexico statutes site (nmonesource.com) and Justia returned HTTP 403 to automated requests on 2026-12-12; all events remain from secondary compilations (verified=false).",
+    "Spot-check § 1-13-16(B) (certificates not before E+31) and presidential-specific provisions (ch. 1-15).",
+    "Contest window reaches E+61+; decision deadline none found.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far."
+  ]
+}

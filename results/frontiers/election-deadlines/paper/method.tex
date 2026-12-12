@@ -1,0 +1,79 @@
+\section{The federal deadlines}\label{sec:federal}
+
+Under 3 U.S.C.~\S~1 the election is held on the Tuesday next after the first Monday in November; we call this day $E$. The electors meet on ``the first Tuesday after the second Wednesday in December'' (\S~7). Since the Electoral Count Reform Act of 2022~\cite{ECRA}, \S~5(a)(1) requires the executive of each State to issue the certificate of ascertainment ``not later than the date that is 6 days before the time fixed for the meeting of the electors'', ``under and in pursuance of the laws of such State \dots\ enacted prior to election day''. Under \S~5(c)(1)(B), a certificate ``required to be issued or revised by any State or Federal judicial relief granted prior to the date of the meeting of electors'' replaces any other certificate. Under \S~5(d)(1)(D), Supreme Court review of the expedited federal actions is to be timed so that a final order ``may occur on or before the day before the time fixed for the meeting of electors''. We use three federal dates:
+\[
+T_{\mathrm{cert}} = M-6,\qquad T_{\mathrm{relief}} = M-1,\qquad M = \text{meeting of the electors}.
+\]
+
+\begin{theorem}\label{thm:42}
+In every year, $M = E+42$. Consequently $T_{\mathrm{cert}}=E+36$ and $T_{\mathrm{relief}}=E+41$. Moreover $E$ is always a Tuesday, so for every $k$ the day $E+k$ falls on the same weekday in every year; in particular $E+40$ is always a Sunday.
+\end{theorem}
+
+\begin{proof}
+Let $n$ be the day number of 1 November and $w\in\{0,\dots,6\}$ its weekday (Monday $=0$). Then $E = n + ((7-w)\bmod 7) + 1$. The month of November has 30 days, so 1 December is day $n+30$ with weekday $(w+2)\bmod 7$. The second Wednesday of December is $n+30+((9-(w+2)\bmod 7)\bmod 7)+7$, and the meeting is six days later. A check of the seven values of $w$ gives $(7-w)\bmod 7 = (9-((w+2)\bmod 7))\bmod 7$, hence $M-E = 30+7+6-1 = 42$. The statement about weekdays follows because $E$ is a Tuesday. In Lean the proof is \texttt{omega} over the Gregorian day-number formula, for all years.
+\end{proof}
+
+For the years studied the dates are as follows.
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Year & Election day $E$ & Certificate due $T_{\mathrm{cert}}$ & Last day for relief $T_{\mathrm{relief}}$ & Electors meet $M$\\
+\midrule
+2024 & Tue 5 Nov & Wed 11 Dec & Mon 16 Dec & Tue 17 Dec\\
+2028 & Tue 7 Nov & Wed 13 Dec & Mon 18 Dec & Tue 19 Dec\\
+2032 & Tue 2 Nov & Wed 8 Dec & Mon 13 Dec & Tue 14 Dec\\
+2036 & Tue 4 Nov & Wed 10 Dec & Mon 15 Dec & Tue 16 Dec\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Theorem~\ref{thm:42} has a practical consequence. A state deadline stated in calendar days after the election has the same weekday and the same position relative to the federal deadlines in every year. Year-to-year differences come only from three sources: state holidays (Veterans Day on 11 November, and Thanksgiving, which falls on $E+16$ in 2028 but on $E+23$ in 2032 and 2036), deadlines stated in business days, and deadlines fixed by calendar dates such as ``the first day of December''.
+
+\section{Model}\label{sec:model}
+
+\subsection{Events and deadlines}
+For each state we list the post-election \emph{events}: receipt deadlines for mail and overseas (UOCAVA) ballots, cure deadlines, the county and state canvass, automatic and requested recounts and their judicial review, the steps of an election contest and its appeal, and the governor's certificate. Each event $e$ has a set of predecessors $\mathrm{pred}(e)$ (events that must be complete before $e$ can be) and a statutory deadline $D_e$. A deadline is a calendar or business-day offset from an anchor event (``within five days after the canvass''), an offset before an anchor, a fixed calendar day (``the third Monday after the election'', ``the last Wednesday of November''), a federal date, the minimum or maximum of such deadlines, or \emph{none} when the statute sets no time limit (``promptly'', ``as soon as possible'', or silence). A day count ``within $n$ days after $X$'' ends on $X+n$ (the day of $X$ excluded). A business-day count skips Saturdays, Sundays and the state's legal holidays with their observed-day rules.
+
+With an integer $t_e$ (days after $E$) per event, the statutes impose
+\begin{equation}\label{eq:cons}
+t_e \ \ge\ t_p \quad (p\in\mathrm{pred}(e)),\qquad t_e\ \le\ D_e(t_{a(e)}),
+\end{equation}
+where $a(e)$ is the anchor and each $D_e$ is a nondecreasing function of the anchor's date. This is a temporal constraint network in the sense of~\cite{DechterMeiriPearl91}, except that business-day offsets make the edge functions nonlinear (but monotone).
+
+\subsection{Two readings and two court scenarios}
+\begin{definition}
+The \emph{provision-by-provision} (G) value of $e$ is
+\[
+g_e=\max\Bigl(D_e(g_{a(e)}),\ \max_{p\in\mathrm{pred}(e)} g_p\Bigr),
+\]
+computed in topological order. It is the latest date at which $e$ can lawfully occur, judged by its own deadline and by how late its predecessors can lawfully occur. If $D_e(g_{a(e)})<\max_p g_p$, the statute fixes a deadline for $e$ that can fall before an event on which $e$ depends; we call this a \emph{dependency conflict}.
+
+The \emph{all-constraints} (L) values are the greatest solution of the whole system~\eqref{eq:cons}. They are the latest schedule in which no provision is violated, obtained by iterating the constraints downward from the G values (a greatest fixpoint, since all bounds are monotone). L and G differ exactly when there are dependency conflicts: in L a later deadline, such as a presidential ``complete by'' cap, compresses the earlier windows.
+\end{definition}
+
+For steps without a statutory deadline we use two scenarios. In MIN (``courts instant'') such a step takes no time beyond its predecessors. In MAX it is unbounded. Statutory filing windows for parties (for example, ``an appeal may be taken within 10 days'') are always used in full, since a court cannot make a party file earlier than the statute allows.
+
+\subsection{Classification}
+An event is on the \emph{certificate path} if the governor's certificate must wait for it under state law. Administrative events and certificate-path events are compared with $T_{\mathrm{cert}}=E+36$. Litigation that does not hold up the certificate (contests and appeals that run alongside it) is compared with $T_{\mathrm{relief}}=E+41$, since relief granted later cannot change the certificate under \S~5(c)(1)(B). For each of these two levels, and each year:
+\begin{itemize}
+\item \textbf{A (always feasible):} the G values are within the federal date even in MAX.
+\item \textbf{C (feasible only if courts or officials move faster than the statute requires):} the G values are within the federal date in MIN but not in MAX. Some step has no statutory limit, or has a limit later than the federal date.
+\item \textbf{K (conflict-dependent):} the G values in MIN are beyond the federal date but the L values are not. The statutes are internally inconsistent, and the timeline fits only if a later cap is read to override earlier windows.
+\item \textbf{I (infeasible):} even the L values in MIN are beyond the federal date. Reading every provision together, and with courts deciding instantly, finite statutory periods still permit the step to occur after the federal date. We mark a finding I? when the chain of deadlines that produces it contains a provision we could not verify on an official text.
+\end{itemize}
+An I finding at the litigation level means that a contest or appeal brought and decided within the statutory periods can end after $E+41$. Its result then comes too late to change the certificate.
+
+\section{Data}\label{sec:data}
+For sixteen states (AZ, CA, FL, GA, IL, MI, MN, NC, NH, NV, NY, OH, PA, TX, VA, WI), chosen as the closely contested and the most populous states, we read the current statute texts on the official legislature websites (December 2026), together with the general time-computation and legal-holiday statutes. Every event records the citation, the URL and a verbatim quotation of at most 80 words. A script checks every quotation marked as verified against the saved plain texts of the sources: each fragment of four or more words between ellipses must occur in the saved text. For the remaining 34 states and the District of Columbia we used secondary compilations (NCSL~\cite{NCSLtables}, NASS~\cite{NASS24}) and then checked official statute text for 28 of them (Section~\ref{sec:sweep}). These are marked ``sweep'' and reported separately with lower confidence. In total 564 quotations are marked verified (409 for the sixteen full states), and all of them are found in the saved texts.
+
+\section{Computation and verification}\label{sec:verify}
+\begin{enumerate}
+\item \textbf{Python.} Exact date arithmetic (\texttt{datetime}), with each state's holidays and observed-day rules, computes the G and L values in both scenarios for 2028, 2032 and 2036. A variant applies the state's weekend and holiday roll-forward rule where the statute says it applies to the election code.
+\item \textbf{Z3.} The constraint system~\eqref{eq:cons} is encoded independently for the SMT solver Z3~\cite{Z3}, with each deadline tabulated over all anchor days. Z3's optimiser computes the greatest solution (L) and the greatest solution of the relaxed system $t_e\le\max(D_e,\max_p t_p)$ (G). The results agree with the Python values for all 51 jurisdictions, every year and every scenario.
+\item \textbf{Lean.} The calendar (Theorem~\ref{thm:42}, for all years), the deadline language, business days and holidays are defined in Lean~4~\cite{Lean4}. For each of the sixteen full states and the eleven sweep jurisdictions with findings, we generate the event list from the data file and prove by \texttt{decide}:
+(a) the Lean evaluator reproduces the G values of the Python solver, for every year and scenario;
+(b) for every I finding, an explicit schedule satisfies \emph{every} statutory constraint (\texttt{lawfulB}) and has the step after the federal date;
+(c) for every primary dependency conflict, a schedule satisfies every constraint of the events on which the conflicted step depends, while its own deadline falls strictly before one of its predecessors (\texttt{conflictB}).
+\end{enumerate}
+There are 418 theorems in total: 10 about the calendar and 408 in the 27 state files. The Lean theorems certify the arithmetic and the logic of each finding. They do not certify that the data file transcribes the statute correctly; that rests on the quotations and the quotation check.

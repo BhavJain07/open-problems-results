@@ -1,0 +1,46 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Worst-case state election timelines under the ECRA]{Can every state finish a presidential election on time? A statute-cited worst-case analysis of state post-election timelines under the Electoral Count Reform Act}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\keywords{Electoral Count Reform Act, certificate of ascertainment, recounts, election contests, temporal constraints, formal verification, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Under the Electoral Count Reform Act of 2022, each state must issue its certificate of ascertainment six days before the presidential electors meet, and a court-ordered revision counts only if relief is granted before the meeting. We ask whether each state's own statutes guarantee that its canvass, recounts and contests can finish by those dates in the worst case the statutes permit, that is, with every optional proceeding invoked and every step taking its maximum statutory time. We encode the post-election timelines of sixteen states from the official statute texts, with a citation and a verbatim quotation for every deadline, as temporal constraint systems with exact calendar, business-day and holiday arithmetic. We solve them for 2028, 2032 and 2036, cross-check every result with an independent SMT encoding, and prove each negative finding in the Lean proof assistant. The electors always meet exactly 42 days after election day, so the certificate deadline is always $E{+}36$. In North Carolina and Texas the statutes permit the certificate path itself to end after that date. In Arizona, Georgia, Illinois, New York and, conditionally, Minnesota, the elector-contest statutes permit proceedings after the electors meet. Ohio, New York, Virginia, Texas and California contain general deadlines that conflict with their own presidential-specific caps. Virginia's conflict arises only in 2032, and five of the sixteen states still refer to the superseded federal text or procedure. Only Wisconsin's statutes guarantee completion in every case. A screening of the other 34 states and the District of Columbia, from secondary sources with partial official checks, flags further candidates, among them North Dakota, Massachusetts, Nebraska, Oregon, Delaware, New Jersey and Utah.
+\end{abstract}
+
+\maketitle
+
+\input{intro}
+\input{method}
+\input{results}
+\input{sweep}
+\input{closing}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

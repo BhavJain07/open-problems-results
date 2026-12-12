@@ -1,0 +1,264 @@
+{
+  "state": "UT",
+  "name": "Utah",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Utah Code Ann. § 20A-3a-204",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 8 p.m. on Election Day.",
+      "verified": false,
+      "notes": "HB 300 (2025)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Utah Code Ann. §§ 20A-16-404, 20A-16-408, 20A-4-301",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Ballots must be received by an election officer by 8 p.m. or sent by 12:01 am (voter’s local time) on Election Day and received by the business day before the canvass deadline, which is 14 days after the election.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). Business day before E+14; E+13 when E+13 is a business day."
+    },
+    {
+      "id": "county_canvass",
+      "label": "Board of county canvassers meets",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Utah Code § 20A-4-301(1)(b)",
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter4/20A-4-S301.html",
+      "quote": "at a date and time determined by the county clerk that is no sooner than seven calendar days after the day of the election and no later than 14 calendar days after the day of the election.",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 7
+        }
+      ]
+    },
+    {
+      "id": "state_canvass",
+      "label": "State board of canvassers convenes and determines vote; LG prepares elector certificates",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "fourth Monday in November (noon)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Utah Code § 20A-4-306(1)(a),(2)(c)",
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter4/20A-4-S306.html",
+      "quote": "The state board of canvassers shall convene: (i) | on the fourth Monday of November, at noon",
+      "verified": true,
+      "notes": "Convening date (E+20 in 2028/2032/2036); no completion date stated. § 20A-4-306(2)(c): LG prepares and delivers certificates of election to 'each of the presidential electors of the candidate for president who received a majority of the votes'."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Tie-vote recount",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "tie vote",
+      "citation": "Utah Code § 20A-4-401(5)(a)(i)",
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter4/20A-4-S401.html",
+      "quote": "for a race described in Subsection (2) , no later than 10 calendar days after the day on which the board of canvassers certifies the vote totals",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Election contest complaint in district court",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 40,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Utah Code § 20A-4-403(1)(a)",
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter4/20A-4-S403.html",
+      "quote": "a registered voter may contest the right of an individual declared elected to office by filing a verified written complaint with the district court of the county in which the registered voter resides within 40 days after the day on which the canvass concludes.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Losing candidate files recount request",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 0.25%",
+      "citation": "Utah Code § 20A-4-401(4)(b)",
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter4/20A-4-S401.html",
+      "quote": "no later than 5 p.m. on the first business day that is at least three calendar days after the day on which the canvass is completed",
+      "verified": true,
+      "notes": "Encoded as 3 calendar days (state canvass on a Monday -> Thursday, a business day)."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Requested recount conducted",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Utah Code § 20A-4-401(5)(a)(ii)",
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter4/20A-4-S401.html",
+      "quote": "for a race described in Subsection (3) , no later than seven calendar days after the day on which the losing candidate requests the recount.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest hearing",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Utah Code § 20A-4-404",
+      "url": "https://le.utah.gov/xcode/Title20A/Chapter4/20A-4-S404.html",
+      "quote": "setting a date and time, not less than 10 nor more than 30 days from the date the petition was filed to hear and determine the contest.",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "contest_file",
+          "n": 10
+        }
+      ]
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: county canvass E+7 to E+14 -> state board convenes fourth Monday of November (E+20), no completion date -> requested recount request ~3 days later and conducted within 7 days (~E+30); tie recount within 10 days (E+30) -> contest within 40 days after canvass (E+60) -> hearing 10-30 days after filing. No state date for the certificate of ascertainment (federal deadline only).",
+  "conflicts": [],
+  "post_2022_changes": [
+    {
+      "act": "HB 300",
+      "year": 2025,
+      "summary": "Mail ballots must be received by 8 p.m. Election Day (NCSL).",
+      "citation": "Utah Code § 20A-3a-204"
+    }
+  ],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "NCSL contest table lists 'No later than 5 p.m. seven days after the canvass is completed. (§ 20A-4-401(4)(b)(ii))' as the contest conclusion deadline; this cite is in the recount section and likely refers to the recount request -- check.",
+    "Requested recount: margin <= 0.25% (§ 20A-4-401).",
+    "NCSL's contest 'conclusion' cite (§ 20A-4-401(4)(b)(ii)) is actually the recount-request deadline; corrected.",
+    "No Utah statute dating the certificate of ascertainment found in 20A-4; Title 20A chapter on presidential electors not checked."
+  ]
+}

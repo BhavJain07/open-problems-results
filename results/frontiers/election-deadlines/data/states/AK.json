@@ -1,0 +1,340 @@
+{
+  "state": "AK",
+  "name": "Alaska",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "Alaska Statutes as published at akleg.gov (retrieved 2026-12-12)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.081(e)",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.081&secEnd=15.20.081",
+      "quote": "the ballot may not be counted unless it is received by the close of business on the 10th day after the election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for overseas/UOCAVA mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 15,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.081(h)(2)",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.081&secEnd=15.20.081",
+      "quote": "15th day following a general election or special election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "county_canvass",
+      "label": "Election boards certify precinct returns",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.15.370",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Day after election.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_review_begin",
+      "label": "State ballot counting review begins",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 16,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.15.440",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.15.440&secEnd=15.15.480",
+      "quote": "The state ballot counting review shall begin as soon as practicable after the election is completed and not later than 16 days after an election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "State ballot counting review completed; director certifies",
+      "kind": "admin",
+      "after": [
+        "state_review_begin",
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "continues 'until completed'; no completion deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. §§ 15.15.440, 15.15.450",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.15.440&secEnd=15.15.480",
+      "quote": "shall be continued until completed",
+      "verified": true,
+      "notes": "§ 15.15.450: 'Upon completion of the state ballot counting review the director shall certify the person receiving the largest number of votes'. Missing precinct certificates may be awaited until close of business on the 15th day."
+    },
+    {
+      "id": "contest_file",
+      "label": "Election contest filed in superior court",
+      "kind": "court",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.550",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.430&secEnd=15.20.560",
+      "quote": "The action may be brought in the superior court within 10 days after the completion of the state review",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "Superior court judgment; director issues new certificate",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no decision deadline in statute"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.560",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.430&secEnd=15.20.560",
+      "quote": "The director shall issue a new election certificate to correctly reflect the judgment of the court",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "elector_certificates",
+      "label": "Director sends certificates of election to electors",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "when results 'have been determined'; no date"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.30.060",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.30.010&secEnd=15.30.120",
+      "quote": "When the results of the election of presidential electors have been determined, the director shall send a certificate of election to each elector",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    },
+    {
+      "id": "recount_auto",
+      "label": "Tie-vote recount initiated by director",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'immediately'; no date"
+      },
+      "presidential_specific": false,
+      "conditional": "tie for highest number of votes",
+      "citation": "Alaska Stat. § 15.15.460; § 15.20.430(a)",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.15.440&secEnd=15.15.480",
+      "quote": "The director shall immediately proceed with the recount of votes",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount application (defeated candidate or 10 voters)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.430(a)",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.430&secEnd=15.20.560",
+      "quote": "may file an application within five days after the completion of the state review",
+      "verified": true,
+      "notes": "The three-day window applies only to governor/lieutenant governor; President falls under the five-day rule. Free recount if margin <= 20 votes or < 0.5% (§ 15.20.450)."
+    },
+    {
+      "id": "recount_start",
+      "label": "Recount held (date fixed by director)",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.460",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.430&secEnd=15.20.560",
+      "quote": "within five days after the receipt of an application requesting a recount for any other office",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount completed",
+      "kind": "admin",
+      "after": [
+        "recount_start",
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_start",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.480",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.430&secEnd=15.20.560",
+      "quote": "The recount shall be completed within 10 days",
+      "verified": true,
+      "notes": "Tie recounts (recount_auto) have no fixed start; the 10-day completion is anchored on recount_start for requested recounts."
+    },
+    {
+      "id": "recount_appeal",
+      "label": "Appeal of recount to court",
+      "kind": "court",
+      "after": [
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_complete",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Alaska Stat. § 15.20.510",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=15.20.430&secEnd=15.20.560",
+      "quote": "Appeal shall be filed within five days of the completion of the recount",
+      "verified": true,
+      "notes": "§ 15.20.510(1) covers questions on 'the validity of any ballot' (superior court); (2) lists legislature, Congress, governor/lt. governor (supreme court). President is not named; which court hears a presidential recount appeal is unclear. No decision deadline."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [
+    {
+      "description": "Alaska's statutory electors' meeting date (first Monday after the second Wednesday in December) predates ECRA (first Tuesday after the second Wednesday, 3 U.S.C. § 7); the statute's own savings clause defers to the day fixed by Congress, so this is a stale text rather than an operative conflict.",
+      "citations": [
+        "Alaska Stat. § 15.30.070",
+        "3 U.S.C. § 7"
+      ],
+      "quotes": [
+        "If Congress fixes a different day for the meeting, the electors shall meet on the day designated by the Act of Congress"
+      ]
+    }
+  ],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "State review (certification) has no completion deadline: it must begin by E+16 and 'continue until completed'.",
+    "Requested recount worst case: review completion + 5 (application) + 5 (start) + 10 (completion) = review + 20 days, then a 5-day appeal window with no decision deadline.",
+    "Contest decision deadline: none found.",
+    "Fixed issue (a): removed undefined anchor 'recount_auto_start'; added recount_start (§ 15.20.460)."
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "state": "OR",
+  "name": "Oregon",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Or. Rev. Stat. § 253.070",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received within seven days of the election if postmarked on or before Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Or. Rev. Stat. §253.585, 253.070",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received within seven days of the election if postmarked by Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County clerk delivers abstracts to elections officials",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 27,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "ORS 254.545(3)",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors254.html",
+      "quote": "Not later than the 27th day after the election, shall deliver a copy of the abstracts for other than county offices to the appropriate elections officials.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "Secretary of State canvasses, issues certificates and proclamation",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "min_of",
+        "options": [
+          {
+            "type": "offset",
+            "anchor": "E",
+            "n": 37,
+            "unit": "calendar",
+            "semantics": "no_later_than_after"
+          },
+          {
+            "type": "federal",
+            "rule": "6 days before electors meet"
+          }
+        ]
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "ORS 254.555(1)",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors254.html",
+      "quote": "Except as provided in ORS 254.548 or as necessary to comply with federal law concerning the issuance of a certificate of ascertainment of presidential electors, not later than the 37th day after any election, the Secretary of State, regarding offices for which the secretary receives filings for nomination, shall: (a) Canvass the votes for the offices",
+      "verified": true,
+      "notes": "NCSL/NASS still report 'not later than the 30th day' -- outdated; current text says 37th day (amended 2023 c.600, 2024 c.56), with an exception for the federal certificate-of-ascertainment deadline. Encoded as min(E+37, federal E+36)."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic full recount ordered by SOS",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "completed 'as soon as practicable' (ORS 258.221)"
+      },
+      "presidential_specific": false,
+      "conditional": "tie or margin <= 0.2%",
+      "citation": "ORS 258.280(1); 258.221(1)",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors258.html",
+      "quote": "The difference in the number of votes cast for a candidate apparently nominated or elected to the office and the votes cast for the closest apparently defeated opponent is not more than one-fifth of one percent of the total votes for both candidates ... The recount shall be completed as soon as practicable after the demand is filed.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Petition of contest (presidential electors: Marion County Circuit Court)",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 40,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "ORS 258.036(1)",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors258.html",
+      "quote": "Not later than the 40th day after the election or the seventh day after completion of a recount of votes cast in connection with the election, any person authorized to contest a result of the election may file a petition of contest.",
+      "verified": true,
+      "notes": "Expressly covers 'a candidate for election to the office of elector of President and Vice President of the United States' (filed in Marion County). Recount variant (7 days after completion) not modelled. No decision deadline found."
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount demand on behalf of presidential electors",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "ORS 258.161(9)",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors258.html",
+      "quote": "A demand for a recount made under this section on behalf of the electors of presidential and vice presidential candidates shall be for a full recount only and shall be filed no later than five business days after the Secretary of State declares the result of the election under ORS 254.555 .",
+      "verified": true,
+      "notes": "Other offices: first demand by the 42nd day (ORS 258.161(8))."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Requested recount completed and abstract certified",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "as soon as practicable"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "ORS 258.221",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors258.html",
+      "quote": "The recount shall be completed as soon as practicable after the demand is filed.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor and Secretary of State issue certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "ORS 248.370(2)",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors248.html",
+      "quote": "Not later than six days prior to the convening of electors under subsection (1) of this section, the Governor and the Secretary of State shall issue a certificate of ascertainment of appointment of electors as required by 3 U.S.C. 5.",
+      "verified": true,
+      "notes": "State statute (amended 2024 c.8) adopts the federal date."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: county abstracts E+27 -> SOS canvass/certificates not later than E+37 except as needed for the federal certificate (E+36) -> presidential recount demand within 5 business days after SOS declaration (can fall after E+36), recount 'as soon as practicable' -> contest petition until E+40 (or 7 days after recount). Certificate of ascertainment not later than 6 days before electors convene (ORS 248.370(2)).",
+  "conflicts": [],
+  "post_2022_changes": [
+    {
+      "act": "2023 c.600; 2024 c.56",
+      "year": 2024,
+      "summary": "ORS 254.555: state canvass deadline 37th day after election, with exception for federal certificate-of-ascertainment timing.",
+      "citation": "ORS 254.555"
+    },
+    {
+      "act": "2024 c.8",
+      "year": 2024,
+      "summary": "ORS 248.370: electors convene first Tuesday after second Wednesday in December; certificate of ascertainment not later than six days prior.",
+      "citation": "ORS 248.370"
+    },
+    {
+      "act": "2022 c.84",
+      "year": 2022,
+      "summary": "ORS 258.161(9): presidential recount demand within five business days after SOS declaration; full recount only.",
+      "citation": "ORS 258.161"
+    }
+  ],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Contest decision deadline: none found; contest filing to E+40.",
+    "NCSL/NASS state-certification figure (30th day) is outdated relative to current ORS 254.555 (37th day)."
+  ]
+}

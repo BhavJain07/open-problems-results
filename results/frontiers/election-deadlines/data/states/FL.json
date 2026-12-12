@@ -1,0 +1,488 @@
+{
+  "state": "FL",
+  "name": "Florida",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "The 2026 Florida Statutes (Online Sunshine, leg.state.fl.us); history notes show amendments through ch. 2026-26 (ss. 101.048, 101.68, 102.111, 102.141, 102.166) and ch. 2025-21 (ss. 102.111, 102.168)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": "unclear",
+    "citation": "Fla. R. Gen. Prac. & Jud. Admin. 2.514(a) (court rule, version of July 1, 2026; Florida Statutes ch. 1 contains no general time-computation section)",
+    "url": "https://www-media.floridabar.org/uploads/2026/08/2027_01-JULY-Florida-Rules-of-General-Practice-and-Judicial-Administration-7-1-2026.pdf",
+    "quote": "The following rules apply in computing time periods specified in any rule of procedure, local rule, court order, or statute that does not specify a method of computing time. (1) ... (A) begin counting from the next day that is not a Saturday, Sunday, or legal holiday; (B) count every day ... (C) include the last day of the period except if the last day is Saturday, Sunday, a legal holiday ... then the last day will fall on the next day that is not Saturday, Sunday, a legal holiday"
+  },
+  "holidays": [
+    {
+      "name": "General Election Day",
+      "rule": "general election day (first Tuesday after first Monday in November in even years)",
+      "observed": "683.01(2): if Sunday then Monday (not applicable)",
+      "citation": "Fla. Stat. 683.01(1)(s)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0683/Sections/0683.01.html"
+    },
+    {
+      "name": "Veterans' Day",
+      "rule": "11-11",
+      "observed": "683.01(2): if Sunday then Monday; 110.117(1) (state offices; incorporated by R. 2.514(a)(6)(A)): if Saturday then Friday, if Sunday then Monday",
+      "citation": "Fla. Stat. 683.01(1)(r); 110.117(1)(f)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0110/Sections/0110.117.html"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "Fla. Stat. 683.01(1)(t); 110.117(1)(g)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0683/Sections/0683.01.html"
+    },
+    {
+      "name": "Friday after Thanksgiving",
+      "rule": "day after 4th Thu Nov",
+      "observed": "none",
+      "citation": "Fla. Stat. 110.117(1)(h) (state paid holiday; a 'legal holiday' for court time computation under R. 2.514(a)(6)(A))",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0110/Sections/0110.117.html"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "683.01(2): if Sunday then Monday; 110.117: if Saturday then Friday, if Sunday then Monday",
+      "citation": "Fla. Stat. 683.01(1)(u); 110.117(1)(i)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0683/Sections/0683.01.html"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "683.01(2): if Sunday then Monday; 110.117: if Saturday then Friday (i.e. Dec 31), if Sunday then Monday",
+      "citation": "Fla. Stat. 683.01(1)(b); 110.117(1)(a)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0683/Sections/0683.01.html"
+    },
+    {
+      "name": "Sunday",
+      "rule": "every Sunday",
+      "observed": "n/a",
+      "citation": "Fla. Stat. 683.01(1)(a)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0683/Sections/0683.01.html"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Domestic vote-by-mail ballots must be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 101.67(2)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0101/Sections/0101.67.html",
+      "quote": "Except as provided in s. 101.6952(5), all marked absent electors' ballots to be counted must be received by the supervisor by 7 p.m. the day of the election.",
+      "verified": true,
+      "notes": "7 p.m. on E."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Overseas voters' vote-by-mail ballots (presidential general election) must be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "overseas voters only, presidential preference primary or general election; postmarked/dated by E",
+      "citation": "Fla. Stat. 101.6952(5)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0101/Sections/0101.6952.html",
+      "quote": "A vote-by-mail ballot from an overseas voter in any presidential preference primary or general election which is postmarked or dated no later than the date of the election and is received by the supervisor of elections of the county in which the overseas voter is registered no later than 10 days after the date of the election shall be counted as long as the vote-by-mail ballot is otherwise proper.",
+      "verified": true,
+      "notes": "Domestic military (non-overseas) UOCAVA voters remain on the 7 p.m. E deadline. FWABs from overseas voters in presidential elections likewise accepted to E+10 and may not be canvassed until the end of the 10-day period (101.6952(4)(b))."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Provisional-ballot evidence of eligibility and VBM/provisional signature cure affidavits",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 2,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 101.68(4)(b); 101.048",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0101/Sections/0101.68.html",
+      "quote": "The supervisor shall allow such an elector to complete and submit an affidavit in order to cure the vote-by-mail ballot until 5 p.m. on the 2nd day after the election.",
+      "verified": true,
+      "notes": "101.048 (provisional signature cure): 'Until 5 p.m. on the 2nd day after an election, the supervisor shall allow an elector who has submitted a provisional ballot with a signature deficiency to complete and submit a cure affidavit.'"
+    },
+    {
+      "id": "unofficial_returns",
+      "label": "County canvassing board submits first unofficial returns to Department of State",
+      "kind": "admin",
+      "after": [
+        "mail_receipt",
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 102.141(5)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.141.html",
+      "quote": "The canvassing board shall submit on forms or in formats provided by the division unofficial returns to the Department of State for each federal, statewide, state, or multicounty office or ballot measure no later than noon on the third day after any primary election and no later than noon on the fourth day after any general or other election. Such returns must include the canvass of all ballots",
+      "verified": true,
+      "notes": "Noon E+4. Cannot include overseas presidential ballots arriving through E+10 (see conflicts)."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic machine recount (margin <= 0.5%): second set of unofficial returns due",
+      "kind": "admin",
+      "after": [
+        "unofficial_returns"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 9,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "unofficial returns show margin <= 0.5% (ordered by Secretary of State for statewide/federal races); loser may waive in writing",
+      "citation": "Fla. Stat. 102.141(7), (7)(c)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.141.html",
+      "quote": "The returns shall be filed no later than 3 p.m. on the 5th day after any primary election and no later than 3 p.m. on the 9th day after any general election in which a recount was ordered by the Secretary of State. If the canvassing board is unable to complete the recount prescribed in this subsection by the deadline, the second set of unofficial returns submitted by the canvassing board shall be identical to the initial unofficial returns",
+      "verified": true,
+      "notes": "3 p.m. E+9. Board must still finish the recount and certify (same paragraph), i.e. by the E+13 county-return deadline."
+    },
+    {
+      "id": "recount_manual",
+      "label": "Manual recount of overvotes/undervotes (margin <= 0.25% on second unofficial returns)",
+      "kind": "admin",
+      "after": [
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated in s. 102.166; effectively bounded by county return deadline noon E+13 (102.112(2)-(3)) via 102.141(7)(c) 'shall complete the recount ... along with any manual recount prescribed in s. 102.166, and certify election returns in accordance with the requirements of this chapter'"
+      },
+      "presidential_specific": false,
+      "conditional": "second set of unofficial returns shows margin <= 0.25%, unless waived or overvotes+undervotes fewer than needed to change outcome",
+      "citation": "Fla. Stat. 102.166(1)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.166.html",
+      "quote": "If the second set of unofficial returns pursuant to s. 102.141 indicates that a candidate for any office was defeated or eliminated by one-quarter of a percent or less of the votes cast for such office ... a manual recount of the overvotes and undervotes cast in the entire geographic jurisdiction of such office or ballot measure must be ordered",
+      "verified": true,
+      "notes": "Florida has no candidate-requested recount and no recount-specific judicial review; review is through the contest (102.168)."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvassing boards file certified county returns with Department of State",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt",
+        "provisional_cure",
+        "recount_auto",
+        "recount_manual"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 102.112(2)-(3)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.112.html",
+      "quote": "Returns must be filed no later than noon on the 8th day following a primary election and no later than noon on the 13th day following the general election. ... (3) If the returns are not received by the department by the time specified, such returns shall be ignored and the results on file at that time shall be certified by the department.",
+      "verified": true,
+      "notes": "Noon E+13. 102.112(4): in an emergency (s. 101.732) the Elections Canvassing Commission sets the deadline (no outer limit stated)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Elections Canvassing Commission certifies returns (and Department of State certifies presidential electors elected)",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 102.111(2); 103.011",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.111.html",
+      "quote": "The Elections Canvassing Commission shall meet at 9 a.m. on the 9th day after a primary election and at 9 a.m. on the 14th day after a general election to certify the returns of the election for each federal, state, and multicounty office",
+      "verified": true,
+      "notes": "103.011: 'The Department of State shall certify as elected the presidential electors of the candidates for President and Vice President who receive the highest number of votes.' Fixed date, not a 'no later than' date."
+    },
+    {
+      "id": "typo_recertification",
+      "label": "Typographical-error correction and recertification after state certification",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "discovery within 5 days after ECC certification; county recertifies within 24 hours; Commission must 'correct and recertify the election returns as soon as practicable'"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a county board member finds a typographical error that could change the outcome",
+      "citation": "Fla. Stat. 102.111(2)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.111.html",
+      "quote": "If a member of a county canvassing board ... determines, within 5 days after the certification by the Elections Canvassing Commission, that a typographical error occurred in the official returns of the county, the correction of which could result in a change in the outcome of an election, the county canvassing board must certify corrected returns to the Department of State within 24 hours, and the Elections Canvassing Commission must correct and recertify the election returns as soon as practicable.",
+      "verified": true,
+      "notes": "Latest discovery E+19, county recert by E+20; Commission recertification has no fixed deadline."
+    },
+    {
+      "id": "contest_file",
+      "label": "Last day to file election contest in circuit court (Leon County for statewide races)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 102.168(2); 102.1685",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.168.html",
+      "quote": "Such contestant shall file a complaint, together with the fees prescribed in chapter 28, with the clerk of the circuit court within 10 days after midnight of the date the last board responsible for certifying the results officially certifies the results of the election being contested.",
+      "verified": true,
+      "notes": "ECC certifies E+14 -> filing deadline E+24 (a Friday in 2028/2032/2036 since E+24 = Tue+24). If the ECC recertifies after a typo correction, the 'last board' certification date (and the window) may move later. Venue Leon County (102.1685). Generic statute; no elector-specific contest provision."
+    },
+    {
+      "id": "contest_answer",
+      "label": "Defendant's answer to contest complaint",
+      "kind": "party",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "Within 10 days after the complaint has been served (service date itself unbounded by statute)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 102.168(6)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.168.html",
+      "quote": "A copy of the complaint shall be served upon the defendant and any other person named therein in the same manner as in other civil cases under the laws of this state. Within 10 days after the complaint has been served, the defendant must file an answer",
+      "verified": true,
+      "notes": "Service follows ordinary civil rules; no statutory service deadline in 102.168."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest hearing",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "is entitled to an immediate hearing"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 102.168(7)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.168.html",
+      "quote": "Any candidate, qualified elector, or taxpayer presenting such a contest to a circuit judge is entitled to an immediate hearing. However, the court in its discretion may limit the time to be consumed in taking testimony, with a view therein to the circumstances of the matter and to the proximity of any succeeding election.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "Circuit court judgment in contest",
+      "kind": "court",
+      "after": [
+        "contest_hearing",
+        "contest_answer"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. Stat. 102.168; 102.1682",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.1682.html",
+      "quote": "If the contestant is found to be entitled to the office, if on the findings a judgment to that effect is entered, and if the adverse party has been commissioned or has entered upon the duties thereof or is holding the office, then a judgment of ouster shall be entered against such party.",
+      "verified": true,
+      "notes": "No decision deadline anywhere in ch. 102; no reference to the federal elector-meeting date."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Notice of appeal from contest judgment",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_decision",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Fla. R. App. P. 9.110(b) (not retrieved)",
+      "url": "https://www.floridabar.org/rules/ctproc/",
+      "quote": "NOT RETRIEVED: general 30-day appeal period from rendition of a final order under Fla. R. App. P. 9.110(b); Florida Bar PDF returned HTTP 403.",
+      "verified": false,
+      "notes": "No election-specific appeal period in the Florida Statutes."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Appellate decision in contest",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "none (no statute)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0102/Sections/0102.168.html",
+      "quote": "No statutory text: ch. 102 contains no appellate deadline for contests.",
+      "verified": false,
+      "notes": "No statutory text exists to quote; absence of a deadline confirmed by reading ch. 102 sections listed."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor's certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "no Florida statute; Fla. Stat. 103.061 (governor delivers certificate of names to electors at meeting)",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0103/Sections/0103.061.html",
+      "quote": "The Governor shall forthwith deliver to the presidential electors present a certificate of the names of all the electors",
+      "verified": true,
+      "notes": "Florida Statutes contain no provision on the timing of the 3 U.S.C. 5 certificate of ascertainment; only the federal deadline applies. [Project lead: flagged federal_only: no state statute dates this act; the E+36 date is federal (3 U.S.C. 5(a)(1)). The state-law worst case treats it as having no state deadline.]",
+      "federal_only": true
+    },
+    {
+      "id": "electors_meet",
+      "label": "Presidential electors meet in Tallahassee",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Fla. Stat. 103.051",
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0103/Sections/0103.051.html",
+      "quote": "The presidential electors shall, on the day that is directed by Congress and at the time fixed by the Governor, meet at Tallahassee and perform the duties required of them by the Constitution and laws of the United States.",
+      "verified": true,
+      "notes": "Dynamic reference to the congressional date: no stale date."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "No Florida statute conditions the governor's certificate on contests; 102.1682 (judgment of ouster, revocation of commission) contemplates post-certification relief. No 'safe harbor'/ECRA clause anywhere in chs. 101-103.",
+  "worst_case_notes": "Administrative chain is short and fixed: VBM 7 p.m. E; cure 5 p.m. E+2; unofficial returns noon E+4; machine recount returns 3 p.m. E+9; overseas presidential ballots E+10; county returns noon E+13 (late returns ignored, 102.112(3)); ECC certification 9 a.m. E+14; possible typo recertification after E+19 'as soon as practicable'. Contest: complaint by E+24 (or later if ECC recertifies) -> answer 10 days after service (service unbounded) -> 'immediate hearing' with no decision deadline -> appeal 30 days (court rule, unverified) -> no appellate deadline. The statutory contest chain has no outer bound and no requirement to finish by E+41; governor's certificate has no state deadline (only federal E+36). Emergency extension of county return deadline (102.112(4)) also unbounded.",
+  "conflicts": [
+    {
+      "description": "Recount and unofficial-return deadlines fall before the receipt deadline for overseas presidential ballots. Unofficial returns (noon E+4) 'must include the canvass of all ballots', and the machine-recount second returns (3 p.m. E+9) and the 0.25% manual-recount trigger are computed before overseas presidential VBM/FWAB ballots, which may arrive through E+10 and may not be canvassed until the 10-day period ends. A recount decision can therefore be made on totals that omit ballots that still count.",
+      "citations": [
+        "Fla. Stat. 102.141(5)",
+        "Fla. Stat. 102.141(7)(c)",
+        "Fla. Stat. 101.6952(5)",
+        "Fla. Stat. 101.6952(4)(b)"
+      ],
+      "quotes": [
+        "no later than noon on the fourth day after any general or other election. Such returns must include the canvass of all ballots",
+        "no later than 3 p.m. on the 9th day after any general election in which a recount was ordered by the Secretary of State",
+        "received by the supervisor of elections of the county in which the overseas voter is registered no later than 10 days after the date of the election shall be counted",
+        "A federal write-in absentee ballot from an overseas voter in a presidential preference primary or general election may not be canvassed until the conclusion of the 10-day period specified in subsection (5)."
+      ]
+    },
+    {
+      "description": "Recount completion mandate vs. hard county-return cutoff: 102.141(7)(c) requires the board to complete the recount (and any manual recount) and certify, but 102.112(3) says returns not received by noon E+13 'shall be ignored' and the results on file certified. 102.166 sets no completion deadline for manual recounts.",
+      "citations": [
+        "Fla. Stat. 102.141(7)(c)",
+        "Fla. Stat. 102.112(3)"
+      ],
+      "quotes": [
+        "However, the canvassing board shall complete the recount prescribed in this subsection, along with any manual recount prescribed in s. 102.166, and certify election returns in accordance with the requirements of this chapter.",
+        "If the returns are not received by the department by the time specified, such returns shall be ignored and the results on file at that time shall be certified by the department."
+      ]
+    },
+    {
+      "description": "Contest window can run past certification-dependent dates: the 10-day filing window is keyed to the date 'the last board' certifies; a typo recertification under 102.111(2) ('as soon as practicable', no deadline) can restart it, and nothing requires contests to be decided before electors meet (E+42) or before E+36.",
+      "citations": [
+        "Fla. Stat. 102.168(2)",
+        "Fla. Stat. 102.111(2)"
+      ],
+      "quotes": [
+        "within 10 days after midnight of the date the last board responsible for certifying the results officially certifies the results of the election being contested",
+        "the Elections Canvassing Commission must correct and recertify the election returns as soon as practicable"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "Ch. 2023-120, Laws of Fla.",
+      "year": 2023,
+      "summary": "Amended 101.048, 101.67, 101.68, 102.111, 102.112, 102.141 (per history notes; content of amendments not separately retrieved)",
+      "citation": "history notes to Fla. Stat. 102.112, 102.141"
+    },
+    {
+      "act": "Ch. 2025-21, Laws of Fla.",
+      "year": 2025,
+      "summary": "Amended 102.111 and 102.168 (per history notes; session-law text not retrieved)",
+      "citation": "history notes to Fla. Stat. 102.111, 102.168"
+    },
+    {
+      "act": "Ch. 2026-26, Laws of Fla.",
+      "year": 2026,
+      "summary": "Amended 101.048, 101.68, 102.111, 102.141, 102.166 (per history notes; 2026 statute text used here)",
+      "citation": "history notes to Fla. Stat. 102.111, 102.141, 102.166"
+    }
+  ],
+  "open_questions": [
+    "Fla. R. App. P. 9.110(b) (30-day notice of appeal) not retrieved: Florida Bar PDF returned HTTP 403.",
+    "Whether R. Gen. Prac. & Jud. Admin. 2.514 governs election-code deadlines (it applies to statutes 'that do not specify a method of computing time'; most election deadlines specify clock times and fixed day counts).",
+    "Session-law texts of ch. 2025-21 and ch. 2026-26 not retrieved; amendments known only via history notes.",
+    "No search of the full Florida Statutes for 'safe harbor' or '3 U.S.C.' references was possible (site search did not return results); none found in chs. 101-103 sections read."
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "state": "CO",
+  "name": "Colorado",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "Colorado Revised Statutes 2024 (uncertified printout, leg.colorado.gov); 2025-2026 session changes not checked",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Colo. Rev. Stat. § 1-7.5-107(4)(b)(II)",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 7 p.m. on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 8,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Colo. Rev. Stat. §1-8.3-111, 1-8.3113",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by close of business on the eighth day after Election Day if sent by Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvass board completes; statewide abstract transmitted to SOS",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 22,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "C.R.S. §§ 1-10-102(1), 1-10-103(1)",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "Immediately after the official abstract of votes cast has been certified and no later than the twenty-second day after any general or primary election or any coordinated election that includes a statewide ballot measure, the county clerk and recorder shall transmit to the secretary of state",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "SOS compiles and totals returns, determines and orders recounts",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 27,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "C.R.S. § 1-10-103(2)",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "No later than the twenty-seventh day after any primary or general election or any coordinated election that includes a statewide ballot measure, the secretary of state shall compile and total the returns received from all counties for all candidates, ballot issues, and ballot questions certified by the secretary of state, determine if a recount of any office, ballot issue, or ballot question is necessary, and order the appropriate recounts",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_auto",
+      "label": "Mandatory or requested recount completed",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 31,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 0.5% of highest vote (or requested recount)",
+      "citation": "C.R.S. §§ 1-10.5-101(1)(b), 1-10.5-102(2)",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "The recount must be completed no later than the thirty-first day after any election.",
+      "verified": true,
+      "notes": "§ 1-10.5-102(1) lists 'United States senator, representative in congress, any state office or district office of state concern'; presidential electors are not named explicitly, but § 1-10.5-101(1)(b) covers 'any election contest'."
+    },
+    {
+      "id": "contest_file",
+      "label": "Presidential-elector contest filed in Supreme Court",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 24,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "C.R.S. § 1-11-204",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "A contest must be filed with the supreme court no later than twenty-four days after the general election notwithstanding the fact that a recount may be ongoing.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "Supreme Court rules on presidential-elector contest",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "7 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "C.R.S. § 1-11-204",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "The supreme court is required to rule on a contest before the deadline to issue and submit the certificate of ascertainment pursuant to the requirements of the federal \"Electoral Count Reform and Presidential Transition Improvement Act of 2022\", 3",
+      "verified": true,
+      "notes": "'before the deadline' (E+36) encoded as E+35. Amended by SB 24-210 (L. 2024), effective June 6, 2024."
+    },
+    {
+      "id": "recount_request",
+      "label": "Requested recount filed by interested party",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 22,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "C.R.S. § 1-10.5-106(2)",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "no sooner than ten days or later than twenty-two days after any primary, general, coordinated, or recall election.",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 10
+        }
+      ]
+    },
+    {
+      "id": "state_certification",
+      "label": "SOS certifies official statewide results after mandatory recounts",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "after all mandatory recounts have been completed; no date"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "C.R.S. § 1-10-105(1)",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "after all mandatory recounts have been completed, the secretary of state shall prepare and certify",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_certification",
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "C.R.S. § 1-11-204 (refers to 3 U.S.C. 5)",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "",
+      "verified": false,
+      "notes": "No Colorado statute dates the certificate of ascertainment; § 1-11-204 refers to the federal deadline. § 1-11-107 (certificates of election delivered to electors 'on the date of or before the meeting of the electors') concerns the electors' certificates of election, not the 3 U.S.C. 5 certificate.",
+      "federal_only": true
+    },
+    {
+      "id": "elector_certificates",
+      "label": "Certificates of election delivered to electors",
+      "kind": "admin",
+      "after": [
+        "state_certification"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "C.R.S. § 1-11-107",
+      "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-01.pdf",
+      "quote": "The secretary of state shall deliver six copies of the certificate to each elector on the date of or before the meeting of the electors to cast ballots",
+      "verified": true,
+      "notes": "",
+      "federal_threshold": "meet"
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "C.R.S. § 1-11-204 (decision required before the certificate deadline)",
+  "worst_case_notes": "Official text (C.R.S. 2024): county E+22 -> SOS totals and orders recounts E+27 -> recount complete E+31 -> SOS certifies after mandatory recounts (no date) -> certificate of ascertainment (federal deadline only). Contest filed by E+24; Supreme Court must rule before the certificate deadline (E+35).",
+  "conflicts": [
+    {
+      "description": "Recount order date: § 1-10.5-102(1) requires the SOS to order a recount 'no later than the twenty-fourth day after the election', while § 1-10-103(2) gives the SOS until the twenty-seventh day to total returns and 'order the appropriate recounts'.",
+      "citations": [
+        "C.R.S. § 1-10.5-102(1)",
+        "C.R.S. § 1-10-103(2)"
+      ],
+      "quotes": [
+        "the secretary of state shall order a complete recount of all the votes cast for that office, state ballot question, or state ballot issue no later than the twenty-fourth day after the election.",
+        "No later than the twenty-seventh day after any primary or general election or any coordinated election that includes a statewide ballot measure"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "SB 24-210",
+      "year": 2024,
+      "summary": "Rewrote § 1-11-204: Supreme Court original jurisdiction over presidential-elector contests; filing within 24 days; ruling before the 3 U.S.C. 5 certificate deadline.",
+      "citation": "C.R.S. § 1-11-204"
+    },
+    {
+      "act": "SB 23-276",
+      "year": 2023,
+      "summary": "Amended § 1-11-107 (six copies of elector certificates delivered on or before electors' meeting).",
+      "citation": "C.R.S. § 1-11-107"
+    }
+  ],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Requested recount (§ 1-10.5-106): losing candidate/party; window not found."
+  ]
+}

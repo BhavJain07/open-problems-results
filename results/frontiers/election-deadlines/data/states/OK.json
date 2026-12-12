@@ -1,0 +1,225 @@
+{
+  "state": "OK",
+  "name": "Oklahoma",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Okla. Stat. tit. 26, § 14-104",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 7 p.m. on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Okla. Stat. tit. 26, §14-145, 14-147",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 7 p.m. on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County election board transmits county returns for state officers",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "transmitted after 5 p.m. Friday following the election; no outer deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "26 O.S. § 7-136",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os26.rtf",
+      "quote": "shall transmit electronically or in writing as prescribed by the Secretary of the State Election Board after 5 p.m. on Friday following the election to the State Election Board the completed county returns for all state officers and questions.",
+      "verified": true,
+      "notes": "'after 5 p.m. on Friday' is a floor, not a deadline.",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "state_canvass",
+      "label": "State Election Board certifies results for state officers",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "after 5 p.m. Tuesday next succeeding the election; no outer deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "26 O.S. §§ 7-136, 8-108",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os26.rtf",
+      "quote": "The State Election Board shall use such county returns to certify the results of such election for all state officers and questions after 5 p.m. on Tuesday next succeeding the election.",
+      "verified": true,
+      "notes": "§ 8-108: if no contest is filed by 5 p.m. Friday, boards 'shall declare the result ... and shall issue the appropriate lists or certificates'. Resolves NCSL discrepancy: the Friday time is the contest deadline/county floor; the State Board certifies after 5 p.m. the following Tuesday.",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 7
+        }
+      ]
+    },
+    {
+      "id": "contest_file",
+      "label": "Contest/recount petition",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "absolute",
+        "rule": "Friday after the election (5 p.m.)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "26 O.S. § 8-109",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os26.rtf",
+      "quote": "may, at any time before 5:00 p.m. Friday next following an election, contest the correctness of the announced results of said election by filing a written petition with the appropriate election board.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_start",
+      "label": "Recount ordered to begin",
+      "kind": "admin",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "26 O.S. § 8-111(A)(8)",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os26.rtf",
+      "quote": "When such petition is properly filed, it shall be the duty of the secretary of the appropriate election board to order the recount to begin not less than three (3) nor more than ten (10) days from the date of filing of the petition.",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "contest_file",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount completed; county certifies; State Election Board retabulates",
+      "kind": "admin",
+      "after": [
+        "recount_start"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no completion deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "26 O.S. § 8-115",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os26.rtf",
+      "quote": "In the case of state or district office, copies of said certification shall be transmitted immediately to the State Election Board, whose duty it shall be to retabulate all pertinent county returns and issue appropriate lists and certificates.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "elector_certificates",
+      "label": "State Election Board certificates of election to electors, transmitted by Governor",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "26 O.S. § 10-106",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os26.rtf",
+      "quote": "Certificates of Election issued by the State Election Board to Presidential Electors shall be transmitted to such electors by the Governor.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": true,
+  "contest_blocks_citation": "26 O.S. § 8-108 ('If no contest shall be filed by 5:00 p.m. Friday ... shall declare the result ... and shall issue')",
+  "worst_case_notes": "Official text: contest/recount petition by 5 p.m. Friday after election (E+3) -> recount begins 3-10 days after filing (by E+13), no completion deadline -> State Election Board retabulates and issues certificates. Without a contest, state certification after 5 p.m. the Tuesday after the election (E+7, a floor not a deadline). No state date for the certificate of ascertainment. Electors meet 'at the time appointed by the laws of the United States' (§ 10-107).",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Contest decision deadline: none found.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far."
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "state": "DC",
+  "name": "District of Columbia",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "D.C. Code as published at code.dccouncil.gov (retrieved 2026-12-12)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "D.C. Code § 1-1001.05(a)(10B)(A)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/1-1001.05",
+      "quote": "Postmarked or otherwise proven to have been mailed on or before election day and received by the Board no later than the 10th day after election day",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "D.C. Code Ann. §1-1001.05(10B)",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received no later than the 10th day after the election if postmarked by Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). Official text of § 1-1001.05(a)(10B) has a single rule for mail-in ballots (UOCAVA electronic return by 8 p.m. election day under (10B)(B)(ii)); the 10-day postmark rule applies to mailed ballots."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Board of Elections certifies results",
+      "kind": "admin",
+      "after": [
+        "mail_receipt",
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no statutory date; Board must certify 'in sufficient time to comply with' UOCAVA"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "D.C. Code § 1-1001.05(a)(11); 3 DCMR §§ 806, 813",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/1-1001.05",
+      "quote": "Certify nominees and the results of elections in sufficient time to comply with the requirements of the Uniformed and Overseas Citizens Absentee Voter Act",
+      "verified": true,
+      "notes": "No statutory certification date in D.C. Code; DCMR not checked (dcregs site not fetched)."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic recount (margin < 1%, includes President)",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no completion deadline in statute; procedures by Board regulation"
+      },
+      "presidential_specific": true,
+      "conditional": "certified margin < 1% of total votes cast for the office",
+      "citation": "D.C. Code § 1-1001.11(a)(2),(4)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/1-1001.11",
+      "quote": "If in any election for President and Vice President of the United States, Delegate to the House of Representatives",
+      "verified": true,
+      "notes": "Statute text: '...the results certified by the Board show a margin of victory for a candidate that is less than one percent of the total votes cast for the office, the Board shall conduct a recount.'"
+    },
+    {
+      "id": "recount_request",
+      "label": "Candidate recount petition",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "D.C. Code § 1-1001.11(a)(1)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/1-1001.11",
+      "quote": "within 7 days after the Board certifies the results of an election for an office, a candidate for that office petitions the Board in writing",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Voter petition to D.C. Court of Appeals to review the election",
+      "kind": "court",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "D.C. Code § 1-1001.11(b)(1)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/1-1001.11",
+      "quote": "Within 7 days after the Board certifies the results of an election, any person who voted in the election may petition the District of Columbia Court of Appeals to review the election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "D.C. Court of Appeals decision (final, unappealable)",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no decision deadline in statute"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "D.C. Code § 1-1001.11(b)(2),(4)",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/1-1001.11",
+      "quote": "The decision of the Court in any case brought pursuant to this subsection shall be final and may not be appealed",
+      "verified": true,
+      "notes": "Court may set aside certified results, declare true results, order a recount, or void the election."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "DC's executive under 3 U.S.C. § 21 is the Mayor. No D.C. Code section dating the certificate of ascertainment was found in §§ 1-1001.05, .10, .11; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Who issues DC's certificate of ascertainment (Mayor) and deadline: none found.",
+    "Board certification date: none found in D.C. Code (only the UOCAVA 'sufficient time' duty); 3 DCMR not checked.",
+    "Recount and Court of Appeals review have no completion deadline in statute; both start up to 7 days after certification."
+  ]
+}

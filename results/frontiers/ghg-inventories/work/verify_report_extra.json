@@ -1,0 +1,67 @@
+[
+ {
+  "party": "Paraguay",
+  "sub": "BTR1",
+  "year": 2021,
+  "file": "Paraguay/BTR1/PRY-CRT-2024-V0.2-2021-20241115-140828_started.xlsx",
+  "key": "MD5E-s5396012--ebdce7e175ee0cfcf519044f4bb585c7.xlsx",
+  "md5": "ebdce7e175ee0cfcf519044f4bb585c7",
+  "md5_ok": true,
+  "cells": {
+   "Summary2!K10": "17953.252656773599",
+   "Summary2!K72": "35971.821002723154",
+   "Summary2!K11": "9239.7636855157452",
+   "Summary2!K22": "1399.7024456747615",
+   "Summary2!K31": "18090.748339485996",
+   "Summary2!K42": "4699.3999999999996",
+   "Summary2!K51": "2.542,25",
+   "Summary2!C31": "153,61",
+   "Summary2!D31": "14.665,06",
+   "Summary2!E31": "3.272,09",
+   "Summary2!D10": "3430.6649863884099",
+   "Summary2!D11": "917.06139229420705",
+   "Summary2!D22": "2.5001141200000001",
+   "Summary2!D51": "2.511,10"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "Israel",
+  "sub": "BTR1",
+  "year": 2022,
+  "file": "Israel/BTR1/ISR-CRT-2022-V0.0-2022-20250625.xlsx",
+  "key": "MD5E-s736761--5418eb36cc1a2787f217c4368db4ee3b.xlsx",
+  "md5": "5418eb36cc1a2787f217c4368db4ee3b",
+  "md5_ok": true,
+  "cells": {
+   "Summary1!I10": "124.08403589683265",
+   "Summary2!I10": "124.08403589683265",
+   "Summary2!K10": "81063.06120646515"
+  },
+  "cells_match_cache": true
+ },
+ {
+  "party": "China",
+  "sub": "BTR1",
+  "year": 2021,
+  "file": "China/BTR1/CHN-CRT-2024-V0.11-2021-20241231-141557_started.xlsx",
+  "key": "MD5E-s2505366--f4527a20390ee754a9569a8900581c11.xlsx",
+  "md5": "f4527a20390ee754a9569a8900581c11",
+  "md5_ok": true,
+  "cells": {
+   "Table3!J30": "118655.64263",
+   "Table3!E30": "577.127331",
+   "Table3!E31": "340.310205",
+   "Table3!E32": "107.446937",
+   "Table3!J31": "90182.204325",
+   "Table3!J32": "28473.438305",
+   "Table3!J33": "9130.454955",
+   "Table3!J34": "23604.13247",
+   "Table3!J35": "1548.5126599999999",
+   "Table3!J12": "217449.5955",
+   "Table3!D12": "7315.353499999999",
+   "Table3!E20": "47.621500000000005"
+  },
+  "cells_match_cache": true
+ }
+]

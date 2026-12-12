@@ -1,0 +1,189 @@
+{
+  "state": "AL",
+  "name": "Alabama",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ala. Code § 17-11-18",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by noon on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ala. Code §17-11-18",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by seven days after election if returned by mail if postmarked by Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvassing board statement of returns",
+      "kind": "admin",
+      "after": [
+        "E",
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "second Friday after the election"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ala. Code § 17-12-15, 17-12-16",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Second Friday after election.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "county_return_electors",
+      "label": "County returns for presidential electors sent to Secretary of State",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Ala. Code § 17-14-33",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-certification-deadlines",
+      "quote": "In all elections for electors for president and vice president, the canvassing board of each county must, within five days after making the statement of the county vote by precincts, return the result of the same to the secretary of state",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "State canvassing board certifies returns",
+      "kind": "admin",
+      "after": [
+        "county_return_electors"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 22,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ala. Code § 17-12-17",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "22 days after the election.",
+      "verified": false,
+      "notes": "NCSL certification brief gives a presidential-specific rule instead: 'Presidential electors: within 15 days of the time for making returns (Ala. Code § 17-14-34).' See conflicts."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic recount",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "N/A (no completion deadline in compilation)"
+      },
+      "presidential_specific": false,
+      "conditional": "margin < 0.5%",
+      "citation": "Ala. Code § 17-16-20",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-recounts",
+      "quote": "Less than 0.5% of the votes cast for the office or the ballot measure. | N/A",
+      "verified": false,
+      "notes": "NASS: 'The recount must commence within 72 hours of certification of election results by the county or state canvassing board (as applicable). (17-16-20).'"
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-certification-deadlines",
+      "quote": "",
+      "verified": false,
+      "notes": "No statutory deadline for the governor's certificate found in NCSL/NASS compilations.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [
+    {
+      "description": "Two compilation rules for the state canvass of presidential electors: 22 days after election (general state canvass) vs. 'within 15 days of the time for making returns' (presidential electors). If returns are due county canvass (E+10) + 5 days = E+15, the latter could reach about E+30.",
+      "citations": [
+        "Ala. Code § 17-12-17",
+        "Ala. Code § 17-14-33",
+        "Ala. Code § 17-14-34"
+      ],
+      "quotes": [
+        "22 days after the election.",
+        "Presidential electors: within 15 days of the time for making returns (Ala. Code § 17-14-34)."
+      ]
+    }
+  ],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SPOT-CHECK NOT DONE: the official Alabama Code site (alison.legislature.state.al.us -> alaleg.gov) is a JavaScript application backed by a GraphQL API; no statute text was retrievable with plain requests on 2026-12-12. All events remain from secondary compilations (verified=false).",
+    "Contest of presidential-elector election: NCSL lists only state legislative and constitutional offices; none found for electors.",
+    "Spot-check Ala. Code §§ 17-14-33, 17-14-34 and 17-12-17 (presidential chain may exceed E+28).",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far."
+  ]
+}

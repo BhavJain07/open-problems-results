@@ -1,0 +1,507 @@
+{
+  "state": "MI",
+  "name": "Michigan",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "Michigan Compiled Laws as displayed on legislature.mi.gov on 2026-12-12. Most recent amendments seen in the sections used: 2023 PA 81, 82, 193, 256, 269 (eff. Feb. 13 2024) and 2024 PA 74 (eff. Apr. 2 2025).",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "MCL 8.6",
+    "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-8-6",
+    "quote": "This section applies to the statutes and administrative rules. In computing a period of days, the first day is excluded and the last day is included. If the last day of any period or a fixed or final day is a Saturday, Sunday or legal holiday, the period or day is extended to include the next day which is not a Saturday, Sunday or legal holiday.",
+    "notes": "The Election Law also has its own rollover for recount petitions: MCL 168.868(4) ('If the time designated for filing a recount petition or counter recount petition falls on a Saturday, Sunday, or legal holiday, the recount petition or counter recount petition may be filed on the next succeeding business day'). MCL 8.6 also extends a 'fixed or final day', which matters for the Sunday E+40 deadline in 168.875(2) and 168.46(4)-(5) (see conflicts)."
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "none stated",
+      "citation": "MCL 435.101(1)(j)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-435-101"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "MCL 435.101(1)(k)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-435-101"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "none stated",
+      "citation": "MCL 435.101(1)(l)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-435-101"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "none stated",
+      "citation": "MCL 435.101(1)(a)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-435-101"
+    },
+    {
+      "name": "Saturday half-holiday",
+      "rule": "every Saturday 12 noon to midnight",
+      "observed": "n/a; 435.101(5) says Saturday is otherwise a business day for courts and business; MCL 8.6 treats Saturday as a non-counting last day anyway",
+      "citation": "MCL 435.101(1)(m)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-435-101"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Domestic absent voter ballots must reach clerk before close of polls on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.764a (Step 7); MCL 168.765(5)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-764a",
+      "quote": "The ballot must reach the clerk or an authorized assistant of the clerk before the close of the polls on election day. An absent voter ballot received by the clerk or assistant of the clerk after the close of the polls on election day will not be counted.",
+      "verified": true,
+      "notes": "168.765(5): 'absent voter ballots received by the clerk by 8 p.m. on election day and approved for tabulation ... must be delivered to the absent voter counting board.'"
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "UOCAVA ballots postmarked by election day and received within 6 days after the election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.759a(18)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-759a",
+      "quote": "If the absent voter ballot return envelope containing a marked absent voter ballot for an absent uniformed services voter or overseas voter is postmarked on or before election day and the absent voter ballot is received by mail by the city or township clerk within 6 days after the election, the city or township clerk shall consider that absent voter ballot timely received.",
+      "verified": true,
+      "notes": "City/township clerks deliver these ballots to the county clerk 'Not later than the seventh day after election day'. The county clerk tabulates them at a board of county canvassers meeting. See conflicts for the open-ended extension under 168.759a(16)."
+    },
+    {
+      "id": "uocava_extension",
+      "label": "Secretary of State must extend receipt deadline for UOCAVA ballots transmitted late (extension equals days of late transmission)",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "extension 'must equal the total number of days beyond the deadline as provided in subsection (5)'; no outer limit stated"
+      },
+      "presidential_specific": false,
+      "conditional": "only if clerks missed the 45-day UOCAVA transmission deadline",
+      "citation": "MCL 168.759a(16)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-759a",
+      "quote": "The secretary of state shall order a city or township clerk to extend the ballot receipt deadline for any absent voter ballots under this section that were not transmitted ... in compliance with subsection (5). The extension must equal the total number of days beyond the deadline as provided in subsection (5) that the city or township clerk transmitted the requested absent voter ballots.",
+      "verified": true,
+      "notes": "Up to 45 days of extension are possible (transmission on election day), i.e. receipt up to about E+51."
+    },
+    {
+      "id": "signature_cure",
+      "label": "Absent voter signature cure deadline: 5 p.m. on the third day after the election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.766(3)-(4)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-766",
+      "quote": "the elector must be permitted an opportunity to cure the deficiency as provided under section 766a until 5 p.m. on the third day following the election in order for the absent voter ballot, if otherwise valid, to be accepted for tabulation.",
+      "verified": true,
+      "notes": "168.766(6): cured envelopes go to the county clerk 'Not later than the sixth day after election day'. Added by 2023 PA 82."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Clerk determines eligibility of envelope provisional ballots within 6 days; results transmitted to county within 7 days",
+      "kind": "admin",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.813(1)-(2)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-813",
+      "quote": "Within 6 days after an election, for each provisional ballot that was placed in a provisional ballot return envelope, the city or township clerk shall determine whether the individual voting the provisional ballot was eligible to vote a ballot and whether to tabulate the provisional ballot. ... (2) Within 7 days after an election, but sooner if practicable, the city or township clerk shall transmit the results of provisional ballots tabulated after the election to the board of county canvassers.",
+      "verified": true,
+      "notes": "None of the retrieved sections gives the voter's own deadline to present ID; it is presumably bounded by the clerk's 6-day determination."
+    },
+    {
+      "id": "county_canvass",
+      "label": "Board of county canvassers concludes canvass no later than 14th day after election (10th day if Secretary of State directs expedited canvass)",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt",
+        "signature_cure",
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.822(1)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-822",
+      "quote": "must conclude the canvass at the earliest possible time and, except as otherwise provided in section 842(2), in every case no later than the fourteenth day after the election.",
+      "verified": true,
+      "notes": "Under 168.822(2), if a county fails to certify by the 14th day it must deliver its records to the Board of State Canvassers, which certifies by the 20th day."
+    },
+    {
+      "id": "expedited_canvass",
+      "label": "Expedited presidential canvass if unofficial margin < 25,000: counties by 10th day (if directed), state board by 13th day",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if unofficial presidential margin < 25,000 votes",
+      "citation": "MCL 168.842(2)-(3)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-842",
+      "quote": "the secretary of state shall direct the boards of county canvassers to canvass returns on an expedited schedule. The secretary of state may direct the boards of county canvassers to complete the canvass and certify the statements as required by law not later than the tenth day after the election. ... the board of state canvassers shall complete the canvass and announce the board's determination no later than the thirteenth day after the election.",
+      "verified": true,
+      "notes": "Amended by 2023 PA 269 and 2024 PA 74."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Board of State Canvassers completes canvass and announces determination not later than 20th day after election",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.842(1)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-842",
+      "quote": "Except as otherwise provided under subsections (2) and (3), the board shall complete the canvass and announce the board's determination not later than the twentieth day after the election.",
+      "verified": true,
+      "notes": "168.842(5): certification is a 'ministerial, clerical, and nondiscretionary duty'. 168.878(1): BSC certification is 'final and subject only to' a postcertification recount or a postcertification court order."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Mandatory statewide recount if certified margin <= 0.1% (unless the losing candidate waives within 48 hours after certification)",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "certified margin <= 0.1% of total votes; not waived within 48 hours",
+      "citation": "MCL 168.880a(1),(6); MCL 168.875(2)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-880a",
+      "quote": "a recount of all precincts in this state must be conducted at any time a statewide primary or election is certified by the board of state canvassers as having been determined by a vote differential of 0.1% or less of the total number of votes cast in that statewide election. This section does not apply to partisan offices to which more than 1 individual is to be elected.",
+      "verified": true,
+      "notes": "Completion deadline comes from 168.875(2): before 3 p.m. on the 6th day before electors convene (E+36). See conflicts on whether 880a covers presidential electors at all."
+    },
+    {
+      "id": "recount_request",
+      "label": "Candidate recount petition to Board of State Canvassers: 5 p.m. of second day after BSC certifies",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 2,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.879(1)(c)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-879",
+      "quote": "The petition for a recount is filed not later than 5 p.m. of the second day after the day the board of state canvassers certifies the results of the election.",
+      "verified": true,
+      "notes": "Candidate must allege a good-faith belief that 'but for error, a different candidate would have been elected' (168.879(1), 168.862). Worst case E+20+2 = E+22, a Wednesday in all three target years."
+    },
+    {
+      "id": "recount_counter_petition",
+      "label": "Counter-petition and objections within 48 hours after original petition; BSC rules on objections within 4 calendar days",
+      "kind": "party",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.882(2)-(3)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-882",
+      "quote": "A candidate ... may file a counter petition ... not later than 48 hours after the original recount petition is filed with the secretary of state. ... Not later than 48 hours after an original recount petition is filed under section 881, an opposing candidate ... may file objections ... The board of state canvassers shall rule on the objections no later than 4 calendar days after the deadline for filing objections.",
+      "verified": true,
+      "notes": "Offset 6 = 2 days (48 h) + 4 calendar days. Worst case E+28."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Presidential recount must be completed and certified before 3 p.m. on 6th day before electors convene (emergency/court-order exception to 11:59 p.m. on 2nd day before)",
+      "kind": "admin",
+      "after": [
+        "recount_counter_petition"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount petitioned or mandatory",
+      "citation": "MCL 168.875(2)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-875",
+      "quote": "if a recount involves the result of an election as to the electors of President and Vice President of the United States, the recount must be completed and certified before 3 p.m. on the sixth day before the date on which the electors ... are to convene under section 47. ... that recount must be completed as soon as possible, but not later than 11:59 p.m. on the second day before the date",
+      "verified": true,
+      "notes": "Added by 2024 PA 74. The general rule in 168.875(1) (30th day after the last day for petitions) does not apply to presidential recounts. The exception deadline (E+40) is always a Sunday (see conflicts)."
+    },
+    {
+      "id": "recount_judicial",
+      "label": "Judicial review of Board of State Canvassers / recount actions: only by mandamus against the board (no statutory filing or decision deadline)",
+      "kind": "court",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated; 'only by mandamus'"
+      },
+      "presidential_specific": false,
+      "citation": "MCL 168.878(3)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-878",
+      "quote": "Any proceeding intended to restrain, enjoin, modify, control, reverse, or otherwise interfere with the action of the board of state canvassers or any representative operating under the supervision of the board of state canvassers must be instituted only against the board of state canvassers and only by mandamus.",
+      "verified": true,
+      "notes": "Statute gives no filing window, decision deadline or appeal timetable. Recount vote challenges go administratively to the BSC (168.883a), also with no fixed dates."
+    },
+    {
+      "id": "contest_file",
+      "label": "No statutory election contest for presidential electors. Quo warranto about elector offices may be brought only by the Attorney General (private persons barred); no time limit stated",
+      "kind": "court",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no filing deadline stated for AG quo warranto; MCL 600.4545 (30-day election-fraud action) no longer applies to elections for public office"
+      },
+      "presidential_specific": true,
+      "citation": "MCL 600.4501(2); MCL 600.4545(1)-(2)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-600-4501",
+      "quote": "A private person shall not bring an action for quo warranto that relates to the offices of electors of President and Vice President of the United States.",
+      "verified": true,
+      "notes": "600.4545(1) as amended by 2023 PA 256: 'This section does not apply to, and does not authorize, an action relating to an election for public office.' 168.878(1)(b) still contemplates a 'postcertification court order' with no deadline."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment as soon as practicable after BSC canvass, but not less than 6 days before electors convene",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "citation": "MCL 168.46(1),(3)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-46",
+      "quote": "As soon as practicable after the board of state canvassers has, by the official canvass, ascertained the result of an election as to the electors ... but not less than 6 days before the date on which the electors ... are to convene under section 47, the governor shall issue a certificate of ascertainment of appointment of electors",
+      "verified": true,
+      "notes": "168.46(3): a petitioned recount has 'no effect on the governor's authority or responsibility' to issue the certificate. For a mandatory 880a recount the governor 'shall not issue the certificate ... until the completion and certification of the recount or until 3 p.m. on the sixth day before ... whichever occurs first.'"
+    },
+    {
+      "id": "late_recount_supreme_court",
+      "label": "Recount completed by 11:59 p.m. E+40 that changes the winner: action in Supreme Court within 24 hours; relief requested by 4 p.m. E+41",
+      "kind": "court",
+      "after": [
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "day before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "only if certified recount alters the winner shown on the original certificate",
+      "citation": "MCL 168.46(4)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-46",
+      "quote": "An action under this subsection must be filed with the supreme court within 24 hours after the certification of the completed recount. A plaintiff ... must request an expedited hearing and that the supreme court issue an order granting any judicial relief by 4 p.m. on the day before the date on which the electors ... are to convene under section 47.",
+      "verified": true,
+      "notes": "If the Supreme Court orders it by the day before, 'the governor must issue that superseding certificate of ascertainment before the date on which the electors are to convene'."
+    },
+    {
+      "id": "governor_superseding_certificate",
+      "label": "If recount alters winner and Supreme Court issues no order by 4 p.m. E+41, governor must issue superseding certificate by 11:59 p.m. E+41",
+      "kind": "admin",
+      "after": [
+        "late_recount_supreme_court"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "day before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "only if certified recount (completed by E+40) alters the winner",
+      "citation": "MCL 168.46(5)-(6)",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-46",
+      "quote": "the governor must issue a superseding certificate of ascertainment of appointment of electors that reflects the updated and certified results of the presidential election, as determined by the recount and certified by the board of state canvassers, no later than 11:59 p.m. on the day before the date on which the electors are to convene under section 47.",
+      "verified": true,
+      "notes": "This superseding certificate rests on an administrative recount, not 'judicial relief', so it may not qualify under 3 U.S.C. 5(c)(1)(B). 168.46(6) declares it 'conclusive' for state purposes. This is a state-federal mismatch, not an internal one."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors convene in senate chamber at 2 p.m. EST on first Tuesday after second Wednesday in December",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "first Tuesday after the second Wednesday in December (= E+42)"
+      },
+      "presidential_specific": true,
+      "citation": "MCL 168.47",
+      "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-47",
+      "quote": "The electors of President and Vice President shall convene in the senate chamber at the capitol of this state at 2 p.m., eastern standard time, on the first Tuesday after the second Wednesday in December following the elector's election.",
+      "verified": true,
+      "notes": "Amended by 2023 PA 269."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "MCL 168.46(1),(3) (certificate issued 'as soon as practicable' after the BSC canvass; a petitioned recount has no effect; only a mandatory 880a recount delays it, and only until 3 p.m. on E+36). No contest statute exists (MCL 600.4501(2), 600.4545(1)).",
+  "worst_case_notes": "2028 (E=Tue Nov 7): AV ballots by 8 p.m. E. Signature cure by 5 p.m. E+3 (Fri). UOCAVA receipt E+6 (Mon Nov 13). Provisional determinations by E+6. County canvass by E+14 (Tue Nov 21). BSC certification by E+20 (Mon Nov 27); expedited path if margin < 25,000: E+10/E+13. Recount petition by 5 p.m. E+22 (Wed Nov 29). Counter-petition and objections within 48 h (E+24). BSC rules on objections by E+28 (Tue Dec 5). Recount completed and certified before 3 p.m. E+36 (Wed Dec 13), the same day the governor's certificate is due. Emergency/court-order exception: recount to 11:59 p.m. E+40 (Sun Dec 17); Supreme Court action within 24 h; relief requested by 4 p.m. E+41 (Mon Dec 18); superseding certificate by 11:59 p.m. E+41. Electors meet 2 p.m. E+42 (Tue Dec 19). 2032 (E=Nov 2) and 2036 (E=Nov 4) give the same weekday pattern; Thanksgiving is E+23 in both, after the E+22 petition deadline. Mandamus against the BSC and AG quo warranto have no statutory deadlines.",
+  "conflicts": [
+    {
+      "description": "Expedited canvass: the state deadline can fall before the county deadline it depends on. When the presidential margin is under 25,000, 168.842(3) requires the BSC to finish by E+13. But 168.842(2) only says the Secretary of State 'may' set a 10th-day county deadline. If she orders an expedited schedule without setting that date, counties keep the default E+14 deadline of 168.822(1). The state canvass (E+13) would then be due before the county canvasses it relies on (E+14).",
+      "citations": [
+        "MCL 168.842(2)",
+        "MCL 168.842(3)",
+        "MCL 168.822(1)"
+      ],
+      "quotes": [
+        "The secretary of state may direct the boards of county canvassers to complete the canvass and certify the statements as required by law not later than the tenth day after the election.",
+        "the board of state canvassers shall complete the canvass and announce the board's determination no later than the thirteenth day after the election.",
+        "must conclude the canvass at the earliest possible time and, except as otherwise provided in section 842(2), in every case no later than the fourteenth day after the election."
+      ]
+    },
+    {
+      "description": "The emergency/court-order recount deadline is always a Sunday, and the general time rule moves it to Monday. The deadline is 11:59 p.m. on 'the second day before' the electors convene, i.e. E+40. Since E+42 is a Tuesday, E+40 is always a Sunday. MCL 8.6 extends any 'fixed or final day' that falls on a Sunday to the next non-holiday, Monday E+41. But 168.46(4) needs the recount certified, a Supreme Court action filed within 24 hours, and an order by 4 p.m. on E+41, and 168.46(5) needs the governor to act by 11:59 p.m. on E+41. If 8.6 applies, the recount could finish on the same day the court order is due, leaving no time for the 24-hour filing window.",
+      "citations": [
+        "MCL 168.875(2)",
+        "MCL 168.46(4)-(5)",
+        "MCL 8.6"
+      ],
+      "quotes": [
+        "that recount must be completed as soon as possible, but not later than 11:59 p.m. on the second day before the date on which the electors for President and Vice President of the United States are to convene under section 47.",
+        "If the last day of any period or a fixed or final day is a Saturday, Sunday or legal holiday, the period or day is extended to include the next day which is not a Saturday, Sunday or legal holiday."
+      ]
+    },
+    {
+      "description": "Does the mandatory recount cover presidential electors? 168.880a(1) excludes 'partisan offices to which more than 1 individual is to be elected', and Michigan elects a slate of 15+ presidential electors. Yet 168.46(3) assumes a 'mandatory recount of all precincts in this state ... required under section 880a' can arise in a presidential election and delays the governor's certificate for it. The two provisions point in opposite directions.",
+      "citations": [
+        "MCL 168.880a(1)",
+        "MCL 168.46(3)"
+      ],
+      "quotes": [
+        "This section does not apply to partisan offices to which more than 1 individual is to be elected.",
+        "However, if a mandatory recount of all precincts in this state is required under section 880a, the governor shall not issue the certificate of ascertainment of appointment of electors required under subsection (1) until the completion and certification of the recount or until 3 p.m. on the sixth day before the date"
+      ]
+    },
+    {
+      "description": "The UOCAVA extension has no outer bound and can run past the certification deadlines. 168.759a(16) extends receipt day-for-day for ballots transmitted after the 45-day deadline, so receipt can be pushed up to about 45 days. It allows certification before the extension ends only if outstanding ballots cannot change the outcome. Meanwhile 168.822(1) (county by E+14), 168.842(1) (state by E+20) and 168.46(1) (certificate by E+36) are mandatory.",
+      "citations": [
+        "MCL 168.759a(16)",
+        "MCL 168.822(1)",
+        "MCL 168.842(1)",
+        "MCL 168.46(1)"
+      ],
+      "quotes": [
+        "The extension must equal the total number of days beyond the deadline as provided in subsection (5) that the city or township clerk transmitted the requested absent voter ballots.",
+        "The election may be formally certified before the end of the extension time if the number of outstanding absent voter ballots under this subsection will not alter the outcome of the election."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "Proposal 22-2 (constitutional amendment)",
+      "year": 2022,
+      "summary": "Amended Const. 1963 art. 2 (voting rights, early voting, UOCAVA postmark/6-day receipt, ministerial canvass certification). Constitution text not retrieved.",
+      "citation": "Mich. Const. 1963, art. 2, sec. 4 and 7 (not retrieved)"
+    },
+    {
+      "act": "2023 PA 269",
+      "year": 2023,
+      "summary": "ECRA conformity (eff. Feb. 13 2024): governor's certificate of ascertainment and superseding certificates (168.46); electors meet first Tuesday after 2nd Wednesday in December (168.47); canvass amendments (168.822, 168.842, 168.846, 168.882).",
+      "citation": "MCL 168.46, 168.47, 168.822, 168.842, 168.846, 168.882"
+    },
+    {
+      "act": "2023 PA 81 / 2023 PA 82",
+      "year": 2023,
+      "summary": "Absent voter procedures; signature cure until 5 p.m. on the third day after the election (168.766, 168.766a); AV return instructions (168.764a, 168.765).",
+      "citation": "MCL 168.764a, 168.765, 168.766, 168.766a"
+    },
+    {
+      "act": "2023 PA 193 (also 2022 PA 197, 2023 PA 25)",
+      "year": 2023,
+      "summary": "UOCAVA: ballots postmarked by election day and received within 6 days counted; county clerk determination of unclear postmarks.",
+      "citation": "MCL 168.759a(18)"
+    },
+    {
+      "act": "2023 PA 256",
+      "year": 2023,
+      "summary": "Private persons barred from bringing quo warranto about presidential electors; 30-day election-fraud action (600.4545) no longer applies to elections for public office.",
+      "citation": "MCL 600.4501(2), 600.4545"
+    },
+    {
+      "act": "2024 PA 74",
+      "year": 2024,
+      "summary": "Recount overhaul (eff. Apr. 2 2025): good-faith petition standard, 0.1% statewide automatic recount, objection procedure (4 calendar days), presidential recount deadline of 3 p.m. E+36 with emergency exception to E+40 (168.875(2)), mandamus-only review of the BSC (168.878).",
+      "citation": "MCL 168.861-168.894"
+    }
+  ],
+  "open_questions": [
+    "MCL 435.101 states no Sunday/Saturday observed-day rule for Veterans Day, Christmas or New Year's Day; whether the following Monday counts as a legal holiday for MCL 8.6 is unclear.",
+    "None of the retrieved sections states the voter-side deadline to present ID for an envelope provisional ballot; 168.813 gives only the clerk's 6-day determination window.",
+    "Mich. Const. 1963 art. 2 (as amended by Proposal 22-2) was not retrieved. It may contain its own canvass/UOCAVA deadlines that duplicate or override the statutes.",
+    "No statutory deadline for the statewide recount itself (BSC 'shall prescribe the time', 168.889) other than the 168.875(2) presidential outer limit; no deadline for mandamus or AG quo warranto.",
+    "Whether a 'government-declared emergency or court order' extension (168.875(2)) combined with MCL 8.6 Sunday rollover moves the E+40 deadline to E+41 is unresolved."
+  ]
+}

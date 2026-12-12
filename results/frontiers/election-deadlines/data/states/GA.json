@@ -1,0 +1,458 @@
+{
+  "state": "GA",
+  "name": "Georgia",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "O.C.G.A. text from the Code Revision Commission public release 86 (Mar. 2023, through the 2022 session; github.com/unicourt/cic-code-ga, public domain per Georgia v. Public.Resource.Org) overlaid with enacted 2024 Acts SB 189 (Act 697) and HB 974 (signed texts from gov.georgia.gov) and 2026 Extraordinary Session SB 3EX (House substitute LC 47 4417S from legis.ga.gov; signed June 25, 2026 per news reports). The official LexisNexis-hosted code and Justia (HTTP 403) could not be fetched.",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "O.C.G.A. § 21-2-14; § 1-3-1(d)(3)",
+    "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+    "quote": "Unless otherwise stated in a specific Code section of this chapter, time periods under this chapter include Saturdays, Sundays, and legal holidays. When the last day for the exercise of any privilege or the discharge of any duty prescribed or required by this chapter shall fall on a Saturday, Sunday, or legal holiday, the next succeeding business day shall be the last day",
+    "notes": "21-2-14 (election-code specific) overrides the 1-3-1(d)(3) rule that excludes intermediate weekends/holidays for periods under seven days. First-day exclusion comes from 1-3-1(d)(3): 'the first day shall not be counted but the last day shall be counted'."
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "O.C.G.A. § 1-4-1(a)(1) (federal holidays as of Jan. 1, 2022; observance per 5 U.S.C. 6103(b))",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.01.html"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "O.C.G.A. § 1-4-1(a)(1)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.01.html"
+    },
+    {
+      "name": "State Holiday (day after Thanksgiving, by annual Governor proclamation)",
+      "rule": "day after 4th Thu Nov",
+      "observed": "none",
+      "citation": "O.C.G.A. § 1-4-1(a)(2) (Governor-proclaimed days; customary, not fixed by statute)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.01.html"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "O.C.G.A. § 1-4-1(a)(1)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.01.html"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "O.C.G.A. § 1-4-1(a)(1)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.01.html"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Domestic absentee ballots must be returned by close of polls on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "O.C.G.A. § 21-2-386(a)(1)(F) (as revised by Ga. L. 2024, Act 697 (SB 189) § 9, eff. Jan. 1, 2025)",
+      "url": "https://gov.georgia.gov/document/2024-signed-legislation/sb-189/download",
+      "quote": "All absentee ballots returned to the board or absentee ballot clerk after the closing of the polls on the day of the primary or election shall be safely kept unopened ... the elector's ballot was returned too late to be counted",
+      "verified": true,
+      "notes": "Text read in the signed SB 189 (official enacted text)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military/overseas absentee ballots postmarked by E and received within 3 days",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "until DoD notifies SOS of an expedited absentee voting system",
+      "citation": "O.C.G.A. § 21-2-386(a)(1)(G)",
+      "url": "https://gov.georgia.gov/document/2024-signed-legislation/sb-189/download",
+      "quote": "absentee ballots cast in a primary, election, or runoff by eligible absentee electors who reside outside the county ... that are postmarked by the date of such primary, election, or runoff and are received within the three-day period following such primary, election, or runoff, if proper in all other respects, shall be valid ballots and shall be counted",
+      "verified": true,
+      "notes": "Same words in OCGA r86 and in SB 189 § 9. 2028: E+3 = Fri Nov 10 = observed Veterans Day; 21-2-14 rollover would extend to Mon Nov 13 (E+6)."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Registrars verify provisional ballots / voters cure absentee defects and provide ID",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "O.C.G.A. § 21-2-419(c)(1), (3); § 21-2-386(a)(1)(C)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "If the registrars determine after the polls close, but not later than three days following the primary or election, that the person casting the provisional ballot timely registered to vote and was eligible and entitled to vote in the precinct in which he or she voted ... the provisional ballot shall be counted",
+      "verified": true,
+      "notes": "21-2-386(a)(1)(C): absentee elector 'shall have until the end of the period for verifying provisional ballots contained in subsection (c) of Code Section 21-2-419 to cure'. 2028: E+3 = Fri Nov 10 (observed Veterans Day) -> rolls to Mon Nov 13 under 21-2-14."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County superintendent certifies consolidated returns and transmits to SOS",
+      "kind": "admin",
+      "after": [
+        "mail_receipt",
+        "uocava_receipt",
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "first Monday after the election"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "O.C.G.A. § 21-2-493(k)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "Such returns shall be certified by the superintendent not later than 5:00 P.M. on the Monday following the date on which such election was held and such returns shall be immediately transmitted to the Secretary of State.",
+      "verified": true,
+      "notes": "Set by SB 202 (2021); SB 189 (2024) and HB 974 (2024) amended 21-2-493(a), (j.1), (j.2) only. Precinct-level recounts on superintendent's motion/petition under 21-2-495(a)-(b) must occur 'prior to the certification of the consolidated returns'. Precertification audit (21-2-498) must be completed 'prior to final certification' (no separate date)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "SOS certifies statewide results and lays presidential returns before Governor",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 17,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "may be altered for just cause by superior court order",
+      "citation": "O.C.G.A. § 21-2-499(b)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "Not later than 5:00 P.M. on the seventeenth day following the date on which such election was conducted, the Secretary of State shall certify the votes cast for all candidates ... and shall no later than that same time lay the returns for presidential electors before the Governor.",
+      "verified": true,
+      "notes": "2028: E+17 = Fri Nov 24 (customary Governor-proclaimed state holiday) -> next business day Mon Nov 27 under 21-2-14."
+    },
+    {
+      "id": "recount_request",
+      "label": "Losing candidate within 0.5% requests recount (to SOS for statewide office)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 2,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin not more than 0.5% of total votes cast for the office",
+      "citation": "O.C.G.A. § 21-2-495(c)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "within a period of two business days following the certification of the election results, shall have the right to a recount of the votes cast, if such request is made in writing by the losing candidate. If the office sought is a federal or state office voted upon by the electors of more than one county, the request shall be made to the Secretary of State",
+      "verified": true,
+      "notes": "'the certification of the election results' is not defined; for a statewide race the natural anchor is the SOS certification (E+17). No automatic recount for presidential electors: 2026 SB 3EX's mandatory manual recount (new 21-2-495(d.1)) is limited to 'qualified contests' for state constitutional offices."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount conducted and results corrected/recertified",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'shall order a recount of such votes to be made immediately' -- no completion deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "only if recount requested",
+      "citation": "O.C.G.A. § 21-2-495(c)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "The superintendent or superintendents shall order a recount of such votes to be made immediately. If, upon such recount, it is determined that the original count was incorrect, the returns and all papers prepared by the superintendent, the superintendents, or the Secretary of State shall be corrected accordingly and the results recertified.",
+      "verified": true,
+      "notes": "No judicial review provision specific to recounts; disputes go through the contest article."
+    },
+    {
+      "id": "contest_file",
+      "label": "Petition to contest filed in superior court",
+      "kind": "party",
+      "after": [
+        "state_canvass",
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_complete",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "Without a recount the anchor is the original certification (E+17 + 5 = E+22); after a 21-2-495 recount it is the post-recount certification.",
+      "citation": "O.C.G.A. § 21-2-524(a); § 21-2-521",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "A petition to contest the result of a primary or election shall be filed in the office of the clerk of the superior court having jurisdiction within five days after the official consolidation of the returns of that particular office or question and certification thereof by the election official having responsibility for taking such action under this chapter or within five days after the official consolidation and certification of the returns ... following a recount pursuant to Code Section 21-2-495",
+      "verified": true,
+      "notes": "21-2-521 allows contests of 'the election of any person who is declared elected to any such office (except when otherwise prescribed by the federal Constitution or the Constitution of Georgia)'. Which official's certification starts the clock for presidential electors (SOS E+17 or Governor E+18) is not specified."
+    },
+    {
+      "id": "contest_answer",
+      "label": "Defendant appears and answers on return day fixed 5-10 days after service",
+      "kind": "party",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "return day 'not more than ten days nor less than five days after the service of such notice'; no statutory deadline for service; judge may extend for good cause"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "O.C.G.A. § 21-2-524(f)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "to appear and answer such petition, on a day to be fixed in such notice, not more than ten days nor less than five days after the service of such notice. ... On or before the day fixed in such notice, unless for good cause shown the presiding judge shall extend the time therefor, the defendant shall appear and answer such petition",
+      "verified": true,
+      "notes": "Assuming same-day service and no extension, return day <= contest_file + 10. [Project lead: minimum delay encoded from the quoted text: the return day is \"not less than five days after the service\" of notice, and service cannot precede filing, so the return day is at least contest_file + 5.]",
+      "not_before": [
+        {
+          "anchor": "contest_file",
+          "n": 5,
+          "unit": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Judge fixes place and time for hearing within 20 days after return day",
+      "kind": "court",
+      "after": [
+        "contest_answer"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_answer",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "Text requires the judge to 'fix' the hearing within 20 days; it does not expressly require the hearing itself to occur within 20 days.",
+      "citation": "O.C.G.A. § 21-2-525(a)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "Within 20 days after the return day fixed in the notice as provided in subsection (a) of Code Section 21-2-524 to the defendant, the presiding judge shall fix a place and time for the hearing of the contest proceeding. Such judge may fix additional hearings at such other times and places as are necessary to decide the contest promptly.",
+      "verified": true,
+      "notes": "Judge selection by administrative judge under 21-2-523 also precedes hearing (no deadline)."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Trial court judgment",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline; court to 'proceed without delay' and 'decide the contest promptly'"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "O.C.G.A. § 21-2-525(b); § 21-2-527(a)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "to proceed without delay to the hearing and determination of such contest, postponing for the purpose, if necessary, all other business.",
+      "verified": true,
+      "notes": "Jury trial possible on demand (21-2-526)."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal from contest judgment",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_decision",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "O.C.G.A. § 21-2-528",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "An appeal from the final determination of the court may be taken within ten days from the rendition thereof as in other civil cases. The filing of a notice of appeal shall not act as a stay or supersedeas.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Supreme Court of Georgia decides appeal",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no statutory deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "none found",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "Ga. Const. art. VI, sec. VI, para. II gives the Supreme Court appellate jurisdiction of election contests (not retrieved). Supreme Court rules not researched."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor enumerates votes and certifies slate of presidential electors",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 18,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "may be altered for just cause by superior court order (no outer limit)",
+      "citation": "O.C.G.A. § 21-2-499(b)",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "The Governor shall enumerate and ascertain the number of votes for each person so voted and shall certify the slates of presidential electors receiving the highest number of votes. The Governor shall certify the slates of presidential electors no later than 5:00 P.M. on the eighteenth day following the date on which such election was conducted. Notwithstanding the deadlines specified in this Code section, such times may be altered for just cause by an order of a judge of superior court of this state.",
+      "verified": true,
+      "notes": "Statute does not make the certificate wait for a recount (request window may still be open) or a contest. 2028: E+18 = Sat Nov 25 -> Mon Nov 27 under 21-2-14 (same day as the rolled SOS deadline). 2032: E=Nov 2, E+17 = Fri Nov 19, E+18 = Sat Nov 20 -> Mon Nov 22."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors assemble at seat of government at noon on day directed by Congress",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "O.C.G.A. § 21-2-11",
+      "url": "https://raw.githubusercontent.com/unicourt/cic-code-ga/master/transforms/ga/ocga/r86/gov.ga.ocga.title.21.html",
+      "quote": "The presidential electors chosen pursuant to Code Section 21-2-10 shall assemble at the seat of government of this state at 12:00 Noon of the day which is, or may be, directed by the Congress of the United States",
+      "verified": true,
+      "notes": "Matches federal date by incorporation."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "O.C.G.A. § 21-2-499(b) fixes the Governor's certificate at E+18 with no contest exception; § 21-2-493(k): 'In such case where the results of an election contest change the returns so certified, a corrected return shall be certified and filed by the superintendent which makes such corrections as the court orders.' § 21-2-528: appeal does not stay.",
+  "worst_case_notes": "County certification Monday after E (E+6). SOS certification by E+17 and Governor by E+18 (2028: both roll to Mon Nov 27 = E+20). Recount request within 2 business days after certification (2028: by Wed Nov 29, E+22), recount 'immediately' with no completion deadline, then recertification. Contest petition within 5 days after (post-recount) certification; return day 5-10 days after service (no service deadline, extendable); hearing fixed within 20 days after return day; no decision deadline; appeal within 10 days; no appellate deadline. Without a recount and with same-day service: E+22 file, E+32 return day, hearing fixed by E+52 -- already past E+36/E+41/E+42. The Governor's E+18 deadline can itself be moved 'for just cause' by any superior court judge with no ceiling.",
+  "conflicts": [
+    {
+      "description": "Governor must certify electors by E+18, but a losing candidate may request a recount within two business days after certification (E+19/E+22 in practice), so the certificate is due before the recount window closes; recount results are 'recertified' with no provision for a corrected governor's certificate.",
+      "citations": [
+        "O.C.G.A. § 21-2-499(b)",
+        "O.C.G.A. § 21-2-495(c)"
+      ],
+      "quotes": [
+        "The Governor shall certify the slates of presidential electors no later than 5:00 P.M. on the eighteenth day following the date on which such election was conducted.",
+        "within a period of two business days following the certification of the election results, shall have the right to a recount of the votes cast"
+      ]
+    },
+    {
+      "description": "Open-ended judicial power to move the SOS and Governor deadlines conflicts with the fixed federal E+36 certificate deadline; no presidential-specific override caps it.",
+      "citations": [
+        "O.C.G.A. § 21-2-499(b)"
+      ],
+      "quotes": [
+        "Notwithstanding the deadlines specified in this Code section, such times may be altered for just cause by an order of a judge of superior court of this state."
+      ]
+    },
+    {
+      "description": "Contest timeline cannot finish before the federal dates even on the fastest statutory schedule: filing up to E+22, return day up to 10 days after service, hearing merely 'fixed' within 20 days after the return day, no decision or appellate deadline.",
+      "citations": [
+        "O.C.G.A. § 21-2-524(a)",
+        "O.C.G.A. § 21-2-525(a)",
+        "O.C.G.A. § 21-2-528"
+      ],
+      "quotes": [
+        "not more than ten days nor less than five days after the service of such notice",
+        "Within 20 days after the return day fixed in the notice as provided in subsection (a) of Code Section 21-2-524 to the defendant, the presiding judge shall fix a place and time for the hearing of the contest proceeding.",
+        "An appeal from the final determination of the court may be taken within ten days from the rendition thereof as in other civil cases."
+      ]
+    },
+    {
+      "description": "Rollover can collapse the SOS-then-Governor ordering: when E+17 falls on a holiday (e.g., proclaimed day after Thanksgiving 2028) and E+18 on a Saturday, both roll to the same Monday, so the Governor's deadline no longer follows the SOS deadline by a day.",
+      "citations": [
+        "O.C.G.A. § 21-2-14",
+        "O.C.G.A. § 21-2-499(b)"
+      ],
+      "quotes": [
+        "When the last day for the exercise of any privilege or the discharge of any duty prescribed or required by this chapter shall fall on a Saturday, Sunday, or legal holiday, the next succeeding business day shall be the last day"
+      ]
+    },
+    {
+      "description": "21-2-525(a) anchors the hearing to the return day fixed in the notice as provided in subsection (a) of 21-2-524, but the notice/return-day provision is subsection (f) of 21-2-524 (subsection (a) is the filing deadline): a stale internal cross-reference (as printed in OCGA r86).",
+      "citations": [
+        "O.C.G.A. § 21-2-525(a)",
+        "O.C.G.A. § 21-2-524"
+      ],
+      "quotes": [
+        "Within 20 days after the return day fixed in the notice as provided in subsection (a) of Code Section 21-2-524 to the defendant"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "Ga. L. 2024, Act 697 (SB 189)",
+      "year": 2024,
+      "summary": "Rewrote 21-2-386 (eff. Jan 1, 2025; absentee receipt, 3-day UOCAVA and cure periods unchanged); 21-2-493(a) advance-voting results by 8 p.m.; new 21-2-493(j.2) and 21-2-498.1; QR-code ban (Sec. 7) delayed to Jan 1, 2028 by 2026 SB 3EX. No change to 21-2-493(k), 21-2-495, 21-2-499 or the contest article.",
+      "citation": "https://gov.georgia.gov/document/2024-signed-legislation/sb-189/download"
+    },
+    {
+      "act": "Ga. L. 2024, HB 974",
+      "year": 2024,
+      "summary": "Ballot watermarks; 21-2-386(g) ballot image scans; 21-2-493(j.1) image posting by second Friday after E; 21-2-498 risk-limiting/precertification audits completed 'prior to final certification'.",
+      "citation": "https://gov.georgia.gov/document/2024-signed-legislation/hb-974/download"
+    },
+    {
+      "act": "2026 Extraordinary Session SB 3EX (signed June 25, 2026 per Ballotpedia/news; enrolled text not retrieved)",
+      "year": 2026,
+      "summary": "New 21-2-495(d.1): SOS-ordered manual recount within two business days after the 21-2-493(k) certification date for 'qualified contests' (state constitutional offices only, not presidential electors); 17-day completion tied to reimbursement; expands selected audit contests (incl. presidential) in 21-2-498; delays SB 189 QR-code provision to Jan 1, 2028.",
+      "citation": "https://www.legis.ga.gov/api/legislation/document/2026EX/249740"
+    }
+  ],
+  "open_questions": [
+    "Current official O.C.G.A. (LexisNexis) and Justia could not be fetched (403); texts come from OCGA release 86 (through 2022 session) plus 2024/2026 acts found. A 2023, 2025 or 2026 regular-session act amending 21-2-493(k), 21-2-495, 21-2-499 or 21-2-524 to 21-2-528 cannot be ruled out with certainty (2025 HB 397 reportedly died; 2026 SB 568 status unknown).",
+    "SB 3EX: the enrolled (final) text was not retrieved; the House substitute LC 47 4417S is used. It does not cover presidential electors.",
+    "Which certification (SOS E+17 or Governor E+18) starts the 21-2-495(c) recount window and the 21-2-524(a) contest window for presidential electors is not specified by statute.",
+    "Governor-proclaimed holidays (e.g., day after Thanksgiving, sometimes Dec 24) vary by annual proclamation; included the customary day after Thanksgiving as an assumption.",
+    "No appellate decision deadline found; Ga. Const. art. VI and Supreme Court rules not retrieved."
+  ]
+}

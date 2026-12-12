@@ -1,0 +1,247 @@
+{
+  "state": "LA",
+  "name": "Louisiana",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "Louisiana Revised Statutes as published at legis.la.gov (retrieved 2026-12-12; § 18:1409 amended through Acts 2025, No. 386)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "before_anchor"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. Rev. Stat. Ann. § 18:1308, 18:1311",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "All absentee ballots, regardless of return method, must be received by 4:30 p.m. on the day before the election.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. Rev. Stat. Ann. §18:1311(D)",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "Parish board files compiled statement; clerk transmits to SOS",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. R.S. 18:574(A)(3)",
+      "url": "https://legis.la.gov/legis/LawPrint.aspx?d=81651",
+      "quote": "The clerk of court shall transmit an electronic copy of the compiled statement to the secretary of state no later than noon on the sixth day after the election",
+      "verified": true,
+      "notes": "Parish board files with clerk by 4:00 p.m. on the fifth day. 'Failure to comply with these time limits shall not void the election.'"
+    },
+    {
+      "id": "sos_tentative",
+      "label": "SOS announces tentative results",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. R.S. 18:574(D)(1)-(2)",
+      "url": "https://legis.la.gov/legis/LawPrint.aspx?d=81651",
+      "quote": "shall be announced on the secretary of state's website not later than noon on the seventh day after the election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "SOS promulgates official returns",
+      "kind": "admin",
+      "after": [
+        "sos_tentative"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "no contest timely filed; if day 14 is a weekend/holiday, next business day",
+      "citation": "La. R.S. 18:574(E)",
+      "url": "https://legis.la.gov/legis/LawPrint.aspx?d=81651",
+      "quote": "On or before the fourteenth day after the primary or general election, if no action has been timely filed contesting the election to the office of a state candidate, the secretary of state shall promulgate the returns",
+      "verified": true,
+      "notes": "Presidential electors are not 'state candidates' as such; the parallel sentence for 'candidates other than state candidates' (website notice) carries the same 14-day/no-contest condition. If a contest is filed, no promulgation date is stated."
+    },
+    {
+      "id": "contest_file",
+      "label": "Election contest filed",
+      "kind": "court",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 9,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. R.S. 18:1405(B)",
+      "url": "https://legis.la.gov/legis/LawPrint.aspx?d=81410",
+      "quote": "no later than 4:30 p.m. of the ninth day after the date of the election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest trial begins",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. R.S. 18:1409(A)(1)",
+      "url": "https://legis.la.gov/legis/LawPrint.aspx?d=81414",
+      "quote": "The trial shall begin no later than 10:00 a.m. on the fourth day after suit was filed",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "Trial judgment (24h after submission), appeal and writ",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "judgment within 24 hours after submission; trial length unbounded"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. R.S. 18:1409(C)-(G)",
+      "url": "https://legis.la.gov/legis/LawPrint.aspx?d=81414",
+      "quote": "the trial judge shall render judgment within twenty-four hours after the case is submitted to him",
+      "verified": true,
+      "notes": "Appeal within 24h of judgment; return day <= 3 days after judgment; court of appeal hears within 48h of lodging and rules within 24h of argument; certiorari application within 48h. Trial duration itself is not bounded, so no fixed end date."
+    },
+    {
+      "id": "tie_lots",
+      "label": "Drawing of lots for tied elector slates",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "tie between top slates",
+      "citation": "La. R.S. 18:1261(A)",
+      "url": "https://legis.la.gov/legis/LawPrint.aspx?d=81270",
+      "quote": "within one week after the results of the election for that office become official",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "contest_decision",
+        "tie_lots"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "La. R.S. 18:1261(B); 3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "§ 18:1261(B): 'The governor shall issue a certificate of election to the persons elected' — no date; § 18:1262 credentials transmitted per federal law. Federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "yes",
+  "contest_blocks_citation": "La. R.S. 18:574(E)(1) (promulgation only 'if no action has been timely filed contesting the election')",
+  "worst_case_notes": "",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "NCSL/NASS '30 days' (§ 18:513) not used: § 18:574(E) promulgation by the 14th day is the operative general-election rule; § 18:513 not fetched.",
+    "Requested recount: Louisiana has no general recount statute in the sections fetched (recount relief comes through the contest action; absentee recount § 18:1313 not checked). None found.",
+    "If a contest is filed, promulgation has no statutory date; the contest track is fast (trial by filing+4) but trial length is unbounded.",
+    "Mail/UOCAVA receipt rules remain from NCSL (unverified)."
+  ]
+}

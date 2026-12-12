@@ -1,0 +1,209 @@
+{
+  "state": "KS",
+  "name": "Kansas",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Kan. Stat. Ann. § 25-1132",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the third day after an election if postmarked by Election Day. Note: the current statute is temporarily enjoined, thus the requirement for ballots to be received by 7 p.m. on Election Day is not currently in effect.",
+      "verified": false,
+      "notes": "SB 4 (2025) set Election Day receipt; enjoined (NCSL, July 2026). Status for 2028 uncertain."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Kan. Stat. Ann. §25-1221, 25-1222",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County intermediate abstract due at SOS (messenger if not received)",
+      "kind": "admin",
+      "after": [
+        "mail_receipt"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "second Tuesday after the election"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "K.S.A. 25-3203",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch25/025_032_0003.html",
+      "quote": "If the secretary of state fails to receive the final abstract of the intermediate canvass of any national or state election from any county by the second Tuesday next after any election, the secretary shall dispatch a special messenger",
+      "verified": true,
+      "notes": "Counties conducting a recount set a later submission date subject to SOS approval (no limit)."
+    },
+    {
+      "id": "contest_file",
+      "label": "Notice of contest",
+      "kind": "party",
+      "after": [
+        "certificate_of_election"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "certificate_of_election",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "K.S.A. 25-1439",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch25/025_014_0039.html",
+      "quote": "The notice of contest shall be filed within five days after the certificate of election is issued",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass_meeting",
+      "label": "State board of canvassers meeting called",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "December 1"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "K.S.A. 25-3206(b)",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch25/025_032_0006.html",
+      "quote": "In the case of general elections, the meeting shall be called not later than December 1 next following the election, except when the date falls on Sunday, then not later than the following day, and may recess from time to time until the canvass is completed.",
+      "verified": true,
+      "notes": "Dec 1 = E+24 (2028), E+29 (2032), E+27 (2036). Sunday rollover not modelled (none of these years)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "State board completes final canvass and determination",
+      "kind": "admin",
+      "after": [
+        "state_canvass_meeting"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "may recess from time to time until the canvass is completed"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "K.S.A. 25-3206(b),(e)",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch25/025_032_0006.html",
+      "quote": "the board shall determine what persons have been elected to such offices and the members shall endorse and subscribe on the statement a certificate of the determination and deliver them to the secretary of state.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "certificate_of_election",
+      "label": "SOS transmits certificates of election",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "without delay"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "K.S.A. 25-3211(c)",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch25/025_032_0011.html",
+      "quote": "The secretary of state shall without delay make out and transmit a certificate of election, under the seal of office of the secretary of state, to each of the persons declared to be elected.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: county abstracts by second Tuesday (E+7) -> state board meeting called by December 1 (E+24 to E+29), may recess until complete (no completion date) -> SOS certificates of election 'without delay' -> contest notice within 5 days after certificate. No state date for the certificate of ascertainment.",
+  "conflicts": [
+    {
+      "description": "NCSL UOCAVA table lists Election Day receipt for UOCAVA ballots while the domestic table lists postmark + 3 days under the injunction.",
+      "citations": [
+        "Kan. Stat. Ann. § 25-1132",
+        "§ 25-1221"
+      ],
+      "quotes": []
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "SB 4",
+      "year": 2025,
+      "summary": "Mail ballot receipt by 7 p.m. Election Day; preliminarily enjoined July 2026 (NCSL).",
+      "citation": "Kan. Stat. Ann. § 25-1132"
+    }
+  ],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Contest decision deadline: none found.",
+    "Requested recount: any candidate (§ 25-3107); window not found.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far.",
+    "Presidential-elector-specific provisions (K.S.A. 25-801 ff.) not checked.",
+    "Contest decision deadline: none found."
+  ]
+}

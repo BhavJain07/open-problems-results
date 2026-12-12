@@ -1,0 +1,83 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{CLCFAQ}
+{Campaign Legal Center}, \emph{{FAQs} on state implementation of the
+  {E}lectoral {C}ount {R}eform {A}ct},
+  \url{https://campaignlegal.org/document/faqs-state-implementation-electoral-count-reform-act-ecra},
+  2024.
+
+\bibitem{CLC24}
+{Campaign Legal Center}, {Protect Democracy}, and {Bipartisan Policy Center},
+  \emph{Electing the president: From election day to the joint session},
+  \url{https://campaignlegal.org/sites/default/files/2024-09/ElectingthePresident_FromElectionDaytotheJointSession.pdf},
+  2024.
+
+\bibitem{Clinger26}
+Derek Clinger, \emph{How state supreme courts can prevent prolonged election
+  contests}, State Democracy Research Initiative, University of Wisconsin Law
+  School, 2026, 18 May 2026.
+
+\bibitem{Z3}
+Leonardo de~Moura and Nikolaj Bj{\o}rner, \emph{Z3: An efficient {SMT} solver},
+  2008, pp.~337--340.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {L}ean 4 theorem prover and
+  programming language}, Automated Deduction -- CADE 28, LNCS, vol. 12699,
+  2021, pp.~625--635.
+
+\bibitem{DechterMeiriPearl91}
+Rina Dechter, Itay Meiri, and Judea Pearl, \emph{Temporal constraint networks},
+  Artificial Intelligence \textbf{49} (1991), 61--95.
+
+\bibitem{ERN23}
+{Election Reformers Network}, \emph{Helping states comply with the {E}lectoral
+  {C}ount {R}eform {A}ct},
+  \url{https://www.electionreformers.org/articles/helping-states-comply-with-the-electoral-count-reform-act},
+  2023.
+
+\bibitem{ECRA}
+\emph{Electoral count reform and presidential transition improvement act of
+  2022}, 2022, Pub. L. 117--328, div. P, title I, 136 Stat. 4459, 5233;
+  codified at 3 U.S.C. \S\S~1--21.
+
+\bibitem{Hamilton23}
+Kate Hamilton, \emph{State implementation of the electoral count reform act and
+  the mitigation of election subversion risk in 2024 and beyond}, Yale Law
+  Journal Forum (2023), 22 November 2023.
+
+\bibitem{NASS24}
+{National Association of Secretaries of State}, \emph{Summary: State election
+  canvassing timeframes and recount thresholds},
+  \url{https://www.nass.org/sites/default/files/reports/summary-canvass-certification-laws-oct2024.pdf},
+  2024, Updated October 2024.
+
+\bibitem{NCSLtables}
+{National Conference of State Legislatures}, \emph{Canvass deadlines; table 11:
+  Receipt and postmark deadlines for absentee/mail ballots; election recounts;
+  contested election deadlines}, \url{https://www.ncsl.org}, Accessed December
+  2026.
+
+\bibitem{NCSL23}
+Wendy Underhill, \emph{What the {E}lectoral {C}ount {R}eform {A}ct means for
+  states}, National Conference of State Legislatures,
+  \url{https://www.ncsl.org/resources/details/what-the-electoral-count-reform-act-means-for-states},
+  2023.
+
+\bibitem{EACcert}
+{U.S. Election Assistance Commission}, \emph{Guide to election certification},
+  \url{https://www.eac.gov/sites/default/files/electionofficials/postelection/Guide_to_Election_Certification_EAC.pdf}.
+
+\bibitem{Votebeat24}
+Carter Walker, \emph{Can {P}ennsylvania meet the new tighter federal deadline
+  for certifying election results?}, Votebeat and Spotlight PA, 2024, 28 March
+  2024.
+
+\end{thebibliography}

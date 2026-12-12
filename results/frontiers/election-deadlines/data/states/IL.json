@@ -1,0 +1,513 @@
+{
+  "state": "IL",
+  "name": "Illinois",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "ILCS on ilga.gov as of 2026-12-12; latest source notes seen: P.A. 104-852 (First 2026 General Revisory Act, eff. 8-21-26) on 10 ILCS 5/19-8; P.A. 103-600 (eff. 7-1-24) on Article 21",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "10 ILCS 5/1-6(a); 5 ILCS 70/1.11",
+    "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K1-6.htm",
+    "quote": "If the first or last day fixed by law to do any act required or allowed by this Code falls on a State holiday or a Saturday or a Sunday, the period shall extend through the first business day next following the day otherwise fixed as the first or last day",
+    "notes": "Election Code-specific rule (10 ILCS 5/1-6) plus the general Statute on Statutes 5 ILCS 70/1.11: 'The time within which any act provided by law is to be done shall be computed by excluding the first day and including the last, unless the last day is Saturday or Sunday or is a holiday'. Neither statute says whether it binds the federal-facing dates (e.g. 21-3's five days)."
+  },
+  "holidays": [
+    {
+      "name": "Veterans' Day",
+      "rule": "11-11",
+      "observed": "none stated",
+      "citation": "10 ILCS 5/1-6(b)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K1-6.htm"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "10 ILCS 5/1-6(b)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K1-6.htm"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "none stated",
+      "citation": "10 ILCS 5/1-6(b)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K1-6.htm"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "none stated",
+      "citation": "10 ILCS 5/1-6(b)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K1-6.htm"
+    },
+    {
+      "name": "Any day the President or Governor declares State agencies closed",
+      "rule": "ad hoc",
+      "observed": "none",
+      "citation": "10 ILCS 5/1-6(b)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K1-6.htm"
+    }
+  ],
+  "events": [
+    {
+      "id": "provisional_cure",
+      "label": "Provisional voter may submit additional information within 7 calendar days after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/18A-15(d)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K18A-15.htm",
+      "quote": "The provisional voter may, within 7 calendar days after the election, submit additional information to the county clerk or board of election commissioners.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "provisional_count",
+      "label": "Election authority completes validation and counting of provisional ballots within 14 calendar days",
+      "kind": "admin",
+      "after": [
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/18A-15(a)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K18A-15.htm",
+      "quote": "The county clerk or board of election commissioners shall complete the validation and counting of provisional ballots within 14 calendar days of the day of the election.",
+      "verified": true,
+      "notes": "This 'period for counting provisional ballots' is the receipt deadline for postmarked mail and UOCAVA ballots (19-8(c), 20-8(c))."
+    },
+    {
+      "id": "mail_receipt",
+      "label": "Vote-by-mail ballots postmarked by election day received before close of provisional-ballot counting period (E+14)",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "postmarked (or certification dated / IMb-verified) no later than election day",
+      "citation": "10 ILCS 5/19-8(c)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K19-8.htm",
+      "quote": "Each vote by mail voter's ballot that is mailed to an election authority and postmarked no later than election day, but that is received by the election authority after the polls close on election day and before the close of the period for counting provisional ballots cast at that election, shall be endorsed by the receiving authority",
+      "verified": true,
+      "notes": "Receipt deadline is defined by reference to 18A-15(a) (14 calendar days)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military/overseas (Article 20) ballots postmarked by election day received before close of provisional counting period (E+14)",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/20-8(c)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K20-8.htm",
+      "quote": "Each vote by mail voter's ballot that is mailed to an election authority and postmarked no later than election day, but that is received by the election authority after the polls close on election day and before the close of the period for counting provisional ballots cast at that election",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "signature_cure",
+      "label": "Voter whose mail ballot was rejected may appear to show cause on or before the 14th day after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/19-8(g-5); 10 ILCS 5/20-8(g-5)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K19-8.htm",
+      "quote": "The notice shall inform the voter of the reason or reasons the ballot was rejected and shall state that the voter may appear before the election authority, on or before the 14th day after the election, to show cause as to why the ballot should not be rejected.",
+      "verified": true,
+      "notes": "Notice must issue 'within 2 days after the rejection but in all cases before the close of the period for counting provisional ballots'."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County election authorities canvass and transmit abstract of votes for presidential electors to State Board (within 21 days)",
+      "kind": "admin",
+      "after": [
+        "provisional_count",
+        "mail_receipt",
+        "uocava_receipt",
+        "signature_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 21,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "10 ILCS 5/21-2; 10 ILCS 5/22-1; 10 ILCS 5/18A-15(a)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K21-2.htm",
+      "quote": "The county clerks of the several counties shall, within 21 days next after holding the election named in subsection (1) of Section 2A-1.2 and Section 2A-2, make 2 copies of the abstract of the votes cast for electors and alternate electors",
+      "verified": true,
+      "notes": "18A-15(a): 7 calendar days after completion of provisional counting for the final canvass (=> E+21). 22-1: 'Within 21 days after the close of the election ... make abstracts ... C. For presidential electors'. 21-2 requires one copy be transmitted 'by mail' to the State Board; no separate mailing deadline."
+    },
+    {
+      "id": "state_canvass",
+      "label": "State Board of Elections canvasses and declares which set of candidates (electors) received the highest vote (within 31 days)",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 31,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "10 ILCS 5/21-2; 10 ILCS 5/22-7; 10 ILCS 5/18A-15(a)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K21-2.htm",
+      "quote": "Within 31 days after the holding of such election, and sooner if all the returns are received by the State Board of Elections, the State Board of Elections shall proceed to open and canvass said election returns and to declare which set of candidates for President and Vice-President received, as aforesaid, the highest number of votes cast at such election",
+      "verified": true,
+      "notes": "18A-15(a): 'The State Board of Elections shall complete within 31 calendar days of the election or sooner if all the returns are received, its final canvass of the vote for all public offices.'"
+    },
+    {
+      "id": "tie_lot",
+      "label": "If tie: State Board publishes notice and decides by lot on a day not less than 5 days after publication",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "not_before": [
+        {
+          "anchor": "state_canvass",
+          "n": 5
+        }
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "notice shall name some day and place, not less than 5 days from the time of such publication (no maximum)"
+      },
+      "presidential_specific": true,
+      "conditional": "only if 2 or more sets of candidates tie for the highest vote",
+      "citation": "10 ILCS 5/21-2",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K21-2.htm",
+      "quote": "the State Board of Elections shall cause a notice of the same to be published, which notice shall name some day and place, not less than 5 days from the time of such publication of such notice, upon which the State Board of Elections will decide by lot",
+      "verified": true,
+      "notes": "Notice can be published no earlier than the canvass reveals the tie, so the lot is at least state_canvass + 5 (E+36 if the canvass uses its full 31 days)."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor proclaims electors and transmits certificates within five days after canvass/declaration (or declaration by lot)",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "tie_lot"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "10 ILCS 5/21-3",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K21-3.htm",
+      "quote": "Within five days after the votes shall have been canvassed and the results declared or the result declared by lot as provided for in Section 21-2 above, the Governor shall cause the result of said election to be published, and shall proclaim the persons electors and alternate electors",
+      "verified": true,
+      "notes": "Anchored to state_canvass (no tie). In the tie case the five days run from the lot (>= E+36), i.e. up to E+41; the solver's 'after: tie_lot' captures the lower bound only. The governor does not wait for a contest (none of 21-3 or Article 23 so provides). 21-3 also says the Governor 'shall also transmit under the Seal of State to the Secretary of State of the United States the certificate of the election of said electors' (stale; see conflicts)."
+    },
+    {
+      "id": "discovery_petition",
+      "label": "Petition for discovery recount (discovery only; cannot change results) within 5 days after last day for proclamation",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "candidate with >= 95% of winner's votes",
+      "citation": "10 ILCS 5/22-9.1",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K22-9.1.htm",
+      "quote": "Within 5 days after the last day for proclamation of the results of any canvass declaring persons nominated, elected or declared eligible for a runoff election for any office or declaring the adoption or rejection of a question of public policy, the following persons may file a petition for discovery",
+      "verified": true,
+      "notes": "Anchored on the LAST DAY for proclamation (E+31), so E+36. Discovery results 'shall not be certified, used to amend or change the abstracts of the votes previously completed, used to deny the successful candidate ... his certificate of nomination or election'. Not on the certificate path. federal_threshold=none because 22-9.1 makes the discovery count non-binding (cannot change the canvass or the certificate).",
+      "federal_threshold": "none"
+    },
+    {
+      "id": "discovery_count",
+      "label": "Discovery recount conducted after 3 days' notice (no completion deadline)",
+      "kind": "admin",
+      "after": [
+        "discovery_petition"
+      ],
+      "not_before": [
+        {
+          "anchor": "discovery_petition",
+          "n": 3
+        }
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "only if discovery petition filed",
+      "citation": "10 ILCS 5/22-9.1",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K22-9.1.htm",
+      "quote": "After 3 days notice in writing to the successful candidate for the same office or, in the case of a question of public policy, such notice as will reasonably inform interested persons of the time and place of the discovery proceedings, the election authority shall examine the ballots",
+      "verified": true,
+      "notes": "Non-binding; cannot alter canvass or certificate. federal_threshold=none because 22-9.1 makes the discovery count non-binding (cannot change the canvass or the certificate).",
+      "federal_threshold": "none"
+    },
+    {
+      "id": "contest_file",
+      "label": "Election contest of presidential electors (circuit court; 'all other officers') filed within 30 days after declared elected",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/23-5; 10 ILCS 5/23-19; 10 ILCS 5/23-20",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K23-20.htm",
+      "quote": "The person desiring to contest such election shall, within thirty (30) days after the person whose election is contested is declared elected, file with the clerk of the proper court a petition, in writing, setting forth the points on which he will contest the election",
+      "verified": true,
+      "notes": "No elector-specific contest exists. 23-1.1a ff. (Supreme Court statewide contests) cover only 'an elected officer provided for in Article V of the Constitution' (state executive officers), not electors. 23-19: contests of 'any office other than Governor, Lieutenant-Governor, Secretary of State, State Comptroller, Treasurer, Attorney General, Senator or Representative'; 23-5: circuit court hears contests of 'all other officers for the contesting of whose election no provision is made'. Window ends E+61, after the electors meet."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest tried as civil case; may be heard not less than 10 days after service",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "not_before": [
+        {
+          "anchor": "contest_file",
+          "n": 10
+        }
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated; 'shall have preference in the order of hearing to all other cases'"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/23-23",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K23-23.htm",
+      "quote": "The case shall be tried in like manner as other civil cases, and may be heard and determined by the court at any time not less than 10 days after service of process, or at any time after the defendant is required by notification to appear, and shall have preference in the order of hearing to all other cases.",
+      "verified": true,
+      "notes": "Counter-petition for further recount 'within 10 days after the completion of the canvass of the precincts specified in the petition' (23-23)."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Circuit court judgment confirming/annulling election or declaring who was elected",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/23-26; 10 ILCS 5/23-28",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K23-28.htm",
+      "quote": "A certified copy of the judgment of the court shall have the same effect as to the result of the election as if it had been so declared by the canvassers.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal of contest judgment as in other civil cases (Ill. S. Ct. R. 303: 30 days)",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_decision",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/23-30; Ill. S. Ct. R. 303(a)(1)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K23-30.htm",
+      "quote": "In all cases of contested elections in the circuit courts, appeals may be taken in the same manner, and upon like conditions as is provided by law for taking appeals in other civil cases.",
+      "verified": false,
+      "notes": "Statute text verified; the 30-day figure is from Ill. S. Ct. Rule 303(a)(1), whose official text was not read (only secondary descriptions)."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Appellate decision on contest",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "10 ILCS 5/23-30",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K23-30.htm",
+      "quote": "appeals may be taken in the same manner, and upon like conditions as is provided by law for taking appeals in other civil cases.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors meet in Springfield at 10 a.m. on the day appointed by federal law",
+      "kind": "admin",
+      "after": [],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "10 ILCS 5/21-4",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K21-4.htm",
+      "quote": "shall meet at the office of the Secretary of State in a room to be designated by the Secretary in the Capitol at Springfield in this State, at the time appointed by the laws of the United States at the hour of ten o'clock in the forenoon of that day",
+      "verified": true,
+      "notes": ""
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "10 ILCS 5/21-3 fixes the Governor's proclamation 'Within five days after the votes shall have been canvassed and the results declared'; no provision of Article 21 or 23 defers it for a contest. 10 ILCS 5/22-9.1: discovery results may not be 'used to deny the successful candidate for the same office his certificate of nomination or election'.",
+  "worst_case_notes": "Certificate path: mail/UOCAVA receipt and signature cure E+14, provisional count E+14 -> county canvass and abstract E+21 (21-2, 22-1, 18A-15) -> State Board canvass/declaration E+31 (21-2, 22-7, 18A-15) -> Governor proclaims and certifies within 5 days: E+36 (21-3). Exactly meets the 3 U.S.C. 5 deadline with zero slack; a 10 ILCS 5/1-6 weekend/holiday rollover of the E+31 or E+36 day would push past E+36 (not in 2028/2032/2036, where E+31 is a Friday and E+36 a Wednesday). Tie case: lot >= E+36, Governor up to E+41. No automatic or binding administrative recount exists; discovery recount (22-9.1) petition by E+36, non-binding, no completion deadline. Contest: circuit court petition within 30 days after declaration (E+61), hearing >= 10 days after service, no decision deadline, appeal per Rule 303 (30 days), no appellate deadline; it does not block the certificate, and the whole contest window lies after/around the E+41 relief date.",
+  "conflicts": [
+    {
+      "description": "Zero-slack chain: the State Board may take the full 31 days and the Governor then has 5 days, landing exactly on E+36 (the federal certificate deadline). Any extension under the Election Code's weekend/holiday rule (1-6), which extends 'the first or last day fixed by law to do any act', makes the statutory latest date fall after E+36 whenever E+31 or E+36 is a Saturday, Sunday or State holiday.",
+      "citations": [
+        "10 ILCS 5/21-2",
+        "10 ILCS 5/21-3",
+        "10 ILCS 5/1-6(a)"
+      ],
+      "quotes": [
+        "Within 31 days after the holding of such election, and sooner if all the returns are received by the State Board of Elections, the State Board of Elections shall proceed to open and canvass said election returns",
+        "Within five days after the votes shall have been canvassed and the results declared or the result declared by lot as provided for in Section 21-2 above, the Governor shall cause the result of said election to be published",
+        "the period shall extend through the first business day next following the day otherwise fixed as the first or last day"
+      ]
+    },
+    {
+      "description": "Tie by lot: the lot day must be at least 5 days after publication of notice and the Governor then has five more days, so in a tie discovered at the E+31 canvass the Governor's statutory deadline can be E+41, after the E+36 federal certificate deadline.",
+      "citations": [
+        "10 ILCS 5/21-2",
+        "10 ILCS 5/21-3"
+      ],
+      "quotes": [
+        "which notice shall name some day and place, not less than 5 days from the time of such publication of such notice, upon which the State Board of Elections will decide by lot",
+        "Within five days after the votes shall have been canvassed and the results declared or the result declared by lot as provided for in Section 21-2 above"
+      ]
+    },
+    {
+      "description": "Stale federal reference (amended 2024 by P.A. 103-600 but not updated): 21-3 directs the Governor to transmit the certificate to 'the Secretary of State of the United States ... as required by the laws of Congress', whereas 3 U.S.C. 6(a) as amended by ECRA requires transmission to the Archivist of the United States.",
+      "citations": [
+        "10 ILCS 5/21-3",
+        "3 U.S.C. 6(a)"
+      ],
+      "quotes": [
+        "shall also transmit under the Seal of State to the Secretary of State of the United States the certificate of the election of said electors and alternate electors as required by the laws of Congress."
+      ]
+    },
+    {
+      "description": "Contest window extends past the electors' meeting: an elector contest may be filed until 30 days after the declaration (up to E+61), cannot be heard until 10 days after service, and has no decision deadline, so the statutory contest procedure is not aligned with the E+41 'judicial relief granted prior to the date of the meeting of electors' requirement. No elector-specific expedited procedure exists.",
+      "citations": [
+        "10 ILCS 5/23-20",
+        "10 ILCS 5/23-23"
+      ],
+      "quotes": [
+        "within thirty (30) days after the person whose election is contested is declared elected, file with the clerk of the proper court a petition",
+        "may be heard and determined by the court at any time not less than 10 days after service of process"
+      ]
+    },
+    {
+      "description": "Discovery-recount petition deadline coincides with the certificate deadline: petitions may be filed within 5 days after the LAST day for proclamation (E+31 -> E+36), after 3 days' notice, i.e. the discovery count can only begin after the Governor's certificate is due (harmless because discovery is non-binding).",
+      "citations": [
+        "10 ILCS 5/22-9.1"
+      ],
+      "quotes": [
+        "Within 5 days after the last day for proclamation of the results of any canvass declaring persons nominated, elected or declared eligible for a runoff election for any office",
+        "After 3 days notice in writing to the successful candidate for the same office"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "P.A. 103-467",
+      "year": 2023,
+      "summary": "Eff. 8-4-23: amended vote-by-mail counting (19-8), discovery recount (22-9.1) and contest cost-deposit rules (23-23).",
+      "citation": "10 ILCS 5/19-8, 5/22-9.1, 5/23-23"
+    },
+    {
+      "act": "P.A. 103-600",
+      "year": 2024,
+      "summary": "Eff. 7-1-24: amended Article 21 (21-1 to 21-4; elector vacancies and voting under the Uniform Faithful Presidential Electors Act) and repealed 21-5; kept the 31-day canvass and 5-day Governor proclamation and the reference to the 'Secretary of State of the United States'.",
+      "citation": "10 ILCS 5/21-1 to 21-5"
+    },
+    {
+      "act": "P.A. 104-852 (First 2026 General Revisory Act)",
+      "year": 2026,
+      "summary": "Eff. 8-21-26: technical/revisory amendment to 19-8; the Act states it 'is not intended to make any substantive change in the law'.",
+      "citation": "10 ILCS 5/19-8"
+    }
+  ],
+  "open_questions": [
+    "Ill. S. Ct. Rule 303(a)(1) (30-day notice of appeal) not read in official text.",
+    "Whether 10 ILCS 5/1-6 rollover applies to the State Board's 31-day canvass and the Governor's 5-day window (text says 'any act required or allowed by this Code'); not triggered in 2028/2032/2036.",
+    "Whether the Governor's annual State holiday schedule (e.g. day after Thanksgiving, Election Day) creates additional 'State holidays' under 1-6(b) ('any other day ... declared by ... the Governor'); not determined.",
+    "Which 'proper court' (circuit court of which county) hears an elector contest is not stated expressly; 23-5 assigns 'all other officers' to 'the circuit court'."
+  ]
+}

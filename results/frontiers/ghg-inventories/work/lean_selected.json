@@ -1,0 +1,651 @@
+[
+{
+"party": "India",
+"sub": "BTR1",
+"year": 2020,
+"file": "India/BTR1/IND-CRT-2026-V0.0-2020.xlsx",
+"key": "MD5E-s3304640--636a61a56dca5274c2fb673b83b784c5.xlsx",
+"check": "gwp-row:Summary2",
+"sheet": "Summary2",
+"cell": "Summary2!K10",
+"label": "T total CO2e = sum(gas x GWP AR5)",
+"gas": "TOTAL",
+"reported": "2411849.3056446332",
+"computed": "1790932685113952055490003/1000000000000000000",
+"computed_float": 1790932.685113952,
+"diff": "620916620530681144509997/1000000000000000000",
+"diff_float": 620916.6205306811,
+"diff_co2e": 620916.6205306811,
+"tol": 1.850434565051624e-08,
+"rel": 0.25744420228805465,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"1732999.7274038347",
+"Summary2!C10",
+"n"
+],
+[
+"1",
+"18376.846100430896",
+"Summary2!D10",
+"n"
+],
+[
+"1",
+"464.68908857824579",
+"Summary2!E10",
+"n"
+],
+[
+"1",
+"30063.479717692819",
+"Summary2!F10",
+"n"
+],
+[
+"1",
+"9027.8549759999987",
+"Summary2!G10",
+"n"
+],
+[
+"1",
+"NA",
+"Summary2!H10",
+"s"
+],
+[
+"1",
+"8.7827415396000003E-2",
+"Summary2!I10",
+"n"
+],
+[
+"1",
+"NA",
+"Summary2!J10",
+"s"
+]
+],
+"note": "",
+"cls": "substantive",
+"annex1": false
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2021,
+"file": "Paraguay/BTR1/PRY-CRT-2024-V0.2-2021-20241115-140828_started.xlsx",
+"key": "MD5E-s5396012--ebdce7e175ee0cfcf519044f4bb585c7.xlsx",
+"check": "sum:Summary2",
+"sheet": "Summary2",
+"cell": "Summary2!K10",
+"label": "T = sum(1,2,3,4,5,6) [TOTAL]",
+"gas": "TOTAL",
+"reported": "17953.252656773599",
+"computed": "359718644706765023/10000000000000",
+"computed_float": 35971.864470676504,
+"diff": "-180186118139029033/10000000000000",
+"diff_float": -18018.611813902902,
+"diff_co2e": -18018.611813902902,
+"tol": 1.9938096219357553e-10,
+"rel": 1.0036405189844329,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"9239.7636855157452",
+"Summary2!K11",
+"n"
+],
+[
+"1",
+"1399.7024456747615",
+"Summary2!K22",
+"n"
+],
+[
+"1",
+"18090.748339485996",
+"Summary2!K31",
+"n"
+],
+[
+"1",
+"4699.3999999999996",
+"Summary2!K42",
+"n"
+],
+[
+"1",
+"2.542,25",
+"Summary2!K51",
+"nsc"
+],
+[
+"1",
+"NO",
+"Summary2!K57",
+"s"
+]
+],
+"note": "",
+"cls": "substantive",
+"annex1": false
+},
+{
+"party": "Algeria",
+"sub": "BTR1",
+"year": 2022,
+"file": "Algeria/BTR1/DZA-CRT-2024-V0.1-2022-20241225-153939_started.xlsx",
+"key": "MD5E-s3386311--4e83386a88af0073dba8d4dc82d61a5c.xlsx",
+"check": "gwp-row:Summary2",
+"sheet": "Summary2",
+"cell": "Summary2!K10",
+"label": "T total CO2e = sum(gas x GWP AR5)",
+"gas": "TOTAL",
+"reported": "228755.25260943937",
+"computed": "22882275908930600901/100000000000000",
+"computed_float": 228822.759089306,
+"diff": "-6750647986663901/100000000000000",
+"diff_float": -67.50647986663901,
+"diff_co2e": -67.50647986663901,
+"tol": 1.9699614827962453e-09,
+"rel": 0.0002951035182649765,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"181212.01344221405",
+"Summary2!C10",
+"n"
+],
+[
+"1",
+"43159.202611287794",
+"Summary2!D10",
+"n"
+],
+[
+"1",
+"4158.082900262135",
+"Summary2!E10",
+"n"
+],
+[
+"1",
+"127.17225840903001",
+"Summary2!F10",
+"n"
+],
+[
+"1",
+"NE,NO",
+"Summary2!G10",
+"s"
+],
+[
+"1",
+"NE,NO",
+"Summary2!H10",
+"s"
+],
+[
+"1",
+"166.287877133",
+"Summary2!I10",
+"n"
+],
+[
+"1",
+"NE,NO",
+"Summary2!J10",
+"s"
+]
+],
+"note": "",
+"cls": "substantive",
+"annex1": false
+},
+{
+"party": "Kenya",
+"sub": "BTR1",
+"year": 1990,
+"file": "Kenya/BTR1/KEN-CRT-2024-V0.4-1990-20250130-151128_awaiting approval.xlsx",
+"key": "MD5E-s4021380--4ba04f1a41053522de720c7c84959212.xlsx",
+"check": "gwp-row:Table3",
+"sheet": "Table3",
+"cell": "Table3!J12",
+"label": "3.A.1 total CO2e = sum(gas x GWP AR5)",
+"gas": "TOTAL",
+"reported": "10117.712061429822",
+"computed": "250162241/25000",
+"computed_float": 10006.48964,
+"diff": "55611210714911/500000000000",
+"diff_float": 111.222421429822,
+"diff_co2e": 111.222421429822,
+"tol": 6.115882787125148e-11,
+"rel": 0.010992843120513176,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"28",
+"357.37463",
+"Table3!D12",
+"n"
+]
+],
+"note": "",
+"cls": "template",
+"annex1": false,
+"pattern": "P1: 3.A.1 total CO2e includes 265 x N2O(3.B.1)"
+},
+{
+"party": "United_States_of_America",
+"sub": "BTR1",
+"year": 2022,
+"file": "United_States_of_America/BTR1/USA-CRT-2024-V0.5-2022-20241218-112924_started.xlsx",
+"key": "MD5E-s5248455--baf9c18aa31b68aefdd86f5b6c6ad8e7.xlsx",
+"check": "gwp-row:Table3",
+"sheet": "Table3",
+"cell": "Table3!J12",
+"label": "3.A.1 total CO2e = sum(gas x GWP AR5)",
+"gas": "TOTAL",
+"reported": "198484.66422464972",
+"computed": "4647495575629851/25000000000",
+"computed_float": 185899.82302519403,
+"diff": "39327628748299/3125000000",
+"diff_float": 12584.84119945568,
+"diff_co2e": 12584.84119945568,
+"tol": 8.107010032214046e-10,
+"rel": 0.06340460230827634,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"28",
+"6639.27939375693",
+"Table3!D12",
+"n"
+]
+],
+"note": "",
+"cls": "template",
+"annex1": true,
+"pattern": "P1: 3.A.1 total CO2e includes 265 x N2O(3.B.1)"
+},
+{
+"party": "Ecuador",
+"sub": "BTR1",
+"year": 2012,
+"file": "Ecuador/BTR1/ECU-CRT-2024-V0.0-2012-20241227.xlsx",
+"key": "MD5E-s798949--59c8b81bd7075121205f7cb42672db9e.xlsx",
+"check": "S1=sector",
+"sheet": "Summary1",
+"cell": "Summary1!O44",
+"label": "4.B TOTAL: Summary1 = Table4",
+"gas": "TOTAL",
+"reported": "38781.252410000001",
+"computed": "387812524618043",
+"computed_float": 387812524618043.0,
+"diff": "-387812524579261747589999999/1000000000000",
+"diff_float": -387812524579261.75,
+"diff_co2e": -387812524579261.75,
+"tol": 0.672223357694807,
+"rel": 10000000012.358078,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"387812524618043",
+"Table4!I14",
+"n"
+]
+],
+"note": "",
+"diagnosis": {
+"cell": "total",
+"factor": "1/10000000000",
+"kind": "power10"
+},
+"cls": "decimal-shift",
+"annex1": false
+},
+{
+"party": "Israel",
+"sub": "BTR1",
+"year": 2008,
+"file": "Israel/BTR1/ISR-CRT-2022-V0.0-2008-20250625.xlsx",
+"key": "MD5E-s734524--e6ea0a394a7c828e90a37c4714bb9202.xlsx",
+"check": "S2=S1xGWP",
+"sheet": "Summary2",
+"cell": "Summary2!I10",
+"label": "T SF6: Summary2 = 23500 x Summary1",
+"gas": "SF6",
+"reported": "1088.1473295938254",
+"computed": "255714622454548969/10000000000",
+"computed_float": 25571462.245454896,
+"diff": "-127851870490626515373/5000000000000",
+"diff_float": -25570374.0981253,
+"diff_co2e": -25570374.0981253,
+"tol": 1.2886149369778259e-07,
+"rel": 23499.0,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"23500",
+"1088.1473295938254",
+"Summary1!I10",
+"n"
+]
+],
+"note": "",
+"diagnosis": {
+"cell": "total",
+"factor": "1/23500",
+"kind": "gwp"
+},
+"cls": "unit-factor",
+"annex1": false
+},
+{
+"party": "Sweden",
+"sub": "CRT2026",
+"year": 2015,
+"file": "Sweden/CRT2026/SWE-CRT-2026-V0.2-2015-20260112-142137_started.xlsx",
+"key": "MD5E-s3341505--7643473044c647e5851e3585f7de669e.xlsx",
+"check": "sum:Table1",
+"sheet": "Table1",
+"cell": "Table1!C16",
+"label": "1.A.2 = sum(1.A.2.a,1.A.2.b,1.A.2.c,1.A.2.d,1.A.2.e,1.A.2.f,1.A.2.g) [CO2]",
+"gas": "CO2",
+"reported": "6754.031337335015",
+"computed": "30694612694457901/5000000000000",
+"computed_float": 6138.92253889158,
+"diff": "1537771996108587/2500000000000",
+"diff_float": 615.1087984434348,
+"diff_co2e": 615.1087984434348,
+"tol": 4.445248679810708e-11,
+"rel": 0.09107283749828478,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"1585.075243598685",
+"Table1!C17",
+"n"
+],
+[
+"1",
+"88.2772806866336",
+"Table1!C18",
+"n"
+],
+[
+"1",
+"458.244441463886",
+"Table1!C19",
+"n"
+],
+[
+"1",
+"603.6206873837513",
+"Table1!C20",
+"n"
+],
+[
+"1",
+"368.354165015367",
+"Table1!C21",
+"n"
+],
+[
+"1",
+"1285.703523802593",
+"Table1!C22",
+"n"
+],
+[
+"1",
+"1749.6471969406643",
+"Table1!C23",
+"n"
+]
+],
+"note": "",
+"cls": "substantive",
+"annex1": true
+},
+{
+"party": "United_States_of_America",
+"sub": "BTR1",
+"year": 1996,
+"file": "United_States_of_America/BTR1/USA-CRT-2024-V0.5-1996-20241218-112924_started.xlsx",
+"key": "MD5E-s4542918--3716c9f47af10cd90bd646d197c91e8d.xlsx",
+"check": "sum:Table2(I)",
+"sheet": "Table2(I)",
+"cell": "Table2(I)!F47",
+"label": "2.F.2 = sum(2.F.2.a,2.F.2.b) [HFC]",
+"gas": "HFC",
+"reported": "29.328000000000003",
+"computed": "0",
+"computed_float": 0.0,
+"diff": "29328000000000003/1000000000000000",
+"diff_float": 29.328000000000003,
+"diff_co2e": 29.328000000000003,
+"tol": 6.953637251972395e-14,
+"rel": 1.0,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"IE,NA",
+"Table2(I)!F63",
+"s"
+],
+[
+"1",
+"IE,NA",
+"Table2(I)!F64",
+"s"
+]
+],
+"note": "",
+"cls": "notation-key",
+"annex1": true
+},
+{
+"party": "Mexico",
+"sub": "BTR1",
+"year": 1990,
+"file": "Mexico/BTR1/MEX-CRT-2024-V1.2-1990-20250902-121844_started.xlsx",
+"key": "MD5E-s2675978--c975ef4b429f2e355cb4b2bafa49a936.xlsx",
+"check": "gwp-row:Table1",
+"sheet": "Table1",
+"cell": "Table1!J10",
+"label": "1 total CO2e = sum(gas x GWP AR5)",
+"gas": "TOTAL",
+"reported": "295893.732656366",
+"computed": "29589610431236600053/100000000000000",
+"computed_float": 295896.104312366,
+"diff": "-237165600000053/100000000000000",
+"diff_float": -2.37165600000053,
+"diff_co2e": -2.37165600000053,
+"tol": 1.0921218347384705e-09,
+"rel": 8.015228909072013e-06,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"277798.17809638",
+"Table1!C10",
+"n"
+],
+[
+"28",
+"562.674243162",
+"Table1!D10",
+"n"
+],
+[
+"265",
+"8.841688330000002",
+"Table1!E10",
+"n"
+]
+],
+"note": "",
+"cls": "substantive",
+"annex1": false
+},
+{
+"party": "Poland",
+"sub": "CRT2026",
+"year": 2024,
+"file": "Poland/CRT2026/POL-CRT-2026-V2.0-2024.xlsx",
+"key": "MD5E-s3510472--edeb54d6e4be76173a117b4965148480.xlsx",
+"check": "sum:Table4",
+"sheet": "Table4",
+"cell": "Table4!E10",
+"label": "4 = sum(4.A,4.B,4.C,4.D,4.E,4.F,4.G,4.H) [N2O]",
+"gas": "N2O",
+"reported": "11.296411823296836",
+"computed": "9075263388725658167/1000000000000000000",
+"computed_float": 9.075263388725658,
+"diff": "2221148434571177833/1000000000000000000",
+"diff_float": 2.221148434571178,
+"diff_co2e": 588.6043351613621,
+"tol": 9.22378531684967e-14,
+"rel": 0.19662424399139336,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"0.5686960596715197",
+"Table4!E11",
+"n"
+],
+[
+"1",
+"0.11161491241257618",
+"Table4!E14",
+"n"
+],
+[
+"1",
+"0.0022003488",
+"Table4!E17",
+"n"
+],
+[
+"1",
+"0.021719792285714287",
+"Table4!E20",
+"n"
+],
+[
+"1",
+"8.371032275555848",
+"Table4!E23",
+"n"
+],
+[
+"1",
+"NO",
+"Table4!E26",
+"s"
+],
+[
+"1",
+"NA",
+"Table4!E30",
+"s"
+]
+],
+"note": "",
+"cls": "structural",
+"annex1": true,
+"pattern": "sector-4 total includes N2O not shown in rows 4.A-4.H"
+},
+{
+"party": "European_Union_(EU)",
+"sub": "CRT2026",
+"year": 2015,
+"file": "European_Union_(EU)/CRT2026/EUA_CRT_2015.xlsx",
+"key": "MD5E-s671332--10f9f85f86e3840677398489314195cb.xlsx",
+"check": "sum:Table1",
+"sheet": "Table1",
+"cell": "Table1!C16",
+"label": "1.A.2 = sum(1.A.2.a,1.A.2.b,1.A.2.c,1.A.2.d,1.A.2.e,1.A.2.f,1.A.2.g) [CO2]",
+"gas": "CO2",
+"reported": "413185.09838212951",
+"computed": "1031424973959215047/2500000000000",
+"computed_float": 412569.989583686,
+"diff": "192221499513591/312500000000",
+"diff_float": 615.1087984434912,
+"diff_co2e": 615.1087984434912,
+"tol": 2.721835698177632e-09,
+"rel": 0.0014887003448382228,
+"total_is_key": false,
+"total_kind": "n",
+"terms": [
+[
+"1",
+"84907.282495353196",
+"Table1!C17",
+"n"
+],
+[
+"1",
+"7982.3456485550778",
+"Table1!C18",
+"n"
+],
+[
+"1",
+"56387.15633222754",
+"Table1!C19",
+"n"
+],
+[
+"1",
+"22640.75990970304",
+"Table1!C20",
+"n"
+],
+[
+"1",
+"34555.752431565787",
+"Table1!C21",
+"n"
+],
+[
+"1",
+"83439.455172664078",
+"Table1!C22",
+"n"
+],
+[
+"1",
+"122657.2375936173",
+"Table1!C23",
+"n"
+]
+],
+"note": "",
+"cls": "substantive",
+"annex1": true
+}
+]

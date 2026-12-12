@@ -1,0 +1,39 @@
+== Annex I s.8 table vs formula (exact) ==
+D=1 nm: formula 0.857500 cd (= 343/400), table 0.9 cd, table >= formula; range of table value 1.0220 nm
+D=2 nm: formula 4.287500 cd (= 343/80), table 4.3 cd, table >= formula; range of table value 2.0024 nm
+D=3 nm: formula 12.058594 cd (= 3087/256), table 12.0 cd, table BELOW formula; range of table value 2.9945 nm
+D=4 nm: formula 26.796875 cd (= 1715/64), table 27.0 cd, table >= formula; range of table value 4.0105 nm
+D=5 nm: formula 52.337646 cd (= 214375/4096), table 52.0 cd, table BELOW formula; range of table value 4.9896 nm
+D=6 nm: formula 94.207764 cd (= 385875/4096), table 94.0 cd, table BELOW formula; range of table value 5.9960 nm
+
+== Dangerous range window (overtaking observer sees sidelight, not sternlight) ==
+Observer just beyond 112.5 deg (in the overtaking sector).  Compliant sternlight may be
+at 50% of its minimum at the sector edge; compliant sidelight may spill up to 5 deg
+beyond 112.5 decreasing steadily from its value at 112.5 (no maximum intensity).
+>=50m: stern min 12.0 cd (edge 50% = 6.0 cd, visible to 2.2905 nm); sidelight min 12.0 cd (visible to 2.9945 nm); window with MINIMUM lights: (2.2905, 2.9945) nm, width 0.7040 nm
+20-50m: stern min 4.3 cd (edge 50% = 2.15 cd, visible to 1.4979 nm); sidelight min 4.3 cd (visible to 2.0024 nm); window with MINIMUM lights: (1.4979, 2.0024) nm, width 0.5045 nm
+12-20m: stern min 4.3 cd (edge 50% = 2.15 cd, visible to 1.4979 nm); sidelight min 4.3 cd (visible to 2.0024 nm); window with MINIMUM lights: (1.4979, 2.0024) nm, width 0.5045 nm
+<12m: stern min 4.3 cd (edge 50% = 2.15 cd, visible to 1.4979 nm); sidelight min 0.9 cd (visible to 1.0220 nm); window with minimum lights: EMPTY; any sidelight brighter than 2.150 cd opens a window beyond 1.4979 nm
+
+== Explicit witness (exact rationals; Lean COLREGs.Intensity) ==
+theta = 563/5 deg, D = 3 nm, Ireq = 3087/256 = 12.05859375 cd
+sidelight spill = 637/50 = 12.74 cd  visible: True
+sternlight      = 663/100 = 6.63 cd  visible: False
+12-50 m vessel, table-minimum 4.3 cd lights, D = 2 nm (its Rule 22 range), theta = 112.51: Ireq=4.2875, side=4.29140 vis=True, stern=2.15430 vis=False
+   theta-window for that lantern at 2 nm: (112.5, 112.514535] = width 0.014535 deg
+
+== Reverse direction (crossing observer sees sternlight, no sidelight) ==
+>=50m: sidelight at 50% edge (6.0 cd) invisible beyond 2.2905 nm; conservative (observer assumes overtaking)
+20-50m: sidelight at 50% edge (2.15 cd) invisible beyond 1.4979 nm; conservative (observer assumes overtaking)
+12-20m: sidelight at 50% edge (2.15 cd) invisible beyond 1.4979 nm; conservative (observer assumes overtaking)
+<12m: sidelight at 50% edge (0.45 cd) invisible beyond 0.7453 nm; conservative (observer assumes overtaking)
+
+== Inland 84.01(c) 'practical cut-off' = 12.5% of minimum (vessels >= 20 m) ==
+>=50m: sidelight at practical cut-off level 1.5 cd still visible within 1.2817 nm
+20-50m: sidelight at practical cut-off level 0.5375 cd still visible within 0.8088 nm
+
+== Unsafe theta-band width, linear profiles, vessel >= 50 m (I_S = 12 cd) ==
+I_G = 12 cd: D=2.3: 0.052, D=2.5: 1.242, D=2.75: 1.007, D=3.0: 0.000, D=3.5: 0.000, D=4.0: 0.000
+I_G = 20 cd: D=2.3: 0.052, D=2.5: 1.242, D=2.75: 2.604, D=3.0: 1.985, D=3.5: 0.412, D=4.0: 0.000
+I_G = 50 cd: D=2.3: 0.052, D=2.5: 1.242, D=2.75: 2.986, D=3.0: 3.794, D=3.5: 3.165, D=4.0: 2.320
+I_G = 100 cd: D=2.3: 0.052, D=2.5: 1.242, D=2.75: 2.986, D=3.0: 4.397, D=3.5: 4.082, D=4.0: 3.660

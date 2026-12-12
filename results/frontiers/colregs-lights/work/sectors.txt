@@ -1,0 +1,250 @@
+
+=== Configuration STD2: lights ['M', 'M2', 'G', 'R', 'S'] ===
+theta in (-180, -117.5)          truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta = -117.5                   truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta in (-117.5, -112.5)        truth=OVT        [M:M M2:M G:O R:M S:D]  {M,M2,R,S}->GIVE; {M,M2,S}->GIVE; {M,R,S}->GIVE; {M,S}->GIVE; {M2,R,S}->GIVE; {M2,S}->GIVE; {R,S}->GIVE; {S}->GIVE  => ok
+theta = -112.5                   truth=CROSS_PORT [M:D M2:D G:O R:D S:D]  {M,M2,R,S}->GIVE  => ok
+theta in (-112.5, -107.5)        truth=CROSS_PORT [M:D M2:D G:O R:D S:M]  {M,M2,R}->GIVE; {M,M2,R,S}->GIVE  => ok
+theta = -107.5                   truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta in (-107.5, -90)           truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta = -90                      truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta in (-90, -3)               truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta = -3                       truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta in (-3, -1)                truth=CROSS_PORT [M:D M2:D G:M R:D S:O]  {G,M,M2,R}->HEADON; {M,M2,R}->GIVE  => headon-variance,ok
+theta = -1                       truth=CROSS_PORT [M:D M2:D G:M R:D S:O]  {G,M,M2,R}->HEADON; {M,M2,R}->GIVE  => headon-variance,ok
+theta in (-1, 0)                 truth=CROSS_PORT [M:D M2:D G:D R:D S:O]  {G,M,M2,R}->HEADON  => headon-variance
+theta = 0                        truth=AHEAD      [M:D M2:D G:D R:D S:O]  {G,M,M2,R}->HEADON  => ok
+theta in (0, 1)                  truth=CROSS_STBD [M:D M2:D G:D R:D S:O]  {G,M,M2,R}->HEADON  => headon-variance
+theta = 1                        truth=CROSS_STBD [M:D M2:D G:D R:M S:O]  {G,M,M2}->STAND; {G,M,M2,R}->HEADON  => headon-variance,ok
+theta in (1, 3)                  truth=CROSS_STBD [M:D M2:D G:D R:M S:O]  {G,M,M2}->STAND; {G,M,M2,R}->HEADON  => headon-variance,ok
+theta = 3                        truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta in (3, 90)                 truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta = 90                       truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta in (90, 107.5)             truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta = 107.5                    truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta in (107.5, 112.5)          truth=CROSS_STBD [M:D M2:D G:D R:O S:M]  {G,M,M2}->STAND; {G,M,M2,S}->GIVE  => conservative,ok
+theta = 112.5                    truth=CROSS_STBD [M:D M2:D G:D R:O S:D]  {G,M,M2,S}->GIVE  => conservative
+theta in (112.5, 117.5)          truth=OVT        [M:M M2:M G:M R:O S:D]  {G,M,M2,S}->GIVE; {G,M,S}->GIVE; {G,M2,S}->GIVE; {G,S}->GIVE; {M,M2,S}->GIVE; {M,S}->GIVE; {M2,S}->GIVE; {S}->GIVE  => ok
+theta = 117.5                    truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta in (117.5, 180)            truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta = 180                      truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+Patterns consistent with >1 truth label:
+  {G,M,M2,R}: truths ['AHEAD', 'CROSS_PORT', 'CROSS_STBD']; theta-hull [-3, 3]; minimal safe decision HEADON
+  {G,M,M2,S}: truths ['CROSS_STBD', 'OVT']; theta-hull [107.5, 117.5]; minimal safe decision GIVE
+  {M,M2,R,S}: truths ['CROSS_PORT', 'OVT']; theta-hull [-117.5, -107.5]; minimal safe decision GIVE
+Naive-policy measure (both sides): head-on variance 6 deg, conservative 5 deg, UNSAFE 0 deg
+Starboard-crossing arc where every safe pattern policy must say GIVE: [('107.5', '112.5')]  total width 5 deg
+
+=== Configuration STD1: lights ['M', 'G', 'R', 'S'] ===
+theta in (-180, -117.5)          truth=OVT        [M:O G:O R:O S:D]  {S}->GIVE  => ok
+theta = -117.5                   truth=OVT        [M:O G:O R:O S:D]  {S}->GIVE  => ok
+theta in (-117.5, -112.5)        truth=OVT        [M:M G:O R:M S:D]  {M,R,S}->GIVE; {M,S}->GIVE; {R,S}->GIVE; {S}->GIVE  => ok
+theta = -112.5                   truth=CROSS_PORT [M:D G:O R:D S:D]  {M,R,S}->GIVE  => ok
+theta in (-112.5, -107.5)        truth=CROSS_PORT [M:D G:O R:D S:M]  {M,R}->GIVE; {M,R,S}->GIVE  => ok
+theta = -107.5                   truth=CROSS_PORT [M:D G:O R:D S:O]  {M,R}->GIVE  => ok
+theta in (-107.5, -90)           truth=CROSS_PORT [M:D G:O R:D S:O]  {M,R}->GIVE  => ok
+theta = -90                      truth=CROSS_PORT [M:D G:O R:D S:O]  {M,R}->GIVE  => ok
+theta in (-90, -3)               truth=CROSS_PORT [M:D G:O R:D S:O]  {M,R}->GIVE  => ok
+theta = -3                       truth=CROSS_PORT [M:D G:O R:D S:O]  {M,R}->GIVE  => ok
+theta in (-3, -1)                truth=CROSS_PORT [M:D G:M R:D S:O]  {G,M,R}->HEADON; {M,R}->GIVE  => headon-variance,ok
+theta = -1                       truth=CROSS_PORT [M:D G:M R:D S:O]  {G,M,R}->HEADON; {M,R}->GIVE  => headon-variance,ok
+theta in (-1, 0)                 truth=CROSS_PORT [M:D G:D R:D S:O]  {G,M,R}->HEADON  => headon-variance
+theta = 0                        truth=AHEAD      [M:D G:D R:D S:O]  {G,M,R}->HEADON  => ok
+theta in (0, 1)                  truth=CROSS_STBD [M:D G:D R:D S:O]  {G,M,R}->HEADON  => headon-variance
+theta = 1                        truth=CROSS_STBD [M:D G:D R:M S:O]  {G,M}->STAND; {G,M,R}->HEADON  => headon-variance,ok
+theta in (1, 3)                  truth=CROSS_STBD [M:D G:D R:M S:O]  {G,M}->STAND; {G,M,R}->HEADON  => headon-variance,ok
+theta = 3                        truth=CROSS_STBD [M:D G:D R:O S:O]  {G,M}->STAND  => ok
+theta in (3, 90)                 truth=CROSS_STBD [M:D G:D R:O S:O]  {G,M}->STAND  => ok
+theta = 90                       truth=CROSS_STBD [M:D G:D R:O S:O]  {G,M}->STAND  => ok
+theta in (90, 107.5)             truth=CROSS_STBD [M:D G:D R:O S:O]  {G,M}->STAND  => ok
+theta = 107.5                    truth=CROSS_STBD [M:D G:D R:O S:O]  {G,M}->STAND  => ok
+theta in (107.5, 112.5)          truth=CROSS_STBD [M:D G:D R:O S:M]  {G,M}->STAND; {G,M,S}->GIVE  => conservative,ok
+theta = 112.5                    truth=CROSS_STBD [M:D G:D R:O S:D]  {G,M,S}->GIVE  => conservative
+theta in (112.5, 117.5)          truth=OVT        [M:M G:M R:O S:D]  {G,M,S}->GIVE; {G,S}->GIVE; {M,S}->GIVE; {S}->GIVE  => ok
+theta = 117.5                    truth=OVT        [M:O G:O R:O S:D]  {S}->GIVE  => ok
+theta in (117.5, 180)            truth=OVT        [M:O G:O R:O S:D]  {S}->GIVE  => ok
+theta = 180                      truth=OVT        [M:O G:O R:O S:D]  {S}->GIVE  => ok
+Patterns consistent with >1 truth label:
+  {G,M,R}: truths ['AHEAD', 'CROSS_PORT', 'CROSS_STBD']; theta-hull [-3, 3]; minimal safe decision HEADON
+  {G,M,S}: truths ['CROSS_STBD', 'OVT']; theta-hull [107.5, 117.5]; minimal safe decision GIVE
+  {M,R,S}: truths ['CROSS_PORT', 'OVT']; theta-hull [-117.5, -107.5]; minimal safe decision GIVE
+Naive-policy measure (both sides): head-on variance 6 deg, conservative 5 deg, UNSAFE 0 deg
+Starboard-crossing arc where every safe pattern policy must say GIVE: [('107.5', '112.5')]  total width 5 deg
+
+=== Configuration AR12: lights ['W', 'G', 'R'] ===
+theta in (-180, -117.5)          truth=OVT        [W:D G:O R:O]  {W}->GIVE  => ok
+theta = -117.5                   truth=OVT        [W:D G:O R:O]  {W}->GIVE  => ok
+theta in (-117.5, -112.5)        truth=OVT        [W:D G:O R:M]  {R,W}->GIVE; {W}->GIVE  => ok
+theta = -112.5                   truth=CROSS_PORT [W:D G:O R:D]  {R,W}->GIVE  => ok
+theta in (-112.5, -107.5)        truth=CROSS_PORT [W:D G:O R:D]  {R,W}->GIVE  => ok
+theta = -107.5                   truth=CROSS_PORT [W:D G:O R:D]  {R,W}->GIVE  => ok
+theta in (-107.5, -90)           truth=CROSS_PORT [W:D G:O R:D]  {R,W}->GIVE  => ok
+theta = -90                      truth=CROSS_PORT [W:D G:O R:D]  {R,W}->GIVE  => ok
+theta in (-90, -3)               truth=CROSS_PORT [W:D G:O R:D]  {R,W}->GIVE  => ok
+theta = -3                       truth=CROSS_PORT [W:D G:O R:D]  {R,W}->GIVE  => ok
+theta in (-3, -1)                truth=CROSS_PORT [W:D G:M R:D]  {G,R,W}->HEADON; {R,W}->GIVE  => headon-variance,ok
+theta = -1                       truth=CROSS_PORT [W:D G:M R:D]  {G,R,W}->HEADON; {R,W}->GIVE  => headon-variance,ok
+theta in (-1, 0)                 truth=CROSS_PORT [W:D G:D R:D]  {G,R,W}->HEADON  => headon-variance
+theta = 0                        truth=AHEAD      [W:D G:D R:D]  {G,R,W}->HEADON  => ok
+theta in (0, 1)                  truth=CROSS_STBD [W:D G:D R:D]  {G,R,W}->HEADON  => headon-variance
+theta = 1                        truth=CROSS_STBD [W:D G:D R:M]  {G,R,W}->HEADON; {G,W}->STAND  => headon-variance,ok
+theta in (1, 3)                  truth=CROSS_STBD [W:D G:D R:M]  {G,R,W}->HEADON; {G,W}->STAND  => headon-variance,ok
+theta = 3                        truth=CROSS_STBD [W:D G:D R:O]  {G,W}->STAND  => ok
+theta in (3, 90)                 truth=CROSS_STBD [W:D G:D R:O]  {G,W}->STAND  => ok
+theta = 90                       truth=CROSS_STBD [W:D G:D R:O]  {G,W}->STAND  => ok
+theta in (90, 107.5)             truth=CROSS_STBD [W:D G:D R:O]  {G,W}->STAND  => ok
+theta = 107.5                    truth=CROSS_STBD [W:D G:D R:O]  {G,W}->STAND  => ok
+theta in (107.5, 112.5)          truth=CROSS_STBD [W:D G:D R:O]  {G,W}->STAND  => ok
+theta = 112.5                    truth=CROSS_STBD [W:D G:D R:O]  {G,W}->STAND  => ok
+theta in (112.5, 117.5)          truth=OVT        [W:D G:M R:O]  {G,W}->STAND; {W}->GIVE  => UNSAFE,ok
+theta = 117.5                    truth=OVT        [W:D G:O R:O]  {W}->GIVE  => ok
+theta in (117.5, 180)            truth=OVT        [W:D G:O R:O]  {W}->GIVE  => ok
+theta = 180                      truth=OVT        [W:D G:O R:O]  {W}->GIVE  => ok
+Patterns consistent with >1 truth label:
+  {G,R,W}: truths ['AHEAD', 'CROSS_PORT', 'CROSS_STBD']; theta-hull [-3, 3]; minimal safe decision HEADON
+  {G,W}: truths ['CROSS_STBD', 'OVT']; theta-hull [1, 117.5]; minimal safe decision GIVE
+  {R,W}: truths ['CROSS_PORT', 'OVT']; theta-hull [-117.5, -1]; minimal safe decision GIVE
+Naive-policy measure (both sides): head-on variance 6 deg, conservative 0 deg, UNSAFE 5 deg
+Starboard-crossing arc where every safe pattern policy must say GIVE: [('1', '3'), ('3', '90'), ('90', '107.5'), ('107.5', '112.5')]  total width 111.5 deg
+
+=== Configuration AR7: lights ['W'] ===
+theta in (-180, -117.5)          truth=OVT        [W:D]  {W}->GIVE  => ok
+theta = -117.5                   truth=OVT        [W:D]  {W}->GIVE  => ok
+theta in (-117.5, -112.5)        truth=OVT        [W:D]  {W}->GIVE  => ok
+theta = -112.5                   truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta in (-112.5, -107.5)        truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta = -107.5                   truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta in (-107.5, -90)           truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta = -90                      truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta in (-90, -3)               truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta = -3                       truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta in (-3, -1)                truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta = -1                       truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta in (-1, 0)                 truth=CROSS_PORT [W:D]  {W}->GIVE  => ok
+theta = 0                        truth=AHEAD      [W:D]  {W}->GIVE  => headon-variance
+theta in (0, 1)                  truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta = 1                        truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta in (1, 3)                  truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta = 3                        truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta in (3, 90)                 truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta = 90                       truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta in (90, 107.5)             truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta = 107.5                    truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta in (107.5, 112.5)          truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta = 112.5                    truth=CROSS_STBD [W:D]  {W}->GIVE  => conservative
+theta in (112.5, 117.5)          truth=OVT        [W:D]  {W}->GIVE  => ok
+theta = 117.5                    truth=OVT        [W:D]  {W}->GIVE  => ok
+theta in (117.5, 180)            truth=OVT        [W:D]  {W}->GIVE  => ok
+theta = 180                      truth=OVT        [W:D]  {W}->GIVE  => ok
+Patterns consistent with >1 truth label:
+  {W}: truths ['AHEAD', 'CROSS_PORT', 'CROSS_STBD', 'OVT']; theta-hull [-180, 180]; minimal safe decision GIVE
+Naive-policy measure (both sides): head-on variance 0 deg, conservative 112.5 deg, UNSAFE 0 deg
+Starboard-crossing arc where every safe pattern policy must say GIVE: [('0', '1'), ('1', '3'), ('3', '90'), ('90', '107.5'), ('107.5', '112.5')]  total width 112.5 deg
+
+=== Configuration GL: lights ['M', 'W', 'G', 'R'] ===
+theta in (-180, -117.5)          truth=OVT        [M:O W:D G:O R:O]  {W}->GIVE  => ok
+theta = -117.5                   truth=OVT        [M:O W:D G:O R:O]  {W}->GIVE  => ok
+theta in (-117.5, -112.5)        truth=OVT        [M:M W:D G:O R:M]  {M,R,W}->GIVE; {M,W}->GIVE; {R,W}->GIVE; {W}->GIVE  => ok
+theta = -112.5                   truth=CROSS_PORT [M:D W:D G:O R:D]  {M,R,W}->GIVE  => ok
+theta in (-112.5, -107.5)        truth=CROSS_PORT [M:D W:D G:O R:D]  {M,R,W}->GIVE  => ok
+theta = -107.5                   truth=CROSS_PORT [M:D W:D G:O R:D]  {M,R,W}->GIVE  => ok
+theta in (-107.5, -90)           truth=CROSS_PORT [M:D W:D G:O R:D]  {M,R,W}->GIVE  => ok
+theta = -90                      truth=CROSS_PORT [M:D W:D G:O R:D]  {M,R,W}->GIVE  => ok
+theta in (-90, -3)               truth=CROSS_PORT [M:D W:D G:O R:D]  {M,R,W}->GIVE  => ok
+theta = -3                       truth=CROSS_PORT [M:D W:D G:O R:D]  {M,R,W}->GIVE  => ok
+theta in (-3, -1)                truth=CROSS_PORT [M:D W:D G:M R:D]  {G,M,R,W}->HEADON; {M,R,W}->GIVE  => headon-variance,ok
+theta = -1                       truth=CROSS_PORT [M:D W:D G:M R:D]  {G,M,R,W}->HEADON; {M,R,W}->GIVE  => headon-variance,ok
+theta in (-1, 0)                 truth=CROSS_PORT [M:D W:D G:D R:D]  {G,M,R,W}->HEADON  => headon-variance
+theta = 0                        truth=AHEAD      [M:D W:D G:D R:D]  {G,M,R,W}->HEADON  => ok
+theta in (0, 1)                  truth=CROSS_STBD [M:D W:D G:D R:D]  {G,M,R,W}->HEADON  => headon-variance
+theta = 1                        truth=CROSS_STBD [M:D W:D G:D R:M]  {G,M,R,W}->HEADON; {G,M,W}->STAND  => headon-variance,ok
+theta in (1, 3)                  truth=CROSS_STBD [M:D W:D G:D R:M]  {G,M,R,W}->HEADON; {G,M,W}->STAND  => headon-variance,ok
+theta = 3                        truth=CROSS_STBD [M:D W:D G:D R:O]  {G,M,W}->STAND  => ok
+theta in (3, 90)                 truth=CROSS_STBD [M:D W:D G:D R:O]  {G,M,W}->STAND  => ok
+theta = 90                       truth=CROSS_STBD [M:D W:D G:D R:O]  {G,M,W}->STAND  => ok
+theta in (90, 107.5)             truth=CROSS_STBD [M:D W:D G:D R:O]  {G,M,W}->STAND  => ok
+theta = 107.5                    truth=CROSS_STBD [M:D W:D G:D R:O]  {G,M,W}->STAND  => ok
+theta in (107.5, 112.5)          truth=CROSS_STBD [M:D W:D G:D R:O]  {G,M,W}->STAND  => ok
+theta = 112.5                    truth=CROSS_STBD [M:D W:D G:D R:O]  {G,M,W}->STAND  => ok
+theta in (112.5, 117.5)          truth=OVT        [M:M W:D G:M R:O]  {G,M,W}->STAND; {G,W}->STAND; {M,W}->GIVE; {W}->GIVE  => UNSAFE,ok
+theta = 117.5                    truth=OVT        [M:O W:D G:O R:O]  {W}->GIVE  => ok
+theta in (117.5, 180)            truth=OVT        [M:O W:D G:O R:O]  {W}->GIVE  => ok
+theta = 180                      truth=OVT        [M:O W:D G:O R:O]  {W}->GIVE  => ok
+Patterns consistent with >1 truth label:
+  {G,M,R,W}: truths ['AHEAD', 'CROSS_PORT', 'CROSS_STBD']; theta-hull [-3, 3]; minimal safe decision HEADON
+  {G,M,W}: truths ['CROSS_STBD', 'OVT']; theta-hull [1, 117.5]; minimal safe decision GIVE
+  {M,R,W}: truths ['CROSS_PORT', 'OVT']; theta-hull [-117.5, -1]; minimal safe decision GIVE
+Naive-policy measure (both sides): head-on variance 6 deg, conservative 0 deg, UNSAFE 5 deg
+Starboard-crossing arc where every safe pattern policy must say GIVE: [('1', '3'), ('3', '90'), ('90', '107.5'), ('107.5', '112.5')]  total width 111.5 deg
+
+=== Configuration PUSH_INLAND: lights ['M', 'M2', 'G', 'R', 'Y', 'SF'] ===
+theta in (-180, -117.5)          truth=OVT        [M:O M2:O G:O R:O Y:D SF:O]  {Y}->GIVE  => ok
+theta = -117.5                   truth=OVT        [M:O M2:O G:O R:O Y:D SF:O]  {Y}->GIVE  => ok
+theta in (-117.5, -112.5)        truth=OVT        [M:M M2:M G:O R:M Y:D SF:O]  {M,M2,R,Y}->GIVE; {M,M2,Y}->GIVE; {M,R,Y}->GIVE; {M,Y}->GIVE; {M2,R,Y}->GIVE; {M2,Y}->GIVE; {R,Y}->GIVE; {Y}->GIVE  => ok
+theta = -112.5                   truth=CROSS_PORT [M:D M2:D G:O R:D Y:D SF:M]  {M,M2,R,SF,Y}->GIVE; {M,M2,R,Y}->GIVE  => ok
+theta in (-112.5, -107.5)        truth=CROSS_PORT [M:D M2:D G:O R:D Y:M SF:M]  {M,M2,R}->GIVE; {M,M2,R,SF}->GIVE; {M,M2,R,SF,Y}->GIVE; {M,M2,R,Y}->GIVE  => ok
+theta = -107.5                   truth=CROSS_PORT [M:D M2:D G:O R:D Y:O SF:M]  {M,M2,R}->GIVE; {M,M2,R,SF}->GIVE  => ok
+theta in (-107.5, -90)           truth=CROSS_PORT [M:D M2:D G:O R:D Y:O SF:M]  {M,M2,R}->GIVE; {M,M2,R,SF}->GIVE  => ok
+theta = -90                      truth=CROSS_PORT [M:D M2:D G:O R:D Y:O SF:D]  {M,M2,R,SF}->GIVE  => ok
+theta in (-90, -3)               truth=CROSS_PORT [M:D M2:D G:O R:D Y:O SF:D]  {M,M2,R,SF}->GIVE  => ok
+theta = -3                       truth=CROSS_PORT [M:D M2:D G:O R:D Y:O SF:D]  {M,M2,R,SF}->GIVE  => ok
+theta in (-3, -1)                truth=CROSS_PORT [M:D M2:D G:M R:D Y:O SF:D]  {G,M,M2,R,SF}->HEADON; {M,M2,R,SF}->GIVE  => headon-variance,ok
+theta = -1                       truth=CROSS_PORT [M:D M2:D G:M R:D Y:O SF:D]  {G,M,M2,R,SF}->HEADON; {M,M2,R,SF}->GIVE  => headon-variance,ok
+theta in (-1, 0)                 truth=CROSS_PORT [M:D M2:D G:D R:D Y:O SF:D]  {G,M,M2,R,SF}->HEADON  => headon-variance
+theta = 0                        truth=AHEAD      [M:D M2:D G:D R:D Y:O SF:D]  {G,M,M2,R,SF}->HEADON  => ok
+theta in (0, 1)                  truth=CROSS_STBD [M:D M2:D G:D R:D Y:O SF:D]  {G,M,M2,R,SF}->HEADON  => headon-variance
+theta = 1                        truth=CROSS_STBD [M:D M2:D G:D R:M Y:O SF:D]  {G,M,M2,R,SF}->HEADON; {G,M,M2,SF}->STAND  => headon-variance,ok
+theta in (1, 3)                  truth=CROSS_STBD [M:D M2:D G:D R:M Y:O SF:D]  {G,M,M2,R,SF}->HEADON; {G,M,M2,SF}->STAND  => headon-variance,ok
+theta = 3                        truth=CROSS_STBD [M:D M2:D G:D R:O Y:O SF:D]  {G,M,M2,SF}->STAND  => ok
+theta in (3, 90)                 truth=CROSS_STBD [M:D M2:D G:D R:O Y:O SF:D]  {G,M,M2,SF}->STAND  => ok
+theta = 90                       truth=CROSS_STBD [M:D M2:D G:D R:O Y:O SF:D]  {G,M,M2,SF}->STAND  => ok
+theta in (90, 107.5)             truth=CROSS_STBD [M:D M2:D G:D R:O Y:O SF:M]  {G,M,M2}->STAND; {G,M,M2,SF}->STAND  => ok
+theta = 107.5                    truth=CROSS_STBD [M:D M2:D G:D R:O Y:O SF:M]  {G,M,M2}->STAND; {G,M,M2,SF}->STAND  => ok
+theta in (107.5, 112.5)          truth=CROSS_STBD [M:D M2:D G:D R:O Y:M SF:M]  {G,M,M2}->STAND; {G,M,M2,SF}->STAND; {G,M,M2,SF,Y}->GIVE; {G,M,M2,Y}->GIVE  => conservative,ok
+theta = 112.5                    truth=CROSS_STBD [M:D M2:D G:D R:O Y:D SF:M]  {G,M,M2,SF,Y}->GIVE; {G,M,M2,Y}->GIVE  => conservative
+theta in (112.5, 117.5)          truth=OVT        [M:M M2:M G:M R:O Y:D SF:O]  {G,M,M2,Y}->GIVE; {G,M,Y}->GIVE; {G,M2,Y}->GIVE; {G,Y}->GIVE; {M,M2,Y}->GIVE; {M,Y}->GIVE; {M2,Y}->GIVE; {Y}->GIVE  => ok
+theta = 117.5                    truth=OVT        [M:O M2:O G:O R:O Y:D SF:O]  {Y}->GIVE  => ok
+theta in (117.5, 180)            truth=OVT        [M:O M2:O G:O R:O Y:D SF:O]  {Y}->GIVE  => ok
+theta = 180                      truth=OVT        [M:O M2:O G:O R:O Y:D SF:O]  {Y}->GIVE  => ok
+Patterns consistent with >1 truth label:
+  {G,M,M2,R,SF}: truths ['AHEAD', 'CROSS_PORT', 'CROSS_STBD']; theta-hull [-3, 3]; minimal safe decision HEADON
+  {G,M,M2,Y}: truths ['CROSS_STBD', 'OVT']; theta-hull [107.5, 117.5]; minimal safe decision GIVE
+  {M,M2,R,Y}: truths ['CROSS_PORT', 'OVT']; theta-hull [-117.5, -107.5]; minimal safe decision GIVE
+Naive-policy measure (both sides): head-on variance 6 deg, conservative 5 deg, UNSAFE 0 deg
+Starboard-crossing arc where every safe pattern policy must say GIVE: [('107.5', '112.5')]  total width 5 deg
+
+=== Configuration PUSH_INTL: lights ['M', 'M2', 'G', 'R', 'S'] ===
+theta in (-180, -117.5)          truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta = -117.5                   truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta in (-117.5, -112.5)        truth=OVT        [M:M M2:M G:O R:M S:D]  {M,M2,R,S}->GIVE; {M,M2,S}->GIVE; {M,R,S}->GIVE; {M,S}->GIVE; {M2,R,S}->GIVE; {M2,S}->GIVE; {R,S}->GIVE; {S}->GIVE  => ok
+theta = -112.5                   truth=CROSS_PORT [M:D M2:D G:O R:D S:D]  {M,M2,R,S}->GIVE  => ok
+theta in (-112.5, -107.5)        truth=CROSS_PORT [M:D M2:D G:O R:D S:M]  {M,M2,R}->GIVE; {M,M2,R,S}->GIVE  => ok
+theta = -107.5                   truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta in (-107.5, -90)           truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta = -90                      truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta in (-90, -3)               truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta = -3                       truth=CROSS_PORT [M:D M2:D G:O R:D S:O]  {M,M2,R}->GIVE  => ok
+theta in (-3, -1)                truth=CROSS_PORT [M:D M2:D G:M R:D S:O]  {G,M,M2,R}->HEADON; {M,M2,R}->GIVE  => headon-variance,ok
+theta = -1                       truth=CROSS_PORT [M:D M2:D G:M R:D S:O]  {G,M,M2,R}->HEADON; {M,M2,R}->GIVE  => headon-variance,ok
+theta in (-1, 0)                 truth=CROSS_PORT [M:D M2:D G:D R:D S:O]  {G,M,M2,R}->HEADON  => headon-variance
+theta = 0                        truth=AHEAD      [M:D M2:D G:D R:D S:O]  {G,M,M2,R}->HEADON  => ok
+theta in (0, 1)                  truth=CROSS_STBD [M:D M2:D G:D R:D S:O]  {G,M,M2,R}->HEADON  => headon-variance
+theta = 1                        truth=CROSS_STBD [M:D M2:D G:D R:M S:O]  {G,M,M2}->STAND; {G,M,M2,R}->HEADON  => headon-variance,ok
+theta in (1, 3)                  truth=CROSS_STBD [M:D M2:D G:D R:M S:O]  {G,M,M2}->STAND; {G,M,M2,R}->HEADON  => headon-variance,ok
+theta = 3                        truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta in (3, 90)                 truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta = 90                       truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta in (90, 107.5)             truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta = 107.5                    truth=CROSS_STBD [M:D M2:D G:D R:O S:O]  {G,M,M2}->STAND  => ok
+theta in (107.5, 112.5)          truth=CROSS_STBD [M:D M2:D G:D R:O S:M]  {G,M,M2}->STAND; {G,M,M2,S}->GIVE  => conservative,ok
+theta = 112.5                    truth=CROSS_STBD [M:D M2:D G:D R:O S:D]  {G,M,M2,S}->GIVE  => conservative
+theta in (112.5, 117.5)          truth=OVT        [M:M M2:M G:M R:O S:D]  {G,M,M2,S}->GIVE; {G,M,S}->GIVE; {G,M2,S}->GIVE; {G,S}->GIVE; {M,M2,S}->GIVE; {M,S}->GIVE; {M2,S}->GIVE; {S}->GIVE  => ok
+theta = 117.5                    truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta in (117.5, 180)            truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+theta = 180                      truth=OVT        [M:O M2:O G:O R:O S:D]  {S}->GIVE  => ok
+Patterns consistent with >1 truth label:
+  {G,M,M2,R}: truths ['AHEAD', 'CROSS_PORT', 'CROSS_STBD']; theta-hull [-3, 3]; minimal safe decision HEADON
+  {G,M,M2,S}: truths ['CROSS_STBD', 'OVT']; theta-hull [107.5, 117.5]; minimal safe decision GIVE
+  {M,M2,R,S}: truths ['CROSS_PORT', 'OVT']; theta-hull [-117.5, -107.5]; minimal safe decision GIVE
+Naive-policy measure (both sides): head-on variance 6 deg, conservative 5 deg, UNSAFE 0 deg
+Starboard-crossing arc where every safe pattern policy must say GIVE: [('107.5', '112.5')]  total width 5 deg

@@ -1,0 +1,179 @@
+{
+  "state": "MT",
+  "name": "Montana",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Mont. Code Ann. § 13-13-232",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Mont. Code Ann. §13-21-226",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 8 p.m. on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvass",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Mont. Code Ann. § 13-15-401",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Within 14 days of the election; ... If all returns are not received, the board shall postpone the canvass from day to day until all canvass returns are received.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "Board of state canvassers",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 27,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Mont. Code Ann. § 13-15-502",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Within 27 days after the election. (Mont. Code Ann. § 13-15-502)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount request",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 0.25% (state-funded) or <= 0.5% (paid)",
+      "citation": "Mont. Code Ann. § 13-16-201, 13-16-205",
+      "url": "https://www.nass.org/sites/default/files/reports/summary-canvass-certification-laws-oct2024.pdf",
+      "quote": "The request must be filed with the Secretary of State within 5 days after the county or state canvass, depending on the office. (13-16-201)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Contest filed",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Mont. Code Ann. § 13-36-102",
+      "url": "https://www.ncsl.org/elections-and-campaigns/contested-election-deadlines",
+      "quote": "Five days after certification. (Mont. Code Ann. § 13-36-102)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found in the compilations; federal deadline only. Official statute not checked for this event.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "Recount completion deadline: none found.",
+    "Contest decision deadline: none found.",
+    "PARTIAL SWEEP: built from secondary compilations only; official statute spot-check not yet done for this state.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far."
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "state": "VT",
+  "name": "Vermont",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Vt. Stat. Ann. tit. 17, § 2543",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Vt. Stat. Ann. tit. 17, §2539",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "Town clerk returns",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 2,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Vt. Stat. Ann. tit. 17, § 2588",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "48 hours after polls close. (Vt. Stat. Ann. tit. 17, § 2588)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "State canvassing committee canvasses and issues certificates",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "meets 10 a.m. one week after election; may recess until work completed"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "17 V.S.A. § 2592(g)",
+      "url": "https://legislature.vermont.gov/statutes/section/17/051/02592",
+      "quote": "each canvassing committee shall meet at 10:00 a.m. one week after the day of the election and proceed to canvass the votes as provided in subsections (h) through (m) of this section. The canvassing committee may recess from time to time until it has completed its work.",
+      "verified": true,
+      "notes": "No completion deadline. Committee = Secretary of State and major-party state chairs (§ 2592(a)).",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 7
+        }
+      ]
+    },
+    {
+      "id": "contest_file",
+      "label": "Contest complaint",
+      "kind": "party",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 15,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Vt. Stat. Ann. tit. 17, § 2603",
+      "url": "https://www.ncsl.org/elections-and-campaigns/contested-election-deadlines",
+      "quote": "Complaints must be filed with a superior court within 15 days of election, or if there is a recount, within 10 days after court issues judgment on recount. (Vt. Stat. Ann. tit. 17, § 2603)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount right (federal office)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "petition window not in § 2601; see § 2602 (not fetched)"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 2%",
+      "citation": "17 V.S.A. § 2601(a)(1)",
+      "url": "https://legislature.vermont.gov/statutes/section/17/051/02601",
+      "quote": "In an election for federal office, statewide office, county office, or State Senator, if the difference between the number of votes cast for a winning candidate and the number of votes cast for a losing candidate is two percent or less of the total votes cast for all the candidates for an office, divided by the number of persons to be elected, that losing candidate shall have the right to have the votes for that office recounted.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: canvassing committee meets one week after election (E+7) and may recess until its work is complete (no deadline). Recount and contest timing from NCSL only.",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Contest decision deadline: none found.",
+    "17 V.S.A. §§ 2602 (recount petition timing) and 2603 (contest) could not be fetched (request timed out); contest event remains from NCSL.",
+    "No Vermont statute dating the certificate of ascertainment found."
+  ]
+}

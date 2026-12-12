@@ -1,0 +1,270 @@
+AK sweep
+    2028 cert=COURTS lit=COURTS [G-MIN term 36 res 41 | L-MIN term 36 res 41 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 36 res 41 | L-MIN term 36 res 41 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 36 res 41 | L-MIN term 36 res 41 | G-MAX res None]
+AL sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 22 res 22 | L-MIN term 22 res 22 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 22 res 22 | L-MIN term 22 res 22 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 22 res 22 | L-MIN term 22 res 22 | G-MAX res None]
+AR sweep
+    2028 cert=ALWAYS lit=ALWAYS [G-MIN term 25 res 25 | L-MIN term 25 res 25 | G-MAX res 25]
+    2032 cert=ALWAYS lit=ALWAYS [G-MIN term 25 res 25 | L-MIN term 25 res 25 | G-MAX res 25]
+    2036 cert=ALWAYS lit=ALWAYS [G-MIN term 25 res 25 | L-MIN term 25 res 25 | G-MAX res 25]
+      conflict: {'event': 'county_canvass', 'deadline_day': 8, 'pred': 'uocava_receipt', 'pred_day': 10, 'min_delay': 0, 'lower_bound': 10}
+AZ full
+    2028 cert=COURTS lit=INFEASIBLE [G-MIN term 20 res 45 | L-MIN term 20 res 45 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE [G-MIN term 20 res 45 | L-MIN term 20 res 45 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE [G-MIN term 20 res 45 | L-MIN term 20 res 45 | G-MAX res None]
+      L-MIN over: {'event': 'contest_decision', 'day': 45, 'date': '2028-12-22', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_file', 'day': 45, 'date': '2028-12-22', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_decision', 'day': 45, 'date': '2028-12-22', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_appeal_decision', 'contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      conflict: {'event': 'provisional_verification', 'deadline_day': 5, 'pred': 'provisional_cure', 'pred_day': 8, 'min_delay': 0, 'lower_bound': 8}
+CA full
+    2028 cert=INFEASIBLE? lit=CONFLICT [G-MIN term 36 res 267 | L-MIN term 36 res 44 | G-MAX res None]
+    2032 cert=INFEASIBLE? lit=CONFLICT [G-MIN term 36 res 267 | L-MIN term 36 res 44 | G-MAX res None]
+    2036 cert=INFEASIBLE? lit=CONFLICT [G-MIN term 36 res 267 | L-MIN term 36 res 44 | G-MAX res None]
+      L-MIN over: {'event': 'recount_start', 'day': 44, 'date': '2028-12-21', 'threshold': 36, 'kind': 'admin', 'cert_path': False, 'path': ['recount_start', 'recount_request'], 'path_verified': False}
+      L-MIN over: {'event': 'recount_complete', 'day': 44, 'date': '2028-12-21', 'threshold': 36, 'kind': 'admin', 'cert_path': False, 'path': ['recount_complete', 'recount_start', 'recount_request'], 'path_verified': False}
+      conflict: {'event': 'contest_decision', 'deadline_day': 36, 'pred': 'contest_hearing', 'pred_day': 87, 'min_delay': 0, 'lower_bound': 87}
+      conflict: {'event': 'contest_appeal_decision', 'deadline_day': 36, 'pred': 'contest_appeal_file', 'pred_day': 267, 'min_delay': 0, 'lower_bound': 267}
+CO sweep
+    2028 cert=COURTS lit=COURTS [G-MIN term 35 res 42 | L-MIN term 35 res 42 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 35 res 42 | L-MIN term 35 res 42 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 35 res 42 | L-MIN term 35 res 42 | G-MAX res None]
+CT sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 22 res 41 | L-MIN term 22 res 41 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 22 res 41 | L-MIN term 22 res 41 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 22 res 41 | L-MIN term 22 res 41 | G-MAX res None]
+DC sweep
+    2028 cert=COURTS lit=COURTS [G-MIN term 10 res 17 | L-MIN term 10 res 17 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 10 res 17 | L-MIN term 10 res 17 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 10 res 17 | L-MIN term 10 res 17 | G-MAX res None]
+DE sweep
+    2028 cert=COURTS lit=INFEASIBLE [G-MIN term 2 res 55 | L-MIN term 2 res 55 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE [G-MIN term 2 res 60 | L-MIN term 2 res 60 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE [G-MIN term 2 res 58 | L-MIN term 2 res 58 | G-MAX res None]
+      L-MIN over: {'event': 'contest_hearing', 'day': 43, 'date': '2028-12-20', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_hearing'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_decision', 'day': 55, 'date': '2029-01-01', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision'], 'path_verified': True}
+FL full
+    2028 cert=COURTS lit=INFEASIBLE? [G-MIN term 14 res 54 | L-MIN term 14 res 54 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE? [G-MIN term 14 res 54 | L-MIN term 14 res 54 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE? [G-MIN term 14 res 54 | L-MIN term 14 res 54 | G-MAX res None]
+      L-MIN over: {'event': 'contest_appeal_file', 'day': 54, 'date': '2028-12-31', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': False}
+      L-MIN over: {'event': 'contest_appeal_decision', 'day': 54, 'date': '2028-12-31', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_appeal_decision', 'contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': False}
+GA full
+    2028 cert=COURTS lit=INFEASIBLE [G-MIN term 18 res 61 | L-MIN term 18 res 61 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE [G-MIN term 18 res 61 | L-MIN term 18 res 61 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE [G-MIN term 18 res 61 | L-MIN term 18 res 61 | G-MAX res None]
+      L-MIN over: {'event': 'contest_hearing', 'day': 51, 'date': '2028-12-28', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_hearing', 'contest_answer', 'contest_file', 'recount_complete', 'recount_request', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_decision', 'day': 51, 'date': '2028-12-28', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision', 'contest_hearing', 'contest_answer', 'contest_file', 'recount_complete', 'recount_request', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_file', 'day': 61, 'date': '2029-01-07', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_answer', 'contest_file', 'recount_complete', 'recount_request', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_decision', 'day': 61, 'date': '2029-01-07', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_appeal_decision', 'contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_answer', 'contest_file', 'recount_complete', 'recount_request', 'state_canvass'], 'path_verified': True}
+HI sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 23 res 23 | L-MIN term 23 res 23 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 28 res 28 | L-MIN term 28 res 28 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 26 res 26 | L-MIN term 26 res 26 | G-MAX res None]
+IA sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 27 res 35 | L-MIN term 27 res 35 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 27 res 35 | L-MIN term 27 res 35 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 27 res 35 | L-MIN term 27 res 35 | G-MAX res None]
+ID sweep
+    2028 cert=ALWAYS lit=ALWAYS [G-MIN term 36 res 41 | L-MIN term 36 res 41 | G-MAX res 41]
+    2032 cert=ALWAYS lit=ALWAYS [G-MIN term 36 res 41 | L-MIN term 36 res 41 | G-MAX res 41]
+    2036 cert=ALWAYS lit=ALWAYS [G-MIN term 36 res 41 | L-MIN term 36 res 41 | G-MAX res 41]
+IL full
+    2028 cert=COURTS lit=INFEASIBLE [G-MIN term 36 res 101 | L-MIN term 36 res 101 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE [G-MIN term 36 res 101 | L-MIN term 36 res 101 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE [G-MIN term 36 res 101 | L-MIN term 36 res 101 | G-MAX res None]
+      L-MIN over: {'event': 'contest_file', 'day': 61, 'date': '2029-01-07', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_hearing', 'day': 71, 'date': '2029-01-17', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_decision', 'day': 71, 'date': '2029-01-17', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_file', 'day': 101, 'date': '2029-02-16', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': False}
+      L-MIN over: {'event': 'contest_appeal_decision', 'day': 101, 'date': '2029-02-16', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_appeal_decision', 'contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': False}
+IN sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 36 res 36 | L-MIN term 36 res 36 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 36 res 36 | L-MIN term 36 res 36 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 36 res 36 | L-MIN term 36 res 36 | G-MAX res None]
+KS sweep
+    2028 cert=COURTS lit=COURTS [G-MIN term 24 res 29 | L-MIN term 24 res 29 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 29 res 34 | L-MIN term 29 res 34 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 27 res 32 | L-MIN term 27 res 32 | G-MAX res None]
+KY sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 20 res 20 | L-MIN term 20 res 20 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 20 res 20 | L-MIN term 20 res 20 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 20 res 20 | L-MIN term 20 res 20 | G-MAX res None]
+LA sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 21 res 21 | L-MIN term 21 res 21 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 21 res 21 | L-MIN term 21 res 21 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 21 res 21 | L-MIN term 21 res 21 | G-MAX res None]
+MA sweep
+    2028 cert=INFEASIBLE lit=ALWAYS [G-MIN term 39 res 39 | L-MIN term 39 res 39 | G-MAX res 39]
+    2032 cert=INFEASIBLE lit=ALWAYS [G-MIN term 39 res 39 | L-MIN term 39 res 39 | G-MAX res 39]
+    2036 cert=INFEASIBLE lit=ALWAYS [G-MIN term 39 res 39 | L-MIN term 39 res 39 | G-MAX res 39]
+      L-MIN over: {'event': 'governor_certificate', 'day': 39, 'date': '2028-12-16', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['governor_certificate', 'state_canvass', 'county_canvass'], 'path_verified': True}
+MD sweep
+    2028 cert=COURTS lit=COURTS [G-MIN term 35 res 39 | L-MIN term 35 res 39 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 35 res 39 | L-MIN term 35 res 39 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 35 res 39 | L-MIN term 35 res 39 | G-MAX res None]
+ME sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 20 res 20 | L-MIN term 20 res 20 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 20 res 20 | L-MIN term 20 res 20 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 20 res 20 | L-MIN term 20 res 20 | G-MAX res None]
+MI full
+    2028 cert=COURTS lit=COURTS [G-MIN term 36 res 42 | L-MIN term 36 res 42 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 36 res 42 | L-MIN term 36 res 42 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 36 res 42 | L-MIN term 36 res 42 | G-MAX res None]
+      conflict: {'event': 'expedited_canvass', 'deadline_day': 13, 'pred': 'county_canvass', 'pred_day': 14, 'min_delay': 0, 'lower_bound': 14}
+MN full
+    2028 cert=COURTS lit=INFEASIBLE [G-MIN term 19 res 53 | L-MIN term 19 res 53 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE [G-MIN term 19 res 53 | L-MIN term 19 res 53 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE [G-MIN term 19 res 53 | L-MIN term 19 res 53 | G-MAX res None]
+      L-MIN over: {'event': 'contest_hearing', 'day': 43, 'date': '2028-12-20', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_decision', 'day': 43, 'date': '2028-12-20', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_file', 'day': 53, 'date': '2028-12-30', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_decision', 'day': 53, 'date': '2028-12-30', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_appeal_decision', 'contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+MO sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 15 res 15 | L-MIN term 15 res 15 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 15 res 15 | L-MIN term 15 res 15 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 15 res 15 | L-MIN term 15 res 15 | G-MAX res None]
+MS sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 30 res 30 | L-MIN term 30 res 30 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 30 res 30 | L-MIN term 30 res 30 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 30 res 30 | L-MIN term 30 res 30 | G-MAX res None]
+MT sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 27 res 32 | L-MIN term 27 res 32 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 27 res 32 | L-MIN term 27 res 32 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 27 res 32 | L-MIN term 27 res 32 | G-MAX res None]
+NC full
+    2028 cert=INFEASIBLE lit=ALWAYS [G-MIN term 45 res 45 | L-MIN term 41 res 42 | G-MAX res None]
+    2032 cert=INFEASIBLE lit=ALWAYS [G-MIN term 45 res 45 | L-MIN term 41 res 42 | G-MAX res None]
+    2036 cert=INFEASIBLE lit=ALWAYS [G-MIN term 45 res 45 | L-MIN term 41 res 42 | G-MAX res None]
+      L-MIN over: {'event': 'recast_votes', 'day': 37, 'date': '2028-12-14', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['recast_votes', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'state_certificate', 'day': 37, 'date': '2028-12-14', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['state_certificate', 'recast_votes', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'governor_certificate', 'day': 41, 'date': '2028-12-18', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['governor_certificate'], 'path_verified': True}
+      conflict: {'event': 'state_certificate', 'deadline_day': 37, 'pred': 'recast_votes', 'pred_day': 45, 'min_delay': 0, 'lower_bound': 45}
+      conflict: {'event': 'governor_certificate', 'deadline_day': 41, 'pred': 'state_certificate', 'pred_day': 45, 'min_delay': 0, 'lower_bound': 45}
+      conflict: {'event': 'electors_meet', 'deadline_day': 42, 'pred': 'governor_certificate', 'pred_day': 45, 'min_delay': 0, 'lower_bound': 45}
+ND sweep
+    2028 cert=INFEASIBLE lit=ALWAYS [G-MIN term 55 res 55 | L-MIN term 55 res 55 | G-MAX res None]
+    2032 cert=INFEASIBLE lit=ALWAYS [G-MIN term 55 res 55 | L-MIN term 55 res 55 | G-MAX res None]
+    2036 cert=INFEASIBLE lit=ALWAYS [G-MIN term 55 res 55 | L-MIN term 55 res 55 | G-MAX res None]
+      L-MIN over: {'event': 'recount_auto', 'day': 38, 'date': '2028-12-15', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['recount_auto', 'recount_notice', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_file', 'day': 40, 'date': '2028-12-17', 'threshold': 36, 'kind': 'party', 'cert_path': True, 'path': ['contest_file', 'elector_proclamation', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_hearing', 'day': 55, 'date': '2029-01-01', 'threshold': 36, 'kind': 'court', 'cert_path': True, 'path': ['contest_hearing', 'contest_file', 'elector_proclamation', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'recanvass', 'day': 38, 'date': '2028-12-15', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['recanvass', 'recount_auto', 'recount_notice', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_decision', 'day': 55, 'date': '2029-01-01', 'threshold': 36, 'kind': 'court', 'cert_path': True, 'path': ['contest_decision', 'contest_hearing', 'contest_file', 'elector_proclamation', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'governor_certificate', 'day': 55, 'date': '2029-01-01', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['governor_certificate', 'contest_decision', 'contest_hearing', 'contest_file', 'elector_proclamation', 'state_canvass'], 'path_verified': True}
+NE sweep
+    2028 cert=INFEASIBLE lit=ALWAYS [G-MIN term 40 res 40 | L-MIN term 40 res 40 | G-MAX res None]
+    2032 cert=INFEASIBLE lit=ALWAYS [G-MIN term 40 res 40 | L-MIN term 40 res 40 | G-MAX res None]
+    2036 cert=INFEASIBLE lit=ALWAYS [G-MIN term 40 res 40 | L-MIN term 40 res 40 | G-MAX res None]
+      L-MIN over: {'event': 'governor_certificate', 'day': 40, 'date': '2028-12-17', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['governor_certificate'], 'path_verified': True}
+NH full
+    2028 cert=COURTS lit=COURTS [G-MIN term 11 res 42 | L-MIN term 11 res 42 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 11 res 42 | L-MIN term 11 res 42 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 11 res 42 | L-MIN term 11 res 42 | G-MAX res None]
+NJ sweep
+    2028 cert=COURTS lit=INFEASIBLE [G-MIN term 30 res 62 | L-MIN term 30 res 62 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE [G-MIN term 30 res 62 | L-MIN term 30 res 62 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE [G-MIN term 30 res 62 | L-MIN term 30 res 62 | G-MAX res None]
+      L-MIN over: {'event': 'contest_hearing', 'day': 62, 'date': '2029-01-08', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_hearing', 'contest_file'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_decision', 'day': 62, 'date': '2029-01-08', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision', 'contest_hearing', 'contest_file'], 'path_verified': True}
+NM sweep
+    2028 cert=COURTS lit=INFEASIBLE? [G-MIN term 31 res 61 | L-MIN term 31 res 61 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE? [G-MIN term 31 res 61 | L-MIN term 31 res 61 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE? [G-MIN term 31 res 61 | L-MIN term 31 res 61 | G-MAX res None]
+      L-MIN over: {'event': 'contest_file', 'day': 61, 'date': '2029-01-07', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_file', 'governor_certificate', 'state_canvass'], 'path_verified': False}
+NV full
+    2028 cert=COURTS lit=COURTS [G-MIN term 21 res 42 | L-MIN term 21 res 42 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 21 res 42 | L-MIN term 21 res 42 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 21 res 42 | L-MIN term 21 res 42 | G-MAX res None]
+NY full
+    2028 cert=CONFLICT lit=INFEASIBLE [G-MIN term 39 res 74 | L-MIN term 36 res 71 | G-MAX res None]
+    2032 cert=CONFLICT lit=INFEASIBLE [G-MIN term 39 res 74 | L-MIN term 36 res 71 | G-MAX res None]
+    2036 cert=CONFLICT lit=INFEASIBLE [G-MIN term 39 res 74 | L-MIN term 36 res 71 | G-MAX res None]
+      L-MIN over: {'event': 'contest_file', 'day': 66, 'date': '2029-01-12', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_file', 'state_canvass', 'state_canvass_meet'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_decision', 'day': 66, 'date': '2029-01-12', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision', 'contest_file', 'state_canvass', 'state_canvass_meet'], 'path_verified': True}
+      L-MIN over: {'event': 'recount_judicial', 'day': 71, 'date': '2029-01-17', 'threshold': 41, 'kind': 'admin', 'cert_path': False, 'path': ['recount_judicial', 'contest_decision', 'contest_file', 'state_canvass', 'state_canvass_meet'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_file', 'day': 66, 'date': '2029-01-12', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_appeal_file', 'contest_decision', 'contest_file', 'state_canvass', 'state_canvass_meet'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_appeal_decision', 'day': 66, 'date': '2029-01-12', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_appeal_decision', 'contest_appeal_file', 'contest_decision', 'contest_file', 'state_canvass', 'state_canvass_meet'], 'path_verified': True}
+      conflict: {'event': 'county_canvass', 'deadline_day': 25, 'pred': 'provisional_cure', 'pred_day': 27, 'min_delay': 0, 'lower_bound': 27}
+      conflict: {'event': 'governor_certificate', 'deadline_day': 36, 'pred': 'state_canvass', 'pred_day': 39, 'min_delay': 0, 'lower_bound': 39}
+OH full
+    2028 cert=CONFLICT lit=ALWAYS [G-MIN term 46 res 46 | L-MIN term 36 res 42 | G-MAX res None]
+    2032 cert=CONFLICT lit=ALWAYS [G-MIN term 46 res 46 | L-MIN term 36 res 42 | G-MAX res None]
+    2036 cert=CONFLICT lit=ALWAYS [G-MIN term 46 res 46 | L-MIN term 36 res 42 | G-MAX res None]
+      conflict: {'event': 'recount_complete', 'deadline_day': 36, 'pred': 'recount_start', 'pred_day': 46, 'min_delay': 0, 'lower_bound': 46}
+OK sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 13 res 13 | L-MIN term 13 res 13 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 13 res 13 | L-MIN term 13 res 13 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 13 res 13 | L-MIN term 13 res 13 | G-MAX res None]
+OR sweep
+    2028 cert=INFEASIBLE lit=ALWAYS [G-MIN term 36 res 43 | L-MIN term 36 res 43 | G-MAX res None]
+    2032 cert=INFEASIBLE lit=ALWAYS [G-MIN term 36 res 43 | L-MIN term 36 res 43 | G-MAX res None]
+    2036 cert=INFEASIBLE lit=ALWAYS [G-MIN term 36 res 43 | L-MIN term 36 res 43 | G-MAX res None]
+      L-MIN over: {'event': 'recount_request', 'day': 43, 'date': '2028-12-20', 'threshold': 36, 'kind': 'party', 'cert_path': False, 'path': ['recount_request', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'recount_complete', 'day': 43, 'date': '2028-12-20', 'threshold': 36, 'kind': 'admin', 'cert_path': False, 'path': ['recount_complete', 'recount_request', 'state_canvass'], 'path_verified': True}
+PA full
+    2028 cert=COURTS lit=COURTS [G-MIN term 22 res 42 | L-MIN term 22 res 42 | G-MAX res None]
+    2032 cert=COURTS lit=COURTS [G-MIN term 22 res 42 | L-MIN term 22 res 42 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 22 res 42 | L-MIN term 22 res 42 | G-MAX res None]
+RI sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 16 res 16 | L-MIN term 16 res 16 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 16 res 16 | L-MIN term 16 res 16 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 16 res 16 | L-MIN term 16 res 16 | G-MAX res None]
+SC sweep
+    2028 cert=CONFLICT lit=ALWAYS [G-MIN term 55 res 55 | L-MIN term 36 res 36 | G-MAX res None]
+    2032 cert=CONFLICT lit=ALWAYS [G-MIN term 55 res 55 | L-MIN term 36 res 36 | G-MAX res None]
+    2036 cert=CONFLICT lit=ALWAYS [G-MIN term 55 res 55 | L-MIN term 36 res 36 | G-MAX res None]
+      conflict: {'event': 'governor_certificate', 'deadline_day': 36, 'pred': 'contest_decision', 'pred_day': 55, 'min_delay': 0, 'lower_bound': 55}
+SD sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 17 res 27 | L-MIN term 17 res 27 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 17 res 27 | L-MIN term 17 res 27 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 17 res 27 | L-MIN term 17 res 27 | G-MAX res None]
+TN sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 20 res 22 | L-MIN term 20 res 22 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 20 res 27 | L-MIN term 20 res 27 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 20 res 25 | L-MIN term 20 res 25 | G-MAX res None]
+TX full
+    2028 cert=INFEASIBLE lit=CONFLICT [G-MIN term 33 res 51 | L-MIN term 33 res 47 | G-MAX res None]
+    2032 cert=INFEASIBLE lit=CONFLICT [G-MIN term 33 res 51 | L-MIN term 33 res 47 | G-MAX res None]
+    2036 cert=INFEASIBLE lit=CONFLICT [G-MIN term 33 res 51 | L-MIN term 33 res 47 | G-MAX res None]
+      L-MIN over: {'event': 'recount_approval', 'day': 40, 'date': '2028-12-17', 'threshold': 36, 'kind': 'admin', 'cert_path': False, 'path': ['recount_approval', 'recount_request', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'recount_start', 'day': 47, 'date': '2028-12-24', 'threshold': 36, 'kind': 'admin', 'cert_path': False, 'path': ['recount_start', 'recount_approval', 'recount_request', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'recount_complete', 'day': 47, 'date': '2028-12-24', 'threshold': 36, 'kind': 'admin', 'cert_path': False, 'path': ['recount_complete', 'recount_start', 'recount_approval', 'recount_request', 'state_canvass'], 'path_verified': True}
+      conflict: {'event': 'contest_decision', 'deadline_day': 35, 'pred': 'contest_hearing', 'pred_day': 51, 'min_delay': 0, 'lower_bound': 51}
+UT sweep
+    2028 cert=COURTS lit=INFEASIBLE [G-MIN term 20 res 90 | L-MIN term 20 res 90 | G-MAX res None]
+    2032 cert=COURTS lit=INFEASIBLE [G-MIN term 20 res 90 | L-MIN term 20 res 90 | G-MAX res None]
+    2036 cert=COURTS lit=INFEASIBLE [G-MIN term 20 res 90 | L-MIN term 20 res 90 | G-MAX res None]
+      L-MIN over: {'event': 'contest_file', 'day': 60, 'date': '2029-01-06', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_file', 'state_canvass'], 'path_verified': True}
+      L-MIN over: {'event': 'contest_hearing', 'day': 90, 'date': '2029-02-05', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
+VA full
+    2028 cert=COURTS lit=COURTS [G-MIN term 30 res 42 | L-MIN term 30 res 42 | G-MAX res None]
+    2032 cert=CONFLICT lit=CONFLICT [G-MIN term 37 res 47 | L-MIN term 36 res 42 | G-MAX res None]
+    2036 cert=COURTS lit=COURTS [G-MIN term 30 res 42 | L-MIN term 30 res 42 | G-MAX res None]
+      conflict: {'event': 'recount_complete', 'deadline_day': 36, 'pred': 'recount_hearing', 'pred_day': 37, 'min_delay': 0, 'lower_bound': 37}
+      conflict: {'event': 'contest_decision', 'deadline_day': 36, 'pred': 'contest_answer', 'pred_day': 40, 'min_delay': 0, 'lower_bound': 40}
+VT sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 7 res 15 | L-MIN term 7 res 15 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 7 res 15 | L-MIN term 7 res 15 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 7 res 15 | L-MIN term 7 res 15 | G-MAX res None]
+WA sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 30 res 40 | L-MIN term 30 res 40 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 30 res 40 | L-MIN term 30 res 40 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 30 res 40 | L-MIN term 30 res 40 | G-MAX res None]
+WI full
+    2028 cert=ALWAYS lit=ALWAYS [G-MIN term 36 res 42 | L-MIN term 36 res 42 | G-MAX res 42]
+    2032 cert=ALWAYS lit=ALWAYS [G-MIN term 36 res 42 | L-MIN term 36 res 42 | G-MAX res 42]
+    2036 cert=ALWAYS lit=ALWAYS [G-MIN term 36 res 42 | L-MIN term 36 res 42 | G-MAX res 42]
+WV sweep
+    2028 cert=INFEASIBLE? lit=ALWAYS [G-MIN term 40 res 40 | L-MIN term 40 res 40 | G-MAX res None]
+    2032 cert=INFEASIBLE? lit=ALWAYS [G-MIN term 40 res 40 | L-MIN term 40 res 40 | G-MAX res None]
+    2036 cert=INFEASIBLE? lit=ALWAYS [G-MIN term 41 res 41 | L-MIN term 41 res 41 | G-MAX res None]
+      L-MIN over: {'event': 'county_certificates_to_governor', 'day': 40, 'date': '2028-12-17', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['county_certificates_to_governor', 'recount_complete', 'recount_request', 'county_canvass', 'uocava_receipt'], 'path_verified': False}
+      L-MIN over: {'event': 'state_canvass', 'day': 40, 'date': '2028-12-17', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['state_canvass', 'county_certificates_to_governor', 'recount_complete', 'recount_request', 'county_canvass', 'uocava_receipt'], 'path_verified': False}
+      L-MIN over: {'event': 'governor_certificate', 'day': 40, 'date': '2028-12-17', 'threshold': 36, 'kind': 'admin', 'cert_path': True, 'path': ['governor_certificate', 'state_canvass', 'county_certificates_to_governor', 'recount_complete', 'recount_request', 'county_canvass', 'uocava_receipt'], 'path_verified': False}
+WY sweep
+    2028 cert=COURTS lit=ALWAYS [G-MIN term 8 res 41 | L-MIN term 8 res 41 | G-MAX res None]
+    2032 cert=COURTS lit=ALWAYS [G-MIN term 8 res 41 | L-MIN term 8 res 41 | G-MAX res None]
+    2036 cert=COURTS lit=ALWAYS [G-MIN term 8 res 41 | L-MIN term 8 res 41 | G-MAX res None]

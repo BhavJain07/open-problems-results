@@ -1,0 +1,482 @@
+{
+  "state": "NY",
+  "name": "New York",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "NY LRS Laws database 'current through 2026 Chapters 1-416' (as of 11/24/2026)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "N.Y. Gen. Constr. Law 20, 25-a; Elec. Law 1-106(1) (filings)",
+    "url": "https://www.nysenate.gov/legislation/laws/GCN/25-A",
+    "quote": "When any period of time, computed from a certain day, within which or after which or before which an act is authorized or required to be done, ends on a Saturday, Sunday or a public holiday, such act may be done on the next succeeding business day"
+  },
+  "holidays": [
+    {
+      "name": "General Election Day",
+      "rule": "general election day",
+      "observed": "none",
+      "citation": "N.Y. Gen. Constr. Law 24",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24"
+    },
+    {
+      "name": "Veterans' Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday",
+      "citation": "N.Y. Gen. Constr. Law 24",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "N.Y. Gen. Constr. Law 24",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday",
+      "citation": "N.Y. Gen. Constr. Law 24",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday",
+      "citation": "N.Y. Gen. Constr. Law 24",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24"
+    },
+    {
+      "name": "Saturday half-holiday",
+      "rule": "every Saturday noon-midnight",
+      "observed": "n/a (Saturdays are in any case excluded by 25-a)",
+      "citation": "N.Y. Gen. Constr. Law 24",
+      "url": "https://www.nysenate.gov/legislation/laws/GCN/24"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Absentee/early mail ballots postmarked by E received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 8-412(1)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/8-412",
+      "quote": "with a date which is ascertained to be not later than the day of the election and received by such board of elections not later than seven days following the day of election to be cast and counted",
+      "verified": true,
+      "notes": "Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military and special federal ballots received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 10-114(1); 11-212",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/10-114",
+      "quote": "received by such board of elections not later than seven days following the day of a primary election and not later than thirteen days following the day of a general or special election to be cast and counted.",
+      "verified": true,
+      "notes": "11-212 (special federal ballots) and 9-209(4)(b)(iii) (FWABs) use the same 13-day general-election deadline. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "cure_notice",
+      "label": "Board determines curable defect and mails cure notice",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "uocava_receipt",
+        "n": 2,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 9-209(2), (3)(c)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-209",
+      "quote": "The board shall indicate the issue that must be cured on the ballot envelope and, within one day of such determination, send to the voter's address indicated in the registration records",
+      "verified": true,
+      "notes": "Envelopes received on or after E must be examined 'within one day of receipt' (9-209(2)); notice within one more day. Latest: ballot received E+13 -> notice E+15. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Cure affirmation for defective mail/absentee/military ballot envelopes",
+      "kind": "voter",
+      "after": [
+        "cure_notice"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "cure_notice",
+        "n": 7,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 9-209(3)(e)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-209",
+      "quote": "Such cure affirmation shall be received by the board no later than seven business days after the board's mailing of such curable rejection notice or by five p.m. on the seventh day following the election, whichever is later.",
+      "verified": true,
+      "notes": "Affidavit (provisional) ballots: board reviews 'Within four business days of the election' (9-209(7)(a)); no voter cure step. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "recanvass",
+      "label": "Mandatory recanvass of every election district and VVPAT audit",
+      "kind": "admin",
+      "after": [
+        "mail_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 15,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 9-208(1); 9-211(1)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-208",
+      "quote": "Within fifteen days after each general or special election, and within twenty days after a primary election ... the board of elections, or a bipartisan committee of or appointed by said board shall, in each county using ballot scanners, make a record of the serial number of each ballot scanner",
+      "verified": true,
+      "notes": "9-211(1): 3% audit 'Within fifteen days after each general or special election'. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic full manual recount",
+      "kind": "admin",
+      "after": [
+        "recanvass",
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no completion deadline; may not begin until recanvass results announced (9-208(4)(d))"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 0.5% or <= 20 votes, or < 5,000 votes with >= 1,000,000 ballots",
+      "citation": "N.Y. Elec. Law 9-208(4)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-208",
+      "quote": "The board of elections or a bipartisan committee appointed by the board shall conduct a full manual recount of all ballots for a particular contest: i. Where the margin of victory is twenty votes or less; or ii. Where the margin of victory is 0.5% or less; or iii. In a contest where one million or more ballots have been cast and the margin of victory is less than 5,000 votes.",
+      "verified": true,
+      "notes": "Statewide margin determined by the state board from county recanvass results (9-208(4)(c)). No candidate-requested recount statute; court-ordered recanvass under 16-106(4). Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County boards transmit certified statements for presidential electors to state board",
+      "kind": "admin",
+      "after": [
+        "provisional_cure",
+        "recanvass",
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 25,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 9-214; 9-210",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-214",
+      "quote": "The board of elections shall transmit by mail or cause to be delivered personally to the state board of elections, a certified copy of the statement of the canvassing board relating to the offices of electors of president and vice-president of the United States ... within twenty-five days after the election.",
+      "verified": true,
+      "notes": "If not received by the 25th day the state board sends a special messenger (9-214). 9-210: the elector statement 'shall be so filed immediately upon the making, signing and certification thereof'. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "state_canvass_meet",
+      "label": "State board of canvassers meets to canvass presidential statements",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "8 days before first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 9-216(2)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-216",
+      "quote": "The state board of canvassers shall meet on or before the fifteenth day, or, in a year when electors of president and vice-president are chosen on or before the first Monday after the first Wednesday, of December next after each general election ... The board may adjourn from day to day, not exceeding a term of five days.",
+      "verified": true,
+      "notes": "Statutory rule: first Monday after the first Wednesday in December, which always equals 8 days before the first Tuesday after the second Wednesday (encoded that way for the parser) = E+34 in 2028, 2032, 2036. Presidential statements canvassed first. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "state_canvass",
+      "label": "State board of canvassers completes canvass and determines electors",
+      "kind": "admin",
+      "after": [
+        "state_canvass_meet"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass_meet",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 9-216(2)-(3)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-216",
+      "quote": "The board may adjourn from day to day, not exceeding a term of five days.",
+      "verified": true,
+      "notes": "Latest completion E+39 (see conflicts). Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "contest_file",
+      "label": "Proceeding contesting the state canvass (supreme court)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 16-106(2), (6)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/16-106",
+      "quote": "A proceeding under subdivisions one and three of this section must be instituted within twenty days and under subdivision two, within thirty days after the election or alleged erroneous statement or determination was made",
+      "verified": true,
+      "notes": "16-106(2): 'The canvass of returns by the state, or county ... board of canvassers may be contested, in a proceeding instituted in the supreme court by any voter'. New York has no separate election-contest statute for presidential electors. Ballot-validity proceedings under 16-106(1) must be brought within 20 days. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Supreme Court determination (summary proceeding)",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "shall be summarily determined. The proceeding shall have preference over all other causes in all courts."
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 16-116; 16-106(4)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/16-116",
+      "quote": "A special proceeding under the foregoing provisions of this article shall be heard upon a verified petition and such oral or written proof as may be offered, and upon such notice to such officers, persons or committees as the court or justice shall direct, and shall be summarily determined. The proceeding shall have preference over all other causes in all courts.",
+      "verified": true,
+      "notes": "16-106(4): the court may direct a recanvass or correction of an error but 'shall not permit or require the altering of the schedule or procedures in section 9-209'. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "recount_judicial",
+      "label": "Reconvened board of canvassers gives effect to court order",
+      "kind": "admin",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_decision",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 9-218(2)",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/9-218",
+      "quote": "The state board of canvassers shall meet within five days after such a certified copy has been received by the state board of elections.",
+      "verified": true,
+      "notes": "Five days runs from receipt of the county's corrected statement (county transmits 'forthwith'). Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access. [Project lead: compared with the relief deadline (E+41): a reconvened canvass after a court order corresponds to a court-ordered revision under 3 U.S.C. 5(c)(1)(B).]",
+      "federal_threshold": "relief"
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Notice of appeal",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "within thirty days after service by a party upon the appellant of a copy of the judgment or order appealed from and written notice of its entry (service date unbounded)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. CPLR 5513(a)",
+      "url": "https://www.nysenate.gov/legislation/laws/CVP/5513",
+      "quote": "An appeal as of right must be taken within thirty days after service by a party upon the appellant of a copy of the judgment or order appealed from and written notice of its entry",
+      "verified": true,
+      "notes": "No election-specific appeal period in Election Law art. 16. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Appellate decision",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated; preference over all other causes (16-116)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 16-116",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/16-116",
+      "quote": "The proceeding shall have preference over all other causes in all courts.",
+      "verified": true,
+      "notes": "Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "State board prepares and transmits lists (certificate of ascertainment) signed by the governor",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "6 days before first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 12-102",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/12-102",
+      "quote": "At least six days before the time fixed for the meeting of the electors pursuant to section 12-104 of this title, the state board of elections shall: 1. prepare seven lists, containing the names of the persons who are elected as electors, a canvass of the votes cast for each candidate for elector, a certificate of determination by the state board of canvassers, the signature of the governor, the seal of the state",
+      "verified": true,
+      "notes": "State statute sets the federal E+36 date itself. The list must include the state board's 'certificate of determination', so it waits for the state canvass; no statute makes it wait for a 16-106 proceeding. Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors convene at the State Capitol, noon",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.Y. Elec. Law 12-104",
+      "url": "https://www.nysenate.gov/legislation/laws/ELN/12-104",
+      "quote": "The electors shall convene at the state capitol upon notice from, and at a place fixed by the secretary of state on the first Tuesday after the second Wednesday in December next following their election.",
+      "verified": true,
+      "notes": "Text read on the Legislature's LRS site public.leginfo.state.ny.us (Laws database current through 2026 ch. 416); nysenate.gov blocked automated access."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "12-102 sets an absolute date (six days before the meeting) and requires only the state board's certificate of determination; 9-218 allows corrected statements after court orders, with no link to the certificate date.",
+  "worst_case_notes": "Absentee E+7; military/special federal E+13; cure notice by E+15, cure 7 business days after notice (about E+24-26); recanvass and audit E+15; automatic manual recount (0.5%/20 votes) with no deadline; county statements E+25; state board meets by the first Monday after the first Wednesday in December (E+34) and may adjourn up to five days (E+39); lists/certificate due E+36 (12-102). Contest of the state canvass: within 30 days after the determination (up to E+69), summary determination with no deadline, reconvened canvass within 5 days of a corrected statement, appeal 30 days after service of notice of entry (CPLR 5513), no appellate deadline.",
+  "conflicts": [
+    {
+      "description": "The state canvass may lawfully finish after the certificate deadline. The state board must meet by E+34 but 'may adjourn from day to day, not exceeding a term of five days' (to E+39), while the lists, which must contain the board's 'certificate of determination', are due at least six days before the electors meet (E+36).",
+      "citations": [
+        "N.Y. Elec. Law 9-216(2)",
+        "N.Y. Elec. Law 12-102"
+      ],
+      "quotes": [
+        "on or before the first Monday after the first Wednesday, of December next after each general election ... The board may adjourn from day to day, not exceeding a term of five days.",
+        "At least six days before the time fixed for the meeting of the electors pursuant to section 12-104 of this title, the state board of elections shall: 1. prepare seven lists, containing ... a certificate of determination by the state board of canvassers"
+      ]
+    },
+    {
+      "description": "The post-election review of uncured ballots is scheduled before the cure deadline. 9-209(8)(a) requires the central board, within four business days of the election, to review envelopes 'containing one or more curable defects that have not been timely cured', but the cure deadline is the later of 5 p.m. on E+7 or seven business days after the cure notice. For military ballots arriving on E+13 that is about E+24.",
+      "citations": [
+        "N.Y. Elec. Law 9-209(8)(a)",
+        "N.Y. Elec. Law 9-209(3)(e)",
+        "N.Y. Elec. Law 10-114(1)"
+      ],
+      "quotes": [
+        "Within four business days of the election, the board of elections shall designate itself or such of its employees to act as a central board of canvassers ... and meet to review ... ballot envelopes containing one or more curable defects that have not been timely cured.",
+        "Such cure affirmation shall be received by the board no later than seven business days after the board's mailing of such curable rejection notice or by five p.m. on the seventh day following the election, whichever is later.",
+        "not later than thirteen days following the day of a general or special election to be cast and counted."
+      ]
+    },
+    {
+      "description": "The window to contest the state canvass (30 days after the determination, up to about E+69) and the reconvened-canvass procedure have no tie to E+36/E+41. A court-ordered correction made after the electors meet would 'stand in lieu of the original' determination, but the E+36 lists would already have been transmitted.",
+      "citations": [
+        "N.Y. Elec. Law 16-106(6)",
+        "N.Y. Elec. Law 9-218(1)-(2)",
+        "N.Y. Elec. Law 16-116"
+      ],
+      "quotes": [
+        "under subdivision two, within thirty days after the election or alleged erroneous statement or determination was made",
+        "any new or corrected statement, determination or certificate which is made to give effect to the order shall stand in lieu of the original statement, determination or certificate.",
+        "and shall be summarily determined. The proceeding shall have preference over all other causes in all courts."
+      ]
+    },
+    {
+      "description": "The automatic manual recount has no completion deadline, but county statements are due within 25 days (9-214). The state board sends a 'special messenger' to collect a statement that has not arrived and the county must deliver 'immediately', so a recount still under way on E+25 has no statutory resolution.",
+      "citations": [
+        "N.Y. Elec. Law 9-208(4)",
+        "N.Y. Elec. Law 9-214"
+      ],
+      "quotes": [
+        "shall conduct a full manual recount of all ballots for a particular contest",
+        "If any certified copy shall not be received by the state board on or before the twenty-fifth day following a general election, or a special election, it shall dispatch a special messenger to obtain such certified copy"
+      ]
+    },
+    {
+      "description": "The cure deadline can fall after the county-statement deadline. A military or special federal ballot may arrive on E+13. It is examined within one day of receipt and the notice is mailed within one day of that determination (E+15). The voter then has seven business days after mailing, which is E+27 in 2028 counting Thanksgiving. County statements for presidential electors are due within 25 days (9-214). If the notice goes out on E+13 itself, the cure deadline is about E+23.",
+      "citations": [
+        "N.Y. Elec. Law 9-209(2)",
+        "N.Y. Elec. Law 9-209(3)(c), (e)",
+        "N.Y. Elec. Law 10-114(1)",
+        "N.Y. Elec. Law 9-214"
+      ],
+      "quotes": [
+        "within one day of receipt on or after the election, each central board of canvassers shall examine the ballot affirmation envelopes",
+        "no later than seven business days after the board's mailing of such curable rejection notice or by five p.m. on the seventh day following the election, whichever is later.",
+        "not later than thirteen days following the day of a general or special election to be cast and counted.",
+        "within twenty-five days after the election."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "not identified (LRS shows no history notes)",
+      "year": 2023,
+      "summary": "12-104 sets the meeting on the first Tuesday after the second Wednesday in December (ECRA date) and 12-102 sets the lists date six days before it; the amending chapter laws were not identified",
+      "citation": "N.Y. Elec. Law 12-102, 12-104"
+    },
+    {
+      "act": "not identified",
+      "year": 2024,
+      "summary": "9-209 (canvass of mail ballots/cure) and 16-106(4)-(5) reflect the 2022 Election Law reforms (ch. 763 of 2021 and later amendments); dates not verifiable from LRS text",
+      "citation": "N.Y. Elec. Law 9-209, 16-106"
+    }
+  ],
+  "open_questions": [
+    "nysenate.gov (official) returned Cloudflare 403; texts were read on public.leginfo.state.ny.us (also official, LRS). Section history notes are not shown there, so post-2022 amending chapters could not be identified.",
+    "Whether 9-216's 'first Monday after the first Wednesday' date was updated with the 12-104 ECRA change (it still lands on E+34, so it is not stale in effect).",
+    "No New York statute provides a presidential-elector election contest beyond Article 16 proceedings; quo warranto (Exec. Law 63-b) not researched.",
+    "Exact latest cure date depends on when the board 'determines' a defect for ballots received E+13 (modelled as E+15 notice)."
+  ]
+}

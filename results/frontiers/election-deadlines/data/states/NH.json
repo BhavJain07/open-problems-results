@@ -1,0 +1,268 @@
+{
+  "state": "NH",
+  "name": "New Hampshire",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "gencourt.state.nh.us RSA HTML as of 2026-12-12 (source notes include 2025 c. 102 (eff. June 17, 2025) on RSA 660:1-6, 2025 c. 23 on 660:17-b/-c, 2026 c. 44 (eff. Jan. 1, 2028) on 665:5)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "RSA 21:35",
+    "url": "https://www.gencourt.state.nh.us/rsa/html/I/21/21-35.htm",
+    "quote": "If a statute specifies a date for filing documents or paying fees and the specified date falls on a Saturday, Sunday, or legal holiday, the document or fee shall be deemed timely filed if it is received by the next business day.",
+    "notes": "21:35 I: 'when a period or limit of time is to be reckoned from a day or date, that day or date shall be excluded from and the day on which an act should occur shall be included'. Rollover (21:35 II) applies only to filing documents/paying fees, not to official acts such as starting a recount. General construction statute ('Except where specifically stated to the contrary'), so it applies to Title LXIII."
+  },
+  "holidays": [
+    {"name": "Biennial election day", "rule": "general election day", "observed": "none", "citation": "RSA 288:1", "url": "https://www.gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm"},
+    {"name": "Veterans Day", "rule": "11-11", "observed": "if Sunday then Monday", "citation": "RSA 288:1, 288:2", "url": "https://www.gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm"},
+    {"name": "Thanksgiving Day, whenever appointed", "rule": "4th Thu Nov", "observed": "if Sunday then Monday", "citation": "RSA 288:1, 288:2", "url": "https://www.gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm"},
+    {"name": "Christmas Day", "rule": "12-25", "observed": "if Sunday then Monday", "citation": "RSA 288:1, 288:2", "url": "https://www.gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm"},
+    {"name": "January 1", "rule": "01-01", "observed": "if Sunday then Monday", "citation": "RSA 288:1, 288:2", "url": "https://www.gencourt.state.nh.us/rsa/html/XXV/288/288-mrg.htm"}
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Absentee ballots (including UOCAVA) must be received by the clerk by 5:00 p.m. on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {"type": "offset", "anchor": "E", "n": 0, "unit": "calendar", "semantics": "on_nth_day_after"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RSA 657:22",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/657/657-22.htm",
+      "quote": "In any state election, a town or city clerk shall not accept any completed absentee ballots delivered to the clerk after 5:00 p.m. on election day except as provided in RSA 657:21-a, V and RSA 659:20-a.",
+      "verified": true,
+      "notes": "Exceptions (emergency-services workers, disabled voters at polls) only extend to poll closing. No separate post-election UOCAVA window; New Hampshire has election-day registration and no provisional ballots or post-election ID cure affecting the count."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "UOCAVA ballots: same 5:00 p.m. election-day cutoff",
+      "kind": "voter",
+      "after": [],
+      "deadline": {"type": "offset", "anchor": "E", "n": 0, "unit": "calendar", "semantics": "on_nth_day_after"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RSA 657:22",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/657/657-22.htm",
+      "quote": "In any state election, a town or city clerk shall not accept any completed absentee ballots delivered to the clerk after 5:00 p.m. on election day",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "county_canvass",
+      "label": "Town/ward clerks forward election returns to Secretary of State by 8:00 a.m. on the day after the election",
+      "kind": "admin",
+      "after": ["mail_receipt", "uocava_receipt"],
+      "deadline": {"type": "offset", "anchor": "E", "n": 1, "unit": "calendar", "semantics": "no_later_than_after"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RSA 659:75, I",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/659/659-75.htm",
+      "quote": "One copy of the election return shall be forwarded by the town or ward clerk to the secretary of state in both paper and electronic form no later than 8:00 a.m. on the day following a state election unless the secretary of state orders them at a different time and date.",
+      "verified": true,
+      "notes": "The Secretary of State may order a different (later) time; no outer limit stated."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Secretary of State examines, records, totals returns and declares officers-elect (no deadline)",
+      "kind": "admin",
+      "after": ["county_canvass"],
+      "deadline": {"type": "none", "semantics": "when the secretary of state has received the returns ... he shall examine, record and total such returns and shall declare elected (no deadline stated)"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RSA 659:81",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/659/659-81.htm",
+      "quote": "when the secretary of state has received the returns for an office from all towns or wards comprising the elective district for that office, he shall examine, record and total such returns and shall declare elected to the office the same number of persons as the number of officers to which the district is entitled",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Candidate applies to Secretary of State for recount no later than the Friday following the election",
+      "kind": "party",
+      "after": [],
+      "deadline": {"type": "absolute", "rule": "first Friday after election day"},
+      "presidential_specific": false,
+      "conditional": "difference less than 20 percent of total ballots cast; fees under RSA 660:2 (President: $500/$1,000/$2,000 by margin band, plus costs above 3%)",
+      "citation": "RSA 660:1",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/660/660-1.htm",
+      "quote": "The application shall be made in writing to the secretary of state and shall be submitted no later than the Friday following the election.",
+      "verified": true,
+      "notes": "E+3. Keyed to election day, not to the Secretary's declaration (which has no deadline). No automatic recount in New Hampshire."
+    },
+    {
+      "id": "recount_start",
+      "label": "Secretary of State begins recount no later than the Wednesday following the application deadline",
+      "kind": "admin",
+      "after": ["recount_request"],
+      "deadline": {"type": "absolute", "rule": "second Wednesday after election day"},
+      "presidential_specific": false,
+      "conditional": "only if recount applied for",
+      "citation": "RSA 660:4",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/660/660-4.htm",
+      "quote": "the secretary of state shall begin the process of recounting the ballots on a date selected by the secretary of state, which shall be no later than the Wednesday following the deadline for requesting a recount.",
+      "verified": true,
+      "notes": "E+8 (Wednesday after the Friday deadline)."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Hand recount completed (no completion deadline; may be suspended until discrepancies resolved)",
+      "kind": "admin",
+      "after": ["recount_start"],
+      "deadline": {"type": "none", "semantics": "no completion deadline; 'the secretary of state shall suspend the recount until the discrepancy is resolved'"},
+      "presidential_specific": false,
+      "conditional": "only if recount applied for",
+      "citation": "RSA 660:5",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/660/660-5.htm",
+      "quote": "If, at any time during the counting of the ballots, a discrepancy appears in any ballot for any reason, the secretary of state shall suspend the recount until the discrepancy is resolved, at which time the secretary of state shall continue the recount.",
+      "verified": true,
+      "notes": "Confirms the literature: no recount-completion deadline in RSA 660 as amended through 2025 (2025 c. 102 and c. 23 did not add one). Counting must be by hand: 'No mechanical, optical, or electronic device shall be used for the counting of ballots.' RSA 660:17-c (2024/2025) adds a post-recount audit with no deadline."
+    },
+    {
+      "id": "recount_declaration",
+      "label": "Secretary of State declares result upon recount",
+      "kind": "admin",
+      "after": ["recount_complete"],
+      "deadline": {"type": "none", "semantics": "no deadline stated"},
+      "presidential_specific": false,
+      "conditional": "only if recount held",
+      "citation": "RSA 660:6, I; 660:3",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/660/660-6.htm",
+      "quote": "the declaration made by the secretary of state under RSA 660:6 shall be final, subject to a change in the result following an appeal to the ballot law commission, as provided in RSA 665:8, II.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_judicial",
+      "label": "Appeal from recount declaration to Ballot Law Commission within 3 days",
+      "kind": "party",
+      "after": ["recount_declaration"],
+      "deadline": {"type": "offset", "anchor": "recount_declaration", "n": 3, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": false,
+      "conditional": "only if recount held",
+      "citation": "RSA 665:8, II",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/665/665-8.htm",
+      "quote": "any candidate who, by declaration of the secretary of state upon recount, did not have the greatest number of votes may, within 3 days after said declaration, appeal therefrom to the ballot law commission by filing his written appeal with the secretary of state.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "blc_decision",
+      "label": "Ballot Law Commission 'forthwith' meets, hears and decides recount appeal (no deadline)",
+      "kind": "court",
+      "after": ["recount_judicial"],
+      "deadline": {"type": "none", "semantics": "The ballot law commission shall forthwith meet, hear, and decide such appeal"},
+      "presidential_specific": false,
+      "conditional": "only if BLC appeal filed",
+      "citation": "RSA 665:8, II",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/665/665-8.htm",
+      "quote": "The ballot law commission shall forthwith meet, hear, and decide such appeal and shall, on such appeal, consider and review all the rulings of the secretary of state on ballots protested during the recount. In no case may the ballot law commission order a second recount.",
+      "verified": true,
+      "notes": "Scheduled BLC meeting on the fourth Monday in November (665:5, II) is for General Court races; 665:5, III allows other meetings 'as may be necessary as provided in ... RSA 665:8, II'."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal of BLC recount decision to NH Supreme Court within 5 days (expressly available for presidential electors)",
+      "kind": "party",
+      "after": ["blc_decision"],
+      "deadline": {"type": "offset", "anchor": "blc_decision", "n": 5, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": false,
+      "conditional": "only if BLC decided a recount appeal",
+      "citation": "RSA 665:16",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/665/665-16.htm",
+      "quote": "Such appeal shall be filed with the clerk of the supreme court within 5 days after the decision of the commission is filed with the secretary of state. Such appeal shall be limited to questions of law.",
+      "verified": true,
+      "notes": "'Appeals under this section shall be limited to contested elections for the offices of presidential elector, governor, councilor, and town and city or city ward offices voted for at general elections.'"
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "NH Supreme Court decides appeal (no deadline; may hold special session)",
+      "kind": "court",
+      "after": ["contest_appeal_file"],
+      "deadline": {"type": "none", "semantics": "The supreme court may hold a special session to consider such appeal if it considers such action necessary (no deadline)"},
+      "presidential_specific": false,
+      "conditional": "only if appeal filed",
+      "citation": "RSA 665:16",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/665/665-16.htm",
+      "quote": "The supreme court may hold a special session to consider such appeal if it considers such action necessary.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificates of election to presidential electors when time for recount/appeals has expired or all candidates waive",
+      "kind": "admin",
+      "after": ["state_canvass", "recount_request", "recount_declaration", "recount_judicial"],
+      "deadline": {"type": "federal", "rule": "6 days before electors meet"},
+      "federal_only": true,
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "RSA 659:84, I(a); 3 U.S.C. 5(a)(1)",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/659/659-84.htm",
+      "quote": "When the time for any recount or appeal to the ballot law commission or superior court has expired or when all candidates for an office whose names were placed on the official state general election ballot have waived in writing a recount and an appeal, whichever is first: I. The governor shall issue certificates of election to the following officers-elect: (a) Electors of the president and vice-president of the United States",
+      "verified": true,
+      "notes": "659:84 conditions the Governor's certificate of ELECTION on expiry of recount/appeal times but sets no date; no statute mentions the 3 U.S.C. 5 certificate of ascertainment, hence federal_only. 'after' lists the recount application window, the recount declaration and the 3-day BLC appeal window ('time for any recount or appeal to the ballot law commission ... has expired'); whether the certificate must also await a pending BLC decision or Supreme Court appeal is unclear. The 'appeal to ... superior court' has no statutory time limit (see conflicts)."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors meet in the State House in Concord on the day fixed by law",
+      "kind": "admin",
+      "after": [],
+      "deadline": {"type": "federal", "rule": "electors meeting"},
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "RSA 660:27",
+      "url": "https://www.gencourt.state.nh.us/rsa/html/LXIII/660/660-27.htm",
+      "quote": "The electors of the president and vice-president shall meet in the state house in Concord on the day fixed by law and, by 12 o'clock at midday, shall give notice to the governor and council of the number of electors present who accept the office.",
+      "verified": true,
+      "notes": "660:28: if electors are not chosen 'by reason of 2 or more persons having an equal number of votes, the electors present who do accept, in the presence of the governor and council, shall forthwith choose by ballot the number needed' (tie resolved at the meeting itself)."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "RSA 659:84: certificates issue 'When the time for any recount or appeal to the ballot law commission or superior court has expired or when all candidates ... have waived in writing a recount and an appeal, whichever is first'. No statute sets a time for an appeal to the superior court, and RSA 665:8, II preserves 'recourse to the superior court on other questions'.",
+  "worst_case_notes": "Absentee/UOCAVA receipt E (5 p.m.) -> town returns to SoS by 8 a.m. E+1 (SoS may order otherwise) -> SoS canvass/declaration: no deadline (659:81) -> recount application by Friday after election E+3 (660:1) -> recount begins by Wednesday after deadline E+8 (660:4) -> recount completion: NO deadline (660:5 suspension until discrepancy resolved; 660:17-c audit after) -> SoS declaration: no deadline -> BLC appeal within 3 days (665:8, II) -> BLC decides 'forthwith', no deadline -> Supreme Court appeal within 5 days of BLC decision (665:16, expressly includes presidential electors) -> Supreme Court: no deadline -> Governor's certificate of election only after recount/appeal times expire (659:84), with no date and no reference to the federal deadline. With courts/administration instantaneous the chain ends about E+11 (E+8 recount start, +3 BLC appeal window), +5 more if a Supreme Court appeal follows a BLC decision; with no statutory limits the chain is unbounded. No presidential-specific 'complete by the safe-harbor/ECRA date' clause exists anywhere in RSA 659/660/665.",
+  "conflicts": [
+    {
+      "description": "Certificate condition can never be satisfied by expiry: the Governor's certificate for presidential electors waits until 'the time for any ... appeal to the ... superior court has expired', but no statute fixes any time for an appeal or action in superior court (665:8, II merely preserves recourse to it). Absent written waivers by all candidates, the statutory trigger for the certificate is undefined, and nothing ties it to the 3 U.S.C. 5 deadline.",
+      "citations": ["RSA 659:84", "RSA 665:8, II"],
+      "quotes": [
+        "When the time for any recount or appeal to the ballot law commission or superior court has expired or when all candidates for an office whose names were placed on the official state general election ballot have waived in writing a recount and an appeal, whichever is first",
+        "Nothing contained in this paragraph shall be construed to bar any person from recourse to the superior court on other questions, within the jurisdiction of such court, relating to the legality or regularity of general elections or the results thereof."
+      ]
+    },
+    {
+      "description": "Recount, BLC and Supreme Court stages have no completion deadlines and no presidential-elector override, so a recount (which the certificate must await) can lawfully run past E+36 and the E+41 judicial-relief date. The recount may be suspended 'until the discrepancy is resolved', the BLC decides 'forthwith', and the Supreme Court has no deadline.",
+      "citations": ["RSA 660:4", "RSA 660:5", "RSA 665:8, II", "RSA 665:16"],
+      "quotes": [
+        "which shall be no later than the Wednesday following the deadline for requesting a recount.",
+        "the secretary of state shall suspend the recount until the discrepancy is resolved, at which time the secretary of state shall continue the recount.",
+        "The ballot law commission shall forthwith meet, hear, and decide such appeal",
+        "The supreme court may hold a special session to consider such appeal if it considers such action necessary."
+      ]
+    },
+    {
+      "description": "Recount application deadline can precede the canvass it challenges: the application is due 'no later than the Friday following the election' (E+3), while the Secretary of State's declaration (from which a candidate learns whether he is 'declared elected' and the margin) has no deadline (659:81). A recount request may thus be due before the declaration on which eligibility (margin < 20% of the vote vs. 'a candidate declared elected') depends.",
+      "citations": ["RSA 660:1", "RSA 659:81"],
+      "quotes": [
+        "provided that the difference between the votes cast for the applying candidate and a candidate declared elected is less than 20 percent of the total ballots cast in the towns which comprise the office to be recounted. The application shall be made in writing to the secretary of state and shall be submitted no later than the Friday following the election.",
+        "when the secretary of state has received the returns for an office from all towns or wards comprising the elective district for that office, he shall examine, record and total such returns and shall declare elected"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {"act": "2022, 262:1", "year": 2022, "summary": "Enacted RSA 660:17-b (audit of presidential and other top-of-ticket votes on ballots involved in state-representative recounts).", "citation": "RSA 660:17-b"},
+    {"act": "2024, 163:3; 2024, 378:10", "year": 2024, "summary": "Enacted 660:17-c (recount and audit procedures; audit after recount, no deadline); repealed 660:17-a (eff. Nov. 11, 2024).", "citation": "RSA 660:17-a, 660:17-c"},
+    {"act": "2025, 102:4-7", "year": 2025, "summary": "Amended RSA 660:1, 660:2, 660:3, 660:6 (eff. June 17, 2025): recount eligibility margin (< 20% of ballots cast), fee schedule incl. President, application by the Friday after the election, refund rules. No completion deadline added.", "citation": "RSA 660:1-660:6"},
+    {"act": "2025, 23:1-2", "year": 2025, "summary": "Amended 660:17-b and 660:17-c.", "citation": "RSA 660:17-b, 660:17-c"},
+    {"act": "2026, 44:12", "year": 2026, "summary": "Moves the BLC's primary-objection meeting from the third Thursday of September to the third Thursday of June (eff. Jan. 1, 2028); does not affect general-election recount appeals.", "citation": "RSA 665:5, I"}
+  ],
+  "open_questions": [
+    "Whether RSA 659:84's 'time for any recount ... has expired' requires the Governor to await a pending recount, BLC decision, or Supreme Court appeal (as opposed to expiry of the filing windows) is not settled by the text.",
+    "No statute addresses the certificate of ascertainment under 3 U.S.C. 5; 659:84 concerns certificates of election. Treated as federal_only.",
+    "Exact pre-2025 wording of RSA 660:1 (application deadline and margin) was not compared; only the current text was read.",
+    "No statutory election-contest procedure for presidential electors was found (superior court general jurisdiction only)."
+  ]
+}

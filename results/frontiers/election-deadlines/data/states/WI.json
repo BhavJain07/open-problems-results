@@ -1,0 +1,515 @@
+{
+  "state": "WI",
+  "name": "Wisconsin",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "2023-24 Wisconsin Statutes updated through 2025 Wis. Act 247 (published 12-4-26), docs.legis.wisconsin.gov; includes 2025 Wis. Act 214 (ECRA compliance, enacted Apr. 8 2026, published Apr. 9 2026)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "Wis. Stat. § 990.001(4)(a)-(d)",
+    "url": "https://docs.legis.wisconsin.gov/document/statutes/990.001(4)",
+    "quote": "(a) The time within which an act is to be done or proceeding had or taken shall be computed by excluding the first day and including the last ... (b) If the last day within which an act is to be done or proceeding had or taken falls on a Sunday or legal holiday the act may be done or the proceeding had or taken on the next secular day.",
+    "notes": "990.001 is a general rule of construction for all statutes (incl. chs. 5-12) unless inconsistent with the manifest intent. Rollover under (b) is only for Sunday/legal holiday; Saturday rolls over only for filings with an office closed on Saturday (990.001(4)(c)). 'Business day' is used in 9.01 but is not defined in ch. 5 (s. 5.02) or s. 990.01; assumed Mon-Fri excluding s. 995.20 holidays. Many presidential deadlines are expressed in hours/days 'after' with explicit clock times (e.g. 5 p.m., 9 a.m., 3 p.m.)."
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday; no Saturday rule",
+      "citation": "Wis. Stat. § 995.20",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/995.20"
+    },
+    {
+      "name": "Thanksgiving",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "Wis. Stat. § 995.20",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/995.20"
+    },
+    {
+      "name": "Christmas",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday; no Saturday rule",
+      "citation": "Wis. Stat. § 995.20",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/995.20"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday; no Saturday rule",
+      "citation": "Wis. Stat. § 995.20",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/995.20"
+    },
+    {
+      "name": "General election day",
+      "rule": "day of the general election in November (E)",
+      "observed": "none",
+      "citation": "Wis. Stat. § 995.20",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/995.20"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Absentee ballots (domestic and military/overseas) must be delivered to polling place by 8 p.m. on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Wis. Stat. § 6.87(6)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/6.87(6)",
+      "quote": "The ballot shall be returned so it is delivered to the polling place no later than 8 p.m. on election day. ... Any ballot not mailed or delivered as provided in this subsection may not be counted.",
+      "verified": true,
+      "notes": "No post-election receipt window for UOCAVA ballots found in s. 6.87; same 8 p.m. election-day deadline."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military/overseas absentee ballots: same 8 p.m. election-day receipt deadline",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Wis. Stat. § 6.87(6)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/6.87(6)",
+      "quote": "The ballot shall be returned so it is delivered to the polling place no later than 8 p.m. on election day.",
+      "verified": true,
+      "notes": "s. 6.221 (special procedures) page returned 404; no separate UOCAVA late-receipt rule located."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Provisional voter must supply proof of identification by noon on the Friday after a presidential election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "absolute",
+        "rule": "Friday after E (E+3), noon"
+      },
+      "presidential_specific": true,
+      "citation": "Wis. Stat. § 6.97(3)(b)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/6.97(3)(b)",
+      "quote": "the elector bears the burden of correcting the omission by providing the proof of identification at the polling place before the closing hour or at the office of the municipal clerk or board of election commissioners no later than 4 p.m. on the Friday after the election, or no later than noon on the Friday after a presidential election.",
+      "verified": true,
+      "notes": "Board of canvassers then meets 'no later than noon on the Friday after a presidential election' to count qualified provisional ballots (s. 6.97(4)). Amended by 2025 Wis. Act 214."
+    },
+    {
+      "id": "municipal_canvass",
+      "label": "Municipal board of canvassers begins canvass no later than noon Friday after a presidential election",
+      "kind": "admin",
+      "after": [
+        "mail_receipt"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "Friday after E (E+3), noon (begin)"
+      },
+      "presidential_specific": true,
+      "citation": "Wis. Stat. § 7.53(2)(d)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/7.53(2)(d)",
+      "quote": "The canvass shall begin no earlier than the time that the municipal board of canvassers receives the returns from all polling places in the municipality on election night and no later than 9 a.m. on the Monday after the election, except that, for a presidential election, the canvass shall begin no later than noon on the Friday after the election.",
+      "verified": true,
+      "notes": "Text read in 2025 Wis. Act 214 as enacted (sources/WI/2025_Wis_Act_214.txt). Deadline is for beginning; no statutory completion deadline for municipal canvass other than downstream county deadlines."
+    },
+    {
+      "id": "county_canvass_begin",
+      "label": "County board of canvassers opens and examines returns not later than noon on Saturday after a presidential election",
+      "kind": "admin",
+      "after": [
+        "municipal_canvass",
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "Saturday after E (E+4), noon (begin)"
+      },
+      "presidential_specific": true,
+      "citation": "Wis. Stat. § 7.60(3)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/7.60(3)",
+      "quote": "Not later than 9 a.m. on the Tuesday after each election the county board of canvassers shall open and publicly examine the returns, except that, for a presidential election, the board of canvassers shall open and publicly examine the returns not later than noon on the Saturday after the election.",
+      "verified": true,
+      "notes": "For presidential elections the county board 'may adjourn only to the extent permitted by the commission' (s. 7.60(3))."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County clerk delivers certified county statement to Elections Commission",
+      "kind": "admin",
+      "after": [
+        "county_canvass_begin"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "citation": "Wis. Stat. § 7.60(5)(a)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/7.60(5)(a)",
+      "quote": "The county clerk shall deliver or transmit the certified statement to the elections commission no later than 7 days after a presidential election.",
+      "verified": true,
+      "notes": "If not received by the 8th day after a presidential election, the Commission chair must give written notice and then sue (s. 7.70(1)(b)). If by E+21 a county still has not certified, the chair canvasses the unofficial municipal returns (s. 7.70(3)(i))."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Commission chair concludes state canvass and makes certifications and determinations for presidential election",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 21,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "citation": "Wis. Stat. § 7.70(3)(cm)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/7.70(3)(cm)",
+      "quote": "For a presidential election, the chairperson of the commission or the chairperson's designee shall conclude the state canvass and make his or her certifications and determinations no later than 21 days after the date of the presidential election.",
+      "verified": true,
+      "notes": "Created by 2025 Wis. Act 214. s. 7.70(3)(a) (Dec. 1 deadline) now reads 'Except for a presidential election'."
+    },
+    {
+      "id": "recount_request",
+      "label": "Last day (5 p.m.) to petition for a presidential recount: first business day after the Commission receives the last county statement",
+      "kind": "party",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 1,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only an 'aggrieved party' (trails by <= 1% of total votes when > 4,000 cast) may petition; fee waived if margin <= 0.25%",
+      "citation": "Wis. Stat. § 9.01(1)(a)1.",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(1)(a)1.",
+      "quote": "With regard to an election for president, the petitioner shall file the petition not later than 5 p.m. on the first business day following the day on which the commission receives the last statement from a county board of canvassers for the election following canvassing of all valid provisional ballots.",
+      "verified": true,
+      "notes": "No automatic recount in Wisconsin. With county statements due E+7, the window closes at 5 p.m. E+8 (if E+8 is a business day). The anchor is actual receipt, not the statutory due date, so a late county delays the window."
+    },
+    {
+      "id": "recount_counter_petition",
+      "label": "Opposing presidential candidate may petition to recount remaining wards (5 p.m. day after original petition)",
+      "kind": "party",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if original petition covers part of the state",
+      "citation": "Wis. Stat. § 9.01(4)(b)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(4)(b)",
+      "quote": "The petition shall be filed not later than 5 p.m. on the day after the original petition is filed under sub. (1). The proper board of canvassers shall reconvene at 9 a.m. on the 2nd day following the filing of the petition ... Returns from a recount under this paragraph shall be transmitted to the office of the commission as soon as possible but in no case later than 9 days after the date of the original order",
+      "verified": true,
+      "notes": "Returns for counter-petition wards are tied to the original order date, so they do not extend the chain."
+    },
+    {
+      "id": "recount_order",
+      "label": "Commission orders county recount on same day as valid petition and fee received; county boards convene by 9 a.m. on 3rd day after order",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount petitioned",
+      "citation": "Wis. Stat. § 9.01(1)(ar)4.",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(1)(ar)4.",
+      "quote": "the commission shall immediately, on the same day on which the commission receives the petition and payment, order the proper county boards of canvassers to commence the recount. ... County boards of canvassers shall convene no later than 9 a.m. on the 3rd day after the receipt of an order and may not adjourn until the recount is completed in the county, except to the extent permitted by the commission.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_county_returns",
+      "label": "County recount returns transmitted to Commission no later than 9 days after the recount order",
+      "kind": "admin",
+      "after": [
+        "recount_order"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_order",
+        "n": 9,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount petitioned",
+      "citation": "Wis. Stat. § 9.01(1)(ar)4.",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(1)(ar)4.",
+      "quote": "Returns from a recount ordered by the commission under this subdivision shall be transmitted to the office of the commission as soon as possible but in no case later than 9 days after the date of the order under this subdivision directing the recount.",
+      "verified": true,
+      "notes": "Worst case E+8+9 = E+17."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Commission chair examines recount returns and determines results by 9 a.m. on 3rd business day after receipt",
+      "kind": "admin",
+      "after": [
+        "recount_county_returns"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_county_returns",
+        "n": 3,
+        "unit": "business",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if recount petitioned",
+      "citation": "Wis. Stat. § 9.01(5)(c)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(5)(c)",
+      "quote": "If the commission chairperson or the chairperson's designee receives such results, the chairperson or designee shall publicly examine the returns and determine the results not later than 9 a.m. on the 3rd business day following receipt, but if that day is earlier than the latest day permitted for that election under s. 7.70 (3) (a), the commission chairperson or designee may examine the returns and determine the results not later than the day specified in s. 7.70 (3) (a).",
+      "verified": true,
+      "notes": "Worst case: returns Fri E+17 -> 9 a.m. Wed E+22 in 2028, 2032 and 2036. See conflicts: the 7.70(3)(a) cross-reference excludes presidential elections."
+    },
+    {
+      "id": "recount_judicial",
+      "label": "Aggrieved presidential candidate appeals recount determination to circuit court within one business day",
+      "kind": "party",
+      "after": [
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_complete",
+        "n": 1,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount held",
+      "citation": "Wis. Stat. § 9.01(6)(am)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(6)(am)",
+      "quote": "For a presidential election, within one business day after the completion of the recount determination by the commission chairperson or the chairperson's designee whenever a determination is made by the chairperson or designee, any candidate aggrieved by the recount may appeal to circuit court.",
+      "verified": true,
+      "notes": "The appeal is heard by a circuit (reserve) judge that the chief justice appoints in advance on the first Monday in November (s. 9.01(6)(b))."
+    },
+    {
+      "id": "recount_circuit_decision",
+      "label": "Circuit court determines presidential recount appeal no later than 7 days after appeal filed",
+      "kind": "court",
+      "after": [
+        "recount_judicial"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_judicial",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount appealed",
+      "citation": "Wis. Stat. § 9.01(7)(b)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(7)(b)",
+      "quote": "For an appeal regarding a presidential election, the court shall determine the matter no later than 7 days after the day on which the appeal is filed.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_supreme_appeal_file",
+      "label": "Appeal of circuit court recount order directly to Wisconsin Supreme Court no later than one day after entry",
+      "kind": "party",
+      "after": [
+        "recount_circuit_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_circuit_decision",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount appealed",
+      "citation": "Wis. Stat. § 9.01(9)(am)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(9)(am)",
+      "quote": "With regard to a presidential election, no later than one day after entry of the order of the circuit court, a party aggrieved by the order may appeal directly to the supreme court. The exclusive judicial remedy for review of any decision or order of the circuit court with regard to a recount in a presidential election shall be by appeal to the supreme court.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_supreme_decision",
+      "label": "Supreme Court decides 'as soon as possible'; only an order issued by the day before electors meet can require a superseding certificate",
+      "kind": "court",
+      "after": [
+        "recount_supreme_appeal_file"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "day before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount appealed to supreme court",
+      "citation": "Wis. Stat. § 9.01(9)(cm)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(9)(cm)",
+      "quote": "the supreme court shall make a determination of the issues on appeal as soon as possible. If the supreme court issues an order no later than the day before the date on which the presidential electors are to convene under s. 7.75 (1) that requires the governor to issue a superseding certificate ... the governor shall issue that superseding certificate by 9 a.m. on the date on which the presidential electors are to convene",
+      "verified": true,
+      "notes": "The statute sets no hard decision deadline ('as soon as possible'). The day-before-meeting date (E+41) is a cutoff on the order's effect: if no order issues by then, the original certificate is conclusive."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment (no later than 6th day before electors meet; must wait for recount completion or 3 p.m. on that day, whichever first)",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "citation": "Wis. Stat. § 7.70(5)(b)1.-2.",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/7.70(5)(b)",
+      "quote": "the governor shall issue the certificate ... no later than the 6th day before the date on which the presidential electors are to convene under s. 7.75 (1) ... if a valid recount petition is filed under s. 9.01 (1), the governor may not issue the certificate required under subd. 1. until the completion and certification of the recount or until 3 p.m. on the 6th day before the date on which the presidential electors are to convene",
+      "verified": true,
+      "notes": "Also: 'The governor shall issue and transmit the certificate no later than 2 days after the commission prepares the certificate'. Pending recount or recount appeal 'has no effect on the governor's duty' to issue by E+36 (subd. 2.)."
+    },
+    {
+      "id": "late_recount_original_action",
+      "label": "Recount finished after 3 p.m. E+36 but by E+40 and changes the winner: petition for original action in Supreme Court within 24 hours; order by 4 p.m. E+41",
+      "kind": "court",
+      "after": [
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "day before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount not completed before 3 p.m. on E+36 but completed by E+40 and alters winners",
+      "citation": "Wis. Stat. § 9.01(9m)(b)-(d)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(9m)",
+      "quote": "If the supreme court issues an order in an appeal filed under par. (b) no later than 4 p.m. on the day before the date on which the presidential electors are to convene under s. 7.75 (1) that requires the governor to issue a superseding certificate of ascertainment ... the governor shall issue the superseding certificate of ascertainment no later than the day before the date on which the presidential electors are to convene",
+      "verified": true,
+      "notes": "(9m)(b): 'The appeal shall be filed no later than 24 hours after the commission chairperson or the chairperson's designee enters his or her determination'. (9m)(f) makes this the exclusive judicial remedy for recounts not completed before 3 p.m. on E+36."
+    },
+    {
+      "id": "governor_superseding_certificate",
+      "label": "Governor issues superseding certificate by 9 a.m. on the electors' meeting day (after Supreme Court order under 9.01(9)(cm), or a recount completed by E+40 that changes the winner under (9m)(e))",
+      "kind": "admin",
+      "after": [
+        "recount_supreme_decision"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "only if Supreme Court orders it, or a recount completed by E+40 alters the winners",
+      "citation": "Wis. Stat. § 9.01(9m)(e); § 7.70(5)(b)3.",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/9.01(9m)(e)",
+      "quote": "the governor shall issue a superseding certificate of ascertainment of appointment of electors that reflects the determination of the recount by 9 a.m. on the date on which the presidential electors are to convene under s. 7.75 (1).",
+      "verified": true,
+      "notes": "Under (9m)(e) no court order is required, so this superseding certificate would not come from 'judicial relief' within 3 U.S.C. 5(c)(1)(B). State law nonetheless calls it 'conclusive' (s. 7.70(5)(b)3.). This is a state-federal mismatch, not an internal one."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors meet at state capitol at noon on first Tuesday after 2nd Wednesday in December",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "first Tuesday after the second Wednesday in December (= E+42)"
+      },
+      "presidential_specific": true,
+      "citation": "Wis. Stat. § 7.75(1)",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/7.75(1)",
+      "quote": "The electors for president and vice president shall meet at the state capitol following the presidential election at 12:00 noon the first Tuesday after the 2nd Wednesday in December to cast and transmit their electoral votes pursuant to 3 USC 7 to 11.",
+      "verified": true,
+      "notes": "Changed from 'first Monday' by 2025 Wis. Act 214; matches 3 U.S.C. 7."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "Wis. Stat. § 9.01(11) (recount is the exclusive judicial remedy); § 7.70(5)(b)2. (a pending recount or recount appeal has no effect on the duty to certify by E+36; the certificate waits only until the recount is complete or 3 p.m. on E+36, whichever comes first)",
+  "worst_case_notes": "2028 (E=Nov 7): ballots 8 p.m. E. Provisional cure by noon Fri E+3. Municipal canvass begins by noon E+3. County canvass opens by noon Sat E+4. County statements due E+7 (Nov 14). Recount petition due 5 p.m. E+8 (Nov 15), ordered the same day. County recount returns due E+17 (Fri Nov 24). Chair's recount determination due 9 a.m. on the 3rd business day after: E+22 (Wed Nov 29). The separate state canvass deadline is E+21 (Nov 28). Circuit appeal due within 1 business day: E+23 (Nov 30). Circuit decision within 7 days: E+30 (Dec 7). Supreme Court appeal within 1 day: E+31 (Dec 8). Supreme Court decides 'as soon as possible'; an order counts only if issued by E+41 (Dec 18). Governor's certificate due E+36 (Dec 13); superseding certificate by 9 a.m. E+42 (Dec 19). 2032 (E=Nov 2): the same offsets apply (E+17 = Fri Nov 19, E+22 = Wed Nov 24, E+23 = Thu Nov 25 is Thanksgiving, so the circuit appeal rolls to Fri Nov 26 = E+24). 2036 (E=Nov 4): E+17 = Fri Nov 21, E+22 = Wed Nov 26, E+23 = Thanksgiving, so the circuit appeal rolls to E+24. The worst-case chain still ends about E+33, before E+36. These dates assume counties meet E+7; the petition window is keyed to actual receipt of the last county statement, which statute does not cap (see open_questions). There is no election contest for presidential electors. Holiday note: in 2036 E+7 (Tue Nov 11) is Veterans Day, a s. 995.20 legal holiday. Under s. 990.001(4)(b) the E+7 county-statement deadline would roll to E+8, and the recount petition deadline (1st business day after receipt) to E+9. The chain still ends well before E+36.",
+  "conflicts": [
+    {
+      "description": "Dangling cross-reference. The recount-determination timing in 9.01(5)(c) lets the chair go past the 3-business-day limit up to 'the latest day permitted for that election under s. 7.70(3)(a)'. But 2025 Wis. Act 214 amended 7.70(3)(a) to begin 'Except for a presidential election', and moved the presidential canvass deadline (E+21) to 7.70(3)(cm). For presidential recounts the extension clause therefore has no operative date. Minor drafting gap.",
+      "citations": [
+        "Wis. Stat. § 9.01(5)(c)",
+        "Wis. Stat. § 7.70(3)(a)",
+        "Wis. Stat. § 7.70(3)(cm)"
+      ],
+      "quotes": [
+        "but if that day is earlier than the latest day permitted for that election under s. 7.70 (3) (a), the commission chairperson or designee may examine the returns and determine the results not later than the day specified in s. 7.70 (3) (a).",
+        "Except for a presidential election, the chairperson of the commission ... shall publicly canvass the returns and make his or her certifications and determinations on or before ... the first day of December following a general election"
+      ]
+    },
+    {
+      "description": "Recount timing can overrun the presidential state-canvass deadline. With county statements in on E+7, the recount petition is due E+8, county recount returns by E+17, and the chair's recount determination by the 3rd business day after receipt, i.e. E+22 in 2028, 2032 and 2036. 7.70(3)(cm) requires the chair to 'conclude the state canvass and make his or her certifications and determinations' by E+21. 9.01(1)(ar)4. says the chair 'may not make a determination in the presidential election if a recount ... is pending', but its only exception is keyed to the E+36 certificate deadline, not to E+21. So the chair can be legally required to determine by E+21 while legally barred from determining on a recount still pending until E+22. Probably reconcilable through the 'except' clause (the original canvass may proceed), but the texts set different dates for the 'determination' in the presidential election.",
+      "citations": [
+        "Wis. Stat. § 7.70(3)(cm)",
+        "Wis. Stat. § 9.01(1)(ar)4.",
+        "Wis. Stat. § 9.01(5)(c)"
+      ],
+      "quotes": [
+        "For a presidential election, the chairperson ... shall conclude the state canvass and make his or her certifications and determinations no later than 21 days after the date of the presidential election.",
+        "The commission chairperson or the chairperson's designee may not make a determination in the presidential election if a recount of the presidential election is pending before any county board of canvassers for that election, except that ... nothing in this subdivision shall prevent the commission chairperson ... from making a determination ... by the 6th day before the date on which the presidential electors are to convene"
+      ]
+    },
+    {
+      "description": "The late-recount cutoff is always a Sunday, and the general time rule can move it to Monday. 9.01(9m)(b) and (e) depend on a recount being 'completed by the 2nd day before' the electors convene. Since the meeting (E+42) is a Tuesday, that day (E+40) is always a Sunday. 990.001(4)(b) lets an act due on a Sunday be done on the next secular day, Monday E+41. But (9m)(b)-(d) then require a Supreme Court filing within 24 hours of the recount determination and a court order by 4 p.m. on E+41, the same day. Whether 990.001(4)(b) reaches these clock-time deadlines is unclear.",
+      "citations": [
+        "Wis. Stat. § 9.01(9m)(b),(d),(e)",
+        "Wis. Stat. § 990.001(4)(b)",
+        "Wis. Stat. § 7.75(1)"
+      ],
+      "quotes": [
+        "If a recount in a presidential election is not completed before 3 p.m. on the 6th day before the date on which the presidential electors are to convene under s. 7.75 (1), but is completed by the 2nd day before the date on which the presidential electors are to convene",
+        "If the last day within which an act is to be done or proceeding had or taken falls on a Sunday or legal holiday the act may be done or the proceeding had or taken on the next secular day."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "2025 Wis. Act 214 (2025 Assembly Bill 374)",
+      "year": 2026,
+      "summary": "ECRA compliance (enacted Apr. 8 2026, published Apr. 9 2026). Presidential-specific deadlines: provisional cure by noon Fri E+3; municipal canvass begins by noon Fri; county canvass opens by noon Sat; county statements due E+7; state canvass due E+21; recount petition due 1st business day after the last county statement; same-day recount order and 9-day county recount; circuit appeal within 1 business day, decided within 7 days; direct Supreme Court appeal within 1 day; governor's certificate by the 6th day before electors meet; superseding-certificate rules in 9.01(9)(cm) and (9m); electors meet the first Tuesday after the 2nd Wednesday in December; the Commission must publish a deadline table (5.05(19)).",
+      "citation": "2025 Wis. Act 214; Wis. Stat. §§ 5.05(19), 6.97, 7.53, 7.60, 7.70, 7.75, 9.01"
+    }
+  ],
+  "open_questions": [
+    "'Business day' (ss. 9.01(1)(a)1., 9.01(5)(c), 9.01(6)(am)) is not defined in s. 5.02 or s. 990.01. Assumed Mon-Fri excluding s. 995.20 legal holidays. The day after Thanksgiving is not a Wisconsin legal holiday.",
+    "The recount petition deadline runs from the Commission's actual receipt of the last county statement, not from the E+7 due date. Statute sets no outer limit if a county is late; s. 7.70(3)(i) only lets the chair use unofficial returns from E+21. A late county could push the recount chain past E+36, in which case 9.01(9m) applies.",
+    "s. 990.001(4)(b) Sunday/holiday rollover could extend the 7-day circuit-court decision deadline and the 1-day Supreme Court appeal deadline. Whether it applies to court-decision deadlines is unclear.",
+    "2025 Wis. Act 214 contains no explicit effective-date section in the retrieved text. By default it took effect the day after publication (Apr. 10 2026); s. 991.11 was not retrieved to confirm.",
+    "s. 6.221 (UOCAVA special procedures) URL returned 404 on the official site; no separate late-receipt deadline for military/overseas ballots was found in s. 6.87."
+  ]
+}

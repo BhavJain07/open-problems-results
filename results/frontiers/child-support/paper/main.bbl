@@ -1,0 +1,117 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ALmemo}
+{Alabama Advisory Committee on Child Support Guidelines}, \emph{{Memorandum on
+  self-support reserve options}}, alacourt.gov, 31 December 2020, 2020.
+
+\bibitem{Bartfeld}
+Judith Bartfeld, \emph{{Shared Placement in {W}isconsin: An Overview of Trends,
+  Child Support Guidelines, Payments and Cost-Sharing, and Economic
+  Implications}}, Institute for Research on Poverty, University of
+  Wisconsin--Madison, April 2025, revised July 2025, 2025.
+
+\bibitem{CAdcss}
+{California Department of Child Support Services}, \emph{{Guideline calculator:
+  2025 federal tax changes (notice of decertification by the Judicial Council,
+  13 December 2025)}}, dcss.ca.gov, 24 December 2025, 2025.
+
+\bibitem{MAworksheet}
+campbefs, \emph{{The {M}assachusetts child support worksheet, line by line}},
+  GitHub repository campbefs/checktheworksheet, 2026.
+
+\bibitem{CancianCostanzo}
+Maria Cancian and Molly Costanzo, \emph{{Comparing income-shares and
+  percentage-of-income child support guidelines}}, Children and Youth Services
+  Review \textbf{96} (2019), 451--462.
+
+\bibitem{ILconv}
+{Illinois Department of Healthcare and Family Services}, \emph{{2026 Gross to
+  Net Income Conversion Table Using Standardized Tax Amounts}}, 2026.
+
+\bibitem{Kulldorff}
+Martin Kulldorff and Jay Bhattacharya, \emph{{A Child Support Framework
+  Accounting for Parenting Time and Half-Siblings}}, Working Paper 29411,
+  National Bureau of Economic Research, 2021.
+
+\bibitem{NYchart}
+{New York State Office of Temporary and Disability Assistance}, \emph{{Child
+  Support Standards Chart, {LDSS}-4515 (Rev. 03/26), released 1 March 2026}},
+  2026.
+
+\bibitem{FLreview}
+Stefan Norrbin, David Macpherson, Paul Beaumont, and Simona Andrei,
+  \emph{{Quadrennial Review of the {F}lorida Child Support Guidelines, Expanded
+  Version}}, Report to the Florida Legislature, Florida State University, 1
+  February 2026, 2026.
+
+\bibitem{TXcharts}
+{Office of the Attorney General of Texas}, \emph{{2026 Tax Charts (pursuant to
+  Tex. Fam. Code \S~154.061(b))}},
+  csapps.oag.texas.gov/system/files/2026-01/final\_2026\_taxcharts.pdf, 2026.
+
+\bibitem{TXcalc}
+{Office of the Attorney General of Texas, Child Support Division},
+  \emph{{Monthly Child Support Calculator}},
+  csapps.oag.texas.gov/monthly-child-support-calculator, page and JavaScript
+  retrieved 12 December 2026, 2026.
+
+\bibitem{OHreview}
+{Ohio Department of Job and Family Services}, \emph{{2023 Child Support
+  Guidelines Review: Report to the General Assembly}}, 2023.
+
+\bibitem{CAfc}
+{State of California}, \emph{{Family Code \S~4055 (operative 1 September 2024,
+  as amended by {SB}~343, Stats.~2023)}}, 2024.
+
+\bibitem{FLstat}
+{State of Florida}, \emph{{Florida Statutes \S~61.30, Child support guidelines;
+  retroactive child support}}, leg.state.fl.us, accessed 12 December 2026,
+  2026.
+
+\bibitem{ILstat}
+{State of Illinois}, \emph{{750 ILCS 5/505, text before and after amendment by
+  {P.A.}~104-733 (eff.~1 January 2027)}}, ilga.gov, accessed 12 December 2026,
+  2026.
+
+\bibitem{OHrc}
+{State of Ohio}, \emph{{Ohio Revised Code \S\S~3119.021, 3119.05, 3119.051}},
+  codes.ohio.gov, accessed 12 December 2026, 2026.
+
+\bibitem{TXFC}
+{State of Texas}, \emph{{Texas Family Code, Chapter 154,
+  \S\S~154.061--154.130}}, tcss.legis.texas.gov, accessed 12 December 2026,
+  2026.
+
+\bibitem{PArules}
+{Supreme Court of Pennsylvania}, \emph{{Pa.R.Civ.P.~1910.16-2, 1910.16-3,
+  1910.16-4 (231 Pa. Code ch.~1910), current through 56 Pa.B.~6640 (3 October
+  2026)}}, 2026.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{{The {L}ean Mathematical Library}}, In:
+  Proceedings of CPP 2020, ACM, 2020.
+
+\bibitem{USC667}
+{United States Congress}, \emph{{42 U.S.C. \S~667 ({S}tate guidelines for child
+  support awards); 45 C.F.R. \S~302.56 (Guidelines for setting child support
+  orders)}}, 2024.
+
+\bibitem{ILaddendum}
+Jane Venohr, \emph{{2026 Addendum to the {I}llinois Schedule of Basic
+  Obligations and Standardized Net Income Table}}, Center for Policy Research,
+  for Illinois HFS, 13 March 2026, 2026.
+
+\bibitem{NYreview}
+Jane Venohr, Savahanna Matyasic, David Price, and Garett Thies, \emph{{Review
+  of the {N}ew {Y}ork Child Support Guidelines: Summary of Findings from Data
+  Analysis}}, Center for Policy Research, report to NYS OTDA, Dec.~31, 2022,
+  revised Oct.~9, 2023, 2023.
+
+\end{thebibliography}

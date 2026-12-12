@@ -1,0 +1,33 @@
+== python-aqi 1.1.0, EPA_2024 vs App. G (half-up, TAD rules) ==
+  O3_8h   tie: half-even: 5 e.g. [('0.072', 105, 104), ('0.076', 119, 118), ('0.08', 133, 132), ('0.084', 147, 146), ('0.153', 251, 250)]
+  O3_1h   agrees on the whole grid
+  PM25    agrees on the whole grid
+  PM10    agrees on the whole grid
+  CO      tie: half-even: 2 e.g. [('1.1', 13, 12), ('3.3', 38, 37)]
+  NO2     agrees on the whole grid
+  SO2_1h  SO2 1-h >= 305 computed on 24-h rows [category differs]: 700 e.g. [('305', 200, 201), ('306', 200, 201), ('307', 200, 202), ('308', 200, 202), ('309', 200, 202)]
+
+== python-aqi MEP_2012 / MEP_2026 vs HJ 633-2012 / HJ 633-2026 (exact, ceil) ==
+  HJ 633-2012: 28010 points, 0 disagreements []
+  HJ 633-2026: 28010 points, 0 disagreements []
+
+== aqicalc 0.0.8.1 (ambeelabs fork) ==
+  EPA PM25: category differs from 2024 App. G at 530 grid points, e.g. [('9.1', 51, 'Moderate', 38, 'Good'), ('9.2', 51, 'Moderate', 38, 'Good'), ('9.3', 51, 'Moderate', 39, 'Good'), ('10', 53, 'Moderate', 42, 'Good')]
+  EPA O3_8h: category differs from 2024 App. G at 30 grid points, e.g. [('0.055', 51, 'Moderate', 47, 'Good'), ('0.056', 54, 'Moderate', 47, 'Good'), ('0.057', 58, 'Moderate', 48, 'Good'), ('0.058', 61, 'Moderate', 49, 'Good')]
+  CPCB: sample values (aqicalc vs CPCB table Eq.1 / CPCB calculator .xls):
+    PM25  30.5: aqicalc -> '30.5'  (-) | xls 50.83 (Satisfactory) | table-Eq1 gap; rows containing: []
+    PM25    45: aqicalc -> Decimal('75')  (Satisfactory) | xls 75.00 (Satisfactory) | table-Eq1 74.66; rows containing: [1]
+    PM25  60.5: aqicalc -> '60.5'  (-) | xls 101.67 (Moderate) | table-Eq1 gap; rows containing: []
+    PM25   250: aqicalc -> Decimal('400')  (Very Poor) | xls 400.00 (Very Poor) | table-Eq1 400.00; rows containing: [4, 5]
+    PM25   251: aqicalc -> '251'  (Poor) | xls 400.77 (Severe) | table-Eq1 gap; rows containing: [5]
+    PM25   300: aqicalc -> '300'  (Poor) | xls 438.46 (Severe) | table-Eq1 gap; rows containing: [5]
+    PM25   400: aqicalc -> '400'  (Very Poor) | xls 515.38 (Severe) | table-Eq1 gap; rows containing: [5]
+    PM25   999: aqicalc -> '999'  (Severe) | xls 976.15 (Severe) | table-Eq1 gap; rows containing: [5]
+    PM10  50.5: aqicalc -> Decimal('50')  (Good) | xls 50.50 (Satisfactory) | table-Eq1 gap; rows containing: []
+    PM10   431: aqicalc -> '431'  (Severe) | xls 401.25 (Severe) | table-Eq1 gap; rows containing: [5]
+    PM10   500: aqicalc -> '500'  (Severe) | xls 487.50 (Severe) | table-Eq1 gap; rows containing: [5]
+    PM10   800: aqicalc -> '800'  (Severe) | xls 862.50 (Severe) | table-Eq1 gap; rows containing: [5]
+    O3  50.5: aqicalc -> '50.5'  (-) | xls 50.50 (Satisfactory) | table-Eq1 gap; rows containing: []
+    O3   749: aqicalc -> '749'  (Severe) | xls 464.75 (Severe) | table-Eq1 gap; rows containing: [5]
+    O3   800: aqicalc -> '800'  (Severe) | xls 474.21 (Severe) | table-Eq1 gap; rows containing: [5]
+    aqi([PM2.5 30.5, PM10 40]) -> None  (a concentration string returned as an index)

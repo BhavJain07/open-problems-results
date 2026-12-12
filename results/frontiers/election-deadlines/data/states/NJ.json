@@ -1,0 +1,248 @@
+{
+  "state": "NJ",
+  "name": "New Jersey",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J. Rev. Stat. § 19:63-22",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received within 144 hours (six days) of the close of the polls if postmarked on or before Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J. Rev. Stat. §19:59-11",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received within 144 hours (six days) of the close of polls on Election Day if postmarked by Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County board canvass",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 15,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J. Rev. Stat. § 19:19-1",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "15 days after the election. (N.J. Rev. Stat. § 19:19-1)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "Board of State Canvassers canvasses votes for electors",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J.S.A. 19:21-1(a)",
+      "url": "https://nj.gov/state/dos-statutes-elections-19-20-29.shtml",
+      "quote": "The Board of State Canvassers shall meet at Trenton as soon as practicable but no later than the 30th day after the day of election, for the purpose of canvassing and estimating the votes cast for each person for whom any vote or votes shall have been cast for one or more members of the United States senate or of the house of representatives, or for electors of president and vice president",
+      "verified": true,
+      "notes": "Text read on the NJ Department of State's reproduction of Title 19 (nj.gov), not the Legislature's own site (lis.njleg.state.nj.us not fetched). Justia's 2013 edition shows '28th day' -- superseded."
+    },
+    {
+      "id": "contest_file",
+      "label": "Election contest petition",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 32,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J.S.A. 19:29-3",
+      "url": "https://nj.gov/state/dos-statutes-elections-19-20-29.shtml",
+      "quote": "The petition contesting any election to public office or approval or disapproval of any proposition shall be filed not later than 32 days after such election ... Any petition of contest may be filed within 12 days after the result of any recount has been determined or announced.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount application to Superior Court judge",
+      "kind": "party",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J.S.A. 19:28-1",
+      "url": "https://nj.gov/state/dos-statutes-elections-19-20-29.shtml",
+      "quote": "the candidate may, within a period of 3 days after the certification of the results of the election, apply to a judge of the Superior Court assigned to the county wherein such district or districts are located, for a recount",
+      "verified": true,
+      "notes": "Which certification (county or state) starts the 3 days is not specified; anchored to county certification. No recount completion deadline found (§ 19:28-3)."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Court-ordered recount by county board",
+      "kind": "court",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J.S.A. 19:28-3",
+      "url": "https://nj.gov/state/dos-statutes-elections-19-20-29.shtml",
+      "quote": "Such judge shall be authorized to order upon such terms as he deems proper a recount of the votes as he may determine, to be publicly made under his direction by the county board.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest trial",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J.S.A. 19:29-4",
+      "url": "https://nj.gov/state/dos-statutes-elections-19-20-29.shtml",
+      "quote": "The judge shall appoint a suitable time for hearing such complaint, not more than 30 nor less than 15 days after the filing of the petition",
+      "verified": true,
+      "notes": "Adjournments up to 30 days allowed (§ 19:29-5). No decision deadline.",
+      "not_before": [
+        {
+          "anchor": "contest_file",
+          "n": 15
+        }
+      ]
+    },
+    {
+      "id": "contest_decision",
+      "label": "Judgment in contest",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline; adjournments up to 30 days (19:29-5)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.J.S.A. 19:29-8",
+      "url": "https://nj.gov/state/dos-statutes-elections-19-20-29.shtml",
+      "quote": "The judge shall pronounce judgment whether the incumbent or any contestant was duly elected, and the person so declared elected will be entitled to his certificate",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor signs general certificate of election of electors",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.J.S.A. 19:22-8(a)",
+      "url": "https://nj.gov/state/dos-statutes-elections-19-20-29.shtml",
+      "quote": "The secretary shall prepare a general certificate of the election of such electors, and lay the same before the Governor, who shall sign his name thereto",
+      "verified": true,
+      "notes": "State law requires delivery to the president of the college of electors 'on the day and at the time and place appointed for the meeting of such college'; no state date for the 3 U.S.C. 5 certificate. Federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text (NJ DOS reproduction): county canvass ~E+15 -> Board of State Canvassers no later than E+30 -> contest petition until E+32 (or 12 days after recount) -> trial 15-30 days after filing, adjournments up to 30 days, no decision deadline. Recount application within 3 days after certification, no completion deadline.",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Requested recount (§ 19:28-1): window not found.",
+    "Contest decision deadline: none found.",
+    "County canvass (N.J.S.A. 19:19-1) not re-verified.",
+    "No presidential-specific contest or safe-harbor clause found in 19:20-19:29."
+  ]
+}

@@ -1,0 +1,257 @@
+{
+ "AK": {
+  "verified_quotes": 13,
+  "found": 13,
+  "missing": []
+ },
+ "AL": {
+  "verified_quotes": 2,
+  "found": 2,
+  "missing": []
+ },
+ "AR": {
+  "verified_quotes": 2,
+  "found": 2,
+  "missing": []
+ },
+ "AZ": {
+  "verified_quotes": 25,
+  "found": 25,
+  "missing": []
+ },
+ "CA": {
+  "verified_quotes": 12,
+  "found": 12,
+  "missing": []
+ },
+ "CO": {
+  "verified_quotes": 10,
+  "found": 10,
+  "missing": []
+ },
+ "CT": {
+  "verified_quotes": 8,
+  "found": 8,
+  "missing": []
+ },
+ "DC": {
+  "verified_quotes": 6,
+  "found": 6,
+  "missing": []
+ },
+ "DE": {
+  "verified_quotes": 8,
+  "found": 8,
+  "missing": []
+ },
+ "FL": {
+  "verified_quotes": 23,
+  "found": 23,
+  "missing": []
+ },
+ "GA": {
+  "verified_quotes": 22,
+  "found": 22,
+  "missing": []
+ },
+ "HI": {
+  "verified_quotes": 2,
+  "found": 2,
+  "missing": []
+ },
+ "IA": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "ID": {
+  "verified_quotes": 2,
+  "found": 2,
+  "missing": []
+ },
+ "IL": {
+  "verified_quotes": 26,
+  "found": 26,
+  "missing": []
+ },
+ "IN": {
+  "verified_quotes": 2,
+  "found": 2,
+  "missing": []
+ },
+ "KS": {
+  "verified_quotes": 5,
+  "found": 5,
+  "missing": []
+ },
+ "KY": {
+  "verified_quotes": 2,
+  "found": 2,
+  "missing": []
+ },
+ "LA": {
+  "verified_quotes": 7,
+  "found": 7,
+  "missing": []
+ },
+ "MA": {
+  "verified_quotes": 4,
+  "found": 4,
+  "missing": []
+ },
+ "MD": {
+  "verified_quotes": 5,
+  "found": 5,
+  "missing": []
+ },
+ "ME": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "MI": {
+  "verified_quotes": 27,
+  "found": 27,
+  "missing": []
+ },
+ "MN": {
+  "verified_quotes": 26,
+  "found": 26,
+  "missing": []
+ },
+ "MO": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "MS": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "MT": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "NC": {
+  "verified_quotes": 29,
+  "found": 29,
+  "missing": []
+ },
+ "ND": {
+  "verified_quotes": 11,
+  "found": 11,
+  "missing": []
+ },
+ "NE": {
+  "verified_quotes": 6,
+  "found": 6,
+  "missing": []
+ },
+ "NH": {
+  "verified_quotes": 22,
+  "found": 22,
+  "missing": []
+ },
+ "NJ": {
+  "verified_quotes": 7,
+  "found": 7,
+  "missing": []
+ },
+ "NM": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "NV": {
+  "verified_quotes": 21,
+  "found": 21,
+  "missing": []
+ },
+ "NY": {
+  "verified_quotes": 30,
+  "found": 30,
+  "missing": []
+ },
+ "OH": {
+  "verified_quotes": 29,
+  "found": 29,
+  "missing": []
+ },
+ "OK": {
+  "verified_quotes": 6,
+  "found": 6,
+  "missing": []
+ },
+ "OR": {
+  "verified_quotes": 7,
+  "found": 7,
+  "missing": []
+ },
+ "PA": {
+  "verified_quotes": 31,
+  "found": 31,
+  "missing": []
+ },
+ "RI": {
+  "verified_quotes": 3,
+  "found": 3,
+  "missing": []
+ },
+ "SC": {
+  "verified_quotes": 7,
+  "found": 7,
+  "missing": []
+ },
+ "SD": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "TN": {
+  "verified_quotes": 0,
+  "found": 0,
+  "missing": []
+ },
+ "TX": {
+  "verified_quotes": 28,
+  "found": 28,
+  "missing": []
+ },
+ "UT": {
+  "verified_quotes": 7,
+  "found": 7,
+  "missing": []
+ },
+ "VA": {
+  "verified_quotes": 32,
+  "found": 32,
+  "missing": []
+ },
+ "VT": {
+  "verified_quotes": 2,
+  "found": 2,
+  "missing": []
+ },
+ "WA": {
+  "verified_quotes": 7,
+  "found": 7,
+  "missing": []
+ },
+ "WI": {
+  "verified_quotes": 26,
+  "found": 26,
+  "missing": []
+ },
+ "WV": {
+  "verified_quotes": 5,
+  "found": 5,
+  "missing": []
+ },
+ "WY": {
+  "verified_quotes": 9,
+  "found": 9,
+  "missing": []
+ }
+}

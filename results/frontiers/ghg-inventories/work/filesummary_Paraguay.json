@@ -1,0 +1,418 @@
+[
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1990,
+"nchecks": 624,
+"nfind": 67,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1991,
+"nchecks": 625,
+"nfind": 59,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1992,
+"nchecks": 625,
+"nfind": 64,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.000000000004
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1993,
+"nchecks": 625,
+"nfind": 56,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1994,
+"nchecks": 624,
+"nfind": 77,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1995,
+"nchecks": 625,
+"nfind": 72,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1996,
+"nchecks": 625,
+"nfind": 81,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1997,
+"nchecks": 643,
+"nfind": 79,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.000000000004
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1998,
+"nchecks": 642,
+"nfind": 74,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1999,
+"nchecks": 642,
+"nfind": 73,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2000,
+"nchecks": 641,
+"nfind": 97,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2001,
+"nchecks": 642,
+"nfind": 99,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2002,
+"nchecks": 638,
+"nfind": 87,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2003,
+"nchecks": 638,
+"nfind": 89,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2004,
+"nchecks": 639,
+"nfind": 83,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2005,
+"nchecks": 630,
+"nfind": 81,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23499.999999999996
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2006,
+"nchecks": 610,
+"nfind": 86,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2007,
+"nchecks": 610,
+"nfind": 80,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.000000000004
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2008,
+"nchecks": 611,
+"nfind": 88,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2009,
+"nchecks": 610,
+"nfind": 83,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2010,
+"nchecks": 611,
+"nfind": 88,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2011,
+"nchecks": 610,
+"nfind": 82,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2012,
+"nchecks": 620,
+"nfind": 87,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2013,
+"nchecks": 620,
+"nfind": 78,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2014,
+"nchecks": 610,
+"nfind": 98,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2015,
+"nchecks": 610,
+"nfind": 86,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2016,
+"nchecks": 611,
+"nfind": 90,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2017,
+"nchecks": 628,
+"nfind": 90,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2018,
+"nchecks": 633,
+"nfind": 88,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2019,
+"nchecks": 630,
+"nfind": 90,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2020,
+"nchecks": 635,
+"nfind": 82,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2021,
+"nchecks": 634,
+"nfind": 96,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+}
+]

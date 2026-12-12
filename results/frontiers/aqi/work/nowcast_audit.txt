@@ -1,0 +1,34 @@
+AirNow-Tech example M1: NowCast 28.409801 -> trunc 142/5 -> AQI 87 Moderate
+AirNow-Tech example M2: NowCast 21.305617 -> trunc 213/10 -> AQI 74 Moderate
+AirNow-Tech example M3: NowCast 32.116512 -> trunc 321/10 -> AQI 94 Moderate
+  (forum prints the M2 denominator but reports the M1 value 28.409801 -> 28.4 -> 87)
+
+== 1. Raising one past hour lowers the NowCast (and the category) ==
+  before: [24, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47]  w=24/47  NowCast=35.7411 -> 357/10 -> AQI 101 (USG)
+  after: [24, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 48]  w=1/2  NowCast=35.4974 -> 177/5 -> AQI 100 (Moderate)
+
+  General fact: with w = min/max > 1/2, d NowCast / d c_max < 0 whenever the max is an old hour and the weighted mean of the other hours exceeds the current reading; see Lean NowCast.lean.
+
+== 2. One missing hour changes the category ==
+  all 12 hours valid: [24, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, 48] w=1/2 NowCast=35.4974 -> AQI 100 (Moderate)
+  oldest (highest) hour missing: [24, 47, 47, 47, 47, 47, 47, 47, 47, 47, 47, --] w=24/47 NowCast=35.7377 -> AQI 101 (USG)
+
+  Same readings, three readings of the missing-hour rule:
+  no witness with three distinct categories in the searched family; pairwise:
+  M1: [12, --, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] NowCast=27.9896 -> AQI 86 (Moderate)
+  M2: [12, --, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] NowCast=20.9905 -> AQI 73 (Moderate)
+  M3: [12, --, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] NowCast=35.9883 -> AQI 102 (USG)
+
+  current hour missing is still reported: [--, 12, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80] -> NowCast 45.9834 -> AQI 127 (USG)
+
+== 3. Degenerate inputs for the TAD weight formula ==
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]: max = 0 -> step 3 divides by zero (TAD undefined); python-aqi uses w=1; AirMonitor clamps to [0.5,1]
+  [0, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]: max = 0 -> step 3 divides by zero (TAD undefined); python-aqi uses w=1; AirMonitor clamps to [0.5,1]
+  [-1, -1, -1, -1, -1, -1, -3, -3, -3, -3, -3, -3]: literal w = 3 (> 1: older hours weigh MORE); TAD step 5 clamps only from below
+     literal NowCast = -2.9973 (current hour weight 3.76e-06)
+  [2, -3, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]: literal w = -3/5 (< 0); TAD step 5 clamps only from below
+
+== 4. chatch/nowcast-aqi (npm) reduce() emulation ==
+  [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]: chatch 20.0000  vs  EPA 20.0000
+  [20, 0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]: chatch 1.4630  vs  EPA 14.9988
+  [0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]: chatch 9.9976  vs  EPA 9.9976

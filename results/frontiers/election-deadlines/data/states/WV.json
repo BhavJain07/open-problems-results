@@ -1,0 +1,221 @@
+{
+  "state": "WV",
+  "name": "West Virginia",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "W. Va. Code § 3-3-5, § 3-5-17",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received before the canvass (which begins on the fifth day after the election) if postmarked on or before Election Day.",
+      "verified": false,
+      "notes": "Fifth day excluding Sundays (NCSL UOCAVA row)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "W. Va. Code §3-3-5",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the hour before county canvass starts if postmarked by Election Day. The canvass begins on the fifth day after Election Day, excluding Sundays.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County commissions convene as canvassing boards",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "convene on the fifth day (Sundays excepted); no completion date"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "W. Va. Code § 3-6-9(a)(1)",
+      "url": "https://code.wvlegislature.gov/3-6-9/",
+      "quote": "They shall convene as the canvassing board at the courthouse on the fifth day (Sundays excepted) after every election held in their county",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount demand (within 48 hours after final county's declaration)",
+      "kind": "party",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 2,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "W. Va. Code § 3-6-9(c),(e)",
+      "url": "https://code.wvlegislature.gov/3-6-9/",
+      "quote": "If a candidate is on the ballot in more than one county, then within the 48-hour period after the final county's board has made a public declaration of the results, such candidate may demand the board to open and examine any of the sealed packages of ballots and recount them. ... In computing the 48-hour period as used in this section, Saturdays, Sundays and legal holidays shall be excluded.",
+      "verified": true,
+      "notes": "Encoded as 2 business days after the county declaration."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount conducted",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no completion deadline; set no sooner than three days after notice"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "W. Va. Code § 3-6-9(f)",
+      "url": "https://code.wvlegislature.gov/3-6-9/",
+      "quote": "The recount shall be set for no sooner than three days after the serving of the notice",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "recount_request",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "county_certificates_to_governor",
+      "label": "County commissioners transmit presidential certificates to Governor",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "max_of",
+        "options": [
+          {
+            "type": "offset",
+            "anchor": "E",
+            "n": 30,
+            "unit": "calendar",
+            "semantics": "no_later_than_after"
+          },
+          {
+            "type": "offset",
+            "anchor": "recount_complete",
+            "n": 30,
+            "unit": "calendar",
+            "semantics": "no_later_than_after"
+          }
+        ]
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "W. Va. Code § 3-6-11",
+      "url": "https://code.wvlegislature.gov/3-6-11/",
+      "quote": "and president and vice president of the United States, respectively, the commissioners shall, upon request of the candidate, transmit a copy to any candidate, and a copy to the Governor within thirty days from the date of the election; except that in the case of a recount, within thirty days from the date of the completion of the recount",
+      "verified": true,
+      "notes": "With a recount, 30 days after its completion (unbounded, since the recount has no completion deadline)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Governor ascertains who are elected and makes proclamation",
+      "kind": "admin",
+      "after": [
+        "county_certificates_to_governor"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "W. Va. Code § 3-6-11",
+      "url": "https://code.wvlegislature.gov/3-6-11/",
+      "quote": "and the Governor shall ascertain who are elected and make proclamation thereof.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: county boards convene E+5 (Sundays excepted), no completion date -> recount demand within 48 hours (excluding weekends/holidays) after declaration -> recount set no sooner than 3 days after notice, no completion deadline -> certificates to Governor within 30 days of election (E+30) or 30 days after recount completion -> Governor ascertains and proclaims (no deadline) -> certificate of ascertainment (federal deadline only). Without a recount the chain reaches E+30; with a recount, 30 days after an open-ended recount.",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Recount request window (§ 3-6-9): none found.",
+    "Contest decision deadline: none found.",
+    "Contest: W. Va. Code § 3-7-1 (cited by NCSL for 'All offices') covers Governor, other state executive officers and judges only; no presidential-elector contest procedure found.",
+    "No West Virginia statute dating the certificate of ascertainment found."
+  ]
+}

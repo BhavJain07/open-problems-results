@@ -1,0 +1,21 @@
+POMS905 rows 49
+POMS910 rows 49
+format notes [(2017, '905 cell', '90% or AIME'), (1984, '910 missing %', '1124.72 plus 175 of excess of 643')]
+FR parsed: base 32 old-law 32 QC 32
+checks 906 mismatches 16
+   ('PIA row2', 2017, 'POMS905', (Fraction(8865336, 1),), (886, 5336))
+   ('PIA row2', 2023, 'POMS905', (Fraction(279, 250), Fraction(6721, 1)), (1116, 6721))
+   ('FM k3', 1981, 'POMS910', (Fraction(22488, 25), Fraction(175, 1), Fraction(508, 1)), (Fraction(22238, 25), 175, 508))
+   ('FM row4', 1999, 'POMS910', (Fraction(1214, 1),), (Fraction(12141, 10),))
+   ('FM row3', 2013, 'POMS910', (Fraction(14591, 10), Fraction(19031, 10)), (Fraction(14591, 10), 1903))
+   ('FM row3', 2017, 'POMS910', (Fraction(163310, 1), Fraction(2130, 1)), (Fraction(16331, 10), 2130))
+   ('PIA bp1', 2011, 'FR2010-10-26', 753, 749)
+   ('PIA bp2', 2011, 'FR2010-10-26', 4542, 4517)
+   ('FM bp1', 2011, 'FR2010-10-26', 963, 957)
+   ('FM bp2', 2011, 'FR2010-10-26', 1390, 1382)
+   ('FM bp3', 2011, 'FR2010-10-26', 1812, 1803)
+   ('PIA bp1', 2018, 'FR2017-10-30', 896, 895)
+   ('PIA bp2', 2018, 'FR2017-10-30', 5399, 5397)
+   ('FM bp1', 2018, 'FR2017-10-30', 1145, 1144)
+   ('FM bp2', 2018, 'FR2017-10-30', 1652, 1651)
+   ('FM bp3', 2018, 'FR2017-10-30', 2155, 2154)

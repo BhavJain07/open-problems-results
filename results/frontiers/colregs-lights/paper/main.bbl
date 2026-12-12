@@ -1,0 +1,74 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Austin}
+J.~Austin, \emph{{Danger lurks to starboard II}}, Professional Mariner (2008),
+  4 April 2008.
+
+\bibitem{Burch}
+D.~Burch, \emph{{Introduction to Vessel Running Lights (Navigation Lights)}},
+  David Burch Navigation Blog, 7 June 2020, 2020.
+
+\bibitem{Cahill}
+R.~A. Cahill, \emph{{Hazards of close overtaking}}, Journal of Navigation
+  \textbf{35} (1982), no.~2, 319--324.
+
+\bibitem{Cockcroft}
+A.~N. Cockcroft and J.~N.~F. Lameijer, \emph{{A Guide to the Collision
+  Avoidance Rules}}, 7th ed., Butterworth-Heinemann, 2011.
+
+\bibitem{Huang}
+R.~Huang, X.~Zheng, J.~Wang, G.~Wu, Y.~Tian, and Y.~Tian, \emph{{Nighttime
+  Encounter Situation Recognition for Unmanned Surface Vessels Based on Images
+  of Vessel Navigation Lights}}, Journal of Marine Science and Engineering
+  \textbf{14} (2026), no.~8, 761.
+
+\bibitem{IACS5}
+{International Association of Classification Societies}, \emph{{Unified
+  Interpretation COLREG5: Interpretation to COLREG 1972 Annex I, Sections
+  9(a)(i) and 10(a)(i)}}, IACS, May 2018, 2018.
+
+\bibitem{COLREG}
+{International Maritime Organization}, \emph{{Convention on the International
+  Regulations for Preventing Collisions at Sea, 1972 (COLREGs), as amended}},
+  Text as reproduced in the USCG Navigation Rules and Regulations Handbook
+  (2024), 1972.
+
+\bibitem{Krasowski2021}
+H.~Krasowski and M.~Althoff, \emph{{Temporal Logic Formalization of Marine
+  Traffic Rules}}, IEEE Intelligent Vehicles Symposium, 2021.
+
+\bibitem{Krasowski2024}
+\bysame, \emph{{Provable Traffic Rule Compliance in Safe Reinforcement Learning
+  on the Open Sea}}, arXiv:2402.08502, 2024.
+
+\bibitem{MAIBHyundai}
+{Marine Accident Investigation Branch}, \emph{{Collision between container
+  vessels Hyundai Dominion and Sky Hope in the East China Sea}}, MAIB
+  investigation report (accident of 21 June 2004),
+  \url{https://www.gov.uk/maib-reports}.
+
+\bibitem{MAIB0718}
+\bysame, \emph{{Report on the investigation of the collision between Huayang
+  Endeavour and Seafrontier}}, Report No 7/2018, 2018.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{{The Lean Mathematical Library}}, Proc.\ CPP
+  2020, 367--381, 2020.
+
+\bibitem{CFR83}
+{United States}, \emph{{33 CFR Part 83: Navigation Rules (Inland Rules)}},
+  Electronic Code of Federal Regulations, point in time 2026-12-01, 2026.
+
+\bibitem{CFR84}
+\bysame, \emph{{33 CFR Part 84: Annex I: Positioning and Technical Details of
+  Lights and Shapes}}, Electronic Code of Federal Regulations, point in time
+  2026-12-01, 2026.
+
+\end{thebibliography}

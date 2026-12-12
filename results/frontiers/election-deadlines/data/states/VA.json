@@ -1,0 +1,351 @@
+{
+  "state": "VA",
+  "name": "Virginia",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "law.lis.virginia.gov as of 12/12/2026, including 2026 Acts (cc. 60, 228, 229, 715, 716, 1078); versions of 24.2-653, 24.2-653.01, 24.2-709, 24.2-709.1 effective Jan 1 / July 1, 2027 (i.e. those in force for the 2028 election) were used",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "Va. Code 1-210(A), (E)",
+    "url": "https://law.lis.virginia.gov/vacode/title1/chapter2/section1-210/",
+    "quote": "When an act of the General Assembly or local governing body, order of the court, or administrative regulation or order requires, either by specification of a date or by a prescribed period of time, that an act be performed or an action be filed on a Saturday, Sunday, or legal holiday or on any day or part of a day on which the state or local government office where the act to be performed or the action to be filed is closed, the act may be performed or the action may be filed on the next business day",
+    "notes": "1-210(A): 'the day on which the event or judgment occurred shall not be counted against the time allowed.' 1-210(D): bodies 'authorized to be adjourned from day to day shall not be required to meet on a Sunday or legal holiday' (relevant to the State Board's day-to-day adjournment under 24.2-679). 24.2-801.1(A) displaces rollover for the presidential recount petition: the Richmond Circuit Court 'shall make arrangements to receive any such filing if the office would normally be closed'."
+  },
+  "holidays": [
+    {"name": "Election Day", "rule": "general election day", "observed": "if Saturday then Friday; if Sunday then Monday", "citation": "Va. Code 2.2-3300", "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/"},
+    {"name": "Veterans Day", "rule": "11-11", "observed": "if Saturday then Friday; if Sunday then Monday", "citation": "Va. Code 2.2-3300", "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/"},
+    {"name": "Thanksgiving Day", "rule": "4th Thu Nov", "observed": "none", "citation": "Va. Code 2.2-3300", "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/"},
+    {"name": "Friday after Thanksgiving", "rule": "day after 4th Thu Nov", "observed": "none", "citation": "Va. Code 2.2-3300", "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/"},
+    {"name": "Christmas Day", "rule": "12-25", "observed": "if Saturday then Friday; if Sunday then Monday", "citation": "Va. Code 2.2-3300", "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/"},
+    {"name": "New Year's Day", "rule": "01-01", "observed": "if Saturday then Friday; if Sunday then Monday", "citation": "Va. Code 2.2-3300", "url": "https://law.lis.virginia.gov/vacode/title2.2/chapter33/section2.2-3300/"}
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Absentee ballots postmarked by election day received before 5:00 p.m. on the third day after the election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {"type": "offset", "anchor": "E", "n": 3, "unit": "calendar", "semantics": "on_nth_day_after"},
+      "presidential_specific": false,
+      "conditional": "postmarked on or before election day",
+      "citation": "Va. Code 24.2-709(B) (version effective July 1, 2027)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter7/section24.2-709/",
+      "quote": "any absentee ballot (i) returned to the general registrar after the closing of the polls on election day but before 5:00 p.m.on the third day after the election and (ii) postmarked on or before the date of the election shall be counted",
+      "verified": true,
+      "notes": "Version in force until Jan 1, 2027 said 'before noon on the third day after the election'."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Late-sent UOCAVA ballots received before 5:00 p.m. on the second business day before the State Board meets",
+      "kind": "voter",
+      "after": [],
+      "deadline": {"type": "absolute", "rule": "4 days before first Monday in December"},
+      "presidential_specific": false,
+      "conditional": "only covered voters whose ballot was requested on time but not sent by the 24.2-612 deadline",
+      "citation": "Va. Code 24.2-709(C)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter7/section24.2-709/",
+      "quote": "received before 5:00 p.m. on the second business day before the State Board meets to ascertain the results of the election pursuant to this title, (iii) requested on or before but not sent by the deadline for making absentee ballots available under § 24.2-612 , and (iv) cast by a covered voter",
+      "verified": true,
+      "notes": "Anchored to the State Board's meeting date (24.2-679, 'by the first Monday in December'); encoded as the Thursday before the first Monday (2 business days earlier, ignoring Thanksgiving-week holidays). The electoral board then delivers an amended abstract 'by the business day prior to its meeting'."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Provisional voter's ID / signed statement received by 5:00 p.m. on the third day after the election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {"type": "offset", "anchor": "E", "n": 3, "unit": "calendar", "semantics": "on_nth_day_after"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Va. Code 24.2-653(B) (version effective Jan 1, 2027)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter6/section24.2-653/",
+      "quote": "to be received by the electoral board no later than 5:00 p.m. on the third day after the election.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "absentee_cure",
+      "label": "Absentee voter corrects envelope/affirmation defect before 5:00 p.m. on the Monday after the election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {"type": "absolute", "rule": "first Monday after election day"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Va. Code 24.2-709.1(C) (version effective Jan 1, 2027)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter7/section24.2-709.1/",
+      "quote": "The voter shall be entitled to make such necessary corrections before 5:00 p.m. on the Monday after the election, and his ballot shall then be counted pursuant to the procedures set forth in this chapter if he is found to be entitled to vote.",
+      "verified": true,
+      "notes": "E+6. Version in force until Jan 1, 2027: 'before noon on the third day after the election'."
+    },
+    {
+      "id": "provisional_determination",
+      "label": "Electoral board determines provisional ballots; adjourned meeting not to exceed 10 calendar days from election",
+      "kind": "admin",
+      "after": ["provisional_cure"],
+      "deadline": {"type": "offset", "anchor": "E", "n": 10, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Va. Code 24.2-653.01(A) (version effective Jan 1, 2027)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter6/section24.2-653.01/",
+      "quote": "the meeting shall stand adjourned, not to exceed 10 calendar days from the date of the election, until the electoral board has determined the validity of all provisional ballots offered in the election.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "county_canvass",
+      "label": "Local electoral board ascertains results (may adjourn, not to exceed 10 calendar days from election, absent RLA extension)",
+      "kind": "admin",
+      "after": ["mail_receipt", "absentee_cure", "provisional_determination"],
+      "deadline": {"type": "offset", "anchor": "E", "n": 10, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Va. Code 24.2-671(A)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter6/section24.2-671/",
+      "quote": "The board may adjourn to another room of sufficient size in a public building to ascertain the results, and may adjourn as needed, not to exceed 10 calendar days from the date of the election unless an extension has been granted to accommodate a risk-limiting audit conducted pursuant to § 24.2-671.2 .",
+      "verified": true,
+      "notes": "RLA extension (24.2-671.2(D)) is granted 'as necessary' with no outer limit, but the State Board still meets by the first Monday in December."
+    },
+    {
+      "id": "county_abstract",
+      "label": "Certified abstract of votes for presidential electors immediately mailed or hand-delivered to State Board",
+      "kind": "admin",
+      "after": ["county_canvass"],
+      "deadline": {"type": "none", "semantics": "shall immediately be mailed or delivered by hand to the State Board"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Va. Code 24.2-675(B)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter6/section24.2-675/",
+      "quote": "The electoral board shall certify and sign the abstracts, which shall then be attested by the secretary, and retained by the electoral board as part of its records. A copy of each, certified under the official seal of the electoral board, shall immediately be mailed or delivered by hand to the State Board.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_board_meeting",
+      "label": "State Board meets by the first Monday in December to ascertain results",
+      "kind": "admin",
+      "after": ["county_abstract"],
+      "deadline": {"type": "absolute", "rule": "first Monday in December"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Va. Code 24.2-679(A)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter6/section24.2-679/",
+      "quote": "The State Board shall meet by the first Monday in December to ascertain the results of the November election.",
+      "verified": true,
+      "notes": "First Monday in December = E+27 (2028, 2036) or E+34 (2032)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "State Board ascertains and certifies results incl. presidential electors (meeting may stand adjourned day to day for not more than three days)",
+      "kind": "admin",
+      "after": ["state_board_meeting", "uocava_receipt"],
+      "deadline": {"type": "offset", "anchor": "state_board_meeting", "n": 3, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Va. Code 24.2-679(A)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter6/section24.2-679/",
+      "quote": "If a majority of the Board is not present or if, for any other reason, the Board is unable to ascertain the results on that day, the meeting shall stand adjourned from day to day for not more than three days until a quorum is present and the Board has ascertained the results as provided in this section.",
+      "verified": true,
+      "notes": "Latest: first Monday in December + 3 = E+30 (2028), E+37 (2032), E+30 (2036). The statement covers 'electors of President and Vice President of the United States'. Certificates of election follow 'without delay' (24.2-680)."
+    },
+    {
+      "id": "recount_request",
+      "label": "Petition for recount of presidential electors filed in Richmond Circuit Court by 5:00 p.m. on the second calendar day after State Board certification",
+      "kind": "party",
+      "after": ["state_canvass"],
+      "deadline": {"type": "offset", "anchor": "state_canvass", "n": 2, "unit": "calendar", "semantics": "no_later_than_after"},
+      "presidential_specific": true,
+      "conditional": "margin not more than 1% of the vote for the two candidates (24.2-800(B))",
+      "citation": "Va. Code 24.2-801.1(A)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter8/section24.2-801.1/",
+      "quote": "The petition for a recount of an election for presidential electors shall be filed no later than 5:00 p.m. on the second calendar day after the day the State Board certifies the result of the election under § 24.2-679 , but not thereafter.",
+      "verified": true,
+      "notes": "Service on the apparent winner 'within five calendar days after the State Board has certified the results' (801.1(C)). No 1-210 rollover: the court 'shall make arrangements to receive any such filing if the office would normally be closed'. No automatic recount in Virginia."
+    },
+    {
+      "id": "recount_hearing",
+      "label": "Chief judge calls preliminary hearing within five calendar days of filing; three-judge recount court constituted",
+      "kind": "court",
+      "after": ["recount_request"],
+      "deadline": {"type": "offset", "anchor": "recount_request", "n": 5, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": true,
+      "conditional": "only if recount petition filed",
+      "citation": "Va. Code 24.2-802.1(A); 24.2-801.1(D)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter8/section24.2-802.1/",
+      "quote": "or within five calendar days of the filing of a petition for a recount of an election for presidential electors, the chief judge of the circuit court shall call a preliminary hearing",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount of presidential electors completed at least six days before electors meet; court certifies result; not appealable",
+      "kind": "court",
+      "after": ["recount_hearing"],
+      "deadline": {"type": "federal", "rule": "6 days before electors meet"},
+      "presidential_specific": true,
+      "conditional": "only if recount petition filed",
+      "citation": "Va. Code 24.2-801.1(E); 24.2-802.2(F), (G)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter8/section24.2-801.1/",
+      "quote": "Any recount of an election for presidential electors shall be held promptly and completed, in accordance with the provisions of 3 U.S.C. § 5, at least six days before the time fixed for the meeting of the electors.",
+      "verified": true,
+      "notes": "24.2-802.2(G): 'The recount proceeding shall be final and not subject to appeal.' The court certifies to the State Board (802.2(F))."
+    },
+    {
+      "id": "contest_file",
+      "label": "Notice of intent to contest presidential elector election filed by 5:00 p.m. on second calendar day after State Board certification",
+      "kind": "party",
+      "after": ["state_canvass"],
+      "deadline": {"type": "offset", "anchor": "state_canvass", "n": 2, "unit": "calendar", "semantics": "no_later_than_after"},
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Va. Code 24.2-805(i)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter8/section24.2-805/",
+      "quote": "notice of the intent to contest an election of electors for the President and Vice President of the United States shall be filed no later than 5:00 p.m. on the second calendar day after the day the State Board certifies the result of the election under § 24.2-679 , but not thereafter",
+      "verified": true,
+      "notes": "Three-judge special court in Richmond Circuit Court. Complaint only by an unsuccessful presidential candidate (24.2-807)."
+    },
+    {
+      "id": "contest_service",
+      "label": "Complaint served on each contestee within five calendar days after certification",
+      "kind": "party",
+      "after": ["contest_file"],
+      "deadline": {"type": "offset", "anchor": "state_canvass", "n": 5, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Va. Code 24.2-805(ii)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter8/section24.2-805/",
+      "quote": "a copy of the complaint shall be served by the contestant as provided under § 8.01-296 on each contestee and within five calendar days after the Board has certified the results of such election, otherwise the complaint shall not be valid",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_answer",
+      "label": "Contestee's answer filed within five calendar days after service",
+      "kind": "party",
+      "after": ["contest_service"],
+      "deadline": {"type": "offset", "anchor": "contest_service", "n": 5, "unit": "calendar", "semantics": "within_after"},
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Va. Code 24.2-805(iii)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter8/section24.2-805/",
+      "quote": "the contestee's answer shall be filed within five calendar days after the complaint is served on him",
+      "verified": true,
+      "notes": "Up to certification + 10 days (E+37 in 2028/2036, E+44 in 2032), i.e. after the E+36 completion date in (v)."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Contest proceedings completed at least six days before electors meet",
+      "kind": "court",
+      "after": ["contest_answer"],
+      "deadline": {"type": "federal", "rule": "6 days before electors meet"},
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Va. Code 24.2-805(iv), (v)",
+      "url": "https://law.lis.virginia.gov/vacode/title24.2/chapter8/section24.2-805/",
+      "quote": "(iv) the contest shall not wait upon the results of any recount; and (v) the proceedings shall be held promptly and completed, in accordance with the provisions of 3 U.S.C. § 5, at least six days before the time fixed for the meeting of the electors.",
+      "verified": true,
+      "notes": "No statutory appeal provision for the special court's decision was found in Chapter 8; 24.2-814 (contest after recount) 'shall not be applicable to a contest of an election for the President and Vice President'."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment (no Virginia statute found)",
+      "kind": "admin",
+      "after": ["state_canvass"],
+      "deadline": {"type": "federal", "rule": "6 days before electors meet"},
+      "federal_only": true,
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "3 U.S.C. 5(a)(1)",
+      "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title3-section5&num=0&edition=prelim",
+      "quote": "Not later than the date that is 6 days before the time fixed for the meeting of the electors, the executive of each State shall issue a certificate of ascertainment of appointment of electors",
+      "verified": true,
+      "notes": "Chapter 2.1 (24.2-240 to 24.2-246, enacted 2024 c. 801) and 24.2-679/24.2-680 contain no provision directing the Governor to issue the certificate. 24.2-680 has the State Board 'without delay' transmit certificates of election to 'each of the persons declared to be elected'. No statute says whether the Governor waits for a pending recount/contest (both are by statute to finish by E+36)."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors convene at the Capitol at noon on the first Tuesday after the second Wednesday in December",
+      "kind": "admin",
+      "after": [],
+      "deadline": {"type": "absolute", "rule": "first Tuesday after second Wednesday in December"},
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Va. Code 24.2-244(A); 24.2-245",
+      "url": "https://law.lis.virginia.gov/vacodefull/title24.2/chapter2.1",
+      "quote": "The electors shall convene at the Capitol building in the capital city of the Commonwealth at noon on the first Tuesday after the second Wednesday in December following their election.",
+      "verified": true,
+      "notes": "Matches 3 U.S.C. 7; 24.2-245 follows any different day Congress appoints."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "No Virginia statute addresses the Governor's certificate. 24.2-805(v) and 24.2-801.1(E) require contest and recount to be completed by E+36 (the same day the certificate is due), and 24.2-811 provides 'A certificate of election shall be granted to the successful party, unless he has already received one.'",
+  "worst_case_notes": "E -> absentee receipt and provisional ID E+3 -> absentee cure Monday E+6 -> local canvass and provisional determination by E+10 (RLA extension unbounded) -> abstracts 'immediately' -> State Board meets by first Monday in December (E+27 in 2028/2036, E+34 in 2032) and may stand adjourned up to 3 days (E+30 / E+37) -> recount petition and contest notice by 5 p.m. on cert+2 (E+32 / E+39) -> recount preliminary hearing within 5 days of filing (E+37 / E+44) -> recount and contest must be complete by E+36 (24.2-801.1(E), 24.2-805(v)); contest service by cert+5 and answer by cert+10 (E+40 / E+47). Governor certificate: federal E+36 only. In 2032 the State Board's own latest date (Dec 9 = E+37) is after the federal certificate deadline (Dec 8), and in every year the contest answer and the recount preliminary hearing can fall after the E+36 completion requirement.",
+  "conflicts": [
+    {
+      "description": "Contest answer period runs past the mandatory completion date: service may occur up to five days after certification and the answer five days after service (cert+10), yet the contest must be 'completed ... at least six days before the time fixed for the meeting of the electors' (E+36). With certification on the latest permitted day (first Monday in December + 3), cert+10 = E+40 (2028, 2036) or E+47 (2032, after the electors meet on E+42).",
+      "citations": ["Va. Code 24.2-805(ii), (iii), (v)", "Va. Code 24.2-679(A)"],
+      "quotes": [
+        "a copy of the complaint shall be served by the contestant as provided under § 8.01-296 on each contestee and within five calendar days after the Board has certified the results of such election",
+        "the contestee's answer shall be filed within five calendar days after the complaint is served on him",
+        "the proceedings shall be held promptly and completed, in accordance with the provisions of 3 U.S.C. § 5, at least six days before the time fixed for the meeting of the electors."
+      ]
+    },
+    {
+      "description": "State Board certification can fall after the federal certificate deadline (2032): the Board meets 'by the first Monday in December' (Dec 6, 2032 = E+34) and may stand adjourned up to three more days (Dec 9 = E+37), after the E+36 certificate deadline (Dec 8, 2032). Even at E+34 the 2-day recount/contest windows close on E+36, the very day by which recount and contest must be completed.",
+      "citations": ["Va. Code 24.2-679(A)", "Va. Code 24.2-801.1(A), (E)", "Va. Code 24.2-805(i), (v)"],
+      "quotes": [
+        "The State Board shall meet by the first Monday in December to ascertain the results of the November election.",
+        "the meeting shall stand adjourned from day to day for not more than three days until a quorum is present and the Board has ascertained the results",
+        "Any recount of an election for presidential electors shall be held promptly and completed, in accordance with the provisions of 3 U.S.C. § 5, at least six days before the time fixed for the meeting of the electors."
+      ]
+    },
+    {
+      "description": "Recount preliminary hearing can be scheduled after the recount completion deadline: petition up to cert+2, preliminary hearing 'within five calendar days of the filing' (cert+7 = E+37 in 2028/2036 with latest certification), but completion is required by E+36.",
+      "citations": ["Va. Code 24.2-802.1(A)", "Va. Code 24.2-801.1(A), (E)"],
+      "quotes": [
+        "or within five calendar days of the filing of a petition for a recount of an election for presidential electors, the chief judge of the circuit court shall call a preliminary hearing",
+        "shall be filed no later than 5:00 p.m. on the second calendar day after the day the State Board certifies the result of the election under § 24.2-679 , but not thereafter."
+      ]
+    },
+    {
+      "description": "Stale federal references (2003 text): recount and contest completion are stated to be 'in accordance with the provisions of 3 U.S.C. § 5', i.e. the pre-ECRA safe-harbor provision. Amended 3 U.S.C. 5 contains no recount/contest completion rule; the six-day figure happens to coincide with the ECRA certificate deadline (E+36).",
+      "citations": ["Va. Code 24.2-801.1(E)", "Va. Code 24.2-805(v)"],
+      "quotes": [
+        "Any recount of an election for presidential electors shall be held promptly and completed, in accordance with the provisions of 3 U.S.C. § 5, at least six days before the time fixed for the meeting of the electors.",
+        "the proceedings shall be held promptly and completed, in accordance with the provisions of 3 U.S.C. § 5, at least six days before the time fixed for the meeting of the electors."
+      ]
+    },
+    {
+      "description": "General contest filing rule vs presidential rule: 24.2-808 (which by 24.2-807 governs 24.2-805 contests) requires the complaint to be filed 'within 30 days following the date of the election', i.e. E+30, which can precede the State Board's certification in 2032 (E+34 to E+37) on which the 24.2-805 notice/service periods are keyed. 24.2-805's 'Notwithstanding' clause overrides notice, service and answer times but does not mention the complaint filing time.",
+      "citations": ["Va. Code 24.2-808", "Va. Code 24.2-807", "Va. Code 24.2-805"],
+      "quotes": [
+        "The contestant shall file his complaint in the clerk's office of the circuit court within 30 days following the date of the election in the case of a general election",
+        "The provisions of this section and §§ 24.2-808 through 24.2-813 govern contests conducted pursuant to §§ 24.2-805 and 24.2-806 ."
+      ]
+    },
+    {
+      "description": "National Popular Vote compact (enacted 2026) contains a stale safe-harbor reference: member states treat as conclusive statements 'made by the day established by federal law for making a state's final determination conclusive', a date that no longer exists after ECRA repealed the old 3 U.S.C. 5 safe harbor. Operative only if the compact takes effect (states with a majority of electoral votes).",
+      "citations": ["Va. Code 24.2-209.1 (Art. III)", "Va. Code 24.2-209.2"],
+      "quotes": [
+        "The chief election official of each member state shall treat as conclusive an official statement containing the number of popular votes in a state for each presidential slate made by the day established by federal law for making a state's final determination conclusive as to the counting of electoral votes by Congress.",
+        "At least six days before the day fixed by law for the meeting and voting by the presidential electors, each member state shall make a final determination of the number of popular votes cast in the state for each presidential slate"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {"act": "Acts 2022, cc. 443, 444", "year": 2022, "summary": "Amended local canvass (24.2-671) and State Board meeting (24.2-679).", "citation": "Va. Code 24.2-671, 24.2-679"},
+    {"act": "Acts 2023, c. 219", "year": 2023, "summary": "Amended recount standards.", "citation": "Va. Code 24.2-802"},
+    {"act": "Acts 2024, c. 801", "year": 2024, "summary": "Repealed 24.2-202 to 24.2-205 and enacted Chapter 2.1 (24.2-240 to 24.2-246) on nomination, oath, convening (first Tuesday after second Wednesday in December) and faithful voting of electors.", "citation": "Va. Code 24.2-240 to 24.2-246"},
+    {"act": "Acts 2024, c. 738", "year": 2024, "summary": "Amended 24.2-671 (local canvass; RLA extension).", "citation": "Va. Code 24.2-671"},
+    {"act": "2025-2026 amendments (versions effective Jan 1 / July 1, 2027)", "year": 2026, "summary": "Absentee receipt moved from noon to 5:00 p.m. on third day after election; absentee cure moved to 5:00 p.m. Monday after election; provisional ID deadline 5:00 p.m. third day.", "citation": "Va. Code 24.2-653, 24.2-653.01, 24.2-709, 24.2-709.1"},
+    {"act": "Acts 2026, cc. 715, 716", "year": 2026, "summary": "Enacted National Popular Vote compact (24.2-209.1, 24.2-209.2) and amended 24.2-243; operative only when compact governs.", "citation": "Va. Code 24.2-209.1, 24.2-209.2, 24.2-243"},
+    {"act": "Acts 2026, cc. 60, 1078", "year": 2026, "summary": "Amended 24.2-671, 24.2-675, 24.2-679, 24.2-802.1.", "citation": "Va. Code 24.2-671, 24.2-675, 24.2-679, 24.2-802.1"}
+  ],
+  "open_questions": [
+    "No Virginia statute assigning the certificate of ascertainment to the Governor was found (governor_certificate is federal_only).",
+    "Whether a decision of the 24.2-805 special three-judge court is appealable to the Supreme Court of Virginia, and on what timeline, was not found in Chapter 8.",
+    "Exact content of the 2026 c. 1078 amendments to 24.2-679 (adjournment rule) not diffed against the prior version.",
+    "uocava_receipt encoded as 4 calendar days before the first Monday in December; the statutory anchor is the actual State Board meeting date (which may be earlier) and 'business days' (Thanksgiving Friday is a Virginia holiday)."
+  ]
+}

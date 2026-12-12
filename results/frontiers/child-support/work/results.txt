@@ -1,0 +1,149 @@
+### TX
+== Notch at $1,000 (154.125(b),(c))
+k=1: NR 999.99 -> support 149.9985 left 849.9915; NR 1000 -> support 200.00 left 800.00; drop 49.9915; recovers at NR 1062.49
+k=2: NR 999.99 -> support 199.9980 left 799.9920; NR 1000 -> support 250.00 left 750.00; drop 49.9920; recovers at NR 1066.66
+k=3: NR 999.99 -> support 249.9975 left 749.9925; NR 1000 -> support 300.00 left 700.00; drop 49.9925; recovers at NR 1071.42
+k=4: NR 999.99 -> support 299.9970 left 699.9930; NR 1000 -> support 350.00 left 650.00; drop 49.9930; recovers at NR 1076.92
+k=5: NR 999.99 -> support 349.9965 left 649.9935; NR 1000 -> support 400.00 left 600.00; drop 49.9935; recovers at NR 1083.33
+== Table 154.129 vs formula 154.128 (and calculator JS rounding)
+regular table!=round(formula): []
+regular calculator(JS) != table: []
+regular monotonicity violations: []
+low-income table!=round(formula): []
+low-income calculator(JS) != table: [(7, 3, 31.325, 31.33, 31.32), (5, 5, 28.875, 28.88, 28.87), (6, 6, 28.875, 28.88, 28.87), (7, 7, 28.875, 28.88, 28.87)]
+low-income monotonicity violations: []
+== Tax chart rows parsed: 352  mismatches: 5
+('EMP', [450.0, 27.9, 6.52, 0.0, 415.58], [('cols', 27.9, 6.53, 0.0)])
+('SE', [7800.0, 893.21, 208.9, 858.93, 5838.96], [('cols', 893.21, 208.9, 858.94)])
+('SE', [10000.0, 1145.14, 267.81, 1308.74, 7278.31], [('cols', 1145.14, 267.82, 1308.74)])
+('SE', [12500.0, 1431.42, 334.77, 1849.22, 8884.59], [('cols', 1431.43, 334.77, 1849.22)])
+('SE', [16800.0, 1906.5, 449.93, 2810.39, 11633.18], [('cols', 1906.5, 449.93, 2810.4)])
+### NY
+chart rows: 1900 min 10000 max 199900
+cells: 9500 mismatches vs statute (lower-bound reading): 0
+chart rows where more children => smaller obligation: 53
+largest chart drop (k -> k+1): (2654, 24500, 4)
+adjacent chart rows where obligor keeps less after a $100 raise: 5
+   (19200, 19300, 1, 18900, 18700)
+   (21200, 21300, 2, 20900, 20700)
+   (22400, 22500, 3, 22100, 21546)
+   (23100, 23200, 4, 22800, 21546)
+   (24500, 24600, 5, 24200, 21546)
+== exact witnesses (statute, cent incomes)
+k=1: I=19228.91 obligation 300.00 keeps 18928.91; I=19228.92 obligation 600.00 keeps 18628.92; drop 299.99; keeps as much again at I=19528.91
+k=2: I=21279.99 obligation 300.00 keeps 20979.99; I=21280.00 obligation 600.00 keeps 20680.00; drop 299.99; keeps as much again at I=21579.99
+k=3: I=22478.87 obligation 300.00 keeps 22178.87; I=22478.88 obligation 932.88 keeps 21546.00; drop 632.87; keeps as much again at I=31237.85
+k=4: I=23130.43 obligation 300.00 keeps 22830.43; I=23130.44 obligation 1584.44 keeps 21546.00; drop 1284.43; keeps as much again at I=33087.58
+k=5: I=24553.84 obligation 300.00 keeps 24253.84; I=24553.85 obligation 3007.85 keeps 21546.00; drop 2707.84; keeps as much again at I=37313.60
+Same income I=24553.84, obligations by k: [3007.84, 3007.84, 3007.84, 3007.84, 300.0]
+### FL
+rows 185 800 10000 steps [50]
+income non-monotone: []
+children non-monotone: []
+800 [190, 211, 213, 216, 218, 220] [0, 21, 23, 26, 28, 30]
+850 [202, 257, 259, 262, 265, 268] [0, 55, 57, 60, 63, 66]
+900 [213, 302, 305, 309, 312, 315] [0, 89, 92, 96, 99, 102]
+950 [224, 347, 351, 355, 359, 363] [0, 123, 127, 131, 135, 139]
+1000 [235, 365, 397, 402, 406, 410] [0, 130, 162, 167, 171, 175]
+1050 [246, 382, 443, 448, 453, 458] [0, 136, 197, 202, 207, 212]
+1100 [258, 400, 489, 495, 500, 505] [0, 142, 231, 237, 242, 247]
+1150 [269, 417, 522, 541, 547, 553] [0, 148, 253, 272, 278, 284]
+1200 [280, 435, 544, 588, 594, 600] [0, 155, 264, 308, 314, 320]
+1250 [290, 451, 565, 634, 641, 648] [0, 161, 275, 344, 351, 358]
+1300 [300, 467, 584, 659, 688, 695] [0, 167, 284, 359, 388, 395]
+1350 [310, 482, 603, 681, 735, 743] [0, 172, 293, 371, 425, 433]
+1400 [320, 498, 623, 702, 765, 790] [0, 178, 303, 382, 445, 470]
+1450 [330, 513, 642, 724, 789, 838] [0, 183, 312, 394, 459, 508]
+1500 [340, 529, 662, 746, 813, 869] [0, 189, 322, 406, 473, 529]
+1550 [350, 544, 681, 768, 836, 895] [0, 194, 331, 418, 486, 545]
+1-child increments: [12, 11, 11, 11, 11, 12, 11, 11, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+implied P (one child): [588.8888888888889, 625.5555555555555, 663.3333333333334, 701.1111111111111, 738.8888888888889, 776.6666666666666, 813.3333333333334, 851.1111111111111]
+max schedule marginal rate per $50 step: (0.96, 1400, 6)
+last-step marginal rates vs (6)(b) percentages: [(0.04, 0.05), (0.06, 0.075), (0.08, 0.095), (0.1, 0.11), (0.12, 0.12), (0.14, 0.125)]
+combined 5000, 1 child, B=1000, obligor share 1.0: 72 nights 1000.00, 73 nights 1200.00, change +200.00
+combined 5000, 1 child, B=1000, obligor share 0.9: 72 nights 900.00, 73 nights 1050.00, change +150.00
+combined 5000, 1 child, B=1000, obligor share 0.75: 72 nights 750.00, 73 nights 825.00, change +75.00
+combined 5000, 1 child, B=1000, obligor share 0.6: 72 nights 600.00, 73 nights 600.00, change +0.00
+combined 5000, 1 child, B=1000, obligor share 0.5: 72 nights 500.00, 73 nights 450.00, change -50.00
+leap year: 73/366 >= 20%? False  74/366? True
+### PA
+schedule rows 574 1300 29950 steps [50]
+gaps (missing $50 rows): []
+income non-monotone: []
+children non-monotone: []
+largest $50-step increments (amount,row,k): [(48, 3050, 6), (48, 2950, 6), (48, 2850, 6), (48, 2750, 6), (48, 2650, 6)]
+k=1: last shaded 1650: 356; first unshaded 1700: 392 (+36); 0.9*(I-SSR) check [(1300, 41, Fraction(81, 2)), (1650, 356, Fraction(711, 2))]
+k=2: last shaded 2000: 678; first unshaded 2050: 719 (+41); 0.9*(I-SSR) check [(1300, 41, Fraction(81, 2)), (2000, 678, Fraction(1341, 2))]
+k=3: last shaded 2300: 961; first unshaded 2350: 997 (+36); 0.9*(I-SSR) check [(1300, 41, Fraction(81, 2)), (2300, 961, Fraction(1881, 2))]
+k=4: last shaded 2550: 1204; first unshaded 2600: 1232 (+28); 0.9*(I-SSR) check [(1300, 42, Fraction(81, 2)), (2550, 1204, Fraction(2331, 2))]
+k=5: last shaded 2800: 1452; first unshaded 2850: 1485 (+33); 0.9*(I-SSR) check [(1300, 42, Fraction(81, 2)), (2800, 1452, Fraction(2781, 2))]
+k=6: last shaded 3000: 1658; first unshaded 3050: 1705 (+47); 0.9*(I-SSR) check [(1300, 43, Fraction(81, 2)), (3000, 1658, Fraction(3141, 2))]
+== worked examples: schedule lookup / exact-rule amount / rounded-percent amount / printed
+16-2(b) Ex1 prelim     B=1445 exact=   688.10 roundedpct=   693.60 printed=694  diff(exact)=-5.90
+16-2(b) Ex1 alt        B=1445 exact=   928.93 roundedpct=   924.80 printed=925  diff(exact)=+3.93
+16-2(b) Ex2            B=1156 exact=   700.61 roundedpct=   705.16 printed=705  diff(exact)=-4.39
+16-2(e)(1)(ii) Ex      B=1377 exact=   516.38 roundedpct=   523.26 printed=523  diff(exact)=-6.62
+16-4(c) Ex1 0%         B=1960 exact=  1342.47 roundedpct=  1332.80 printed=1333  diff(exact)=+9.47
+16-4(c) Ex1 40%        B=1960 exact=  1146.47 roundedpct=  1136.80 printed=1137  diff(exact)=+9.47
+16-4(c) Ex1 45%        B=1960 exact=  1048.47 roundedpct=  1038.80 printed=1039  diff(exact)=+9.47
+16-4(c) Ex1 50%        B=1960 exact=   950.47 roundedpct=   940.80 printed=941  diff(exact)=+9.47
+16-4(c) Ex2 50%        B=1715 exact=   902.63 roundedpct=   908.95 printed=909  diff(exact)=-6.37
+16-4(c) Ex3 0%         B=1694 exact=   924.00 roundedpct=   931.70 printed=932  diff(exact)=-8.00
+16-4(d)(1) Ex1 M       B=1774 exact=  1182.67 roundedpct=  1188.58 printed=1189  diff(exact)=-6.33
+16-4(d)(1) Ex1 F       B=1186 exact=   395.33 roundedpct=   391.38 printed=392  diff(exact)=+3.33
+16-4(d)(1) Ex2 M       B=1186 exact=   553.47 roundedpct=   557.42 printed=557  diff(exact)=-3.53
+16-4(d)(2) Ex3 F       B=1011 exact=   348.23 roundedpct=   343.74 printed=344  diff(exact)=+4.23
+16-4(d)(2) Ex3 M       B=1527 exact=   619.28 roundedpct=   626.07 printed=626  diff(exact)=-6.72
+cliff 145->146 nights: 1342.4657534246576 1146.4657534246576 196.0
+negative share: obligor 2000 / obligee 18000, 1 child, 164 nights: -135.51780821917808  share 0.1  t 0.44931506849315067
+leap year: 146/366 >= 40%? False  but worksheet line 25a divides by 365: 2/5
+### IL
+schedule rows 547 range 25.0 27374.99 gaps/overlaps: [] non-monotone: []
+conversion rows 594 range 325.0 30024.99 gaps/overlaps: [] non-monotone: []
+schedule children non-monotone: []
+2026 law (75% FPG): threshold gross 997.50/mo; at 997.50: $40/child (max $120); at 997.51: net 884, sole-income schedule amounts k=1..6 [207, 316, 382, 426, 469, 510]
+   k=1: monthly obligation 40 -> 207  (jump 167)
+   k=2: monthly obligation 80 -> 316  (jump 236)
+   k=3: monthly obligation 120 -> 382  (jump 262)
+P.A. 104-733 eff. 1-1-2027 (100% FPG): threshold gross 1330.00/mo; at 1330.00: $40/child (max $120); at 1330.01: net 1155, sole-income schedule amounts k=1..6 [265, 403, 488, 545, 599, 651]
+   k=1: monthly obligation 40 -> 265  (jump 225)
+   k=2: monthly obligation 80 -> 403  (jump 323)
+   k=3: monthly obligation 120 -> 488  (jump 368)
+### CA
+gaps: TN=2900.50 -> None ; 5000.50 -> None ; 10000.50 -> None
+sole earner H%=0 k=1: TN 2900 -> CS 580.0002;  TN 2901.0 -> CS 579.6989
+sole earner H%=0 k=1: TN 5000 -> CS 1248.1339;  TN 5001.0 -> CS 1250.2500
+sole earner H%=0 k=1: TN 10000 -> CS 2500.0000;  TN 10001.0 -> CS 2499.1000
+sole earner H%=0 k=1: TN 15000 -> CS 2999.0000;  TN 15000.01 -> CS 3000.0012
+  k=1 H%=0.0: CS(2901) - CS(2900) = -0.3013
+  k=1 H%=0.0: CS(10001) - CS(10000) = -0.9000
+  k=1 H%=0.5: CS(2901) - CS(2900) = -0.2260
+  k=1 H%=0.5: CS(10001) - CS(10000) = -0.6750
+  k=10 H%=0.0: CS(2901) - CS(2900) = -0.8617
+  k=10 H%=0.0: CS(10001) - CS(10000) = -2.5740
+  k=10 H%=0.5: CS(2901) - CS(2900) = -0.6463
+  k=10 H%=0.5: CS(10001) - CS(10000) = -1.9305
+bands 1/2 fractions equal at TN = 2916.860311535816 ; fraction at 2900 (band1) = 0.20000006034493162  at 2901 (band2) = 0.19982725568815393
+sole earner, H%=0: CS first regains CS(2900) at TN = 2903
+M (2026, $16.90/h) = 2929.3333333333335
+LIA k=3: N=2901 support 1148.18 keeps 1752.82;  N=2929 support 1174.35 keeps 1754.65; change +1.84
+LIA k=4: N=2901 support 1320.41 keeps 1580.59;  N=2929 support 1350.50 keeps 1578.50; change -2.09
+LIA k=5: N=2901 support 1435.23 keeps 1465.77;  N=2929 support 1467.93 keeps 1461.07; change -4.70
+LIA k=10: N=2901 support 1641.90 keeps 1259.10;  N=2929 support 1679.31 keeps 1249.69; change -9.41
+k=4: integer N where +$1 net lowers obligor's remaining income: band2 [2901]..[2928] (28), band1 []..[] (0)
+k=10: integer N where +$1 net lowers obligor's remaining income: band2 [2901]..[2928] (28), band1 [2447]..[2899] (453)
+### OH
+{1: 18, 2: 18, 3: 18, 4: 18, 5: 18, 6: 18}
+bracket boundaries: 102  downward jumps (formula decreases as income crosses the boundary): 50
+   k=3 at $193489.32: jump -47.4169
+   k=2 at $49984.92: jump -3.9658
+   k=3 at $258292.92: jump -1.3257
+   k=3 at $161342.28: jump -1.0013
+   k=4 at $219296.76: jump -1.0002
+   k=4 at $177417.24: jump -0.9211
+   k=3 at $108267.96: jump -0.9149
+   k=6 at $193489.32: jump -0.8113
+largest |jump|: (3, 177417.24, 48.4268796)
+children non-monotone at breakpoints: []
+witness k=3: f(4837233/25) = 30955.400876, f(4837233/25+0.01) = 30907.984504
+R.C. 3119.051: annual obligation 10,000: 89 overnights -> 10000 ; 90 overnights -> 9000

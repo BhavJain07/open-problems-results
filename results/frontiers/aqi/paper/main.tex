@@ -1,0 +1,207 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\ugm}{\,\textmu g/m$^3$}
+
+\title[Do air-quality indices follow their own formulas?]{Do air-quality indices follow their own formulas? An exact audit of the US AQI, the NowCast, and six other national indices}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\keywords{air quality index, AQI, NowCast, rounding, piecewise-linear functions, floating point, formal verification, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+The US Air Quality Index is defined in 40~CFR Part~58, Appendix~G: truncate the concentration, interpolate linearly between breakpoints, round to the nearest integer. We audit this definition, the EPA's Technical Assistance Document (TAD), the official AirNow calculators, the PM NowCast, three open-source implementations, and the indices of China (HJ~633-2026), India (NAQI), the EU (revised EAQI), the UK (DAQI), Singapore (PSI) and Canada (AQHI). We use exact rational arithmetic and Lean~4 (57 theorems).
+
+The US breakpoint table itself is sound. On the truncation grid its rows have no gaps and no overlaps, the index is monotone, and the unstated tie rule can change the number but never the category. The surrounding texts and tools are not consistent with it.
+\begin{enumerate}
+\item The regulation's own worked example uses an 8-hour ozone row that was replaced in 2015. Under the current table its answer is $226$, not $206$.
+\item A worked example in the TAD (2018--2026 editions) should give $147$, not $148$.
+\item AirNow's calculator reports CO $3.3$\,ppm as AQI $37$. The exact value is the tie $37.5$, which rounds to $38$ under every tie rule; binary64 arithmetic gives $37.4999\ldots$. Its arithmetic is certified in Lean.
+\item The calculator returns no value for PM$_{10}$ above $604$\ugm{} and gives no index for 1-hour SO$_2$ at or above $305$\,ppb.
+\end{enumerate}
+The NowCast is not monotone. Raising one past hour by $1$\ugm{} lowers the category from ``Unhealthy for Sensitive Groups'' to ``Moderate'', and losing that hour's reading raises it back. Different documented treatments of a missing hour give different categories.
+
+Abroad we find the following.
+\begin{itemize}
+\item India's published table has overlapping rows and integer gaps, and CPCB's own calculator jumps by $64.6$ index points between $748$ and $749$\ugm{} of ozone.
+\item HJ~633-2026 can return AQI~$0$, although its scale starts at $1$.
+\item The EU bands leave non-integer values unclassified.
+\item The UK and US rules leave the tie rule unstated. In the UK the tie rule decides the band.
+\end{itemize}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Air-quality indices (AQIs) turn concentrations into a number and a coloured category, and those categories trigger health advice, school recess rules and alert e-mails. The US AQI~\cite{AppG} is the template for most national indices~\cite{Plaia2011,WHO2026}. Each pollutant has a table of rows $[\mathrm{BP}_{\mathrm{lo}},\mathrm{BP}_{\mathrm{hi}}]\mapsto[I_{\mathrm{lo}},I_{\mathrm{hi}}]$. The truncated concentration $C$ is mapped by
+\begin{equation}\label{eq:1}
+I=\frac{I_{\mathrm{hi}}-I_{\mathrm{lo}}}{\mathrm{BP}_{\mathrm{hi}}-\mathrm{BP}_{\mathrm{lo}}}\,(C-\mathrm{BP}_{\mathrm{lo}})+I_{\mathrm{lo}},
+\end{equation}
+the result is rounded to the nearest integer, and the reported AQI is the largest index over pollutants. Real-time values use the NowCast~\cite{TAD2026,AirNowTech}, a weighted average of the last 12 hours.
+
+We ask three questions.
+\begin{enumerate}
+\item Are the rules complete and consistent? Is there a concentration with no row, or with two rows? Can a higher concentration give a lower index? Is the rounding well defined?
+\item Do the official examples and the official calculators follow the rules?
+\item Do widely used libraries follow them?
+\end{enumerate}
+All computations use Python \texttt{fractions}. Floating-point behaviour is certified by converting the binary64 values exactly. Every claim marked [Lean] is a theorem checked by Lean~4 with Mathlib~\cite{Mathlib}, in the files \lean{Formal/AQI/\{AppendixG,NowCast,International\}.lean} (57 theorems, no \texttt{sorry}).
+
+\subsection*{Prior work and positioning}
+The structure of AQIs, their differences across countries and the trade-offs of max-of-sub-index designs are well documented~\cite{Plaia2011,WHO2026,aqicn2015}. The NowCast's $0.5$ weight floor has been criticised as too sluggish~\cite{aqicn2015}. The AirMonitor package documents its departures from the EPA description~\cite{AirMonitor}. A typo in a TAD ozone example (``0.78'' for ``0.078'') was reported to the EPA in April 2026~\cite{RFC26004} and corrected in the May 2026 edition. The python-aqi library was rewritten in November 2026 with versioned EPA and HJ~633 tables and exact HJ~633 rounding~\cite{pythonaqi}. In November 2026 India's CPCB stated that hourly PM above $999$\ugm{} is excluded and that its 2015 methodology is under review~\cite{FPJ2026}. We found no prior report of the specific defects listed in the abstract. The cross-country comparison in Section~\ref{sec:cross} is only an exact restatement of known facts.
+
+\section{The US table is sound}\label{sec:sound}
+
+Each pollutant is truncated to a grid of step $q$: $0.001$\,ppm for O$_3$, $0.1$ for PM$_{2.5}$ and CO, $1$ for PM$_{10}$, SO$_2$ and NO$_2$.
+
+\begin{proposition}[contiguity; Lean \lean{g7} for PM$_{2.5}$, Python for all]\label{prop:contig}
+For every pollutant in Table~2 of Appendix~G (2024), consecutive rows satisfy $\mathrm{BP}_{\mathrm{lo}}^{(k+1)}=\mathrm{BP}_{\mathrm{hi}}^{(k)}+q$ and $I_{\mathrm{lo}}^{(k+1)}=I_{\mathrm{hi}}^{(k)}+1$. Hence every truncated concentration in the table's range lies in exactly one row. The index is non-decreasing on the whole grid; we found no decrease among the $12\,857$ grid points swept (each pollutant up to and beyond its AQI-500 point).
+\end{proposition}
+
+There are two exceptions, both stated in the table's footnotes: 8-hour O$_3$ above $0.200$\,ppm and 1-hour O$_3$ below $0.125$\,ppm. An implementation that skips the truncation step meets open gaps such as $(9.0,9.1)$\ugm{} for PM$_{2.5}$.
+
+\begin{theorem}[ties; Lean \lean{g3}, \lean{g6}]\label{thm:ties}
+Exact half-integer values occur on the grid: 8-hour O$_3$ at $0.072, 0.074,\dots,0.084$ and $0.153$\,ppm, CO at $1.1$ and $3.3$\,ppm, SO$_2$ at $245$\,ppb, and NO$_2$ at $77$ and $505$\,ppb ($13$ ties in all). For example $I(0.072)=209/2$ and $I_{\mathrm{CO}}(3.3)=75/2$. Neither the CFR, the TAD nor the AirNow-Tech documentation~\cite{AirNowTech} states a tie rule. The TAD's only tie example ($125.5\to126$) is consistent with both half-up and half-to-even rounding. Nevertheless, for any value $x$ of a row with integer ends $I_{\mathrm{lo}}\le x\le I_{\mathrm{hi}}$, both $\lfloor x+\tfrac12\rfloor$ and $\lceil x-\tfrac12\rceil$ lie in $[I_{\mathrm{lo}},I_{\mathrm{hi}}]$. Since rows coincide with categories, the tie rule never changes the category.
+\end{theorem}
+
+\section{The texts around the table}\label{sec:texts}
+
+\begin{theorem}[the regulation's example; Lean \lean{g1}]\label{thm:cfr}
+Appendix~G~\S3.4(d) computes the AQI of PM$_{10}$ $210$\ugm{}, 1-hour O$_3$ $0.156$\,ppm and 8-hour O$_3$ $0.130$\,ppm. Its Equation~4 interpolates the last of these between $0.116$ and $0.374$\,ppm, a row of the 2008 table, and obtains $206$. Table~2 of the same appendix has the row $0.106$--$0.200$, which gives $10635/47\approx226.28\to226$. The AQI of the example is therefore $226$. The category, Very Unhealthy, is the same.
+\end{theorem}
+The eCFR has carried this text unchanged since at least January 2017, after the 2015 ozone revision changed the table but not the example, and the 2024 rule re-promulgated it~\cite{FR2024}.
+
+\begin{theorem}[the TAD example; Lean \lean{g2}]
+The TAD (2018, 2024 and 2026 editions) states that 1-hour O$_3$ $0.162$\,ppm gives $148$. Equation~\eqref{eq:1} gives $5752/39\approx147.487$, which rounds to $147$.
+\end{theorem}
+
+Two footnotes of Table~2 are also inconsistent.
+\begin{itemize}
+\item Footnote~2 reads ``($\le301$)'' in the Federal Register, ``($>301$)'' in the eCFR and ``($\ge301$)'' in the TAD.
+\item Footnote~3 says that AQI values of $200$ or more come from 24-hour SO$_2$. The 1-hour row $186$--$304\mapsto151$--$200$, however, gives exactly $200$ at $304$\,ppb [Lean \lean{g5}].
+\end{itemize}
+
+\section{The official calculators}\label{sec:airnow}
+
+The TAD sends the public to AirNow's ``concentration to AQI'' calculator. We ran its JavaScript (\texttt{conc-aqi.js}, as served on 12 December 2026) in Node on $27\,210$ inputs and compared the output with the exact rule.
+
+\begin{theorem}[floating-point tie; Lean \lean{g4}]\label{thm:float}
+For CO $3.3$\,ppm the calculator evaluates $((3.3-0)/(4.4-0))\cdot(50-0)+0$ in binary64. The double nearest to $3.3$ is $7430939385161318\cdot2^{-51}$ and the double nearest to $4.4$ is $4953959590107546\cdot2^{-50}$. Their correctly rounded quotient is $6755399441055743\cdot2^{-53}$, and the product with $50$ rounds to $5277655813324799\cdot2^{-47}<37.5$. Each of these doubles is the unique nearest double to the exact result of its operation (the error is strictly below half an ulp). \texttt{Math.round} therefore returns $37$. Equation~\eqref{eq:1} gives exactly $37.5$, which is $38$ under half-up and under half-to-even rounding.
+\end{theorem}
+
+All inputs from $3.30$ to $3.39$ are affected. The other twelve grid ties are rounded up correctly. PM$_{2.5}$ agrees at every input from $0$ to $650$\ugm{}, at one and two decimals.
+
+The other divergences are the following.
+\begin{enumerate}
+\item PM$_{10}$ above $604$\ugm{} and 24-hour SO$_2$ above $1004$\,ppb give ``Out of Range''. Footnote~4, and the script's own comments, say that these values should be extrapolated, and the script does extrapolate PM$_{2.5}$, CO, NO$_2$ and 1-hour O$_3$.
+\item For 1-hour SO$_2$ at or above $305$\,ppb the calculator prints a message or nothing. The TAD prescribes $200$ when the 24-hour value is below $305$.
+\item The 24-hour SO$_2$ rows are still the pre-2024 ones, but no integer input gives a different rounded value.
+\item The inverse calculator (\texttt{aqi-conc.js}) maps CO above AQI~$500$ with the anchor $401$ instead of $301$: AQI~$600\mapsto70.5$\,ppm instead of $60.4$. It maps 1-hour O$_3$ above $300$ from $404$\,ppb instead of $405$, so AQI~$301$ goes to $0.404$\,ppm, which the forward calculator maps back to $300$. For 1-hour SO$_2$ above AQI~$500$ it references an undefined variable.
+\end{enumerate}
+
+\section{Open-source implementations}\label{sec:libs}
+
+\begin{itemize}
+\item \emph{python-aqi 1.1.0}~\cite{pythonaqi}, about $41\,000$ downloads per month. Its HJ~633-2012 and HJ~633-2026 implementations agree with our exact reference at all $56\,020$ test points, and its NowCast matches AirNow's convention. In the EPA tables it rounds ties half-to-even: O$_3$ $0.072$\,ppm gives $104$ where half-up gives $105$, and the same happens at $0.076$, $0.080$, $0.084$ and $0.153$ and at CO $1.1$. It returns $37$ at CO $3.3$\,ppm, because \texttt{Decimal} computes $50/4.4$ to $28$ digits before multiplying. It also maps 1-hour SO$_2$ at or above $305$\,ppb onto the 24-hour rows (e.g. $305\mapsto201$), against footnote~3 and the TAD rule; the category differs at $700$ grid points.
+\item \emph{aqicalc 0.0.8.1}~\cite{aqicalc}. It still uses the 2012 EPA tables, so the category differs from the current table at $530$ PM$_{2.5}$ and $30$ O$_3$ grid points; for example, $10$\ugm{} is Good instead of Moderate. Its CPCB class maps the Severe band to $301$--$400$ with an infinite breakpoint and swallows the resulting exception by returning the \emph{input string}: PM$_{2.5}$ $400$\ugm{} gives ``400'', which reads as Very Poor instead of Severe.
+\item \emph{nowcast-aqi} (npm)~\cite{chatch}. It treats a valid reading of $0$ as missing. If the reading one hour ago is $0$, the weight sum starts from the current concentration: $[20,0,20,\dots]$ gives $1.46$ instead of $15.0$.
+\end{itemize}
+
+\section{The NowCast}\label{sec:nowcast}
+
+For valid hourly readings $c_h$ ($h$ hours ago, $h\le11$), the TAD sets $w=\max(\tfrac12,\,1-(\max c-\min c)/\max c)$ and $N=\sum w^hc_h/\sum w^h$, with missing hours left out. The NowCast is reported if $2$ of the last $3$ hours are valid. $N$ is then truncated to $0.1$ and converted with Equation~\eqref{eq:1}.
+
+\begin{theorem}[non-monotonicity; Lean \lean{n1}]\label{thm:nm}
+With readings $[24,47,\dots,47]$ (current hour first, twelve hours in all) we get $w=24/47$, $N\approx35.741\to35.7$ and AQI~$101$ (Unhealthy for Sensitive Groups). Raising the oldest reading to $48$ gives $w=1/2$, $N\approx35.497\to35.4$ and AQI~$100$ (Moderate).
+\end{theorem}
+The mechanism is that a larger maximum lowers $w$ and moves weight from the high older hours to the low current one.
+
+\begin{theorem}[one missing hour; Lean \lean{n2}, \lean{n3}]
+If the $48$ of Theorem~\ref{thm:nm} is missing, $w$ returns to $24/47$ and $N\approx35.738$: the category goes back up to USG. Losing the highest reading raises the category.
+
+The documented treatments of a missing hour also disagree. For $[12,-,60,\dots,60]$, skipping the missing hour (the AirNow-Tech result convention) gives $N\approx27.99$ and AQI~$86$. Re-indexing the valid readings gives $N\approx35.99$ and AQI~$102$. Keeping the missing hour's weight in the denominator, as the AirNow-Tech example prints it, gives $N\approx20.99$ and AQI~$73$. The AirNow-Tech worked example itself prints that third denominator but reports the value of the first convention ($28.41$; the printed formula gives $21.31$).
+\end{theorem}
+
+Step~3 of the TAD divides by $\max c$. It is therefore undefined when the maximum is $0$, which happens with all-zero readings and with zero-or-negative readings; reference monitors do report small negative hours. For a negative maximum, $w>1$ and the oldest hours dominate, while step~5 clamps $w$ only from below. Implementations differ here: python-aqi rejects negative readings, and AirMonitor clamps $w$ to $[0.5,1]$.
+
+\section{Other national indices}\label{sec:intl}
+
+\begin{description}
+\item[China, HJ~633-2026] The new standard gives the AQI range as $1\sim500$ and the first category as $1\sim50$; HJ~633-2012 had $0\sim50$. Its Table~3 maps $0$ to $0$, concentrations are rounded half-to-even (GB/T~8170) and the IAQI is rounded up. Hence the AQI is $0$, which has no category, exactly when every value rounds to $0$ [Lean \lean{c1}]. Above the table (PM$_{2.5}>500$, PM$_{10}>600$\ugm{}) no IAQI is defined; only SO$_2$ 1-hour and O$_3$ 8-hour have saturation notes.
+\item[India, NAQI] Rows overlap at PM$_{2.5}$ $250$, PM$_{10}$ $430$, NO$_2$ $400$, O$_3$ $748$, CO $10$, $17$ and $34$, SO$_2$ $1600$, NH$_3$ $1200$ and $1800$, and Pb $0.5$ and $3.5$. They leave gaps $(30,31)$, $(60,61)$, \dots{} for non-integer averages, and no rounding rule is published [Lean \lean{i1}]. CPCB's spreadsheet calculator interpolates between the upper limits ($30\mapsto50$), not the table's $31\mapsto51$, and differs from the table reading by up to $2.33$ points. Its Severe ozone branch is $400+(C-400)\cdot100/539$ where $C-748$ is meant: the sub-index jumps from $400.19$ to $464.75$ between $748$ and $749$\ugm{} [Lean \lean{i2}]. It also treats zero inputs as missing and omits Pb.
+\item[EU, revised EAQI] The bands of Table~5.2 of~\cite{ETC2024} are integer ranges ($0$--$5$, $6$--$15$, \dots). No rounding rule is given, so $5.5$\ugm{} lies in no band, and the ``upper-limit'' and ``lower-limit'' readings give Fair and Good [Lean \lean{e1}].
+\item[UK, DAQI] Concentrations are rounded once to integers~\cite{DAQI}, with no tie rule. At $70.5$\ugm{} PM$_{2.5}$ half-up gives index~$10$ (Very High), while half-even and half-down give index~$9$ (High) [Lean \lean{u1}]. Analogous band-changing ties exist for every pollutant.
+\item[Singapore, PSI] NEA's worked example interpolates from $(12,50)$, but the printed row is $13$--$55\mapsto51$--$100$; at $40$\ugm{} the two readings give $82.56$ and exactly $82.5$ [Lean \lean{s1}]. The example lists O$_3$ as $45$ and then uses $46$. 8-hour O$_3$ above $785$\ugm{} is to be computed ``using the 1-hour concentration'', but no 1-hour breakpoints are given.
+\item[Canada, AQHI] The formula~\cite{Stieb2008} is $\tfrac{1000}{10.4}\sum(e^{\beta c}-1)$, rounded. O$_3$ at $9$\,ppb alone gives less than $0.5$ [Lean \lean{a3}], below the published $1$--$10+$ scale.
+\end{description}
+
+\section{Same air, different words}\label{sec:cross}
+
+For a constant PM$_{2.5}$ level, all averaging windows coincide, and the seven systems partition $[0,500]$\ugm{} into $27$ cells. These are listed in the supplementary file \texttt{pm25\_partition.json}. Table~\ref{tab:55} shows the labels at $55$\ugm.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llllllll}
+\toprule
+US & China & India & EU & UK & Singapore & Canada (AQHI)\\
+\midrule
+USG & Good (\emph{liang}) & Satisfactory & Poor & High & Moderate & Low risk\\
+\bottomrule
+\end{tabular}
+\caption{Category labels at a constant PM$_{2.5}$ of $55$\ugm{}.}\label{tab:55}
+\end{table}
+
+\begin{theorem}[Lean \lean{a1}, \lean{a2}]
+Take NO$_2$ $53$\,ppb, O$_3$ $54$\,ppb and PM$_{2.5}$ $9$\ugm{}. Each component sits at the top of its US ``Good'' row, yet the AQHI is at least $7.5$ (``High risk''). PM$_{2.5}$ $56$\ugm{} alone (US ``Unhealthy'') has AQHI below $3.5$ (``Low risk'').
+\end{theorem}
+The first bound uses $e^x\ge1+x$; the second uses $|e^x-1-x|\le x^2$ for $|x|\le1$.
+
+\section{Remarks and limitations}
+\begin{itemize}
+\item Lean certifies the arithmetic and the logic of each statement once its inputs are fixed. It does not certify the inputs, which were transcribed from the primary documents. The IEEE results of Theorem~\ref{thm:float} are certified as nearest-double facts, given the operation sequence read from the JavaScript.
+\item Most numerical effects are one index point. Categories change only at sharp edges. The largest practical issues are the missing outputs of the AirNow calculator, the CPCB ozone jump, the aqicalc Severe band, and the NowCast's category flips caused by a single hour.
+\item We cannot see AirNow's server-side code, so the web calculator is our proxy for ``the official implementation''. For NowCast missing hours we follow the AirNow-Tech worked example.
+\item India's and the EU's tables may be applied with unpublished rounding rules in practice. We report what the published texts define.
+\item Australia's state indices were not covered. Ozone NowCast (the 2019 regression method) was not analysed.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026. It retrieved and parsed the regulatory texts and calculators, wrote and ran the exact-arithmetic programs, wrote the Lean proofs and drafted this text, because this made an exhaustive, machine-checked audit feasible for a single author. The regulatory texts and the cited documents were read in the primary sources, and the Lean files were checked by the Lean kernel. The author directed the work and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The scripts, the retrieved official texts and calculators, the exact results and the Lean sources (\texttt{Formal/AQI/\{AppendixG,NowCast,International\}.lean}) are available from the author.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,176 @@
+{
+  "state": "SD",
+  "name": "South Dakota",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.D. Codified Laws Ann. §12-19-12",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.D. Codified Laws §12-4-4.5, 12-19-12",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County canvass",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.D. Codified Laws § 12-20-36",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Within six calendar days after the election. (S.D. Codified Laws § 12-20-36)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "State Canvassing Board",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 17,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.D. Codified Laws §12-20-47",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Board convenes within seven days after the election; may adjourn up to 10 days to await county returns (S.D. Codified Laws §12-20-47)",
+      "verified": false,
+      "notes": "7 + 10 = E+17. Board reconvenes after any recount (§ 12-21-39)."
+    },
+    {
+      "id": "recount_request",
+      "label": "Presidential recount petition",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "window not found"
+      },
+      "presidential_specific": true,
+      "conditional": "margin <= 0.25%",
+      "citation": "S.D. Codified Laws § 12-21-8 to 12-21-15",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-recounts",
+      "quote": "The chairman of the central committee of a state political party or any two or more candidates for presidential elector may file for a recount when the margin does not exceed 0.25%.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Contest",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "S.D. Codified Laws Ann. § 12-22-5",
+      "url": "https://www.ncsl.org/elections-and-campaigns/contested-election-deadlines",
+      "quote": "Must be initiated within 10 days after the completion of the canvass, or within five days after the announcement of the result of any recount. (S.D. Codified Laws Ann. § 12-22-5)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found in the compilations; federal deadline only. Official statute not checked for this event.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "Recount: recount board convenes 9 a.m. second Monday after petition filed (§ 12-21-20); completion deadline none found.",
+    "Contest decision deadline: none found.",
+    "PARTIAL SWEEP: built from secondary compilations only; official statute spot-check not yet done for this state.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far."
+  ]
+}

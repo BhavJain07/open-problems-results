@@ -1,0 +1,186 @@
+{
+  "state": "HI",
+  "name": "Hawaii",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Hawaii Rev. Stat. § 11-104",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Haw. Rev. Stat. §15D-10",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County tabulations",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Hawaii Rev. Stat. § 11-108(e)",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Within five days following the election. (Hawaii Rev. Stat. § 11-108(e))",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic recount",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 5,
+        "unit": "business",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= greater of 100 votes or 0.5%",
+      "citation": "Haw. Rev. Stat. § 11-158",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-recounts",
+      "quote": "100 votes or fewer or 0.5% of the total votes cast for the contest, whichever is greater. | By the fifth business day after the election.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Last day to file election contest",
+      "kind": "party",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Hawaii Rev. Stat. § 11-174.5",
+      "url": "https://www.ncsl.org/elections-and-campaigns/contested-election-deadlines",
+      "quote": "Complaint must be filed no later than 4:30 p.m. on the 20th day following the election. (Hawaii Rev. Stat. § 11-174.5) | Not specified.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "Chief Election Officer certifies presidential electors",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "11-30"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Hawaii Rev. Stat. § 14-24",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-certification-deadlines",
+      "quote": "Presidential electors: Not later than 4:30 p.m. on the last day of the month of the election, or as soon as the returns have been received from all counties in the state, if received before that time (Hawaii Rev. Stat. § 14-24).",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found in the compilations; federal deadline only. Official statute not checked for this event.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [
+    {
+      "description": "Automatic recount trigger: NCSL recount table says 100 votes or 0.5% (whichever greater); NASS (Oct 2024) says 100 votes or .25%; NCSL 2025 enactments reportedly says trigger moved to 0.5% from 0.25% (not read directly).",
+      "citations": [
+        "Haw. Rev. Stat. § 11-158"
+      ],
+      "quotes": [
+        "100 votes or fewer or 0.5% of the total votes cast for the contest, whichever is greater.",
+        "equal to or less than 100 votes or .25% of the total votes cast for that contest, whichever is greater."
+      ]
+    }
+  ],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SPOT-CHECK NOT DONE: capitol.hawaii.gov (official HRS) returned a Cloudflare block (HTTP 403) to automated requests on 2026-12-12; all events remain from secondary compilations (verified=false).",
+    "Contest decision deadline: none found.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far."
+  ]
+}

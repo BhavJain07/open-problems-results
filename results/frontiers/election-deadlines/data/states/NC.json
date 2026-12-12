@@ -1,0 +1,522 @@
+{
+  "state": "NC",
+  "name": "North Carolina",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "G.S. as displayed on ncleg.gov on 2026-12-12 (history notes include S.L. 2023-139, 2023-140 (SB 747), 2024-57, and 2026-60 (HB 834, signed Aug. 11, 2026))",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "G.S. 1-593; G.S. 1A-1, Rule 6(a); G.S. 103-5(a)",
+    "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-593.html",
+    "quote": "The time within which an act is to be done, as provided by law, shall be computed in the manner prescribed by Rule 6(a) of the Rules of Civil Procedure. [Rule 6(a):] the day of the act, event, default or publication after which the designated period of time begins to run is not to be included. The last day of the period so computed is to be included, unless it is a Saturday, Sunday or a legal holiday when the courthouse is closed for transactions",
+    "notes": "Rule 6(a) also: 'When the period of time prescribed or allowed is less than seven days, intermediate Saturdays, Sundays, and holidays shall be excluded in the computation.' No election-code-specific computation rule found; applied to Chapter 163 via G.S. 1-593 (general 'as provided by law')."
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday",
+      "citation": "G.S. 103-4(a)(12), (b)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_103/GS_103-4.html"
+    },
+    {
+      "name": "General Election Day",
+      "rule": "election day",
+      "observed": "none",
+      "citation": "G.S. 103-4(a)(13)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_103/GS_103-4.html"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "G.S. 103-4(a)(14)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_103/GS_103-4.html"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday",
+      "citation": "G.S. 103-4(a)(15), (b)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_103/GS_103-4.html"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday",
+      "citation": "G.S. 103-4(a)(1), (b)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_103/GS_103-4.html"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Absentee ballots received by county board by 7:30 p.m. on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "G.S. 163-231(b)(1)a.",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-231.html",
+      "quote": "Mail or commercial courier service, at the voter's expense, and received by the county board not later than 7:30 P.M. on the day of the statewide primary or general election or county bond election.",
+      "verified": true,
+      "notes": "Set by S.L. 2023-140 (SB 747), which eliminated the 3-day postmark grace period. S.L. 2026-60 s. 1.4 (eff. Jan. 1, 2027) rewrote 163-231 but kept the 7:30 p.m. deadline."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military-overseas ballots received by end of business on business day before county canvass",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 1,
+        "unit": "business",
+        "semantics": "before_anchor"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "G.S. 163-258.12(a)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-258.12.html",
+      "quote": "A valid military-overseas ballot cast in accordance with G.S. 163-258.10 shall be counted if it is delivered to the address that the appropriate State or local election office has specified by the end of business on the business day before the canvass conducted by the county board of elections",
+      "verified": true,
+      "notes": "Normally E+9 (Thursday); E+8 in 2032 when Thu Nov 11 is Veterans Day."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Photo-ID provisional voters and absentee voters cure by noon on 5th business day after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 5,
+        "unit": "business",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "G.S. 163-166.16(c); G.S. 163-230.1(e1); G.S. 163-82.4(f) (as amended by S.L. 2026-60, Part I, from 'third' to 'fifth' business day)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-166.16.html",
+      "quote": "the registered voter may cast a provisional official ballot that is counted only if the registered voter brings an acceptable form of photograph identification listed in subsection (a) of this section to the county board no later than 12:00 P.M. on the fifth business day after the election.",
+      "verified": true,
+      "notes": "163-230.1(e1): 'cure documentation is received no later than 12:00 P.M. on the fifth business day after the election.' 163-234(12): absentee tally announced 'No later than the fifth business day after the election'. 2028: E itself is a legal holiday (103-4(a)(13)); 5th business day = Tue Nov 14 (E+7)."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County board canvass at 11 a.m. on 10th day after election",
+      "kind": "admin",
+      "after": [
+        "mail_receipt",
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "may be held 'a reasonable time thereafter' if counting incomplete; a pre-canvass counting protest may delay completion up to 3 days (more with State Board approval) under 163-182.10(a)(2)",
+      "citation": "G.S. 163-182.5(b)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.5.html",
+      "quote": "The county board of elections shall meet at 11:00 A.M. on the tenth day after every election to complete the canvass of votes cast ... If, despite due diligence by election officials, the initial counting of all the votes has not been completed by that time, the county board may hold the canvass meeting a reasonable time thereafter.",
+      "verified": true,
+      "notes": "No outer limit on the 'reasonable time thereafter' except the State Board canvass schedule."
+    },
+    {
+      "id": "recount_request",
+      "label": "Candidate within 0.5% (or 10,000 votes) demands statewide recount from State Board",
+      "kind": "party",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 2,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 0.5% of votes cast or 10,000 votes, whichever is less; if eligibility is discovered later, demand within 48 hours of Executive Director's notice",
+      "citation": "G.S. 163-182.7(c)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.7.html",
+      "quote": "For a statewide ballot item, one-half of one percent (0.5%) of the votes cast in the ballot item, or 10,000 votes, whichever is less. The demand for a recount must be in writing and must be received by the State Board of Elections by noon on the second business day after the county canvass.",
+      "verified": true,
+      "notes": "The 48-hour late-eligibility window has no outer date. Discretionary recounts may also be ordered 'when necessary to complete the canvass' (163-182.7(a))."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount conducted under State Board supervision",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no completion deadline; procedure set by State Board rules"
+      },
+      "presidential_specific": false,
+      "conditional": "only if demanded/ordered",
+      "citation": "G.S. 163-182.7(c), (d)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.7.html",
+      "quote": "The recount shall be conducted under the supervision of the State Board of Elections.",
+      "verified": true,
+      "notes": "Recount disputes proceed as protests (163-182.9 ff.)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "State Board canvass at 11 a.m. on the Tuesday three weeks after election day (may adjourn up to 10 days)",
+      "kind": "admin",
+      "after": [
+        "county_canvass",
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 31,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "Scheduled E+21; 31 = 21 + maximum 10-day adjournment to secure missing county abstracts",
+      "citation": "G.S. 163-182.5(c)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.5.html",
+      "quote": "After each general election, the State Board of Elections shall meet at 11:00 A.M. on the Tuesday three weeks after election day to complete the canvass of votes cast in all ballot items within the jurisdiction of the State Board of Elections ... If, by the time of its scheduled canvass meeting, the State Board has not received the county canvasses, the State Board may adjourn for not more than 10 days to secure the missing abstracts.",
+      "verified": true,
+      "notes": "recount_complete listed because a recount is conducted to 'complete the canvass'; statute does not expressly order them."
+    },
+    {
+      "id": "recast_votes",
+      "label": "State Board may authorize recasting of lost/incorrect-ballot-style votes for two weeks after State canvass",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if State Board authorizes under 163-182.12",
+      "citation": "G.S. 163-182.12",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.12.html",
+      "quote": "the State Board of Elections may authorize a county board of elections to allow those voters to recast their votes during a period of two weeks after the canvass by the State Board of Elections required in G.S. 163-182.5(c). ... Those recast votes shall be added to the returns and included in the canvass.",
+      "verified": true,
+      "notes": "Recast votes must be added to the canvass, so the canvass is not final until the recast window closes (up to E+35, or E+45 after a full adjournment)."
+    },
+    {
+      "id": "contest_file",
+      "label": "Election protest (irregularity other than counting) filed with county board",
+      "kind": "party",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 2,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "Counting/tabulation protests must be filed before the county canvass (or by the same deadline with good cause). The State Board may also consider late protests or act on its own motion (163-182.12), with no time limit.",
+      "citation": "G.S. 163-182.9(b)(4)c.",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.9.html",
+      "quote": "If the protest concerns an irregularity other than vote counting or result tabulation, the protest shall be filed no later than 5:00 P.M. on the second business day after the county board has completed its canvass and declared the results.",
+      "verified": true,
+      "notes": "NC has no judicial 'election contest' for presidential electors; the protest procedure (G.S. 163-182.9 to 163-182.14) serves that function."
+    },
+    {
+      "id": "contest_decision",
+      "label": "County board considers protest, holds hearing, issues written decision",
+      "kind": "admin",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'as soon as possible after the protest is filed'; non-counting protests 'shall not delay the canvass'"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "G.S. 163-182.10(a)(1), (a)(3)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.10.html",
+      "quote": "The county board shall, as soon as possible after the protest is filed, meet to determine whether the protest substantially complies with G.S. 163-182.9 and whether it establishes probable cause",
+      "verified": true,
+      "notes": "Multicounty matters (presidential) may be sent to the State Board (163-182.10(d)(2)d.)."
+    },
+    {
+      "id": "protest_state_appeal_file",
+      "label": "Appeal of county protest decision to State Board",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_decision",
+        "n": 5,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "Notice to county board within 24 hours; 5 days counted under Rule 6(a), which excludes intermediate weekends/holidays for periods under 7 days",
+      "citation": "G.S. 163-182.11(a)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.11.html",
+      "quote": "Written notice of the appeal must be given to the county board within 24 hours after the county board files the written decision at its office. ... the end of the fifth day after the day the decision was filed in the county board office, if the decision concerns an election other than a first primary.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "protest_state_decision",
+      "label": "State Board final decision on protest appeal (served on parties)",
+      "kind": "admin",
+      "after": [
+        "protest_state_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "G.S. 163-182.11(b); G.S. 163-182.14(a)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.11.html",
+      "quote": "The State Board shall give notice of its decision as required by G.S. 163-182.14, and may notify the county board and other interested persons in its discretion.",
+      "verified": true,
+      "notes": "State Board may also order a new election (163-182.13) on four votes; no date limit."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal of State Board final decision to Wake County Superior Court (and stay of certification)",
+      "kind": "party",
+      "after": [
+        "protest_state_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "protest_state_decision",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "+3 days under Rule 6(e) if served by mail/delivery service",
+      "citation": "G.S. 163-182.14(b)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.14.html",
+      "quote": "an aggrieved party has the right to appeal the final decision to the Superior Court of Wake County within 10 days of the date of service. After the decision by the State Board of Elections has been served on the parties, the certification of nomination or election or the results of the referendum shall issue pursuant to G.S. 163-182.15 unless an appealing party obtains a stay of the certification from the Superior Court of Wake County within 10 days after the date of service.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Wake County Superior Court final order (further appeal to appellate courts)",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no statutory deadline; appellate court may 'order otherwise'"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "G.S. 163-182.15(b)(2)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.15.html",
+      "quote": "If the decision of the State Board has been appealed to the Superior Court of Wake County and the court has stayed the certification, the certificate shall be issued five days after the entry of a final order in the case in the Superior Court of Wake County, unless that court or an appellate court orders otherwise.",
+      "verified": true,
+      "notes": "N.C. R. App. P. deadlines not retrieved."
+    },
+    {
+      "id": "state_certificate",
+      "label": "State Board issues certificate of election for presidential electors",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recast_votes",
+        "protest_state_decision",
+        "contest_appeal_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "Base rule: 6 days after canvass completion. If a protest is pending: 10 days after the State Board's final protest decision; if Wake County Superior Court stayed certification: 5 days after its final order (encoded as not_before lags; protest events included in 'after').",
+      "citation": "G.S. 163-182.15(b)",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-182.15.html",
+      "quote": "The certificate shall be issued by the State Board six days after the completion of the canvass pursuant to G.S. 163-182.5, unless there is an election protest pending. ... The certificate shall be issued 10 days after the final decision of the State Board on the election protest, unless the State Board has ordered a new election or the issuance of the certificate is stayed by the Superior Court of Wake County",
+      "verified": true,
+      "notes": "No protest: E+27 (E+37 if the State canvass adjourned 10 days).",
+      "not_before": [
+        {
+          "anchor": "protest_state_decision",
+          "n": 10
+        },
+        {
+          "anchor": "contest_appeal_decision",
+          "n": 5
+        }
+      ]
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor proclaims electors and sends Certificates of Ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_certificate"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "day before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "G.S. 163-210",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-210.html",
+      "quote": "Upon receipt of the certifications prepared by the State Board and delivered in accordance with G.S. 163-182.15, the Secretary of State, under seal of the office, shall notify the Governor ... Thereupon, the Governor shall immediately issue a proclamation ... These Certificates of Ascertainment shall contain a security feature for purposes of verifying their authenticity and should be sent as soon as possible after the election, but must be received before the Electoral College meeting.",
+      "verified": true,
+      "notes": "The E+36 issuance deadline comes from federal law only; state law only requires receipt 'before the Electoral College meeting'. Governor waits for the State Board certificate, which waits for protests (163-182.15(b)). [Project lead: state-law deadline encoded as receipt \"before the Electoral College meeting\" (163-210), i.e. by E+41; the E+36 issuance deadline is federal only.]",
+      "federal_only": false
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors meet in old Hall of the House, State Capitol, noon, first Tuesday after second Wednesday in December",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "G.S. 163-210",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-210.html",
+      "quote": "instructing them to be present in the old Hall of the House of Representatives in the State Capitol in the City of Raleigh at noon on the first Tuesday after the second Wednesday in December next after their election",
+      "verified": true,
+      "notes": "Matches 3 U.S.C. 7 (updated by S.L. 2023-140 s. 34(a)); but see stale G.S. 163-211."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": true,
+  "contest_blocks_citation": "G.S. 163-182.15(b): State Board certificate issues six days after canvass 'unless there is an election protest pending'; with a protest, 10 days after the State Board's final decision, or 5 days after a final Wake County Superior Court order if certification was stayed. G.S. 163-210: Governor acts 'Upon receipt of the certifications prepared by the State Board and delivered in accordance with G.S. 163-182.15'.",
+  "worst_case_notes": "Absentee receipt 7:30 p.m. E; UOCAVA by business day before county canvass (E+9); cure by noon on 5th business day (E+7 in 2028). County canvass E+10, or 'a reasonable time thereafter'. Recount demand by noon on 2nd business day after county canvass (E+14 in 2028), no completion deadline. Protest by 5 p.m. on 2nd business day after county canvass; county decision 'as soon as possible' (no deadline); appeal to State Board within 5 days (business days under Rule 6(a)); State Board decision no deadline; Wake County appeal/stay within 10 days of service; no court deadline. State canvass E+21, adjournable to E+31; State Board certificate 6 days after canvass (E+27 to E+37), and after recast votes (up to E+35/E+45) are added. With any pending protest the certificate waits for the protest's resolution with no outer limit. Governor's certificate follows; state law only requires receipt before the electors' meeting.",
+  "conflicts": [
+    {
+      "description": "State canvass may be adjourned up to 10 days (to E+31) and the State Board certificate issues six days after the canvass is completed (E+37), after the federal E+36 deadline for the Governor's certificate, which can only follow the State Board certificate.",
+      "citations": [
+        "G.S. 163-182.5(c)",
+        "G.S. 163-182.15(b)",
+        "G.S. 163-210"
+      ],
+      "quotes": [
+        "the State Board may adjourn for not more than 10 days to secure the missing abstracts",
+        "The certificate shall be issued by the State Board six days after the completion of the canvass pursuant to G.S. 163-182.5, unless there is an election protest pending.",
+        "Upon receipt of the certifications prepared by the State Board and delivered in accordance with G.S. 163-182.15"
+      ]
+    },
+    {
+      "description": "Vote recasting window of two weeks after the State canvass (E+35, or E+45 after adjournment) must be 'included in the canvass', so the canvass, the State Board certificate (+6 days) and the Governor's certificate can run to E+41 or later, beyond E+36.",
+      "citations": [
+        "G.S. 163-182.12",
+        "G.S. 163-182.15(b)"
+      ],
+      "quotes": [
+        "allow those voters to recast their votes during a period of two weeks after the canvass by the State Board of Elections required in G.S. 163-182.5(c).",
+        "Those recast votes shall be added to the returns and included in the canvass."
+      ]
+    },
+    {
+      "description": "Stale safe-harbor/federal references: G.S. 163-213 keys legislative and gubernatorial appointment of electors to 'the date for settling controversies specified by 3 U.S.C. § 5' and invokes 3 U.S.C. § 2. After the ECRA, 3 U.S.C. § 5 no longer specifies such a date (it sets the certificate deadline) and 3 U.S.C. § 2 (failure to make a choice) was repealed (Pub. L. 117-328, div. P, § 102(a)). The subsection heading ('Six Days Before Electors' Meeting Day') and body use different formulations.",
+      "citations": [
+        "G.S. 163-213(a), (b)",
+        "3 U.S.C. § 2 (repealed 2022)"
+      ],
+      "quotes": [
+        "As permitted by 3 U.S.C. § 2, whenever the appointment of any Presidential Elector has not been proclaimed under G.S. 163-210 before noon on the date for settling controversies specified by 3 U.S.C. § 5",
+        "If the appointment of any Presidential Elector has not been proclaimed under G.S. 163-210 before noon on the date for settling controversies specified by 3 U.S.C. § 5, nor appointed by the General Assembly by noon on the day before the day set for the meeting of Presidential Electors by 3 U.S.C. § 7, then the Governor shall appoint that Elector."
+      ]
+    },
+    {
+      "description": "Two statutes give different days for the electors' meeting: G.S. 163-210 (updated 2023) says first Tuesday after the second Wednesday in December; G.S. 163-211 (compensation) still says first Monday after the second Wednesday (pre-ECRA date).",
+      "citations": [
+        "G.S. 163-210",
+        "G.S. 163-211"
+      ],
+      "quotes": [
+        "at noon on the first Tuesday after the second Wednesday in December next after their election",
+        "for attending the meeting held in the City of Raleigh on the first Monday after the second Wednesday in December next after their election"
+      ]
+    },
+    {
+      "description": "State law requires the Certificates of Ascertainment only to be 'received before the Electoral College meeting', whereas the federal deadline is issuance 6 days before the meeting (E+36); no state provision ensures issuance by E+36.",
+      "citations": [
+        "G.S. 163-210",
+        "3 U.S.C. § 5(a)(1)"
+      ],
+      "quotes": [
+        "should be sent as soon as possible after the election, but must be received before the Electoral College meeting."
+      ]
+    },
+    {
+      "description": "Protests pending block certification indefinitely: no deadline for county decision, State Board decision or Wake County Superior Court final order, and the State Board may take up late protests on its own motion.",
+      "citations": [
+        "G.S. 163-182.10(a)(1)",
+        "G.S. 163-182.12",
+        "G.S. 163-182.15(b)"
+      ],
+      "quotes": [
+        "may consider protests that were not filed in compliance with G.S. 163-182.9, may initiate and consider complaints on its own motion",
+        "unless that court or an appellate court orders otherwise."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "S.L. 2023-140 (SB 747)",
+      "year": 2023,
+      "summary": "Absentee receipt moved to 7:30 p.m. on election day (no postmark grace); cure procedures; updated 163-210 electors' meeting date to first Tuesday after second Wednesday in December (s. 34(a)) and amended 163-213 (s. 34(b)) but retained 'date for settling controversies' wording.",
+      "citation": "G.S. 163-231, 163-210, 163-213 history notes"
+    },
+    {
+      "act": "S.L. 2023-139; S.L. 2024-57",
+      "year": 2024,
+      "summary": "State Board structure/terminology changes (163-182.6, .13, .15); 2024-57 Part 3A technical amendments.",
+      "citation": "history notes of G.S. 163-182.6, 163-182.13, 163-182.15"
+    },
+    {
+      "act": "S.L. 2026-60 (HB 834), signed Aug. 11, 2026",
+      "year": 2026,
+      "summary": "Extended cure deadlines (photo ID, absentee deficiencies, same-day registration) and absentee tally from 3rd to 5th business day after election; 163-231 rewrite effective Jan. 1, 2027 (7:30 p.m. receipt unchanged).",
+      "citation": "https://ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-60.html"
+    }
+  ],
+  "open_questions": [
+    "N.C. Rules of Appellate Procedure (appeal from Wake County Superior Court) not retrieved; no statutory appellate deadline.",
+    "Whether state-employee holidays (day after Thanksgiving, Dec. 24/26 set by the State Human Resources Commission) are 'legal holidays when the courthouse is closed' for Rule 6(a)/G.S. 103-5 purposes was not determined; only G.S. 103-4 holidays are listed.",
+    "Interaction of the late-eligibility 48-hour recount demand (163-182.7(c)) with the certificate timeline is open-ended.",
+    "Whether a county 'reasonable time thereafter' canvass delay is bounded by the State Board's E+31 adjourned canvass is implied, not stated."
+  ]
+}

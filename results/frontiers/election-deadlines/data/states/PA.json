@@ -1,0 +1,525 @@
+{
+  "state": "PA",
+  "name": "Pennsylvania",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "Pennsylvania Election Code (Act 1937-320) as compiled on the General Assembly's static statute pages (legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM). The latest amendment notes visible are 2022 (Act 2022-66, Act 2022-88). Amendments after 2022 could not be checked: palegis.us returned HTTP 503 throughout 2026-12-12.",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "Election Code § 103(e) (25 P.S. § 2603(e)); 1 Pa.C.S. § 1908",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+    "quote": "In determining or reckoning any period of time mentioned in this act, the day upon which the act is done, paper filed, or notice given, shall be excluded ... Provided, however, That if the last day upon which any act may be done, paper filed, or notice given, shall fall on a Sunday or a legal holiday, the next following ordinary business day shall be considered as the last day for said purpose.",
+    "notes": "The Election Code's own rule (103(e)) rolls over only Sunday/legal holiday. 1 Pa.C.S. § 1908 (all statutes) also omits Saturdays: 'Whenever the last day of any such period shall fall on Saturday or Sunday, or on any day made a legal holiday by the laws of this Commonwealth or of the United States, such day shall be omitted from the computation.' Under 1908, federal holidays also count. Election Code § 104 makes work done on a Sunday or legal holiday valid ('such services are hereby declared to be necessary public services')."
+  },
+  "holidays": [
+    {
+      "name": "Election Day",
+      "rule": "first Tuesday after first Monday of November (E)",
+      "observed": "none",
+      "citation": "Act of May 31, 1893, P.L.188, No.138, § 1 (44 P.S. § 11)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1893/0/0138..HTM"
+    },
+    {
+      "name": "Veterans' Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday (§ 2(a)); Friday observance only via federal holiday under 1 Pa.C.S. § 1908",
+      "citation": "Act 1893-138, §§ 1, 2(a)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1893/0/0138..HTM"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "Act 1893-138, § 1",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1893/0/0138..HTM"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday (§ 2(a))",
+      "citation": "Act 1893-138, §§ 1, 2(a)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1893/0/0138..HTM"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday (§ 2(a))",
+      "citation": "Act 1893-138, §§ 1, 2(a)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1893/0/0138..HTM"
+    },
+    {
+      "name": "Saturday half holiday",
+      "rule": "every Saturday noon-midnight",
+      "observed": "n/a",
+      "citation": "Act 1893-138, § 1",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1893/0/0138..HTM"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Absentee and mail-in ballots must be received by county board by 8 p.m. on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1306(c) (25 P.S. § 3146.6(c)); § 1306-D(c) (25 P.S. § 3150.16(c))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "Except as provided under 25 Pa.C.S. § 3511 (relating to receipt of voted ballot), a completed absentee ballot must be received in the office of the county board of elections no later than eight o'clock P.M. on the day of the primary or election.",
+      "verified": true,
+      "notes": "Same wording for mail-in ballots in § 1306-D(c)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military-overseas ballots counted if delivered by 5 p.m. on 7th day after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "25 Pa.C.S. § 3511(a)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/25/00.035.011.000..HTM",
+      "quote": "A valid military-overseas ballot cast under section 3509 (relating to timely casting of ballot) shall be counted if it is delivered by 5 p.m. on the seventh day following the election to the address that the appropriate county election board has specified.",
+      "verified": true,
+      "notes": "Election Code § 1308(g)(2): 'The canvass process shall continue through the eighth day following the election for valid military-overseas ballots timely received under 25 Pa.C.S. § 3511'."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Provisional and mail-ballot voters lacking ID must supply proof of identification within six calendar days; county examines provisional ballots within seven calendar days",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 6,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1210(a.4)(4)-(5) (25 P.S. § 3050(a.4)); § 1308(h) (25 P.S. § 3146.8(h))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "If an elector fails to provide proof of identification that can be verified by the county board of elections by the sixth calendar day following the election, then the absentee ballot or mail-in ballot shall not be counted.",
+      "verified": true,
+      "notes": "1210(a.4)(4): 'Within seven calendar days of the election, the county board of elections shall examine each provisional ballot envelope'. Challenge hearing 'not later than seven days after the date of the challenge'; appeal to common pleas 'within two days after the decision'. The canvass of challenged provisional ballots is suspended 'Pending the final determination of all appeals' (1210(a.4)(4)(vi)), which has no deadline. No statutory signature-cure procedure was found."
+    },
+    {
+      "id": "county_computation_begin",
+      "label": "County board begins computation and canvass of returns at 9 a.m. on the third day after election; continues 'from day to day until completed'",
+      "kind": "admin",
+      "after": [
+        "mail_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1404(a) (25 P.S. § 3154(a))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "The county board shall, at nine o'clock A. M. on the third day following the primary or election ... publicly commence the computation and canvassing of the returns, and continue the same from day to day until completed",
+      "verified": true,
+      "notes": "Start date only; statute sets no completion date for the computation."
+    },
+    {
+      "id": "unofficial_returns",
+      "label": "County submits unofficial returns to Secretary of the Commonwealth by 5 p.m. on the Tuesday following the election",
+      "kind": "admin",
+      "after": [
+        "county_computation_begin"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1404(f) (25 P.S. § 3154(f))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "Returns under this subsection shall be considered unofficial for five (5) days. The county board shall submit the unofficial returns to the Secretary of the Commonwealth by five o'clock P. M. on the Tuesday following the election.",
+      "verified": true,
+      "notes": "This is the same moment (5 p.m. E+7) as the UOCAVA receipt deadline, and the UOCAVA canvass runs to E+8 (see conflicts)."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County board certifies returns 5 days after completion of computation (or upon completion of recount/recanvass); no fixed date",
+      "kind": "admin",
+      "after": [
+        "unofficial_returns",
+        "uocava_receipt",
+        "provisional_cure",
+        "recount_complete",
+        "recount_auto_results",
+        "county_board_appeal"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'At the expiration of five (5) days after the completion of the computation of votes' or 'upon the completion of the recount or recanvass'; computation itself has no deadline"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1404(f) (25 P.S. § 3154(f)); § 1408 (25 P.S. § 3158)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "At the expiration of five (5) days after the completion of the computation of votes, in case no petition for a recount or recanvass has been filed ... or upon the completion of the recount or recanvass if a petition therefor has been filed within five (5) days after the completion of the computation of votes, the county board shall certify the returns so computed in said county",
+      "verified": true,
+      "notes": "1408: for presidential electors 'a separate certificate, showing totals ... shall also be forwarded by the county board to the Secretary of the Commonwealth'. No date given. 1407(b): 'Pending such appeal, the county board shall suspend any official certification of the votes cast in such election district.' [Dependencies on recount_complete, recount_auto_results and county_board_appeal added by the project lead per 1404(f): certification follows \"the completion of the recount or recanvass if a petition therefor has been filed\", \"unless upon appeals ... the court of common pleas shall have directed any returns to be revised\".]"
+    },
+    {
+      "id": "county_board_appeal",
+      "label": "Appeal from county board computation/canvass/recount decision within two days; hearing fixed within three days thereafter",
+      "kind": "court",
+      "after": [
+        "county_computation_begin"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_computation_begin",
+        "n": 2,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a party appeals a county board decision; anchor is the date of the decision",
+      "citation": "Election Code § 1407(a)-(b) (25 P.S. § 3157)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "may appeal therefrom within two days after such order or decision shall have been made ... If a recount or recanvass is made under section 1404(g), the appeal must be made to Commonwealth Court. ... a judge of the court shall fix a time and place for hearing the matter in dispute within three days thereafter",
+      "verified": true,
+      "notes": "No deadline for the court's decision. 1407(b): 'No appeal shall be allowed or granted from any order or decree of the court of common pleas made in pursuance of this section.'"
+    },
+    {
+      "id": "recount_auto_waiver",
+      "label": "Defeated statewide candidate may waive automatic recount by noon on second Wednesday after election",
+      "kind": "party",
+      "after": [
+        "unofficial_returns"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "second Wednesday after E (E+8), noon"
+      },
+      "presidential_specific": false,
+      "conditional": "only if margin <= 0.5%",
+      "citation": "Election Code § 1404(h) (25 P.S. § 3154(h))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "A recount and recanvass shall not be ordered under subsection (g)(1)(i) if the defeated candidate requests in writing that a recount and recanvass not be made. A request under this subsection must be made by 12 o'clock noon on the second Wednesday following the election.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic statewide recount (margin <= 0.5% in unofficial returns): ordered by 5 p.m. second Thursday (E+9); held by third Wednesday (E+15); completed by noon the following Tuesday (E+21)",
+      "kind": "admin",
+      "after": [
+        "unofficial_returns",
+        "recount_auto_waiver"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 21,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a statewide candidate was defeated by <= 0.5% in unofficial returns and the recount was not waived",
+      "citation": "Election Code § 1404(g)(1)-(6) (25 P.S. § 3154(g))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "(2) The secretary shall issue an order under clause (1) by five o'clock P. M. of the second Thursday following the day of the election. ... (5) The recount and recanvass shall: ... (ii) be scheduled to be held by the third Wednesday following the day of the election; and (iii) be completed by noon on the following Tuesday. (6) The results ... shall be submitted to the secretary by 12 o'clock noon on the day following completion",
+      "verified": true,
+      "notes": "Second Thursday after E = E+9; third Wednesday = E+15; the Tuesday following = E+21. Results go to the Secretary by noon the next day (E+22; see recount_auto_results). Recount appeals go to Commonwealth Court within two days (1407(a)); no decision deadline."
+    },
+    {
+      "id": "recount_auto_results",
+      "label": "Automatic recount results submitted to Secretary by noon on day after completion",
+      "kind": "admin",
+      "after": [
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_auto",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if automatic recount held",
+      "citation": "Election Code § 1404(g)(6) (25 P.S. § 3154(g)(6))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "The results of the recount and recanvass shall be submitted to the secretary by 12 o'clock noon on the day following completion of the recount and recanvass.",
+      "verified": true,
+      "notes": "E+22 worst case (third Wednesday E+15, following Tuesday E+21, next day E+22)."
+    },
+    {
+      "id": "recount_request",
+      "label": "Elector petitions (3 voters per district) to open ballot boxes / recanvass machines: within 5 days after completion of the county's computational canvass",
+      "kind": "voter",
+      "after": [
+        "county_computation_begin"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'no later than five (5) days after the completion of the computational canvassing of all returns of the county by the county board', and the computation itself has no deadline. Separate outer limits: 4 months (ballot boxes, 1701(f)); 20 days (machines, 1702(c))"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1703(a)(1) (25 P.S. § 3263(a)(1)); §§ 1701(f), 1702(c) (25 P.S. §§ 3261(f), 3262(c))",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "Any petition to open a ballot box or to recanvass the votes on a voting machine or an electronic voting system pursuant to sections 1701 and 1702 shall be filed no later than five (5) days after the completion of the computational canvassing of all returns of the county by the county board. If any error or fraud is found the court shall grant the interested parties an additional five (5) days to file petitions",
+      "verified": true,
+      "notes": "Court-ordered recounts have no completion deadline. Under 1703(b), a recount affects official returns only if the petition was presented 'before the certification of the returns of the county by the county board, or unless a contest shall have been instituted'."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Court-ordered (petition) recount/recanvass completion: no statutory deadline",
+      "kind": "court",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "conditional": "only if petition recount",
+      "citation": "Election Code §§ 1701-1703 (25 P.S. §§ 3261-3263)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "If any error or fraud is found the court shall grant the interested parties an additional five (5) days to file petitions requesting additional ballot boxes to be opened or voting machines or electronic voting systems to be recanvassed.",
+      "verified": true,
+      "notes": "Each finding of error reopens a further 5-day petition window. No overall limit is stated other than 1701(f) (4 months) and 1702(c) (20 days)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Secretary of the Commonwealth tabulates, computes and canvasses returns 'forthwith' upon receiving county certified returns; no date",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'forthwith'"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1409 (25 P.S. § 3159)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "Upon receiving the certified returns of any primary or election from the various county boards, the Secretary of the Commonwealth shall forthwith proceed to tabulate, compute and canvass the votes cast for all candidates enumerated in section 1408 ... and shall thereupon certify and file in his office the tabulation thereof.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Contest of presidential electors (Class II) by petition of 100 electors, filed within 20 days after the election",
+      "kind": "party",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code §§ 1711 (Class II), 1731, 1756 (25 P.S. §§ 3291, 3351, 3456); 42 Pa.C.S. § 764(1)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "The commencement of proceedings in the case of contests of the second, third, fourth and fifth classes shall be by petition, which shall be made and filed, as herein required, within twenty days after the day of the primary or election, as the case may be.",
+      "verified": true,
+      "notes": "1711: 'Class II. Nominations and elections of electors of President and Vice-President of the United States'. 42 Pa.C.S. § 764(1): the Commonwealth Court has exclusive original jurisdiction over 'Contested nominations and elections of the second class'. Bond within five days (1759)."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Hearing date fixed by court; notice served up to 30 days before hearing (court-set)",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "court-fixed; notice period 'not exceeding thirty days'"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code §§ 1758, 1760 (25 P.S. §§ 3458, 3460)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "which notice, copy and rule shall be served such length of time before the day fixed for hearing as the said court or judge shall require, not exceeding seven days in cases of contested nominations at primaries preceding municipal elections, and not exceeding thirty days in all other cases.",
+      "verified": true,
+      "notes": "1771 lets the court limit time for testimony 'with a view therein to the circumstances of the matter and the proximity of the next succeeding election'."
+    },
+    {
+      "id": "contest_decision",
+      "label": "Commonwealth Court decides 'without unnecessary delay'; certified copy to Secretary within 5 days of decision",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'without unnecessary delay'"
+      },
+      "presidential_specific": false,
+      "citation": "Election Code § 1732 (25 P.S. § 3352); § 1774 (25 P.S. § 3474)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "After the hearing of the said case, the said judges shall, without unnecessary delay, decide which of the candidates voted for received the greatest number of legal votes, and is entitled to the nomination or office which decision shall be entered of record ... and a certified copy thereof shall, within five (5) days from the rendering thereof, be delivered to the Secretary of the Commonwealth",
+      "verified": true,
+      "notes": "No presidential-specific deadline."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal from Commonwealth Court (original jurisdiction) to Supreme Court; time limit not in statute",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "not stated in statute (Pa.R.A.P. appeal periods not retrieved)"
+      },
+      "presidential_specific": false,
+      "citation": "42 Pa.C.S. § 723(a)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.007.023.000..HTM",
+      "quote": "The Supreme Court shall have exclusive jurisdiction of appeals from final orders of the Commonwealth Court entered in any matter which was originally commenced in the Commonwealth Court",
+      "verified": true,
+      "notes": "The appeal period is set by court rule (Pa.R.A.P. 903), which was not retrieved."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Supreme Court decision: no statutory deadline",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": false,
+      "citation": "42 Pa.C.S. § 723(a)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.007.023.000..HTM",
+      "quote": "The Supreme Court shall have exclusive jurisdiction of appeals from final orders of the Commonwealth Court entered in any matter which was originally commenced in the Commonwealth Court",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Secretary lays returns before Governor, who ascertains votes and causes certificates of election to be delivered to electors; no state-law date",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no state deadline; only the federal 3 U.S.C. 5(a)(1) deadline (6 days before electors meet) applies"
+      },
+      "presidential_specific": true,
+      "citation": "Election Code § 1416 (25 P.S. § 3166)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "The Secretary of the Commonwealth, on receiving and computing the returns of the election of presidential electors, shall lay them before the Governor, who shall enumerate and ascertain the number of votes given for each person so voted for, and shall cause a certificate of election to be delivered to each person so chosen.",
+      "verified": true,
+      "notes": "Last amended 1945. No ECRA-conforming provision (no reference to 3 U.S.C. 5, the 6-day deadline, or superseding certificates) was found in the compiled Election Code."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors assemble at the seat of government at noon on the day directed by Congress",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "citation": "Election Code § 1502 (25 P.S. § 3192)",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1937/0/0320..HTM",
+      "quote": "The electors chosen, as aforesaid, shall assemble at the seat of government of this Commonwealth, at 12 o'clock noon of the day which is, or may be, directed by the Congress of the United States",
+      "verified": true,
+      "notes": ""
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "Election Code § 1416 (25 P.S. § 3166) gives the Governor no waiting rule and no deadline. § 1732 only provides that the contest winner 'shall be entitled to the nomination or to the office, and be commissioned accordingly' after the court's decision. No provision ties the electors' certificate to pending contests. 1407(b) suspends county certification only while a county-board appeal is pending.",
+  "worst_case_notes": "2028 (E=Tue Nov 7). Mail ballots by 8 p.m. E. County computation begins 9 a.m. Fri E+3 (Nov 10). ID/provisional cure by E+6 (Mon Nov 13); provisional examination within 7 calendar days (E+7). Unofficial returns and UOCAVA receipt both at 5 p.m. Tue E+7 (Nov 14); UOCAVA canvass through E+8. Recount waiver by noon E+8 (Wed Nov 15). Automatic-recount order by 5 p.m. E+9 (Thu Nov 16), held by E+15 (Wed Nov 22), completed by noon the following Tuesday E+21 (Nov 28; Thanksgiving Nov 23 is in between), results by noon E+22. Contest petition by E+20 (Mon Nov 27). After that, NO statutory deadline binds: county computation and certification (5 days after an open-ended computation, or after any recount), petition recounts (each error reopens a further 5-day window; 4-month outer limit for ballot boxes), county-board appeals (2 days to file, hearing within 3 days, no decision deadline), the Secretary's tabulation ('forthwith'), the Commonwealth Court contest (hearing notice up to 30 days; decision 'without unnecessary delay'), the Supreme Court appeal, and the Governor's certificate (§ 1416). The legally permitted chain is therefore unbounded under state statute; only the federal E+36 / E+41 dates constrain it. 2032 (E=Nov 2) and 2036 (E=Nov 4): same offsets; contest deadline E+20 is a Monday (Nov 22 2032; Nov 24 2036). Holiday note: in 2036 E+7 (Tue Nov 11) is Veterans' Day. Under § 103(e) / 1 Pa.C.S. § 1908 the 5 p.m. E+7 unofficial-returns and UOCAVA-receipt deadlines could roll to E+8. In 2028, Veterans' Day falls on Sat Nov 11 (E+4).",
+  "conflicts": [
+    {
+      "description": "Conflicting time limits for the same recount petition. 1703(a)(1) requires petitions to open ballot boxes or recanvass machines within 5 days after completion of the county's computational canvass. That completion has no statutory deadline, and each error found reopens a further 5-day window. 1701(f) separately allows ballot boxes to be opened 'at any time within four months', and 1702(c) limits machine recanvasses to 'within twenty days after the date of the primary or election'. If the county computation ends after E+15, the 1703 window extends past the 20-day limit in 1702(c). The 4-month allowance in 1701(f) contradicts the 5-day limit in 1703.",
+      "citations": [
+        "Election Code § 1703(a)(1) (25 P.S. § 3263(a)(1))",
+        "Election Code § 1701(f) (25 P.S. § 3261(f))",
+        "Election Code § 1702(c) (25 P.S. § 3262(c))"
+      ],
+      "quotes": [
+        "shall be filed no later than five (5) days after the completion of the computational canvassing of all returns of the county by the county board. If any error or fraud is found the court shall grant the interested parties an additional five (5) days to file petitions",
+        "Ballot boxes may be opened under the provisions of this section at any time within four months after the date of the general, municipal, special or primary election",
+        "Voting machines may be recanvassed under the provisions of this section at any time within twenty days after the date of the primary or election at which they were used."
+      ]
+    },
+    {
+      "description": "The contest deadline can fall before the result being contested exists. A Class II contest of presidential electors must be filed within 20 days after the election (E+20), but nothing is required to be certified by then. County certification comes only 5 days after an open-ended computation or after any recount, the Secretary's tabulation is 'forthwith', and the Governor's ascertainment has no date. The automatic statewide recount may still be under way at E+20, since it runs to the Tuesday after the third Wednesday (E+21) with results due E+22. So the contest window can close before the county certification, the Commonwealth tabulation, the governor's certificate, and even the automatic recount.",
+      "citations": [
+        "Election Code § 1756 (25 P.S. § 3456)",
+        "Election Code § 1404(f)-(g) (25 P.S. § 3154(f)-(g))",
+        "Election Code § 1409 (25 P.S. § 3159)",
+        "Election Code § 1416 (25 P.S. § 3166)"
+      ],
+      "quotes": [
+        "within twenty days after the day of the primary or election, as the case may be.",
+        "be scheduled to be held by the third Wednesday following the day of the election; and (iii) be completed by noon on the following Tuesday.",
+        "At the expiration of five (5) days after the completion of the computation of votes"
+      ]
+    },
+    {
+      "description": "The automatic-recount trigger is computed before all ballots are in. 1404(g)(1) triggers the recount from 'the unofficial returns prepared in accordance with subsection (f)', which are due by 5 p.m. on the Tuesday after the election (E+7). But military-overseas ballots count if delivered by 5 p.m. on that same seventh day, and 1308(g)(2) keeps the canvass open 'through the eighth day following the election' for them. Provisional ballots are examined 'Within seven calendar days', and mail ballots awaiting ID are counted if ID arrives by the sixth day. So the returns that decide whether a recount happens can omit ballots that the same statutes require to be counted.",
+      "citations": [
+        "Election Code § 1404(f), (g)(1) (25 P.S. § 3154)",
+        "25 Pa.C.S. § 3511(a)",
+        "Election Code § 1308(g)(2) (25 P.S. § 3146.8(g)(2))",
+        "Election Code § 1210(a.4)(4)"
+      ],
+      "quotes": [
+        "The county board shall submit the unofficial returns to the Secretary of the Commonwealth by five o'clock P. M. on the Tuesday following the election.",
+        "shall be counted if it is delivered by 5 p.m. on the seventh day following the election",
+        "The canvass process shall continue through the eighth day following the election for valid military-overseas ballots timely received under 25 Pa.C.S. § 3511"
+      ]
+    },
+    {
+      "description": "Two general time-computation rules disagree on Saturdays. Election Code § 103(e) moves a last day only when it falls on a Sunday or legal holiday. 1 Pa.C.S. § 1908 (Statutory Construction Act) omits Saturdays and federal holidays as well.",
+      "citations": [
+        "Election Code § 103(e) (25 P.S. § 2603(e))",
+        "1 Pa.C.S. § 1908"
+      ],
+      "quotes": [
+        "if the last day upon which any act may be done, paper filed, or notice given, shall fall on a Sunday or a legal holiday, the next following ordinary business day shall be considered as the last day",
+        "Whenever the last day of any such period shall fall on Saturday or Sunday, or on any day made a legal holiday by the laws of this Commonwealth or of the United States, such day shall be omitted from the computation."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "none found",
+      "year": 2026,
+      "summary": "The compiled Election Code on the General Assembly's static pages shows no amendment later than 2022 (Act 66 and Act 88 of 2022). No ECRA-conforming provisions (3 U.S.C. 5 deadline, superseding certificates, presidential recount/contest deadlines) were found. Bills were introduced (e.g., 2025 HB 1396 on returns/certification, per web search), but enactment could NOT be verified because palegis.us returned HTTP 503 all day on 2026-12-12.",
+      "citation": "Act 1937-320 compilation"
+    }
+  ],
+  "open_questions": [
+    "palegis.us (the official interactive site) returned HTTP 503/403 on 2026-12-12, so I could not check for Election Code amendments enacted 2023-2026, including any ECRA-conforming act or certification deadlines. The governor's newsroom shows SB 481 and SB 1273 signed in 2026 with no description. Re-check when the site is back.",
+    "Pa.R.A.P. appeal periods for election matters (court rules, not statutes) were not retrieved; the statute sets no appeal or decision deadline for Class II contests.",
+    "§ 1404(f) county certification has no fixed outer date; in practice the Department of State sets a deadline by guidance, which is not statutory.",
+    "No statutory absentee/mail-in signature-cure procedure was found in the Election Code compilation."
+  ]
+}

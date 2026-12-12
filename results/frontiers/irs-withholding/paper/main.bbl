@@ -1,0 +1,102 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{PL11921}
+{119th Congress}, \emph{{Public Law 119-21 (``One Big Beautiful Bill Act'')}},
+  2025.
+
+\bibitem{BTax2026}
+{Bloomberg Tax}, \emph{{IRS Releases Final 2026 Withholding Tables}},
+  \url{https://news.bloombergtax.com/payroll/irs-releases-final-2026-withholding-tables},
+  2025.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The Lean 4 Theorem Prover and
+  Programming Language}}, Automated Deduction -- CADE 28, LNCS, vol. 12699,
+  2021, pp.~625--635.
+
+\bibitem{Highfill1998}
+Jannett Highfill, Douglas Thorson, and William~V. Weber, \emph{{Tax
+  Overwithholding as a Response to Uncertainty}}, Public Finance Review
+  \textbf{26} (1998), no.~4, 376--391.
+
+\bibitem{Idaho2023}
+{Idaho State Tax Commission}, \emph{{Withholding table correction for 2023}},
+  \url{https://tax.idaho.gov/pressrelease/withholding-table-correction-for-2023/},
+  2023.
+
+\bibitem{P15Tprior}
+{Internal Revenue Service}, \emph{{Publication 15-T, Federal Income Tax
+  Withholding Methods, 2020--2025 editions}},
+  \url{https://www.irs.gov/pub/irs-prior/}, 2019--2024.
+
+\bibitem{RPprior}
+\bysame, \emph{{Revenue Procedures 2019-44, 2020-45, 2021-45, 2022-38, 2023-34
+  and 2024-40 (annual inflation adjustments)}},
+  \url{https://www.irs.gov/pub/irs-drop/}, 2019--2024.
+
+\bibitem{FW4}
+\bysame, \emph{{Form W-4, Employee's Withholding Certificate (2026)}}, 2025.
+
+\bibitem{P15T2026}
+\bysame, \emph{{Publication 15-T (2026), Federal Income Tax Withholding
+  Methods}}, \url{https://www.irs.gov/pub/irs-prior/p15t--2026.pdf}, Catalog
+  Number 32112B, 2025.
+
+\bibitem{RP2532}
+\bysame, \emph{{Revenue Procedure 2025-32: inflation adjustments for taxable
+  years beginning in 2026}},
+  \url{https://www.irs.gov/pub/irs-drop/rp-25-32.pdf}, 2025.
+
+\bibitem{P15T2027}
+\bysame, \emph{{Publication 15-T (2027), Federal Income Tax Withholding
+  Methods}}, \url{https://www.irs.gov/pub/irs-pdf/p15t.pdf}, dated Dec.~2,
+  2026, 2026.
+
+\bibitem{RP2635}
+\bysame, \emph{{Revenue Procedure 2026-35: inflation adjustments for taxable
+  years beginning in 2027}},
+  \url{https://www.irs.gov/pub/irs-drop/rp-26-35.pdf}, 2026.
+
+\bibitem{Jones2012}
+Damon Jones, \emph{{Inertia and Overwithholding: Explaining the Prevalence of
+  Income Tax Refunds}}, American Economic Journal: Economic Policy \textbf{4}
+  (2012), no.~1, 158--185.
+
+\bibitem{pythontaxes}
+Stacy Noland, \emph{{python-taxes: a Python library for U.S. federal taxes}},
+  \url{https://pypi.org/project/python-taxes/}, 2025.
+
+\bibitem{PayrollOrg2027}
+{PayrollOrg}, \emph{{IRS Releases Draft 2027 Publication 15-T}},
+  \url{https://payroll.org/news-resources/news/news-detail/2026/11/13/irs-releases-draft-2027-publication-15-t},
+  2026.
+
+\bibitem{pdfplumber}
+Jeremy Singer-Vine et~al., \emph{{pdfplumber}},
+  \url{https://github.com/jsvine/pdfplumber}, version 0.11.8, 2025.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{{The Lean Mathematical Library}}, In:
+  Proceedings of CPP 2020, ACM, 2020.
+
+\bibitem{Reg3402}
+{Treasury Regulations}, \emph{{26 C.F.R. \S\,31.3402(h)(4)-1, Other methods of
+  withholding}}, 2020.
+
+\bibitem{IRC1j}
+{United States Code}, \emph{{26 U.S.C. \S\,1(j), Modifications for taxable
+  years 2018 through 2025 (made permanent by P.L.~119-21)}}, 2025.
+
+\bibitem{GAO18548}
+{U.S. Government Accountability Office}, \emph{{Tax Withholding: Treasury
+  Should Publicly Report Its Withholding Analyses and Assumptions}}, Tech.
+  Report GAO-18-548, GAO, 2018.
+
+\end{thebibliography}

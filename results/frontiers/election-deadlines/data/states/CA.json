@@ -1,0 +1,531 @@
+{
+  "state": "CA",
+  "name": "California",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "Statute text from california.public.law (mirror stating sections verified against leginfo Dec. 10, 2026; last-amended dates shown up to Jan. 1, 2026); leginfo.legislature.ca.gov blocked automated access",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "Cal. Elec. Code 15; Code Civ. Proc. 12, 13 (12a not retrieved); Elec. Code 3019(p) exception",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15",
+    "quote": "Notwithstanding any other provision of law, if the last day for the performance of any act provided for or required by this code shall be a holiday, as defined in Chapter 7 (commencing with Section 6700) of Division 7 of Title 1 of the Government Code, the act may be performed upon the next business day with the same effect as if it had been performed upon the day appointed. For purposes of this section, the Friday in November immediately after Thanksgiving Day shall be considered a holiday."
+  },
+  "holidays": [
+    {
+      "name": "Veterans Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday; if Saturday then preceding Friday (Gov. Code 6701(a)-(b))",
+      "citation": "Cal. Gov. Code 6700(a)(17), 6701",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "Cal. Gov. Code 6700(a)(20)(A) (day appointed by President/Governor for thanksgiving); Code Civ. Proc. 135",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700"
+    },
+    {
+      "name": "Day after Thanksgiving",
+      "rule": "day after 4th Thu Nov",
+      "observed": "none",
+      "citation": "Cal. Elec. Code 15 (holiday for Elections Code); Code Civ. Proc. 135 (judicial holiday)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15"
+    },
+    {
+      "name": "Christmas",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday (Gov. Code 6701(a))",
+      "citation": "Cal. Gov. Code 6700(a)(18), 6701(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday (Gov. Code 6701(a))",
+      "citation": "Cal. Gov. Code 6700(a)(2), 6701(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700"
+    },
+    {
+      "name": "Sunday",
+      "rule": "every Sunday",
+      "observed": "n/a",
+      "citation": "Cal. Gov. Code 6700(a)(1)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700"
+    },
+    {
+      "name": "Saturday (afternoon; judicial holiday)",
+      "rule": "every Saturday",
+      "observed": "Saturday noon-midnight is a holiday for public offices (Gov. Code 6702); every Saturday is a judicial holiday (Code Civ. Proc. 135)",
+      "citation": "Cal. Gov. Code 6702; Code Civ. Proc. 135",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6702"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Vote-by-mail ballots postmarked by E must be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 3020(b)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=3020",
+      "quote": "any vote by mail ballot cast under this division shall be timely cast if it is received by the voter's elections official via the United States Postal Service or a bona fide private mail delivery company no later than seven days after election day",
+      "verified": false,
+      "notes": "Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Military/overseas ballots (mailed) must be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 3117; 3020(b); 3106(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=3117",
+      "quote": "A valid ballot cast shall be counted if it is received by the elections official in accordance with Section 3020.",
+      "verified": false,
+      "notes": "Faxed UOCAVA ballots must arrive by close of polls on E (3106(a)). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Vote-by-mail signature verification / unsigned-envelope cure statements must be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 22,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 3019(d)-(e), (j)(1), (p)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=3019",
+      "quote": "For a regularly scheduled statewide election, \"applicable notification deadline\" means 14 calendar days after the election and \"applicable receipt deadline\" means 22 calendar days after the election.",
+      "verified": false,
+      "notes": "Cure statements due 5 p.m. on the receipt deadline. 3019(p): no next-business-day rollover for 3019 deadlines (overrides Elec. Code 15). Provisional ballots (14310) have no separate voter cure deadline; voter may seek a court order any time before completion of the official canvass (14310(c)(2)(B)). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "county_canvass",
+      "label": "County elections officials canvass and send presidential-elector results ('Presidential Election Returns') to Secretary of State",
+      "kind": "admin",
+      "after": [
+        "mail_receipt",
+        "uocava_receipt",
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 28,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 15375(a)(4)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15375",
+      "quote": "The vote given for persons for electors of President and Vice President of the United States. The results for presidential electors shall be endorsed \"Presidential Election Returns\" and shall be canvassed and sent within 28 days after the election.",
+      "verified": false,
+      "notes": "Presidential-specific: other county results due within 31 days (15375(a)); certified statement of results to governing body within 30 days (15372(a)). Canvass must begin by the Thursday after E (15301(a)). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "county_certified_statement",
+      "label": "County certified statement of results to governing body (all contests)",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 30,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 15372(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15372",
+      "quote": "The elections official shall prepare a certified statement of the results of the election and submit it to the governing body within 30 days of the election",
+      "verified": false,
+      "notes": "Signing this statement is presumed 'completion of the official canvass' for recount purposes (15620(c)). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Secretary of State analyzes votes for presidential electors and certifies electors to the Governor",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 32,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 15505",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15505",
+      "quote": "No later than the 32nd day following the election, the Secretary of State shall analyze the votes given for presidential electors, and certify to the Governor the names of the proper number of persons having the highest number of votes.",
+      "verified": false,
+      "notes": "E+32 is always a Saturday (E is a Tuesday). Elec. Code 15 lets an act due on a 'holiday' (Gov. Code 6700 ff.; 6702 makes Saturday noon-midnight a holiday for public offices) be performed the next business day (E+34), arguably. The SOS statement of the vote is due E+38 (15501(b)), but 15501(a) excludes presidential electors from that compilation ('Except as to presidential electors'). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "recount_request",
+      "label": "Last day for any voter to request a recount of a statewide-voted contest (incl. presidential slates) with the Secretary of State",
+      "kind": "voter",
+      "after": [
+        "county_certified_statement"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 35,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 15621(a); 15620(a)-(b)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15621",
+      "quote": "Following completion of the official canvass any voter may, within five calendar days beginning on the 31st day after a statewide election, file with the Secretary of State a written request for a recount of the votes cast for candidates for any statewide office or for or against any measure voted on statewide.",
+      "verified": false,
+      "notes": "Window E+31..E+35. 15620(a) (county-filed requests) excludes contests 'voted on statewide'; 15621 names statewide offices/measures but also requires specifying the 'slate of electors' (see conflicts). No automatic recount in California; the state-funded recount (15645) is limited to listed statewide offices and measures and does not include presidential electors. Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403).",
+      "not_before": [
+        {
+          "anchor": "E",
+          "n": 31,
+          "unit": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "recount_start",
+      "label": "Recount must commence",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 7,
+        "unit": "business",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a recount is requested",
+      "citation": "Cal. Elec. Code 15626(a), (c)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15626",
+      "quote": "The recount shall be commenced not more than seven business days following the receipt by the elections official of the request or order for the recount under Section 15620, 15621, or 15645 and shall be continued daily, Saturdays, Sundays, and holidays excepted, for not less than six hours each day until completed.",
+      "verified": false,
+      "notes": "15626(c): not commenced until the first day following notification under 15628 (notice at least one day before commencement). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403).",
+      "not_before": [
+        {
+          "anchor": "recount_request",
+          "n": 1,
+          "unit": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount completed; results become official returns",
+      "kind": "admin",
+      "after": [
+        "recount_start"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "continued daily ... until completed (no completion deadline); results posted not more than one day after conclusion (15633)"
+      },
+      "presidential_specific": false,
+      "conditional": "only if a recount is requested",
+      "citation": "Cal. Elec. Code 15626(a); 15632; 15633",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=15632",
+      "quote": "In lieu of the returns as reported in the official canvass, upon completion of the recount showing ... that a different presidential slate of electors received a plurality of the votes ... the result of the recount in each precinct affected shall, for all purposes thereafter, be the official returns of those precincts",
+      "verified": false,
+      "notes": "No completion date and no provision for recertifying electors after a recount. Statewide recount results are 'null and void' unless every vote statewide is recounted (15632). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "contest_file",
+      "label": "Last day to file statement of contest for presidential electors (superior court)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 16401(c)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=16401",
+      "quote": "The contestant shall verify the statement of contest, as provided by Section 446 of the Code of Civil Procedure, and shall file it within the following times after the declaration of the result of the election by the body canvassing the returns thereof: ... (c) In cases involving presidential electors, 10 days.",
+      "verified": false,
+      "notes": "Declaration for electors = SOS certification (15505, E+32) -> E+42 (= federal meeting day); if E+32 rolls to Monday E+34 under Elec. Code 15, E+44. Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "contest_clerk_notice",
+      "label": "Clerk notifies court of contests filed; presiding judge 'forthwith' sets hearing",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 16500",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=16500",
+      "quote": "Within five days after the end of the time allowed for filing statements of contest, the clerk of the superior court shall notify the superior court of the county of all statements filed. The presiding judge shall forthwith designate the time and place of hearing, which time shall be not less than 10 nor more than 20 days from the date of the order.",
+      "verified": false,
+      "notes": "Keyed to the END of the filing window, not the filing date. Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest hearing/trial begins (incl. permitted continuance)",
+      "kind": "court",
+      "after": [
+        "contest_clerk_notice"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_clerk_notice",
+        "n": 40,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 16500; 16501; 16600",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=16600",
+      "quote": "It may adjourn from day to day until the trial is ended, and may also continue the trial before its commencement for any time not exceeding 20 days for good cause shown by any party upon affidavit",
+      "verified": false,
+      "notes": "Hearing 10-20 days after the order (16500), citation served at least 5 days before (16501), plus a continuance of up to 20 days (16600): <= notice+40, >= notice+10. Assumes order issued same day as clerk notice ('forthwith'). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403).",
+      "not_before": [
+        {
+          "anchor": "contest_clerk_notice",
+          "n": 10,
+          "unit": "calendar"
+        }
+      ]
+    },
+    {
+      "id": "contest_decision",
+      "label": "Final determination and judgment in presidential-elector contest",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "6 days before first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 16003; 16603",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=16003",
+      "quote": "In a contest of the election of presidential electors the action or appeal shall have priority over all other civil matters. Final determination and judgment shall be rendered at least six days before the first Tuesday after the second Wednesday in December.",
+      "verified": false,
+      "notes": "Absolute date = E+36 in 2028/2032/2036 (matches 3 U.S.C. 5(a)(1)). General rule 16603: findings within 10 days after submission (submission date unbounded). Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Notice of appeal from contest judgment",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_decision",
+        "n": 180,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 16900; Cal. Rules of Court, rule 8.104(a)(1)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=16900",
+      "quote": "Any party aggrieved by the judgment of the court may appeal therefrom to the court of appeal, as in other cases of appeal thereto from the superior court.",
+      "verified": false,
+      "notes": "General appeal time applies: earliest of 60 days after service of notice of entry or 180 days after entry (CRC 8.104(a)(1), read on courts.ca.gov). 16920's 10-day appeal applies only to primary-election contests (Ch. 10, Art. 2). Overall 16003 cap still requires 'final determination' by E+36. Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Court of Appeal decision",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "6 days before first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 16003",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=16003",
+      "quote": "In a contest of the election of presidential electors the action or appeal shall have priority over all other civil matters. Final determination and judgment shall be rendered at least six days before the first Tuesday after the second Wednesday in December.",
+      "verified": false,
+      "notes": "Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor's certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 6903; 6918(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=6903",
+      "quote": "On or before the day of meeting of the electors, the Governor shall deliver to the electors a list of the names of electors, and he or she shall perform any other duties relating to presidential electors which are required of him or her by the laws of the United States.",
+      "verified": false,
+      "notes": "6903 adopts the federal duties (3 U.S.C. 5) by reference; 6918 provides for an amended certificate of ascertainment after the electors vote if the final list differs. No state statute makes the certificate wait for a recount or contest. Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors assemble at the State Capitol, 2 p.m.",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "first Tuesday after second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Cal. Elec. Code 6904(a)",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=ELEC&sectionNum=6904",
+      "quote": "The electors chosen shall assemble at the State Capitol at 2 o'clock in the afternoon on the first Tuesday after the second Wednesday in December next following their election.",
+      "verified": false,
+      "notes": "Amended by AB 507 (Stats. 2023, ch. 88) to the ECRA date. Text read on california.public.law (mirror of leginfo, 'verified Dec. 2026'); leginfo itself blocked automated access (Cloudflare 403)."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "No statute conditions the 3 U.S.C. 5 certificate on a pending recount or contest; Elec. Code 16003 instead requires final judgment in elector contests 'at least six days before' the meeting date, and 6918 provides an amended certificate after the electors vote.",
+  "worst_case_notes": "Ballots: mail E+7; signature cure E+22 (no rollover). County presidential returns E+28 (15375(a)(4)); SOS certifies electors to Governor by E+32 (Saturday; arguably E+34 via Elec. Code 15). Recount: request window E+31..E+35 (15621), commencement up to 7 business days after receipt (about E+44), then no completion deadline. Contest: file within 10 days after SOS declaration (E+42, or E+44), clerk notice +5 (E+47), hearing 10-20 days after order (E+57..E+67) plus up to 20 days' continuance, decision 10 days after submission, appeal up to 180 days (CRC 8.104). The only cap is 16003 (final judgment by E+36), which every statutory step after filing overshoots: the statutory schedule is internally infeasible for a contest filed late in its window.",
+  "conflicts": [
+    {
+      "description": "Presidential-elector contest filing window ends after the statutory deadline for final judgment. Filing is allowed for 10 days after the SOS declaration (up to E+32 -> E+42), but final judgment must be rendered six days before the electors meet (E+36). The hearing schedule (clerk notice within 5 days after the END of the filing window; hearing 10-20 days after the order) puts the earliest statutory hearing at about E+52.",
+      "citations": [
+        "Cal. Elec. Code 16401(c)",
+        "Cal. Elec. Code 16003",
+        "Cal. Elec. Code 16500",
+        "Cal. Elec. Code 15505"
+      ],
+      "quotes": [
+        "shall file it within the following times after the declaration of the result of the election by the body canvassing the returns thereof: ... (c) In cases involving presidential electors, 10 days.",
+        "Final determination and judgment shall be rendered at least six days before the first Tuesday after the second Wednesday in December.",
+        "Within five days after the end of the time allowed for filing statements of contest, the clerk of the superior court shall notify the superior court of the county of all statements filed. The presiding judge shall forthwith designate the time and place of hearing, which time shall be not less than 10 nor more than 20 days from the date of the order.",
+        "No later than the 32nd day following the election, the Secretary of State shall analyze the votes given for presidential electors, and certify to the Governor"
+      ]
+    },
+    {
+      "description": "Statewide recount window opens before, and stays open after, the SOS's certification of electors (E+32), and the recount may start up to 7 business days after the request (around E+44, after the electors meet on E+42), with no completion deadline. Recount results replace the official returns 'for all purposes thereafter', but no provision recertifies electors or ties the recount to E+36/E+41.",
+      "citations": [
+        "Cal. Elec. Code 15621(a)",
+        "Cal. Elec. Code 15626(a)",
+        "Cal. Elec. Code 15632",
+        "Cal. Elec. Code 15505"
+      ],
+      "quotes": [
+        "within five calendar days beginning on the 31st day after a statewide election, file with the Secretary of State a written request for a recount",
+        "The recount shall be commenced not more than seven business days following the receipt by the elections official of the request",
+        "the result of the recount in each precinct affected shall, for all purposes thereafter, be the official returns of those precincts for the office, slates of presidential electors, or measure involved in the recount"
+      ]
+    },
+    {
+      "description": "Gap in recount coverage of presidential slates: 15620(a) covers slates of presidential electors only 'if the office, slate, or measure is not voted on statewide', while 15621(a) covers 'any statewide office or ... any measure voted on statewide' (presidential electors are not listed) yet requires the request to name the 'slate of electors'.",
+      "citations": [
+        "Cal. Elec. Code 15620(a)",
+        "Cal. Elec. Code 15621(a)"
+      ],
+      "quotes": [
+        "a written request for a recount of the votes cast for candidates for any office, for slates of presidential electors, or for or against any measure, if the office, slate, or measure is not voted on statewide.",
+        "a written request for a recount of the votes cast for candidates for any statewide office or for or against any measure voted on statewide. The request filed pursuant to this section shall specify in which county or counties the recount is sought and shall specify on behalf of which candidate, slate of electors, or position on a measure"
+      ]
+    },
+    {
+      "description": "SOS certification deadline E+32 always falls on a Saturday; Elec. Code 15 (next-business-day rollover for 'holiday' as defined in Gov. Code 6700 ff., where 6702 makes Saturday afternoon a holiday for public offices) may extend it to Monday E+34, which pushes the 10-day contest window to E+44, after the electors meet.",
+      "citations": [
+        "Cal. Elec. Code 15505",
+        "Cal. Elec. Code 15",
+        "Cal. Gov. Code 6702"
+      ],
+      "quotes": [
+        "No later than the 32nd day following the election",
+        "the act may be performed upon the next business day with the same effect as if it had been performed upon the day appointed",
+        "Every Saturday from noon to midnight is a holiday as regards the transaction of business in the public offices of the state"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "AB 507 (Stats. 2023, ch. 88)",
+      "year": 2023,
+      "summary": "Moved electors' meeting to the first Tuesday after the second Wednesday in December (ECRA), emergency alternate location; amended 6904, 6909, 6918, 16003 (per web search of chaptered-bill listings; bill text not read)",
+      "citation": "Cal. Elec. Code 6904, 16003"
+    },
+    {
+      "act": "AB 3184 (Stats. 2024, ch. 437, urgency)",
+      "year": 2024,
+      "summary": "Per search results: signature-cure changes and a temporary Chapter 4.5 (15390 ff.) barring certification of the Nov. 5, 2024 general election before the 28th day; Chapter 4.5 sections are not in the current code on the mirror (apparently expired); not applicable to 2028+",
+      "citation": "Cal. Elec. Code 15391 (former)"
+    },
+    {
+      "act": "unidentified 2025 legislation",
+      "year": 2025,
+      "summary": "15372 and 15375 show last amendment Oct. 1, 2025; 3019, 15301, 15620-15633 show Jan. 1, 2026 (mirror metadata); bills not identified",
+      "citation": "Cal. Elec. Code 15372, 15375, 15620-15633"
+    }
+  ],
+  "open_questions": [
+    "All Elections Code text was read on california.public.law because leginfo.legislature.ca.gov returned Cloudflare 403 to both curl and WebFetch; events are marked verified=false.",
+    "Code Civ. Proc. 12a (Saturday treatment) could not be retrieved from the mirror.",
+    "Which 'body canvassing the returns' declares the result for 16401(c) (SOS under 15505 is assumed; if county boards, the window ends E+38).",
+    "Bills behind the 2025-26 amendments to 15372/15375/15620 ff. not identified; AB 507 and AB 3184 bill texts not read.",
+    "Whether 15621 legally covers presidential slates (see conflicts)."
+  ]
+}

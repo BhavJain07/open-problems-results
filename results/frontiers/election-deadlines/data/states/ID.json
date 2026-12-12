@@ -1,0 +1,175 @@
+{
+  "state": "ID",
+  "name": "Idaho",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Idaho Code § 34-1005",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 8 p.m. on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Idaho Code §34-1005",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 8 p.m. on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County board of canvassers",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 9,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Idaho Code § 34-1205",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "Nine days after the election. (Idaho Code § 34-1205)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "State board of canvassers",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 21,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Idaho Code § 34-1211",
+      "url": "https://www.ncsl.org/elections-and-campaigns/canvass-deadlines",
+      "quote": "21 days after the election. (Idaho Code § 34-1211)",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Last day to file election contest",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Idaho Code § 34-2008, 34-2108",
+      "url": "https://www.ncsl.org/elections-and-campaigns/contested-election-deadlines",
+      "quote": "Must be filed within 20 days after the votes are canvassed. (Idaho Code § 34-2008, 34-2108) | Not specified.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Elector certificates delivered",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "second Wednesday in December"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Idaho Code § 34-1501",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-certification-deadlines",
+      "quote": "Presidential electors: Certificates must be delivered on or before the second Wednesday in December (Idaho Code § 34-1501).",
+      "verified": false,
+      "notes": ""
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "",
+  "conflicts": [
+    {
+      "description": "State canvass: NCSL says within 21 days; NASS (Oct 2024) says 'within 15 days after the election'. NASS also says county canvass 10 days (pre-H 873).",
+      "citations": [
+        "Idaho Code § 34-1211"
+      ],
+      "quotes": [
+        "21 days after the election.",
+        "meet within 15 days after the election to canvass and certify election results"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "H 873",
+      "year": 2026,
+      "summary": "County canvass deadline moved from 10 to 9 days after the election (per Ballotpedia News, 2026-09-09).",
+      "citation": "Idaho Code § 34-1205"
+    }
+  ],
+  "open_questions": [
+    "Spot-check § 34-1211 (sources disagree 15 vs 21 days).",
+    "Contest filed up to 20 days after state canvass (E+41); no decision deadline found.",
+    "Requested recount: any candidate (§ 34-2301); window not found.",
+    "PARTIAL SWEEP: built from secondary compilations only; official statute spot-check not yet done for this state.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far."
+  ]
+}

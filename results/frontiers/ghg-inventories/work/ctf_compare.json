@@ -1,0 +1,6143 @@
+[
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2015,
+"value": "266.64",
+"party": "Andorra",
+"btr": "BTR1",
+"file": "AND-CTF-NDC-2024-V1.0-20250113-085028_awaiting_submission.xlsx",
+"key": "MD5E-s752661--1a6a670ed2ff1d463ecaa47deb1d94e3.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2016,
+"value": "267.66",
+"party": "Andorra",
+"btr": "BTR1",
+"file": "AND-CTF-NDC-2024-V1.0-20250113-085028_awaiting_submission.xlsx",
+"key": "MD5E-s752661--1a6a670ed2ff1d463ecaa47deb1d94e3.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2017,
+"value": "294.13",
+"party": "Andorra",
+"btr": "BTR1",
+"file": "AND-CTF-NDC-2024-V1.0-20250113-085028_awaiting_submission.xlsx",
+"key": "MD5E-s752661--1a6a670ed2ff1d463ecaa47deb1d94e3.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2018,
+"value": "325.61",
+"party": "Andorra",
+"btr": "BTR1",
+"file": "AND-CTF-NDC-2024-V1.0-20250113-085028_awaiting_submission.xlsx",
+"key": "MD5E-s752661--1a6a670ed2ff1d463ecaa47deb1d94e3.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "I",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2019,
+"value": "275.65",
+"party": "Andorra",
+"btr": "BTR1",
+"file": "AND-CTF-NDC-2024-V1.0-20250113-085028_awaiting_submission.xlsx",
+"key": "MD5E-s752661--1a6a670ed2ff1d463ecaa47deb1d94e3.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "J",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "189.85",
+"party": "Andorra",
+"btr": "BTR1",
+"file": "AND-CTF-NDC-2024-V1.0-20250113-085028_awaiting_submission.xlsx",
+"key": "MD5E-s752661--1a6a670ed2ff1d463ecaa47deb1d94e3.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "K",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "230.74",
+"party": "Andorra",
+"btr": "BTR1",
+"file": "AND-CTF-NDC-2024-V1.0-20250113-085028_awaiting_submission.xlsx",
+"key": "MD5E-s752661--1a6a670ed2ff1d463ecaa47deb1d94e3.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Austria",
+"btr": "BTR1",
+"file": "AUT-CTF-NDC-2024-V1.0-20241218-151406_awaiting_submission.xlsx",
+"key": "MD5E-s1164745--6e26cceed42174f6e2449ebdee119981.xlsx",
+"diffs": {
+"BTR1:wo": 3195290.234890809,
+"BTR1:wi": 3206366.1986751235,
+"CRT2026:wo": 3194518.9948226637,
+"CRT2026:wi": 3198389.9546287013,
+"CRT2025:wo": 3194576.750172895,
+"CRT2025:wi": 3197938.4942801315
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Austria",
+"btr": "BTR1",
+"file": "AUT-CTF-NDC-2024-V1.0-20241218-151406_awaiting_submission.xlsx",
+"key": "MD5E-s1164745--6e26cceed42174f6e2449ebdee119981.xlsx",
+"diffs": {
+"BTR1:wo": 3132378.9833207657,
+"BTR1:wi": 3136852.8126645233,
+"CRT2026:wo": 3131716.4179494255,
+"CRT2026:wi": 3132469.8948844443,
+"CRT2025:wo": 3131707.849010102,
+"CRT2025:wi": 3131914.3211920997
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Austria",
+"btr": "BTR1",
+"file": "AUT-CTF-NDC-2024-V1.0-20241218-151406_awaiting_submission.xlsx",
+"key": "MD5E-s1164745--6e26cceed42174f6e2449ebdee119981.xlsx",
+"diffs": {
+"BTR1:wo": 3195290.234890809,
+"BTR1:wi": 3206366.1986751235,
+"CRT2026:wo": 3194518.9948226637,
+"CRT2026:wi": 3198389.9546287013,
+"CRT2025:wo": 3194576.750172895,
+"CRT2025:wi": 3197938.4942801315
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Austria",
+"btr": "BTR1",
+"file": "AUT-CTF-NDC-2024-V1.0-20241218-151406_awaiting_submission.xlsx",
+"key": "MD5E-s1164745--6e26cceed42174f6e2449ebdee119981.xlsx",
+"diffs": {
+"BTR1:wo": 3132378.9833207657,
+"BTR1:wi": 3136852.8126645233,
+"CRT2026:wo": 3131716.4179494255,
+"CRT2026:wi": 3132469.8948844443,
+"CRT2025:wo": 3131707.849010102,
+"CRT2025:wi": 3131914.3211920997
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Austria",
+"btr": "BTR1",
+"file": "AUT-CTF-NDC-2024-V1.0-20241218-151406_awaiting_submission.xlsx",
+"key": "MD5E-s1164745--6e26cceed42174f6e2449ebdee119981.xlsx",
+"diffs": {
+"BTR1:wo": 3195290.234890809,
+"BTR1:wi": 3206366.1986751235,
+"CRT2026:wo": 3194518.9948226637,
+"CRT2026:wi": 3198389.9546287013,
+"CRT2025:wo": 3194576.750172895,
+"CRT2025:wi": 3197938.4942801315
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Austria",
+"btr": "BTR1",
+"file": "AUT-CTF-NDC-2024-V1.0-20241218-151406_awaiting_submission.xlsx",
+"key": "MD5E-s1164745--6e26cceed42174f6e2449ebdee119981.xlsx",
+"diffs": {
+"BTR1:wo": 3132378.9833207657,
+"BTR1:wi": 3136852.8126645233,
+"CRT2026:wo": 3131716.4179494255,
+"CRT2026:wi": 3132469.8948844443,
+"CRT2025:wo": 3131707.849010102,
+"CRT2025:wi": 3131914.3211920997
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "56276.11",
+"party": "Belarus",
+"btr": "BTR1",
+"file": "BLR-CTF-NDC-2024-V1.3-20250516-121121_awaiting_approval.xlsx",
+"key": "MD5E-s1433095--54af8a41021025a85e8d14d9d1352116.xlsx",
+"diffs": {
+"BTR1:wo": -32081.22860971802,
+"BTR1:wi": -0.00210971505,
+"CRT2026:wo": -32276.65264327645,
+"CRT2026:wi": -195.537063273485,
+"CRT2025:wo": -32077.31595626853,
+"CRT2025:wi": 3159.64316763443
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "56276.11",
+"party": "Belarus",
+"btr": "BTR1",
+"file": "BLR-CTF-NDC-2024-V1.3-20250516-121121_awaiting_approval.xlsx",
+"key": "MD5E-s1433095--54af8a41021025a85e8d14d9d1352116.xlsx",
+"diffs": {
+"BTR1:wo": -32081.22860971802,
+"BTR1:wi": -0.00210971505,
+"CRT2026:wo": -32276.65264327645,
+"CRT2026:wi": -195.537063273485,
+"CRT2025:wo": -32077.31595626853,
+"CRT2025:wi": 3159.64316763443
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Belgium",
+"btr": "BTR1",
+"file": "BEL-CTF-NDC-2024-V1.0-20241218-090821_awaiting_submission.xlsx",
+"key": "MD5E-s1581110--dc43e15c5d05a5453dfb9af7befc6f83.xlsx",
+"diffs": {
+"BTR1:wo": 3162454.1366754496,
+"BTR1:wi": 3162734.7552920864,
+"CRT2026:wo": 3163188.9666120545,
+"CRT2026:wi": 3163567.6938276193,
+"CRT2025:wo": 3162885.7053886345,
+"CRT2025:wi": 3163216.1197649385
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Belgium",
+"btr": "BTR1",
+"file": "BEL-CTF-NDC-2024-V1.0-20241218-090821_awaiting_submission.xlsx",
+"key": "MD5E-s1581110--dc43e15c5d05a5453dfb9af7befc6f83.xlsx",
+"diffs": {
+"BTR1:wo": 3101646.8744952613,
+"BTR1:wi": 3102065.860867087,
+"CRT2026:wo": 3102594.036324126,
+"CRT2026:wi": 3103152.4066440742,
+"CRT2025:wo": 3102246.4250148926,
+"CRT2025:wi": 3102762.8166336366
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total net GHG emissions in 2025",
+"unit": "Gt CO2 eq",
+"year": 2020,
+"value": "1.82",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": -1159674.728274882,
+"BTR1:wi": -1824758.62923935
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total net GHG emissions in 2025",
+"unit": "Gt CO2 eq",
+"year": 2021,
+"value": "2.12",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": -1233833.5193194584,
+"BTR1:wi": -2116311.506591699
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "G",
+"label": "Total net GHG emissions in 2025",
+"unit": "Gt CO2 eq",
+"year": 2022,
+"value": "2.04",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": -1233540.3252906906,
+"BTR1:wi": -2039234.2661352088
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "1824760",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 665083.451725118,
+"BTR1:wi": -0.44923935
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "2116314",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 882478.3606805417,
+"BTR1:wi": 0.373408301
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "2039236",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 805693.6347093093,
+"BTR1:wi": -0.3061352088
+}
+},
+{
+"sheet": "Table4.2",
+"row": 9,
+"col": "E",
+"label": "Total net GHG emissions in 2030",
+"unit": "Gt CO2 eq",
+"year": 2020,
+"value": "1.82",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": -1159674.728274882,
+"BTR1:wi": -1824758.62923935
+}
+},
+{
+"sheet": "Table4.2",
+"row": 9,
+"col": "F",
+"label": "Total net GHG emissions in 2030",
+"unit": "Gt CO2 eq",
+"year": 2021,
+"value": "2.12",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": -1233833.5193194584,
+"BTR1:wi": -2116311.506591699
+}
+},
+{
+"sheet": "Table4.2",
+"row": 9,
+"col": "G",
+"label": "Total net GHG emissions in 2030",
+"unit": "Gt CO2 eq",
+"year": 2022,
+"value": "2.04",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": -1233540.3252906906,
+"BTR1:wi": -2039234.2661352088
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "1824760",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 665083.451725118,
+"BTR1:wi": -0.44923935
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "2116314",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 882478.3606805417,
+"BTR1:wi": 0.373408301
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "2039236",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 805693.6347093093,
+"BTR1:wi": -0.3061352088
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "1824760",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 665083.451725118,
+"BTR1:wi": -0.44923935
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "2116314",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 882478.3606805417,
+"BTR1:wi": 0.373408301
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "2039236",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 805693.6347093093,
+"BTR1:wi": -0.3061352088
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "1824760",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 665083.451725118,
+"BTR1:wi": -0.44923935
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "2116314",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 882478.3606805417,
+"BTR1:wi": 0.373408301
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "2039236",
+"party": "Brazil",
+"btr": "BTR1",
+"file": "BRA-CTF-NDC-2024-V0.1-20241218-163037_started.xlsx",
+"key": "MD5E-s1627145--4b2ba8a76c3b9c43323423d4d5b0ca47.xlsx",
+"diffs": {
+"BTR1:wo": 805693.6347093093,
+"BTR1:wi": -0.3061352088
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "Mt CO2 equivalent",
+"year": 2020,
+"value": "13.88",
+"party": "Brunei_Darussalam",
+"btr": "BTR1",
+"file": "BRN-CTF-NDC-2024-V0.1-20250107-080810_started.xlsx",
+"key": "MD5E-s880144--339bb1cc9aa336d43ca7d6b92ceaede4.xlsx",
+"diffs": {
+"BTR1:wo": -15095.75434680043,
+"BTR1:wi": -10927.792666133386
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "Mt CO2 equivalent",
+"year": 2021,
+"value": "14.1",
+"party": "Brunei_Darussalam",
+"btr": "BTR1",
+"file": "BRN-CTF-NDC-2024-V0.1-20250107-080810_started.xlsx",
+"key": "MD5E-s880144--339bb1cc9aa336d43ca7d6b92ceaede4.xlsx",
+"diffs": {
+"BTR1:wo": -15077.408050338187,
+"BTR1:wi": -10618.122058004448
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "G",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "Mt CO2 equivalent",
+"year": 2022,
+"value": "13.57",
+"party": "Brunei_Darussalam",
+"btr": "BTR1",
+"file": "BRN-CTF-NDC-2024-V0.1-20250107-080810_started.xlsx",
+"key": "MD5E-s880144--339bb1cc9aa336d43ca7d6b92ceaede4.xlsx",
+"diffs": {
+"BTR1:wo": -13497.700381127317,
+"BTR1:wi": -9034.78295879358
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Bulgaria",
+"btr": "BTR1",
+"file": "BGR-CTF-NDC-2024-V1.1-20250827-145535_started.xlsx",
+"key": "MD5E-s78027--24fe397a5606c024783cfa32cee4b85f.xlsx",
+"diffs": {
+"BTR1:wo": 3218619.3435685816,
+"BTR1:wi": 3228198.2655231454,
+"CRT2026:wo": 3218320.297740919,
+"CRT2026:wi": 3226728.9649731237,
+"CRT2025:wo": 3218616.5228412617,
+"CRT2025:wi": 3227818.2185902414
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Bulgaria",
+"btr": "BTR1",
+"file": "BGR-CTF-NDC-2024-V1.1-20250827-145535_started.xlsx",
+"key": "MD5E-s78027--24fe397a5606c024783cfa32cee4b85f.xlsx",
+"diffs": {
+"BTR1:wo": 3146802.149173852,
+"BTR1:wi": 3156342.184067884,
+"CRT2026:wo": 3146609.6737110186,
+"CRT2026:wi": 3155153.598517026,
+"CRT2025:wo": 3146826.833876449,
+"CRT2025:wi": 3155980.7590416507
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Bulgaria",
+"btr": "BTR1",
+"file": "BGR-CTF-NDC-2024-V1.1-20250827-145535_started.xlsx",
+"key": "MD5E-s78027--24fe397a5606c024783cfa32cee4b85f.xlsx",
+"diffs": {
+"BTR1:wo": 3218619.3435685816,
+"BTR1:wi": 3228198.2655231454,
+"CRT2026:wo": 3218320.297740919,
+"CRT2026:wi": 3226728.9649731237,
+"CRT2025:wo": 3218616.5228412617,
+"CRT2025:wi": 3227818.2185902414
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Bulgaria",
+"btr": "BTR1",
+"file": "BGR-CTF-NDC-2024-V1.1-20250827-145535_started.xlsx",
+"key": "MD5E-s78027--24fe397a5606c024783cfa32cee4b85f.xlsx",
+"diffs": {
+"BTR1:wo": 3146802.149173852,
+"BTR1:wi": 3156342.184067884,
+"CRT2026:wo": 3146609.6737110186,
+"CRT2026:wi": 3155153.598517026,
+"CRT2025:wo": 3146826.833876449,
+"CRT2025:wi": 3155980.7590416507
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Bulgaria",
+"btr": "BTR1",
+"file": "BGR-CTF-NDC-2024-V1.1-20250827-145535_started.xlsx",
+"key": "MD5E-s78027--24fe397a5606c024783cfa32cee4b85f.xlsx",
+"diffs": {
+"BTR1:wo": 3218619.3435685816,
+"BTR1:wi": 3228198.2655231454,
+"CRT2026:wo": 3218320.297740919,
+"CRT2026:wi": 3226728.9649731237,
+"CRT2025:wo": 3218616.5228412617,
+"CRT2025:wi": 3227818.2185902414
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Bulgaria",
+"btr": "BTR1",
+"file": "BGR-CTF-NDC-2024-V1.1-20250827-145535_started.xlsx",
+"key": "MD5E-s78027--24fe397a5606c024783cfa32cee4b85f.xlsx",
+"diffs": {
+"BTR1:wo": 3146802.149173852,
+"BTR1:wi": 3156342.184067884,
+"CRT2026:wo": 3146609.6737110186,
+"CRT2026:wi": 3155153.598517026,
+"CRT2025:wo": 3146826.833876449,
+"CRT2025:wi": 3155980.7590416507
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "669459.82999999996",
+"party": "Canada",
+"btr": "BTR1",
+"file": "CAN-CTF-NDC.xlsx",
+"key": "MD5E-s209641--d6eb5a83b9ec4605953eff2d2d8c689a.xlsx",
+"diffs": {
+"BTR1:wo": -28981.91224171114,
+"BTR1:wi": -42518.80216929644,
+"CRT2026:wo": -21862.84201206274,
+"CRT2026:wi": -36183.39856736744,
+"CRT2025:wo": -24114.52582036294,
+"CRT2025:wi": -38884.39132756404
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "719755.92",
+"party": "Canada",
+"btr": "BTR1",
+"file": "CAN-CTF-NDC.xlsx",
+"key": "MD5E-s209641--d6eb5a83b9ec4605953eff2d2d8c689a.xlsx",
+"diffs": {
+"BTR1:wo": 11988.3617996125,
+"BTR1:wi": -39471.0473513162,
+"CRT2026:wo": 23901.5088024964,
+"CRT2026:wi": -21907.23672454,
+"CRT2025:wo": 19855.8287611305,
+"CRT2025:wi": -30941.4215321838
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "-105910",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -283392.87269376434,
+"BTR2:wi": -381258.61635495146
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "-110800",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -294003.91856818926,
+"BTR2:wi": -391040.224853057
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "-99470",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -294400.3387317736,
+"BTR2:wi": -368375.8464118867
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "-87610",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -286417.0250990149,
+"BTR2:wi": -344657.1041911501
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "I",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2024,
+"value": "-107300",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -308290.9883317642,
+"BTR2:wi": -384032.8022368985
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "20.96",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -177461.91269376435,
+"BTR2:wi": -275327.65635495144
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "21.72",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -183182.19856818925,
+"BTR2:wi": -280218.504853057
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "22.13",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -194908.2087317736,
+"BTR2:wi": -268883.7164118867
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "21.23",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -198785.7950990149,
+"BTR2:wi": -257025.8741911501
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "I",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2024,
+"value": "21.77",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": -200969.2183317642,
+"BTR2:wi": -276711.0322368985
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "275348.62",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": 97865.74730623566,
+"BTR2:wi": 0.00364504854
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "555588.84",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": 372384.9214318107,
+"BTR2:wi": 275348.615146943
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "824494.74",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": 629564.4012682264,
+"BTR2:wi": 555588.8935881132
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "1081541.84",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": 882734.8149009851,
+"BTR2:wi": 824494.7358088499
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "I",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2024,
+"value": "1358274.64",
+"party": "Colombia",
+"btr": "BTR2",
+"file": "COL-CTF-NDC-2026-V1.0.xlsx",
+"key": "MD5E-s1824594--9fa64aa15c1a3750b0aa825ad386ea4a.0.xlsx",
+"diffs": {
+"BTR2:wo": 1157283.651668236,
+"BTR2:wi": 1081541.8377631016
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Croatia",
+"btr": "BTR1",
+"file": "HRV-CTF-NDC-2024-V0.1-20241230-133900_started.xlsx",
+"key": "MD5E-s1408999--2e84fd4152501cfec56f21375232f254.xlsx",
+"diffs": {
+"BTR1:wo": 3248212.8210572638,
+"BTR1:wi": 3253976.55096829,
+"CRT2026:wo": 3248313.760371143,
+"CRT2026:wi": 3254095.329185102,
+"CRT2025:wo": 3248221.445869314,
+"CRT2025:wi": 3253984.1243071556
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Croatia",
+"btr": "BTR1",
+"file": "HRV-CTF-NDC-2024-V0.1-20241230-133900_started.xlsx",
+"key": "MD5E-s1408999--2e84fd4152501cfec56f21375232f254.xlsx",
+"diffs": {
+"BTR1:wo": 3180671.016880371,
+"BTR1:wi": 3185538.177262769,
+"CRT2026:wo": 3180780.308188098,
+"CRT2026:wi": 3185649.700235797,
+"CRT2025:wo": 3180699.719349232,
+"CRT2025:wi": 3185566.23938791
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Croatia",
+"btr": "BTR1",
+"file": "HRV-CTF-NDC-2024-V0.1-20241230-133900_started.xlsx",
+"key": "MD5E-s1408999--2e84fd4152501cfec56f21375232f254.xlsx",
+"diffs": {
+"BTR1:wo": 3248212.8210572638,
+"BTR1:wi": 3253976.55096829,
+"CRT2026:wo": 3248313.760371143,
+"CRT2026:wi": 3254095.329185102,
+"CRT2025:wo": 3248221.445869314,
+"CRT2025:wi": 3253984.1243071556
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Croatia",
+"btr": "BTR1",
+"file": "HRV-CTF-NDC-2024-V0.1-20241230-133900_started.xlsx",
+"key": "MD5E-s1408999--2e84fd4152501cfec56f21375232f254.xlsx",
+"diffs": {
+"BTR1:wo": 3180671.016880371,
+"BTR1:wi": 3185538.177262769,
+"CRT2026:wo": 3180780.308188098,
+"CRT2026:wi": 3185649.700235797,
+"CRT2025:wo": 3180699.719349232,
+"CRT2025:wi": 3185566.23938791
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Croatia",
+"btr": "BTR1",
+"file": "HRV-CTF-NDC-2024-V0.1-20241230-133900_started.xlsx",
+"key": "MD5E-s1408999--2e84fd4152501cfec56f21375232f254.xlsx",
+"diffs": {
+"BTR1:wo": 3248212.8210572638,
+"BTR1:wi": 3253976.55096829,
+"CRT2026:wo": 3248313.760371143,
+"CRT2026:wi": 3254095.329185102,
+"CRT2025:wo": 3248221.445869314,
+"CRT2025:wi": 3253984.1243071556
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Croatia",
+"btr": "BTR1",
+"file": "HRV-CTF-NDC-2024-V0.1-20241230-133900_started.xlsx",
+"key": "MD5E-s1408999--2e84fd4152501cfec56f21375232f254.xlsx",
+"diffs": {
+"BTR1:wo": 3180671.016880371,
+"BTR1:wi": 3185538.177262769,
+"CRT2026:wo": 3180780.308188098,
+"CRT2026:wi": 3185649.700235797,
+"CRT2025:wo": 3180699.719349232,
+"CRT2025:wi": 3185566.23938791
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "729.9",
+"party": "Cuba",
+"btr": "BTR1",
+"file": "CUB-CTF-NDC-2024-V0.1-20250401-114041_started.xlsx",
+"key": "MD5E-s2340171--bfd9fa344793971ce5b8053e9740d770.xlsx",
+"diffs": {
+"BTR1:wo": -48626.55927854415,
+"BTR1:wi": -19927.76698041155
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "594.5",
+"party": "Cuba",
+"btr": "BTR1",
+"file": "CUB-CTF-NDC-2024-V0.1-20250401-114041_started.xlsx",
+"key": "MD5E-s2340171--bfd9fa344793971ce5b8053e9740d770.xlsx",
+"diffs": {
+"BTR1:wo": -48801.59059681745,
+"BTR1:wi": -21035.526184199065
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "367.9",
+"party": "Cuba",
+"btr": "BTR1",
+"file": "CUB-CTF-NDC-2024-V0.1-20250401-114041_started.xlsx",
+"key": "MD5E-s2340171--bfd9fa344793971ce5b8053e9740d770.xlsx",
+"diffs": {
+"BTR1:wo": -49028.19059681745,
+"BTR1:wi": -21262.126184199064
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "102.7",
+"party": "Cuba",
+"btr": "BTR1",
+"file": "CUB-CTF-NDC-2024-V0.1-20250401-114041_started.xlsx",
+"key": "MD5E-s2340171--bfd9fa344793971ce5b8053e9740d770.xlsx",
+"diffs": {
+"BTR1:wo": -49253.75927854415,
+"BTR1:wi": -20554.96698041155
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "78.5",
+"party": "Cuba",
+"btr": "BTR1",
+"file": "CUB-CTF-NDC-2024-V0.1-20250401-114041_started.xlsx",
+"key": "MD5E-s2340171--bfd9fa344793971ce5b8053e9740d770.xlsx",
+"diffs": {
+"BTR1:wo": -49317.59059681745,
+"BTR1:wi": -21551.526184199065
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "7.3",
+"party": "Cuba",
+"btr": "BTR1",
+"file": "CUB-CTF-NDC-2024-V0.1-20250401-114041_started.xlsx",
+"key": "MD5E-s2340171--bfd9fa344793971ce5b8053e9740d770.xlsx",
+"diffs": {
+"BTR1:wo": -49349.15927854415,
+"BTR1:wi": -20650.36698041155
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "15",
+"party": "Cuba",
+"btr": "BTR1",
+"file": "CUB-CTF-NDC-2024-V0.1-20250401-114041_started.xlsx",
+"key": "MD5E-s2340171--bfd9fa344793971ce5b8053e9740d770.xlsx",
+"diffs": {
+"BTR1:wo": -49381.09059681745,
+"BTR1:wi": -21615.026184199065
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Denmark",
+"btr": "BTR1",
+"file": "DNK-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98976--a6da87cdd767e3258a0320fe7e68e3ad.xlsx",
+"diffs": {
+"BTR1:wo": 3229404.30840018,
+"BTR1:wi": 3229205.8225477985,
+"CRT2026:wo": 3226836.5964040253,
+"CRT2026:wi": 3226738.7630801783,
+"CRT2025:wo": 3228583.283621121,
+"CRT2025:wi": 3228432.4726219024
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Denmark",
+"btr": "BTR1",
+"file": "DNK-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98976--a6da87cdd767e3258a0320fe7e68e3ad.xlsx",
+"diffs": {
+"BTR1:wo": 3163453.647369025,
+"BTR1:wi": 3163834.637003473,
+"CRT2026:wo": 3161219.532826878,
+"CRT2026:wi": 3161883.854844085,
+"CRT2025:wo": 3162728.73222045,
+"CRT2025:wi": 3163147.017069769
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Denmark",
+"btr": "BTR1",
+"file": "DNK-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98976--a6da87cdd767e3258a0320fe7e68e3ad.xlsx",
+"diffs": {
+"BTR1:wo": 3229404.30840018,
+"BTR1:wi": 3229205.8225477985,
+"CRT2026:wo": 3226836.5964040253,
+"CRT2026:wi": 3226738.7630801783,
+"CRT2025:wo": 3228583.283621121,
+"CRT2025:wi": 3228432.4726219024
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Denmark",
+"btr": "BTR1",
+"file": "DNK-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98976--a6da87cdd767e3258a0320fe7e68e3ad.xlsx",
+"diffs": {
+"BTR1:wo": 3163453.647369025,
+"BTR1:wi": 3163834.637003473,
+"CRT2026:wo": 3161219.532826878,
+"CRT2026:wi": 3161883.854844085,
+"CRT2025:wo": 3162728.73222045,
+"CRT2025:wi": 3163147.017069769
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Denmark",
+"btr": "BTR1",
+"file": "DNK-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98976--a6da87cdd767e3258a0320fe7e68e3ad.xlsx",
+"diffs": {
+"BTR1:wo": 3229404.30840018,
+"BTR1:wi": 3229205.8225477985,
+"CRT2026:wo": 3226836.5964040253,
+"CRT2026:wi": 3226738.7630801783,
+"CRT2025:wo": 3228583.283621121,
+"CRT2025:wi": 3228432.4726219024
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Denmark",
+"btr": "BTR1",
+"file": "DNK-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98976--a6da87cdd767e3258a0320fe7e68e3ad.xlsx",
+"diffs": {
+"BTR1:wo": 3163453.647369025,
+"BTR1:wi": 3163834.637003473,
+"CRT2026:wo": 3161219.532826878,
+"CRT2026:wi": 3161883.854844085,
+"CRT2025:wo": 3162728.73222045,
+"CRT2025:wi": 3163147.017069769
+}
+},
+{
+"sheet": "Table4.1",
+"row": 18,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "0",
+"party": "Ecuador",
+"btr": "BTR1",
+"file": "c._ECU-CTF-NDC-2024_final.xlsx",
+"key": "MD5E-s71684--f39b7da91d7345477b7194aa6353425d.xlsx",
+"diffs": {
+"BTR1:wo": -55043.11995685563,
+"BTR1:wi": -75362.11995685563
+}
+},
+{
+"sheet": "Table4.1",
+"row": 18,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "0",
+"party": "Ecuador",
+"btr": "BTR1",
+"file": "c._ECU-CTF-NDC-2024_final.xlsx",
+"key": "MD5E-s71684--f39b7da91d7345477b7194aa6353425d.xlsx",
+"diffs": {
+"BTR1:wo": -59131.68445252854,
+"BTR1:wi": -83735.68445252854
+}
+},
+{
+"sheet": "Table4.1",
+"row": 18,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "0",
+"party": "Ecuador",
+"btr": "BTR1",
+"file": "c._ECU-CTF-NDC-2024_final.xlsx",
+"key": "MD5E-s71684--f39b7da91d7345477b7194aa6353425d.xlsx",
+"diffs": {
+"BTR1:wo": -62439.65140250571,
+"BTR1:wi": -88262.65140250571
+}
+},
+{
+"sheet": "Table4.1",
+"row": 18,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "0",
+"party": "Ecuador",
+"btr": "BTR1",
+"file": "c._ECU-CTF-NDC-2024_final.xlsx",
+"key": "MD5E-s71684--f39b7da91d7345477b7194aa6353425d.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Estonia",
+"btr": "BTR1",
+"file": "EST-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98276--f209af29bcce9b56cf652652d680b739.xlsx",
+"diffs": {
+"BTR1:wo": 3260071.0159137677,
+"BTR1:wi": 3259259.498984428,
+"CRT2026:wo": 3260081.9980115886,
+"CRT2026:wi": 3259111.044306989,
+"CRT2025:wo": 3260081.8171092155,
+"CRT2025:wi": 3259233.3366268445
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Estonia",
+"btr": "BTR1",
+"file": "EST-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98276--f209af29bcce9b56cf652652d680b739.xlsx",
+"diffs": {
+"BTR1:wo": 3191271.453708794,
+"BTR1:wi": 3190932.161744901,
+"CRT2026:wo": 3191059.978789743,
+"CRT2026:wi": 3190267.627751696,
+"CRT2025:wo": 3191073.8872360415,
+"CRT2025:wi": 3190875.6827771803
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Estonia",
+"btr": "BTR1",
+"file": "EST-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98276--f209af29bcce9b56cf652652d680b739.xlsx",
+"diffs": {
+"BTR1:wo": 3260071.0159137677,
+"BTR1:wi": 3259259.498984428,
+"CRT2026:wo": 3260081.9980115886,
+"CRT2026:wi": 3259111.044306989,
+"CRT2025:wo": 3260081.8171092155,
+"CRT2025:wi": 3259233.3366268445
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Estonia",
+"btr": "BTR1",
+"file": "EST-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98276--f209af29bcce9b56cf652652d680b739.xlsx",
+"diffs": {
+"BTR1:wo": 3191271.453708794,
+"BTR1:wi": 3190932.161744901,
+"CRT2026:wo": 3191059.978789743,
+"CRT2026:wi": 3190267.627751696,
+"CRT2025:wo": 3191073.8872360415,
+"CRT2025:wi": 3190875.6827771803
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Estonia",
+"btr": "BTR1",
+"file": "EST-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98276--f209af29bcce9b56cf652652d680b739.xlsx",
+"diffs": {
+"BTR1:wo": 3260071.0159137677,
+"BTR1:wi": 3259259.498984428,
+"CRT2026:wo": 3260081.9980115886,
+"CRT2026:wi": 3259111.044306989,
+"CRT2025:wo": 3260081.8171092155,
+"CRT2025:wi": 3259233.3366268445
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Estonia",
+"btr": "BTR1",
+"file": "EST-CTF-NDC-2024.xlsx",
+"key": "MD5E-s98276--f209af29bcce9b56cf652652d680b739.xlsx",
+"diffs": {
+"BTR1:wo": 3191271.453708794,
+"BTR1:wi": 3190932.161744901,
+"CRT2026:wo": 3191059.978789743,
+"CRT2026:wi": 3190267.627751696,
+"CRT2025:wo": 3191073.8872360415,
+"CRT2025:wi": 3190875.6827771803
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "European_Union_(EU)",
+"btr": "BTR1",
+"file": "EUU-CTF-NDC-2024-V0.5-20241211.xlsx",
+"key": "MD5E-s95017--82cc8e278b91a2032abc51ec19ccdab5.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "European_Union_(EU)",
+"btr": "BTR1",
+"file": "EUU-CTF-NDC-2024-V0.5-20241211.xlsx",
+"key": "MD5E-s95017--82cc8e278b91a2032abc51ec19ccdab5.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "European_Union_(EU)",
+"btr": "BTR1",
+"file": "EUU-CTF-NDC-2024-V0.5-20241211.xlsx",
+"key": "MD5E-s95017--82cc8e278b91a2032abc51ec19ccdab5.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "European_Union_(EU)",
+"btr": "BTR1",
+"file": "EUU-CTF-NDC-2024-V0.5-20241211.xlsx",
+"key": "MD5E-s95017--82cc8e278b91a2032abc51ec19ccdab5.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "European_Union_(EU)",
+"btr": "BTR1",
+"file": "EUU-CTF-NDC-2024-V0.5-20241211.xlsx",
+"key": "MD5E-s95017--82cc8e278b91a2032abc51ec19ccdab5.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "European_Union_(EU)",
+"btr": "BTR1",
+"file": "EUU-CTF-NDC-2024-V0.5-20241211.xlsx",
+"key": "MD5E-s95017--82cc8e278b91a2032abc51ec19ccdab5.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Finland",
+"btr": "BTR1",
+"file": "FIN-CTF-NDC-2024-V0.6-20241219-110757_approved.xlsx",
+"key": "MD5E-s106709--f199020fb2064630b0dba2617fd512e0.xlsx",
+"diffs": {
+"BTR1:wo": 3225104.096969608,
+"BTR1:wi": 3221629.856235941,
+"CRT2026:wo": 3224766.7678288505,
+"CRT2026:wi": 3217261.544100516,
+"CRT2025:wo": 3224904.286364599,
+"CRT2025:wi": 3213545.975316598
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Finland",
+"btr": "BTR1",
+"file": "FIN-CTF-NDC-2024-V0.6-20241219-110757_approved.xlsx",
+"key": "MD5E-s106709--f199020fb2064630b0dba2617fd512e0.xlsx",
+"diffs": {
+"BTR1:wo": 3159574.0908294953,
+"BTR1:wi": 3155131.1086391616,
+"CRT2026:wo": 3159480.435127386,
+"CRT2026:wi": 3151623.843187052,
+"CRT2025:wo": 3159576.5692916783,
+"CRT2025:wi": 3147510.151717344
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Finland",
+"btr": "BTR1",
+"file": "FIN-CTF-NDC-2024-V0.6-20241219-110757_approved.xlsx",
+"key": "MD5E-s106709--f199020fb2064630b0dba2617fd512e0.xlsx",
+"diffs": {
+"BTR1:wo": 3225104.096969608,
+"BTR1:wi": 3221629.856235941,
+"CRT2026:wo": 3224766.7678288505,
+"CRT2026:wi": 3217261.544100516,
+"CRT2025:wo": 3224904.286364599,
+"CRT2025:wi": 3213545.975316598
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Finland",
+"btr": "BTR1",
+"file": "FIN-CTF-NDC-2024-V0.6-20241219-110757_approved.xlsx",
+"key": "MD5E-s106709--f199020fb2064630b0dba2617fd512e0.xlsx",
+"diffs": {
+"BTR1:wo": 3159574.0908294953,
+"BTR1:wi": 3155131.1086391616,
+"CRT2026:wo": 3159480.435127386,
+"CRT2026:wi": 3151623.843187052,
+"CRT2025:wo": 3159576.5692916783,
+"CRT2025:wi": 3147510.151717344
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Finland",
+"btr": "BTR1",
+"file": "FIN-CTF-NDC-2024-V0.6-20241219-110757_approved.xlsx",
+"key": "MD5E-s106709--f199020fb2064630b0dba2617fd512e0.xlsx",
+"diffs": {
+"BTR1:wo": 3225104.096969608,
+"BTR1:wi": 3221629.856235941,
+"CRT2026:wo": 3224766.7678288505,
+"CRT2026:wi": 3217261.544100516,
+"CRT2025:wo": 3224904.286364599,
+"CRT2025:wi": 3213545.975316598
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Finland",
+"btr": "BTR1",
+"file": "FIN-CTF-NDC-2024-V0.6-20241219-110757_approved.xlsx",
+"key": "MD5E-s106709--f199020fb2064630b0dba2617fd512e0.xlsx",
+"diffs": {
+"BTR1:wo": 3159574.0908294953,
+"BTR1:wi": 3155131.1086391616,
+"CRT2026:wo": 3159480.435127386,
+"CRT2026:wi": 3151623.843187052,
+"CRT2025:wo": 3159576.5692916783,
+"CRT2025:wi": 3147510.151717344
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "France",
+"btr": "BTR1",
+"file": "FRA-CTF-NDC-2024-V0.1-20241220-180741_approved.xlsx",
+"key": "MD5E-s1335799--2b10cc27215c76aaf7b05ffae7ebf37d.xlsx",
+"diffs": {
+"BTR1:wo": 2861858.4595022155,
+"BTR1:wi": 2880903.653422537,
+"CRT2026:wo": 2844244.151954592,
+"CRT2026:wi": 2883966.6980748405,
+"CRT2025:wo": 2853679.8331547026,
+"CRT2025:wi": 2888639.2155014253
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "France",
+"btr": "BTR1",
+"file": "FRA-CTF-NDC-2024-V0.1-20241220-180741_approved.xlsx",
+"key": "MD5E-s1335799--2b10cc27215c76aaf7b05ffae7ebf37d.xlsx",
+"diffs": {
+"BTR1:wo": 2810397.355762281,
+"BTR1:wi": 2828897.1046035755,
+"CRT2026:wo": 2792908.1461286885,
+"CRT2026:wi": 2831629.744100602,
+"CRT2025:wo": 2802633.8834762573,
+"CRT2025:wi": 2836604.327416318
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "18797",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": 67.247958983677,
+"BTR1:wi": 6062.100852317557
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "20096",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": -1.46840281164,
+"BTR1:wi": 5793.787817188886
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "18797",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": 67.247958983677,
+"BTR1:wi": 6062.100852317557
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "20096",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": -1.46840281164,
+"BTR1:wi": 5793.787817188886
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "18797",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": 67.247958983677,
+"BTR1:wi": 6062.100852317557
+}
+},
+{
+"sheet": "Table4.3",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "20096",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": -1.46840281164,
+"BTR1:wi": 5793.787817188886
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "18797",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": 67.247958983677,
+"BTR1:wi": 6062.100852317557
+}
+},
+{
+"sheet": "Table4.4",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "20096",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": -1.46840281164,
+"BTR1:wi": 5793.787817188886
+}
+},
+{
+"sheet": "Table4.5",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "18797",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": 67.247958983677,
+"BTR1:wi": 6062.100852317557
+}
+},
+{
+"sheet": "Table4.5",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "20096",
+"party": "Georgia",
+"btr": "BTR1",
+"file": "GEO-CTF-NDC-2024-V1.1-20241231-133708_awaiting_submission.xlsx",
+"key": "MD5E-s114263--9f5367bd9ffc0842a1464b062164a2ab.xlsx",
+"diffs": {
+"BTR1:wo": -1.46840281164,
+"BTR1:wi": 5793.787817188886
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Germany",
+"btr": "BTR1",
+"file": "DEU-CTF-NDC-2024.xlsx",
+"key": "MD5E-s83068--8005ebf2eff479df386e0fd25115e2ec.xlsx",
+"diffs": {
+"BTR1:wo": 2513050.352572687,
+"BTR1:wi": 2510428.506697367,
+"CRT2026:wo": 2509877.333051617,
+"CRT2026:wi": 2464928.6293841163,
+"CRT2025:wo": 2511223.245029488,
+"CRT2025:wi": 2448136.014307612
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Germany",
+"btr": "BTR1",
+"file": "DEU-CTF-NDC-2024.xlsx",
+"key": "MD5E-s83068--8005ebf2eff479df386e0fd25115e2ec.xlsx",
+"diffs": {
+"BTR1:wo": 2455259.892811089,
+"BTR1:wi": 2450878.240785715,
+"CRT2026:wo": 2455956.5758416476,
+"CRT2026:wi": 2398357.594849179,
+"CRT2025:wo": 2456430.2865925017,
+"CRT2025:wi": 2380826.8207277684
+}
+},
+{
+"sheet": "Table4.1",
+"row": 12,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "41968.7",
+"party": "Ghana",
+"btr": "BTR1",
+"file": "GHA-CTF-NDC-2024-V0.2-20241221-093616_NDC_started.xlsx",
+"key": "MD5E-s981650--230065566c68d1322c1e86d1aa605cf9.xlsx",
+"diffs": {
+"BTR1:wo": -4774.366598898229,
+"BTR1:wi": -10994.272808823622
+}
+},
+{
+"sheet": "Table4.1",
+"row": 12,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "43188.28",
+"party": "Ghana",
+"btr": "BTR1",
+"file": "GHA-CTF-NDC-2024-V0.2-20241221-093616_NDC_started.xlsx",
+"key": "MD5E-s981650--230065566c68d1322c1e86d1aa605cf9.xlsx",
+"diffs": {
+"BTR1:wo": -4772.748550896845,
+"BTR1:wi": -11570.267444878982
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "41968.7",
+"party": "Ghana",
+"btr": "BTR1",
+"file": "GHA-CTF-NDC-2024-V0.2-20241221-093616_NDC_started.xlsx",
+"key": "MD5E-s981650--230065566c68d1322c1e86d1aa605cf9.xlsx",
+"diffs": {
+"BTR1:wo": -4774.366598898229,
+"BTR1:wi": -10994.272808823622
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "43188.28",
+"party": "Ghana",
+"btr": "BTR1",
+"file": "GHA-CTF-NDC-2024-V0.2-20241221-093616_NDC_started.xlsx",
+"key": "MD5E-s981650--230065566c68d1322c1e86d1aa605cf9.xlsx",
+"diffs": {
+"BTR1:wo": -4772.748550896845,
+"BTR1:wi": -11570.267444878982
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Greece",
+"btr": "BTR1",
+"file": "GRC-CTF-NDC-2024-V0.1-20241209-135217_started.xlsx",
+"key": "MD5E-s1083326--9d22c2f1c82f0b041b4e33293448cd2d.xlsx",
+"diffs": {
+"BTR1:wo": 3194646.281476475,
+"BTR1:wi": 3199659.170342909,
+"CRT2026:wo": 3194746.3274890366,
+"CRT2026:wi": 3199816.342319442,
+"CRT2025:wo": 3194636.888918192,
+"CRT2025:wi": 3199683.395932197
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Greece",
+"btr": "BTR1",
+"file": "GRC-CTF-NDC-2024-V0.1-20241209-135217_started.xlsx",
+"key": "MD5E-s1083326--9d22c2f1c82f0b041b4e33293448cd2d.xlsx",
+"diffs": {
+"BTR1:wo": 3126908.970925336,
+"BTR1:wi": 3132299.84593317,
+"CRT2026:wo": 3127638.7431776393,
+"CRT2026:wi": 3132763.3490165244,
+"CRT2025:wo": 3127453.129677472,
+"CRT2025:wi": 3132633.622220955
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Greece",
+"btr": "BTR1",
+"file": "GRC-CTF-NDC-2024-V0.1-20241209-135217_started.xlsx",
+"key": "MD5E-s1083326--9d22c2f1c82f0b041b4e33293448cd2d.xlsx",
+"diffs": {
+"BTR1:wo": 3194646.281476475,
+"BTR1:wi": 3199659.170342909,
+"CRT2026:wo": 3194746.3274890366,
+"CRT2026:wi": 3199816.342319442,
+"CRT2025:wo": 3194636.888918192,
+"CRT2025:wi": 3199683.395932197
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Greece",
+"btr": "BTR1",
+"file": "GRC-CTF-NDC-2024-V0.1-20241209-135217_started.xlsx",
+"key": "MD5E-s1083326--9d22c2f1c82f0b041b4e33293448cd2d.xlsx",
+"diffs": {
+"BTR1:wo": 3126908.970925336,
+"BTR1:wi": 3132299.84593317,
+"CRT2026:wo": 3127638.7431776393,
+"CRT2026:wi": 3132763.3490165244,
+"CRT2025:wo": 3127453.129677472,
+"CRT2025:wi": 3132633.622220955
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Greece",
+"btr": "BTR1",
+"file": "GRC-CTF-NDC-2024-V0.1-20241209-135217_started.xlsx",
+"key": "MD5E-s1083326--9d22c2f1c82f0b041b4e33293448cd2d.xlsx",
+"diffs": {
+"BTR1:wo": 3194646.281476475,
+"BTR1:wi": 3199659.170342909,
+"CRT2026:wo": 3194746.3274890366,
+"CRT2026:wi": 3199816.342319442,
+"CRT2025:wo": 3194636.888918192,
+"CRT2025:wi": 3199683.395932197
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Greece",
+"btr": "BTR1",
+"file": "GRC-CTF-NDC-2024-V0.1-20241209-135217_started.xlsx",
+"key": "MD5E-s1083326--9d22c2f1c82f0b041b4e33293448cd2d.xlsx",
+"diffs": {
+"BTR1:wo": 3126908.970925336,
+"BTR1:wi": 3132299.84593317,
+"CRT2026:wo": 3127638.7431776393,
+"CRT2026:wi": 3132763.3490165244,
+"CRT2025:wo": 3127453.129677472,
+"CRT2025:wi": 3132633.622220955
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "15.8864647863328",
+"party": "Holy_See",
+"btr": "BTR1",
+"file": "VAT-CTF-NDC-2024-V0.1-20241218-144701_started.xlsx",
+"key": "MD5E-s59009--18ac1e0632bcc77c544f9acfed749598.xlsx",
+"diffs": {
+"BTR1:wo": -3e-14,
+"BTR1:wi": -3e-14
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "200172.28",
+"party": "Iraq",
+"btr": "BTR1",
+"file": "IRQ-CTF-NDC-2024-V0.1-20241130-185322.xlsx",
+"key": "MD5E-s71946--8355f648660a5f4ddb8fdad43352d832.xlsx",
+"diffs": {
+"BTR1:wo": -3481.08743250708,
+"BTR1:wi": -1806.4701625256
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "200172.28",
+"party": "Iraq",
+"btr": "BTR1",
+"file": "IRQ-CTF-NDC-2024-V0.1-20241130-185322.xlsx",
+"key": "MD5E-s71946--8355f648660a5f4ddb8fdad43352d832.xlsx",
+"diffs": {
+"BTR1:wo": -3481.08743250708,
+"BTR1:wi": -1806.4701625256
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "200172.28",
+"party": "Iraq",
+"btr": "BTR1",
+"file": "IRQ-CTF-NDC-2024-V0.1-20241130-185322.xlsx",
+"key": "MD5E-s71946--8355f648660a5f4ddb8fdad43352d832.xlsx",
+"diffs": {
+"BTR1:wo": -3481.08743250708,
+"BTR1:wi": -1806.4701625256
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "200172.28",
+"party": "Iraq",
+"btr": "BTR1",
+"file": "IRQ-CTF-NDC-2024-V0.1-20241130-185322.xlsx",
+"key": "MD5E-s71946--8355f648660a5f4ddb8fdad43352d832.xlsx",
+"diffs": {
+"BTR1:wo": -3481.08743250708,
+"BTR1:wi": -1806.4701625256
+}
+},
+{
+"sheet": "Table4.2",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "Unit (specify)",
+"year": 2021,
+"value": "200172.28",
+"party": "Iraq",
+"btr": "BTR1",
+"file": "IRQ-CTF-NDC-2024-V0.1-20241130-185322.xlsx",
+"key": "MD5E-s71946--8355f648660a5f4ddb8fdad43352d832.xlsx",
+"diffs": {
+"BTR1:wo": -3481.08743250708,
+"BTR1:wi": -1806.4701625256
+}
+},
+{
+"sheet": "Table4.2",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "Unit (specify)",
+"year": 2021,
+"value": "200172.28",
+"party": "Iraq",
+"btr": "BTR1",
+"file": "IRQ-CTF-NDC-2024-V0.1-20241130-185322.xlsx",
+"key": "MD5E-s71946--8355f648660a5f4ddb8fdad43352d832.xlsx",
+"diffs": {
+"BTR1:wo": -3481.08743250708,
+"BTR1:wi": -1806.4701625256
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Italy",
+"btr": "BTR1",
+"file": "ITA-CTF-NDC-2024-V1.2-20241120-141742_awaiting_approval.xlsx",
+"key": "MD5E-s96819--041394295a63672ebc90932feb298969.xlsx",
+"diffs": {
+"BTR1:wo": 2862107.960915218,
+"BTR1:wi": 2886895.0522243828,
+"CRT2026:wo": 2867237.8501145886,
+"CRT2026:wi": 2911531.45518386,
+"CRT2025:wo": 2861373.6388541395,
+"CRT2025:wi": 2899430.7373177544
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Italy",
+"btr": "BTR1",
+"file": "ITA-CTF-NDC-2024-V1.2-20241120-141742_awaiting_approval.xlsx",
+"key": "MD5E-s96819--041394295a63672ebc90932feb298969.xlsx",
+"diffs": {
+"BTR1:wo": 2792910.2231285726,
+"BTR1:wi": 2814109.512590253,
+"CRT2026:wo": 2800562.2886981945,
+"CRT2026:wi": 2845346.499212046,
+"CRT2025:wo": 2793102.3336626757,
+"CRT2025:wi": 2832335.681550479
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Italy",
+"btr": "BTR1",
+"file": "ITA-CTF-NDC-2024-V1.2-20241120-141742_awaiting_approval.xlsx",
+"key": "MD5E-s96819--041394295a63672ebc90932feb298969.xlsx",
+"diffs": {
+"BTR1:wo": 2862107.960915218,
+"BTR1:wi": 2886895.0522243828,
+"CRT2026:wo": 2867237.8501145886,
+"CRT2026:wi": 2911531.45518386,
+"CRT2025:wo": 2861373.6388541395,
+"CRT2025:wi": 2899430.7373177544
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Italy",
+"btr": "BTR1",
+"file": "ITA-CTF-NDC-2024-V1.2-20241120-141742_awaiting_approval.xlsx",
+"key": "MD5E-s96819--041394295a63672ebc90932feb298969.xlsx",
+"diffs": {
+"BTR1:wo": 2792910.2231285726,
+"BTR1:wi": 2814109.512590253,
+"CRT2026:wo": 2800562.2886981945,
+"CRT2026:wi": 2845346.499212046,
+"CRT2025:wo": 2793102.3336626757,
+"CRT2025:wi": 2832335.681550479
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Italy",
+"btr": "BTR1",
+"file": "ITA-CTF-NDC-2024-V1.2-20241120-141742_awaiting_approval.xlsx",
+"key": "MD5E-s96819--041394295a63672ebc90932feb298969.xlsx",
+"diffs": {
+"BTR1:wo": 2862107.960915218,
+"BTR1:wi": 2886895.0522243828,
+"CRT2026:wo": 2867237.8501145886,
+"CRT2026:wi": 2911531.45518386,
+"CRT2025:wo": 2861373.6388541395,
+"CRT2025:wi": 2899430.7373177544
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Italy",
+"btr": "BTR1",
+"file": "ITA-CTF-NDC-2024-V1.2-20241120-141742_awaiting_approval.xlsx",
+"key": "MD5E-s96819--041394295a63672ebc90932feb298969.xlsx",
+"diffs": {
+"BTR1:wo": 2792910.2231285726,
+"BTR1:wi": 2814109.512590253,
+"CRT2026:wo": 2800562.2886981945,
+"CRT2026:wi": 2845346.499212046,
+"CRT2025:wo": 2793102.3336626757,
+"CRT2025:wi": 2832335.681550479
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "1164039.6599999999",
+"party": "Japan",
+"btr": "BTR1",
+"file": "JPN-CTF-NDC-20241031r.xlsx",
+"key": "MD5E-s100018--04a67c0145cb3813ebdc943237b0e42e.xlsx",
+"diffs": {
+"BTR1:wo": 1843.8946294214,
+"BTR1:wi": 60115.9063775947,
+"CRT2026:wo": 23554.3388438404,
+"CRT2026:wi": 81454.8730194779,
+"CRT2025:wo": 19332.9756057279,
+"CRT2025:wi": 76857.6838786087
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "1135458.33",
+"party": "Japan",
+"btr": "BTR1",
+"file": "JPN-CTF-NDC-20241031r.xlsx",
+"key": "MD5E-s100018--04a67c0145cb3813ebdc943237b0e42e.xlsx",
+"diffs": {
+"BTR1:wo": 1820.635727864,
+"BTR1:wi": 54995.4415389105,
+"CRT2026:wo": 26587.9600259633,
+"CRT2026:wi": 78802.4820933227,
+"CRT2025:wo": 21416.1455449154,
+"CRT2025:wi": 73367.9101380274
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "1110412.56",
+"party": "Japan",
+"btr": "BTR1",
+"file": "JPN-CTF-NDC-20241031r.xlsx",
+"key": "MD5E-s100018--04a67c0145cb3813ebdc943237b0e42e.xlsx",
+"diffs": {
+"BTR1:wo": -51783.2053705785,
+"BTR1:wi": 6488.8063775948,
+"CRT2026:wo": -30072.7611561595,
+"CRT2026:wi": 27827.773019478,
+"CRT2025:wo": -34294.124394272,
+"CRT2025:wi": 23230.5838786088
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "1085277.3500000001",
+"party": "Japan",
+"btr": "BTR1",
+"file": "JPN-CTF-NDC-20241031r.xlsx",
+"key": "MD5E-s100018--04a67c0145cb3813ebdc943237b0e42e.xlsx",
+"diffs": {
+"BTR1:wo": -48360.3442721359,
+"BTR1:wi": 4814.4615389106,
+"CRT2026:wo": -23593.0199740366,
+"CRT2026:wi": 28621.5020933228,
+"CRT2025:wo": -28764.8344550845,
+"CRT2025:wi": 23186.9301380275
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "140668",
+"party": "Kenya",
+"btr": "BTR1",
+"file": "KEN-CTF-NDC-2024-V0.1-20241231-191105_started.xlsx",
+"key": "MD5E-s979314--edba0382393f8e097604411656e28586.xlsx",
+"diffs": {
+"BTR1:wo": 71445.54944603471,
+"BTR1:wi": 26442.20918123524
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "113366",
+"party": "Kenya",
+"btr": "BTR1",
+"file": "KEN-CTF-NDC-2024-V0.1-20241231-191105_started.xlsx",
+"key": "MD5E-s979314--edba0382393f8e097604411656e28586.xlsx",
+"diffs": {
+"BTR1:wo": 47029.58083491107,
+"BTR1:wi": 183.24204605
+}
+},
+{
+"sheet": "Table4.1",
+"row": 13,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "69399.5",
+"party": "Kenya",
+"btr": "BTR1",
+"file": "KEN-CTF-NDC-2024-V0.1-20241231-191105_started.xlsx",
+"key": "MD5E-s979314--edba0382393f8e097604411656e28586.xlsx",
+"diffs": {
+"BTR1:wo": 177.04944603471,
+"BTR1:wi": -44826.29081876476
+}
+},
+{
+"sheet": "Table4.1",
+"row": 13,
+"col": "G",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "66519.7",
+"party": "Kenya",
+"btr": "BTR1",
+"file": "KEN-CTF-NDC-2024-V0.1-20241231-191105_started.xlsx",
+"key": "MD5E-s979314--edba0382393f8e097604411656e28586.xlsx",
+"diffs": {
+"BTR1:wo": 183.28083491107,
+"BTR1:wi": -46663.05795395
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Latvia",
+"btr": "BTR1",
+"file": "LVA-CTF-NDC-2024-V0.1-20241218-153436_approved.xlsx",
+"key": "MD5E-s111731--3711b0bb415bcdf867e0f070ffc4ec39.xlsx",
+"diffs": {
+"BTR1:wo": 3261916.0088625923,
+"BTR1:wi": 3259714.346064559,
+"CRT2026:wo": 3262052.7257947423,
+"CRT2026:wi": 3262811.276761583,
+"CRT2025:wo": 3261937.648638228,
+"CRT2025:wi": 3259959.4257248994
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Latvia",
+"btr": "BTR1",
+"file": "LVA-CTF-NDC-2024-V0.1-20241218-153436_approved.xlsx",
+"key": "MD5E-s111731--3711b0bb415bcdf867e0f070ffc4ec39.xlsx",
+"diffs": {
+"BTR1:wo": 3195103.2255594176,
+"BTR1:wi": 3190159.06136642,
+"CRT2026:wo": 3195198.857574918,
+"CRT2026:wi": 3192781.9965105723,
+"CRT2025:wo": 3195116.6741923946,
+"CRT2025:wi": 3189414.972968838
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Latvia",
+"btr": "BTR1",
+"file": "LVA-CTF-NDC-2024-V0.1-20241218-153436_approved.xlsx",
+"key": "MD5E-s111731--3711b0bb415bcdf867e0f070ffc4ec39.xlsx",
+"diffs": {
+"BTR1:wo": 3261916.0088625923,
+"BTR1:wi": 3259714.346064559,
+"CRT2026:wo": 3262052.7257947423,
+"CRT2026:wi": 3262811.276761583,
+"CRT2025:wo": 3261937.648638228,
+"CRT2025:wi": 3259959.4257248994
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Latvia",
+"btr": "BTR1",
+"file": "LVA-CTF-NDC-2024-V0.1-20241218-153436_approved.xlsx",
+"key": "MD5E-s111731--3711b0bb415bcdf867e0f070ffc4ec39.xlsx",
+"diffs": {
+"BTR1:wo": 3195103.2255594176,
+"BTR1:wi": 3190159.06136642,
+"CRT2026:wo": 3195198.857574918,
+"CRT2026:wi": 3192781.9965105723,
+"CRT2025:wo": 3195116.6741923946,
+"CRT2025:wi": 3189414.972968838
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Latvia",
+"btr": "BTR1",
+"file": "LVA-CTF-NDC-2024-V0.1-20241218-153436_approved.xlsx",
+"key": "MD5E-s111731--3711b0bb415bcdf867e0f070ffc4ec39.xlsx",
+"diffs": {
+"BTR1:wo": 3261916.0088625923,
+"BTR1:wi": 3259714.346064559,
+"CRT2026:wo": 3262052.7257947423,
+"CRT2026:wi": 3262811.276761583,
+"CRT2025:wo": 3261937.648638228,
+"CRT2025:wi": 3259959.4257248994
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Latvia",
+"btr": "BTR1",
+"file": "LVA-CTF-NDC-2024-V0.1-20241218-153436_approved.xlsx",
+"key": "MD5E-s111731--3711b0bb415bcdf867e0f070ffc4ec39.xlsx",
+"diffs": {
+"BTR1:wo": 3195103.2255594176,
+"BTR1:wi": 3190159.06136642,
+"CRT2026:wo": 3195198.857574918,
+"CRT2026:wi": 3192781.9965105723,
+"CRT2025:wo": 3195116.6741923946,
+"CRT2025:wi": 3189414.972968838
+}
+},
+{
+"sheet": "Table4.1",
+"row": 13,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "23488.24",
+"party": "Lebanon",
+"btr": "BTR1",
+"file": "LBN-CTF-NDC-2024-V0.2-20241231-114416_started.xlsx",
+"key": "MD5E-s1375578--9c4ece0abc7bfb3e9270a03bb4d0e141.xlsx",
+"diffs": {
+"BTR1:wo": -1818.2430206831,
+"BTR1:wi": 1099.016819168168
+}
+},
+{
+"sheet": "Table4.1",
+"row": 13,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "19545.84",
+"party": "Lebanon",
+"btr": "BTR1",
+"file": "LBN-CTF-NDC-2024-V0.2-20241231-114416_started.xlsx",
+"key": "MD5E-s1375578--9c4ece0abc7bfb3e9270a03bb4d0e141.xlsx",
+"diffs": {
+"BTR1:wo": -1706.755813646625,
+"BTR1:wi": 1325.76540809087
+}
+},
+{
+"sheet": "Table4.1",
+"row": 13,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "18863.2",
+"party": "Lebanon",
+"btr": "BTR1",
+"file": "LBN-CTF-NDC-2024-V0.2-20241231-114416_started.xlsx",
+"key": "MD5E-s1375578--9c4ece0abc7bfb3e9270a03bb4d0e141.xlsx",
+"diffs": {
+"BTR1:wo": -1655.83712970005,
+"BTR1:wi": 1594.874236254847
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "183.26",
+"party": "Liechtenstein",
+"btr": "BTR1",
+"file": "LIE-CTF-NDC-2024-V1.0-20250210-164130_awaiting_submission.xlsx",
+"key": "MD5E-s1142470--f8752b7b78d1bbb1f0dc65ed1026d084.xlsx",
+"diffs": {
+"BTR1:wo": 0.00454277627794,
+"BTR1:wi": 3.11942603918684,
+"CRT2026:wo": -0.13211319211523,
+"CRT2026:wi": 10.3660329234366,
+"CRT2025:wo": 0.60583854937452,
+"CRT2025:wi": 8.98551120579917
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "166.52",
+"party": "Liechtenstein",
+"btr": "BTR1",
+"file": "LIE-CTF-NDC-2024-V1.0-20250210-164130_awaiting_submission.xlsx",
+"key": "MD5E-s1142470--f8752b7b78d1bbb1f0dc65ed1026d084.xlsx",
+"diffs": {
+"BTR1:wo": 0.99956912335044,
+"BTR1:wi": 2.14256988170273,
+"CRT2026:wo": 0.68263664509074,
+"CRT2026:wi": 9.7472489818444,
+"CRT2025:wo": 1.57481874768628,
+"CRT2025:wi": 8.8678484789729
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Lithuania",
+"btr": "BTR1",
+"file": "LTU-CTF-NDC-2024-V0.1-20241222-204353_approved.xlsx",
+"key": "MD5E-s1246854--8b8cd636493fee3fe65634f9eb00cb92.xlsx",
+"diffs": {
+"BTR1:wo": 3252475.9653461333,
+"BTR1:wi": 3257998.413941384,
+"CRT2026:wo": 3253004.1563940463,
+"CRT2026:wi": 3258896.3729453566,
+"CRT2025:wo": 3252929.4524616827,
+"CRT2025:wi": 3258340.927037894
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Lithuania",
+"btr": "BTR1",
+"file": "LTU-CTF-NDC-2024-V0.1-20241222-204353_approved.xlsx",
+"key": "MD5E-s1246854--8b8cd636493fee3fe65634f9eb00cb92.xlsx",
+"diffs": {
+"BTR1:wo": 3186319.2722735074,
+"BTR1:wi": 3192693.97102965,
+"CRT2026:wo": 3186862.3981568064,
+"CRT2026:wi": 3193271.463122833,
+"CRT2025:wo": 3186829.0227435557,
+"CRT2025:wi": 3192653.497130085
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Lithuania",
+"btr": "BTR1",
+"file": "LTU-CTF-NDC-2024-V0.1-20241222-204353_approved.xlsx",
+"key": "MD5E-s1246854--8b8cd636493fee3fe65634f9eb00cb92.xlsx",
+"diffs": {
+"BTR1:wo": 3252475.9653461333,
+"BTR1:wi": 3257998.413941384,
+"CRT2026:wo": 3253004.1563940463,
+"CRT2026:wi": 3258896.3729453566,
+"CRT2025:wo": 3252929.4524616827,
+"CRT2025:wi": 3258340.927037894
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Lithuania",
+"btr": "BTR1",
+"file": "LTU-CTF-NDC-2024-V0.1-20241222-204353_approved.xlsx",
+"key": "MD5E-s1246854--8b8cd636493fee3fe65634f9eb00cb92.xlsx",
+"diffs": {
+"BTR1:wo": 3186319.2722735074,
+"BTR1:wi": 3192693.97102965,
+"CRT2026:wo": 3186862.3981568064,
+"CRT2026:wi": 3193271.463122833,
+"CRT2025:wo": 3186829.0227435557,
+"CRT2025:wi": 3192653.497130085
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Lithuania",
+"btr": "BTR1",
+"file": "LTU-CTF-NDC-2024-V0.1-20241222-204353_approved.xlsx",
+"key": "MD5E-s1246854--8b8cd636493fee3fe65634f9eb00cb92.xlsx",
+"diffs": {
+"BTR1:wo": 3252475.9653461333,
+"BTR1:wi": 3257998.413941384,
+"CRT2026:wo": 3253004.1563940463,
+"CRT2026:wi": 3258896.3729453566,
+"CRT2025:wo": 3252929.4524616827,
+"CRT2025:wi": 3258340.927037894
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Lithuania",
+"btr": "BTR1",
+"file": "LTU-CTF-NDC-2024-V0.1-20241222-204353_approved.xlsx",
+"key": "MD5E-s1246854--8b8cd636493fee3fe65634f9eb00cb92.xlsx",
+"diffs": {
+"BTR1:wo": 3186319.2722735074,
+"BTR1:wi": 3192693.97102965,
+"CRT2026:wo": 3186862.3981568064,
+"CRT2026:wi": 3193271.463122833,
+"CRT2025:wo": 3186829.0227435557,
+"CRT2025:wi": 3192653.497130085
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": 3263266.715090779,
+"BTR1:wi": 3263872.059804204,
+"CRT2026:wo": 3263147.2740343176,
+"CRT2026:wi": 3263850.597244457,
+"CRT2025:wo": 3263245.595886809,
+"CRT2025:wi": 3263948.945459004
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": 3197030.672874207,
+"BTR1:wi": 3197678.883956523,
+"CRT2026:wo": 3196950.4499165374,
+"CRT2026:wi": 3197695.4484427683,
+"CRT2025:wo": 3197008.7072415976,
+"CRT2025:wi": 3197753.7320071873
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": 3263266.715090779,
+"BTR1:wi": 3263872.059804204,
+"CRT2026:wo": 3263147.2740343176,
+"CRT2026:wi": 3263850.597244457,
+"CRT2025:wo": 3263245.595886809,
+"CRT2025:wi": 3263948.945459004
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": 3197030.672874207,
+"BTR1:wi": 3197678.883956523,
+"CRT2026:wo": 3196950.4499165374,
+"CRT2026:wi": 3197695.4484427683,
+"CRT2025:wo": 3197008.7072415976,
+"CRT2025:wi": 3197753.7320071873
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": 3263266.715090779,
+"BTR1:wi": 3263872.059804204,
+"CRT2026:wo": 3263147.2740343176,
+"CRT2026:wi": 3263850.597244457,
+"CRT2025:wo": 3263245.595886809,
+"CRT2025:wi": 3263948.945459004
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": 3197030.672874207,
+"BTR1:wi": 3197678.883956523,
+"CRT2026:wo": 3196950.4499165374,
+"CRT2026:wi": 3197695.4484427683,
+"CRT2025:wo": 3197008.7072415976,
+"CRT2025:wi": 3197753.7320071873
+}
+},
+{
+"sheet": "Table4.1",
+"row": 29,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2021,
+"value": "8.0660000000000007",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": -9375.218909220928,
+"BTR1:wi": -8769.87419579587,
+"CRT2026:wo": -9494.659965682564,
+"CRT2026:wi": -8791.336755543209,
+"CRT2025:wo": -9396.338113190974,
+"CRT2025:wi": -8692.988540996066
+}
+},
+{
+"sheet": "Table4.1",
+"row": 29,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2022,
+"value": "7.0590000000000002",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": -8185.268125792684,
+"BTR1:wi": -7537.057043477,
+"CRT2026:wo": -8265.49108346249,
+"CRT2026:wi": -7520.492557231823,
+"CRT2025:wo": -8207.233758402612,
+"CRT2025:wi": -7462.208992812891
+}
+},
+{
+"sheet": "Table4.1",
+"row": 33,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2021,
+"value": "8.0660000000000007",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": -9375.218909220928,
+"BTR1:wi": -8769.87419579587,
+"CRT2026:wo": -9494.659965682564,
+"CRT2026:wi": -8791.336755543209,
+"CRT2025:wo": -9396.338113190974,
+"CRT2025:wi": -8692.988540996066
+}
+},
+{
+"sheet": "Table4.1",
+"row": 33,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2022,
+"value": "7.0590000000000002",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": -8185.268125792684,
+"BTR1:wi": -7537.057043477,
+"CRT2026:wo": -8265.49108346249,
+"CRT2026:wi": -7520.492557231823,
+"CRT2025:wo": -8207.233758402612,
+"CRT2025:wi": -7462.208992812891
+}
+},
+{
+"sheet": "Table4.1",
+"row": 37,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2021,
+"value": "0.60499999999999998",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": -9382.67990922093,
+"BTR1:wi": -8777.33519579587,
+"CRT2026:wo": -9502.120965682563,
+"CRT2026:wi": -8798.797755543208,
+"CRT2025:wo": -9403.799113190975,
+"CRT2025:wi": -8700.449540996067
+}
+},
+{
+"sheet": "Table4.1",
+"row": 37,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2022,
+"value": "0.64800000000000002",
+"party": "Luxembourg",
+"btr": "BTR1",
+"file": "LUX-CTF-NDC-2024-V0.1-20250716-114556_started.xlsx",
+"key": "MD5E-s199036--27e40ae13efddf9fea5eab55b278a075.xlsx",
+"diffs": {
+"BTR1:wo": -8191.679125792684,
+"BTR1:wi": -7543.468043477,
+"CRT2026:wo": -8271.90208346249,
+"CRT2026:wi": -7526.903557231823,
+"CRT2025:wo": -8213.644758402612,
+"CRT2025:wi": -7468.619992812891
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "2266.04",
+"party": "Maldives",
+"btr": "BTR1",
+"file": "MDV-CTF-NDC-2025-V0.1-20250305-111413_qa_qc.xlsx",
+"key": "MD5E-s1080503--a18266c99a8ae2540cbf1fdf4d1206df.xlsx",
+"diffs": {
+"BTR1:wo": -0.003944266419,
+"BTR1:wi": -0.003944266419
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "2359.72",
+"party": "Maldives",
+"btr": "BTR1",
+"file": "MDV-CTF-NDC-2025-V0.1-20250305-111413_qa_qc.xlsx",
+"key": "MD5E-s1080503--a18266c99a8ae2540cbf1fdf4d1206df.xlsx",
+"diffs": {
+"BTR1:wo": 0.007266835426,
+"BTR1:wi": 0.007266835426
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Malta",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_-_Malta.xlsx",
+"key": "MD5E-s88545--b84c122dfeefd1393e8f9578361c7b7a.xlsx",
+"diffs": {
+"BTR1:wo": 3270551.24693273,
+"BTR1:wi": 3270550.621508762,
+"CRT2026:wo": 3270555.4233453698,
+"CRT2026:wi": 3270553.5567008113,
+"CRT2025:wo": 3270549.5143517144,
+"CRT2025:wi": 3270548.8734412943
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Malta",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_-_Malta.xlsx",
+"key": "MD5E-s88545--b84c122dfeefd1393e8f9578361c7b7a.xlsx",
+"diffs": {
+"BTR1:wo": 3202960.5856857505,
+"BTR1:wi": 3202959.813810498,
+"CRT2026:wo": 3202967.2098634015,
+"CRT2026:wi": 3202968.325890583,
+"CRT2025:wo": 3202963.3251836943,
+"CRT2025:wi": 3202962.53531913
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Malta",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_-_Malta.xlsx",
+"key": "MD5E-s88545--b84c122dfeefd1393e8f9578361c7b7a.xlsx",
+"diffs": {
+"BTR1:wo": 3270551.24693273,
+"BTR1:wi": 3270550.621508762,
+"CRT2026:wo": 3270555.4233453698,
+"CRT2026:wi": 3270553.5567008113,
+"CRT2025:wo": 3270549.5143517144,
+"CRT2025:wi": 3270548.8734412943
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Malta",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_-_Malta.xlsx",
+"key": "MD5E-s88545--b84c122dfeefd1393e8f9578361c7b7a.xlsx",
+"diffs": {
+"BTR1:wo": 3202960.5856857505,
+"BTR1:wi": 3202959.813810498,
+"CRT2026:wo": 3202967.2098634015,
+"CRT2026:wi": 3202968.325890583,
+"CRT2025:wo": 3202963.3251836943,
+"CRT2025:wi": 3202962.53531913
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "D",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 1990,
+"value": "4793.16",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 2016,
+"value": "3047.23",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 2017,
+"value": "3180.31",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "G",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 2018,
+"value": "3406.12",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "H",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 2019,
+"value": "3504.55",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "I",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "3451.35",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "J",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3442.02",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "K",
+"label": "Total GHG emissions excluding LULUCF",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3470.94",
+"party": "Montenegro",
+"btr": "BTR1",
+"file": "MNT-CTF-NDC-2024-V0.1-20241212.xlsx",
+"key": "MD5E-s80095--6abc9b0af20873fb6e36b1350bd7c62b.xlsx",
+"diffs": {}
+},
+{
+"party": "Nepal",
+"file": "NPL_CTF_Tables_NDC_Tracking.xlsx",
+"error": "BadZipFile('File is not a zip file')"
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": 3106077.1655941554,
+"BTR1:wi": 3101690.284366884,
+"CRT2026:wo": 3105440.9071852975,
+"CRT2026:wi": 3102315.744689632,
+"CRT2025:wo": 3105941.7165993317,
+"CRT2025:wi": 3102563.164199768
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": 3052296.3485969016,
+"BTR1:wi": 3047235.99701376,
+"CRT2026:wo": 3052635.121610658,
+"CRT2026:wi": 3049753.343035529,
+"CRT2025:wo": 3052127.6160551934,
+"CRT2025:wi": 3048657.3797641303
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": 3106077.1655941554,
+"BTR1:wi": 3101690.284366884,
+"CRT2026:wo": 3105440.9071852975,
+"CRT2026:wi": 3102315.744689632,
+"CRT2025:wo": 3105941.7165993317,
+"CRT2025:wi": 3102563.164199768
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": 3052296.3485969016,
+"BTR1:wi": 3047235.99701376,
+"CRT2026:wo": 3052635.121610658,
+"CRT2026:wi": 3049753.343035529,
+"CRT2025:wo": 3052127.6160551934,
+"CRT2025:wi": 3048657.3797641303
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": 3106077.1655941554,
+"BTR1:wi": 3101690.284366884,
+"CRT2026:wo": 3105440.9071852975,
+"CRT2026:wi": 3102315.744689632,
+"CRT2025:wo": 3105941.7165993317,
+"CRT2025:wi": 3102563.164199768
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": 3052296.3485969016,
+"BTR1:wi": 3047235.99701376,
+"CRT2026:wo": 3052635.121610658,
+"CRT2026:wi": 3049753.343035529,
+"CRT2025:wo": 3052127.6160551934,
+"CRT2025:wi": 3048657.3797641303
+}
+},
+{
+"sheet": "Table4.1",
+"row": 29,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2021,
+"value": "92.9",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": -166479.93440584443,
+"BTR1:wi": -170866.8156331163,
+"CRT2026:wo": -167116.19281470263,
+"CRT2026:wi": -170241.3553103677,
+"CRT2025:wo": -166615.38340066833,
+"CRT2025:wi": -169993.9358002319
+}
+},
+{
+"sheet": "Table4.1",
+"row": 29,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2022,
+"value": "84.8",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": -152841.85140309844,
+"BTR1:wi": -157902.20298623998,
+"CRT2026:wo": -152503.0783893421,
+"CRT2026:wi": -155384.8569644712,
+"CRT2025:wo": -153010.58394480645,
+"CRT2025:wi": -156480.8202358697
+}
+},
+{
+"sheet": "Table4.1",
+"row": 33,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2021,
+"value": "4.4000000000000004",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": -166568.43440584443,
+"BTR1:wi": -170955.3156331163,
+"CRT2026:wo": -167204.69281470263,
+"CRT2026:wi": -170329.8553103677,
+"CRT2025:wo": -166703.88340066833,
+"CRT2025:wi": -170082.4358002319
+}
+},
+{
+"sheet": "Table4.1",
+"row": 33,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Mt CO\u2082 equivalent",
+"year": 2022,
+"value": "5.0999999999999996",
+"party": "Netherlands",
+"btr": "BTR1",
+"file": "NLD-CTF-NDC-2024-V0.2-20241219-130251_final.xlsx",
+"key": "MD5E-s163971--5e0b77d38f825d1df871aad16bb185d1.xlsx",
+"diffs": {
+"BTR1:wo": -152921.55140309842,
+"BTR1:wi": -157981.90298623996,
+"CRT2026:wo": -152582.77838934207,
+"CRT2026:wi": -155464.55696447118,
+"CRT2025:wo": -153090.28394480643,
+"CRT2025:wi": -156560.5202358697
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "81808.919800596894",
+"party": "New_Zealand",
+"btr": "BTR1",
+"file": "NZL-CTF-NDC-2024-V0.1-20241218-130517_started.xlsx",
+"key": "MD5E-s94127--76a1697d1270ff542acdc75f72ff070e.xlsx",
+"diffs": {
+"BTR1:wo": -5.6e-11,
+"BTR1:wi": 20505.564079602464,
+"CRT2026:wo": 280.985544657324,
+"CRT2026:wi": 22352.304487313584,
+"CRT2025:wo": -63.443955745346,
+"CRT2025:wi": 20605.604903158463
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "78395.363155217507",
+"party": "New_Zealand",
+"btr": "BTR1",
+"file": "NZL-CTF-NDC-2024-V0.1-20241218-130517_started.xlsx",
+"key": "MD5E-s94127--76a1697d1270ff542acdc75f72ff070e.xlsx",
+"diffs": {
+"BTR1:wo": -5.3e-11,
+"BTR1:wi": 19238.794322130077,
+"CRT2026:wo": 732.666510756627,
+"CRT2026:wi": 20599.730677824617,
+"CRT2025:wo": 412.245110986037,
+"CRT2025:wi": 19784.963108422246
+}
+},
+{
+"sheet": "Table 4",
+"row": 9,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO2e",
+"year": 2021,
+"value": "532573.69934199727",
+"party": "Nigeria",
+"btr": "BTR1",
+"file": "CTF_NDC_Tracking_Nigeria_BTR1_2025-03-10.xlsx",
+"key": "MD5E-s74383--37d49623278531c7460bd6dea1f7062b.xlsx",
+"diffs": {
+"BTR1:wo": 210988.82328888937,
+"BTR1:wi": 2.613747e-05
+}
+},
+{
+"sheet": "Table 4",
+"row": 9,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO2e",
+"year": 2022,
+"value": "554095.13626643782",
+"party": "Nigeria",
+"btr": "BTR1",
+"file": "CTF_NDC_Tracking_Nigeria_BTR1_2025-03-10.xlsx",
+"key": "MD5E-s74383--37d49623278531c7460bd6dea1f7062b.xlsx",
+"diffs": {
+"BTR1:wo": 225598.90980730846,
+"BTR1:wi": 7.627742e-05
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "D",
+"label": "Total GHG emissions in CO2eq",
+"unit": "Gg CO\u2082 equivalent",
+"year": 1990,
+"value": "12521.6",
+"party": "North_Macedonia",
+"btr": "BTR1",
+"file": "20260728_CTF-NDC-2025-V0.1-April_26_FINAL_EN.xlsx",
+"key": "MD5E-s101934--00152dba41738793ea526202b8bcdfcf.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total GHG emissions in CO2eq",
+"unit": "Gg CO\u2082 equivalent",
+"year": 2021,
+"value": "10228.5",
+"party": "North_Macedonia",
+"btr": "BTR1",
+"file": "20260728_CTF-NDC-2025-V0.1-April_26_FINAL_EN.xlsx",
+"key": "MD5E-s101934--00152dba41738793ea526202b8bcdfcf.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total GHG emissions in CO2eq",
+"unit": "Gg CO\u2082 equivalent",
+"year": 2022,
+"value": "10937.5",
+"party": "North_Macedonia",
+"btr": "BTR1",
+"file": "20260728_CTF-NDC-2025-V0.1-April_26_FINAL_EN.xlsx",
+"key": "MD5E-s101934--00152dba41738793ea526202b8bcdfcf.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "D",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Gg CO\u2082 equivalent",
+"year": 1990,
+"value": "10711.2",
+"party": "North_Macedonia",
+"btr": "BTR1",
+"file": "20260728_CTF-NDC-2025-V0.1-April_26_FINAL_EN.xlsx",
+"key": "MD5E-s101934--00152dba41738793ea526202b8bcdfcf.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Gg CO\u2082 equivalent",
+"year": 2021,
+"value": "9162",
+"party": "North_Macedonia",
+"btr": "BTR1",
+"file": "20260728_CTF-NDC-2025-V0.1-April_26_FINAL_EN.xlsx",
+"key": "MD5E-s101934--00152dba41738793ea526202b8bcdfcf.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "Gg CO\u2082 equivalent",
+"year": 2022,
+"value": "7852",
+"party": "North_Macedonia",
+"btr": "BTR1",
+"file": "20260728_CTF-NDC-2025-V0.1-April_26_FINAL_EN.xlsx",
+"key": "MD5E-s101934--00152dba41738793ea526202b8bcdfcf.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "49254.43",
+"party": "Norway",
+"btr": "BTR1",
+"file": "NOR-CTF-NDC-2024_resubmission.xlsx",
+"key": "MD5E-s88925--ca69ca45b640b360fde40d877c4ef5c6.xlsx",
+"diffs": {
+"BTR1:wo": 129.45961392588,
+"BTR1:wi": 11872.03439097847,
+"CRT2026:wo": 301.93345420133,
+"CRT2026:wi": 4838.263972936154,
+"CRT2025:wo": 10.56145630835,
+"CRT2025:wi": 10123.71271461257
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "48879.49",
+"party": "Norway",
+"btr": "BTR1",
+"file": "NOR-CTF-NDC-2024_resubmission.xlsx",
+"key": "MD5E-s88925--ca69ca45b640b360fde40d877c4ef5c6.xlsx",
+"diffs": {
+"BTR1:wo": 124.55357263893,
+"BTR1:wi": 13870.650501958795,
+"CRT2026:wo": 279.984409258,
+"CRT2026:wi": 9335.23855021012,
+"CRT2025:wo": 16.98781975909,
+"CRT2025:wi": 8550.7759763604
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "90064",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -894.21823977026,
+"BTR1:wi": -224.61273440803
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "94912",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -830.74998653767,
+"BTR1:wi": -36.8354978247
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "Mt CO2 equivalent",
+"year": 2021,
+"value": "90.064",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -90868.15423977026,
+"BTR1:wi": -90198.54873440803
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "Mt CO2 equivalent",
+"year": 2022,
+"value": "94.912",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -95647.83798653766,
+"BTR1:wi": -94853.9234978247
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "Mt CO2 equivalent",
+"year": 2021,
+"value": "90.064",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -90868.15423977026,
+"BTR1:wi": -90198.54873440803
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "Mt CO2 equivalent",
+"year": 2022,
+"value": "94.912",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -95647.83798653766,
+"BTR1:wi": -94853.9234978247
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "90064",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -894.21823977026,
+"BTR1:wi": -224.61273440803
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "94912",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -830.74998653767,
+"BTR1:wi": -36.8354978247
+}
+},
+{
+"sheet": "Table4.2",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "Unit (specify)",
+"year": 2021,
+"value": "90.064",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -90868.15423977026,
+"BTR1:wi": -90198.54873440803
+}
+},
+{
+"sheet": "Table4.2",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "Unit (specify)",
+"year": 2022,
+"value": "94.912",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -95647.83798653766,
+"BTR1:wi": -94853.9234978247
+}
+},
+{
+"sheet": "Table4.2",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "Unit (specify)",
+"year": 2021,
+"value": "90.064",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -90868.15423977026,
+"BTR1:wi": -90198.54873440803
+}
+},
+{
+"sheet": "Table4.2",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "Unit (specify)",
+"year": 2022,
+"value": "94.912",
+"party": "Oman",
+"btr": "BTR1",
+"file": "OMN-CTF-NDC-2024-V1.0-20251028-085250_awaiting_submission.xlsx",
+"key": "MD5E-s1446577--530d88790e2abdc41da8dca2e321882e.xlsx",
+"diffs": {
+"BTR1:wo": -95647.83798653766,
+"BTR1:wi": -94853.9234978247
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2015,
+"value": "70242",
+"party": "Paraguay",
+"btr": "BTR1",
+"file": "PRY-CTF-NDC-2024-V0.1-20241227-140033_started.xlsx",
+"key": "MD5E-s54013--20dce3fc84b794c59c52ec629af5860b.xlsx",
+"diffs": {
+"BTR1:wo": 41687.48700401465,
+"BTR1:wi": 315.213873739063
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2016,
+"value": "50048",
+"party": "Paraguay",
+"btr": "BTR1",
+"file": "PRY-CTF-NDC-2024-V0.1-20241227-140033_started.xlsx",
+"key": "MD5E-s54013--20dce3fc84b794c59c52ec629af5860b.xlsx",
+"diffs": {
+"BTR1:wo": 19931.84308785035,
+"BTR1:wi": -3298.676700211196
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2017,
+"value": "62608",
+"party": "Paraguay",
+"btr": "BTR1",
+"file": "PRY-CTF-NDC-2024-V0.1-20241227-140033_started.xlsx",
+"key": "MD5E-s54013--20dce3fc84b794c59c52ec629af5860b.xlsx",
+"diffs": {
+"BTR1:wo": 31587.776986068096,
+"BTR1:wi": 9682.360072763862
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2018,
+"value": "63381",
+"party": "Paraguay",
+"btr": "BTR1",
+"file": "PRY-CTF-NDC-2024-V0.1-20241227-140033_started.xlsx",
+"key": "MD5E-s54013--20dce3fc84b794c59c52ec629af5860b.xlsx",
+"diffs": {
+"BTR1:wo": 31735.321478939855,
+"BTR1:wi": 9854.658134379097
+}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "I",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2019,
+"value": "62744",
+"party": "Paraguay",
+"btr": "BTR1",
+"file": "PRY-CTF-NDC-2024-V0.1-20241227-140033_started.xlsx",
+"key": "MD5E-s54013--20dce3fc84b794c59c52ec629af5860b.xlsx",
+"diffs": {
+"BTR1:wo": 30490.237389268525,
+"BTR1:wi": 7934.061628335425
+}
+},
+{
+"sheet": "Table4",
+"row": 9,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO2eq",
+"year": 2021,
+"value": "3272650",
+"party": "Poland",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_BTR1_Poland_31Dec2024.xlsx",
+"key": "MD5E-s293919--ab6a2918e71e08c86a782de69b5f8ed6.xlsx",
+"diffs": {
+"BTR1:wo": 2873752.095299288,
+"BTR1:wi": 2897668.756856434,
+"CRT2026:wo": 2875555.34337309,
+"CRT2026:wi": 2908166.0498629278,
+"CRT2025:wo": 2873853.62600417,
+"CRT2025:wi": 2898728.693225598
+}
+},
+{
+"sheet": "Table4",
+"row": 9,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO2eq",
+"year": 2022,
+"value": "3205223",
+"party": "Poland",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_BTR1_Poland_31Dec2024.xlsx",
+"key": "MD5E-s293919--ab6a2918e71e08c86a782de69b5f8ed6.xlsx",
+"diffs": {
+"BTR1:wo": 2825132.792370221,
+"BTR1:wi": 2860777.124896591,
+"CRT2026:wo": 2826467.693410299,
+"CRT2026:wi": 2871130.9600307792,
+"CRT2025:wo": 2824764.666837042,
+"CRT2025:wi": 2861214.5145344245
+}
+},
+{
+"sheet": "Table4",
+"row": 14,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO2eq",
+"year": 2021,
+"value": "3272650",
+"party": "Poland",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_BTR1_Poland_31Dec2024.xlsx",
+"key": "MD5E-s293919--ab6a2918e71e08c86a782de69b5f8ed6.xlsx",
+"diffs": {
+"BTR1:wo": 2873752.095299288,
+"BTR1:wi": 2897668.756856434,
+"CRT2026:wo": 2875555.34337309,
+"CRT2026:wi": 2908166.0498629278,
+"CRT2025:wo": 2873853.62600417,
+"CRT2025:wi": 2898728.693225598
+}
+},
+{
+"sheet": "Table4",
+"row": 14,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO2eq",
+"year": 2022,
+"value": "3205223",
+"party": "Poland",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_BTR1_Poland_31Dec2024.xlsx",
+"key": "MD5E-s293919--ab6a2918e71e08c86a782de69b5f8ed6.xlsx",
+"diffs": {
+"BTR1:wo": 2825132.792370221,
+"BTR1:wi": 2860777.124896591,
+"CRT2026:wo": 2826467.693410299,
+"CRT2026:wi": 2871130.9600307792,
+"CRT2025:wo": 2824764.666837042,
+"CRT2025:wi": 2861214.5145344245
+}
+},
+{
+"sheet": "Table4",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO2eq",
+"year": 2021,
+"value": "3272650",
+"party": "Poland",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_BTR1_Poland_31Dec2024.xlsx",
+"key": "MD5E-s293919--ab6a2918e71e08c86a782de69b5f8ed6.xlsx",
+"diffs": {
+"BTR1:wo": 2873752.095299288,
+"BTR1:wi": 2897668.756856434,
+"CRT2026:wo": 2875555.34337309,
+"CRT2026:wi": 2908166.0498629278,
+"CRT2025:wo": 2873853.62600417,
+"CRT2025:wi": 2898728.693225598
+}
+},
+{
+"sheet": "Table4",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO2eq",
+"year": 2022,
+"value": "3205223",
+"party": "Poland",
+"btr": "BTR1",
+"file": "CTF_Tables_NDC_BTR1_Poland_31Dec2024.xlsx",
+"key": "MD5E-s293919--ab6a2918e71e08c86a782de69b5f8ed6.xlsx",
+"diffs": {
+"BTR1:wo": 2825132.792370221,
+"BTR1:wi": 2860777.124896591,
+"CRT2026:wo": 2826467.693410299,
+"CRT2026:wi": 2871130.9600307792,
+"CRT2025:wo": 2824764.666837042,
+"CRT2025:wi": 2861214.5145344245
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Portugal",
+"btr": "BTR1",
+"file": "PRT-CTF-NDC-2024.xlsx",
+"key": "MD5E-s92710--3953743b504f753b4023ca65e82d1d99.xlsx",
+"diffs": {
+"BTR1:wo": 3216532.7245988753,
+"BTR1:wi": 3222553.7745704423,
+"CRT2026:wo": 3216878.220075987,
+"CRT2026:wi": 3217306.734270344,
+"CRT2025:wo": 3216660.937467455,
+"CRT2025:wi": 3219294.955959749
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Portugal",
+"btr": "BTR1",
+"file": "PRT-CTF-NDC-2024.xlsx",
+"key": "MD5E-s92710--3953743b504f753b4023ca65e82d1d99.xlsx",
+"diffs": {
+"BTR1:wo": 3148968.4826514814,
+"BTR1:wi": 3154893.445831553,
+"CRT2026:wo": 3149214.151599531,
+"CRT2026:wi": 3147440.8469640967,
+"CRT2025:wo": 3148947.0838394323,
+"CRT2025:wi": 3149372.2496187673
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Portugal",
+"btr": "BTR1",
+"file": "PRT-CTF-NDC-2024.xlsx",
+"key": "MD5E-s92710--3953743b504f753b4023ca65e82d1d99.xlsx",
+"diffs": {
+"BTR1:wo": 3216532.7245988753,
+"BTR1:wi": 3222553.7745704423,
+"CRT2026:wo": 3216878.220075987,
+"CRT2026:wi": 3217306.734270344,
+"CRT2025:wo": 3216660.937467455,
+"CRT2025:wi": 3219294.955959749
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Portugal",
+"btr": "BTR1",
+"file": "PRT-CTF-NDC-2024.xlsx",
+"key": "MD5E-s92710--3953743b504f753b4023ca65e82d1d99.xlsx",
+"diffs": {
+"BTR1:wo": 3148968.4826514814,
+"BTR1:wi": 3154893.445831553,
+"CRT2026:wo": 3149214.151599531,
+"CRT2026:wi": 3147440.8469640967,
+"CRT2025:wo": 3148947.0838394323,
+"CRT2025:wi": 3149372.2496187673
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Portugal",
+"btr": "BTR1",
+"file": "PRT-CTF-NDC-2024.xlsx",
+"key": "MD5E-s92710--3953743b504f753b4023ca65e82d1d99.xlsx",
+"diffs": {
+"BTR1:wo": 3216532.7245988753,
+"BTR1:wi": 3222553.7745704423,
+"CRT2026:wo": 3216878.220075987,
+"CRT2026:wi": 3217306.734270344,
+"CRT2025:wo": 3216660.937467455,
+"CRT2025:wi": 3219294.955959749
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Portugal",
+"btr": "BTR1",
+"file": "PRT-CTF-NDC-2024.xlsx",
+"key": "MD5E-s92710--3953743b504f753b4023ca65e82d1d99.xlsx",
+"diffs": {
+"BTR1:wo": 3148968.4826514814,
+"BTR1:wi": 3154893.445831553,
+"CRT2026:wo": 3149214.151599531,
+"CRT2026:wi": 3147440.8469640967,
+"CRT2025:wo": 3148947.0838394323,
+"CRT2025:wi": 3149372.2496187673
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "111013.80800396828",
+"party": "Qatar",
+"btr": "BTR1",
+"file": "QAT-CTF-NDC-2024-V2.0_.xlsx",
+"key": "MD5E-s76839--c0a7c21ae60958841e9586b3ede13b42.xlsx",
+"diffs": {
+"BTR1:wo": -645.18983355383,
+"BTR1:wi": -645.18983355383
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "111637.19044793553",
+"party": "Qatar",
+"btr": "BTR1",
+"file": "QAT-CTF-NDC-2024-V2.0_.xlsx",
+"key": "MD5E-s76839--c0a7c21ae60958841e9586b3ede13b42.xlsx",
+"diffs": {
+"BTR1:wo": -737.60438058333,
+"BTR1:wi": -737.60438058333
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "115414.54064561905",
+"party": "Qatar",
+"btr": "BTR1",
+"file": "QAT-CTF-NDC-2024-V2.0_.xlsx",
+"key": "MD5E-s76839--c0a7c21ae60958841e9586b3ede13b42.xlsx",
+"diffs": {
+"BTR1:wo": -586.35018142079,
+"BTR1:wi": -586.35018142079
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "118253.21119513332",
+"party": "Qatar",
+"btr": "BTR1",
+"file": "QAT-CTF-NDC-2024-V2.0_.xlsx",
+"key": "MD5E-s76839--c0a7c21ae60958841e9586b3ede13b42.xlsx",
+"diffs": {
+"BTR1:wo": -576.83440089411,
+"BTR1:wi": -576.83440089411
+}
+},
+{
+"sheet": "Table4",
+"row": 10,
+"col": "D",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77 (b) of the MPGs)",
+"unit": "MtCO2-eq",
+"year": 2018,
+"value": "732.9",
+"party": "Republic_of_Korea",
+"btr": "BTR1",
+"file": "KOR-CTF-NDC-2024-V0.1.xlsx",
+"key": "MD5E-s90880--6856c2b701d6284351d1a95ca7c5f4ab.1.xlsx",
+"diffs": {
+"BTR1:wo": -783140.6690735986,
+"BTR1:wi": -741577.0435782569
+}
+},
+{
+"sheet": "Table4",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77 (b) of the MPGs)",
+"unit": "MtCO2-eq",
+"year": 2021,
+"value": "690.8",
+"party": "Republic_of_Korea",
+"btr": "BTR1",
+"file": "KOR-CTF-NDC-2024-V0.1.xlsx",
+"key": "MD5E-s90880--6856c2b701d6284351d1a95ca7c5f4ab.1.xlsx",
+"diffs": {
+"BTR1:wo": -740285.2903418922,
+"BTR1:wi": -701284.0752647339
+}
+},
+{
+"sheet": "Table4",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77 (b) of the MPGs)",
+"unit": "MtCO2-eq",
+"year": 2022,
+"value": "671.2",
+"party": "Republic_of_Korea",
+"btr": "BTR1",
+"file": "KOR-CTF-NDC-2024-V0.1.xlsx",
+"key": "MD5E-s90880--6856c2b701d6284351d1a95ca7c5f4ab.1.xlsx",
+"diffs": {
+"BTR1:wo": -723622.8624919722,
+"BTR1:wi": -685790.7114450135
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3329000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 3213624.998965817,
+"BTR1:wi": 3261416.887984937,
+"CRT2026:wo": 3223449.0843756003,
+"CRT2026:wi": 3253634.4559670063,
+"CRT2025:wo": 3213624.998965817,
+"CRT2025:wi": 3261416.887984937
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3281000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 3171332.744634552,
+"BTR1:wi": 3217018.8611261724,
+"CRT2026:wo": 3180834.581684538,
+"CRT2026:wi": 3211208.285121904,
+"CRT2025:wo": 3171332.744634552,
+"CRT2025:wi": 3217018.8611261724
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "3001000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 2897137.5476276553,
+"BTR1:wi": 2943562.3338595154,
+"CRT2026:wo": 2905237.1489830767,
+"CRT2026:wi": 2936296.448538837,
+"CRT2025:wo": 2897137.5476276553,
+"CRT2025:wi": 2943562.3338595154
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3329000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 3213624.998965817,
+"BTR1:wi": 3261416.887984937,
+"CRT2026:wo": 3223449.0843756003,
+"CRT2026:wi": 3253634.4559670063,
+"CRT2025:wo": 3213624.998965817,
+"CRT2025:wi": 3261416.887984937
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3281000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 3171332.744634552,
+"BTR1:wi": 3217018.8611261724,
+"CRT2026:wo": 3180834.581684538,
+"CRT2026:wi": 3211208.285121904,
+"CRT2025:wo": 3171332.744634552,
+"CRT2025:wi": 3217018.8611261724
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "G",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "3001000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 2897137.5476276553,
+"BTR1:wi": 2943562.3338595154,
+"CRT2026:wo": 2905237.1489830767,
+"CRT2026:wi": 2936296.448538837,
+"CRT2025:wo": 2897137.5476276553,
+"CRT2025:wi": 2943562.3338595154
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3329000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 3213624.998965817,
+"BTR1:wi": 3261416.887984937,
+"CRT2026:wo": 3223449.0843756003,
+"CRT2026:wi": 3253634.4559670063,
+"CRT2025:wo": 3213624.998965817,
+"CRT2025:wi": 3261416.887984937
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3281000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 3171332.744634552,
+"BTR1:wi": 3217018.8611261724,
+"CRT2026:wo": 3180834.581684538,
+"CRT2026:wi": 3211208.285121904,
+"CRT2025:wo": 3171332.744634552,
+"CRT2025:wi": 3217018.8611261724
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "G",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "3001000",
+"party": "Romania",
+"btr": "BTR1",
+"file": "ROU-CTF-NDC-2026-V1.0-20260204-141232_awaiting_submission.xlsx",
+"key": "MD5E-s1188576--5e9a89afd1ebc7691233314dd451c655.xlsx",
+"diffs": {
+"BTR1:wo": 2897137.5476276553,
+"BTR1:wi": 2943562.3338595154,
+"CRT2026:wo": 2905237.1489830767,
+"CRT2026:wi": 2936296.448538837,
+"CRT2025:wo": 2897137.5476276553,
+"CRT2025:wi": 2943562.3338595154
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "D",
+"label": "Total net GHG emissions in relation to the reference year",
+"unit": "%",
+"year": 1990,
+"value": "100",
+"party": "Russian_Federation",
+"btr": "BTR1",
+"file": "RUS-CTF-NDC-2024-V1.0-20250718-164947_awaiting_submission.xlsx",
+"key": "MD5E-s1105406--a80635d8a5ead166ea4488c084aa4010.xlsx",
+"diffs": {
+"BTR1:wo": -3142697.466893594,
+"BTR1:wi": -2601358.4390345477,
+"CRT2026:wo": -3159724.4834361514,
+"CRT2026:wi": -2454104.651829236,
+"CRT2025:wo": -3147432.0866698506,
+"CRT2025:wi": -2427121.461062935
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total net GHG emissions in relation to the reference year",
+"unit": "%",
+"year": 2021,
+"value": "44",
+"party": "Russian_Federation",
+"btr": "BTR1",
+"file": "RUS-CTF-NDC-2024-V1.0-20250718-164947_awaiting_submission.xlsx",
+"key": "MD5E-s1105406--a80635d8a5ead166ea4488c084aa4010.xlsx",
+"diffs": {
+"BTR1:wo": -2098101.7607690077,
+"BTR1:wi": -1136565.23807351,
+"CRT2026:wo": -2031791.2761379024,
+"CRT2026:wi": -1289451.3877685445,
+"CRT2025:wo": -2029239.0543291061,
+"CRT2025:wi": -1279219.86137462
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total net GHG emissions in relation to the reference year",
+"unit": "%",
+"year": 2022,
+"value": "31",
+"party": "Russian_Federation",
+"btr": "BTR1",
+"file": "RUS-CTF-NDC-2024-V1.0-20250718-164947_awaiting_submission.xlsx",
+"key": "MD5E-s1105406--a80635d8a5ead166ea4488c084aa4010.xlsx",
+"diffs": {
+"BTR1:wo": -2041995.821641821,
+"BTR1:wi": -813157.7752343881,
+"CRT2026:wo": -2027029.3234129807,
+"CRT2026:wi": -849620.236106229,
+"CRT2025:wo": -2025035.0979884607,
+"CRT2025:wi": -843697.2057317022
+}
+},
+{
+"sheet": "Table 4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "6434.03",
+"party": "Rwanda",
+"btr": "BTR1",
+"file": "RWA-CTF-NDC-2024-Version_3.xlsx",
+"key": "MD5E-s86578--a260a0156b9adf749f16a6da2210dffe.xlsx",
+"diffs": {
+"BTR1:wo": -4710.857154011387,
+"BTR1:wi": -12.433198713098
+}
+},
+{
+"sheet": "Table 4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "7095.8",
+"party": "Rwanda",
+"btr": "BTR1",
+"file": "RWA-CTF-NDC-2024-Version_3.xlsx",
+"key": "MD5E-s86578--a260a0156b9adf749f16a6da2210dffe.xlsx",
+"diffs": {
+"BTR1:wo": -4780.754400247114,
+"BTR1:wi": -37.606268268278
+}
+},
+{
+"sheet": "Table 4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "7832.9",
+"party": "Rwanda",
+"btr": "BTR1",
+"file": "RWA-CTF-NDC-2024-Version_3.xlsx",
+"key": "MD5E-s86578--a260a0156b9adf749f16a6da2210dffe.xlsx",
+"diffs": {
+"BTR1:wo": -4857.191887914614,
+"BTR1:wi": -70.395685912132
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "D",
+"label": "Total GHG emissions in CO2eq",
+"unit": "kt CO\u2082 equivalent",
+"year": 2010,
+"value": "63779.99",
+"party": "Serbia",
+"btr": "BTR1",
+"file": "SRB-CTF-NDC-2024-V0.1-20241231-101842_FINAL.xlsx",
+"key": "MD5E-s1146313--ae3da9ea67115d023fba82eda07ed751.xlsx",
+"diffs": {
+"BTR1:wo": -20.00040879791,
+"BTR1:wi": 6039.24569084934
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total GHG emissions in CO2eq",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "61741.58",
+"party": "Serbia",
+"btr": "BTR1",
+"file": "SRB-CTF-NDC-2024-V0.1-20241231-101842_FINAL.xlsx",
+"key": "MD5E-s1146313--ae3da9ea67115d023fba82eda07ed751.xlsx",
+"diffs": {
+"BTR1:wo": -0.0019226501,
+"BTR1:wi": 4981.83989430889
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total GHG emissions in CO2eq",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "62559.38",
+"party": "Serbia",
+"btr": "BTR1",
+"file": "SRB-CTF-NDC-2024-V0.1-20241231-101842_FINAL.xlsx",
+"key": "MD5E-s1146313--ae3da9ea67115d023fba82eda07ed751.xlsx",
+"diffs": {
+"BTR1:wo": -12.17504973442,
+"BTR1:wi": 4536.71048047251
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "61741.58",
+"party": "Serbia",
+"btr": "BTR1",
+"file": "SRB-CTF-NDC-2024-V0.1-20241231-101842_FINAL.xlsx",
+"key": "MD5E-s1146313--ae3da9ea67115d023fba82eda07ed751.xlsx",
+"diffs": {
+"BTR1:wo": -0.0019226501,
+"BTR1:wi": 4981.83989430889
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "62559.38",
+"party": "Serbia",
+"btr": "BTR1",
+"file": "SRB-CTF-NDC-2024-V0.1-20241231-101842_FINAL.xlsx",
+"key": "MD5E-s1146313--ae3da9ea67115d023fba82eda07ed751.xlsx",
+"diffs": {
+"BTR1:wo": -12.17504973442,
+"BTR1:wi": 4536.71048047251
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Slovakia",
+"btr": "BTR1",
+"file": "SVK-CTF-NDC-2024-V0.1-20241211-170408_approved.xlsx",
+"key": "MD5E-s1296148--d68359bd5e0b0d5241d6a86ed8c07368.xlsx",
+"diffs": {
+"BTR1:wo": 3168210.290334542,
+"BTR1:wi": 3175436.0312190684,
+"CRT2026:wo": 3168107.0116361855,
+"CRT2026:wi": 3174033.4256240116,
+"CRT2025:wo": 3168382.0646035313,
+"CRT2025:wi": 3175609.2373396754
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Slovakia",
+"btr": "BTR1",
+"file": "SVK-CTF-NDC-2024-V0.1-20241211-170408_approved.xlsx",
+"key": "MD5E-s1296148--d68359bd5e0b0d5241d6a86ed8c07368.xlsx",
+"diffs": {
+"BTR1:wo": 3168210.290334542,
+"BTR1:wi": 3175436.0312190684,
+"CRT2026:wo": 3168107.0116361855,
+"CRT2026:wi": 3174033.4256240116,
+"CRT2025:wo": 3168382.0646035313,
+"CRT2025:wi": 3175609.2373396754
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Slovakia",
+"btr": "BTR1",
+"file": "SVK-CTF-NDC-2024-V0.1-20241211-170408_approved.xlsx",
+"key": "MD5E-s1296148--d68359bd5e0b0d5241d6a86ed8c07368.xlsx",
+"diffs": {
+"BTR1:wo": 3168210.290334542,
+"BTR1:wi": 3175436.0312190684,
+"CRT2026:wo": 3168107.0116361855,
+"CRT2026:wi": 3174033.4256240116,
+"CRT2025:wo": 3168382.0646035313,
+"CRT2025:wi": 3175609.2373396754
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Slovenia",
+"btr": "BTR1",
+"file": "SVN-CTF-NDC-2024-V0.1-20250416-113857_approved.xlsx",
+"key": "MD5E-s1137035--8ce6a65cc524d10699a7f24c023d5595.xlsx",
+"diffs": {
+"BTR1:wo": 3256576.411186662,
+"BTR1:wi": 3256900.7376117376,
+"CRT2026:wo": 3256500.2280656667,
+"CRT2026:wi": 3260918.010327471,
+"CRT2025:wo": 3256600.6731114127,
+"CRT2025:wi": 3260919.3582714936
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Slovenia",
+"btr": "BTR1",
+"file": "SVN-CTF-NDC-2024-V0.1-20250416-113857_approved.xlsx",
+"key": "MD5E-s1137035--8ce6a65cc524d10699a7f24c023d5595.xlsx",
+"diffs": {
+"BTR1:wo": 3189607.912745745,
+"BTR1:wi": 3189780.6364436415,
+"CRT2026:wo": 3189567.960211475,
+"CRT2026:wi": 3193832.065140204,
+"CRT2025:wo": 3189665.3254468464,
+"CRT2025:wi": 3193883.920905581
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Slovenia",
+"btr": "BTR1",
+"file": "SVN-CTF-NDC-2024-V0.1-20250416-113857_approved.xlsx",
+"key": "MD5E-s1137035--8ce6a65cc524d10699a7f24c023d5595.xlsx",
+"diffs": {
+"BTR1:wo": 3256576.411186662,
+"BTR1:wi": 3256900.7376117376,
+"CRT2026:wo": 3256500.2280656667,
+"CRT2026:wi": 3260918.010327471,
+"CRT2025:wo": 3256600.6731114127,
+"CRT2025:wi": 3260919.3582714936
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Slovenia",
+"btr": "BTR1",
+"file": "SVN-CTF-NDC-2024-V0.1-20250416-113857_approved.xlsx",
+"key": "MD5E-s1137035--8ce6a65cc524d10699a7f24c023d5595.xlsx",
+"diffs": {
+"BTR1:wo": 3189607.912745745,
+"BTR1:wi": 3189780.6364436415,
+"CRT2026:wo": 3189567.960211475,
+"CRT2026:wi": 3193832.065140204,
+"CRT2025:wo": 3189665.3254468464,
+"CRT2025:wi": 3193883.920905581
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Slovenia",
+"btr": "BTR1",
+"file": "SVN-CTF-NDC-2024-V0.1-20250416-113857_approved.xlsx",
+"key": "MD5E-s1137035--8ce6a65cc524d10699a7f24c023d5595.xlsx",
+"diffs": {
+"BTR1:wo": 3256576.411186662,
+"BTR1:wi": 3256900.7376117376,
+"CRT2026:wo": 3256500.2280656667,
+"CRT2026:wi": 3260918.010327471,
+"CRT2025:wo": 3256600.6731114127,
+"CRT2025:wi": 3260919.3582714936
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Slovenia",
+"btr": "BTR1",
+"file": "SVN-CTF-NDC-2024-V0.1-20250416-113857_approved.xlsx",
+"key": "MD5E-s1137035--8ce6a65cc524d10699a7f24c023d5595.xlsx",
+"diffs": {
+"BTR1:wo": 3189607.912745745,
+"BTR1:wi": 3189780.6364436415,
+"CRT2026:wo": 3189567.960211475,
+"CRT2026:wi": 3193832.065140204,
+"CRT2025:wo": 3189665.3254468464,
+"CRT2025:wi": 3193883.920905581
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Spain",
+"btr": "BTR1",
+"file": "ESP-CTF-NDC-2024-V0.1-20250212-085216_started_Corrigendum.xlsx",
+"key": "MD5E-s766713--0179131bc4a36e6ea7afc650ce6b44ec.xlsx",
+"diffs": {
+"BTR1:wo": 2984774.4376616837,
+"BTR1:wi": 3032290.7749472014,
+"CRT2026:wo": 2984130.4318858543,
+"CRT2026:wi": 3038825.9331956557,
+"CRT2025:wo": 2985081.3717213017,
+"CRT2025:wi": 3036856.9179104017
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Spain",
+"btr": "BTR1",
+"file": "ESP-CTF-NDC-2024-V0.1-20250212-085216_started_Corrigendum.xlsx",
+"key": "MD5E-s766713--0179131bc4a36e6ea7afc650ce6b44ec.xlsx",
+"diffs": {
+"BTR1:wo": 2911620.618009725,
+"BTR1:wi": 2959037.959938938,
+"CRT2026:wo": 2912873.0460241265,
+"CRT2026:wi": 2964974.030956385,
+"CRT2025:wo": 2912926.0978254643,
+"CRT2025:wi": 2963546.9417782007
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Spain",
+"btr": "BTR1",
+"file": "ESP-CTF-NDC-2024-V0.1-20250212-085216_started_Corrigendum.xlsx",
+"key": "MD5E-s766713--0179131bc4a36e6ea7afc650ce6b44ec.xlsx",
+"diffs": {
+"BTR1:wo": 2984774.4376616837,
+"BTR1:wi": 3032290.7749472014,
+"CRT2026:wo": 2984130.4318858543,
+"CRT2026:wi": 3038825.9331956557,
+"CRT2025:wo": 2985081.3717213017,
+"CRT2025:wi": 3036856.9179104017
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Spain",
+"btr": "BTR1",
+"file": "ESP-CTF-NDC-2024-V0.1-20250212-085216_started_Corrigendum.xlsx",
+"key": "MD5E-s766713--0179131bc4a36e6ea7afc650ce6b44ec.xlsx",
+"diffs": {
+"BTR1:wo": 2911620.618009725,
+"BTR1:wi": 2959037.959938938,
+"CRT2026:wo": 2912873.0460241265,
+"CRT2026:wi": 2964974.030956385,
+"CRT2025:wo": 2912926.0978254643,
+"CRT2025:wi": 2963546.9417782007
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Spain",
+"btr": "BTR1",
+"file": "ESP-CTF-NDC-2024-V0.1-20250212-085216_started_Corrigendum.xlsx",
+"key": "MD5E-s766713--0179131bc4a36e6ea7afc650ce6b44ec.xlsx",
+"diffs": {
+"BTR1:wo": 2984774.4376616837,
+"BTR1:wi": 3032290.7749472014,
+"CRT2026:wo": 2984130.4318858543,
+"CRT2026:wi": 3038825.9331956557,
+"CRT2025:wo": 2985081.3717213017,
+"CRT2025:wi": 3036856.9179104017
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Spain",
+"btr": "BTR1",
+"file": "ESP-CTF-NDC-2024-V0.1-20250212-085216_started_Corrigendum.xlsx",
+"key": "MD5E-s766713--0179131bc4a36e6ea7afc650ce6b44ec.xlsx",
+"diffs": {
+"BTR1:wo": 2911620.618009725,
+"BTR1:wi": 2959037.959938938,
+"CRT2026:wo": 2912873.0460241265,
+"CRT2026:wi": 2964974.030956385,
+"CRT2025:wo": 2912926.0978254643,
+"CRT2025:wi": 2963546.9417782007
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Sweden",
+"btr": "BTR1",
+"file": "SWE-CTF-NDC-2024.xlsx",
+"key": "MD5E-s89288--df8e4096e5e12fd8a9756877720dcdb1.xlsx",
+"diffs": {
+"BTR1:wo": 3224926.9297625497,
+"BTR1:wi": 3268517.8717136406,
+"CRT2026:wo": 3224938.801117171,
+"CRT2026:wi": 3264786.038503607,
+"CRT2025:wo": 3224928.2234195173,
+"CRT2025:wi": 3261594.6803705697
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Sweden",
+"btr": "BTR1",
+"file": "SWE-CTF-NDC-2024.xlsx",
+"key": "MD5E-s89288--df8e4096e5e12fd8a9756877720dcdb1.xlsx",
+"diffs": {
+"BTR1:wo": 3161091.16764459,
+"BTR1:wi": 3202308.780707692,
+"CRT2026:wo": 3160054.9628732423,
+"CRT2026:wi": 3203200.518476443,
+"CRT2025:wo": 3161021.3064183826,
+"CRT2025:wi": 3194635.3338162974
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Sweden",
+"btr": "BTR1",
+"file": "SWE-CTF-NDC-2024.xlsx",
+"key": "MD5E-s89288--df8e4096e5e12fd8a9756877720dcdb1.xlsx",
+"diffs": {
+"BTR1:wo": 3224926.9297625497,
+"BTR1:wi": 3268517.8717136406,
+"CRT2026:wo": 3224938.801117171,
+"CRT2026:wi": 3264786.038503607,
+"CRT2025:wo": 3224928.2234195173,
+"CRT2025:wi": 3261594.6803705697
+}
+},
+{
+"sheet": "Table4.1",
+"row": 15,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Sweden",
+"btr": "BTR1",
+"file": "SWE-CTF-NDC-2024.xlsx",
+"key": "MD5E-s89288--df8e4096e5e12fd8a9756877720dcdb1.xlsx",
+"diffs": {
+"BTR1:wo": 3161091.16764459,
+"BTR1:wi": 3202308.780707692,
+"CRT2026:wo": 3160054.9628732423,
+"CRT2026:wi": 3203200.518476443,
+"CRT2025:wo": 3161021.3064183826,
+"CRT2025:wi": 3194635.3338162974
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "3272650",
+"party": "Sweden",
+"btr": "BTR1",
+"file": "SWE-CTF-NDC-2024.xlsx",
+"key": "MD5E-s89288--df8e4096e5e12fd8a9756877720dcdb1.xlsx",
+"diffs": {
+"BTR1:wo": 3224926.9297625497,
+"BTR1:wi": 3268517.8717136406,
+"CRT2026:wo": 3224938.801117171,
+"CRT2026:wi": 3264786.038503607,
+"CRT2025:wo": 3224928.2234195173,
+"CRT2025:wi": 3261594.6803705697
+}
+},
+{
+"sheet": "Table4.1",
+"row": 16,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the portio",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "3205223",
+"party": "Sweden",
+"btr": "BTR1",
+"file": "SWE-CTF-NDC-2024.xlsx",
+"key": "MD5E-s89288--df8e4096e5e12fd8a9756877720dcdb1.xlsx",
+"diffs": {
+"BTR1:wo": 3161091.16764459,
+"BTR1:wi": 3202308.780707692,
+"CRT2026:wo": 3160054.9628732423,
+"CRT2026:wi": 3203200.518476443,
+"CRT2025:wo": 3161021.3064183826,
+"CRT2025:wi": 3194635.3338162974
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total emissions and removals",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "43863.87",
+"party": "Switzerland",
+"btr": "BTR1",
+"file": "CHE-CTF-NDC-2024-V1.0-20241213-115754.xlsx",
+"key": "MD5E-s95565--a4709a33437b0319fc491b6039f7fdb2.xlsx",
+"diffs": {
+"BTR1:wo": -1178.41937000993,
+"BTR1:wi": 95.2890812898,
+"CRT2026:wo": -1342.56204888201,
+"CRT2026:wi": -702.51523667789,
+"CRT2025:wo": -1496.09043969295,
+"CRT2025:wi": -1105.10236832797
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total emissions and removals",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "42063.519999999997",
+"party": "Switzerland",
+"btr": "BTR1",
+"file": "CHE-CTF-NDC-2024-V1.0-20241213-115754.xlsx",
+"key": "MD5E-s95565--a4709a33437b0319fc491b6039f7fdb2.xlsx",
+"diffs": {
+"BTR1:wo": 527.385068517007,
+"BTR1:wi": 94.289234538883,
+"CRT2026:wo": 431.220221397457,
+"CRT2026:wi": -33.334000310868,
+"CRT2025:wo": 263.089099243997,
+"CRT2025:wi": 1692.568893688462
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "43863.87",
+"party": "Switzerland",
+"btr": "BTR1",
+"file": "CHE-CTF-NDC-2024-V1.0-20241213-115754.xlsx",
+"key": "MD5E-s95565--a4709a33437b0319fc491b6039f7fdb2.xlsx",
+"diffs": {
+"BTR1:wo": -1178.41937000993,
+"BTR1:wi": 95.2890812898,
+"CRT2026:wo": -1342.56204888201,
+"CRT2026:wi": -702.51523667789,
+"CRT2025:wo": -1496.09043969295,
+"CRT2025:wi": -1105.10236832797
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "42063.519999999997",
+"party": "Switzerland",
+"btr": "BTR1",
+"file": "CHE-CTF-NDC-2024-V1.0-20241213-115754.xlsx",
+"key": "MD5E-s95565--a4709a33437b0319fc491b6039f7fdb2.xlsx",
+"diffs": {
+"BTR1:wo": 527.385068517007,
+"BTR1:wi": 94.289234538883,
+"CRT2026:wo": 431.220221397457,
+"CRT2026:wi": -33.334000310868,
+"CRT2025:wo": 263.089099243997,
+"CRT2025:wi": 1692.568893688462
+}
+},
+{
+"sheet": "Table4.1",
+"row": 14,
+"col": "E",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "43863.87",
+"party": "Switzerland",
+"btr": "BTR1",
+"file": "CHE-CTF-NDC-2024-V1.0-20241213-115754.xlsx",
+"key": "MD5E-s95565--a4709a33437b0319fc491b6039f7fdb2.xlsx",
+"diffs": {
+"BTR1:wo": -1178.41937000993,
+"BTR1:wi": 95.2890812898,
+"CRT2026:wo": -1342.56204888201,
+"CRT2026:wi": -702.51523667789,
+"CRT2025:wo": -1496.09043969295,
+"CRT2025:wi": -1105.10236832797
+}
+},
+{
+"sheet": "Table4.1",
+"row": 14,
+"col": "F",
+"label": "Annual anthropogenic emissions by sources and removals by sinks covered by its NDC or, where applicable, from the emissi",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "42063.519999999997",
+"party": "Switzerland",
+"btr": "BTR1",
+"file": "CHE-CTF-NDC-2024-V1.0-20241213-115754.xlsx",
+"key": "MD5E-s95565--a4709a33437b0319fc491b6039f7fdb2.xlsx",
+"diffs": {
+"BTR1:wo": 527.385068517007,
+"BTR1:wi": 94.289234538883,
+"CRT2026:wo": 431.220221397457,
+"CRT2026:wi": -33.334000310868,
+"CRT2025:wo": 263.089099243997,
+"CRT2025:wi": 1692.568893688462
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "367688.76",
+"party": "Thailand",
+"btr": "BTR1",
+"file": "THA-CTF-NDC-2025-V0.1-20250611-010600_started_Final.xlsx",
+"key": "MD5E-s64149--14ef8a521e3ea04052c5d261c90310e0.xlsx",
+"diffs": {
+"BTR1:wo": 1902.55696316866,
+"BTR1:wi": 99930.9764928304
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "385941.14",
+"party": "Thailand",
+"btr": "BTR1",
+"file": "THA-CTF-NDC-2025-V0.1-20250611-010600_started_Final.xlsx",
+"key": "MD5E-s64149--14ef8a521e3ea04052c5d261c90310e0.xlsx",
+"diffs": {
+"BTR1:wo": 1664.2641842978,
+"BTR1:wi": 109565.68965140443
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "D",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2010,
+"value": "35518",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2021,
+"value": "35199",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2022,
+"value": "34367",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2023,
+"value": "32879",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 12,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "35199",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 12,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "34367",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 12,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "32879",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "D",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2010,
+"value": "35518",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "E",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2021,
+"value": "35199",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "F",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2022,
+"value": "34367",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.2",
+"row": 10,
+"col": "G",
+"label": "Total GHG emissions and removals",
+"unit": "kt CO2 eq",
+"year": 2023,
+"value": "32879",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.2",
+"row": 12,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "35199",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.2",
+"row": 12,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "34367",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.2",
+"row": 12,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2023,
+"value": "32879",
+"party": "Tunisia",
+"btr": "BTR1",
+"file": "TN-CTF-NDC-2024-V1.0-20241226.xlsx",
+"key": "MD5E-s182177--9225488ff81d2dfb834b419872ec6159.xlsx",
+"diffs": {}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "501999.31",
+"party": "T\u00fcrkiye",
+"btr": "BTR1",
+"file": "TUR-CTF-NDC-2024_12112024.xlsx",
+"key": "MD5E-s77183--e55ca461bc43beece7652654aaafcac6.xlsx",
+"diffs": {
+"BTR1:wo": -56271.1718222817,
+"BTR1:wi": -175.66217642935,
+"CRT2026:wo": -59294.75240996,
+"CRT2026:wi": -3040.9770854421,
+"CRT2025:wo": -57984.6700544158,
+"CRT2025:wi": -1730.8947298979
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "327861.278852309",
+"party": "Ukraine",
+"btr": "BTR1",
+"file": "UKR-CTF-NDC-2024-V1.0-20251029-120019_awaiting_submission.xlsx",
+"key": "MD5E-s1225024--f33b228fa5048fbfe924b0ea00b9180c.xlsx",
+"diffs": {
+"BTR1:wo": -5032.68272483947,
+"BTR1:wi": 2.5e-10,
+"CRT2026:wo": -5807.28059362653,
+"CRT2026:wi": -1728.7017717302,
+"CRT2025:wo": -5676.1490493345,
+"CRT2025:wi": -247.3744146075
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "223169.194501754",
+"party": "Ukraine",
+"btr": "BTR1",
+"file": "UKR-CTF-NDC-2024-V1.0-20251029-120019_awaiting_submission.xlsx",
+"key": "MD5E-s1225024--f33b228fa5048fbfe924b0ea00b9180c.xlsx",
+"diffs": {
+"BTR1:wo": -15093.67636120652,
+"BTR1:wi": -4.8e-10,
+"CRT2026:wo": -16126.43729924703,
+"CRT2026:wi": -2292.01177660715,
+"CRT2025:wo": -16014.74036939283,
+"CRT2025:wi": -361.31590807465
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "D",
+"label": "Total net GHG emissions for the UAE",
+"unit": "GgCO2e",
+"year": 2019,
+"value": "196757",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6573.29358316585,
+"BTR1:wi": -0.37802201192
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total net GHG emissions for the UAE",
+"unit": "GgCO2e",
+"year": 2019,
+"value": "196757",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6573.29358316585,
+"BTR1:wi": -0.37802201192
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total net GHG emissions for the UAE",
+"unit": "GgCO2e",
+"year": 2020,
+"value": "193261",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6573.14691857711,
+"BTR1:wi": -0.23135742318
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "G",
+"label": "Total net GHG emissions for the UAE",
+"unit": "GgCO2e",
+"year": 2021,
+"value": "199246",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6572.5018160966,
+"BTR1:wi": 0.41374505733
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "H",
+"label": "Total net GHG emissions for the UAE",
+"unit": "GgCO2e",
+"year": 2022,
+"value": "195185",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6572.6483568027,
+"BTR1:wi": 0.26720435123
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2019,
+"value": "196757",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6573.29358316585,
+"BTR1:wi": -0.37802201192
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2020,
+"value": "193261",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6573.14691857711,
+"BTR1:wi": -0.23135742318
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "G",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "199146",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6672.5018160966,
+"BTR1:wi": -99.58625494267
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "H",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "195185",
+"party": "United_Arab_Emirates",
+"btr": "BTR1",
+"file": "ARE-CTF-NDC-2024-103604.xlsx",
+"key": "MD5E-s866090--c59bc4ca371dac9bb754028538e0ae88.xlsx",
+"diffs": {
+"BTR1:wo": -6572.6483568027,
+"BTR1:wi": 0.26720435123
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "D",
+"label": "Total net GHG emissions and removals",
+"unit": "kt CO\u2082 equivalent",
+"year": 1990,
+"value": "817137.93399236409",
+"party": "United_Kingdom_of_Great_Britain_and_Northern_Ireland",
+"btr": "BTR1",
+"file": "GBR-CTF-NDC-2024-V0.1-20241224-152612_started.xlsx",
+"key": "MD5E-s105734--e15441cfc3f0ee6b77a358dcd6d22013.xlsx",
+"diffs": {
+"BTR1:wo": 13215.43352568999,
+"BTR1:wi": 2526.76732231249,
+"CRT2026:wo": 31290.36766023319,
+"CRT2026:wi": 20977.30698187579,
+"CRT2025:wo": 14697.12863566459,
+"CRT2025:wi": 4112.25005381209
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "E",
+"label": "Total net GHG emissions and removals",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "422660.36642792186",
+"party": "United_Kingdom_of_Great_Britain_and_Northern_Ireland",
+"btr": "BTR1",
+"file": "GBR-CTF-NDC-2024-V0.1-20241224-152612_started.xlsx",
+"key": "MD5E-s105734--e15441cfc3f0ee6b77a358dcd6d22013.xlsx",
+"diffs": {
+"BTR1:wo": 435.87034054776,
+"BTR1:wi": -0.00080378124,
+"CRT2026:wo": -4576.4205827085,
+"CRT2026:wi": -4360.31454000054,
+"CRT2025:wo": -1337.32692351714,
+"CRT2025:wi": -1485.33883891034
+}
+},
+{
+"sheet": "Table4.1",
+"row": 9,
+"col": "F",
+"label": "Total net GHG emissions and removals",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "407813.79884396592",
+"party": "United_Kingdom_of_Great_Britain_and_Northern_Ireland",
+"btr": "BTR1",
+"file": "GBR-CTF-NDC-2024-V0.1-20241224-152612_started.xlsx",
+"key": "MD5E-s105734--e15441cfc3f0ee6b77a358dcd6d22013.xlsx",
+"diffs": {
+"BTR1:wo": 685.08812297662,
+"BTR1:wi": -5.105008e-05,
+"CRT2026:wo": -1113.57035749092,
+"CRT2026:wi": -1229.96381283018,
+"CRT2025:wo": 1828.00801472462,
+"CRT2025:wi": 1359.07079049482
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2021,
+"value": "5418240.6299999999",
+"party": "United_States_of_America",
+"btr": "BTR1",
+"file": "USA-CTF-NDC-2024-V0.3-20241218-125623.xlsx",
+"key": "MD5E-s127402--ecc03de1ef248e5f3f39e7aade1620d8.xlsx",
+"diffs": {
+"BTR1:wo": -910553.7230199781,
+"BTR1:wi": -5.58216e-05
+}
+},
+{
+"sheet": "Table4.1",
+"row": 10,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "5488970.75",
+"party": "United_States_of_America",
+"btr": "BTR1",
+"file": "USA-CTF-NDC-2024-V0.3-20241218-125623.xlsx",
+"key": "MD5E-s127402--ecc03de1ef248e5f3f39e7aade1620d8.xlsx",
+"diffs": {
+"BTR1:wo": -854238.580270587,
+"BTR1:wi": -0.0035049785
+}
+},
+{
+"sheet": "Table4.1",
+"row": 11,
+"col": "E",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "209.61",
+"party": "Uzbekistan",
+"btr": "BTR1",
+"file": "UZB-CTF-NDC_eng.xlsx",
+"key": "MD5E-s96754--b88702b5d7443716051c9fc8f149ce44.xlsx",
+"diffs": {
+"BTR1:wo": -209404.5348607133,
+"BTR1:wi": -200944.2762143052
+}
+},
+{
+"sheet": "Table 4.1.5",
+"row": 11,
+"col": "F",
+"label": "Where applicable, total GHG emissions and removals consistent with the coverage of the NDC (para. 77(b) of the MPGs)",
+"unit": "kt CO\u2082 equivalent",
+"year": 2022,
+"value": "7.72",
+"party": "Zimbabwe",
+"btr": "BTR1",
+"file": "ZWE-CTF-NDC-2024_Combined.xlsx",
+"key": "MD5E-s81642--c0a85afdafd19e0be043f020ad7526e4.xlsx",
+"diffs": {
+"BTR1:wo": -31486.072460679432,
+"BTR1:wi": -83715.69728266631
+}
+}
+]

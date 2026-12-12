@@ -1,0 +1,93 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AirNowTech}
+{AirNow-Tech}, \emph{The {NowCast} for {PM2.5} and {PM10}; the {AQI} equation},
+  \url{https://forum.airnowtech.org/t/172},
+  \url{https://forum.airnowtech.org/t/169}, 2016.
+
+\bibitem{aqicalc}
+{Ambee}, \emph{aqicalc 0.0.8.1}, \url{https://github.com/ambeelabs/aqicalc},
+  2023.
+
+\bibitem{pythonaqi}
+S.~Berder, \emph{python-aqi 1.1.0}, \url{https://github.com/hrbonz/python-aqi},
+  released 8 November 2026, 2026.
+
+\bibitem{DAQI}
+{Department for Environment, Food \& Rural Affairs}, \emph{Pollutant
+  concentrations for the daily air quality index ({DAQI}); update on
+  implementation of the {DAQI} (april 2013)}, gov.uk (updated 13 April 2026);
+  uk-air.defra.gov.uk, 2026.
+
+\bibitem{FPJ2026}
+{Free Press Journal}, \emph{{CPCB} admits {PM} readings above 999
+  {\textmu}g/m$^3$ excluded from {AQI} calculation; reviews 2015 methodology},
+  11 November 2026, 2026.
+
+\bibitem{ETC2024}
+A.~Gonz{\'a}lez~Ortiz et~al., \emph{{EEA}'s revision of the {E}uropean air
+  quality index bands}, Tech. Report ETC HE Report 2024/17, European Topic
+  Centre on Human Health and the Environment, 2024.
+
+\bibitem{chatch}
+C.~Hatch, \emph{nowcast-aqi}, \url{https://github.com/chatch/nowcast-aqi},
+  2016.
+
+\bibitem{AirMonitor}
+{Mazama Science / USFS AirFire}, \emph{{AirMonitor} {R} package, {\tt
+  monitor\_nowcast}}, \url{https://github.com/MazamaScience/AirMonitor}, 2026.
+
+\bibitem{Plaia2011}
+A.~Plaia and M.~Ruggieri, \emph{Air quality indices: a review}, Reviews in
+  Environmental Science and Bio/Technology \textbf{10} (2011), 165--179.
+
+\bibitem{Stieb2008}
+D.~M. Stieb, R.~T. Burnett, M.~Smith-Doiron, O.~Brion, H.~H. Shin, and
+  V.~Economou, \emph{A new multipollutant, no-threshold air quality health
+  index based on short-term associations observed in daily time-series
+  analyses}, Journal of the Air \& Waste Management Association \textbf{58}
+  (2008), no.~3, 435--450.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{The {L}ean mathematical library}, CPP 2020,
+  2020.
+
+\bibitem{AppG}
+{U.S. Environmental Protection Agency}, \emph{40 {CFR} part 58, appendix {G}:
+  Uniform air quality index ({AQI}) and daily reporting}, As revised by 89 FR
+  16202 (6 March 2024), text at 89 FR 16403--16405; eCFR version of 1 December
+  2026, 2024.
+
+\bibitem{FR2024}
+\bysame, \emph{Reconsideration of the national ambient air quality standards
+  for particulate matter; final rule}, Federal Register 89(45):16202--16406, FR
+  Doc.~2024--02637, 2024.
+
+\bibitem{RFC26004}
+\bysame, \emph{Request for correction 26004: Technical assistance document for
+  daily air quality reporting},
+  \url{https://www.epa.gov/system/files/documents/2026-04/rfc-26004-technical-assistance-document-for-daily-air-quality-reporting.pdf},
+  2026.
+
+\bibitem{TAD2026}
+\bysame, \emph{Technical assistance document for the reporting of daily air
+  quality -- the air quality index ({AQI})}, EPA-403/B-26-003, May 2026;
+  earlier editions EPA-454/B-24-002 (May 2024), EPA-454/B-18-007 (Sept.~2018),
+  2026.
+
+\bibitem{aqicn2015}
+{World Air Quality Index Project}, \emph{A comparison of worldwide air quality
+  scales; air quality {NowCast}: a beginner's guide}, aqicn.org, 2015, 2015.
+
+\bibitem{WHO2026}
+{World Health Organization}, \emph{Air quality indexes: key considerations and
+  roadmaps for best practices}, 2026.
+
+\end{thebibliography}

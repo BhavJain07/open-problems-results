@@ -1,0 +1,190 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[A certified audit of US child-support guidelines]{Do child-support calculators compute the law? A certified audit of seven state guidelines}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\keywords{child support guidelines, income shares, self-support reserve, notches, marginal rates, formal verification, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Every US state must have presumptive child-support guidelines (42 U.S.C.~\S667). Courts and parents apply them through official schedules, charts and calculators. We audit seven states (California, Texas, Florida, New York, Pennsylvania, Illinois, Ohio) in exact rational arithmetic. Each official artefact is compared with the statute or rule that it implements, and each formula is searched for non-monotonicities. The key witnesses are proved in the Lean proof assistant ($39$ theorems).
+
+The official New York chart reproduces the statute exactly in all $9{,}500$ cells. The Texas calculator departs from the statutory table in $4$ of $112$ cells, by $0.01$ percentage point, through floating-point rounding. The substantive findings concern the formulas themselves.
+\begin{enumerate}
+\item \emph{New York.} An obligor with five children earning \$24{,}553.84 owes \$300 a year; one cent more and the order is \$3{,}007.85, after which the obligor keeps less than before at every income up to \$37{,}313.59. At the same income, one to four children cost \$3{,}007.84 and five cost \$300. The official chart shows such ``more children, lower order'' reversals in $53$ rows.
+\item \emph{Texas.} One extra cent of monthly net resources at \$1{,}000 raises support by \$50.0015 (one child).
+\item \emph{Illinois.} At the \$40 minimum-order threshold one cent raises a one-child order from \$40 to \$207; from 1~January 2027 the jump is from \$40 to \$265. The new shared-care cap of P.A.~104-733 admits two readings that differ by \$76 a month in a simple case.
+\item \emph{Ohio.} One coefficient in R.C.~3119.021 (three children, $16.541\%$) breaks the continuity of the statutory formula by \$48. It looks like a transposition of $16.514\%$. A similar anomaly affects two children.
+\item \emph{California.} The 2024 income bands leave three open intervals of income undefined, and support falls when income rises from \$10{,}000 to \$10{,}001.
+\item \emph{Florida and Pennsylvania.} Exact witnesses for the time-sharing cliffs. Florida's threshold \emph{raises} support when the obligor's income share exceeds $60\%$. Pennsylvania's published worked examples follow a rounding rule that its text does not state.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Child-support guidelines turn incomes, numbers of children and parenting time into a presumptive dollar amount. Federal law requires them to be presumptive, reviewed every four years, and to take account of the obligor's subsistence needs~\cite{USC667}. Most states use the \emph{income shares} model. A schedule gives a basic obligation as a function of the parents' combined income and the number of children, and each parent bears it in proportion to income. Adjustments are then made for parenting time, add-ons and low income. A few states use a percentage of the obligor's income (Texas, New York's CSSA with an income cap) or a direct formula (California).
+
+We ask two questions.
+\begin{enumerate}
+\item Do the official charts, schedules, calculators and worked examples compute what the statute or rule says?
+\item Is the statutory formula itself monotone? We test monotonicity in the obligor's income, in the number of children and in parenting time, and look for gaps and overlaps between brackets.
+\end{enumerate}
+All computations use Python \texttt{fractions} on amounts in cents. Every statement tagged [Lean] is a theorem of Lean~4 with Mathlib~\cite{Mathlib}, in seven files \lean{Formal/ChildSupport/*.lean} with no \texttt{sorry}. All but one are proved by \lean{decide +kernel}, i.e.\ checked by the kernel. The exception, \lean{tx\_calc\_float}, evaluates IEEE doubles with \lean{native\_decide}.
+
+\subsection*{Scope and caveats}
+These are claims about formulas and published tables, not about any family's order. Guideline amounts are rebuttable presumptions. Courts may deviate, and many of the low-income provisions are expressly discretionary. Where a statute leaves a choice open, we say so and do not pick a reading.
+
+\subsection*{Prior work and positioning}
+Cliffs at shared-parenting thresholds are well known. They are discussed in Florida's 2026 quadrennial review, which calls Florida's the ``20 percent cliff''~\cite{FLreview}, in Ohio's 2023 review of its 90-overnight rule~\cite{OHreview}, and by Kulldorff and Bhattacharya~\cite{Kulldorff}. That paper documents ten ``design issues'' across ten states, including Idaho's 25\% cliff. Cancian and Costanzo~\cite{CancianCostanzo} and Bartfeld~\cite{Bartfeld} analyse guideline outcomes with stylised families. Self-support reserves that take every marginal dollar are a recognised concern~\cite{ALmemo}. The closest code-level work we know of reproduces the Massachusetts worksheet against its official form scripts~\cite{MAworksheet}.
+
+We found no prior statement of the following: the New York reversal in the number of children; the Texas and Illinois low-income notches as exact witnesses; the ambiguity in Illinois P.A.~104-733; the inconsistent Ohio coefficients; the band gaps of California's 2024 formula; and the calculator-level discrepancies. We claim novelty only for these. The rest is re-derived and certified. Our search covered public reports and the web, not law-review databases. ``Not found'' is not proof of absence.
+
+\section{Official artefacts against the law}\label{sec:diff}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{llll}
+\toprule
+State & Official artefact & Test & Result\\
+\midrule
+NY & Chart LDSS-4515 (3/2026)~\cite{NYchart} & 9{,}500 cells vs FCA \S413(1)(c),(d) & exact agreement\\
+TX & OAG calculator (JavaScript)~\cite{TXcalc} & 112 percentages vs \S154.129 & 4 cells off by $0.01$ pp\\
+TX & \S154.129 tables & vs \S154.128 formula & all 112 cells agree\\
+TX & OAG 2026 tax charts~\cite{TXcharts} & 352 rows recomputed & five 1-cent differences\\
+PA & 15 worked examples~\cite{PArules} & recomputed from rule text & unstated rounding; \$1 slip\\
+IL & 2026 schedule, conversion~\cite{ILaddendum,ILconv} & brackets, monotonicity & contiguous, monotone\\
+FL, PA, IL & schedules & monotone in income and children & yes\\
+\bottomrule
+\end{tabular}
+\caption{Differential tests.}\label{tab:diff}
+\end{table}
+
+\subsection{New York}
+FCA \S413(1)(c) applies $17/25/29/31/{\ge}35\%$ to combined parental income up to the cap (\$193{,}000 from March 2026). Section~413(1)(d) then sets the basic obligation to \$25 a month if it ``would reduce the non-custodial parent's income below the poverty income guidelines amount for a single person'' (\$15{,}960 in 2026). If it would reduce income below the self-support reserve (\$21{,}546) but not below poverty, the obligation is the greater of \$50 a month and income minus the reserve. The OTDA chart tabulates the obligor-only case at the lower bound of each \$100 row. Our encoding agrees with all $1{,}900\times5$ cells from \$10{,}000 to \$199{,}900. Above the cap the chart keeps applying the percentages. The statute permits this but does not require it.
+
+\subsection{Texas}
+The OAG calculator's JavaScript takes the low-income threshold (\$1{,}000), the cap (\$11{,}700) and the percentages from a settings object. For an obligor with children in several households it computes the \S154.128 credit
+$p(n)\bigl(1-p(n+m)\,m/(n+m)\bigr)$,
+rounded with \texttt{Math.round(x*10000)/10000}. The \S154.129 tables print exactly these values rounded half-up to $0.01\%$, in all 112 cells [Lean, \lean{tx\_table\_eq\_formula}]. In four low-income cells the exact value lies on a half: $(n,m)=(5,5),(6,6),(7,7)$ give $28.875\%$ and $(7,3)$ gives $31.325\%$ [Lean, \lean{tx\_halfcell}]. The double-precision product then falls just below the half, so the calculator returns $28.87\%$ and $31.32\%$ where the statute prints $28.88\%$ and $31.33\%$ [Lean, \lean{tx\_calc\_float}]. The effect is at most about \$0.10 a month.
+
+The same script has three more defects. Its tax brackets start at \texttt{12400.01}, \texttt{50400.01}, \ldots, which understates tax by at most $0.37\times\$0.01$ a year. It has no bracket for taxable income above \$1{,}000{,}000, so the bracket variables are left undefined or stale. It truncates the monthly state-tax deduction with \texttt{parseInt}. None of these changes a presumptive amount by more than a few cents. We recomputed the OAG 2026 tax charts from their stated method: 2026 brackets, standard deduction \$16{,}100, wage base \$184{,}500. The 352 rows agree except for five one-cent rounding differences. One of these is internal to the document: the self-employed row for \$16{,}800 prints \$2{,}810.39 while its footnote example gives \$2{,}810.40.
+
+\subsection{Pennsylvania}
+Rules 1910.16-2 and 1910.16-4 contain fifteen worked examples with schedule look-ups. Every look-up agrees with the Rule 1910.16-3 schedule. Every amount, however, is computed with the income share rounded to a whole percent, which the worksheet text does not state. Line~21 reads ``line 18 divided by line 19 and multiplied by 100''. In the 1910.16-2(e)(1)(ii) example the printed \$523 is $\$1{,}377\times38\%$. The literal arithmetic gives \$516.375, since the share is $37.5\%$ [Lean, \lean{pa\_example\_rounding}]. Across the examples the literal amount minus the printed amount ranges from $-\$8.00$ to $+\$9.47$ a month. In Rule 1910.16-4(d)(1) Example~1 the printed \$392 ($\$1{,}186\times33\%$) matches neither convention: it is \$391.38 rounded and \$395.33 exact.
+
+Rule 1910.16-2(e)(1) turns on whether income ``intersect[s] in the Basic Child Support Schedule's shaded area''. The online HTML of 231 Pa.~Code Rule 1910.16-3 contains no shading at all. Only the PDF shows it. We read the last shaded rows from the PDF: \$1{,}650, \$2{,}000, \$2{,}300, \$2{,}550, \$2{,}800 and \$3{,}000 for one to six children.
+
+\section{Non-monotonicities and notches}\label{sec:notch}
+
+Say that an obligor \emph{keeps} income minus the guideline obligation. A \emph{notch} is a point where one more cent of income lowers what the obligor keeps.
+
+\subsection{New York: the poverty test}
+\begin{theorem}[Lean, \lean{ny\_notch\_k5}, \lean{ny\_k5\_below}, \lean{ny\_k5\_recovers}, \lean{ny\_flat\_band}]
+With five children and annual income \$24{,}553.84, the obligation is \$300 and the obligor keeps \$24{,}253.84. At \$24{,}553.85 the obligation is \$3{,}007.85 and the obligor keeps \$21{,}546, and keeps less than at \$24{,}553.84 at every income up to \$37{,}313.59. Between \$24{,}553.85 and \$33{,}147.69 the obligor keeps exactly \$21{,}546, a $100\%$ marginal rate.
+\end{theorem}
+The mechanism is that the test ``would reduce income below poverty'' depends on the percentage, and so on the number of children. The higher the percentage, the more likely the obligor is to qualify for the \$25-a-month order. Above the poverty test, the reserve rule gives $\max(600, I-21{,}546)$, which does not depend on the number of children. Hence:
+\begin{theorem}[Lean, \lean{ny\_children\_reversal}, \lean{ny\_chart\_row\_24500}]
+At income \$24{,}553.84 the basic obligation is \$3{,}007.84 for one, two, three or four children and \$300 for five. The official chart row \$24{,}500 reads $2{,}954 / 2{,}954 / 2{,}954 / 2{,}954 / 300$.
+\end{theorem}
+The same reversal occurs between one and two children for incomes from \$19{,}228.92 to \$21{,}279.99. For example, row \$19{,}300 reads \$600 for one child and \$300 for two. The chart contains 53 rows in which $k+1$ children cost less than $k$. With one child the notch is at \$19{,}228.91/\$19{,}228.92 (\$300 $\to$ \$600) [Lean, \lean{ny\_notch\_k1}]. How many families? In the 2022 case sample, 27\% of orders were at most \$50 a month and 92\% were for one or two children~\cite{NYreview}. The one/two-child band is therefore populated. The five-child band concerns few families, but it is the largest notch (\$2{,}707.84 a year).
+
+\subsection{Texas: the \$1{,}000 threshold}
+Tex.~Fam.~Code \S154.125(c) applies $15/20/25/30/35\%$ when monthly net resources are \emph{less than} \$1{,}000, and (b) applies $20/25/30/35/40\%$ from \$1{,}000~\cite{TXFC}.
+\begin{theorem}[Lean, \lean{tx\_notch\_k1}--\lean{tx\_notch\_k5}, \lean{tx\_jump\_k1}, \lean{tx\_recover\_k1}]
+For each $k=1,\dots,5$ the obligor keeps less at \$1{,}000.00 than at \$999.99. For one child, support rises by \$50.0015 a month and the obligor keeps \$800 instead of \$849.9915. The obligor keeps as much again only at \$1{,}062.49.
+\end{theorem}
+The OAG chart puts full-time federal minimum wage at \$1{,}160.54 net a month~\cite{TXcharts}. Part-time and imputed-income obligors therefore sit near the notch. We found no data on the share of Texas orders within \$83 of the threshold.
+
+\subsection{Illinois: the minimum order, now and from 2027}
+750 ILCS 5/505(a)(3.3) creates a rebuttable presumption of \$40 a month per child, capped at \$120, for an obligor whose gross income is at or below $75\%$ of the federal poverty guideline. That is \$997.50 a month in 2026. P.A.~104-733 raises the threshold to $100\%$, or \$1{,}330, from 1~January 2027~\cite{ILstat}. No other low-income adjustment applies. The 2026 schedule starts at \$25 of combined net income~\cite{ILaddendum}.
+\begin{theorem}[Lean, \lean{il\_notch\_2026}, \lean{il\_notch\_2027}]
+Take a sole-income obligor. At gross \$997.51 (net \$884 by the HFS table) the one-child order jumps from \$40 to \$207, and the three-child order from \$120 to \$382. Under P.A.~104-733 and the 2026 tables, at gross \$1{,}330.01 (net \$1{,}155) the jumps are \$40 to \$265 and \$120 to \$488.
+\end{theorem}
+The 2027 change moves the notch up and makes it larger.
+
+\subsection{Ohio: a coefficient that breaks continuity}
+R.C.~3119.021(B)(1) defines the unadjusted schedule by bracketed formulas of the form ``Income of $\$X$ multiplied by $p\%$ plus $q\%$ of the amount of income in excess of $\$X$''~\cite{OHrc}. Continuity requires $X\cdot p\%$ to equal the previous bracket's value at~$X$. Rounding the coefficients to three decimals causes jumps of up to about \$1.5. Two brackets stand out.
+\begin{theorem}[Lean, \lean{oh3\_jump\_up}, \lean{oh3\_jump\_down}, \lean{oh3\_transposed}, \lean{oh2\_jumps}]
+For three children the printed base rate $16.541\%$ at \$177{,}417.24 exceeds the previous bracket's value by \$48.43. At \$193{,}489.32 the formula then \emph{falls} by \$47.42 when income rises by one cent. With $16.514\%$ (two digits swapped) both jumps are below \$0.53. For two children the base rate $25.776\%$ at \$39{,}044.16 gives $+\$3.81$ and then $-\$3.97$ at \$49{,}984.92. With $25.766\%$ both jumps are below \$0.10.
+\end{theorem}
+The implied rates are $16.5137\%$ and $25.7662\%$. So the statutory formula is not monotone in income, and three-child obligations are overstated by about \$48 a year on that bracket. The promulgated schedule (JFS~07767, rescaled by CPI-U in 2023) is derived from these formulas. We could not obtain it to check whether it inherits the anomaly. R.C.~3119.05(G)(2) separately allows a court to use the higher row, the lower row, or a proportional amount between \$600 rows. Three different presumptive amounts are therefore lawful for most incomes.
+
+\subsection{California: band gaps under SB 343}
+Fam.~Code \S4055(b)(3), operative 1~September 2024, gives the fraction in $K$ by bands of total net disposable income TN: ``\$0--2,900: $0.165+\mathrm{TN}/82{,}857$; \$2,901--5,000: $0.131+\mathrm{TN}/42{,}149$; \$5,001--10,000: $0.25$; \$10,001--15,000: $0.10+1{,}499/\mathrm{TN}$; over \$15,000: $0.12+1{,}200/\mathrm{TN}$''~\cite{CAfc}.
+\begin{theorem}[Lean, \lean{ca\_gaps}, \lean{ca\_nonmono\_10000}, \lean{ca\_nonmono\_2900}]
+The fraction is undefined for TN in $(2900,2901)$, $(5000,5001)$ and $(10000,10001)$, for example TN $=\$10{,}000.50$. For a sole earner with no parenting time and one child, support is \$2{,}500 at TN $=\$10{,}000$ and \$2{,}499.10 at \$10{,}001. It is \$580.00 at \$2{,}900 and \$579.70 at \$2{,}901.
+\end{theorem}
+TN is computed from incomes and taxes and is rarely a whole number of dollars. Every calculator must therefore adopt an unwritten convention inside the gaps. The two lowest bands would meet at TN $\approx\$2{,}916.86$, not at \$2{,}900. The low-income adjustment of \S4055(b)(7) has a lowest presumptive amount of $\mathrm{CS}\cdot N/M$, where $M=\$2{,}929.33$ is full-time minimum wage in 2026. With four or more children this amount rises faster than the obligor's net income~$N$ just below~$M$. A four-child obligor with \$2{,}929 keeps less than one with \$2{,}901 [Lean, \lean{ca\_lia\_k4}]. The certified DCSS calculator was itself decertified on 13~December 2025 pending tax updates~\cite{CAdcss}. That event is independent of these findings.
+
+\section{Parenting time}\label{sec:time}
+
+\subsection{Florida}
+Once each parent has at least $20\%$ of overnights, \S61.30(11)(b) multiplies the obligation by $1.5$ and cross-credits~\cite{FLstat}. With income share $s$ and time share $t$ for the obligor, the transfer becomes $1.5B(s-t)$. Below the threshold it is $sB$. At $t=1/5$ the change is $B(0.5s-0.3)$ [Lean, \lean{fl\_sign\_rule}]. This is negative for $s<0.6$ but \emph{positive} for $s>0.6$.
+\begin{proposition}[Lean, \lean{fl\_cliff\_up}, \lean{fl\_leap}]
+Combined net \$5{,}000, one child, so $B=\$1{,}000$. If the obligor earns all the income, support is \$1{,}000 at 72 overnights and \$1{,}200 at 73. Seventy-three overnights is ``at least 20 percent of the overnights of the year'' in a 365-day year but not in a 366-day year.
+\end{proposition}
+Florida's review recommends a continuous credit~\cite{FLreview}. That would remove both effects.
+
+\subsection{Pennsylvania and Ohio}
+In Pennsylvania the obligor's share drops by $t-30\%$ once $t\ge40\%$. The 145th to 146th overnight costs the Example~1 family \$196 a month [Lean, \lean{pa\_cliff}]. The worksheet divides by 365, whereas the rule speaks of ``40\% or more of the annual overnights''. In a leap year, 146 nights satisfies the worksheet but not the rule [Lean, \lean{pa\_leap}]. Line~25d can also be negative, for example with obligor \$2{,}000, obligee \$18{,}000 and 164 nights. The rule does not say what follows [Lean, \lean{pa\_negative}]. Ohio's flat $10\%$ reduction at 90 overnights is a known cliff [Lean, \lean{oh\_cliff90}].
+
+\subsection{Illinois from 2027}
+P.A.~104-733 lowers the shared-care threshold from 146 to 110 overnights. It increases the shared-care obligation of a parent with fewer than 146 overnights by 10\% down to 2\%, and adds: ``The shared care child support obligation after adjustment may not be greater than the amount that would have been ordered under the basic support guidelines in any event.''~\cite{ILstat}. The cap can be applied to the parent's own adjusted obligation before the offset, or to the net transfer after it.
+\begin{proposition}[Lean, \lean{il\_cap\_ambiguity}, \lean{il\_2027\_cliff}]
+Take $B=\$1{,}000$, equal incomes and 110 overnights. Capping before the offset gives \$273.97 a month; capping after gives \$350.34. Either way the order falls from \$500 at 109 overnights, by \$226.03 under the first reading.
+\end{proposition}
+HFS is to promulgate the worksheet. Fixing the order of operations there, or by amendment, would settle the question before the law takes effect.
+
+\section{Remarks and limitations}
+\begin{itemize}
+\item Lean certifies the arithmetic and logic once the inputs are fixed. It does not certify the transcriptions: schedule values, chart rows and statutory text. Those were parsed from official sources and spot-checked by hand.
+\item The Ohio finding is about the statutory formula. Whether the promulgated schedule reproduces it is open.
+\item The Pennsylvania shading boundaries were read from the rendered PDF.
+\item The Illinois 2027 witnesses use 2026 tables; HFS will publish 2027 tables.
+\item Several provisions are discretionary or rebuttable (California's LIA range, New York's ``unjust or inappropriate'' finding, Illinois' presumptions). Our witnesses concern the presumptive amounts.
+\item We did not query web calculators at volume. The Texas calculator logic was read from its published JavaScript. California's and Ohio's calculators are server-side and were not tested.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026, working under the author's direction. It produced the data extraction and the exact recomputation scripts, the Lean formalisation and the first draft of this note. It was used to download and parse the official texts and tables, to write and run the programs, to write the Lean proofs and to draft the text, because this made a multi-state, exact and machine-checked audit feasible for a single author. The statutes, tables and reviews were read in the primary documents. The Lean files were checked by the Lean kernel. The author directed the work and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The scripts, the downloaded official sources, the exact results and the Lean sources (\texttt{Formal/ChildSupport/\{Texas,NewYork,Florida,Pennsylvania,Illinois,California,Ohio\}.lean}) are available from the author.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

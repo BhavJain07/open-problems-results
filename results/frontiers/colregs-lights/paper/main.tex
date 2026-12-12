@@ -1,0 +1,305 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\Ireq}{I_{\mathrm{req}}}
+
+\title[Ambiguity of ships' navigation lights]{Can you tell from her lights? An exact, machine-checked map of the ambiguity in the COLREGs navigation lights}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\keywords{COLREGs, navigation lights, Annex I, overtaking, crossing, head-on, collision avoidance, formal verification, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+At night, the navigation lights of the 1972 International Regulations for Preventing Collisions at Sea (COLREGs) and of the US Inland Rules are the primary signal from which a watchkeeper decides whether she is overtaking, crossing or meeting another vessel, and hence whether she must give way or stand on. We model exactly which lights can be seen from each relative bearing, under every tolerance that Annex~I allows, and decide for each ambiguous light pattern whether the Rules' doubt clauses (Rules~13(c) and~14(c)) resolve it. Angles are exact rationals and the main statements are proved in Lean~4.
+
+For a power-driven vessel lit under Rule~23(a) the answer is reassuring in the on/off model. Every overtaking/crossing confusion shows the sternlight, so Rule~13(c) always resolves it on the safe side. The cost is exactly the $5^\circ$ band $(107.5^\circ,112.5^\circ]$, where a stand-on crossing vessel may be told to give way. The head-on band ($|\theta|<3^\circ$) is ambiguous but benign.
+
+Two mechanisms break this. (i)~Vessels that carry an all-round white light instead of a sternlight have no light that marks the overtaking sector. These are power-driven vessels under $12$\,m (Rule~23(d)) and Great Lakes vessels under Inland Rule~23(e). Up to $5^\circ$ of each starboard quarter then shows exactly the pattern of an ordinary crossing, and both vessels may stand on. Any lights-only reading that is safe must give way on $109.5^\circ$ of the $112.5^\circ$ green arc. (ii)~Even for standard vessels, Annex~I lets the sternlight fall to $50\%$ of its minimum at its sector edge while the sidelight spills past $112.5^\circ$ at full strength. Under the Annex's own visibility formula, an overtaking observer of a ship of $50$\,m or more fitted with \emph{minimum-intensity} lights then sees masthead lights and green but no sternlight, at ranges between about $2.3$ and $3.0$\,nm. Nothing in that pattern signals doubt.
+
+We also prove that the two clauses of Rule~13(b) are inconsistent under Annex~I. We give the parameterised tolerance of ``masthead lights in a line''. With the regulation's own $1.28$\,m-at-$1$\,nm resolution figure, a $50$\,m Inland vessel's masthead lights look aligned up to $38^\circ$ off her bow at $6$\,nm. Finally, the Annex~I intensity table rounds three of its ranges down.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Part~B of the COLREGs~\cite{COLREG} assigns duties by situation. An overtaking vessel keeps out of the way (Rule~13). Two power-driven vessels meeting head-on both alter course to starboard (Rule~14). In a crossing, the vessel that has the other on her own starboard side keeps out of the way and the other stands on (Rules~15 and~17). At night the situation is read from the other vessel's lights. Their arcs are fixed by Rule~21: masthead light $225^\circ$, sidelights $112.5^\circ$ each, sternlight $135^\circ$. Their tolerances and intensities are fixed by Annex~I. Rule~13(b) ties the geometry to the lights explicitly. A vessel is overtaking ``when coming up with another vessel from a direction more than $22.5^\circ$ abaft her beam, \emph{that is}, in such a position \dots\ that at night she would be able to see only the sternlight of that vessel but neither of her sidelights''. Rules~13(c) and~14(c) say what to do in doubt: assume overtaking, and assume head-on, respectively.
+
+The question we answer is whether the light signal is unambiguous. Can an observer always determine her situation and role from what she sees? If she cannot, are there exact bearings, allowed by the tolerances, at which the same pattern is consistent with two situations that demand opposite actions, and which the doubt clauses do not catch? We answer for the International Rules, the US Inland Rules (33~CFR~83 and its Annex~I at 33~CFR~84~\cite{CFR83,CFR84}) and the main lighting configurations of power-driven vessels.
+
+\subsection*{Prior work and positioning}
+Seamen know that the light sectors overlap near their limits. Burch~\cite{Burch} gives an uncertainty of ``$\pm5^\circ$'' at the aft boundary and says that a head-on course ``could vary from reciprocal by as much as $6^\circ$''. IACS Unified Interpretation COLREG5~\cite{IACS5} requires full sidelight intensity $1^\circ$ across the bow (a ``toe-in'') so that others can recognise a head-on situation. Austin~\cite{Austin}, quoting Cahill~\cite{Cahill} and Sir David Cairns, warns that ``variability on the sidelight's visible arc and range'' near the green cut-off may lead an overtaking watchkeeper ``to assume the privilege of a stand-on vessel''. Cockcroft and Lameijer~\cite{Cockcroft}, which we could not consult, very likely discuss the same point. The MAIB has investigated collisions turning on overtaking-versus-crossing disagreements~\cite{MAIBHyundai,MAIB0718}. In one, a bridge team saw a third vessel's ``stern light and the red sidelight \dots\ alternately''~\cite{MAIB0718}.
+
+Formal work on the COLREGs is extensive for the rule logic. Examples are temporal-logic formalisations~\cite{Krasowski2021} and rule-compliant reinforcement learning~\cite{Krasowski2024}. These works assume the situation is known from kinematics and do not model the night-time observation channel. The closest technical work, by Huang et al.~\cite{Huang}, recognises encounter situations from images of lights. It uses idealised arcs, and notes that all its errors lie ``near the decision boundaries''.
+
+We found no exact, tolerance-aware treatment of the light pattern as an observation. In particular we found none that decides, pattern by pattern, whether the doubt clauses resolve the confusion, and none that uses the Annex~I intensity profile together with its visibility formula. Our claims of novelty are confined to Theorems~\ref{thm:complete}, \ref{thm:nostern} and~\ref{thm:intensity}, Proposition~\ref{prop:13b} and the parameterised result of Section~\ref{sec:inline}. The existence of the overlaps is not new.
+
+\subsection*{Method}
+All angles are exact rationals in degrees (Python \texttt{fractions}). Every item marked [Lean] is a theorem checked by Lean~4 with Mathlib~\cite{Mathlib}. There are $42$ theorems and lemmas in four files (\lean{Formal/COLREGs/\{Sectors,Roles,Intensity,Masthead\}.lean}), with no \texttt{sorry}. Ranges obtained by inverting the transcendental visibility formula are computed numerically. They are marked as not machine-checked; the Lean witnesses use integer ranges, where everything is rational.
+
+\section{The model}\label{sec:model}
+
+Let $\theta\in(-180^\circ,180^\circ]$ be the bearing of the observer $O$ from the target $T$, measured from $T$'s bow and positive to starboard.
+
+\subsection{Sectors and tolerances}
+Annex~I Section~9(a), which is identical to 33~CFR~84.15(a), allows the following.
+\begin{itemize}
+\item Forward edge of the sidelights: ``The intensities shall decrease to reach practical cut-off between $1^\circ$ and $3^\circ$ outside the prescribed sectors.''
+\item Sternlights, masthead lights, and sidelights at $22.5^\circ$ abaft the beam: the minimum intensity is held to $5^\circ$ inside the sector limit. From there ``the intensity may decrease by $50\%$ up to the prescribed limits; it shall decrease steadily to reach practical cut-off at not more than $5^\circ$ outside the prescribed sectors.''
+\end{itemize}
+
+\begin{definition}
+A \emph{compliant lantern} is a choice of a forward toe-in cut-off $c\in[1,3]$ and spills $a,b,m\in[0,5]$ of the sidelight, sternlight and masthead light beyond $112.5^\circ$. On the starboard half $0\le\theta\le180$:
+\begin{itemize}
+\item green is seen iff $\theta\le112.5$ or $\theta<112.5+a$;
+\item red is seen iff $\theta<c$;
+\item the sternlight is seen iff $\theta\ge112.5$ or $\theta>112.5-b$;
+\item the masthead light is seen iff $\theta\le112.5$ or $\theta<112.5+m$.
+\end{itemize}
+An all-round light is always seen. The port half is the mirror image.
+\end{definition}
+
+The tolerances of different lights are independent. Each light is therefore \emph{certain}, \emph{possible} or \emph{dark} at each $\theta$, and the set of possible patterns is a product. Figure~\ref{fig:sectors} shows the starboard half.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.066cm,y=0.55cm,font=\small]
+  % ambiguity bands
+  \fill[black!8] (-3,-0.4) rectangle (3,4.6);
+  \fill[black!8] (107.5,-0.4) rectangle (117.5,4.6);
+  % axis
+  \draw[black!60] (0,-0.4) -- (180,-0.4);
+  \foreach \t in {0,22.5,45,67.5,90,112.5,135,157.5,180}{
+     \draw[black!60] (\t,-0.4) -- (\t,-0.55);
+     \node[below,font=\scriptsize] at (\t,-0.55) {\t};}
+  \node[below] at (90,-1.3) {bearing $\theta$ of the observer from the target's bow (degrees, starboard half)};
+  % rows: label, certain, possible
+  \node[left] at (-5,4) {masthead};
+  \fill[black!55] (0,3.8) rectangle (112.5,4.2);
+  \fill[pattern=north east lines, pattern color=black!55] (112.5,3.8) rectangle (117.5,4.2);
+  \node[left] at (-5,3) {green sidelight};
+  \fill[green!50!black] (0,2.8) rectangle (112.5,3.2);
+  \fill[pattern=north east lines, pattern color=green!50!black] (112.5,2.8) rectangle (117.5,3.2);
+  \node[left] at (-5,2) {red sidelight};
+  \fill[red!70!black] (0,1.8) rectangle (1,2.2);
+  \fill[pattern=north east lines, pattern color=red!70!black] (1,1.8) rectangle (3,2.2);
+  \node[left] at (-5,1) {sternlight};
+  \fill[black!80] (112.5,0.8) rectangle (180,1.2);
+  \fill[pattern=north east lines, pattern color=black!80] (107.5,0.8) rectangle (112.5,1.2);
+  \node[left] at (-5,0.1) {all-round (23(d), 23(e))};
+  \fill[black!35] (0,-0.1) rectangle (180,0.3);
+  \node[font=\scriptsize,align=center] at (112.5,5.2) {$107.5$--$117.5$: overlap};
+  \node[font=\scriptsize] at (8,5.2) {$|\theta|<3$};
+\end{tikzpicture}
+\caption{Visibility of each light on the starboard half under Annex~I Section~9. Solid: seen for every compliant lantern. Hatched: seen for some compliant lanterns. Grey bands: the two ambiguity zones. The overtaking sector is $\theta>112.5^\circ$.}\label{fig:sectors}
+\end{figure}
+
+\subsection{Situations and roles}
+Assume a collision course, i.e.\ a constant bearing, and that $T$ is not overtaking $O$. Then $O$ is overtaking iff $|\theta|>112.5^\circ$ (Rule~13(b)) and must give way. Otherwise the vessels are crossing, or meeting if $\theta\approx0$.
+
+\begin{lemma}[Side lemma, {[Lean: \lean{Roles.side\_opposite}]}]\label{lem:side}
+Let the velocities be $v_O u_O$ and $v_T u_T$ with $v_O,v_T>0$, and let $r$ be the position of $O$ relative to $T$. Suppose $v_O u_O-v_T u_T=-k r$ (constant bearing). Then $\operatorname{cross}(u_O,-r)=-(v_T/v_O)\operatorname{cross}(u_T,r)$. Consequently $O$ is on $T$'s starboard side iff $T$ is on $O$'s port side.
+\end{lemma}
+
+So in a crossing exactly one vessel has the other on her starboard side. An observer who sees green ($\theta>0$) is the stand-on vessel; one who sees red gives way. This is the folklore ``see red, give way'', which we prove because Proposition~\ref{prop:headon} needs it.
+
+\subsection{Policies}
+A \emph{lights-only policy} maps the observed pattern to an action: give way, stand on, or head-on (alter to starboard). The \emph{plain policy} implements the Rules' text with the doubt clauses:
+\begin{itemize}
+\item sternlight seen $\Rightarrow$ overtaking, or doubt under~13(c) if a sidelight is also seen $\Rightarrow$ give way;
+\item both sidelights $\Rightarrow$ head-on (14(b),(c));
+\item green only $\Rightarrow$ stand on;
+\item red, or white lights only $\Rightarrow$ give way.
+\end{itemize}
+A policy is \emph{safe} if it never tells an overtaking vessel to stand on.
+
+\section{Results in the on/off model}\label{sec:binary}
+
+Table~\ref{tab:class} summarises the exact enumeration over all cells of the partition of $(-180^\circ,180^\circ]$ by the tolerance breakpoints.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Region (starboard) & Conflicting patterns & Rule 23(a) vessel & Rule 23(d) / Inland 23(e)\\
+\midrule
+$0\le\theta<1$ & both sidelights certain & head-on & head-on\\
+$1\le\theta<3$ & both / green only & benign (14(c)) & benign (14(c))\\
+$107.5<\theta\le112.5$ & sternlight may show & resolved by 13(c), conservative & ---\\
+$112.5<\theta<117.5$ & green may show & resolved by 13(c) & \textbf{unsafe: opposite actions}\\
+red side, all bands & --- & benign & benign\\
+\bottomrule
+\end{tabular}
+\caption{Classification of every ambiguous region (exact enumeration, \texttt{src/sectors.py}). Widths: the head-on zone is $6^\circ$ wide in total. The aft zones are $10^\circ$ per quarter, of which $5^\circ$ are conservative errors for a 23(a) vessel and $5^\circ$ are unsafe for a vessel without a sternlight.}\label{tab:class}
+\end{table}
+
+\begin{theorem}[Completeness of Rule~13(c) for Rule~23(a) vessels, {[Lean]}]\label{thm:complete}
+For every compliant lantern on a vessel showing masthead light(s), sidelights and sternlight, the following hold.
+\begin{enumerate}
+\item The sternlight is seen from every bearing in the overtaking sector. Hence the plain policy is safe. \lean{(stern\_in\_overtaking, std\_policy\_safe)}
+\item On $[3^\circ,107.5^\circ]$ the pattern is the plain crossing pattern and the policy is correct. \lean{(std\_crossing\_exact)}
+\item The only cost is the band $(107.5^\circ,112.5^\circ]$. For every bearing in it, some compliant lantern shows the sternlight to a stand-on crossing observer, who then gives way. \lean{(std\_conservative\_exact)}
+\item On $(112.5^\circ,117.5^\circ)$ sidelight and sternlight may both be seen. From $117.5^\circ$ on, the sidelight is dark. \lean{(std\_doubt\_band, green\_dark\_beyond)}
+\end{enumerate}
+\end{theorem}
+
+In the conservative band both vessels give way. The target knows from her own bearing that she is in a crossing with $O$ on her starboard side. Mutual give-way is not ideal, but no vessel is told to stand on when she should keep clear. The same structure holds for vessels pushing ahead: International Rule~24(c), and Inland Rule~24(c),(f) with towing lights and special flashing light. The Inland special flashing light, with an arc between $180^\circ$ and $225^\circ$, adds no ambiguity.
+
+\begin{proposition}[Rule~13(b) is internally inconsistent, {[Lean: \lean{rule13b\_clauses\_disagree}]}]\label{prop:13b}
+There is a compliant lantern and a bearing ($115^\circ$) that is ``more than $22.5^\circ$ abaft her beam'' and from which a sidelight is seen. So the geometric clause and the visual clause of Rule~13(b), joined by ``that is'', disagree. For a vessel without a sternlight the visual clause can never be satisfied. \lean{(rule13b\_visual\_never)}
+\end{proposition}
+
+\begin{proposition}[Head-on band, {[Lean]}]\label{prop:headon}
+\leavevmode
+\begin{enumerate}
+\item Both sidelights are seen for $|\theta|<1^\circ$ for every lantern. They may be seen for $1^\circ\le|\theta|<3^\circ$. The far sidelight is dark from $3^\circ$. \lean{(headon\_band\_certain, headon\_band\_maybe, red\_dark\_beyond)}
+\item A lights-only observer on the target's port half never stands on. Two observers on a collision course, who by Lemma~\ref{lem:side} lie on opposite halves, therefore never both stand on, and no reading in the band tells anyone to turn to port. \lean{(port\_never\_stand, never\_both\_stand\_by\_lights)}
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Vessels without a sternlight, {[Lean]}]\label{thm:nostern}
+This theorem concerns vessels showing an all-round white light and sidelights (Rule~23(d), $<12$\,m), with or without a forward masthead light (Inland Rule~23(e), Great Lakes, where the all-round light replaces the after masthead light and sternlight).
+\begin{enumerate}
+\item For every $\theta\in[3^\circ,112.5^\circ]$, every $\theta'\in(112.5^\circ,117.5^\circ)$ and every compliant lantern, some compliant lantern shows from $\theta'$ exactly the pattern seen from $\theta$. \lean{(noStern\_same\_pattern)}
+\item The plain policy is unsafe. At $115^\circ$ the overtaking observer sees white and green and stands on, \lean{(ar12\_naive\_unsafe, gl\_naive\_unsafe)}. The target, knowing from her bearing that she is being overtaken, also stands on (Rule~17(a)(i)).
+\item Every safe lights-only policy gives way against such a vessel seen from any $\theta\in[3^\circ,112.5^\circ]$. That is $109.5^\circ$ of the $112.5^\circ$ green arc. \lean{(noStern\_safe\_policy\_never\_stands)}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:nostern} says that for these vessels the doubt clause cannot be applied \emph{locally}. A watchkeeper either treats every green sighting of such a vessel as possibly overtaking, which is safe but defeats Rule~15, or accepts a band of up to $5^\circ$ on each starboard quarter in which both vessels stand on. Austin's ``danger to starboard'' scenario, in which a faster vessel comes up on the other's starboard quarter, is exactly this band. Vessels under $12$\,m are the most numerous powered craft. Inland Rule~23(e) is open to every power-driven vessel on the Great Lakes, and 33~CFR~84.15(b)(i) forbids any obscuration of that light. International all-round lights may in addition have blind sectors of up to $6^\circ$ (Annex~I~9(b)(i)), anywhere, including dead astern.
+
+\section{Intensity and range}\label{sec:intensity}
+
+Annex~I Section~8 defines the luminous intensity needed for visibility at $D$ nautical miles:
+\[
+\Ireq(D)=3.43\cdot10^6\cdot T\cdot D^2\cdot K^{-D}=0.686\,D^2(5/4)^D\ \text{cd}\qquad(T=2\cdot10^{-7}\,\text{lux},\ K=0.8).
+\]
+We use the Annex's own criterion: a light is visible at $D$ iff its intensity is at least $\Ireq(D)$. Annex~I sets no maximum intensity; its Note only says glare should be limited. A compliant sidelight may therefore keep its full strength to $112.5^\circ$ and spill beyond it, while a compliant sternlight may be at half its minimum at the same edge.
+
+\begin{theorem}[Rule~13(c) is not engaged, {[Lean: \lean{witness\_50m, witness\_12\_50m}]}]\label{thm:intensity}
+\leavevmode
+\begin{enumerate}
+\item \emph{Vessel of $50$\,m or more.} Take piecewise-linear lights meeting Section~9(a)(ii) exactly (\lean{sideP\_compliant, sternP\_compliant}): sidelight and sternlight $13$\,cd (minimum $12$), masthead $100$\,cd (minimum $94$). From $112.6^\circ$ at $3$\,nm, the observer sees the masthead light and green ($12.74\ge\Ireq(3)=3087/256\approx12.06$\,cd). She does not see the sternlight ($6.63$\,cd). This is the same pattern as from $60^\circ$.
+\item \emph{Vessel of $12$--$50$\,m with table-minimum $4.3$\,cd sidelight and sternlight.} At exactly her Rule~22 range of $2$\,nm, from $112.51^\circ$, the observer sees green ($4.2914\ge\Ireq(2)=4.2875$) and no sternlight ($2.154$\,cd). Again this is the crossing pattern.
+\end{enumerate}
+In both cases an overtaking observer sees a plain crossing pattern, so nothing signals doubt. With the green arc she stands on, and so does the overtaken target.
+\end{theorem}
+
+If the sternlight kept its full minimum up to its limit, the observer would see it wherever that minimum reaches (\lean{full\_edge\_restores\_doubt}). The $50\%$ edge allowance is what causes the failure.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Vessel & stern edge & edge visible to & min.\ side visible to & unsafe window\\
+\midrule
+$\ge50$\,m & $6$\,cd & $2.29$\,nm & $2.99$\,nm & $2.29$--$2.99$\,nm\\
+$12$--$50$\,m & $2.15$\,cd & $1.50$\,nm & $2.00$\,nm & $1.50$--$2.00$\,nm\\
+$<12$\,m & $2.15$\,cd & $1.50$\,nm & $1.02$\,nm & empty (opens for sidelights $>2.15$\,cd)\\
+\bottomrule
+\end{tabular}
+\caption{Ranges at which a minimum-intensity compliant lantern can show green without the sternlight to an overtaking observer (numerical inversion of $\Ireq$, not machine-checked).}\label{tab:windows}
+\end{table}
+
+Table~\ref{tab:windows} gives the range windows for minimum lights. The width of the unsafe bearing band depends on the sidelight's spill profile. For linear profiles on a ship of $50$\,m or more it is $1.24^\circ$ at $2.5$\,nm with a $12$\,cd sidelight. With a $50$\,cd sidelight, which is compliant, it is $3.79^\circ$ at $3$\,nm and $2.32^\circ$ at $4$\,nm. These are the ranges at which crossing and overtaking are assessed; in Austin's case first sighting was at about $3$\,nm. The reverse error also occurs: a crossing observer in $(107.5^\circ,112.5^\circ]$ may see the sternlight but not the half-strength sidelight. That error is conservative.
+
+\begin{remark}[Two small observations]
+\leavevmode
+\begin{enumerate}
+\item The Section~8(b) table rounds the $3$, $5$ and $6$\,nm entries \emph{down} ($12<12.06$, $52<52.34$, $94<94.21$\,cd, \lean{table\_vs\_formula}). A light at exactly the tabulated minimum reaches $2.994$, $4.990$ and $5.996$\,nm. This is negligible in practice.
+\item The Inland Annex (84.01(c)) alone defines ``practical cut-off'', as $12.5\%$ of the minimum intensity, for vessels of $20$\,m or more. Under it, a sidelight of a ship of $50$\,m or more can still be seen within $1.28$\,nm beyond its cut-off angle. For standard vessels the sternlight is then also visible and Rule~13(c) applies. For Inland Rule~23(e) vessels it widens the band of Theorem~\ref{thm:nostern} at close range.
+\end{enumerate}
+\end{remark}
+
+\section{Masthead lights ``in a line''}\label{sec:inline}
+
+Rule~14(b) deems a head-on situation when the masthead lights are seen ``in a line or nearly in a line and/or both sidelights''. Put the forward masthead light at the origin and the after one at horizontal distance $s$ astern. Annex~I~3(a) requires $s\ge L/2$, but $s$ need not exceed $100$\,m. Inland 84.03(a) requires only $s\ge L/4$, capped at $50$\,m, and $10$\,m for $50$--$60$\,m vessels on the Western Rivers. For an observer at range $R$ and bearing $\theta$, the horizontal angle $\alpha$ between the lights satisfies exactly
+\[
+\sin\alpha=\frac{s\,|\sin\theta|}{\sqrt{R^2+s^2+2Rs\cos\theta}}\qquad\text{[Lean: \lean{cross\_identity}]}.
+\]
+We take ``in a line'' to mean $\alpha\le\varepsilon$, where $\varepsilon$ is the eye's resolution for two point lights; this is a stated assumption. As a regulatory anchor we use the Inland Annex's own figure: two lights $1.28$\,m apart ``will appear as one light to the naked eye at a distance of one nautical mile'' (Note to 84.15(b)(ii)), giving $\sin\varepsilon_{\mathrm{reg}}=1.28/1852$, i.e.\ $\varepsilon_{\mathrm{reg}}\approx2.38'$. The in-line criterion is invariant under scaling, so the cone depends only on $R/s$ (\lean{inline\_scale}). The Inland minimum at range $R$ therefore behaves like the International minimum at $2R$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Separation $s$ & $0.5$\,nm & $1$\,nm & $2$\,nm & $3$\,nm & $6$\,nm\\
+\midrule
+Intl., $L\ge200$\,m ($s=100$) & $0.41^\circ$ & $0.77^\circ$ & $1.51^\circ$ & $2.24^\circ$ & $4.44^\circ$\\
+Intl., $L=50$\,m ($s=25$) & $1.51^\circ$ & $2.97^\circ$ & $5.92^\circ$ & $8.88^\circ$ & $17.9^\circ$\\
+Inland, $L\ge200$\,m ($s=50$) & $0.77^\circ$ & $1.51^\circ$ & $2.97^\circ$ & $4.44^\circ$ & $8.88^\circ$\\
+Inland, $L=50$\,m ($s=12.5$) & $2.97^\circ$ & $5.92^\circ$ & $11.9^\circ$ & $17.9^\circ$ & $37.9^\circ$\\
+Inland W.\ Rivers ($s=10$) & $3.71^\circ$ & $7.39^\circ$ & $14.9^\circ$ & $22.6^\circ$ & $50.2^\circ$\\
+\bottomrule
+\end{tabular}
+\caption{Half-width $\theta^*$ of the cone in which the masthead lights appear in a line, for $\varepsilon_{\mathrm{reg}}=2.38'$. With $\varepsilon=1'$ the values are roughly $2.4$ times smaller (\texttt{src/inline.py}).}\label{tab:inline}
+\end{table}
+
+Table~\ref{tab:inline} gives the half-widths. With rational coordinates, Lean checks two witnesses. A $50$\,m Inland vessel seen $36.87^\circ$ off her bow at $6.0$\,nm shows her masthead lights in a line (\lean{inland50\_inline\_37deg}). A $200$\,m International ship $1.15^\circ$ off at $1$\,nm does not (\lean{intl200\_not\_inline}). Because of the ``and/or'' in Rule~14(b), alignment alone can deem a head-on situation far outside the $\pm3^\circ$ sidelight band. By Proposition~\ref{prop:headon} the resulting actions (alter to starboard) are benign. Still, at the ranges where the sidelights are not yet visible, the in-line criterion carries little heading information for small separations.
+
+\section{Remarks and limitations}
+
+\emph{Parallax.} Sector limits apply per lantern, and the lanterns are physically separated. This is computed numerically only.
+\begin{itemize}
+\item Dead ahead, a ship of beam $B$ shows neither sidelight inside $R=(B/2)/\tan c$. For a $61.5$\,m beam this is $0.32$\,nm for every lantern and up to $0.95$\,nm for a $1^\circ$ toe-in.
+\item At the aft boundary, a sidelight $250$\,m forward of the sternlight sees an observer at $1$\,nm $6.8^\circ$ further aft than the sternlight does. This opens a dark gap, which is conservative because no aspect means doubt.
+\end{itemize}
+
+\emph{Yaw.} Yaw of amplitude $\psi$ widens every band by $\psi$ on each side. MAIB report 7/2018 records exactly such alternation~\cite{MAIB0718}.
+
+\emph{Scope.}
+\begin{itemize}
+\item The binary model ignores colour recognition, background lighting and acuity. The intensity model uses only the Annex's threshold formula with $K=0.8$.
+\item ``Nearly reciprocal'' (Rule~14) is undefined in the Rules, so head-on is treated through what the lights show.
+\item The target is assumed to know $\theta$ from her own bearing. A bearing error adds a band of its own width.
+\end{itemize}
+
+\emph{Practical significance.} Radar plotting, ARPA and AIS course data resolve every ambiguity found here, and Rules~7 and~13(c) direct a prudent watchkeeper to use them. Our claim concerns the light signal alone. For vessels without a sternlight, and for standard vessels at the ranges of Table~\ref{tab:windows}, a correctly lit vessel can show a pattern that gives no ground for doubt and leads both vessels to stand on.
+
+\emph{Possible amendments.}
+\begin{itemize}
+\item Remove the $50\%$ edge allowance for sternlights, or require the sidelight spill beyond $112.5^\circ$ to fall below the sternlight's edge intensity.
+\item Add a guidance note that an all-round-white vessel showing a single sidelight from abaft the beam may be being overtaken.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The searches, the extraction of the legal texts, the exact enumeration, the Lean formalisation and the first draft of this note were produced by an AI system under the author's direction. The system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026. It was used to download and read the regulations and literature, to write and run the programs, to write the Lean proofs and to draft the text, because this made a complete, machine-checked analysis feasible for a single author. The regulatory texts were read in the primary official sources. The Lean files were checked by the Lean kernel. The author directed the work and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The scripts (\texttt{sectors.py}, \texttt{intensity.py}, \texttt{inline.py}), their outputs and the Lean sources (\texttt{Formal/COLREGs/\{Sectors,Roles,Intensity,Masthead\}.lean}) are available from the author.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

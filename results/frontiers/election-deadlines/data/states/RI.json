@@ -1,0 +1,166 @@
+{
+  "state": "RI",
+  "name": "Rhode Island",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "R.I. Gen. Laws § 17-20-8",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by 8 p.m. on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 7,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "R.I. Gen. Laws § 17-20-16",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "General election: Must be received by 4 p.m. on the seventh day following a general election.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "state_canvass",
+      "label": "State board counts, canvasses, tabulates and declares results",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "with all reasonable expedition"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "R.I. Gen. Laws § 17-22-1",
+      "url": "http://webserver.rilegislature.gov/Statutes/TITLE17/17-22/17-22-1.htm",
+      "quote": "The state board shall commence the counting, canvassing, and tabulating of all votes cast, including mail ballots, at eight o’clock (8:00) p.m. on any election day at which mail ballots may be cast and within twenty-four (24) hours after any other election or primary, and shall continue and complete the tabulation with all reasonable expedition",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_request",
+      "label": "Recount petition (state and federal offices)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 9,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "R.I. Gen. Laws § 17-19-37",
+      "url": "http://webserver.rilegislature.gov/Statutes/TITLE17/17-19/17-19-37.htm",
+      "quote": "any candidate at the election challenging the result as applied to them may petition the board within nine (9) days after the declaration to conduct a recount of the votes cast in the candidate’s election according to the provisions set forth in § 17-19-37.1.",
+      "verified": true,
+      "notes": "Amended by P.L. 2026, ch. 60 and 61 (effective June 10, 2026). Local-office petitions: within nine days after the election (§ 17-19-36, amended 2025)."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Recount completed; certificate of election issued",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "as soon as it can do so consistent with its other duties"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "R.I. Gen. Laws § 17-19-37",
+      "url": "http://webserver.rilegislature.gov/Statutes/TITLE17/17-19/17-19-37.htm",
+      "quote": "After the completion of the recount, and as soon as it can do so consistent with its other duties, the state board shall issue a certificate of election to the state and federal candidate it determines to have been elected.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_complete"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: state board tabulates 'with all reasonable expedition' (no date) -> recount petition within 9 days after declaration -> certificate of election after recount 'as soon as it can' (no date). No date for the certificate of ascertainment.",
+  "conflicts": [],
+  "post_2022_changes": [
+    {
+      "act": "P.L. 2026, ch. 60/61",
+      "year": 2026,
+      "summary": "§ 17-19-37 recount petition for state/federal offices within nine days after the declaration.",
+      "citation": "R.I. Gen. Laws § 17-19-37"
+    },
+    {
+      "act": "P.L. 2025, ch. 233/234",
+      "year": 2025,
+      "summary": "§ 17-19-36 local recount petition within nine days after the election.",
+      "citation": "R.I. Gen. Laws § 17-19-36"
+    }
+  ],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "NCSL canvass table cites 'R.I. Gen. Laws § 660:26' (a New Hampshire cite) for RI's state deadline: compilation error.",
+    "NCSL contest table's '7 days' (§ 17-19-36) is a local-board recount petition and has been superseded (now nine days); no separate presidential-elector contest procedure found."
+  ]
+}

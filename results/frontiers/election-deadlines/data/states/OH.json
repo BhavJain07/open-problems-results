@@ -1,0 +1,510 @@
+{
+  "state": "OH",
+  "name": "Ohio",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "codes.ohio.gov as updated by LSC through Senate Bill 293 (136th GA, eff. March 20, 2026) and House Bill 96 (136th GA, eff. Sept 30, 2025); pages 'Last updated' up to January 9, 2026",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "Ohio Rev. Code 1.14",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-1.14",
+    "quote": "The time within which an act is required by law to be done shall be computed by excluding the first and including the last day; except that, when the last day falls on Sunday or a legal holiday, the act may be done on the next succeeding day that is not Sunday or a legal holiday.",
+    "notes": "Rollover is only for SUNDAY or a legal holiday, not Saturday (a Saturday last day does not roll unless the office is closed: 'When a public office in which an act, required by law, is to be performed is closed to the public for the entire day that constitutes the last day for doing the act ... the act may be performed on the next succeeding day that is not a Sunday or a legal holiday'). R.C. 1.14 is a general Revised Code provision ('by law'), so it applies to Title 35 absent a contrary provision; no Title 35 provision displacing it was found in the sections read."
+  },
+  "holidays": [
+    {
+      "name": "Veterans' day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday; no Saturday rule",
+      "citation": "Ohio Rev. Code 1.14(I)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1.14"
+    },
+    {
+      "name": "Thanksgiving day",
+      "rule": "4th Thu Nov",
+      "observed": "none",
+      "citation": "Ohio Rev. Code 1.14(J)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1.14"
+    },
+    {
+      "name": "Christmas day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday; no Saturday rule",
+      "citation": "Ohio Rev. Code 1.14(K)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1.14"
+    },
+    {
+      "name": "New Year's day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday; no Saturday rule",
+      "citation": "Ohio Rev. Code 1.14(A)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1.14"
+    },
+    {
+      "name": "Any day appointed by the governor or the President as a holiday",
+      "rule": "ad hoc",
+      "observed": "none",
+      "citation": "Ohio Rev. Code 1.14(L)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-1.14"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Domestic absent voter's ballots must be delivered to the board by close of polls on election day",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3509.05(D)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3509.05",
+      "quote": "Except as otherwise provided in section 3511.11 of the Revised Code, all envelopes containing marked absent voter's ballots shall be delivered to the office of the board not later than the close of the polls on the day of an election.",
+      "verified": true,
+      "notes": "S.B. 293 (136th GA, eff. March 20, 2026) eliminated the post-election receipt window (H.B. 458 of 2022 had set it at the fourth day after the election)."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "UOCAVA ballots received by mail through the fourth day after election day (counted on the fifth day)",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "identification envelope signed by close of polls",
+      "citation": "Ohio Rev. Code 3511.11(B), (C)(2)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3511.11",
+      "quote": "a uniformed services or overseas absent voter's ballot that is received by mail after the close of the polls on election day through the fourth day after the election day shall be processed and counted on the fifth day after the election day at the office of the board of elections",
+      "verified": true,
+      "notes": "(C)(2): ballots 'received after the fourth day following the election' shall not be counted."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Provisional voters provide photo ID / required information within four days after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3505.181(B)(7)(b)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3505.181",
+      "quote": "the individual who cast that ballot, within four days after the day of the election, shall appear at the office of the board of elections and provide photo identification.",
+      "verified": true,
+      "notes": "Same four-day window for challenged voters (3505.181(B)(8)) and proof of citizenship (3505.182, 3505.183)."
+    },
+    {
+      "id": "absentee_cure",
+      "label": "Absent voter cures defective identification envelope statement by fourth day after election",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3509.06(D)(3)(b); 3509.07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3509.06",
+      "quote": "the voter must provide the necessary information to the board of elections in writing and on a form prescribed by the secretary of state not later than the fourth day after the day of the election.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "county_canvass",
+      "label": "County board completes official canvass (begins day 5-15, completes by day 21)",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt",
+        "provisional_cure",
+        "absentee_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 21,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3505.32(A)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3505.32",
+      "quote": "The board shall complete the canvass not later than the twenty-first day after the day of the election. Eighty-one days after the day of the election, the canvass of election returns shall be deemed final, and no amendments to the canvass may be made after that date.",
+      "verified": true,
+      "notes": "Canvass begins 'not earlier than the fifth day or later than the fifteenth day after a general or special election'."
+    },
+    {
+      "id": "county_abstract",
+      "label": "County board declares results and promptly certifies abstracts (Form No. 1 = President) to Secretary of State",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "Thereupon the board shall promptly certify abstracts"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3505.33",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3505.33",
+      "quote": "Thereupon the board shall promptly certify abstracts of the results of such elections within its county, in such forms as the secretary of state prescribes. ... Form No. 1. An abstract of the votes cast for the office of president and vice-president of the United States.",
+      "verified": true,
+      "notes": "No fixed day; 'promptly'. Solver may treat as same day as county_canvass."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Secretary of State canvasses abstracts and declares statewide results (time fixed not later than 10 days after all abstracts received)",
+      "kind": "admin",
+      "after": [
+        "county_abstract"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_abstract",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3505.35(A)",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3505.35",
+      "quote": "When the secretary of state has received from the board of elections of every county in the state Form No. 2, as provided for in section 3505.33 of the Revised Code, the secretary of state shall promptly fix the time and place for the canvass of such abstracts, and the time fixed shall not be later than ten days after such abstracts have been received",
+      "verified": true,
+      "notes": "Textually keyed to Form No. 2 (which does NOT include President); no statute read expressly directs a state canvass of Form No. 1 (President). See conflicts. Worst case E+21+10 = E+31."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic statewide recount (margin < 0.25%): must be completed 6 days before electors meet",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "min_of",
+        "options": [
+          {
+            "type": "federal",
+            "rule": "6 days before electors meet"
+          },
+          {
+            "type": "none",
+            "semantics": "start fixed 'not later than ten days after the day upon which ... such declaration is made' (3515.03); no completion deadline other than 3515.041"
+          }
+        ]
+      },
+      "presidential_specific": false,
+      "conditional": "statewide margin does not exceed one-fourth of one per cent of total vote (R.C. 3515.011); losing candidate may file written request to stop",
+      "citation": "Ohio Rev. Code 3515.011; 3515.03; 3515.041",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3515.041",
+      "quote": "As required by 3 U.S.C. 5, any recount of votes conducted under this chapter for the election of presidential electors shall be completed not later than six days before the time fixed under federal law for the meeting of those presidential electors.",
+      "verified": true,
+      "notes": "3515.011: 'If the number of votes cast in any statewide election for the declared winning ... candidate ... does not exceed the number of votes cast for the declared defeated ... candidate ... by a margin of one-fourth of one per cent or more of the total vote, the secretary of state shall order a recount'."
+    },
+    {
+      "id": "recount_request",
+      "label": "Application for recount of statewide race filed within 5 days after SOS declares results",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3515.02",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3515.02",
+      "quote": "If the nomination or the candidacy for election, or the question or issue, concerning which a recount is applied for was submitted to electors throughout the entire state, the application shall be filed within five days after the day upon which the secretary of state declares the results of such election.",
+      "verified": true,
+      "notes": "Applicants are county-by-county (3515.01, filed with each county board)."
+    },
+    {
+      "id": "recount_start",
+      "label": "Board fixes time for recount not later than 10 days after application filed",
+      "kind": "admin",
+      "after": [
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_request",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3515.03",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3515.03",
+      "quote": "the board shall promptly fix the time, method, and the place at which the recount will be made, which time shall be not later than ten days after the day upon which such application is filed or such declaration is made.",
+      "verified": true,
+      "notes": "Notice by certified mail 'not later than the fifth day before the day fixed for the commencement of the recount'."
+    },
+    {
+      "id": "recount_complete",
+      "label": "Requested recount for presidential electors completed",
+      "kind": "admin",
+      "after": [
+        "recount_start"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "only if recount applied for",
+      "citation": "Ohio Rev. Code 3515.041",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3515.041",
+      "quote": "As required by 3 U.S.C. 5, any recount of votes conducted under this chapter for the election of presidential electors shall be completed not later than six days before the time fixed under federal law for the meeting of those presidential electors.",
+      "verified": true,
+      "notes": "Conflicts with the 3515.02/3515.03 timeline in the worst case (see conflicts)."
+    },
+    {
+      "id": "recount_amended_declaration",
+      "label": "County amended abstract and SOS amended statewide declaration after recount",
+      "kind": "admin",
+      "after": [
+        "recount_complete",
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "the board of elections shall promptly prepare and certify an amended abstract"
+      },
+      "presidential_specific": false,
+      "conditional": "only if recount held",
+      "citation": "Ohio Rev. Code 3515.05",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3515.05",
+      "quote": "If the nomination, election, or question or issue concerning which a recount was made was submitted to electors throughout the entire state, the secretary of state shall canvass all amended abstracts received from the board of each county in the state in which a recount was made, and shall make an amended declaration of the results",
+      "verified": true,
+      "notes": "No deadline for the SOS amended declaration."
+    },
+    {
+      "id": "sos_elector_certificates",
+      "label": "SOS mails certificate of election to each presidential elector immediately on completion of canvass",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "immediately upon the completion of the canvass of election returns"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3505.39",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3505.39",
+      "quote": "The secretary of state shall immediately upon the completion of the canvass of election returns mail to each presidential elector so elected a certificate of his election and shall notify him to attend, at a place in the state capitol which the secretary of state shall select, at twelve noon on the day designated by the congress of the United States",
+      "verified": true,
+      "notes": "3505.38 (general certificates of election) says certificates issue 'after the time within which applications may be made for recounts of votes has expired, and after recounts of votes which have been applied for are completed', but 3505.39 ('immediately') is the specific presidential-elector provision."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_complete",
+        "recount_auto",
+        "recount_amended_declaration"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "3 U.S.C. 5(a)(1) (no Ohio statute found)",
+      "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title3-section5&num=0&edition=prelim",
+      "quote": "Not later than the date that is 6 days before the time fixed for the meeting of the electors, the executive of each State shall issue a certificate of ascertainment of appointment of electors, under and in pursuance of the laws of such State providing for such appointment and ascertainment enacted prior to election day",
+      "verified": true,
+      "notes": "No Ohio Revised Code section assigning the certificate of ascertainment to the governor was found in Chapters 3505/3515 or by web search; the 2024 Ohio certificate (archives.gov) recites that the governor acts 'Pursuant to the Laws of the United States'. [Project lead: flagged federal_only: no state statute dates this act; the E+36 date is federal (3 U.S.C. 5(a)(1)). The state-law worst case treats it as having no state deadline.]",
+      "federal_only": true
+    },
+    {
+      "id": "elector_reminder",
+      "label": "SOS reminds each elector by letter ten days before the meeting",
+      "kind": "admin",
+      "after": [
+        "sos_elector_certificates"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "10 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3505.39",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3505.39",
+      "quote": "The secretary of state, ten days prior to such meeting, shall by letter remind each such elector of the meeting to be held for casting the vote of the state for president and vice-president of the United States.",
+      "verified": true,
+      "notes": "E+32; can precede the latest-permitted state canvass/recount completion."
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors meet at noon in the state capitol on the day designated by Congress",
+      "kind": "admin",
+      "after": [],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "Ohio Rev. Code 3505.39",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-3505.39",
+      "quote": "at twelve noon on the day designated by the congress of the United States, a meeting of the state's presidential electors for the purpose of discharging the duties enjoined on them by the constitution of the United States.",
+      "verified": true,
+      "notes": "R.C. 3505.39 does not condition the meeting on the governor's certificate."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "Ohio Rev. Code 3515.08(A): 'The nomination or election of any person to any federal office, including the office of elector for president and vice president and the office of member of congress, shall not be subject to a contest of election conducted under this chapter. Contests of the nomination or election of any person to any federal office shall be conducted in accordance with the applicable provisions of federal law.'",
+  "worst_case_notes": "No state election contest exists for presidential electors (3515.08(A)). Longest chain: E -> UOCAVA receipt E+4 / cures E+4 -> county canvass complete E+21 (3505.32) -> abstracts 'promptly' (3505.33, no fixed day) -> SOS canvass time fixed not later than 10 days after all abstracts received: E+31 (3505.35) -> recount application within 5 days: E+36 (3515.02) -> recount start not later than 10 days after application: E+46 (3515.03) -> but 3515.041 caps completion at 6 days before electors meet = E+36. Governor certificate: federal E+36 (no state statute). For E = 2028-11-07: county canvass 2028-11-28, SOS canvass 2028-12-08, recount application 2028-12-13, recount start up to 2028-12-23, certificate due 2028-12-13, electors meet 2028-12-19. The statutory recount pipeline therefore can only fit by compressing the 10-day start window and/or the SOS canvass; if the SOS uses the full 10 days the 5-day application window ends on E+36, the same day the recount must be complete. R.C. 1.14 rollover (Sunday/holiday) can push the application window one day later.",
+  "conflicts": [
+    {
+      "description": "Recount timeline vs. presidential recount completion cap: the recount application window (5 days after SOS declaration, which may be E+31) can close on E+36 and the recount may be scheduled up to 10 days after filing (E+46), yet 3515.041 requires completion by 6 days before the electors meet (E+36). Automatic recount: declaration at E+31 permits start at E+41, after the E+36 cap.",
+      "citations": [
+        "Ohio Rev. Code 3505.35(A)",
+        "Ohio Rev. Code 3515.02",
+        "Ohio Rev. Code 3515.03",
+        "Ohio Rev. Code 3515.041"
+      ],
+      "quotes": [
+        "the time fixed shall not be later than ten days after such abstracts have been received by the secretary of state from all counties.",
+        "the application shall be filed within five days after the day upon which the secretary of state declares the results of such election.",
+        "which time shall be not later than ten days after the day upon which such application is filed or such declaration is made.",
+        "any recount of votes conducted under this chapter for the election of presidential electors shall be completed not later than six days before the time fixed under federal law for the meeting of those presidential electors."
+      ]
+    },
+    {
+      "description": "Stale federal reference: 3515.041 (2006) says its 6-day completion rule is 'As required by 3 U.S.C. 5', i.e. the pre-ECRA safe-harbor text. Amended 3 U.S.C. 5 no longer imposes a recount-completion requirement (it sets the certificate deadline). The 6-day figure coincidentally equals the ECRA certificate deadline (E+36), so the date still matches, but the stated legal basis is obsolete.",
+      "citations": [
+        "Ohio Rev. Code 3515.041"
+      ],
+      "quotes": [
+        "As required by 3 U.S.C. 5, any recount of votes conducted under this chapter for the election of presidential electors shall be completed not later than six days before the time fixed under federal law for the meeting of those presidential electors."
+      ]
+    },
+    {
+      "description": "Presidential electors are excluded from state election contests and routed to 'applicable provisions of federal law' (enacted 2006). Federal law (as amended by ECRA) provides no contest procedure for the popular election of electors (3 U.S.C. 5(d) only provides expedited review of actions concerning the issuance/transmission of the certificate), so Ohio has no state forum to contest the elector election itself; 'judicial relief' under 3 U.S.C. 5(c)(1)(B) could arise only from other actions (e.g. mandamus).",
+      "citations": [
+        "Ohio Rev. Code 3515.08(A)"
+      ],
+      "quotes": [
+        "The nomination or election of any person to any federal office, including the office of elector for president and vice president and the office of member of congress, shall not be subject to a contest of election conducted under this chapter. Contests of the nomination or election of any person to any federal office shall be conducted in accordance with the applicable provisions of federal law."
+      ]
+    },
+    {
+      "description": "State canvass gap: the SOS canvass statute is keyed only to Form No. 2 (state offices, U.S. Senate/House, statewide issues), while the presidential abstract is Form No. 1. No section read expressly directs the SOS to canvass Form No. 1 or sets a deadline for declaring the presidential result, yet the recount window (3515.02) and the elector certificates (3505.39) run from that declaration/canvass.",
+      "citations": [
+        "Ohio Rev. Code 3505.33",
+        "Ohio Rev. Code 3505.35(A)",
+        "Ohio Rev. Code 3505.39"
+      ],
+      "quotes": [
+        "Form No. 1. An abstract of the votes cast for the office of president and vice-president of the United States.",
+        "When the secretary of state has received from the board of elections of every county in the state Form No. 2, as provided for in section 3505.33 of the Revised Code, the secretary of state shall promptly fix the time and place for the canvass of such abstracts"
+      ]
+    },
+    {
+      "description": "Canvass finality date after the electors meet: the county canvass may be amended until E+81 unless the SOS sets an earlier date 'if so required by federal law'; E+81 is well after the E+36 certificate deadline and E+42 meeting.",
+      "citations": [
+        "Ohio Rev. Code 3505.32(A)"
+      ],
+      "quotes": [
+        "Eighty-one days after the day of the election, the canvass of election returns shall be deemed final, and no amendments to the canvass may be made after that date. The secretary of state may specify an earlier date upon which the canvass of election returns shall be deemed final"
+      ]
+    },
+    {
+      "description": "Minor stale number after H.B. 458: the provisional-ID cure window is four days, but the board may not examine affirmations of voters who must supply ID 'until the eighth day after the day of the election' (a remnant of the former 7-day window). Not date-breaking for electors.",
+      "citations": [
+        "Ohio Rev. Code 3505.181(B)(7)(b)",
+        "Ohio Rev. Code 3505.183(G)(2)"
+      ],
+      "quotes": [
+        "within four days after the day of the election, shall appear at the office of the board of elections and provide photo identification.",
+        "until the individual does so or until the eighth day after the day of the election, whichever is earlier."
+      ]
+    },
+    {
+      "description": "General certificate-of-election rule waits for recounts, but presidential elector certificates issue 'immediately upon the completion of the canvass'.",
+      "citations": [
+        "Ohio Rev. Code 3505.38",
+        "Ohio Rev. Code 3505.39"
+      ],
+      "quotes": [
+        "Such certificates of election shall be issued by such election officials after the time within which applications may be made for recounts of votes has expired, and after recounts of votes which have been applied for are completed.",
+        "The secretary of state shall immediately upon the completion of the canvass of election returns mail to each presidential elector so elected a certificate of his election"
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "H.B. 458 (134th GA)",
+      "year": 2023,
+      "summary": "Effective April 7, 2023: mail-ballot receipt window cut from 10 to 4 days after election; provisional ID and absentee cure windows cut from 7 to 4 days; UOCAVA ballots counted if received through the fourth day.",
+      "citation": "Ohio Rev. Code 3509.05, 3509.06, 3509.07, 3511.11, 3505.181-.183"
+    },
+    {
+      "act": "H.B. 33 (135th GA)",
+      "year": 2023,
+      "summary": "Amended 3505.32 (canvass begins not earlier than 5th / not later than 15th day; complete by 21st day) and 3509.05.",
+      "citation": "Ohio Rev. Code 3505.32"
+    },
+    {
+      "act": "H.B. 101 (135th GA)",
+      "year": 2024,
+      "summary": "Amended 3505.33 and 3505.35 (state canvass of Form No. 2 abstracts).",
+      "citation": "Ohio Rev. Code 3505.33, 3505.35"
+    },
+    {
+      "act": "H.B. 96 (136th GA)",
+      "year": 2025,
+      "summary": "Amended 3505.33 and 3505.38 (effective Sept 30, 2025).",
+      "citation": "Ohio Rev. Code 3505.33, 3505.38"
+    },
+    {
+      "act": "S.B. 293 (136th GA)",
+      "year": 2026,
+      "summary": "Effective March 20, 2026: domestic absent voter's ballots must be received by close of polls on election day (no post-election grace period); amended provisional-ballot sections.",
+      "citation": "Ohio Rev. Code 3509.05(D), 3505.181-.183"
+    }
+  ],
+  "open_questions": [
+    "No Ohio statute found that directs the governor to issue the certificate of ascertainment or sets its timing; practice relies on federal law.",
+    "Which statute governs the SOS canvass/declaration of the presidential (Form No. 1) result is unclear from the text read (3505.35 refers only to Form No. 2).",
+    "Whether a court could entertain any action contesting the elector result (e.g. mandamus or a federal action) given 3515.08(A); none has a statutory timeline.",
+    "Ohio Rev. Code 3515.15 contest appeal (20 days) and 3515.09-.10 contest timing exist but do not apply to presidential electors (3515.08(A))."
+  ]
+}

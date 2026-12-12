@@ -1,0 +1,464 @@
+{
+  "state": "AZ",
+  "name": "Arizona",
+  "coverage": "full",
+  "retrieved": "2026-12-12",
+  "law_current_through": "A.R.S. as displayed on azleg.gov on 2026-12-12 (includes Laws 2024, Ch. 1 / HB 2785; 2026 SB 1003 engrossed text found but no evidence of enactment; azleg 16-642 text unchanged)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "next_business_day",
+    "applies_to_election_code": true,
+    "citation": "A.R.S. § 1-243(A); A.R.S. § 1-303",
+    "url": "https://www.azleg.gov/ars/1/00243.htm",
+    "quote": "the time in which an act is required to be done shall be computed by excluding the first day and including the last day, unless the last day is a holiday, and then it is also excluded. [1-303:] ...and the day or the last day thereof falls on a holiday, it may be performed on the next ensuing business day with effect as though performed on the appointed day.",
+    "notes": "General title-1 rule; no election-code-specific override found. Under A.R.S. 1-301 'holidays' include every Sunday but NOT Saturday, so a statutory last day falling on a Saturday does not roll over under 1-243/1-303 (court rules, e.g. Ariz. R. Civ. P. 6, may differ for court filings; not researched)."
+  },
+  "holidays": [
+    {
+      "name": "Sunday",
+      "rule": "every Sunday",
+      "observed": "n/a",
+      "citation": "A.R.S. § 1-301(A)(1)",
+      "url": "https://www.azleg.gov/ars/1/00301.htm"
+    },
+    {
+      "name": "Veterans' Day",
+      "rule": "11-11",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "A.R.S. § 1-301(A)(15), (B), (C)",
+      "url": "https://www.azleg.gov/ars/1/00301.htm"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "rule": "4th Thu Nov",
+      "observed": "none needed",
+      "citation": "A.R.S. § 1-301(A)(16)",
+      "url": "https://www.azleg.gov/ars/1/00301.htm"
+    },
+    {
+      "name": "Christmas Day",
+      "rule": "12-25",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "A.R.S. § 1-301(A)(17), (B), (C)",
+      "url": "https://www.azleg.gov/ars/1/00301.htm"
+    },
+    {
+      "name": "New Year's Day",
+      "rule": "01-01",
+      "observed": "if Sunday then Monday; if Saturday then Friday",
+      "citation": "A.R.S. § 1-301(A)(2), (B), (C)",
+      "url": "https://www.azleg.gov/ars/1/00301.htm"
+    }
+  ],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Early (mail) ballots must be received by county recorder or deposited at a polling place",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. § 16-548(A)",
+      "url": "https://www.azleg.gov/ars/16/00548.htm",
+      "quote": "In order to be counted and valid, the ballot must be received by the county recorder or other officer in charge of elections or deposited at any polling place in the county no later than 7:00 p.m. on election day.",
+      "verified": true,
+      "notes": "See also A.R.S. 16-547(A) ('not later than 7:00 p.m. on election day')."
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "UOCAVA ballots: same 7:00 p.m. election-day receipt deadline (no separate post-election window found)",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. § 16-548(A), (B); § 16-543(B)",
+      "url": "https://www.azleg.gov/ars/16/00548.htm",
+      "quote": "the ballot must be received by the county recorder or other officer in charge of elections or deposited at any polling place in the county no later than 7:00 p.m. on election day.",
+      "verified": true,
+      "notes": "16-548(B) addresses overseas/US-service early voters' affidavit witnessing only; 16-543(B) allows electronic return as prescribed by the SOS manual. No statutory extension for UOCAVA receipt found."
+    },
+    {
+      "id": "provisional_cure",
+      "label": "Signature cure for early ballots and ID for conditional provisional ballots (federal-office elections)",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 5,
+        "unit": "business",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "Elections in 2024-2026: session law (Laws 2024, Ch. 1, Sec. 22) substituted 'fifth calendar day'; from 2027 on the codified 'fifth business day' applies.",
+      "citation": "A.R.S. § 16-550(A)",
+      "url": "https://www.azleg.gov/ars/16/00550.htm",
+      "quote": "The county recorder or other officer in charge of elections shall allow signatures to be corrected not later than the fifth business day after a primary, general or special election that includes a federal office ... If the ballot is a conditional provisional ballot, the voter shall provide proof of identification ... not later than the fifth business day after a primary, general or special election that includes a federal office",
+      "verified": true,
+      "notes": "Nov 2028: E=Tue Nov 7; Sat Nov 11 is Veterans Day; Fri Nov 10 is the observed Veterans Day (1-301(C)), so the 5th business day = Wed Nov 15 (E+8)."
+    },
+    {
+      "id": "provisional_verification",
+      "label": "County verifies provisional ballots (signature roster comparison)",
+      "kind": "admin",
+      "after": [
+        "provisional_cure"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. § 16-584(D)",
+      "url": "https://www.azleg.gov/ars/16/00584.htm",
+      "quote": "Within five calendar days after a primary, general or special election that includes an election for a federal office and within three business days after any other election or not later than the time at which challenged early voting ballots are resolved, the signature shall be compared to the precinct signature roster",
+      "verified": true,
+      "notes": "Alternative 'or not later than the time at which challenged early voting ballots are resolved' makes the effective limit ambiguous; see conflicts. [Dependency on provisional_cure added by the project lead to encode the conflict recorded in \"conflicts\" (16-584(D) vs 16-550(A)); it applies to conditional-provisional ballots whose voters supply ID.]"
+    },
+    {
+      "id": "county_canvass",
+      "label": "County board of supervisors canvasses general election",
+      "kind": "admin",
+      "after": [
+        "provisional_cure",
+        "provisional_verification"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "third Thursday after the election"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. § 16-642(A)(1)(b), (C)",
+      "url": "https://www.azleg.gov/ars/16/00642.htm",
+      "quote": "The governing board of a county shall meet and canvass as follows: ... (b) For the general election, not later than the third Thursday after the election. ... The subsection does not apply to the county board of supervisors' canvass of the primary and general election.",
+      "verified": true,
+      "notes": "Amended by Laws 2024, Ch. 1 (HB 2785) Sec. 13. Postponement provision (C) expressly inapplicable to county general-election canvass. 2028: Thu Nov 23 = Thanksgiving (holiday; 'not later than' a fixed day -- rollover under 1-303 would push to Fri Nov 24, unclear)."
+    },
+    {
+      "id": "recount_auto_certify",
+      "label": "SOS certifies facts requiring automatic recount to Maricopa County Superior Court",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "county_canvass",
+        "n": 1,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "only if margin between top two <= 0.5% of votes cast for both (A.R.S. 16-661(A))",
+      "citation": "A.R.S. § 16-662; § 16-661(A)",
+      "url": "https://www.azleg.gov/ars/16/00662.htm",
+      "quote": "the secretary of state, within twenty-four hours after the last county canvass or the last day for county canvasses prescribed by section 16-642, whichever is earlier, shall, in the case of an office to be filled by electors of the entire state, ... certify the facts requiring the recount to the superior court in Maricopa county.",
+      "verified": true,
+      "notes": "16-661(A): 'less than or equal to one-half of one percent of the number of votes cast for both such candidates'. No candidate-requested recount exists in Arizona statute."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Court-ordered automatic recount conducted and result determined by court",
+      "kind": "court",
+      "after": [
+        "recount_auto_certify"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "court 'shall promptly make and enter an order requiring a recount'; L&A test within 2 calendar days of order; no completion deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "only if margin <= 0.5%",
+      "citation": "A.R.S. §§ 16-663(A), 16-664(D), 16-665(A)",
+      "url": "https://www.azleg.gov/ars/16/00663.htm",
+      "quote": "The superior court to which the facts requiring a recount are certified shall promptly make and enter an order requiring a recount of the votes cast for such office ... The recount shall be conducted in accordance with the laws pertaining to contests of elections. [16-665(A):] The result of the recount shall be presented to the court, and the court shall then announce the result and make and enter an order setting forth its determination.",
+      "verified": true,
+      "notes": "16-664(D): 'not more than two calendar days after the court orders a recount' (logic & accuracy test only). No statutory completion date for the recount or the court determination."
+    },
+    {
+      "id": "state_canvass",
+      "label": "Secretary of State canvasses general election (statewide canvass, in presence of governor and AG)",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "third Monday after the election"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. § 16-642(A)(2)(b); § 16-648(A)",
+      "url": "https://www.azleg.gov/ars/16/00642.htm",
+      "quote": "The secretary of state shall canvass as follows: ... (b) For the general election, not later than the third Monday after the election. [16-648(A):] On the third Monday following a general election, the secretary of state, in the presence of the governor and the attorney general, shall canvass all offices",
+      "verified": true,
+      "notes": "16-642 says 'not later than' while 16-648(A) says 'On' the third Monday (see conflicts). 16-212(B): electors vote per 'the statewide canvass'. The statewide canvass is not expressly made to wait for a pending automatic recount."
+    },
+    {
+      "id": "contest_file",
+      "label": "Elector files statement of contest of state election (presidential electors)",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. § 16-673(A); § 16-672(A)",
+      "url": "https://www.azleg.gov/ars/16/00673.htm",
+      "quote": "The elector contesting a state election shall, within five days after completion of the canvass of the election and declaration of the result thereof by the secretary of state or by the governor, file in the court in which the contest is commenced a statement in writing",
+      "verified": true,
+      "notes": "Presidential electors treated as 'state office' contests (cf. Ward v. Jackson, 2020; not researched here). E+20+5 = E+25, a Saturday for a Tuesday election; Saturday is not a 'holiday' under 1-301, so no rollover under 1-243."
+    },
+    {
+      "id": "contest_answer",
+      "label": "Contestee answers within 5 days after service of summons",
+      "kind": "party",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "'within five days after service of the summons, exclusive of the day of service' -- no statutory deadline for service itself"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. § 16-675(A)",
+      "url": "https://www.azleg.gov/ars/16/00675.htm",
+      "quote": "the clerk of the superior court shall issue a summons to be served on the contestee as summons in civil actions are served, except it shall require the contestee to file an answer to the statement with the clerk of the court within five days after service of the summons, exclusive of the day of service.",
+      "verified": true,
+      "notes": "Hearing deadline in 16-676(A) runs from filing, not service, so it caps the trial timeline regardless."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Contest hearing set not later than 10 days after filing, continuable up to 5 days",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 15,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "15 = 10 days + max 5-day continuance for good cause",
+      "citation": "A.R.S. § 16-676(A)",
+      "url": "https://www.azleg.gov/ars/16/00676.htm",
+      "quote": "the court shall set a time for the hearing of the contest, not later than ten days after the date on which the statement of contest was filed, which may be continued for not to exceed five days for good cause shown.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "Trial court findings and judgment within 5 days after submission",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_hearing",
+        "n": 5,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "anchor is 'submission' of the case, which follows the hearing; hearing length itself unbounded ('shall continue in session')",
+      "citation": "A.R.S. § 16-676(B)",
+      "url": "https://www.azleg.gov/ars/16/00676.htm",
+      "quote": "The court shall continue in session to hear and determine all issues arising in contested elections. After hearing the proofs and allegations of the parties, and within five days after the submission thereof, the court shall file its findings and immediately thereafter shall pronounce judgment, either confirming or annulling and setting aside the election.",
+      "verified": true,
+      "notes": "Worst case (hearing starts on its last permitted day, submitted same day): E+25+15+5 = E+45."
+    },
+    {
+      "id": "contest_appeal_file",
+      "label": "Appeal of contest judgment",
+      "kind": "party",
+      "after": [
+        "contest_decision"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no election-specific appeal deadline found in Title 16 article 12; general appellate rules apply (not researched)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "A.R.S. Title 16, ch. 4, art. 12 (§§ 16-672 to 16-678) -- no appeal provision",
+      "url": "https://www.azleg.gov/ars/16/00676.htm",
+      "quote": "If in an election contest it appears that a person other than the contestee has the highest number of legal votes, the court shall declare that person elected and that the certificate of election of the person whose office is contested is of no further legal force or effect.",
+      "verified": true,
+      "notes": "Quote is the last provision of 16-676; no statute fixes appeal filing or appellate decision deadlines."
+    },
+    {
+      "id": "contest_appeal_decision",
+      "label": "Arizona Supreme Court / Court of Appeals decision on contest appeal",
+      "kind": "court",
+      "after": [
+        "contest_appeal_file"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no statutory deadline"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "none found",
+      "url": "https://www.azleg.gov/ars/16/00676.htm",
+      "quote": "",
+      "verified": false,
+      "notes": "No statute found."
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "A.R.S. § 16-212(B) (only state hook); 3 U.S.C. § 5(a)(1)",
+      "url": "https://www.azleg.gov/ars/16/00212.htm",
+      "quote": "After the secretary of state issues the statewide canvass containing the results of a presidential election, the presidential electors of this state shall cast their electoral college votes for the candidate for president and the candidate for vice president who jointly received the highest number of votes in this state as prescribed in the canvass.",
+      "verified": true,
+      "notes": "No Arizona statute found that directs the governor to issue the 3 U.S.C. 5 certificate or sets its date; timing rests on federal law. No statute says whether it waits for a pending recount or contest. [Project lead: flagged federal_only: no state statute dates this act; the E+36 date is federal (3 U.S.C. 5(a)(1)). The state-law worst case treats it as having no state deadline.]",
+      "federal_only": true
+    },
+    {
+      "id": "electors_meet",
+      "label": "Electors meet and vote",
+      "kind": "admin",
+      "after": [
+        "governor_certificate"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "electors meeting"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "A.R.S. § 16-212(B); 3 U.S.C. § 7",
+      "url": "https://www.azleg.gov/ars/16/00212.htm",
+      "quote": "After the secretary of state issues the statewide canvass containing the results of a presidential election, the presidential electors of this state shall cast their electoral college votes",
+      "verified": true,
+      "notes": "No Arizona statute found fixing the date/place of the electors' meeting (2026 SB 1141 proposed to address meeting attendance; enactment not verified)."
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": false,
+  "contest_blocks_citation": "No Arizona statute conditions the governor's certificate on contest resolution; A.R.S. 16-650 lets a court order enjoin SOS certificates of election ('unless enjoined from so doing by an order of court'), which is the only statutory blocking mechanism found.",
+  "worst_case_notes": "Tuesday election E. County canvass by 3rd Thursday (E+16); if margin <= 0.5%, SOS certifies to Maricopa Superior Court within 24 h (E+17); recount has no completion deadline ('promptly'). SOS statewide canvass on/not later than 3rd Monday (E+20). Contest statement within 5 days after canvass declaration (E+25, Saturday, no rollover); hearing not later than 10 days after filing (E+35) plus up to 5-day continuance (E+40); findings/judgment within 5 days after submission (E+45). Appeal: no statutory deadline. Thus the statutory trial-court contest timeline alone can end at E+45, after the E+36 certificate deadline, after the E+41 'judicial relief prior to the meeting' cutoff, and after the E+42 meeting. If the contest window is anchored to a post-recount 'declaration of the result', the chain is unbounded. 2028: E=Nov 7; canvass Nov 27; contest filed Dec 2; hearing by Dec 12 (+5 -> Dec 17, Sunday -> Dec 18); judgment by ~Dec 22-23; electors meet Dec 19.",
+  "conflicts": [
+    {
+      "description": "Contest trial timeline can extend past the federal dates: filing up to E+25, hearing up to E+40 (with continuance), judgment up to 5 days after submission (E+45). No presidential-specific override exists to finish contests before E+36/E+41.",
+      "citations": [
+        "A.R.S. § 16-673(A)",
+        "A.R.S. § 16-676(A)",
+        "A.R.S. § 16-676(B)",
+        "A.R.S. § 16-642(A)(2)(b)"
+      ],
+      "quotes": [
+        "within five days after completion of the canvass of the election and declaration of the result thereof by the secretary of state or by the governor",
+        "not later than ten days after the date on which the statement of contest was filed, which may be continued for not to exceed five days for good cause shown",
+        "within five days after the submission thereof, the court shall file its findings and immediately thereafter shall pronounce judgment"
+      ]
+    },
+    {
+      "description": "Automatic recount has no completion deadline and the state canvass (E+20) is not stated to wait for it; the court's recount order directs certificates of election via SOS 'forthwith' whenever it comes, possibly after E+36.",
+      "citations": [
+        "A.R.S. § 16-663(A)",
+        "A.R.S. § 16-665(B)(2)"
+      ],
+      "quotes": [
+        "The superior court to which the facts requiring a recount are certified shall promptly make and enter an order requiring a recount",
+        "The secretary of state shall forthwith deliver to the candidate entitled thereto, as certified by the court, the certificate of election."
+      ]
+    },
+    {
+      "description": "Two provisions set the SOS general-election canvass date differently: 16-642 'not later than the third Monday' vs 16-648 'On the third Monday'.",
+      "citations": [
+        "A.R.S. § 16-642(A)(2)(b)",
+        "A.R.S. § 16-648(A)"
+      ],
+      "quotes": [
+        "For the general election, not later than the third Monday after the election.",
+        "On the third Monday following a general election, the secretary of state, in the presence of the governor and the attorney general, shall canvass all offices"
+      ]
+    },
+    {
+      "description": "Provisional ballot verification must occur 'within five calendar days' after a federal election, but conditional-provisional voters may supply ID through 'the fifth business day' (E+8 in 2028 because Veterans Day is observed Fri Nov 10), i.e. verification deadline can precede the cure deadline it depends on.",
+      "citations": [
+        "A.R.S. § 16-584(D)",
+        "A.R.S. § 16-550(A)"
+      ],
+      "quotes": [
+        "Within five calendar days after a primary, general or special election that includes an election for a federal office ... the signature shall be compared to the precinct signature roster",
+        "the voter shall provide proof of identification to the county recorder or other officer in charge of elections not later than the fifth business day after a primary, general or special election that includes a federal office"
+      ]
+    },
+    {
+      "description": "Session-law sunset: the 2024 fix shortening signature cure to the 'fifth calendar day' covers only 2024-2026 elections; for 2028+ the codified 'fifth business day' revives, while 16-584(D) provisional verification stays at five calendar days (see above).",
+      "citations": [
+        "Laws 2024, Ch. 1 (HB 2785), Sec. 22",
+        "A.R.S. § 16-550(A)"
+      ],
+      "quotes": [
+        "For a primary, general or special election in 2024, 2025 and 2026 that includes a federal office, the county recorder or other officer in charge of elections shall allow signatures to be corrected not later than the fifth calendar day after the election."
+      ]
+    }
+  ],
+  "post_2022_changes": [
+    {
+      "act": "Laws 2024, Ch. 1 (HB 2785, mirror of SB 1733), emergency, approved 2024-02-09",
+      "year": 2024,
+      "summary": "County general canvass 'not later than the third Thursday'; SOS 'not later than the third Monday'; no postponement of county canvass; SOS certifies recount facts within 24 h of last county canvass; recount hand count may start before machine recount ends; L&A test within 2 days of recount order; provisional verification 5 calendar days; 2024-2026-only 5-calendar-day signature cure.",
+      "citation": "https://www.azleg.gov/legtext/56leg/2R/laws/0001.pdf"
+    },
+    {
+      "act": "Laws 2022 (SB 1008)",
+      "year": 2022,
+      "summary": "Raised automatic recount margin to 0.5% (reflected in current 16-661; session law not separately retrieved).",
+      "citation": "A.R.S. § 16-661(A)"
+    }
+  ],
+  "open_questions": [
+    "2026 SB 1003 (canvass 'acknowledge without prejudice') and 2026 SB 1141 (electors meeting/vacancy): enactment status not verified; azleg statute text as of 2026-12-12 does not reflect either.",
+    "No statutory appeal deadline for election contests; Arizona appellate rules (ARCAP) and Supreme Court practice (e.g., Ward v. Jackson 2020) not researched.",
+    "Whether 'declaration of the result ... by the governor' in 16-673 could re-start the contest window after a court-ordered recount is unresolved by statute.",
+    "No Arizona statute found directing the governor's certificate of ascertainment or the date/place of the electors' meeting.",
+    "Laws 2022 SB 1008 (0.5% recount margin) session-law text not retrieved; current codified text verified."
+  ]
+}

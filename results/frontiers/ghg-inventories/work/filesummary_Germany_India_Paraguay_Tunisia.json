@@ -1,0 +1,1257 @@
+[
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1990,
+"nchecks": 1327,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1991,
+"nchecks": 1337,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000007,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1992,
+"nchecks": 1340,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1993,
+"nchecks": 1345,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000007,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1994,
+"nchecks": 1345,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23499.999999999996,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1995,
+"nchecks": 1369,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999993,
+"N2O": 264.99999999999994,
+"SF6": 23500.000000000004,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1996,
+"nchecks": 1369,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1997,
+"nchecks": 1369,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23499.999999999996,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1998,
+"nchecks": 1368,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.00000000000006,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 1999,
+"nchecks": 1368,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2000,
+"nchecks": 1368,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2001,
+"nchecks": 1368,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0,
+"NF3": 16099.999999999998
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2002,
+"nchecks": 1350,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.00000000000006,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2003,
+"nchecks": 1384,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2004,
+"nchecks": 1409,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.00000000000006,
+"SF6": 23500.000000000004,
+"NF3": 16099.999999999998
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2005,
+"nchecks": 1409,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2006,
+"nchecks": 1409,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2007,
+"nchecks": 1391,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000007,
+"N2O": 264.99999999999994,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2008,
+"nchecks": 1397,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23499.999999999996,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2009,
+"nchecks": 1394,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2010,
+"nchecks": 1397,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.00000000000006,
+"SF6": 23500.000000000004,
+"NF3": 16100.000000000002
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2011,
+"nchecks": 1394,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2012,
+"nchecks": 1397,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.000000000004,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2013,
+"nchecks": 1394,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2014,
+"nchecks": 1397,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.000000000004,
+"NF3": 16100.000000000002
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2015,
+"nchecks": 1393,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2016,
+"nchecks": 1393,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.00000000000006,
+"SF6": 23500.000000000004,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2017,
+"nchecks": 1393,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16099.999999999998
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2018,
+"nchecks": 1393,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2019,
+"nchecks": 1393,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2020,
+"nchecks": 1387,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2021,
+"nchecks": 1387,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.00000000000006,
+"SF6": 23500.000000000004,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2022,
+"nchecks": 1385,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2023,
+"nchecks": 1387,
+"nfind": 0,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0,
+"NF3": 16100.0
+}
+},
+{
+"party": "Germany",
+"sub": "CRT2026",
+"year": 2024,
+"nchecks": 1388,
+"nfind": 1,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0,
+"NF3": 16100.000000000002
+}
+},
+{
+"party": "India",
+"sub": "BTR1",
+"year": 2005,
+"nchecks": 1009,
+"nfind": 215,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "India",
+"sub": "BTR1",
+"year": 2020,
+"nchecks": 1044,
+"nfind": 210,
+"gwp": null,
+"ratios": {
+"CH4": 1.0,
+"N2O": 1.0,
+"SF6": 1.0
+}
+},
+{
+"party": "India",
+"sub": "BTR1",
+"year": 2021,
+"nchecks": 1036,
+"nfind": 210,
+"gwp": null,
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.8824671830272,
+"SF6": 1.0
+}
+},
+{
+"party": "India",
+"sub": "BTR1",
+"year": 2022,
+"nchecks": 1041,
+"nfind": 199,
+"gwp": null,
+"ratios": {
+"CH4": 28.000004727720025,
+"N2O": 264.899047099539,
+"SF6": 1.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1990,
+"nchecks": 624,
+"nfind": 67,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1991,
+"nchecks": 625,
+"nfind": 59,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1992,
+"nchecks": 625,
+"nfind": 64,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.000000000004
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1993,
+"nchecks": 617,
+"nfind": 54,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1994,
+"nchecks": 615,
+"nfind": 74,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1995,
+"nchecks": 617,
+"nfind": 70,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1996,
+"nchecks": 616,
+"nfind": 78,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1997,
+"nchecks": 634,
+"nfind": 74,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.000000000004
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1998,
+"nchecks": 633,
+"nfind": 71,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 1999,
+"nchecks": 633,
+"nfind": 71,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2000,
+"nchecks": 629,
+"nfind": 94,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2001,
+"nchecks": 627,
+"nfind": 91,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2002,
+"nchecks": 630,
+"nfind": 82,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2003,
+"nchecks": 626,
+"nfind": 84,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2004,
+"nchecks": 627,
+"nfind": 77,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2005,
+"nchecks": 614,
+"nfind": 76,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23499.999999999996
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2006,
+"nchecks": 594,
+"nfind": 77,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2007,
+"nchecks": 598,
+"nfind": 75,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.000000000004
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2008,
+"nchecks": 599,
+"nfind": 81,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2009,
+"nchecks": 598,
+"nfind": 80,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2010,
+"nchecks": 599,
+"nfind": 84,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2011,
+"nchecks": 598,
+"nfind": 78,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2012,
+"nchecks": 608,
+"nfind": 83,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2013,
+"nchecks": 608,
+"nfind": 74,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2014,
+"nchecks": 592,
+"nfind": 88,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2015,
+"nchecks": 598,
+"nfind": 81,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2016,
+"nchecks": 587,
+"nfind": 82,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2017,
+"nchecks": 604,
+"nfind": 82,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2018,
+"nchecks": 609,
+"nfind": 74,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 264.99999999999994,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2019,
+"nchecks": 606,
+"nfind": 80,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.000000000000004,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2020,
+"nchecks": 611,
+"nfind": 77,
+"gwp": "AR5",
+"ratios": {
+"CH4": 28.0,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Paraguay",
+"sub": "BTR1",
+"year": 2021,
+"nchecks": 610,
+"nfind": 83,
+"gwp": "AR5",
+"ratios": {
+"CH4": 27.999999999999996,
+"N2O": 265.0,
+"SF6": 23500.0
+}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1990,
+"nchecks": 1242,
+"nfind": 32,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1991,
+"nchecks": 1242,
+"nfind": 32,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1992,
+"nchecks": 1245,
+"nfind": 32,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1993,
+"nchecks": 1245,
+"nfind": 32,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1994,
+"nchecks": 1245,
+"nfind": 32,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1995,
+"nchecks": 1245,
+"nfind": 32,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1996,
+"nchecks": 1245,
+"nfind": 32,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1997,
+"nchecks": 1245,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1998,
+"nchecks": 1245,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 1999,
+"nchecks": 1245,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2000,
+"nchecks": 1245,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2001,
+"nchecks": 1245,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2002,
+"nchecks": 1245,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2003,
+"nchecks": 1245,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2004,
+"nchecks": 1242,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2005,
+"nchecks": 1248,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2006,
+"nchecks": 1248,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2007,
+"nchecks": 1254,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2008,
+"nchecks": 1254,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2009,
+"nchecks": 1254,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2010,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2011,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2012,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2013,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2014,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2015,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2016,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2017,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2018,
+"nchecks": 1257,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2019,
+"nchecks": 1254,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2020,
+"nchecks": 1254,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2021,
+"nchecks": 1254,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+},
+{
+"party": "Tunisia",
+"sub": "BTR1",
+"year": 2022,
+"nchecks": 1254,
+"nfind": 33,
+"gwp": null,
+"ratios": {}
+}
+]

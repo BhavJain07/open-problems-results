@@ -1,0 +1,15 @@
+== AWI cross-source consistency
+1994 CONFLICT {'23753.53': ['FR:1995-10-25', 'POMS-chart-1995', 'POMS-chart-1996', 'POMS-chart-1997', 'POMS-chart-1998', 'POMS-chart-1999', '...31'], '23132.67': ['FR:1995-10-25']}
+1995 CONFLICT {'23753.53': ['FR:1996-10-25'], '24705.66': ['FR:1996-10-25', 'POMS-chart-1996', 'POMS-chart-1997', 'POMS-chart-1998', 'POMS-chart-1999', 'POMS-chart-2000', '...30']}
+1996 CONFLICT {'25913.90': ['FR:1997-10-30', 'POMS-chart-1997', 'POMS-chart-1998', 'POMS-chart-1999', 'POMS-chart-2000', 'POMS-chart-2001', '...29'], '24705.66': ['FR:1997-10-30']}
+1997 CONFLICT {'27426.00': ['FR:1998-10-30', 'POMS-chart-1998', 'POMS-chart-1999', 'POMS-chart-2000', 'POMS-chart-2001', 'POMS-chart-2002', '...28'], '25913.90': ['FR:1998-10-30']}
+1998 CONFLICT {'28861.44': ['FR:1999-10-25', 'POMS-chart-1999', 'POMS-chart-2000', 'POMS-chart-2001', 'POMS-chart-2002', 'POMS-chart-2003', '...27'], '27426.00': ['FR:1999-10-25']}
+1999 CONFLICT {'30469.84': ['FR:2000-10-24', 'POMS-chart-2001', 'POMS-chart-2002', 'POMS-chart-2003', 'POMS-chart-2004', 'POMS-chart-2005', '...25'], '28861.44': ['FR:2000-10-24']}
+2000 CONFLICT {'32154.82': ['FR:2001-10-25', 'POMS-chart-2002', 'POMS-chart-2003', 'POMS-chart-2004', 'POMS-chart-2005', 'POMS-chart-2006', '...24'], '30469.84': ['FR:2001-10-25']}
+2001 CONFLICT {'32921.92': ['FR:2002-10-25', 'POMS-chart-2003', 'POMS-chart-2004', 'POMS-chart-2005', 'POMS-chart-2006', 'POMS-chart-2007', '...23'], '32154.82': ['FR:2002-10-25']}
+2002 CONFLICT {'32921.92': ['FR:2003-10-22'], '33252.09': ['FR:2003-10-22', 'FR:2004-10-26', 'POMS-chart-2004', 'POMS-chart-2005', 'POMS-chart-2006', 'POMS-chart-2007', '...23']}
+2009 CONFLICT {'40711.61': ['FR:2010-11-30', 'FR:2011-10-25', 'POMS-chart-2011', 'POMS-chart-2012', 'POMS-chart-2013', 'POMS-chart-2014', '...16'], '40934.93': ['FR:2010-10-26']}
+2016 CONFLICT {'48642.15': ['FR:2017-12-15', 'FR:2018-10-24', 'POMS-chart-2018', 'POMS-chart-2019', 'POMS-chart-2020', 'POMS-chart-2021', '...9'], '48664.73': ['FR:2017-10-30']}
+malformed POMS strings: [('2015', 2012, '44,321,.67'), ('2016', 2012, '44,321,.67'), ('2017', 2012, '44,321,.67'), ('2018', 2012, '44,321,.67'), ('2019', 2012, '44,321,.67'), ('2020', 2012, '44,321,.67'), ('2021', 2012, '44,321,.67'), ('2022', 2012, '44,321,.67'), ('2023', 2012, '44,321,.67'), ('2024', 2012, '44,321,.67')]
+years 1951 2025 75
+== POMS indexing factors checked: 2233  modes (round,trunc): {(True, False): 1067, (True, True): 1166}

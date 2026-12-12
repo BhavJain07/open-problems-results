@@ -1,0 +1,87 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The Lean 4 Theorem Prover and
+  Programming Language}}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{Fowlie2019}
+Meredith Fowlie, Edward Rubin, and Reed Walker, \emph{{Bringing Satellite-Based
+  Air Quality Estimates Down to Earth}}, AEA Papers and Proceedings
+  \textbf{109} (2019), 283--288.
+
+\bibitem{Grainger2018}
+Corbett Grainger, Andrew Schreiber, and Wonjun Chang, \emph{{Do Regulators
+  Strategically Avoid Pollution Hotspots when Siting Monitors? Evidence from
+  Remote Sensing of Air Pollution}}, Working paper, 2018.
+
+\bibitem{MuRubinZou}
+Yingfei Mu, Edward~A. Rubin, and Eric Zou, \emph{{What's Missing in
+  Environmental (Self-)Monitoring: Evidence from Strategic Shutdowns of
+  Pollution Monitors}}, Working Paper 28735, National Bureau of Economic
+  Research, 2021.
+
+\bibitem{Sullivan2018}
+Daniel~M. Sullivan and Alan Krupnick, \emph{{Using Satellite Data to Fill the
+  Gaps in the US Air Pollution Monitoring Network}}, Working Paper 18-21,
+  Resources for the Future, 2018.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{{The Lean Mathematical Library}}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and
+  Proofs, 2020, pp.~367--381.
+
+\bibitem{FR2013PM}
+{U.S. Environmental Protection Agency}, \emph{{National Ambient Air Quality
+  Standards for Particulate Matter; Final Rule}}, Federal Register \textbf{78}
+  (2013), 3086--3287.
+
+\bibitem{FR2015O3}
+\bysame, \emph{{National Ambient Air Quality Standards for Ozone; Final Rule}},
+  Federal Register \textbf{80} (2015), 65292--65468.
+
+\bibitem{FR2024SO2}
+\bysame, \emph{{Appendix T to Part 50 (Interpretation of the Primary and
+  Secondary NAAQS for Oxides of Sulfur), as revised}}, Federal Register,
+  vol.~89, p.~105785, December 27, 2024 (source note of the eCFR text), 2024.
+
+\bibitem{FR2024PM}
+\bysame, \emph{{Reconsideration of the National Ambient Air Quality Standards
+  for Particulate Matter; Final Rule}}, Federal Register \textbf{89} (2024),
+  16202--16406.
+
+\bibitem{CFR50}
+\bysame, \emph{{40 CFR Part 50: National Primary and Secondary Ambient Air
+  Quality Standards, Appendices N, P, S, T and U}}, Electronic Code of Federal
+  Regulations, version of 2026-12-01, \url{https://www.ecfr.gov}, 2026.
+
+\bibitem{EPADV}
+\bysame, \emph{{Air Quality Design Values: PM2.5 design value reports
+  2021--2023, 2022--2024 and 2023--2025; Ozone, NO2 and SO2 design value
+  reports 2023--2025}},
+  \url{https://www.epa.gov/air-trends/air-quality-design-values}, accessed
+  2026-12-12, 2026.
+
+\bibitem{AQSDict}
+\bysame, \emph{{AQS Data Dictionary}},
+  \url{https://aqs.epa.gov/aqsweb/documents/AQS_Data_Dictionary.html}, accessed
+  2026-12-12, 2026.
+
+\bibitem{AQSWorkfile}
+\bysame, \emph{{Design Value Workfile for PM2.5: Field Definitions}},
+  \url{https://aqs.epa.gov/aqsweb/documents/PM25_DV_WorkFile.pdf}, accessed
+  2026-12-12, 2026.
+
+\bibitem{Zou2021}
+Eric~Yongchen Zou, \emph{{Unwatched Pollution: The Effect of Intermittent
+  Monitoring on Air Quality}}, American Economic Review \textbf{111} (2021),
+  no.~7, 2101--2126.
+
+\end{thebibliography}

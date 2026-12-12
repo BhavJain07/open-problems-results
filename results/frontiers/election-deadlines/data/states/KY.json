@@ -1,0 +1,148 @@
+{
+  "state": "KY",
+  "name": "Kentucky",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ky. Rev. Stat. §117.086",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received before the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "Ky. Rev. Stat. §117A.090",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County board certifies vote totals to Secretary of State",
+      "kind": "admin",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "Tuesday after the election (noon)"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "KRS 118.425(4)",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56461",
+      "quote": "The certificate of the total number of votes shall be certified to the Secretary of State's Office following the conclusion of the hand-to-eye audit established in KRS 117.383 and not later than 12 p.m., prevailing time, on the Tuesday following all elections.",
+      "verified": true,
+      "notes": "Resolves NCSL discrepancy: current text says Tuesday (NCSL canvass table) not Friday (NCSL cert brief/NASS)."
+    },
+    {
+      "id": "state_canvass",
+      "label": "State Board of Elections counts, tabulates, issues certificates of election",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "absolute",
+        "rule": "third Monday after the election"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "KRS 118.425(5)",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56461",
+      "quote": "The State Board of Elections shall meet, to count and tabulate the votes received by the different candidates as certified to the Secretary of State no later than the third Monday after the election. The right to contest or recount an election in accordance with KRS Chapter 120 shall not be impaired.",
+      "verified": true,
+      "notes": "Third Monday after a Tuesday election = E+20."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Automatic recount",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "within 14 days, Sundays excluded (anchor unclear)"
+      },
+      "presidential_specific": false,
+      "conditional": "margin <= 0.5%",
+      "citation": "Ky. Rev. Stat. § 120.157",
+      "url": "https://www.ncsl.org/elections-and-campaigns/election-recounts",
+      "quote": "0.5% or less of the votes cast for the office. | Within 14 days, Sundays excluded.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor issues certificate of ascertainment",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "3 U.S.C. § 5(a)(1)",
+      "url": "",
+      "quote": "",
+      "verified": false,
+      "notes": "No state statute dating the governor's certificate of ascertainment was found; federal deadline only.",
+      "federal_only": true
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": "unclear",
+  "contest_blocks_citation": "",
+  "worst_case_notes": "Official text: county certification noon Tuesday after election (E+7) -> State Board meets by third Monday (E+20). Automatic recount (KRS 120.157) and contests (KRS ch. 120) not verified; no presidential-specific contest deadline found.",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Presidential-elector contest: NCSL lists governor, legislators and 'All Other' (30 days, KRS 120.155; recount request within 10 days, KRS 120.185); electors none found.",
+    "Recount request window: not stated in NCSL/NASS compilations unless given in an event above; none found so far.",
+    "KRS 120.157 (automatic recount) and KRS ch. 120 contest provisions not fetched (statute ids unknown)."
+  ]
+}

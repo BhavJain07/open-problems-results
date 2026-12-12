@@ -1,0 +1,1 @@
+contrast group (incomplete-year statistic <= level): {'valid': 0, 'invalid': 143}

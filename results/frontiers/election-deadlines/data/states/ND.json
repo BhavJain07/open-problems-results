@@ -1,0 +1,321 @@
+{
+  "state": "ND",
+  "name": "North Dakota",
+  "coverage": "sweep",
+  "retrieved": "2026-12-12",
+  "law_current_through": "unknown (secondary compilations: NCSL pages updated 2024-11-05 to 2026-10-19; NASS Oct 2024)",
+  "time_computation": {
+    "excludes_first_day": true,
+    "includes_last_day": true,
+    "weekend_holiday_rollover": "unclear",
+    "applies_to_election_code": "unclear",
+    "citation": "",
+    "url": "",
+    "quote": ""
+  },
+  "holidays": [],
+  "events": [
+    {
+      "id": "mail_receipt",
+      "label": "Last day for domestic mail ballots to be received",
+      "kind": "voter",
+      "after": [],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 0,
+        "unit": "calendar",
+        "semantics": "on_nth_day_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-07-09, 16.1-15-25",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the close of polls on Election Day.",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "id": "uocava_receipt",
+      "label": "Last day for UOCAVA ballots to be received",
+      "kind": "voter",
+      "after": [
+        "E"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 12,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.D. Cent. Code §16.1-07-24",
+      "url": "https://www.ncsl.org/elections-and-campaigns/table-11-receipt-and-postmark-deadlines-for-absentee-mail-ballots",
+      "quote": "Must be received by the day before the canvassing board meeting if postmarked the day before Election Day. County canvassing boards meet on the 13th day following the election.",
+      "verified": false,
+      "notes": "From NCSL UOCAVA receipt table (second table on the Table 11 page). "
+    },
+    {
+      "id": "county_canvass",
+      "label": "County auditor certified abstract to Secretary of State",
+      "kind": "admin",
+      "after": [
+        "uocava_receipt"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 13,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-15-25",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c15.pdf",
+      "quote": "Before four p.m. on the thirteenth day following any general election, the county auditor of each county shall provide to the secretary of state a certified abstract of the votes cast in the county",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "state_canvass",
+      "label": "State canvassing board canvasses (incl. presidential electors)",
+      "kind": "admin",
+      "after": [
+        "county_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "E",
+        "n": 20,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.D. Cent. Code §§ 16.1-15-35, 16.1-15-38, 16.1-14-01",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c15.pdf",
+      "quote": "Not later than seventeen days next following a primary, general, or special election, the state canvassing board shall meet ... The state canvassing board may adjourn from day to day, not exceeding three days in all, except that the board may adjourn for the time necessary to await the return of a messenger",
+      "verified": true,
+      "notes": "17 + 3 = E+20, plus any time awaiting a messenger (§ 16.1-15-37) -- unbounded exception."
+    },
+    {
+      "id": "recount_auto",
+      "label": "Statewide recount held (automatic or demanded)",
+      "kind": "admin",
+      "after": [
+        "recount_notice"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "recount_notice",
+        "n": 14,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "automatic if margin <= 0.5% of highest vote; or on demand (0.5%-2%)",
+      "citation": "N.D. Cent. Code § 16.1-16-01(1)(b),(4)",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c16.pdf",
+      "quote": "The secretary of state shall fix the date or dates of the recounts of statewide races to be held within fourteen days after giving notice to the auditors that recounts must be conducted.",
+      "verified": true,
+      "notes": "Worst case E+20 + 4 + 14 = E+38. The 14 days bound the date the recount is held; after it the state canvassing board recanvasses corrected abstracts (recanvass event)."
+    },
+    {
+      "id": "elector_proclamation",
+      "label": "Governor proclaims presidential electors",
+      "kind": "admin",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-14-03",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c14.pdf",
+      "quote": "Within ten days after the state canvassing board completes the canvass of the votes cast for presidential electors, as certified by the auditors of the respective counties, the governor shall declare by proclamation",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_file",
+      "label": "Contest petition filed with Secretary of State",
+      "kind": "party",
+      "after": [
+        "elector_proclamation"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "elector_proclamation",
+        "n": 10,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-14-09",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c14.pdf",
+      "quote": "The application provided for in section 16.1-14-08 must be made by petition in writing and filed in the office of the secretary of state within ten days from the date of the proclamation provided for in section 16.1-14-03.",
+      "verified": true,
+      "notes": "Petition must be in the secretary of state's possession before 4 p.m. on the tenth day. Only electors of a candidate with at least one-fifth of the vote may apply (§ 16.1-14-08)."
+    },
+    {
+      "id": "contest_hearing",
+      "label": "Hearing by presidential-elector contest board",
+      "kind": "court",
+      "after": [
+        "contest_file"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "contest_file",
+        "n": 15,
+        "unit": "calendar",
+        "semantics": "no_later_than_after"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-14-10",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c14.pdf",
+      "quote": "The hearing must be not less than three nor more than fifteen days from the filing of the petition.",
+      "verified": true,
+      "notes": "",
+      "not_before": [
+        {
+          "anchor": "contest_file",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "recount_request",
+      "label": "Demand for recount (presidential) filed",
+      "kind": "party",
+      "after": [
+        "state_canvass"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 3,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "margin > 0.5% and < 2% of highest vote",
+      "citation": "N.D. Cent. Code § 16.1-16-01(3)",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c16.pdf",
+      "quote": "A demand for a recount must be made within three days after the canvass of the votes by the county canvassing board in the case of county elections and city elections that are combined with the county and by the state canvassing board in the case of presidential, congressional, state",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recount_notice",
+      "label": "SOS notifies county auditors to conduct recounts",
+      "kind": "admin",
+      "after": [
+        "state_canvass",
+        "recount_request"
+      ],
+      "deadline": {
+        "type": "offset",
+        "anchor": "state_canvass",
+        "n": 4,
+        "unit": "calendar",
+        "semantics": "within_after"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-16-01(4)",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c16.pdf",
+      "quote": "Within four days after the canvass of the votes by the state canvassing board in the case of presidential, congressional, state, judicial district, multicounty district, or legislative elections, the secretary of state shall notify all the county auditors to conduct recounts",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "recanvass",
+      "label": "State canvassing board canvasses corrected abstracts after recount",
+      "kind": "admin",
+      "after": [
+        "recount_auto"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "immediately"
+      },
+      "presidential_specific": false,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-16-01(9)",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c16.pdf",
+      "quote": "The secretary of state immediately shall assemble the state canvassing board, who shall canvass the corrected abstracts and certify the election results.",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "contest_decision",
+      "label": "Board determination certified to governor and secretary of state",
+      "kind": "court",
+      "after": [
+        "contest_hearing"
+      ],
+      "deadline": {
+        "type": "none",
+        "semantics": "no deadline stated"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.D. Cent. Code § 16.1-14-13",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c14.pdf",
+      "quote": "The board shall determine in each case which of the parties to the proceedings are entitled to the office of elector, and shall cause the board's determination to be entered of record",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "governor_certificate",
+      "label": "Governor transmits certificates of election to electors",
+      "kind": "admin",
+      "after": [
+        "elector_proclamation",
+        "contest_decision",
+        "recanvass"
+      ],
+      "deadline": {
+        "type": "federal",
+        "rule": "6 days before electors meet"
+      },
+      "presidential_specific": true,
+      "conditional": "",
+      "citation": "N.D. Cent. Code §§ 16.1-14-03, 16.1-14-13",
+      "url": "https://www.ndlegis.gov/cencode/t16-1c14.pdf",
+      "quote": "If the election of the individuals has not been contested by notice of contest having been filed with the governor within ten days after the date of the proclamation, the individuals are deemed elected, and the governor shall transmit a certificate of election to each chosen individual.",
+      "verified": true,
+      "notes": "No state-law outer deadline for the certificate; it cannot issue until the 10-day contest window after the proclamation has run (not_before). If contested, it follows the board's determination (§ 16.1-14-13). Worst case without contest: E+20 -> E+30 -> E+40 > E+36.",
+      "federal_only": true,
+      "not_before": [
+        {
+          "anchor": "elector_proclamation",
+          "n": 10
+        }
+      ]
+    }
+  ],
+  "terminal": "governor_certificate",
+  "contest_blocks_certificate": true,
+  "contest_blocks_citation": "N.D. Cent. Code §§ 16.1-14-03, 16.1-14-13",
+  "worst_case_notes": "Official text: county abstracts E+13 -> state board meets by E+17, adjourns up to 3 days (E+20) -> governor's proclamation within 10 days (E+30) -> contest window 10 days (E+40) -> certificate after E+40. Statewide recount: notice within 4 days, held within 14 days (E+38). Contest hearing up to 15 days after filing (E+55), no decision deadline. Even uncontested, the minimum-delay contest window plus maximum proclamation period pushes the certificate past E+36.",
+  "conflicts": [],
+  "post_2022_changes": [],
+  "open_questions": [
+    "SWEEP + SPOT-CHECK: events marked verified=true were read in official statute text saved under sources/sweep/; others remain from secondary compilations.",
+    "Electors meet per § 16.1-14-04 on the first Tuesday after the second Wednesday in December (matches federal).",
+    "Whether the proclamation must await a recount/recanvass is not stated (it is anchored to completion of the canvass)."
+  ]
+}

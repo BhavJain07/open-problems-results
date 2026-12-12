@@ -1,0 +1,110 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ClimateTRACE}
+{Climate TRACE coalition}, \emph{{Climate {TRACE}: independent greenhouse gas
+  emissions tracking}}, \url{https://climatetrace.org}; see also
+  arXiv:2511.19277, 2025.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The {Lean} 4 theorem prover and
+  programming language}}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{Grassi2018}
+Giacomo Grassi, Jo~House, Werner~A. Kurz, et~al., \emph{{Reconciling
+  global-model estimates and country reporting of anthropogenic forest {CO$_2$}
+  sinks}}, Nature Climate Change \textbf{8} (2018), 914--920.
+
+\bibitem{PRIMAPdata}
+Johannes G{\"u}tschow et~al., \emph{{{UNFCCC\_non-AnnexI\_data}: reading and
+  archiving of {UNFCCC} submissions (data repository with git-annex public
+  storage)}}, \url{https://github.com/JGuetschow/UNFCCC_non-AnnexI_data}, 2026,
+  Accessed 12 December 2026.
+
+\bibitem{Gutschow2016}
+Johannes G{\"u}tschow, M.~Louise Jeffery, Robert Gieseke, Ronja Gebel, David
+  Stevens, Mario Krapp, and Marcia Rocha, \emph{{The {PRIMAP-hist} national
+  historical emissions time series}}, Earth System Science Data \textbf{8}
+  (2016), 571--603.
+
+\bibitem{Higham2002}
+Nicholas~J. Higham, \emph{{Accuracy and Stability of Numerical Algorithms}}, 2
+  ed., SIAM, Philadelphia, 2002.
+
+\bibitem{IEEE754}
+{IEEE}, \emph{{{IEEE} Standard for Floating-Point Arithmetic}}, IEEE Std
+  754-2019, 2019.
+
+\bibitem{IPCC2006V1Ch6}
+{IPCC}, \emph{{2006 {IPCC} Guidelines for National Greenhouse Gas Inventories,
+  Volume 1: General Guidance and Reporting, Chapter 6: Quality
+  Assurance/Quality Control and Verification}}, 2006.
+
+\bibitem{IPCC2006V2Ch1}
+\bysame, \emph{{2006 {IPCC} Guidelines for National Greenhouse Gas Inventories,
+  Volume 2: Energy, Chapter 1: Introduction}}, 2006.
+
+\bibitem{IPCC2006V2Ch6}
+\bysame, \emph{{2006 {IPCC} Guidelines for National Greenhouse Gas Inventories,
+  Volume 2: Energy, Chapter 6: Reference Approach}}, 2006.
+
+\bibitem{Jeffery2018}
+M.~Louise Jeffery, Johannes G{\"u}tschow, Robert Gieseke, and Ronja Gebel,
+  \emph{{{PRIMAP-crf}: {UNFCCC} {CRF} data in {IPCC} 2006 categories}}, Earth
+  System Science Data \textbf{10} (2018), 1427--1438.
+
+\bibitem{WaPo2021}
+Chris Mooney, Juliet Eilperin, Desmond Butler, John Muyskens, Anu Narayanswamy,
+  and Naema Ahmed, \emph{{Countries' climate pledges built on flawed data,
+  {Post} investigation finds}}, The Washington Post, 7 November 2021, 2021.
+
+\bibitem{Myhre2013}
+G.~Myhre, D.~Shindell, F.-M. Br{\'e}on, et~al., \emph{{Anthropogenic and
+  natural radiative forcing}}, {Climate Change 2013: The Physical Science
+  Basis. Contribution of Working Group I to the Fifth Assessment Report of the
+  Intergovernmental Panel on Climate Change}, Cambridge University Press,
+  Cambridge, 2013, pp.~659--740.
+
+\bibitem{Olivier2000}
+Jos G.~J. Olivier, Wilfried Winiwarter, and Ki-Hyun Chang, \emph{{Checks and
+  verification at national and international levels}}, Background paper for the
+  {IPCC} Good Practice Guidance,
+  \url{https://www.ipcc-nggip.iges.or.jp/public/gp/bgp/6_3_Verification.pdf},
+  2000.
+
+\bibitem{Simmonds2020}
+E.~M. Simmonds, M.~Rigby, A.~J. Manning, et~al., \emph{{The increasing
+  atmospheric burden of the greenhouse gas sulfur hexafluoride ({SF$_6$})}},
+  Atmospheric Chemistry and Physics \textbf{20} (2020), 7271--7290.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{{The {Lean} mathematical library}}, Proceedings
+  of the 9th ACM SIGPLAN International Conference on Certified Programs and
+  Proofs (CPP 2020), 2020, pp.~367--381.
+
+\bibitem{Dec18CMA1}
+{UNFCCC}, \emph{{Decision 18/{CMA}.1: Modalities, procedures and guidelines for
+  the transparency framework for action and support referred to in {Article} 13
+  of the {Paris Agreement}}}, FCCC/PA/CMA/2018/3/Add.2, 2019.
+
+\bibitem{Dec5CMA3}
+\bysame, \emph{{Decision 5/{CMA}.3: Guidance for operationalizing the
+  modalities, procedures and guidelines for the enhanced transparency
+  framework}}, FCCC/PA/CMA/2021/10/Add.2, 2022.
+
+\bibitem{SBSTA2025INF2}
+{UNFCCC secretariat}, \emph{{Simplified review of greenhouse gas inventories in
+  2025}}, Information note FCCC/SBSTA/2025/INF.2, 2025.
+
+\bibitem{UNEP2024}
+{United Nations Environment Programme}, \emph{{Emissions Gap Report 2024: No
+  more hot air \ldots please!}}, UNEP, Nairobi, 2024.
+
+\end{thebibliography}

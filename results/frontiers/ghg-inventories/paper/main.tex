@@ -1,0 +1,234 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\COe}{CO\textsubscript{2}e}
+\newcommand{\COt}{CO\textsubscript{2}}
+\newcommand{\CHf}{CH\textsubscript{4}}
+\newcommand{\NtO}{N\textsubscript{2}O}
+\newcommand{\SFs}{SF\textsubscript{6}}
+\newcommand{\cell}[1]{\texttt{#1}}
+
+\title[Do national greenhouse-gas inventories add up?]{Do national greenhouse-gas inventories add up? An exact audit of the common reporting tables of 120 Parties}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\keywords{greenhouse gas inventories, UNFCCC, common reporting tables, data quality, exact arithmetic, formal verification}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+Under the Paris Agreement, Parties report their greenhouse-gas inventories in common reporting tables (CRT): spreadsheets in which every sector total, every gas total and every CO\textsubscript{2}-equivalent figure is tied to other cells by fixed identities. We test those identities exactly, with rational arithmetic and a stated tolerance for the precision of the stored decimals. We use the latest CRT submission of each of 120 Parties (44 Annex~I, 76 non-Annex~I; 3{,}224 annual workbooks; about 3.95 million identities). The answer is mostly yes. Forty of the 44 Annex~I Parties have no inconsistency in the classes we count, and the cases where a national total is not reproduced by its own table add up to 20.4~Mt \COe{} in the latest reported years, about 0.04\% of global emissions. A small number of errors nonetheless matter to anyone who reads the tables directly. (i) In every year from 1990 to 2021, Paraguay's ``Total (net emissions)'' cell omits between 92\% and 100\% of its agriculture sector; in 2021 it reads 17{,}953~kt against 35{,}972~kt in the footer of the same sheet. (ii) In India's 2020 CO\textsubscript{2}-equivalent summary, the national \CHf, \NtO{} and \SFs{} cells hold masses, so the gas columns add up to 620.9~Mt less than the (correct) total. (iii) Israel's \SFs{} mass column holds CO\textsubscript{2}-equivalents in all 15 years from 2008 to 2022. Read as masses, the values are 8 to 120 times global \SFs{} emissions, and a public machine-readable extraction of these tables carries them as masses. (iv) Two formula patterns occur only in workbooks produced with the 2024 version of the reporting tool and never in later versions: 29 Parties (including China, the United States, Indonesia and Brazil) show the first, and 5 Parties show the second. They misstate the CO\textsubscript{2}-equivalent of individual agriculture rows by 37.9~Mt and 44.5~Mt in the latest years, without affecting the totals. The year-to-year recalculations of 41 Annex~I Parties move their 2023 totals by 149.6~Mt in absolute value, seven times the internal inconsistencies. The main discrepancies are certified by exact rational statements checked in the Lean proof assistant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+National greenhouse-gas (GHG) inventories are the basis of the Paris Agreement's transparency framework. Since 2024, Parties submit them in the common reporting tables (CRT)~\cite{Dec18CMA1,Dec5CMA3}, which replaced the common reporting format (CRF) used by Annex~I Parties since the early 2000s. A CRT submission is a set of spreadsheets, one per inventory year, with about a hundred sheets each. Sector totals are sums of categories, CO\textsubscript{2}-equivalent (\COe) totals are sums of gas masses weighted by global warming potentials (GWPs), and summary tables repeat the sectoral tables. The tables are produced by a reporting tool and then reviewed: the UNFCCC secretariat runs automated checks~\cite{SBSTA2025INF2}, and expert review teams examine each inventory.
+
+The question asked here is simple: do the published numbers satisfy their own identities? We are not aware of a systematic, exact and public answer. Earlier work on the reliability of national inventories compares them with independent estimates: atmospheric inversions~\cite{Simmonds2020}, global land-use models~\cite{Grassi2018}, satellite and asset-level inventories~\cite{ClimateTRACE}, and journalistic compilations of the gap between reported and actual emissions~\cite{WaPo2021}. These comparisons are about what is counted. Our question is about arithmetic and units, and it can be settled with certainty. The IPCC guidelines describe such checks as part of quality control~\cite{IPCC2006V1Ch6,Olivier2000}. The research datasets that harmonise these submissions~\cite{Gutschow2016,Jeffery2018,PRIMAPdata} read the tables but do not, to our knowledge, publish an audit of their internal consistency.
+
+\subsection*{Results in brief}
+The inventories are, for the most part, internally consistent. 94 of the 120 Parties, including 40 of the 44 Annex~I Parties, have no inconsistency in the classes we count as errors (Section~\ref{sec:class}). In the latest year of each Party, the national total fails its own identities by 20.4~Mt \COe{} in total. That is about 0.04\% of global GHG emissions of 57.1~Gt \COe{} in 2023~\cite{UNEP2024}. Internal arithmetic is therefore not where large amounts of emissions go missing. The errors that remain are concentrated in a few Parties and in two template patterns, and some of them are large relative to the Party or to the category. Section~\ref{sec:material} describes the errors that would mislead a reader of the tables; Section~\ref{sec:template} the template patterns. Section~\ref{sec:physical} covers physical plausibility checks, Section~\ref{sec:recalc} recalculations, and Section~\ref{sec:lean} the formal certificates. We describe reporting inconsistencies, not intent: the tables are complex, several of the files are marked by the reporting tool as drafts, and most findings have an evident mechanical cause.
+
+\section{Data}\label{sec:data}
+
+The UNFCCC website does not permit automated download. We used the public mirror of UNFCCC submissions maintained by G\"utschow~\cite{PRIMAPdata}, whose files are stored under content-addressed keys of the form \texttt{MD5E-s<size>--<md5>}; the key of every file we used is recorded, and the MD5 of every workbook behind a reported finding was rechecked after download. For each Party we audited its latest submission: the CRT submitted in 2026 for the 41 Annex~I Parties that had one, and otherwise the first or second biennial transparency report (BTR1, BTR2). For the 41 Parties with a 2026 submission, the 2025 submission was also read, to study recalculations. Of the 3{,}224 annual workbooks, we read 18 sheets each (the two summary sheets, Table~1 to Table~5 with the fuel-combustion and reference-approach sheets, Table~8 on recalculations and the six trend sheets of Table~10), fetching only those members of each workbook by HTTP range requests (4.2~GB transferred, 171~MB cached).
+
+Coverage is 120 Parties: 44 of the Annex~I Parties (all those with CRT data in the mirror, including the European Union) and 76 non-Annex~I Parties. Some Parties that submitted BTRs are not covered because their files in the mirror are not CRT workbooks or are not available (for example Pakistan and Sri Lanka). The United States is covered through its BTR1 workbooks (inventory years up to 2022).
+
+\section{Method}\label{sec:method}
+
+\subsection{Identities}
+For each workbook we test the following identities on every row and gas column where both sides are present.
+\begin{enumerate}
+\item \emph{Sums.} Each parent category equals the sum of its child categories (Summary~1 and~2, Tables 1, 2(I), 3, 4, 5), using the category codes in the row labels; the national total equals the sum of sectors 1 to 6.
+\item \emph{GWP rows.} In tables with a total-\COe{} column, the total equals $\sum_g w_g m_g$ over the gases, with the AR5 GWPs prescribed by decision 18/CMA.1~\cite{Dec18CMA1,Myhre2013} ($w_{\CHf}=28$, $w_{\NtO}=265$, $w_{\SFs}=23{,}500$, $w_{\mathrm{NF_3}}=16{,}100$; HFC and PFC columns are already in \COe).
+\item \emph{Summary~2 $=$ GWP $\times$ Summary~1.} Each gas cell of the \COe{} summary equals the GWP times the mass cell of the mass summary.
+\item \emph{Summary~1 $=$ sectoral tables.} Each sector and category of the summary equals the corresponding cell of the sectoral table.
+\item \emph{Totals with and without LULUCF}, and the fuel blocks of Table~1.A(a): the category total equals the sum over fuels.
+\item \emph{Implied emission factors.} $\mathrm{IEF}\cdot\mathrm{AD}=E+|C|$, where $C$ is captured \COt.
+\item \emph{Cross-year.} The trend tables (Table~10) equal the annual summaries; the ``previous submission'' column of Table~8 equals the previous year's submission.
+\end{enumerate}
+The physical checks are described in Section~\ref{sec:physical}.
+
+\subsection{Exact arithmetic and tolerance}
+Every value is read as the exact decimal string stored in the workbook and converted to a rational number; no floating-point arithmetic is used. Most values are stored with 15 to 17 significant digits, which means they are IEEE double-precision results~\cite{IEEE754} of the reporting tool's own arithmetic. We assign each stored string $s$ a radius $r(s)$: $\tfrac12\cdot 10^{e-14}$ if $s$ has at least 15 significant digits and $e=\lfloor\log_{10}|s|\rfloor$ (the value is then known to 15 digits), and $|s|\cdot 2^{-52}$ otherwise. An identity $T=\sum_i c_i x_i$ is flagged only if
+\[
+\Bigl|T-\sum_i c_i x_i\Bigr| > r(T)+\sum_i |c_i|\,r(x_i) + (n+1)\,2^{-52}\Bigl(|T|+\sum_i|c_i x_i|\Bigr),
+\]
+where the last term bounds the rounding error of a floating-point summation of $n$ terms~\cite{Higham2002}. A flagged identity is therefore not explained by the precision of the stored numbers. Values printed with few decimals, as typed by some Parties, are then tested a second time with the radius of half a unit in the last printed digit; those that pass are classed as rounding.
+
+\subsection{Classification}\label{sec:classdef}
+Each flagged identity is assigned to one class, in this order.
+\emph{Numerical}: relative defect below $10^{-9}$ or absolute below $10^{-6}$~kt.
+\emph{Confidential}: a term carries the notation key C.
+\emph{Notation key}: a parent is numeric while all children are notation keys (or the reverse).
+\emph{Unit factor} and \emph{decimal shift}: replacing one cell by itself times $10^k$ or times a GWP makes the identity hold exactly.
+\emph{Rounding}: the identity holds within half a unit of the printed decimals.
+\emph{Template}: the identity fails in the way described in Section~\ref{sec:template}.
+\emph{Structural}: the parent includes a component that the table has no row for (for example \NtO{} from LULUCF that is reported only in the sector total), or Table~8 is left as NA in a first submission.
+\emph{Resubmission}: Table~8's ``previous submission'' column differs from the file we have as the previous submission.
+\emph{Physical}: the checks of Section~\ref{sec:physical}.
+\emph{Substantive}: everything else.
+We count as \emph{inconsistencies} the classes substantive, unit factor, decimal shift, GWP set and notation key.
+
+\section{Results}\label{sec:results}
+
+\subsection{Overview}\label{sec:class}
+Table~\ref{tab:class} gives the number of flagged identities by class. Forty of the 44 Annex~I Parties have no inconsistency; the four exceptions are the European Union, Poland, Sweden and the United States (Section~\ref{sec:annex1}). Among non-Annex~I Parties, 54 of 76 have none. Inconsistencies are concentrated: Paraguay, Ecuador, Tunisia, Peru, India, Algeria, Ghana and Israel account for most of them.
+
+\begin{table}[ht]
+\caption{Flagged identities by class (latest submission of each Party).}\label{tab:class}
+\centering
+\begin{tabular}{lrr}
+\toprule
+class & Annex I & non-Annex I\\
+\midrule
+confidential & 155 & 1{,}327\\
+decimal-shift & 0 & 569\\
+format & 0 & 1\\
+gwp-set & 0 & 1\\
+notation-key & 33 & 703\\
+numerical & 144 & 322\\
+physical & 965 & 1{,}401\\
+resubmission & 2{,}386 & 0\\
+rounding & 0 & 3{,}225\\
+structural & 355 & 6{,}081\\
+substantive & 256 & 3{,}754\\
+template & 134 & 2{,}925\\
+unit-factor & 0 & 1{,}290\\
+\midrule
+total & 4{,}428 & 21{,}599\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{National totals}
+Table~\ref{tab:national} lists, for each Party whose latest year has one, the largest defect of an identity that involves the national total of the \COe{} summary (Summary~2): the total as a sum of sectors, as a GWP-weighted sum of gases, and against the totals with and without LULUCF. The sum over Parties is 20{,}358~kt \COe; over all party-years it is 1{,}093~Mt, dominated by Paraguay (all years) and by India in 2020. In India's 2020 case the total is correct and the gas cells are wrong (Section~\ref{sec:material}).
+
+\begin{table}[ht]
+\caption{Largest national-level defect in the latest inventory year.}\label{tab:national}
+\centering
+\begin{tabular}{llr}
+\toprule
+Party & year & defect (kt \COe)\\
+\midrule
+Paraguay & 2021 & 18{,}018.6\\
+India & 2022 & 2{,}270.6\\
+Algeria & 2022 & 67.5\\
+Ghana & 2022 & 0.6\\
+Ecuador & 2022 & 0.5\\
+\midrule
+total & & 20{,}357.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Errors that would mislead a reader}\label{sec:material}
+
+\paragraph{Paraguay: national total omits agriculture.}
+In Paraguay's BTR1 workbook for 2021, the national total cell \cell{Summary2!K10} (``Total (net emissions)'') is 17{,}953.25~kt \COe. The five sector totals in the same column sum to 35{,}971.86~kt, which agrees to 0.05~kt with the footer row \cell{K72} (``Total \COe{} emissions with LULUCF'', 35{,}971.82~kt). Row~10 is the plain sum of its own gas cells, and those gas cells leave out agriculture. For example, the \CHf{} cell \cell{D10} equals energy plus industry plus waste \CHf{} exactly, and omits the agriculture \CHf{} of 14{,}665.06~kt \COe. The agriculture cells of this sheet are stored as text with a decimal comma (\texttt{14.665,06}); the waste cells are too, but they are included. The same pattern holds in each of the 32 inventory years, 1990 to 2021: the gap between the sector sum and \cell{K10} is 9.6 to 19.3~Mt and equals 92\% to 100\% of the agriculture total of that year. A reader of the national total row therefore obtains about half of Paraguay's reported emissions in recent years.
+
+\paragraph{India 2020: masses in the \COe{} summary.}
+In India's BTR1 workbook for 2020, the national row of the \COe{} summary holds \CHf{} $=18{,}376.85$, \NtO{} $=464.69$ and \SFs{} $=0.0878$ (\cell{Summary2!D10, E10, I10}). These are the strings of the mass summary (Summary~1), in kt of gas. The total \cell{K10} $=2{,}411{,}849.31$~kt is the AR5-weighted sum of those masses with the other gases, to within $10^{-6}$~kt. So the total is consistent, while the plain sum of the gas cells is short by 620{,}916.6~kt (25.7\%). A reader who takes India's 2020 \CHf{} emissions in \COe{} from this sheet obtains 18.4~Mt instead of 514.6~Mt. India's other years do not have this error. In 2021 and 2022 the national total differs from the sum of its gas cells by 1{,}991.6 and 2{,}270.6~kt (0.08\%), and in 2005 the energy-sector \CHf{} cell of Summary~2 holds a mass, which makes the national \CHf{} cell differ from the sum of sectors by 28{,}996~kt.
+
+\paragraph{Israel 2008--2022: \COe{} in the \SFs{} mass column.}
+In each of Israel's BTR1 workbooks for 2008 to 2022, the national \SFs{} cell of the mass summary (\cell{Summary1!I10}, kt of \SFs) holds the same string as the \COe{} summary (\cell{Summary2!I10}). In 2008 that string is 1{,}088.147. The national \COe{} totals are consistent with the \COe{} reading, so the mass column is the one in error. Read as masses, the 15 values (79.2 to 1{,}088.1~kt) are 8 to 120 times the global \SFs{} emission rate of 9.04~kt per year estimated from atmospheric measurements for 2018~\cite{Simmonds2020}. The public machine-readable extraction of these submissions in~\cite{PRIMAPdata} (file \texttt{ISR\_CRT1\_V0.0.csv}) records them as \SFs{} in kt. Multiplied by the GWP, the 2008 value becomes 25.6~Gt \COe, about half of global GHG emissions. This is a hazard for any automated pipeline that converts the masses.
+
+\paragraph{Other errors.}
+\emph{Algeria}: in all 33 years, the agriculture total of Summary~2 is the sum of its \CHf{} and \NtO{} only and leaves out the \COt{} of urea application (category 3.H, 44.5 to 67.5~kt), so the national total is lower than the sum of its gas cells by that amount. \emph{Ecuador}: in 2012 the total-\COe{} column of Table~4 (LULUCF) is $10^{10}$ times its gas cells (for example $387{,}812{,}524{,}618{,}043$~kt for category 4.B); the summary tables have the correct values. \emph{Tunisia}: 1{,}049 implied emission factors for \CHf{} and \NtO{} are 1{,}000 times smaller than the emissions and activity data imply (for example 0.025 instead of 25.0~kg/TJ for \CHf{} from gasoline in road transport), consistent with values in t/TJ entered in a kg/TJ column. These are obvious on inspection and less likely to propagate.
+
+\subsection{Template patterns}\label{sec:template}
+Two patterns occur in many Parties and only in workbooks produced by one version of the reporting tool.
+
+\begin{proposition}[Pattern P1]
+In 661 party-year workbooks of 29 Parties, the total-\COe{} cell of row 3.A.1 (enteric fermentation, cattle) of Table~3 equals $28\cdot\CHf(\text{3.A.1})+265\cdot\NtO(\text{3.B.1})$, where 3.B.1 is manure management of cattle. The correct value is $28\cdot\CHf(\text{3.A.1})$, since 3.A.1 has no \NtO.
+\end{proposition}
+
+\begin{proposition}[Pattern P3]
+In 125 party-year workbooks of 5 Parties, the total-\COe{} cell of row 3.D.1 (direct \NtO{} from managed soils) equals $265\cdot(\NtO(\text{3.D.1.a})+\NtO(\text{3.D.1.b}))$, leaving out subcategories 3.D.1.c to 3.D.1.g. The correct value is $265\cdot\NtO(\text{3.D.1})$.
+\end{proposition}
+
+Both statements are exact up to the tolerance of Section~\ref{sec:method}. For example, for the United States in 2022 (BTR1) the cattle row reads $198{,}484.66$, which is $28\cdot 6{,}639.28+265\cdot 47.49$ to within $10^{-9}$~kt, an excess of 12{,}584.8~kt. For China in 2021 the soils row reads $118{,}655.64263=265\cdot(340.310205+107.446937)$ exactly, while its five subcategory totals sum to $265\cdot 577.127331$; the shortfall is 34{,}283.1~kt. The sector totals and the parent totals 3.A and 3.D are correct in all these files, so the patterns affect only category-level \COe{} values. In the latest years, the overstatement from P1 sums to 37.9~Mt over 29 Parties (largest: China 12.6~Mt, United States 12.6~Mt, Indonesia 6.5~Mt, Uzbekistan 1.6~Mt, South Africa 1.1~Mt, Brazil 1.0~Mt). The understatement from P3 sums to 44.5~Mt over 5 Parties (China 34.3~Mt, Argentina 8.6~Mt, Namibia 1.4~Mt, Guyana and Singapore).
+
+Table~\ref{tab:tool} cross-tabulates the patterns with the tool version in the file name. Neither pattern occurs in any of the 1{,}751 workbooks from the 2025 and 2026 versions. This is consistent with a formula in the 2024 template that was corrected later, but we cannot see the formulas; the files contain values only. A third, minor pattern (P2) affects 753 workbooks of 36 Parties: the indirect-\NtO{} row 3.B.5 has no \COe{} total, so the parent 3.B exceeds the sum of displayed rows.
+
+\begin{table}[ht]
+\caption{Rows 3.A.1 and 3.D.1 of Table~3 by tool version in the file name: number of workbooks in which the row total equals its own gases (``correct''), follows the pattern, or is a notation key.}\label{tab:tool}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{row 3.A.1 (P1)} & \multicolumn{3}{c}{row 3.D.1 (P3)}\\
+tool version & correct & P1 & key/other & correct & P3 & key/other\\
+\midrule
+2024 & 533 & 661 & 181 & 1{,}216 & 125 & 67\\
+2025 & 111 & 0 & 46 & 150 & 0 & 7\\
+2026 & 1{,}518 & 0 & 76 & 1{,}524 & 0 & 70\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Annex~I Parties}\label{sec:annex1}
+\emph{Sweden} (2026 submission): in Table~1, row 1.A.2 (manufacturing industries) exceeds the sum of its subcategories 1.A.2.a--g by 0.6 to 2.3~Mt \COt{} in each year from 2015 to 2024. In 2022, the fuel-combustion total 1.A exceeds the sum of 1.A.1--1.A.5 by 6.06~Mt (20\%). The energy total and the national total are consistent with 1.A, so the discrepancy lies in the allocation to subcategories. \emph{European Union}: the EU inventory reproduces the Swedish discrepancies with identical values, as it is compiled from member-state data. It also has category-level discrepancies in Table~2(I) of 0.2 to 1.6~Mt in some recent years. In both the EU and Poland, the LULUCF sector total includes indirect or unallocated \NtO{} that does not appear in rows 4.A--4.H (a structural feature; 0.5~Mt in the EU, up to 0.6~Mt in Poland). \emph{United States} (BTR1): row 2.F.2 (foam blowing) reports HFCs of 6.8~Mt in some years while its subcategories carry notation keys only.
+
+\subsection{Physical plausibility}\label{sec:physical}
+\emph{Reference and sectoral approaches.} The IPCC reference approach (RA) estimates fuel-combustion \COt{} from national fuel supply. It should be close to the sectoral approach (SA): differences are ``typically'' within 5\%~\cite{IPCC2006V2Ch6}, and differences above 2\% are expected to be explained. In the latest years, the difference exceeds 2\% for 56 Parties and 5\% for 29 Parties. The largest are Tunisia ($-100\%$; RA reported as zero), Macao ($-68.4\%$), the United States (BTR1 2022, $-51.2\%$: RA 2{,}351{,}461~kt against SA 4{,}814{,}568~kt), Estonia ($+46.6\%$), Panama ($-44.1\%$) and Malta ($+28.2\%$). Gaps of this size usually mean that the RA table is incomplete or uses different fuel coverage, not that the SA is wrong.
+
+\emph{Implied emission factors.} No combustion process emits more \COt{} per unit of energy than pure carbon (about 112~t/TJ). We flag CO\textsubscript{2} IEFs above 1{,}000~t/TJ as impossible: 116 cells in 9 Parties, mostly from very small or mis-scaled activity data. For gaseous fuels, a CO\textsubscript{2} IEF below the pure-methane value (54.86~t/TJ on a net calorific basis, 49.42~t/TJ gross) requires hydrogen-rich gas. We flag values below the smaller of 54.86 and the IPCC lower limit for natural gas (54.3~t/TJ, net)~\cite{IPCC2006V2Ch1}, or below 49.42 when the gross basis is declared: 47 cells in 9 Parties, the most extreme being Hong~Kong (2005, 0.08~t/TJ) and Honduras (21.0~t/TJ in 33 years). Hong~Kong's town gas is rich in hydrogen, but 0.08~t/TJ would require almost pure hydrogen. A further 625 IEFs in 38 Parties lie outside the IPCC default ranges; these are not errors in themselves.
+
+\subsection{Recalculations and Table~8}\label{sec:recalc}
+Between the 2025 and 2026 submissions, every one of the 41 Annex~I Parties with both recalculated its whole time series. For 2023, the absolute changes of the national totals (with LULUCF) sum to 149.6~Mt \COe, of which 121.3~Mt is in LULUCF. Sweden's 2023 net total changed from $+13.2$~Mt to $-1.8$~Mt and Australia's by $+31.2$~Mt. Year-to-year revisions are thus seven times larger than all internal inconsistencies in the latest years. Table~8 of each 2026 submission reports, for each recalculated item, the value in the previous submission. For 38 of the 41 Parties these values equal the 2025 files exactly. For the United Kingdom (2{,}214 cells), Australia (121) and Norway (51) they do not, most likely because those Parties resubmitted after the version we have.
+
+\subsection{Cross-dataset comparison}
+We compared the CRT totals with the GHG indicators that 57 Parties report in the tables for tracking their NDCs (CTF Table~4): 214 indicator values. Seventeen agree to 0.005~kt and a further 49 to 1\%. The rest differ because of scope (for example the EU's effort-sharing scope, sectoral targets or different base years). Without the documents that define each indicator, this comparison does not support any claim of inconsistency, and we make none.
+
+\section{Formal certificates}\label{sec:lean}
+The main findings are restated in Lean~4 with Mathlib~\cite{Lean4,Mathlib}, using exact rationals equal to the stored decimal strings. The general part proves that GWP aggregation commutes with summation over categories (if each category's \COe{} is the GWP-weighted sum of its gases, the national \COe{} equals the GWP-weighted sum of the national gas totals), together with the bound used for the tolerance:
+
+\begin{lemma}[certified discrepancy]
+Let $T^\ast, x_i^\ast$ be the stored values with radii $r_T, r_i$, and let $c_i$ be rationals. If $|T^\ast-\sum_i c_ix_i^\ast| > r_T+\sum_i|c_i|r_i$, then no $T, x_i$ with $|T-T^\ast|\le r_T$ and $|x_i-x_i^\ast|\le r_i$ satisfy $T=\sum_i c_ix_i$.
+\end{lemma}
+
+For twelve findings the defect and the certificate are generated automatically: India 2020, Paraguay 2021, Algeria 2022, the P1 cases for Kenya 1990 and the United States 2022, Ecuador 2012, Israel 2008, Sweden and the EU 2015, Mexico 1990, the United States 1996 and Poland 2024. In each case the certificate says that no values within the stated rounding radii satisfy the identity. A third file states the diagnoses as exact equalities or bounds: the P1 and P3 identities, India's GWP-weighted total, Paraguay's omission of agriculture, Israel's \SFs{} values against the global emission rate, Ecuador's factor $10^{10}$, and the RA--SA gaps of Estonia and the United States. The files contain 55 theorems, use no \texttt{sorry}, and each was checked with \texttt{lake env lean}. Only the arithmetic is formal: the link between a Lean numeral and a spreadsheet cell rests on the extraction, which was checked by a second, independent parser on the original files with their MD5 keys.
+
+\section{Discussion and limitations}\label{sec:discussion}
+The internal arithmetic of the reporting tables is sound for nearly all Annex~I Parties and for most non-Annex~I Parties. Internal inconsistencies are not a material source of unaccounted global emissions; the differences between inventories and independent estimates~\cite{Grassi2018,WaPo2021} come from what is counted, not from addition. The errors we find are of a different kind. They are few, they are certain, and several are large for the Party or category concerned: Paraguay's headline total, India's 2020 gas columns, Israel's \SFs{} masses, and the cattle and soil rows of the 2024 template. Each would mislead a user who reads the tables directly or converts them automatically, and each can be found by checks that take seconds per workbook.
+
+The limitations are as follows. (1) We read the files as published in the mirror. Several BTR1 file names carry a status from the reporting tool (``started'', ``awaiting submission''), and corrected versions may exist. (2) Classification is heuristic. The classes ``structural'' and ``template'' rest on patterns we verified, but other findings classed as substantive may have benign causes we cannot see, such as confidential data allocated at a parent level. (3) Pakistan, Sri Lanka and a few other Parties are not covered, and the United States is covered only through its 2024 BTR1. (4) We do not test the correctness of the estimates themselves, only their consistency.
+
+\section{Use of AI tools}\label{sec:ai}
+The download and extraction code, the checking and classification programs, the Lean files and the first drafts of this note were produced by an AI system (Anthropic Claude) under the author's direction. The findings reported here were re-checked by an independent parser on the original files, and the main ones by the Lean proof assistant. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026. It was used to write and run the programs, to analyse the findings and to draft the text, because this made an exact audit of several thousand workbooks feasible for a single author. The author directed the work, checked the results reported here against the independent checks described above, and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} All input files are public and identified by their content keys in the mirror~\cite{PRIMAPdata}. The programs, the list of files with their keys, the classified findings and the Lean files are available from the author on request.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
