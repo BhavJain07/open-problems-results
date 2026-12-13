@@ -1,0 +1,9 @@
+n 40 40 S8 planar all-even: True
+LAE True dirs 266 min/max 20 38 rank 3
+smallest counts [(20, 1), (28, 1), (30, 11), (36, 37), (38, 216)]
+dirs with <=8 lines: []
+dirs with <=12 lines: []
+all-even 3D: (False, ('plane', (0, 0, 1)))
+proj (101, 10202) inj True dirsA 266 planarAE True nullity 4 z adm True
+proj (1009, 1018081) inj True dirsA 266 planarAE True nullity 4 z adm True
+proj (7919, 62710561) inj True dirsA 266 planarAE True nullity 4 z adm True

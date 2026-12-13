@@ -1,0 +1,4 @@
+results/lae_T_164.txt |S|= 164 stabiliser in O_h: order 12 improper elements: 0 centroid: (0, 0, 0)
+results/lae_T_180.txt |S|= 180 stabiliser in O_h: order 12 improper elements: 0 centroid: (0, 0, 0)
+dl/byigitt/points.txt |S|= 316 stabiliser in O_h: order 24 improper elements: 12 centroid: (0, 0, 0)
+orbit sizes: [12, 12, 12, 12, 12, 12, 12, 4, 12, 12, 12, 12, 12, 12, 4] disjoint: True union == S164: True

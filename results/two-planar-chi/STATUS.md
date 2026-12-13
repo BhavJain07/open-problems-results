@@ -44,3 +44,5 @@
 - geng PRUNE hooks, soundness-tested against brute force.
 
 **Paper:** `paper/` (amsart, pdflatex + bibtex, builds with no undefined references). **Not public. No git writes were made.**
+
+**2026-12-12 finalisation.** `paper/main.tex` + `paper/main.bib` (paper.tex untouched) → `paper/main.pdf`, 8 pp., clean standalone build. Novelty re-check (arXiv, OpenAlex citers, MathOverflow 346655, Zenodo, GitHub, AFTD kb): no overlap. Re-verification in `recheck_2026-12-12/` (generation stages a ≥ 2 re-run with the audit colourer, criticality filters re-run, f = 30 recoloured with cyc_chi, P13 and drawing certificates re-checked): all agree. Not re-run: a = 1 generation, f = 32.

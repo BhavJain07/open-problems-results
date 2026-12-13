@@ -1,0 +1,24 @@
+# start N=10^22 threads=2 td_only=1 sieve_min=60000 chunk=33554432 nprimes=162662
+RANGE 0 10 smin=200 count3full=2 tests=3 hits=1 sieved=0 P=2 secs=0.0
+RANGE 10 100 smin=200 count3full=5 tests=10 hits=0 sieved=0 P=3 secs=0.0
+RANGE 100 1000 smin=200 count3full=13 tests=26 hits=0 sieved=0 P=4 secs=0.0
+RANGE 1000 10000 smin=200 count3full=31 tests=62 hits=0 sieved=0 P=7 secs=0.0
+RANGE 10000 100000 smin=200 count3full=78 tests=156 hits=1 sieved=0 P=11 secs=0.0
+RANGE 100000 1000000 smin=200 count3full=178 tests=356 hits=0 sieved=0 P=16 secs=0.0
+RANGE 1000000 10000000 smin=200 count3full=406 tests=812 hits=0 sieved=0 P=26 secs=0.0
+RANGE 10000000 100000000 smin=200 count3full=932 tests=1864 hits=0 sieved=0 P=40 secs=0.0
+RANGE 100000000 1000000000 smin=200 count3full=2076 tests=4152 hits=0 sieved=0 P=64 secs=0.0
+RANGE 1000000000 10000000000 smin=200 count3full=4627 tests=9254 hits=0 sieved=0 P=101 secs=0.0
+RANGE 10000000000 100000000000 smin=200 count3full=10241 tests=20482 hits=0 sieved=0 P=159 secs=0.0
+RANGE 100000000000 1000000000000 smin=200 count3full=22547 tests=45094 hits=0 sieved=0 P=252 secs=0.0
+RANGE 1000000000000 10000000000000 smin=200 count3full=49483 tests=98966 hits=0 sieved=0 P=399 secs=0.0
+RANGE 10000000000000 100000000000000 smin=200 count3full=108148 tests=216296 hits=0 sieved=0 P=631 secs=0.0
+RANGE 100000000000000 1000000000000000 smin=200 count3full=235805 tests=471610 hits=0 sieved=0 P=1001 secs=0.1
+RANGE 1000000000000000 10000000000000000 smin=200 count3full=513181 tests=1026362 hits=0 sieved=0 P=1585 secs=0.1
+RANGE 10000000000000000 100000000000000000 smin=200 count3full=1114684 tests=2229368 hits=0 sieved=0 P=2512 secs=0.3
+RANGE 100000000000000000 1000000000000000000 smin=200 count3full=2417816 tests=4835632 hits=0 sieved=0 P=3982 secs=0.6
+RANGE 1000000000000000000 10000000000000000000 smin=200 count3full=5238204 tests=10476408 hits=0 sieved=0 P=6310 secs=1.7
+RANGE 10000000000000000000 100000000000000000000 smin=200 count3full=11337501 tests=22675002 hits=0 sieved=0 P=10001 secs=4.9
+RANGE 100000000000000000000 1000000000000000000000 smin=200 count3full=24519091 tests=49038182 hits=0 sieved=0 P=15849 secs=14.2
+RANGE 1000000000000000000000 10000000000000000000000 smin=200 count3full=52991006 tests=105982012 hits=0 sieved=0 P=25119 secs=39.1
+# done

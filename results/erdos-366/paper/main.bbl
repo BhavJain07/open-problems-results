@@ -1,0 +1,165 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AMM77}
+Leonard Adleman, Kenneth Manders, and Gary Miller, \emph{{On taking roots in
+  finite fields}}, 18th Annual Symposium on Foundations of Computer Science,
+  IEEE, 1977, pp.~175--178.
+
+\bibitem{BatemanGrosswald58}
+Paul~T. Bateman and Emil Grosswald, \emph{{On a theorem of Erd\H{o}s and
+  Szekeres}}, Illinois J. Math. \textbf{2} (1958), no.~1, 88--98.
+
+\bibitem{BennettGhadermarzi15}
+Michael~A. Bennett and Amir Ghadermarzi, \emph{{Mordell's equation: a classical
+  approach}}, LMS J. Comput. Math. \textbf{18} (2015), no.~1, 633--646.
+
+\bibitem{EP137}
+Thomas~F. Bloom, \emph{{Erd\H{o}s Problem \#137}},
+  \url{https://www.erdosproblems.com/137}, Page last edited 20 January 2026;
+  accessed 12 December 2026.
+
+\bibitem{EP364}
+\bysame, \emph{{Erd\H{o}s Problem \#364}},
+  \url{https://www.erdosproblems.com/364}, Page last edited 13 April 2026;
+  accessed 12 December 2026.
+
+\bibitem{EP366}
+\bysame, \emph{{Erd\H{o}s Problem \#366}},
+  \url{https://www.erdosproblems.com/366}, Page last edited 16 July 2026;
+  accessed 12 December 2026.
+
+\bibitem{Cameron26}
+Benjamin~Thomas Cameron, \emph{{Erd\H{o}s Problem \#366: search for a 2-full
+  $n$ with $n+1$ 3-full}}, GitHub repository
+  \url{https://github.com/CameronBenT93/erdos-366}, 2026, Created 5 December
+  2026; accessed 12 December 2026.
+
+\bibitem{Chan25}
+Tsz~Ho Chan, \emph{{A note on three consecutive powerful numbers}},
+  arXiv:2503.21485, 2025.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The Lean 4 theorem prover and
+  programming language}}, Automated Deduction -- CADE 28, Lecture Notes in
+  Comput. Sci., vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{Erdos76}
+Paul Erd\H{o}s, \emph{{Problems and results on consecutive integers}}, Eureka
+  \textbf{38} (1975/76), 3--8.
+
+\bibitem{ErdosGraham80}
+Paul Erd\H{o}s and Ronald~L. Graham, \emph{{Old and New Problems and Results in
+  Combinatorial Number Theory}}, Monographies de L'Enseignement Math\'ematique,
+  vol.~28, Universit\'e de Gen\`eve, Geneva, 1980.
+
+\bibitem{ErdosSzekeres35}
+Paul Erd\H{o}s and George Szekeres, \emph{{\"Uber die Anzahl der Abelschen
+  Gruppen gegebener Ordnung und \"uber ein verwandtes zahlentheoretisches
+  Problem}}, Acta Sci. Math. (Szeged) \textbf{7} (1934/35), 95--102.
+
+\bibitem{EP366forum}
+{Erd\H{o}s Problems forum}, \emph{{Problem 366 discussion thread and proof
+  claims}}, \url{https://www.erdosproblems.com/forum/thread/366}, Comments by
+  D. Turturean (14 April 2026), N. Sothanaphan and marinov; proof claim by T.
+  Xeff (22 July 2026); accessed 12 December 2026.
+
+\bibitem{Gtech26}
+{GitHub user G-tech702}, \emph{{cubefull-consecutive: verified searches for
+  consecutive $k$-full integers}}, GitHub repository
+  \url{https://github.com/G-tech702/cubefull-consecutive}, 2026, Created 29
+  November 2026; accessed 12 December 2026.
+
+\bibitem{Yoshio26}
+{GitHub user yoshio-yzoe}, \emph{{erdos-366-computations: computational partial
+  results on Erd\H{o}s Problem \#366}}, GitHub repository
+  \url{https://github.com/yoshio-yzoe/erdos-366-computations}, 2026, Created 28
+  November 2026; accessed 12 December 2026.
+
+\bibitem{Golomb70}
+Solomon~W. Golomb, \emph{{Powerful numbers}}, Amer. Math. Monthly \textbf{77}
+  (1970), no.~8, 848--852.
+
+\bibitem{FormalConjectures}
+{Google DeepMind}, \emph{{Formal Conjectures: a collection of formalised
+  statements of open conjectures}}, GitHub repository
+  \url{https://github.com/google-deepmind/formal-conjectures}, Statements
+  \texttt{erdos\_366} and \texttt{erdos\_366.variants.weaker}; definition
+  \texttt{Nat.Full} used at commit 7efc6d1.
+
+\bibitem{GranlundMontgomery94}
+Torbj\"orn Granlund and Peter~L. Montgomery, \emph{{Division by invariant
+  integers using multiplication}}, Proceedings of the ACM SIGPLAN 1994
+  Conference on Programming Language Design and Implementation, ACM, 1994,
+  pp.~61--72.
+
+\bibitem{Guy04}
+Richard~K. Guy, \emph{{Unsolved Problems in Number Theory}}, third ed., Problem
+  Books in Mathematics, Springer, New York, 2004.
+
+\bibitem{DataRepo}
+Bhav Jain, \emph{{open-problems-results: programs, logs and certificates}},
+  GitHub repository \url{https://github.com/BhavJain07/open-problems-results},
+  Directory \texttt{results/erdos-366}, first posted 1 December 2026.
+
+\bibitem{Kawane26}
+Reid Kawane, \emph{{Unconditional elliptic and cubic Thue closures, certified
+  $10^{24}$ powerful-pair frontiers, and strict abc-quality bounds for
+  Erd\H{o}s Problem 364}}, Zenodo preprint, version 2, 12 December 2026, 2026.
+
+\bibitem{Ma26}
+Wenjun Ma, \emph{{An elementary note on three consecutive powerful numbers}},
+  arXiv:2608.23418, 2026.
+
+\bibitem{MianSiddique26}
+Ibrahim Mian and Shayaan Siddique, \emph{{A kernel-certified verification of
+  the Erd\H{o}s--Mollin--Walsh conjecture below $10^{14}$}}, arXiv:2609.25011,
+  2026.
+
+\bibitem{MollinWalsh86}
+Richard~A. Mollin and P.~Gary Walsh, \emph{{On powerful numbers}}, Internat. J.
+  Math. Math. Sci. \textbf{9} (1986), no.~4, 801--806.
+
+\bibitem{OEISA060355}
+{OEIS Foundation Inc.}, \emph{{Entry A060355: numbers $k$ such that $k$ and
+  $k+1$ are powerful numbers}}, The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A060355}, b-file by D. Johnson, 39 terms below
+  $10^{22}$; accessed 12 December 2026.
+
+\bibitem{OEISA076445}
+\bysame, \emph{{Entry A076445: the smaller of a pair of powerful numbers that
+  differ by 2}}, The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A076445}, Accessed 12 December 2026.
+
+\bibitem{OEISA362973}
+\bysame, \emph{{Entry A362973: the number of cubefull numbers not exceeding
+  $10^n$}}, The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A362973}, Terms $a(23)$--$a(31)$ and b-file to $n=36$
+  by C. W. Wu; accessed 12 December 2026.
+
+\bibitem{OpenAIMath26}
+{OpenAI}, \emph{{Mathematical manuscripts and supporting proof artifacts
+  (family 383: Diophantine problems)}}, GitHub repository
+  \url{https://github.com/openai/math}, 2026, Commit 0a7d702, 12 December 2026;
+  accessed 12 December 2026.
+
+\bibitem{She25}
+Jialai She, \emph{{Nonexistence of consecutive powerful triplets around cubes
+  with prime-square factors}}, arXiv:2507.16828, 2025.
+
+\bibitem{Tao26}
+Terence Tao, \emph{{Products of consecutive integers with unusual anatomy}},
+  arXiv:2603.27990, 2026.
+
+\bibitem{Mathlib20}
+{The mathlib Community}, \emph{{The Lean mathematical library}}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and
+  Proofs, ACM, 2020, pp.~367--381.
+
+\end{thebibliography}

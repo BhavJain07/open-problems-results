@@ -1,0 +1,261 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Om}{\Omega}
+
+\title[Cube-full numbers with a powerful neighbour]{Cube-full numbers with a powerful neighbour up to \texorpdfstring{$10^{31}$}{10\^{}31}: an exhaustive search for Erd\H{o}s problems \#366, \#364 and \#137}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11A51; Secondary 11Y50, 11Y16}
+\keywords{powerful numbers, cube-full numbers, consecutive integers, Erd\H{o}s problems, exhaustive search, sieve}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+An integer is $k$-full if every prime that divides it divides it at least $k$ times; $2$-full integers are called powerful. Erd\H{o}s asked whether some powerful $n$ has $n+1$ $3$-full (Erd\H{o}s problem \#366). We show by exhaustive computation that the only $3$-full $m\le 10^{31}$ with $m-1$ or $m+1$ powerful are $m=8$ and $m=12167$, and in both cases $m+1$ is the powerful one. Hence \#366 has no solution with $n+1\le 10^{31}$, the reverse orientation has only the two known examples there, and no two consecutive integers up to $10^{31}$ are both $3$-full. We also obtain restricted statements for problems \#364 and \#137. The previous rigorous range was $10^{22}$, from the OEIS b-file of consecutive powerful pairs. The search enumerates all $1.0005\times10^{11}$ cube-full numbers up to $10^{31}$, and its counts agree with OEIS A362973 at all $32$ powers of ten. Powerfulness is decided exactly by a sieve and a cofactor lemma. An independent implementation by B.\,T.\ Cameron reports the same bound. The problems remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $k\ge2$, a positive integer $x$ is \emph{$k$-full} if $p\mid x$ implies $p^k\mid x$ for every prime $p$; $1$ is $k$-full. The $2$-full integers are the \emph{powerful} integers and the $3$-full integers are also called \emph{cube-full}. The following questions are listed on the Erd\H{o}s problems website.
+
+\begin{itemize}
+\item \textbf{Problem \#366} \cite{EP366,Erdos76,ErdosGraham80}. Is there a $2$-full $n$ such that $n+1$ is $3$-full? The reverse orientation has the solutions $(8,9)$ and $(12167,12168)=(23^3,\,2^3 3^2 13^2)$, the second already known to Golomb~\cite{Golomb70}. Erd\H{o}s and Graham asked whether $(8,9)$ is the only pair of consecutive integers of which one is $3$-full and the other $2$-full. In~\cite{Erdos76} Erd\H{o}s also asks the weaker question whether two consecutive integers can both be $3$-full (see also \cite[B16]{Guy04}). We call this \#366.weaker, following the formal statement \texttt{erdos\_366.variants.weaker} in~\cite{FormalConjectures}.
+\item \textbf{Problem \#364} \cite{EP364,ErdosGraham80,MollinWalsh86}. Are there three consecutive powerful integers?
+\item \textbf{Problem \#137} \cite{EP137,ErdosGraham80}. For $k\ge3$, can the product of $k$ consecutive positive integers be powerful?
+\end{itemize}
+
+All three are open. The main result of this note is a bounded verification.
+
+\begin{theorem}\label{thm:main}
+Let $m\le 10^{31}$ be $3$-full. If $m-1$ or $m+1$ is powerful, then $m=8$ or $m=12167$. In both cases $m+1$ is powerful ($9=3^2$, $12168=2^3 3^2 13^2$) and $m-1$ is not ($7$ and $12166=2\cdot7\cdot11\cdot79$).
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textup{(\#366)} There is no powerful $n$ with $n+1$ $3$-full and $n+1\le 10^{31}$.
+\item[(b)] \textup{(Reverse orientation)} The only $3$-full $n\le 10^{31}$ with $n+1$ powerful are $n=8$ and $n=12167$.
+\item[(c)] \textup{(\#366.weaker)} There are no two consecutive $3$-full integers $n,n+1$ with $n\le 10^{31}$.
+\item[(d)] \textup{(\#364, restricted)} There are no three consecutive powerful integers, all at most $10^{31}$, one of which is $3$-full.
+\item[(e)] \textup{(\#137 with $k=3$, restricted)} There is no $n\ge0$ with $n+3\le 10^{31}$ such that $(n+1)(n+2)(n+3)$ is powerful and one of $n+1,n+2,n+3$ is $3$-full.
+\end{enumerate}
+\end{corollary}
+
+Parts (a)--(c) follow directly from Theorem~\ref{thm:main}; parts (d) and (e) are proved in Section~\ref{sec:consequences}. Statements (d) and (e) are restricted: a general triple of consecutive powerful integers need not contain a $3$-full member, and this search does not enumerate the pairs of powerful numbers at distance $2$ that general triples require.
+
+The proof of Theorem~\ref{thm:main} is a computation. Every $3$-full $m\le10^{31}$ is enumerated through the unique representation $m=a^3b^4c^5$ (Lemma~\ref{lem:rep}). For $x=m\pm1$ we decide powerfulness exactly. We remove all primes up to a bound $P$ with $P^5>x$, rejecting $x$ as soon as some prime divides it exactly once, and then apply a cofactor criterion (Lemma~\ref{lem:cofactor}). For most $m$ the small primes are found by a sieve over arithmetic progressions in $a$ (Section~\ref{sec:algorithm}). The completeness of the enumeration is checked against the independently computed counts of cube-full numbers in OEIS A362973~\cite{OEISA362973}, and the per-number test is cross-checked by a second code path and by an unrelated Python program (Section~\ref{sec:verification}). The result is a computational verification; the problems remain open.
+
+\section{Prior work}\label{sec:prior}
+
+\subsection*{Consecutive powerful numbers}
+Mahler observed that the Pell equation $x^2=8y^2+1$ gives infinitely many pairs of consecutive powerful numbers \cite{EP366}. Golomb~\cite{Golomb70} found the pair $(12167,12168)$. Erd\H{o}s~\cite{Erdos76} and, independently, Mollin and Walsh~\cite{MollinWalsh86} conjectured that there are no three consecutive powerful numbers. Recent partial results exclude triples of special shape: Chan~\cite{Chan25}, She~\cite{She25} and Ma~\cite{Ma26} treat triples centred at cubes or perfect powers. Tao~\cite{Tao26} studies intervals whose product is powerful (``very bad'' intervals) asymptotically.
+
+\subsection*{Search bounds}
+The OEIS entry A060355~\cite{OEISA060355} lists the $n$ with $n$ and $n+1$ both powerful. Its b-file, by D.~Johnson, contains the $39$ terms below $10^{22}$. Exactly two of these pairs contain a $3$-full number, namely $(8,9)$ and $(12167,12168)$. This is the source of the statement on the problem page that there are no further examples for $n<10^{22}$~\cite{EP366}. Until late November 2026, $10^{22}$ was therefore the rigorous exhaustive range for \#366 in both orientations, for \#366.weaker, and for \#364.
+
+The \#364 page also cites ``no such $n<7.38\times10^{28}$'' from A076445~\cite{OEISA076445}. The table behind that figure is described in the OEIS as conjectural: its terms ``certainly belong to the sequence, but they are not known to be consecutive''. It is therefore not an exhaustive bound. Mian and Siddique~\cite{MianSiddique26} gave a Lean-kernel-checked verification that no powerful triple lies below $10^{14}$; they note that this is not a record.
+
+Several computations were posted in late 2026, after the problem pages were last edited. On 28 November 2026 a GitHub repository~\cite{Yoshio26} reported a direct search for \#366 up to $n+1\le10^{18}$. It also reported a reduction of \#366 to integral points on Mordell curves $V^2=U^3-y^3b^2c^4$, which, using the tables of Bennett and Ghadermarzi~\cite{BennettGhadermarzi15}, excludes all parameter triples with $y^3b^2c^4\le10^7$ for every size of $n$. On 29 November 2026 a repository~\cite{Gtech26} reported no two consecutive $3$-full integers below $10^{27}$. On 12 December 2026 Kawane~\cite{Kawane26} reported, in a Zenodo preprint, an exhaustive extension of A060355 to $10^{24}$ ($44$ consecutive powerful pairs). That extension would raise the general range for \#364 to $10^{24}$. We have not checked it.
+
+\subsection*{The same bound, found independently}
+On 5 December 2026 B.\,T.\ Cameron posted a program in a GitHub repository~\cite{Cameron26} and reported the same result as Theorem~\ref{thm:main}: no example of \#366 with $n+1\le10^{31}$, only $m=8$ and $m=12167$ in the reverse orientation, and no consecutive $3$-full integers below $10^{31}$. That program uses the same representation of $3$-full numbers, the same cofactor criterion and a similar sieve, in independently written code. Its README describes cross-checks, including a second program that agrees up to $1.8\times10^{19}$, but the repository contains only source code and no run logs. We have not run it.
+
+The computation reported here finished on 29 November 2026. Its programs, outputs and a summary of the result were first posted publicly on 1 December 2026~\cite{DataRepo}. We make no claim of priority beyond these dates and regard the two computations as independent confirmations of the same bound. As of 12 December 2026 we found no claim of an exhaustive bound larger than $10^{31}$ for any of these questions. We searched the problem pages and forum threads for \#366, \#364 and \#137, arXiv, GitHub and Zenodo, and the OEIS entries A060355, A362973 and A076445 with their histories.
+
+\subsection*{Conditional finiteness}
+In a forum comment, D.~Turturean observed that the $abc$ conjecture implies there are only finitely many solutions to \#366~\cite{EP366forum}. A proof claim posted on the forum derives $n<10^{16136778163}$ from Baker's explicit form of $abc$~\cite{EP366forum}. On 11--12 December 2026 OpenAI posted manuscripts claiming an effective proof of the $abc$ conjecture, with accompanying Lean material~\cite{OpenAIMath26}. These had not been reviewed at the time of writing. If they are correct, then \#366 has only finitely many solutions, with an effectively computable bound, but whether any solution exists remains open. Any such bound is far beyond the range of exhaustive search.
+
+\section{Enumerating \texorpdfstring{$3$}{3}-full numbers}\label{sec:enum}
+
+\begin{lemma}\label{lem:rep}
+Every $3$-full integer $m\ge1$ has a unique representation $m=a^3b^4c^5$ with $a,b,c\ge1$, $b$ and $c$ squarefree and $\gcd(b,c)=1$. Conversely, every such product is $3$-full.
+\end{lemma}
+
+\begin{proof}
+Consider each prime $p$ with $e=v_p(m)\ge3$. If $e\equiv0\pmod 3$, put $v_p(a)=e/3$ and $p\nmid bc$. If $e\equiv1\pmod 3$, then $e\ge4$, so put $v_p(b)=1$ and $v_p(a)=(e-4)/3$. If $e\equiv2\pmod 3$, then $e\ge5$, so put $v_p(c)=1$ and $v_p(a)=(e-5)/3$. This gives a representation. It is unique, because in any representation $v_p(m)=3v_p(a)+4v_p(b)+5v_p(c)$ with $(v_p(b),v_p(c))\in\{(0,0),(1,0),(0,1)\}$, and the residue of $v_p(m)$ modulo $3$ determines that pair. Conversely, every prime exponent of $a^3b^4c^5$ is $0$ or at least $3$.
+\end{proof}
+
+For a range $(L,R]$ the program loops over squarefree $c$ with $c^5\le R$, then over squarefree $b$ coprime to $c$ with $K=b^4c^5\le R$, and then over all $a$ with
+\[
+\big\lfloor \lfloor L/K\rfloor^{1/3}\big\rfloor < a \le \big\lfloor \lfloor R/K\rfloor^{1/3}\big\rfloor ,
+\]
+which is exactly the set of $a$ with $L<a^3K\le R$. Integer roots are computed exactly: a floating-point estimate is corrected by integer comparisons in both directions. By Lemma~\ref{lem:rep}, this visits every $3$-full $m\in(L,R]$ exactly once.
+
+The whole range $(0,10^{31}]$ was covered by $103$ consecutive ranges. These were the $22$ decades $(0,10]$, $(10,10^2]$, \dots, $(10^{21},10^{22}]$, followed, for each $k=22,\dots,30$, by the nine ranges $(j\cdot10^k,(j+1)\cdot10^k]$ for $j=1,\dots,9$.
+
+\section{Deciding powerfulness}\label{sec:algorithm}
+
+\begin{lemma}\label{lem:split}
+If $\gcd(s,r)=1$, then $sr$ is powerful if and only if both $s$ and $r$ are powerful.
+\end{lemma}
+
+\begin{proof}
+For each prime $p$, either $v_p(sr)=v_p(s)$ and $v_p(r)=0$, or $v_p(sr)=v_p(r)$ and $v_p(s)=0$.
+\end{proof}
+
+\begin{lemma}[Cofactor criterion]\label{lem:cofactor}
+Let $q\ge2$, and let $r\ge1$ be an integer all of whose prime factors are at least $q$, with $r<q^5$. Then $r$ is powerful if and only if $r=1$, $r$ is a perfect square, or $r$ is a perfect cube.
+\end{lemma}
+
+\begin{proof}
+Squares and cubes are powerful. Conversely, let $r>1$ be powerful. Then $q^{\Om(r)}\le r<q^5$, so $\Om(r)\le4$, where $\Om$ counts prime factors with multiplicity. Every exponent is at least $2$, so the exponent pattern is $(2)$, $(3)$, $(4)$ or $(2,2)$. That is, $r$ is one of $p^2$, $p^3$, $p^4=(p^2)^2$ or $p^2p'^2=(pp')^2$, a square or a cube.
+\end{proof}
+
+Both lemmas are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib20}: \texttt{two\_full\_mul\_iff} and \texttt{two\_full\_iff\_of\_rough} in the file \texttt{lean/Formal/Erdos/E366.lean} of~\cite{DataRepo}. They are stated with the definition \texttt{Nat.Full} copied from~\cite{FormalConjectures}, and their axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The same file checks that $(8,9)$ and $(12167,12168)$ are (3-full, 2-full) pairs. The search program itself is not formally verified.
+
+Fix a range $(L,R]$ and let $P$ be the least integer with $P^5>R+1$. Every tested number satisfies $x=m\pm1\le R+1<P^5$. For $R=10^{31}$ we have $P=1{,}584{,}894$; the program uses a table of the primes up to $2.2\times10^6$. The power of $2$ is always removed by counting trailing zeros, and $x$ is rejected if $v_2(x)=1$. Odd primes are handled by one of two code paths.
+
+\subsection*{Trial division (TD)}
+Let $r$ be the odd part of $x$ and $f=\lfloor r^{1/5}\rfloor$. The odd primes $p\le f$ are tried in increasing order. When $p\mid r$, the program divides by $p$; if $p$ no longer divides the quotient, then $v_p(x)=1$ and $x$ is rejected. Otherwise all factors $p$ are removed and $f$ is recomputed from the new $r$. The loop stops at the first prime $p>f$. At that point every prime factor of $r$ exceeds $f$, because each smaller prime either never divided $x$ or has been removed completely. Since $r<(f+1)^5$, Lemma~\ref{lem:cofactor} applies with $q$ the least prime factor of $r$. Lemma~\ref{lem:split} then shows that $x$ is powerful if and only if every removed prime occurred at least twice and $r$ is $1$, a square or a cube.
+
+Divisibility by an odd $p$ is tested without division. If $\bar p$ is the inverse of $p$ modulo $2^{128}$, then for $0\le y<2^{128}$,
+\[
+p\mid y\iff y\bar p \bmod 2^{128}\le \lfloor (2^{128}-1)/p\rfloor,
+\]
+and in that case $y\bar p\bmod 2^{128}=y/p$~\cite{GranlundMontgomery94}.
+
+\subsection*{Sieve}
+For a pair $(b,c)$ with many values of $a$ in the range, fix $K=b^4c^5$, a sign $\delta\in\{-1,+1\}$ and a block of consecutive values of $a$, and put $x_a=a^3K+\delta$. Let $p\le P$ be an odd prime.
+\begin{itemize}
+\item If $p\mid bc$, then $p\mid K$, so $p\nmid x_a$ and $p$ is skipped.
+\item Otherwise $p\mid x_a$ if and only if $a^3\equiv-\delta K^{-1}\pmod p$. Let $t$ satisfy $t^3\equiv K^{-1}\pmod p$. The solutions are then $a\equiv-\delta\,t\,\zeta\pmod p$, where $\zeta$ runs over the cube roots of unity modulo $p$; we use here that $(-\delta)^3=-\delta$.
+  \begin{itemize}
+  \item For $p\equiv2\pmod3$, cubing is a bijection, and $t=K^{(p-2)/3}$ satisfies $t^3=K^{p-2}=K^{-1}$.
+  \item For $p=3$, cubing is the identity on $\mathbb{F}_3$, so $t=K^{-1}$.
+  \item For $p\equiv1\pmod3$, $K^{-1}$ is a cube if and only if $K^{-(p-1)/3}\equiv1$. If it is not, $p$ never divides $x_a$. If it is, $t$ is computed by the Adleman--Manders--Miller method~\cite{AMM77}, giving three residues $t,t\omega,t\omega^2$, where $\omega$ is a primitive cube root of unity.
+  \end{itemize}
+  Every computed root is verified by cubing, and the program aborts if a check fails.
+\end{itemize}
+Thus the sieve knows, for every odd $p\le P$, the exact set of $a$ in the block with $p\mid x_a$: it is a union of $0$, $1$ or $3$ residue classes. For each such $a$, the program divides the current cofactor of $x_a$ by $p$ exactly. It asserts that the quotient times $p$ equals the cofactor, and marks $x_a$ as not powerful if $p$ divides it exactly once. After all odd $p\le P$ and the prime $2$ have been processed, each unmarked $x_a$ has a cofactor $r$ with no prime factor $\le P$ and $r\le x_a<P^5$. By Lemmas~\ref{lem:cofactor} (with $q=P+1$) and~\ref{lem:split}, $x_a$ is powerful if and only if $r$ is $1$, a square or a cube.
+
+\begin{proposition}\label{prop:exact}
+In both code paths, the program reports $x$ as powerful if and only if $x$ is powerful.
+\end{proposition}
+
+\begin{proof}
+A number is rejected only when some prime is found to divide it exactly once, in which case it is not powerful. A number that is not rejected has had every prime up to the relevant bound ($f$ for TD, $P$ for the sieve) removed completely, each with exponent at least $2$. The remaining cofactor satisfies the hypothesis of Lemma~\ref{lem:cofactor}, so the final square-or-cube test is exact, and Lemma~\ref{lem:split} combines the two parts.
+\end{proof}
+
+\subsection*{Work distribution}
+A pair $(b,c)$ is sieved if it has at least $\max(200,\pi(P)/15)$ values of $a$ in the range; its $a$-interval is cut into chunks of $2^{25}$ values, processed in blocks of $2^{15}$. The other pairs are grouped, for fixed $c$, into runs of consecutive $b$ and handled by TD. A single generator, protected by a mutex, hands out these disjoint work items to $2$ or $3$ threads. Each thread keeps its own counts, and the counts are summed when the range is finished. Over the whole computation $94.9\%$ of the $3$-full numbers were handled by the sieve.
+
+\subsection*{Arithmetic}
+All values are at most $10^{31}+1<2^{104}$, and all arithmetic on them is exact unsigned $128$-bit integer arithmetic. Modular arithmetic for $p<2^{22}$ is done in $64$-bit words. The program is written in C and was compiled with Apple clang~17 at \texttt{-O3}.
+
+\section{Verification}\label{sec:verification}
+
+\subsection*{Coverage}
+After each range the program appends a line to a log: the range, the number of $3$-full $m$ processed, the number of neighbour tests, the number of hits and the sieve bound. A separate script checks three things. First, the logged ranges are contiguous from $0$ to $10^{31}$, with no gaps or overlaps. Second, the cumulative count of $3$-full numbers at every power of ten agrees with OEIS A362973~\cite{OEISA362973}. Third, every reported hit is genuine, by complete factorization. All three checks pass for all $103$ ranges and all $32$ values $10^0,\dots,10^{31}$; Table~\ref{tab:counts} shows the upper end. The total is $100{,}053{,}270{,}534$ cube-full numbers in $[1,10^{31}]$. The number of neighbour tests is $200{,}106{,}541{,}067=2\cdot(\text{count})-1$: every $m$ is tested on both sides except $m=1$, where $m-1=0$ is skipped.
+
+A362973 was computed independently: C.\,W.\ Wu added terms $a(23)$--$a(31)$ in May 2023, and the current b-file goes up to $n=36$. The program given in the entry uses the same representation $a^3b^4c^5$, but it counts the admissible $a$ for each pair with one integer cube root rather than enumerating them. The agreement therefore checks that our enumeration loop processed each $3$-full number exactly once, with no item dropped or duplicated by the thread scheduler. Within a decade, only the total over the nine sub-ranges is checked in this way.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$k$ & $3$-full $m\le10^k$ (this search) & A362973$(k)$ & wall time of decade (s)\\
+\midrule
+22 & 98{,}566{,}055 & 98{,}566{,}055 & 4.8\\
+23 & 213{,}028{,}539 & 213{,}028{,}539 & 21.0\\
+24 & 460{,}160{,}083 & 460{,}160{,}083 & 54.9\\
+25 & 993{,}533{,}517 & 993{,}533{,}517 & 139.3\\
+26 & 2{,}144{,}335{,}391 & 2{,}144{,}335{,}391 & 320.6\\
+27 & 4{,}626{,}664{,}451 & 4{,}626{,}664{,}451 & 356.3\\
+28 & 9{,}980{,}028{,}172 & 9{,}980{,}028{,}172 & 1{,}265.2\\
+29 & 21{,}523{,}027{,}285 & 21{,}523{,}027{,}285 & 3{,}524.4\\
+30 & 46{,}408{,}635{,}232 & 46{,}408{,}635{,}232 & 6{,}460.6\\
+31 & 100{,}053{,}270{,}534 & 100{,}053{,}270{,}534 & 13{,}030.2\\
+\bottomrule
+\end{tabular}
+\caption{Cumulative counts of $3$-full numbers at $10^{22},\dots,10^{31}$, compared with OEIS A362973. The counts at $10^0,\dots,10^{21}$ also agree. The last column is the wall-clock time for the decade $(10^{k-1},10^k]$ on $2$--$3$ threads.}
+\label{tab:counts}
+\end{table}
+
+\subsection*{Cross-checks of the per-number test}
+\begin{enumerate}
+\item \emph{TD only.} The whole range $(0,10^{22}]$ was run again with the sieve disabled. Range by range it gave the same counts and the same hits ($m=8$ and $m=12167$).
+\item \emph{Sieve against TD on every number.} A diagnostic build of the same source forces the sieve for every pair $(b,c)$, and for each sieved $x$ it compares the sieve's verdict with the TD verdict. It also counts \emph{survivors}, the $x$ with no prime $p\le P$ dividing them exactly once, computed by the sieve in one run and by plain \texttt{\%} trial division in a TD-only run. On $(10^{17},10^{18}]$ both runs give $767{,}227$ survivors, with no disagreement over $4.8\times10^6$ sieved values. On $(0.999\cdot10^{28},10^{28}]$ both give $674{,}444$ survivors, with no disagreement over $6.5\times10^6$ sieved values.
+\item \emph{Independent program.} A short Python program shares no code with the C program. It enumerates $3$-full numbers by depth-first search over prime powers $p^e$ with $e\ge3$ and tests $m\pm1$ by complete factorization (SymPy). Up to $10^{14}$ it gives the same cumulative counts and the same two hits.
+\item \emph{Test set.} The TD routine was run on $3000$ constructed numbers between $10^{17}$ and $2\times10^{33}$ whose powerfulness is known, with $0$ errors. These include $p^2q^3$ with $p,q>x^{1/6}$, the case closest to the boundary of Lemma~\ref{lem:cofactor}. It also counts $6553$ powerful numbers up to $10^7$, in agreement with OEIS A118896.
+\item \emph{Known pairs.} The only pairs in the A060355 b-file with a $3$-full member are $(8,9)$ and $(12167,12168)$, and both are recovered.
+\end{enumerate}
+For this paper we repeated checks (2) on $(10^{17},10^{18}]$, (3) up to $10^{12}$ and (4) on 12 December 2026, with the results stated above. We also re-ran the log checks. The full search was not repeated.
+
+\section{Results}\label{sec:results}
+
+The search reported exactly two hits, both with $\delta=+1$: $m=8=2^3$ with $m+1=3^2$, and $m=12167=23^3$ with $m+1=2^33^213^2$. Both were re-verified by complete factorization. By Proposition~\ref{prop:exact} and the coverage checks above, this proves Theorem~\ref{thm:main}, conditional on the correct execution of the program (see Section~\ref{sec:limits}). The sum of the per-range wall-clock times was $25{,}181$ seconds, about $7$ hours on $2$--$3$ threads of an Apple M3 Pro laptop that was also running other jobs.
+
+\section{Consequences for problems \#364 and \#137}\label{sec:consequences}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:main}(d)}]
+In a triple of consecutive powerful integers, every member has a powerful neighbour. If a member $m\le10^{31}$ is $3$-full, Theorem~\ref{thm:main} gives $m\in\{8,12167\}$. Every triple of consecutive integers containing $8$ contains $7$ or $10=2\cdot5$, and every triple containing $12167$ contains $12166=2\cdot7\cdot11\cdot79$ or $12169=43\cdot283$. None of these is powerful.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+Suppose $(n+1)(n+2)(n+3)$ is powerful and one of the three factors, $m$, is $3$-full. Then some factor adjacent to $m$ is powerful.
+\end{lemma}
+
+\begin{proof}
+An odd prime divides at most one of three consecutive integers. So for every odd $p$ and every factor $t$, $v_p(t)$ equals $v_p$ of the product, which is $0$ or at least $2$. Hence every odd factor is powerful, and an even factor $t$ is powerful if and only if $v_2(t)\ge2$.
+
+Suppose first that $m$ is even. Then $m$ has at least one neighbour in the block, and that neighbour is odd, hence powerful.
+
+Now suppose that $m$ is odd. If the block has the parity pattern (odd, even, odd), then $m$ is an end and its neighbour $e$ is the only even factor. In that case $v_2(e)$ is $v_2$ of the product, which is at least $2$, so $e$ is powerful. If the pattern is (even, odd, even), then $m$ is the middle factor and both neighbours are even. One of them is divisible by $4$, and that one is powerful.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:main}(e)}]
+By Lemma~\ref{lem:block} and Theorem~\ref{thm:main}, the $3$-full factor is $8$ or $12167$. The blocks of three consecutive integers containing $8$ contain $7$ or $5\mid10$. The blocks containing $12167$ contain $7\,\|\,12166$ or $43\,\|\,12169$. In each case some odd prime ($7$, $5$ or $43$) divides exactly one factor, and divides it exactly once, so the product is not powerful.
+\end{proof}
+
+\section{A heuristic}\label{sec:heuristic}
+
+The number of $3$-full integers up to $X$ is $c_3X^{1/3}+O(X^{1/4})$ with $c_3=4.6592661\ldots$~\cite{BatemanGrosswald58}. The number of powerful integers up to $X$ is $c_2X^{1/2}+O(X^{1/3})$ with $c_2=\zeta(3/2)/\zeta(3)=2.1732543\ldots$~\cite{ErdosSzekeres35}. Suppose that a $3$-full number near $m$ and a powerful number near $m$ occur independently with densities $\frac{c_3}{3}m^{-2/3}$ and $\frac{c_2}{2}m^{-1/2}$. Then the expected number of solutions above $M$ in one orientation is
+\[
+\int_M^\infty \frac{c_3}{3}\,\frac{c_2}{2}\,m^{-7/6}\,dm \;=\; c_2c_3\,M^{-1/6}\;\approx\;10.1\,M^{-1/6}.
+\]
+This is about $2.2\times10^{-3}$ for $M=10^{22}$, $1.0\times10^{-4}$ for $M=10^{30}$ and $6.9\times10^{-5}$ for $M=10^{31}$. The model ignores local correlations; for instance, $m$ and $m\pm1$ are coprime, and parametric families come from Pell and Mordell equations. It predicts too many solutions at small $m$, so it should be read only as an order of magnitude. On this heuristic, the range $(10^{22},10^{31}]$ was expected to contain about $2\times10^{-3}$ solutions in each orientation. The negative outcome was expected, and it is evidence rather than proof.
+
+\section{Limitations}\label{sec:limits}
+
+Theorem~\ref{thm:main} rests on the correctness of a C program and of the hardware it ran on. Only the two lemmas that make the per-number test exact are formally verified. The evidence for correct execution is the following: the exact agreement of $32$ cumulative counts with an independent computation; the agreement of two code paths, number by number, on two test windows; a TD-only rerun to $10^{22}$; an unrelated program to $10^{14}$; and internal assertions on every modular root and every exact division. The checks of the per-number test cover only parts of the range, so an error confined to the sieve path in an untested window would not be detected by them. Cameron's independent computation~\cite{Cameron26} of the same bound gives further assurance. No witness was found, so the formal statements \texttt{erdos\_366} and \texttt{erdos\_366.variants.weaker}~\cite{FormalConjectures} remain unproved, and problems \#366, \#364 and \#137 remain open. For \#364 the general rigorous range is unchanged by this work: it is $10^{22}$ from A060355, or $10^{24}$ if Kawane's extension~\cite{Kawane26} is confirmed.
+
+\section{Use of AI tools}\label{sec:ai}
+The search program, the cross-check programs, the Lean proofs of the two lemmas, the literature and novelty checks, and the first draft of this paper were produced by an AI system under the author's direction. The system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in November and December 2026. It was used because it made an exhaustive, independently cross-checked computation feasible for a single author. The claims, the log checks and the references were re-checked in separate AI-assisted sessions, and some of the cross-checks were re-run for this paper. The author directed the work, checked the reported results against the logs and cross-checks described above, and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The C source of the search (\texttt{search366.c}, with a byte-identical frozen copy \texttt{search366\_mainrun.c}), the diagnostic build \texttt{crosscheck.c}, the Python checks, the per-range logs and hit files of the main run, the TD-only run and the cross-check runs, and the summary script are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/erdos-366}~\cite{DataRepo}. The Lean file is \texttt{lean/Formal/Erdos/E366.lean} in the same repository. The main run is reproduced with \texttt{search366 31 3 DIR --fine 22}, and its log is checked with \texttt{python3 summarize.py DIR}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

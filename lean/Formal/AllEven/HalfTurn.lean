@@ -135,7 +135,92 @@ theorem not_isAllEven_of_centrallySymmetric (S : Finset (Fin 3 → ℝ))
   simp only [Pi.neg_apply]
   ring
 
+
+/-! ## General form: two reversed functionals
+
+A map `σ` *reverses* a functional `u` about a centre `c` if `⟪u, σ q - c⟫ = -⟪u, q - c⟫` for
+all `q`.  A half-turn about any axis through `c` reverses every functional orthogonal to the
+axis, and the point reflection through `c` reverses every functional. -/
+
+lemma dot_sub (u p q : Fin 3 → ℝ) : dot u (p - q) = dot u p - dot u q := by
+  unfold dot; simp only [Pi.sub_apply]; ring
+
+lemma dot_comb (a b : ℝ) (u v x : Fin 3 → ℝ) :
+    dot (a • u - b • v) x = a * dot u x - b * dot v x := by
+  unfold dot; simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+
+lemma dot_smul_sub (k : ℝ) (u a w : Fin 3 → ℝ) :
+    dot u (k • a - w) = k * dot u a - dot u w := by
+  unfold dot; simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+
+/-- Reversal criterion about an arbitrary centre value `t`. -/
+theorem not_isAllEven_of_reversal_at (S : Finset (Fin 3 → ℝ)) (u : Fin 3 → ℝ) (hu : u ≠ 0)
+    (t : ℝ) (p : Fin 3 → ℝ) (hp : p ∈ S) (hup : dot u p = t)
+    (hrev : ∀ q ∈ S, ∃ q' ∈ S, dot u q' = 2 * t - dot u q) : ¬ IsAllEven S := by
+  classical
+  rintro ⟨_, hall⟩
+  have hcard : ((S.image (dot u)).image (fun x => x - t)).card = (S.image (dot u)).card :=
+    Finset.card_image_of_injective _ sub_left_injective
+  have hodd : Odd ((S.image (dot u)).image (fun x => x - t)).card := by
+    apply odd_card_of_neg_closed
+    · exact Finset.mem_image.mpr ⟨t, Finset.mem_image.mpr ⟨p, hp, hup⟩, by ring⟩
+    · intro v hv
+      obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hv
+      obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hw
+      obtain ⟨q', hq', h'⟩ := hrev q hq
+      exact Finset.mem_image.mpr ⟨dot u q', Finset.mem_image.mpr ⟨q', hq', rfl⟩, by rw [h']; ring⟩
+  rw [hcard] at hodd
+  exact (Nat.not_even_iff_odd.mpr hodd) (hall u hu)
+
+/-- **Two reversed functionals.** If `σ` maps `S` into itself and reverses two linearly
+independent functionals about a common centre `c`, then `S` is not all-even. -/
+theorem not_isAllEven_of_two_reversed (S : Finset (Fin 3 → ℝ))
+    (σ : (Fin 3 → ℝ) → (Fin 3 → ℝ)) (hS : ∀ q ∈ S, σ q ∈ S) (c u₁ u₂ : Fin 3 → ℝ)
+    (h₁ : ∀ q, dot u₁ (σ q - c) = - dot u₁ (q - c))
+    (h₂ : ∀ q, dot u₂ (σ q - c) = - dot u₂ (q - c))
+    (hind : ∀ a b : ℝ, a • u₁ - b • u₂ = 0 → a = 0 ∧ b = 0) : ¬ IsAllEven S := by
+  intro hAE
+  obtain ⟨p, hp⟩ := hAE.1
+  have key : ∀ u : Fin 3 → ℝ, u ≠ 0 → dot u (p - c) = 0 →
+      (∀ q, dot u (σ q - c) = - dot u (q - c)) → False := by
+    intro u hu hpu hrevu
+    refine not_isAllEven_of_reversal_at S u hu (dot u c) p hp ?_ ?_ hAE
+    · rw [dot_sub] at hpu; linarith
+    · intro q hq
+      refine ⟨σ q, hS q hq, ?_⟩
+      have := hrevu q
+      rw [dot_sub, dot_sub] at this; linarith
+  by_cases h0 : dot u₂ (p - c) • u₁ - dot u₁ (p - c) • u₂ = 0
+  · obtain ⟨_, hb⟩ := hind _ _ h0
+    have hu1 : u₁ ≠ 0 := by
+      intro h
+      have := hind 1 0 (by simp [h])
+      norm_num at this
+    exact key u₁ hu1 hb h₁
+  · refine key _ h0 ?_ ?_
+    · rw [dot_comb]; ring
+    · intro q; rw [dot_comb, dot_comb, h₁, h₂]; ring
+
+/-- **Half-turn about an arbitrary axis.** Let `σ` be the half-turn about the line through `c`
+with direction `a ≠ 0`, `σ q = c + (2⟪a,q-c⟫/⟪a,a⟫) a - (q - c)`.  Given any two linearly
+independent `u₁, u₂ ⟂ a`, no `σ`-invariant finite set is all-even. -/
+theorem not_isAllEven_of_halfTurn_axis (S : Finset (Fin 3 → ℝ)) (c a u₁ u₂ : Fin 3 → ℝ)
+    (h1a : dot u₁ a = 0) (h2a : dot u₂ a = 0)
+    (hind : ∀ x y : ℝ, x • u₁ - y • u₂ = 0 → x = 0 ∧ y = 0)
+    (hS : ∀ q ∈ S, c + ((2 * dot a (q - c) / dot a a) • a - (q - c)) ∈ S) :
+    ¬ IsAllEven S := by
+  refine not_isAllEven_of_two_reversed S
+    (fun q => c + ((2 * dot a (q - c) / dot a a) • a - (q - c))) hS c u₁ u₂ ?_ ?_ hind
+  · intro q
+    simp only [add_sub_cancel_left]
+    rw [dot_smul_sub, h1a]; ring
+  · intro q
+    simp only [add_sub_cancel_left]
+    rw [dot_smul_sub, h2a]; ring
+
 end AllEven
 
 #print axioms AllEven.not_isAllEven_of_halfTurn
 #print axioms AllEven.not_isAllEven_of_centrallySymmetric
+#print axioms AllEven.not_isAllEven_of_two_reversed
+#print axioms AllEven.not_isAllEven_of_halfTurn_axis

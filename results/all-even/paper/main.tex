@@ -1,0 +1,293 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Symmetry and small-box obstructions for all-even sets]{Half-turns, small boxes and eight lines: obstructions for all-even sets in \texorpdfstring{$\R^3$}{R3}}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 52C10; Secondary 52C35, 05B30, 68R05}
+\keywords{all-even sets, line-all-even sets, projection parity, height-rigidity, symmetry groups, SAT solving, Lean}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+A finite set $S\subset\R^3$ is \emph{all-even} if for every direction an even number of parallel planes meets $S$. Whether such a set exists is a question of Seoane-Sepúlveda, recently studied by Kalmanovich and Nivasch.
+We show that no all-even set is invariant under a half-turn about any axis. More generally, no all-even set is invariant under any map that reverses two linearly independent linear functionals about a common centre. Consequently the symmetry group of an all-even set is conjugate to $C_n$, $C_{nv}$ or $C_{nh}$ with $n$ odd, and the set avoids every mirror plane. The core statements are verified in Lean~4 with Mathlib.
+Exhaustive SAT searches, validated on known positive instances, show the following:
+\begin{itemize}
+\item no all-even set of integer points fits in a box with $6\times5\times5$ lattice points;
+\item none in $\{-2,\dots,2\}^3$ is invariant under the cyclic permutation of coordinates;
+\item no spanning line-all-even prism over any of $57$ small eight-point bases exists. These are the configurations relevant to Kalmanovich and Nivasch's Problem~9.2.
+\end{itemize}
+Finally we record a $164$-point line-all-even set in $\{-4,\dots,4\}^3$ that spans $\R^3$ and whose symmetry group is the chiral tetrahedral group $T$. It yields a $164$-point planar all-even set that is not height-rigid, with admissible-height space of dimension exactly $4$. The strong conjecture of Kalmanovich and Nivasch had already been refuted, by a $316$-point $T_d$-invariant example of the GitHub user \texttt{byigitt} and by the authors' own $40$-point construction. Our example is neither the first nor the smallest; it shows that half-turn symmetry is compatible with line-all-evenness although not with all-evenness.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a nonempty finite set $S\subset\R^d$ and a nonzero vector $u$, let
+\[
+m_S(u)=\bigl|\{\langle u,p\rangle:p\in S\}\bigr|,\qquad n_S(u)=|\pi_u(S)|,
+\]
+where $\pi_u\colon\R^d\to\R^d/\R u$ is the quotient map. Thus $m_S(u)$ is the number of hyperplanes orthogonal to $u$ that meet $S$, and $n_S(u)$ is the number of lines parallel to $u$ that meet $S$; both depend only on the direction $\R u$. Following Kalmanovich and Nivasch~\cite{KN1}, $S$ is \emph{all-even} if $m_S(u)$ is even for every $u\ne0$, and \emph{line-all-even} if $n_S(u)$ is even for every $u\ne0$. In the plane the two notions coincide.
+
+Seoane-Sepúlveda asked whether every nonempty finite $S\subset\R^3$ has a direction with $m_S(u)$ odd; this is Question~1.1 of~\cite{KN1}. Kalmanovich and Nivasch conjectured a positive answer (the \emph{weak conjecture}, Conjecture~1.2 of~\cite{KN1}). They also conjectured the stronger statement that no line-all-even set spans $\R^3$ (the \emph{strong conjecture}, Conjecture~2.1). They proved that the strong conjecture is equivalent to height-rigidity of every planar all-even set (Theorem~3.3 of~\cite{KN1}). We recall the definition in Section~\ref{sec:example}.
+
+\subsection*{What is already known}
+The strong conjecture is false. The first counterexample we know of is a $316$-point set in $\{-4,\dots,4\}^3$ invariant under the full tetrahedral group $T_d$, posted on GitHub by the user \texttt{byigitt} on 27 November 2026~\cite{byigitt}. On 7 December 2026 Kalmanovich and Nivasch~\cite{KN2} constructed spanning line-all-even sets in every dimension $d\ge3$, including a $40$-point set in $\R^3$, and asked for the minimum size of such a set. Bronder~\cite{Bronder}, and independently a Lean development of the Omega Institute~\cite{Omega42059}, excluded the size $10$, so the minimum lies in $[12,40]$.
+
+Conjecture~9.1 of~\cite{KN1} (monotonically contagious triangles) was refuted by Levinstein~\cite{Levinstein}. A question of~\cite{KN1} on repetition of cyclotomic words was answered negatively by He~\cite{He}. The weak conjecture, that is Seoane-Sepúlveda's question, remains open~\cite{KN2}. So does Problem~9.2 of~\cite{KN1}: is every planar all-even set $A$ with $n_A(\ell)\le8$ for some direction $\ell$ height-rigid?
+
+\subsection*{Contributions}
+\begin{enumerate}
+\item \emph{A symmetry obstruction} (Theorem~\ref{thm:rev}). If a map $\sigma$ with $\sigma(S)\subseteq S$ reverses two linearly independent functionals about a common centre, then $S$ is not all-even. In particular no all-even set has a half-turn symmetry, which extends the remark of~\cite{KN1} on central symmetry. As a consequence (Corollary~\ref{cor:groups}), the symmetry group of an all-even set is conjugate to $C_n$, $C_{nv}$ or $C_{nh}$ with $n$ odd. The core statements are checked in Lean (Section~\ref{sec:lean}).
+\item \emph{Exhaustive searches} for all-even sets in small integer boxes and in $C_3$-symmetric boxes, and a bounded search for the eight-line configurations of Problem~9.2 (Section~\ref{sec:sat}). All are negative.
+\item \emph{A chiral tetrahedral line-all-even set} with $164$ points, together with an explicit $164$-point planar all-even set that is not height-rigid (Section~\ref{sec:example}).
+\end{enumerate}
+The searches give only modest evidence for the weak conjecture. The obstruction explains why the symmetric constructions that succeed for line-all-even sets, such as those of~\cite{byigitt} and of Section~\ref{sec:example}, can never produce all-even sets.
+
+\section{A finite test and a projection formulation}
+
+We use the following routine reduction of all-evenness to finitely many directions.
+
+\begin{lemma}\label{lem:finite}
+Let $S\subset\R^3$ be finite and nonempty, and let $D(S)$ be its set of secant directions.
+\begin{enumerate}
+\item If $u$ is orthogonal to no secant direction, then $m_S(u)=|S|$.
+\item If every secant direction orthogonal to $u$ equals one direction $d$, then $m_S(u)=n_S(d)$.
+\item Otherwise $u$ is parallel to $d_1\times d_2$ for two non-parallel $d_1,d_2\in D(S)$.
+\end{enumerate}
+Hence $S$ is all-even if and only if the following three conditions hold:
+\begin{itemize}
+\item $|S|$ is even;
+\item $n_S(d)$ is even for every $d\in D(S)$;
+\item $m_S(d_1\times d_2)$ is even for every pair of non-parallel $d_1,d_2\in D(S)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Two points $p\ne q$ of $S$ have the same $u$-value exactly when $q-p\perp u$. In case~(1) all values are distinct. In case~(2) they coincide exactly when $q-p\parallel d$, so the $u$-levels of $S$ are the unions of the lines parallel to $d$; distinct lines lie in distinct levels. Case~(3) is clear, since a vector orthogonal to two non-parallel vectors is parallel to their cross product.
+\end{proof}
+
+Every nonzero functional on $\R^3$ vanishes on some line $K$ and factors through the projection $\R^3\to\R^3/K$. Therefore $S$ is all-even if and only if every parallel projection of $S$ onto a plane is a planar all-even set. In particular, the projection of an all-even set along any direction $d$ is a planar all-even set with $n_S(d)$ points. This is the form in which Proposition~2.2 of~\cite{KN1} (all-even implies line-all-even) is usually used.
+
+\section{The symmetry obstruction}\label{sec:sym}
+
+Say that a map $\sigma\colon\R^3\to\R^3$ \emph{reverses} a linear functional $u$ about a point $c$ if $u(\sigma(x)-c)=-u(x-c)$ for all $x$. For an affine map $\sigma$ with linear part $L$ and fixed point $c$, this means $u\circ L=-u$.
+
+\begin{theorem}\label{thm:rev}
+Let $S\subset\R^3$ be finite and nonempty, and let $\sigma$ be a map with $\sigma(S)\subseteq S$.
+\begin{enumerate}
+\item If $\sigma$ reverses a nonzero functional $u$ about $c$, then $m_S(u)$ is odd if and only if $S$ meets the plane $\{x:u(x-c)=0\}$.
+\item If $\sigma$ reverses two linearly independent functionals about the same point $c$, then $S$ is not all-even.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The value set $V=\{u(q-c):q\in S\}$ is a translate of $\{u(q):q\in S\}$, so $|V|=m_S(u)$. Since $u(\sigma(q)-c)=-u(q-c)$ and $\sigma(q)\in S$, the set $V$ is closed under negation. Hence $|V|=2\,|V\cap(0,\infty)|+[0\in V]$.
+
+(2) Let $u_1,u_2$ be the reversed functionals and fix $p\in S$. The functional $u=u_2(p-c)\,u_1-u_1(p-c)\,u_2$ is reversed about $c$ and satisfies $u(p-c)=0$. If $u\ne0$, part~(1) shows that $m_S(u)$ is odd. If $u=0$, independence gives $u_1(p-c)=0$, and part~(1) applied to $u_1$ gives the same conclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:halfturn}
+No all-even set in $\R^3$ is invariant under any of the following maps:
+\begin{enumerate}
+\item a half-turn about any line;
+\item a point reflection;
+\item more generally, an affine map whose linear part $L$ satisfies $\dim\ker(L^{\mathsf T}+I)\ge2$.
+\end{enumerate}
+If an all-even set is invariant under a reflection in a plane $P$, or under a rotoreflection with mirror plane $P$, then it is disjoint from $P$.
+\end{corollary}
+
+\begin{proof}
+A half-turn about the line $c+\R a$ reverses about $c$ every functional vanishing on $a$, and these form a $2$-dimensional space. A point reflection through $c$ reverses every functional. In general, any $S$-preserving affine bijection fixes the centroid $c$ of $S$, and it reverses about $c$ exactly the functionals in $\ker(L^{\mathsf T}+I)$. For a reflection or rotoreflection with mirror $P$ through $c$, the normal functional of $P$ is reversed, and Theorem~\ref{thm:rev}(1) applies.
+\end{proof}
+
+Part~(2) is the remark of~\cite[Section~1]{KN1}. For comparison, a centrally symmetric set is never line-all-even either. If $c\in S$ then $|S|$ is odd. Otherwise take a line through $c$ meeting $S$: the parallel lines that meet $S$ and miss $c$ come in symmetric pairs, so they number an odd total together with the central line. Half-turns, however, are compatible with line-all-evenness. The $316$-point set of~\cite{byigitt} and the set of Section~\ref{sec:example} both contain three half-turns among their symmetries, and by Corollary~\ref{cor:halfturn} neither can be all-even.
+
+\begin{corollary}\label{cor:groups}
+Let $S\subset\R^3$ be all-even, and let $G$ be the group of affine bijections of $\R^3$ that preserve $S$. Then $G$ is finite and fixes the centroid of $S$. It is conjugate, by an affine map, to one of the groups $C_n$, $C_{nv}$, $C_{nh}$ of isometries with $n$ odd. Here $C_1$ is trivial and $C_{1v}=C_{1h}$ is generated by one reflection. Moreover $S$ is disjoint from the mirror planes of the conjugated group: the $n$ vertical mirrors for $C_{nv}$, and the horizontal mirror through the centroid for $C_{nh}$.
+\end{corollary}
+
+\begin{proof}
+An all-even set spans $\R^3$, since a plane containing $S$ gives $m_S=1$. So an affine map is determined by its action on $S$, and $G$ is finite; it fixes the centroid $c$. Averaging an inner product over $G$ gives a linear change of coordinates after which $G$ acts by isometries fixing $c$. All-evenness is preserved by affine bijections, which map parallel planes to parallel planes. So we may assume that $G$ is a finite subgroup of $O(3)$ and that $S$ is still all-even.
+
+By Corollary~\ref{cor:halfturn}, $G$ contains neither $-I$ nor a half-turn. Its rotation subgroup $G^+$ is one of $C_n$, $D_n$, $T$, $O$, $I$; see~\cite[Chapter~3]{ConwaySmith}. All of these except $C_n$ with $n$ odd contain a half-turn, so $G^+=C_n$ with $n$ odd.
+
+If $G\ne G^+$, then, as $-I\notin G$, the set $H=G^+\cup\{-g:g\in G\setminus G^+\}$ is a rotation group that contains $G^+$ with index $2$. So $H=C_{2n}$ or $H=D_n$.
+\begin{itemize}
+\item If $H=C_{2n}$: since $n$ is odd, $C_{2n}\setminus C_n$ contains the half-turn $r$ about the axis. Then $-r$ is the horizontal reflection, and $G=C_{nh}$.
+\item If $H=D_n$: the elements of $G\setminus G^+$ are the negatives of the half-turns about horizontal axes, that is the vertical reflections, and $G=C_{nv}$.
+\end{itemize}
+The last statement follows from Corollary~\ref{cor:halfturn}.
+\end{proof}
+
+Conversely, no element of $C_n$, $C_{nv}$ or $C_{nh}$ with $n$ odd reverses two independent functionals. These groups are therefore the only ones not excluded by Theorem~\ref{thm:rev}. We do not know whether any all-even set exists, symmetric or not.
+
+\subsection{Formal verification}\label{sec:lean}
+Theorem~\ref{thm:rev}(2) and Corollary~\ref{cor:halfturn}(1)--(2) are formalized in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib} (Lean v4.36.0) in the file \texttt{Formal/AllEven/HalfTurn.lean}. Points are elements of $\texttt{Fin 3}\to\R$. The predicate \texttt{IsAllEven S} states that the finite set $S$ is nonempty and that, for every nonzero $u$, the image of $S$ under $p\mapsto u_0p_0+u_1p_1+u_2p_2$ has even cardinality; this is the definition of~\cite{KN1} verbatim. The file proves the following:
+\begin{itemize}
+\item \texttt{not\_isAllEven\_of\_two\_reversed}: Theorem~\ref{thm:rev}(2), for an arbitrary map $\sigma$ with $\sigma(S)\subseteq S$ and two linearly independent functionals reversed about a common centre;
+\item \texttt{not\_isAllEven\_of\_halfTurn\_axis}: the half-turn $x\mapsto c+2\frac{\langle a,x-c\rangle}{\langle a,a\rangle}a-(x-c)$ about an arbitrary axis, given two independent functionals orthogonal to $a$;
+\item \texttt{not\_isAllEven\_of\_halfTurn} and \texttt{not\_isAllEven\_of\_centrallySymmetric}: the normalized cases.
+\end{itemize}
+The proofs use no \texttt{sorry} and no \texttt{native\_decide}. Lean reports their axioms as \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. The group-theoretic Corollary~\ref{cor:groups} is not formalized; it relies on the classical classification of finite subgroups of $O(3)$. Central symmetry is also covered by the formalization of~\cite{KN1} in~\cite{DMformal}.
+
+\section{Exhaustive searches}\label{sec:sat}
+
+\subsection{Encoding}
+Let $U\subset\Z^3$ be a finite universe, with one Boolean variable $x_p$ for each $p\in U$, and $S=\{p:x_p\}$. For every primitive integer direction $d$ determined by $U$, we impose that the exclusive or, over the lines parallel to $d$ meeting $U$, of the indicator ``the line meets $S$'' is $0$. For every primitive normal $u$ proportional to $d_1\times d_2$, with $d_1,d_2$ non-parallel directions of $U$, we impose the same condition for planes orthogonal to $u$. We also require $|S|$ to be even and $S\ne\emptyset$.
+
+Every constraint is necessary for $S$ to be all-even. Conversely, a solution is all-even by Lemma~\ref{lem:finite}, because $D(S)\subseteq D(U)$. Unsatisfiability therefore proves that no all-even subset of $U$ exists.
+
+For a group $G$ of integer matrices preserving $U$, we use one variable per $G$-orbit. We keep one constraint per $G$-orbit of directions, and one per orbit of normals under $u\mapsto g^{-\mathsf T}u$. This is valid because $n_S(gd)=n_S(d)$ and $m_S(g^{-\mathsf T}u)=m_S(u)$ whenever $gS=S$.
+
+For line-all-even searches only the line constraints are used, and coplanar solutions are excluded lazily: each one is cut off by a clause forcing a point off its plane. The instances were solved with CryptoMiniSat~\cite{CMS}, which handles exclusive-or constraints natively.
+
+\subsection{Validation}
+The encoding was tested in four ways.
+\begin{enumerate}
+\item On $150$ random subsets of the boxes $3\times3\times3$, $4\times3\times3$ and $4\times4\times3$, in both modes, we compared two counts: the number of violated constraints, and the number of odd values of $|S|$, $n_S(d)$ and $m_S(u)$ computed by a separately written program. They agreed in every case.
+\item With $U$ equal to the $40$-point set of~\cite{KN2}, the line-all-even instance is satisfiable and returns that set, which an independent checker confirms. The all-even instance is unsatisfiable, as it must be.
+\item The $T_d$-invariant line-all-even search in $\{-4,\dots,4\}^3$ returns the $316$-point set of~\cite{byigitt} in a few seconds. An earlier full enumeration found exactly two solutions, that set and its mirror image.
+\item The group-reduced encoding is satisfied by the $164$-, $180$- and $316$-point sets discussed below, and it is violated when any one orbit is removed from them.
+\end{enumerate}
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:boxes}
+There is no all-even set $S\subset\Z^3$ whose three coordinate projections take at most $6$, $5$ and $5$ distinct consecutive integer values, in some order. There is no all-even subset of $\{-2,\dots,2\}^3$ invariant under the cyclic permutation $(x,y,z)\mapsto(z,x,y)$.
+\end{theorem}
+
+\begin{proof}
+All-evenness is invariant under translations and permutations of coordinates, so it suffices to treat subsets of $B_{a,b,c}=\{0,\dots,a-1\}\times\{0,\dots,b-1\}\times\{0,\dots,c-1\}$. The instances for $(a,b,c)=(3,3,3)$, $(4,3,3)$, $(4,4,3)$, $(4,4,4)$, $(5,4,4)$, $(5,5,4)$, $(6,5,4)$ and $(5,5,5)$ are unsatisfiable (Table~\ref{tab:boxes}).
+
+For $(6,5,5)$ we additionally required $S$ to meet all six faces of the box. This is justified as follows:
+\begin{itemize}
+\item a subset missing an $x$-face lies, after translation, in $B_{5,5,5}$;
+\item a subset missing a $y$- or $z$-face lies, after translation and a permutation of coordinates, in $B_{6,5,4}$.
+\end{itemize}
+The restricted instance is unsatisfiable. The $C_3$-invariant instance is unsatisfiable as well.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrl}
+\toprule
+universe & points & XOR constraints & time (s) & result\\
+\midrule
+$B_{3,3,3}$ & 27 & 399 & $<1$ & UNSAT\\
+$B_{4,3,3}$ & 36 & 883 & $<1$ & UNSAT\\
+$B_{4,4,3}$ & 48 & 1\,811 & $<1$ & UNSAT\\
+$B_{4,4,4}$ & 64 & 3\,363 & 2 & UNSAT\\
+$B_{5,4,4}$ & 80 & 5\,495 & 6 & UNSAT\\
+$B_{5,5,4}$ & 100 & 8\,727 & 44 & UNSAT\\
+$B_{6,5,4}$ & 120 & 13\,979 & 239 & UNSAT\\
+$B_{5,5,5}$ & 125 & 13\,383 & 124 & UNSAT\\
+$B_{6,5,5}$, all faces met & 150 & 21\,835 & 178 & UNSAT\\
+$\{-2,\dots,2\}^3$, $C_3$-invariant & 125 (45 orbits) & 4\,463 & 27 & UNSAT\\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive all-even searches (CryptoMiniSat, one thread, Apple laptop). Times are from the audit re-run.}
+\label{tab:boxes}
+\end{table}
+
+Bronder~\cite{Bronder} reports CP-SAT searches excluding spanning line-all-even subsets of the $4\times4\times4$ cube with at most $38$ points. The eight-point integer planar all-even set $S_8$ of~\cite{KN1} already needs an $11\times4$ box. So Theorem~\ref{thm:boxes} is evidence of a rather weak kind.
+
+\subsection{Eight parallel lines}
+By Theorem~8.1 of~\cite{KN1}, a planar all-even set with $n_A(\ell)\le6$ for some $\ell$ is height-rigid. Problem~9.2 of~\cite{KN1} asks whether the same holds with $8$ in place of $6$.
+
+\begin{proposition}\label{prop:p92}
+Problem~9.2 has a negative answer if and only if there is a line-all-even set $S\subset\R^3$ spanning $\R^3$ with $n_S(d)=8$ for some direction $d$. In that case the projection $B=\pi_d(S)$ is a planar set of $8$ points with no singly-determined direction.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $A$ is a planar all-even set that is not height-rigid and has $n_A(\ell)\le8$. Let $z$ be an admissible height that is not affine. The proof of Lemma~3.1 of~\cite{KN1} shows that the lift $\tilde A_z$ is line-all-even and spanning, and that $n_{\tilde A_z}(\hat\ell)=n_A(\ell)$ for the lifted direction $\hat\ell$. This number is even, and it is at least $8$ by Theorem~8.1 of~\cite{KN1}, so it equals $8$.
+
+Conversely, a generic projection of $S$ to $\R^2$ is injective on $S$ and creates no new parallelisms (Lemma~3.2 of~\cite{KN1}). It maps the $8$ lines parallel to $d$ onto $8$ distinct parallel lines, and the discarded coordinate becomes, after a shear, an admissible height that is not affine.
+
+For the last claim, suppose that a direction $\ell$ in the quotient plane is determined by only one pair $b_1,b_2\in B$. Let $F_1,F_2$ be the fibres of $S$ over $b_1,b_2$, which are collinear sets parallel to $d$. Let $p\in F_1$ and $q\in F_2$ be chosen so that the height difference of $q$ over $p$ along $d$ is maximal. Then $p$ and $q$ are unique, so the direction of $q-p$ is determined by exactly one pair of $S$. Its lines number $|S|-1$, which is odd.
+\end{proof}
+
+We enumerated all $8$-point subsets of the grid $\{0,\dots,4\}^2$ without a singly-determined direction, up to translation and the symmetries of the square. There are $56$ classes. We added the set $S_8$ of~\cite{KN1}. For each base $B$ we searched for spanning line-all-even sets $S\subseteq B\times\{0,\dots,h-1\}$ that meet all $8$ vertical lines, for $h\le6$ on the grid bases and $h\le5$ on $S_8$. All $228$ instances are unsatisfiable. The pipeline finds the $40$-point set of~\cite{KN2} when it is given its own $36$ vertical lines as the base. This search is bounded in both the base and the heights, and it does not settle Problem~9.2. Neither the $316$-point set (minimum line count $80$) nor the $40$-point set (minimum line count $20$) bears on Problem~9.2.
+
+\section{A chiral line-all-even set with 164 points}\label{sec:example}
+
+Let $T$ be the rotation group of the regular tetrahedron with vertices $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$. It consists of the $12$ maps that cyclically permute the coordinates and change an even number of signs. A $T$-invariant line-all-even search in $\{-4,\dots,4\}^3$ returned spanning solutions with $164$, $180$ and $316$ points; the last is the set of~\cite{byigitt}.
+
+\begin{proposition}\label{prop:164}
+Let $S_{164}\subset\{-4,\dots,4\}^3$ be the union of the $T$-orbits of
+\begin{gather*}
+(4,4,-1),\ (4,2,-3),\ (4,2,-1),\ (4,1,-2),\ (4,1,0),\ (4,1,2),\ (4,0,3),\ (3,3,-3),\\
+(3,3,1),\ (3,2,0),\ (3,2,2),\ (3,1,-1),\ (2,2,-1),\ (2,0,1),\ (1,1,1).
+\end{gather*}
+These are $13$ orbits of size $12$ and two of size $4$, those of $(3,3,-3)$ and $(1,1,1)$, so $|S_{164}|=164$. Then the following hold.
+\begin{enumerate}
+\item $S_{164}$ affinely spans $\R^3$ and is line-all-even. It has $829$ secant directions, with line counts between $60$ and $162$.
+\item Its group of isometries is exactly $T$. In particular $S_{164}$ is chiral: it is not congruent to its mirror image $-S_{164}$.
+\item The projection $\pi(x,y,z)=(x+101z,\,y+10202z)$ is injective on $S_{164}$ and creates no new parallelisms. The image $A_{164}=\pi(S_{164})\subset\Z^2$ is a planar all-even set of $164$ points.
+\item The space of admissible height functions on $A_{164}$ has dimension exactly $4$. It is spanned by $1$, $x$, $y$ and the height $z\circ\pi^{-1}$. So $A_{164}$ is not height-rigid, and $z\circ\pi^{-1}$ is, up to affine functions, its only admissible height.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Verification]
+All statements are finite computations, which we performed with a program written independently of the search code.
+\begin{itemize}
+\item Line counts are computed by grouping all pairs of points by the primitive direction of their difference and counting the components (union--find).
+\item The planar set has the same number of secant directions as $S_{164}$, which shows that $\pi$ creates no new parallelisms.
+\item For~(4) we use the admissibility system of~\cite[Section~4]{KN1}: for each pair of parallel secants $a_j-a_i=\lambda(a_l-a_k)$, the condition is $z_j-z_i=\lambda(z_l-z_k)$. The four listed functions satisfy all of these conditions exactly; they are linearly independent, and the fourth is not affine. The system has $12\,537$ rows and rank $160$ modulo the primes $2^{31}-1$ and $10^9+7$. The rank over $\mathbb{Q}$ is at least the rank modulo $p$, so the kernel has dimension at most $164-160=4$.
+\item For~(2) we checked the $48$ signed permutation matrices. Every isometry preserving $S_{164}$ fixes its centroid, which is the origin, and preserves the full-rank lattice spanned by the differences of points of $S_{164}$. So the isometry group is a finite subgroup of $O(3)$ containing $T$ and without rotations of order $5$. By the classification~\cite[Chapter~3]{ConwaySmith}, it is one of $T$, $T_d$, $T_h$, $O$, $O_h$, in each of which $T$ is normal. The normalizer of $T$ in $O(3)$ is the group $O_h$ of signed permutation matrices, so checking $O_h$ suffices. The stabilizer of $S_{164}$ in $O_h$ has order $12$ and consists of rotations.
+\end{itemize}
+\end{proof}
+
+The same computations for the $316$-point set of~\cite{byigitt} (with $1597$ secant directions) and the $40$-point set of~\cite{KN2} (with $266$ secant directions) also give admissible-height spaces of dimension exactly $4$ after generic projection. In particular the $40$-point set yields a $40$-point planar all-even set that is not height-rigid. So the planar example $A_{164}$ is not the smallest known; its interest is its symmetry type.
+
+The set of~\cite{byigitt} and $S_{164}$ each meet $9$ planes orthogonal to $(1,0,0)$, and the layered set of~\cite{KN2} meets $5$ planes orthogonal to $(0,0,1)$, so none of them is all-even. For the first two this is forced by Corollary~\ref{cor:halfturn}, since both are invariant under half-turns. Within $T$-invariant subsets of $\{-4,\dots,4\}^3$ we do not know whether $164$ is the minimum: a cardinality-bounded search for at most $162$ points did not finish in $40$ minutes.
+
+\section{Remarks and limitations}
+\begin{itemize}
+\item Theorem~\ref{thm:rev} is elementary. We did not find it in the literature or in the public repositories that track these problems as of 12 December 2026, but it may well be known to the experts.
+\item The searches of Section~\ref{sec:sat} are bounded. Unsatisfiability proofs were not produced in a checkable format such as DRAT; the evidence for correctness is the validation of Section~\ref{sec:sat}.
+\item The examples of Section~\ref{sec:example} answer nothing that was open at the time of writing. They are recorded because their symmetry type differs from the examples of~\cite{byigitt,KN2}.
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The searches, the programs, the Lean proofs and the first drafts of the arguments and of the text were produced by an AI system (Anthropic's Claude, Claude Opus models used through the Claude Code tool, November--December 2026) under the author's direction. A separate AI-assisted session audited every claim before writing. It used checkers written from the definitions of~\cite{KN1}, positive controls for the SAT encoding, a re-run of all box searches, and recompilation of the Lean file. The audit found one gap in the earlier, unpublished write-up of the box argument: the face restriction for $6\times5\times5$ needed the box $6\times5\times4$, which is now included. The author directed the work, checked the results reported here and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The point sets (including $S_{164}$, $A_{164}$ with heights, and the $180$-point set), the search and verification programs, the logs and the Lean file are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/all-even}.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

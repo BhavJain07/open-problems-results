@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-- **The Basel FRTB GIRR delta tenor matrix (MAR21.46) is not positive semidefinite.** This holds in all three MAR21.6 scenarios, and both for the exact formula and for the printed Table 2. It is **proved in Lean 4 / Mathlib** with only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- **The Basel FRTB GIRR delta tenor matrix (MAR21.46) is not positive semidefinite.** For the base (medium) matrix this is **not new: Zhan (2021, SSRN 3934013) already showed it** (see Novelty below). This holds in all three MAR21.6 scenarios, and both for the exact formula and for the printed Table 2. It is **proved in Lean 4 / Mathlib** with only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
   - The simplest witness is a **plain 3-tenor butterfly**: WS = (−1, +2, −1) on 6m / 3y / 15y gives xᵀρx = −0.153.
   - So K_b = √max(0, ·) = 0 for a nonzero, economically ordinary position.
   - The 10-tenor witness (164, −553, 363, −6, 228, −97, 77, −485, −148, 459) is negative in all three scenarios. The SBM takes the maximum over scenarios (MAR21.7), so its GIRR delta charge is zero.
@@ -24,10 +24,11 @@
   - Solvency II module matrices, the adopted ICS matrices and the NAIC RBC structures are PSD.
   - The Solvency II nat-cat region matrices are **not**: windstorm, and flood both before and after 2027. Neither are 58 of 68 zone matrices (worst: Poland hail −13.7), nor Bermuda BSCR Table E.
   - All of these aggregate nonnegative capital amounts and are copositive, so they can never produce zero or negative capital. These are textual and consistency defects, not capital holes.
-- **Novelty.**
-  - Base GIRR non-PSD: not found in any accessible source, **but** Zhan (2021, SSRN 3934013) describes "a risky portfolio with zero FRTB delta risk measure due to non-PSD correlation matrix". Its full text was inaccessible, and it may well be this matrix. See STATUS_CHECK.md.
+- **Novelty (updated 2026-12-12 after reading Zhan 2021 in full).**
+  - **Anticipated by Zhan (2021), SSRN 3934013, §6** (dated 4 July 2021): the base GIRR tenor matrix is not PSD (his Table 22: eigenvalues −0.165 and −0.1063); a zero-delta-risk portfolio exists (the eigenvector of λ = −0.00017 of the 4×4 submatrix on 1Y/2Y/5Y/10Y, i.e. (−0.513, 0.487, 0.487, −0.513)); this is a capital-arbitrage opportunity; "none of the correlation matrices assigned by FRTB rules are guaranteed to be PSD"; a PSD repair by eigenvalue clipping. We claim no priority for these.
+  - **Still new relative to Zhan:** the mechanism (unfloored kernel indefinite for θ ≤ 0.139, Lean for θ ≤ 1/29; floor irrelevant); the high/low GIRR scenario matrices and the 10-tenor witness negative in all three scenarios (Zhan's portfolio has radicand +0.021 in the low scenario, so its MAR21.7 capital is positive); the integer 3-tenor butterfly (Rayleigh quotient −0.025, ~150× Zhan's); the printed Table 2; the Lean certificate; the vega kernel; the CSR and equity γ analysis; the fallback gap for ≥ 3 buckets (Zhan proves the fallback works for 2 buckets); the 100%-cap failures; SIMM and insurance audits; the understatement statistics.
   - CSR γ (medium) and equity γ (high): already stated informally in a GitHub PR (Oct 2026).
-  - No public source found for: the mechanism, the vega kernel, the fallback gap, the cap breakdowns, or the nat-cat matrices.
+  - The paper, the journal package, NOTIFY.md and the FRTB post were reframed on 2026-12-12 to credit Zhan. The Zenodo record 10.5281/zenodo.25140148 still has the old framing until the author uploads a new version.
 
 ## 1. Rule text (primary sources; details in `data/frtb_params.md`)
 
@@ -135,12 +136,12 @@ All files are in `lean/Formal/PSDAudit/`. Each checks with `lake env lean <file>
 4. **Transcriptions.**
    - The SIMM and insurance matrices were transcribed by agents. Two extractors were used for SIMM and for the Solvency II zone matrices. Only spot checks were done by eye.
    - The ISDA licence restricts redistribution of the SIMM tables.
-5. **Unread sources.** Zhan (2021) was not read (see STATUS_CHECK.md). EU DR 2026/1221 was read from the Council text. Later PRA changes were not checked.
+5. **Unread sources.** Zhan (2021) was read in full on 2026-12-12 (see STATUS_CHECK.md). EU DR 2026/1221 was read from the Council text. Later PRA changes were not checked.
 
 ## Files
 
 - `RESULT.md`, `STATUS_CHECK.md`, `NOTIFY.md` (draft only, **not sent**)
-- `paper/main.tex`, `paper/refs.bib`, `paper/main.pdf` (7 pp.), copied to `~/Downloads/New results (drafts)/Jain - Indefinite correlation matrices in the FRTB standardised approach (draft).pdf`. **Not on Zenodo**: this task forbade uploads, so timestamping is left to the author.
+- `paper/main.tex`, `paper/refs.bib`, `paper/main.pdf` (8 pp.; reframed 2026-12-12 to credit Zhan; title now "…: mechanism, scenarios and a machine-checked certificate"), copied to `~/Downloads/New results (drafts)/Jain - Indefinite correlation matrices in the FRTB standardised approach (draft).pdf` (refreshed with the reframed PDF on 2026-12-12). The first version is on Zenodo as 10.5281/zenodo.25140148 (old framing); the reframed version is to be uploaded by the author as a new Zenodo version.
 - `data/`:
   - `frtb_params.md` (verbatim rule text, all jurisdictions)
   - `simm_params.md`

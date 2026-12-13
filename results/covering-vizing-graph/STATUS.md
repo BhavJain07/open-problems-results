@@ -23,3 +23,5 @@
 - Ranges beyond n = 13 / 16.
 
 **Hygiene:** no processes left running; .venv deleted (it held highspy, used for the ILP runs); no git writes.
+
+**2026-12-12 finalisation.** PRIOR WORK: the question (Vizing's generalized conjecture), the packing bound, the strongly chordal/tree case and the averaging bound are Blidia–Chellali, Opuscula Math. 27 (2007) 181–185 (Props. 4–6); restated as Shlomi, DMTCS 24:1 #14 (2023), Conj. 6. `paper/main.tex` + `paper/main.bib` (paper.tex untouched) credits them and claims only the edge-maximal reduction, the profile method, the computations and the Lean files as new → `paper/main.pdf`, 7 pp. Re-check in `recheck_2026-12-12/`: 10 sampled product instances re-decided by own CNF + CaDiCaL LRAT, all VERIFIED UNSAT by cake_lpr; Lean files re-checked, standard axioms.

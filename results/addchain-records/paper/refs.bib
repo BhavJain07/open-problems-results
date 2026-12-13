@@ -1,13 +1,13 @@
 @book{Knuth2,
   author    = {Knuth, Donald E.},
-  title     = {The Art of Computer Programming, Vol. 2: Seminumerical Algorithms},
+  title     = {{The Art of Computer Programming, Vol. 2: Seminumerical Algorithms}},
   edition   = {3rd},
   publisher = {Addison-Wesley},
   year      = {1997}
 }
 @article{DLS81,
   author  = {Downey, Peter and Leong, Benton and Sethi, Ravi},
-  title   = {Computing sequences with addition chains},
+  title   = {{Computing sequences with addition chains}},
   journal = {SIAM J. Comput.},
   volume  = {10},
   number  = {3},
@@ -17,7 +17,7 @@
 }
 @article{Clift11,
   author  = {Clift, Neill Michael},
-  title   = {Calculating optimal addition chains},
+  title   = {{Calculating optimal addition chains}},
   journal = {Computing},
   volume  = {91},
   number  = {3},
@@ -27,7 +27,7 @@
 }
 @article{Schonhage75,
   author  = {Sch{\"o}nhage, Arnold},
-  title   = {A lower bound for the length of addition chains},
+  title   = {{A lower bound for the length of addition chains}},
   journal = {Theoret. Comput. Sci.},
   volume  = {1},
   number  = {1},
@@ -37,7 +37,7 @@
 }
 @inproceedings{BosCoster89,
   author    = {Bos, Jurjen and Coster, Matthijs},
-  title     = {Addition chain heuristics},
+  title     = {{Addition chain heuristics}},
   booktitle = {Advances in Cryptology -- CRYPTO '89},
   series    = {Lecture Notes in Comput. Sci.},
   volume    = {435},
@@ -48,7 +48,7 @@
 }
 @article{KGV83,
   author  = {Kirkpatrick, S. and Gelatt, C. D. and Vecchi, M. P.},
-  title   = {Optimization by simulated annealing},
+  title   = {{Optimization by simulated annealing}},
   journal = {Science},
   volume  = {220},
   number  = {4598},
@@ -58,7 +58,7 @@
 }
 @article{BY19,
   author  = {Bernstein, Daniel J. and Yang, Bo-Yin},
-  title   = {Fast constant-time gcd computation and modular inversion},
+  title   = {{Fast constant-time gcd computation and modular inversion}},
   journal = {IACR Trans. Cryptogr. Hardw. Embed. Syst.},
   volume  = {2019},
   number  = {3},
@@ -68,7 +68,7 @@
 }
 @inproceedings{Lean4,
   author    = {de Moura, Leonardo and Ullrich, Sebastian},
-  title     = {The {L}ean 4 theorem prover and programming language},
+  title     = {{The {L}ean 4 theorem prover and programming language}},
   booktitle = {Automated Deduction -- CADE 28},
   series    = {Lecture Notes in Comput. Sci.},
   volume    = {12699},
@@ -79,149 +79,166 @@
 }
 @misc{Smith,
   author = {Smith, Brian},
-  title  = {The most efficient known addition chains for field element and scalar inversion},
+  title  = {{The most efficient known addition chains for field element and scalar inversion}},
   howpublished = {\url{https://briansmith.org/ecc-inversion-addition-chains-01}},
   year   = {2017},
   note   = {Accessed December 2026}
 }
 @misc{addchain,
   author = {McLoughlin, Michael B.},
-  title  = {addchain: Cryptographic addition chain generation in {Go}},
+  title  = {{addchain: Cryptographic addition chain generation in {Go}}},
   howpublished = {\url{https://github.com/mmcloughlin/addchain}},
   note   = {Version 0.4.0; results page \texttt{doc/results.md}, last changed 2024}
 }
 @misc{gnark,
   author = {{Consensys}},
-  title  = {gnark-crypto},
+  title  = {{gnark-crypto}},
   howpublished = {\url{https://github.com/Consensys/gnark-crypto}},
   note   = {Commit b9ff0436; files \texttt{ecc/*/fp/element\_exp.go}, \texttt{ecc/*/fr/element\_exp.go}}
 }
 @misc{constantine,
   author = {Ratsimbazafy, Mamy-Andr{\'e}},
-  title  = {Constantine: modular, high-performance, zero-dependency cryptography stack},
+  title  = {{Constantine: modular, high-performance, zero-dependency cryptography stack}},
   howpublished = {\url{https://github.com/mratsim/constantine}},
   note   = {Commit fef3be67; files \texttt{constantine/named/constants/*\_sqrt.nim}}
 }
 @misc{blst,
   author = {{Supranational}},
-  title  = {blst: multilingual {BLS12-381} signature library},
+  title  = {{blst: multilingual {BLS12-381} signature library}},
   howpublished = {\url{https://github.com/supranational/blst}},
   note   = {Commit 4135abfb; files \texttt{src/recip-addchain.h}, \texttt{src/sqrt-addchain.h}}
 }
 @misc{decaf,
   author = {Hamburg, Mike},
-  title  = {libdecaf / {Ed448-Goldilocks}},
+  title  = {{libdecaf / {Ed448-Goldilocks}}},
   howpublished = {\url{https://sourceforge.net/p/ed448goldilocks/}},
   note   = {Commit 41f5d283; function \texttt{scalar\_invert} in \texttt{src/per\_curve/scalar.tmpl.c}}
 }
 
 @misc{Clift,
   author = {Clift, Neill Michael},
-  title  = {Large addition chains},
+  title  = {{Large addition chains}},
   howpublished = {\url{https://additionchains.com/LargeChains.html}},
-  note   = {Includes Brian Smith's scalar-inversion chains supplied 1 November 2026 (files dated 2 November 2026) and the VerifyHash chains checked 10 December 2026; accessed 10 December 2026}
+  note   = {Includes Brian Smith's scalar-inversion chains supplied 1 November 2026 (files dated 2 November 2026) and the VerifyHash chains checked 10 December 2026, including the Ed448 scalar-inversion entry; accessed 10 and 12 December 2026}
 }
 @misc{SmithNov,
   author = {Smith, Brian},
-  title  = {Scalar-inversion addition chains for {P-256}, {P-384}, {Curve25519} and secp256k1},
+  title  = {{Scalar-inversion addition chains for {P-256}, {P-384}, {Curve25519} and secp256k1}},
   howpublished = {\url{https://additionchains.com/p256-scalar-inverse-example.txt} and companion files},
   year   = {2026},
   note   = {Supplied to N.~M.~Clift on 1 November 2026; published on Clift's Large Chains page}
 }
 @misc{VHscalar,
   author = {{VerifyHash}},
-  title  = {Scalar-inversion addition chains: {P-256} (281), {P-384} (418), {Curve25519} (275)},
+  title  = {{Scalar-inversion addition chains: {P-256} (281), {P-384} (418), {Curve25519} (275)}},
   howpublished = {\url{https://github.com/verifyhash/p256-scalar-inv-281}, \url{https://github.com/verifyhash/p384-scalar-inv-418}, \url{https://github.com/verifyhash/curve25519-scalar-inv-275}},
   year   = {2026},
   note   = {Repositories created 10 December 2026, 04:35--11:44 UTC; Zenodo 10.5281/zenodo.25033597 (Curve25519)}
 }
 @misc{VHbls,
   author = {{VerifyHash}},
-  title  = {{BLS12-381}: constant-time addition chains for base- and scalar-field inversion and square root},
-  howpublished = {Zenodo},
+  title  = {{{BLS12-381}: constant-time addition chains for base- and scalar-field inversion and square root}},
+  howpublished = {Zenodo, \url{https://doi.org/10.5281/zenodo.25039706}},
   year   = {2026},
   doi    = {10.5281/zenodo.25039706},
   note   = {\url{https://github.com/verifyhash/bls12-381-addition-chains}, 10 December 2026}
 }
 @misc{VHbn,
   author = {{VerifyHash}},
-  title  = {{BN254} (alt\_bn128) and {Grumpkin}: constant-time addition chains for base- and scalar-field inversion and square root},
-  howpublished = {Zenodo},
+  title  = {{{BN254} (alt\_bn128) and {Grumpkin}: constant-time addition chains for base- and scalar-field inversion and square root}},
+  howpublished = {Zenodo, \url{https://doi.org/10.5281/zenodo.25039920}},
   year   = {2026},
   doi    = {10.5281/zenodo.25039920},
   note   = {\url{https://github.com/verifyhash/bn254-addition-chains}, 10 December 2026}
 }
 @misc{TTao,
   author = {{TTaoGaming}},
-  title  = {addition-chain-search},
+  title  = {{addition-chain-search}},
   howpublished = {\url{https://github.com/TTaoGaming/addition-chain-search}},
   note   = {P-384 certificate \texttt{chains/p384/certificates/p384\_421.txt}, committed 29 September 2026}
 }
 @misc{v1,
   author = {Jain, Bhav},
-  title  = {Shorter addition chains for scalar inversion on {P-256}, {P-384} and {Curve25519} and for square roots on {BLS12-381} and {BN254}},
-  howpublished = {Zenodo, version 1},
+  title  = {{Shorter addition chains for scalar inversion on {P-256}, {P-384} and {Curve25519} and for square roots on {BLS12-381} and {BN254}}},
+  howpublished = {Zenodo, version 1, \url{https://doi.org/10.5281/zenodo.25068392}},
   year   = {2026},
   doi    = {10.5281/zenodo.25068392},
   note   = {Superseded by the present version}
 }
+@misc{v2,
+  author = {Jain, Bhav},
+  title  = {{Addition chains for scalar inversion in deployed elliptic-curve libraries: an audit, and a shorter chain for {Ed448}}},
+  howpublished = {Zenodo, version 2, \url{https://doi.org/10.5281/zenodo.25072007}},
+  year   = {2026},
+  doi    = {10.5281/zenodo.25072007},
+  note   = {Superseded by the present version}
+}
+@misc{VerifyHashEd448,
+  author       = {{VerifyHash}},
+  title        = {{Ed448 scalar inversion ({$L-2$}): a 485-operation addition chain (439 {S} + 46 {M})}},
+  year         = {2026},
+  howpublished = {Zenodo, \url{https://doi.org/10.5281/zenodo.25074433}, and \url{https://github.com/verifyhash/ed448-scalar-inv-485}},
+  doi          = {10.5281/zenodo.25074433},
+  url          = {https://github.com/verifyhash/ed448-scalar-inv-485},
+  note         = {Released 10 December 2026 (GitHub 23:13 UTC, Zenodo 23:45 UTC); listed at \url{https://additionchains.com/LargeChains.html}}
+}
 @misc{ring,
   author = {Smith, Brian and others},
-  title  = {ring},
+  title  = {{ring}},
   howpublished = {\url{https://github.com/briansmith/ring}},
   note   = {Commit b287c58f; \texttt{src/ec/suite\_b/ops/p256.rs}, \texttt{p384.rs}}
 }
 @misc{boringssl,
   author = {{Google}},
-  title  = {BoringSSL},
+  title  = {{BoringSSL}},
   howpublished = {\url{https://boringssl.googlesource.com/boringssl}},
   note   = {Commit 1d2d3f51; \texttt{crypto/fipsmodule/ec/p256-nistz.cc.inc}}
 }
 @misc{awslc,
   author = {{Amazon Web Services}},
-  title  = {AWS-LC},
+  title  = {{AWS-LC}},
   howpublished = {\url{https://github.com/aws/aws-lc}},
   note   = {Commit e92948bd; \texttt{crypto/fipsmodule/ec/p256-nistz.c}}
 }
 @misc{openssl,
   author = {{The OpenSSL Project}},
-  title  = {OpenSSL},
+  title  = {{OpenSSL}},
   howpublished = {\url{https://github.com/openssl/openssl}},
   note   = {Commit 4def4d14; \texttt{crypto/ec/ecp\_nistz256.c}}
 }
 @misc{golang,
   author = {{The Go Authors}},
-  title  = {The {Go} standard library},
+  title  = {{The {Go} standard library}},
   howpublished = {\url{https://github.com/golang/go}},
   note   = {Commit aeff46ae; \texttt{src/crypto/internal/fips140/nistec/p256\_ordinv.go}}
 }
 @misc{rustcrypto,
   author = {{RustCrypto}},
-  title  = {elliptic-curves},
+  title  = {{elliptic-curves}},
   howpublished = {\url{https://github.com/RustCrypto/elliptic-curves}},
   note   = {Commit 42d76c29; crates \texttt{p256}, \texttt{p384}, \texttt{ed448-goldilocks}}
 }
 @misc{dalek,
   author = {{dalek-cryptography}},
-  title  = {curve25519-dalek},
+  title  = {{curve25519-dalek}},
   howpublished = {\url{https://github.com/dalek-cryptography/curve25519-dalek}},
   note   = {Commit 0040d7b0; \texttt{src/scalar.rs}, \texttt{montgomery\_invert}}
 }
 @misc{zig,
   author = {{Zig Software Foundation}},
-  title  = {The {Zig} standard library},
+  title  = {{The {Zig} standard library}},
   howpublished = {\url{https://github.com/ziglang/zig}},
   note   = {Commit 18ce961f; \texttt{lib/std/crypto/25519/scalar.zig}}
 }
 @misc{zkcrypto,
   author = {{zkcrypto}},
-  title  = {bls12\_381},
+  title  = {{bls12\_381}},
   howpublished = {\url{https://github.com/zkcrypto/bls12_381}},
   note   = {Commit 24f6b89c; \texttt{src/chains/*.rs} (added 11 November 2026)}
 }
 @misc{libtorsion,
   author = {Jeffrey, Christopher},
-  title  = {libtorsion},
+  title  = {{libtorsion}},
   howpublished = {\url{https://github.com/bcoin-org/libtorsion}},
   note   = {Commit 64eb3cb7; \texttt{src/fields/scalar.h}}
 }

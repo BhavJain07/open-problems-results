@@ -1,0 +1,92 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{EP1073}
+Thomas~F. Bloom, \emph{{Erd\H{o}s Problem \#1073}},
+  \url{https://www.erdosproblems.com/1073}, Accessed 12 December 2026.
+
+\bibitem{CostaGerbiczHarvey14}
+Edgar Costa, Robert Gerbicz, and David Harvey, \emph{{A search for Wilson
+  primes}}, Math. Comp. \textbf{83} (2014), no.~290, 3071--3091.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The Lean 4 theorem prover and
+  programming language}}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{ErdosStewart76}
+P.~Erd\H{o}s and C.~L. Stewart, \emph{{On the greatest and least prime factors
+  of $n!+1$}}, J. London Math. Soc. (2) \textbf{13} (1976), no.~3, 513--519.
+
+\bibitem{GLS04}
+Moubariz~Z. Garaev, Florian Luca, and Igor~E. Shparlinski, \emph{{Character
+  sums and congruences with $n!$}}, Trans. Amer. Math. Soc. \textbf{356}
+  (2004), no.~12, 5089--5102, arXiv:math/0403424.
+
+\bibitem{GLS05}
+\bysame, \emph{{Exponential sums and congruences with factorials}}, J. Reine
+  Angew. Math. \textbf{584} (2005), 29--44, arXiv:math/0403422.
+
+\bibitem{FormalConjectures}
+{Google DeepMind}, \emph{{Formal Conjectures}},
+  \url{https://github.com/google-deepmind/formal-conjectures}, File
+  \texttt{FormalConjectures/ErdosProblems/1073.lean}, commit \texttt{7efc6d1b}.
+
+\bibitem{Guy04}
+Richard~K. Guy, \emph{{Unsolved Problems in Number Theory}}, third ed., Problem
+  Books in Mathematics, Springer, New York, 2004.
+
+\bibitem{HalberstamRichert74}
+H.~Halberstam and H.-E. Richert, \emph{{Sieve Methods}}, London Mathematical
+  Society Monographs, vol.~4, Academic Press, London, 1974.
+
+\bibitem{HardySubbarao02}
+G.~E. Hardy and M.~V. Subbarao, \emph{{A modified problem of Pillai and some
+  related questions}}, Amer. Math. Monthly \textbf{109} (2002), no.~6,
+  554--559.
+
+\bibitem{Lai21}
+Li~Lai, \emph{{On the largest prime divisor of $n!+1$}}, arXiv:2103.14894,
+  2021.
+
+\bibitem{LeanGenius}
+{lean-genius contributors}, \emph{{lean-genius: Erd\H{o}s \#1073 entry}},
+  \url{https://github.com/rjwalters/lean-genius}, Directory
+  \texttt{src/data/proofs/erdos-1073}, accessed 12 December 2026.
+
+\bibitem{LucaShparlinski05}
+Florian Luca and Igor~E. Shparlinski, \emph{{Prime divisors of shifted
+  factorials}}, Bull. London Math. Soc. \textbf{37} (2005), no.~6, 809--817.
+
+\bibitem{Mordell61}
+L.~J. Mordell, \emph{{The congruence $((p-1)/2)!\equiv\pm1 \pmod p$}}, Amer.
+  Math. Monthly \textbf{68} (1961), 145--146.
+
+\bibitem{OEIS256519}
+{OEIS Foundation Inc.}, \emph{{Sequence A256519: Composites $c$ for which an
+  integer $1<k<c$ exists such that $(c-k)!\equiv-1 \pmod c$}}, The On-Line
+  Encyclopedia of Integer Sequences, \url{https://oeis.org/A256519}, Revision
+  \#21 of 8 December 2026 (b-file of 4562 terms by Saif Ullah; first 719 terms
+  by Charles R. Greathouse IV).
+
+\bibitem{RosserSchoenfeld62}
+J.~Barkley Rosser and Lowell Schoenfeld, \emph{{Approximate formulas for some
+  functions of prime numbers}}, Illinois J. Math. \textbf{6} (1962), 64--94.
+
+\bibitem{Tenenbaum15}
+G{\'e}rald Tenenbaum, \emph{{Introduction to Analytic and Probabilistic Number
+  Theory}}, third ed., Graduate Studies in Mathematics, vol. 163, American
+  Mathematical Society, Providence, RI, 2015.
+
+\bibitem{Mathlib20}
+{The mathlib Community}, \emph{{The Lean mathematical library}}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020), ACM, 2020, pp.~367--381.
+
+\end{thebibliography}

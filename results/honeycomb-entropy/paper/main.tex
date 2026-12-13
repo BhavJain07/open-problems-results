@@ -1,0 +1,351 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cc}{\mathrm{cc}}
+\newcommand{\rel}{\mathrm{rel}}
+
+\title[Residual entropy of the honeycomb $J_1$--$J_2$ Ising model]{Certified bounds on the residual entropy of the \texorpdfstring{$J_1$--$J_2$}{J1-J2} Ising model on the honeycomb lattice at \texorpdfstring{$J_2=-J_1/4$}{J2=-J1/4}}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 82B20; Secondary 37B51, 82B05, 15B48}
+\keywords{frustrated Ising model, honeycomb lattice, residual entropy, ground-state degeneracy, shift of finite type, transfer matrix, Collatz--Wielandt bound, computer-assisted proof}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+At $J_2=-J_1/4$ the honeycomb Ising model with ferromagnetic nearest-neighbour coupling $J_1$ and antiferromagnetic next-nearest-neighbour coupling $J_2$ has an extensive ground-state degeneracy. Its residual entropy per site $S_0$ has recently been estimated by population annealing as $0.230\,960\,93(14)$, while the only rigorous statement available was the lower bound $S_0\ge\ln 2/8\approx0.0866$. We prove that the ground states are exactly the configurations in which every spin agrees with at least two of its three neighbours, show that $S_0$ equals the topological entropy of the resulting two-dimensional shift of finite type, and bound it between the growth rates of two families of strip transfer matrices along the armchair direction. Perron--Frobenius theory and Collatz--Wielandt quotients evaluated in exact integer arithmetic (and, for the largest upper-bound instance, in floating point with an a priori error bound) give
+\[
+0.2083\ \le\ S_0\ \le\ 0.2480 .
+\]
+The lower bound improves the previous one by a factor of $2.4$, and the upper bound is, to our knowledge, the first nontrivial one in the literature. The interval contains the Monte Carlo estimate and the value $0.230\,960\,937\,233$ obtained here by an (uncertified) infinite tensor-network computation. We also explain why the bounds converge only like $O(1/P)$ in the strip height $P$: the transfer matrices are not reflection positive.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Ising model on the honeycomb lattice with nearest-neighbour (NN) coupling $J_1$ and next-nearest-neighbour (NNN) coupling $J_2$,
+\begin{equation}\label{eq:H}
+\mathcal H(\sigma)=-J_1\sum_{\langle ij\rangle}\sigma_i\sigma_j-J_2\sum_{\langle\langle jk\rangle\rangle}\sigma_j\sigma_k,\qquad \sigma_i\in\{\pm1\},
+\end{equation}
+has been studied intensively in the frustrated regime $J_1>0>J_2$ \cite{Bobak2016,Zukovic2021,SchmidtGodoy2021,DiasSchmidt2023,GWJ2024entropy,GWJ2026prb,Azhari2025,Batista2026,LiTsengJiang2025}. For $J_2>-J_1/4$ the ground state is ferromagnetic, for $J_2<-J_1/4$ it is a degenerate stripe state, and at the point $J_2=-J_1/4$ the ferromagnetic and stripe states, together with a large family of mixed configurations, all have the same energy. At this point the transition temperature vanishes and the model has an extensive residual entropy. Gessert, Weigel and Janke \cite{GWJ2026meander} note that ``no exact solution is known for $J_2=-1/4$'' and that even the ground-state entropy per spin was unknown. They estimated it by population annealing with a tailored estimator \cite{Barash2019} as
+\[
+S_0=0.230\,960\,93(14),
+\]
+and gave the rigorous lower bound $S_0\ge \ln 2/8\approx 0.0866$, obtained by flipping independent hexagons in the ferromagnetic state. A correlated-cluster mean-field approach gives the approximate value $0.499$ \cite{Batista2026}; Wang--Landau studies of residual entropy in this model are in \cite{Azhari2025}.
+
+Throughout we set $J_1=1$, $J_2=-1/4$ and $k_B=1$, and entropies are per site. Our results are as follows.
+
+\begin{enumerate}
+\item (Theorem~\ref{thm:gs}.) A configuration is a ground state if and only if every spin agrees with at least two of its three nearest neighbours. The ground-state energy is $-3/4$ per site.
+\item (Proposition~\ref{prop:thermo}.) The residual entropy $\lim_{T\to0}s(T)$ of the infinite system equals the topological entropy $S_0$ of the two-dimensional shift of finite type defined by this local rule. Counts on tori are bounded above by $e^{S_0N+o(N)}$.
+\item (Theorem~\ref{thm:strip} and Table~\ref{tab:bounds}.) For every even $P\ge4$,
+\[
+\frac{\ln\rho(M^{\cc}_P)}{2P}\ \le\ S_0\ \le\ \frac{\ln\rho(M^{\rel}_P)}{2P},
+\]
+where $M^{\cc}_P$ and $M^{\rel}_P$ are explicit $0/1$-built transfer matrices of dimension $4^{P-1}$ and $4^{P}$. Certified evaluations for $P\le 14$ give
+\begin{equation}\label{eq:main}
+0.2083\ \le\ S_0\ \le\ 0.2480.
+\end{equation}
+\end{enumerate}
+
+The lower bound in \eqref{eq:main} is $2.40$ times the previous one. The elementary upper bound $S_0\le\ln\frac{1+\sqrt5}{2}\approx0.4812$ follows from the fact that every row of the brick-wall representation must consist of runs of length at least two (Section~\ref{sec:count}); we are not aware of any upper bound in the literature, and the mean-field value $0.499$ of \cite{Batista2026} lies above even this elementary bound. As a non-rigorous complement we computed $S_0$ by an infinite time-evolving block decimation (iTEBD) contraction of the exact column transfer operator and obtained $S_0=0.230\,960\,937\,233\,0$ with an estimated error of a few units in $10^{-14}$, in agreement with \cite{GWJ2026meander} and with exact cylinder transfer matrices (Section~\ref{sec:numerics}).
+
+Residual entropies of frustrated two-dimensional systems are rarely known exactly; classical exceptions are the triangular Ising antiferromagnet \cite{Wannier1950} and square ice \cite{Lieb1967}. When no exact solution is available, rigorous digits are usually obtained from transfer matrices that are symmetric, or reflection positive, as for the hard-square entropy \cite{Engel1990,CalkinWilf1998,Friedland1997,Baxter1999}. In that case lower and upper bounds converge exponentially fast in the strip width. We show in Section~\ref{sec:rp} that this route is not available here, which is why our certified interval is much wider than the numerical uncertainty.
+
+\section{Model and ground states}\label{sec:gs}
+
+For a site $i$ let $N(i)$ be its three nearest neighbours and call $\{i\}\cup N(i)$ the \emph{star} of $i$. The honeycomb lattice has no cycles of length $3$ or $4$. Hence two distinct sites $j,k$ at graph distance $2$ have exactly one common neighbour, and each NNN pair lies in exactly one star, while each NN bond lies in exactly two stars. The same holds on every finite graph obtained from the honeycomb lattice in which each NNN pair has a unique common neighbour (for example, all tori that are not too small); we call such graphs \emph{admissible}.
+
+\begin{theorem}\label{thm:gs}
+Let $J_1=1$ and $J_2=-1/4$. On the honeycomb lattice, and on every admissible finite graph with $N$ sites,
+\[
+\mathcal H(\sigma)=\sum_i e_i(\sigma),\qquad e_i(\sigma)=-\tfrac12\sigma_i\Sigma_i+\tfrac18(\Sigma_i^2-3),\qquad \Sigma_i=\sum_{j\in N(i)}\sigma_j,
+\]
+and $e_i(\sigma)\ge-3/4$, with equality if and only if $\sigma_i$ agrees with at least two of its three neighbours. Consequently the ground-state energy of an admissible finite graph is $-3N/4$, and the ground states are exactly the configurations in which every spin agrees with at least two of its neighbours.
+\end{theorem}
+
+\begin{proof}
+Distribute each NN term equally over the two stars containing the bond and each NNN term to the unique star containing the pair. The star of $i$ then carries $-\frac12\sigma_i\Sigma_i$ from its three bonds and $-J_2\sum_{\{j,k\}\subset N(i)}\sigma_j\sigma_k=\frac14\cdot\frac12(\Sigma_i^2-3)$ from its three NNN pairs. Since $\Sigma_i\in\{\pm1,\pm3\}$ and $\Sigma_i^2$ is determined by $|\Sigma_i|$, we get
+\[
+e_i=\begin{cases}
+-\tfrac32+\tfrac34=-\tfrac34 & \text{if }\sigma_i\Sigma_i=3,\\[2pt]
+-\tfrac12-\tfrac14=-\tfrac34 & \text{if }\sigma_i\Sigma_i=1,\\[2pt]
++\tfrac12-\tfrac14=+\tfrac14 & \text{if }\sigma_i\Sigma_i=-1,\\[2pt]
++\tfrac32+\tfrac34=+\tfrac94 & \text{if }\sigma_i\Sigma_i=-3.
+\end{cases}
+\]
+Thus $e_i\ge-3/4$ with equality iff $\sigma_i\Sigma_i>0$, that is, iff $\sigma_i$ agrees with at least two neighbours. The ferromagnetic configuration attains equality at every site, so the minimum of $\mathcal H$ is $-3N/4$ and is attained exactly when every star is at its minimum.
+\end{proof}
+
+We verified Theorem~\ref{thm:gs} independently by enumerating all $2^{24}$ configurations of the $4\times6$ brick-wall torus (Section~\ref{sec:count}), which is admissible: the minimum energy is $-18=-\frac34\cdot 24$, attained by exactly the $382$ configurations satisfying the local rule.
+
+\begin{remark}[Domain walls]\label{rem:walls}
+Call a bond \emph{unsatisfied} if its spins differ. In a ground state every site has at most one unsatisfied bond, so the unsatisfied bonds form a matching $\mathcal M$, and every hexagon contains an even number of them. On the dual triangular lattice, $\mathcal M$ becomes an even subgraph in which no two edges bound a common triangle (such edges would meet at a honeycomb site). At a triangular vertex the used edges are therefore pairwise non-adjacent among the six incident edges, so the degree is $0$ or $2$ and the two edges form an angle of $120^\circ$ or $180^\circ$. Ground states thus correspond, two-to-one on simply connected domains, to families of vertex-disjoint closed loops on the triangular lattice that go straight or turn by $\pm60^\circ$ at every vertex. The single-hexagon flips used in \cite{GWJ2026meander} are the smallest such loops (hexagons of the triangular lattice around one honeycomb hexagon).
+\end{remark}
+
+\section{The counting problem}\label{sec:count}
+
+\subsection{Brick-wall coordinates}
+We draw the honeycomb lattice as a brick wall (Figure~\ref{fig:brick}): the sites are $(x,y)\in\mathbb Z^2$, every site is joined to $(x\pm1,y)$, and there is a vertical bond (\emph{rung}) between $(x,y)$ and $(x,y+1)$ if and only if $x+y$ is even. Each site has exactly one rung; its other endpoint is the \emph{partner} of the site. Rows $y=\mathrm{const}$ are the zigzag chains of the honeycomb lattice, and the transfer direction $x$ used below is the armchair direction. Translations by $(2,0)$, $(1,1)$ and $(0,2)$ are automorphisms.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.7]
+\foreach \y in {0,...,4} { \draw (0,\y) -- (9,\y); }
+\foreach \x in {0,...,9} { \foreach \y in {0,...,3} {
+  \pgfmathtruncatemacro{\p}{mod(\x+\y,2)}
+  \ifnum\p=0 \draw[thick] (\x,\y) -- (\x,\y+1); \fi } }
+\foreach \x in {0,...,9} { \foreach \y in {0,...,4} { \fill (\x,\y) circle (2pt); } }
+\node[left] at (-0.2,0) {$y=0$}; \node[left] at (-0.2,4) {$y=4$};
+\node[below] at (0,-0.2) {$x=0$}; \node[below] at (9,-0.2) {$x=9$};
+\end{tikzpicture}
+\caption{Brick-wall representation of the honeycomb lattice. Rungs (thick) join $(x,y)$ and $(x,y+1)$ when $x+y$ is even.}\label{fig:brick}
+\end{figure}
+
+For a site $(x,y)$ let $h\in\{0,1,2\}$ be the number of horizontal neighbours that agree with it and $v\in\{0,1\}$ the indicator that its partner agrees. By Theorem~\ref{thm:gs} the ground-state condition at $(x,y)$ is $h+v\ge2$. Equivalently:
+
+\begin{lemma}[Row form]\label{lem:row}
+A configuration is a ground state if and only if \textup{(i)} every row consists of runs of equal spins of length at least $2$, and \textup{(ii)} the endpoints of a rung disagree only if both endpoints are interior points of their runs.
+\end{lemma}
+
+\begin{proof}
+$h+v\ge2$ fails iff $h=0$, or $h=1$ and $v=0$. Condition (i) excludes $h=0$; condition (ii) excludes ``$v=0$ and $h\le1$'' at either endpoint.
+\end{proof}
+
+\subsection{Box counts and entropy}
+For integers $R,C\ge1$ let $\Lambda_{R,C}=\{0,\dots,C-1\}\times\{0,\dots,R-1\}$ and let $\Lambda^\circ_{R,C}$ be the set of sites of $\Lambda_{R,C}$ whose star lies in $\Lambda_{R,C}$. A configuration $\sigma\in\{\pm1\}^{\Lambda_{R,C}}$ is \emph{locally admissible} if every site of $\Lambda^\circ_{R,C}$ agrees with at least two of its neighbours. Let $Z(R,C)$ be the number of locally admissible configurations.
+
+\begin{lemma}\label{lem:limit}
+The limit $S_0=\lim_{R,C\to\infty}\frac{1}{RC}\ln Z(R,C)$ exists, and for even $R,C$ it equals $\inf_{R,C\ \mathrm{even}}\frac{1}{RC}\ln Z(R,C)$.
+\end{lemma}
+
+\begin{proof}
+The restriction of a locally admissible configuration to a sub-box is locally admissible, because a star contained in the sub-box is contained in the box. If $R_1$ is even, the sub-box $\{0,\dots,C-1\}\times\{R_1,\dots,R_1+R_2-1\}$ is the image of $\Lambda_{R_2,C}$ under the automorphism $(x,y)\mapsto(x,y+R_1)$; hence $Z(R_1+R_2,C)\le Z(R_1,C)Z(R_2,C)$, and similarly in the $x$-direction when $C_1$ is even. On even sizes $\ln Z$ is therefore subadditive in each coordinate, and the two-dimensional Fekete lemma \cite{Capobianco2008} gives existence of the limit along even $R,C$ and its equality with the infimum. For general sizes, restriction from $R+1$ to $R$ rows loses at most the $C$ spins of one row, so $Z(R+1,C)\le 2^{C}Z(R,C)$, and likewise for columns; hence for odd $R$ we have $2^{-C}Z(R+1,C)\le Z(R,C)\le 2^{C}Z(R-1,C)$, and the normalised logarithms differ from those at even sizes by $O(1/R+1/C)$.
+\end{proof}
+
+The ground states form a two-dimensional shift of finite type, and $S_0$ is its topological entropy per site; for such shifts locally and globally admissible patterns have the same exponential growth rate (see e.g.\ \cite{Friedland1997,HochmanMeyerovitch2010}), but we only use the definition above.
+
+Two elementary bounds follow at once. By Lemma~\ref{lem:row}(i), every row restricted to the interior of a box is a binary word with all interior runs of length at least $2$; the number of such words of length $C$ is $O(\phi^{C})$ with $\phi=(1+\sqrt5)/2$, so $S_0\le\ln\phi\approx0.4812$. The hexagon argument of \cite{GWJ2026meander} gives $S_0\ge\ln2/8\approx0.0866$.
+
+\subsection{Thermodynamic residual entropy}
+We now check that $S_0$ is the zero-temperature limit of the thermodynamic entropy per site, so that it is the quantity estimated in \cite{GWJ2026meander}. Let $p(\beta)=\lim\frac1N\ln\sum_\sigma e^{-\beta(\mathcal H_\Lambda(\sigma)+3N/4)}$ be the pressure (with the ground-state energy subtracted), where $\mathcal H_\Lambda$ is \eqref{eq:H} restricted to pairs inside $\Lambda=\Lambda_{R,C}$, $N=RC$, and $R,C\to\infty$. For a finite-range interaction this limit exists and does not depend on boundary conditions \cite{Ruelle1978}; $p$ is convex and, as shown below, nonincreasing. Let $u(\beta)=-p'(\beta)\ge0$ be the excess energy per site and $s=p+\beta u$ the entropy per site, at every $\beta$ where $p$ is differentiable (all but countably many).
+
+\begin{proposition}\label{prop:thermo}
+$\lim_{\beta\to\infty}p(\beta)=S_0$ and $\lim_{\beta\to\infty}\beta u(\beta)=0$. Hence the residual entropy is $\lim_{T\to0}s(T)=S_0$. Moreover, on every admissible torus with $N$ sites the number of ground states is at most $Z(R,C)$ for the box obtained by cutting the torus open, so $\limsup_{N\to\infty}\frac1N\ln\#\{\text{ground states on the torus}\}\le S_0$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal H^\circ_\Lambda(\sigma)=\sum_{i\in\Lambda^\circ}(e_i(\sigma)+\frac34)\ge0$. Each pair interaction inside $\Lambda$ is assigned by the star decomposition of Theorem~\ref{thm:gs} to stars whose centres lie within distance $1$ of the pair; the assignment is incomplete only for pairs within bounded distance of $\Lambda\setminus\Lambda^\circ$. Hence $|\mathcal H_\Lambda+\frac34N-\mathcal H^\circ_\Lambda|\le c\,|\Lambda\setminus\Lambda^\circ|\le 2c(R+C)$ for an absolute constant $c$, and $p(\beta)=\lim\frac1N\ln\Xi_\Lambda(\beta)$ with $\Xi_\Lambda(\beta)=\sum_\sigma e^{-\beta\mathcal H^\circ_\Lambda(\sigma)}$. Since $\mathcal H^\circ_\Lambda\ge0$, $p$ is nonincreasing.
+
+\emph{Lower bound.} $\mathcal H^\circ_\Lambda(\sigma)=0$ exactly for the locally admissible $\sigma$, so $\Xi_\Lambda(\beta)\ge Z(R,C)$ and $p(\beta)\ge S_0$.
+
+\emph{Upper bound.} Fix an even $b$ and take $R,C$ divisible by $b$. Partition $\Lambda$ into $N/b^2$ translates of $\Lambda_{b,b}$ by even vectors. Call a block \emph{defective} if it contains a site $i\in\Lambda^\circ$ with $e_i>-3/4$. A non-defective block carries a locally admissible configuration (each site whose star lies in the block is in $\Lambda^\circ$ and is not defective). Since $e_i+\frac34\ge1$ at a defective site, $\mathcal H^\circ_\Lambda(\sigma)\ge d$ if $d$ blocks are defective. Therefore
+\[
+\Xi_\Lambda(\beta)\le\sum_{D}e^{-\beta|D|}\,2^{b^2|D|}\,Z(b,b)^{N/b^2-|D|}\le Z(b,b)^{N/b^2}\bigl(1+2^{b^2}e^{-\beta}\bigr)^{N/b^2},
+\]
+the sum running over sets $D$ of blocks. Thus $p(\beta)\le b^{-2}\bigl[\ln Z(b,b)+\ln(1+2^{b^2}e^{-\beta})\bigr]$. Letting $\beta\to\infty$ and then $b\to\infty$ (Lemma~\ref{lem:limit}) gives $\limsup_\beta p(\beta)\le S_0$.
+
+\emph{Entropy.} By convexity, $p(\beta/2)\ge p(\beta)+p'(\beta)\,(\beta/2-\beta)=p(\beta)+\frac\beta2u(\beta)$, so $0\le\beta u(\beta)\le2\bigl(p(\beta/2)-p(\beta)\bigr)\to0$. Hence $s(T)=p+\beta u\to S_0$.
+
+\emph{Tori.} Cutting an admissible torus along one row and one column gives a box with the same sites; every star of the box is a star of the torus, so the restriction of a torus ground state is locally admissible and the map is injective.
+\end{proof}
+
+\section{Transfer matrices along the armchair direction}\label{sec:tm}
+
+Fix a set of $m$ consecutive rows. At column $x$ we record, for each row $y$, the pair
+\[
+(s_y(x),a_y(x)),\qquad a_y(x)=[\,s_y(x)=s_y(x-1)\,]\in\{0,1\},
+\]
+so the state space is $\{(s,a)\}^m$ with $4^m$ elements. For the site $(x,y)$ we have $h=a_y(x)+a_y(x+1)$. Put $c=a_y(x)+v$, where $v$ is the partner indicator. Then the ground-state condition $h+v\ge2$ at $(x,y)$ reads
+\[
+c=0:\ \text{forbidden};\qquad c=1:\ a_y(x+1)=1\ \text{(the next spin is equal)};\qquad c=2:\ \text{no condition}.
+\]
+Thus the constraint at column $x$ is a map from the state at column $x$ to the admissible states at column $x+1$. The new state is $(s',[s'=s])$, so each old state has one successor ($c=1$) or two successors ($c=2$).
+
+\begin{definition}[Gates and layers]
+The \emph{pair gate} $G\in\{0,1\}^{16\times16}$ acts on two rows $y,y+1$ joined by rungs at the current column: for an old state $((s_0,a_0),(s_1,a_1))$ it sets $v=[s_0=s_1]$, applies the rule above to both rows with this $v$, and has entry $1$ for every resulting pair of new states. For a row whose partner at the current column lies outside the block we use a $4\times4$ \emph{boundary gate}:
+\begin{itemize}
+\item type $+$ (partner fixed to $+1$): $c=a+[s=+1]$;
+\item type $\rel$ (partner unknown, \emph{relaxed}): $c=a+1$, i.e.\ only the necessary condition $h\ge1$ is imposed.
+\end{itemize}
+For a column of parity $q\in\{0,1\}$, the rows of the block are paired $(y,y+1)$ with $y\equiv q\pmod 2$; the \emph{layer} $L_q$ is the tensor product of pair gates on pairs inside the block and boundary gates on unpaired rows. The two-column transfer matrix is $M=L_0L_1$ (first a column of parity $1$, then one of parity $0$).
+\end{definition}
+
+We use two kinds of blocks, for even $P\ge4$:
+\begin{itemize}
+\item $M^{\cc}_P$: the $m=P-1$ rows $y=1,\dots,P-1$, between two rows $y=0$ and $y=P$ that are fixed to $+1$; boundary gates of type $+$;
+\item $M^{\rel}_P$: the $m=P$ rows $y=0,\dots,P-1$; boundary gates of type $\rel$.
+\end{itemize}
+Because $P$ is even, every block of the form $\{jP+1,\dots,jP+P-1\}$ (respectively $\{jP,\dots,jP+P-1\}$) has the same parity structure as the one with $j=0$.
+
+\begin{lemma}[Counting identity]\label{lem:count}
+Let $M$ be $M^{\cc}_P$ or $M^{\rel}_P$, with $m$ rows. For $n\ge1$, the number of configurations of the $m$ rows on columns $0,\dots,2n+1$ that satisfy, at every site of columns $1,\dots,2n$, the constraint encoded by the gates, is $\one^{\mathsf T}M^n\one$.
+\end{lemma}
+
+\begin{proof}
+For each row the map $(s(0),s(1))\mapsto(s(1),a(1))$ is a bijection of $\{\pm1\}^2$, so configurations on columns $0,1$ correspond bijectively to states at column $1$. Given the state at column $x$, the configuration on column $x+1$ determines the state at column $x+1$, and the gate entry is $1$ exactly when the constraints at column $x$ hold. Each configuration therefore corresponds to exactly one path of states from column $1$ to column $2n+1$ of weight $1$, and the columns $1,\dots,2n$ have parities $1,0,1,0,\dots$.
+\end{proof}
+
+\section{Rigorous bounds}\label{sec:bounds}
+
+\begin{theorem}\label{thm:strip}
+For every even $P\ge4$,
+\[
+\frac{\ln\rho(M^{\cc}_P)}{2P}\ \le\ S_0\ \le\ \frac{\ln\rho(M^{\rel}_P)}{2P},
+\]
+where $\rho$ denotes the spectral radius.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Let $M=M^{\cc}_P$, $\rho=\rho(M)$, $k,n\ge1$, $R=kP+1$ and $C=2n+2$. By Perron--Frobenius \cite{HornJohnson2013} there is $w\ge0$, $w\ne0$, with $Mw=\rho w$; then $\one^{\mathsf T}M^n\one\ge\frac{1}{\max w}\one^{\mathsf T}M^nw=\rho^n\frac{\one^{\mathsf T}w}{\max w}=:c_0\rho^n$. Consider configurations on $\Lambda_{R,C}$ in which all rows $y\equiv0\pmod P$ are $+1$ and each block of rows $jP+1,\dots,jP+P-1$ ($0\le j<k$) is any configuration counted in Lemma~\ref{lem:count}. These configurations are locally admissible: a site of a $+$ row in columns $1,\dots,2n$ agrees with both horizontal neighbours; a block site in columns $1,\dots,2n$ satisfies its constraint, with its partner either inside the block or in an adjacent $+$ row, which is exactly what the gates of type $+$ encode; sites in columns $0$ and $2n+1$ are not in $\Lambda^\circ_{R,C}$. Hence $Z(R,C)\ge(c_0\rho^n)^k$ and
+\[
+S_0=\lim_{k,n\to\infty}\frac{\ln Z(kP+1,2n+2)}{(kP+1)(2n+2)}\ \ge\ \lim\frac{k(n\ln\rho+\ln c_0)}{(kP+1)(2n+2)}=\frac{\ln\rho}{2P}.
+\]
+
+\emph{Upper bound.} Let $M=M^{\rel}_P$, $\rho=\rho(M)$, and let $\varepsilon>0$. By Gelfand's formula there is $C_\varepsilon$ with $\one^{\mathsf T}M^n\one\le C_\varepsilon(\rho+\varepsilon)^n$ for all $n$. Let $k\ge3$, $R=kP$, $C=2n+2$, and cut $\Lambda_{R,C}$ into the blocks $B_j$ of rows $jP,\dots,jP+P-1$. Let $\sigma$ be locally admissible and $1\le j\le k-2$. Every site of $B_j$ in columns $1,\dots,2n$ lies in $\Lambda^\circ_{R,C}$ and satisfies $h+v\ge2$. If its partner is in $B_j$, this is the constraint of the pair gate; if not, it implies $h\ge1$, the constraint of the relaxed gate. So $\sigma|_{B_j}$ is counted in Lemma~\ref{lem:count}. Bounding the two outer blocks trivially by $2^{PC}$ each and using injectivity of $\sigma\mapsto(\sigma|_{B_j})_j$,
+\[
+Z(kP,2n+2)\le4^{PC}\bigl(C_\varepsilon(\rho+\varepsilon)^n\bigr)^{k-2}.
+\]
+Dividing by $kP(2n+2)$ and letting $k,n\to\infty$ gives $S_0\le\ln(\rho+\varepsilon)/(2P)$ for every $\varepsilon>0$.
+\end{proof}
+
+\begin{lemma}[Collatz--Wielandt bounds \cite{Collatz1942,Wielandt1950}]\label{lem:cw}
+Let $M\ge0$ be a square matrix. If $X\ge0$, $X\ne0$ and $MX\ge r_-X$ entrywise, then $\rho(M)\ge r_-$. If $X>0$ and $MX\le r_+X$ entrywise, then $\rho(M)\le r_+$.
+\end{lemma}
+
+\begin{proof}
+In the first case $M^nX\ge r_-^nX$, so $\|M^n\|\ge r_-^n$ in the norm $\|A\|=\max_{Y\ge0,\,Y\ne0}\|AY\|_\infty/\|Y\|_\infty$ for nonnegative $A$, and $\rho(M)=\lim\|M^n\|^{1/n}\ge r_-$. In the second case $D^{-1}MD$ with $D=\mathrm{diag}(X)$ is nonnegative with row sums at most $r_+$, so $\rho(M)\le r_+$.
+\end{proof}
+
+\subsection{Certified computation}\label{sec:cert}
+For each $P$ and each type, we first compute a floating-point approximation $x$ of the Perron vector by the power method, applying $M=L_0L_1$ gate by gate as a tensor contraction, so that $M$ is never stored. We then certify bounds on $\rho$ in one of two ways.
+
+\emph{Exact integer arithmetic} (all lower bounds, and the upper bounds for $P\le12$). Choose an integer $K$ and set $X=\lfloor 2^Kx\rfloor$ for the lower bound and $X=\lceil 2^K(x+10^{-6})\rceil+1>0$ for the upper bound. Apply the gates to $X$ in $64$-bit integer arithmetic. Every intermediate vector is bounded entrywise by $\max X$ times the corresponding intermediate vector computed from $\one$, so overflow is excluded a priori by choosing $K$ with $\max X\cdot\max(\text{intermediates on }\one)<2^{63}$; the program checks this. The quotients $r_-=\min_{X_i>0}(MX)_i/X_i$ and $r_+=\max_i(MX)_i/X_i$ are then determined exactly by cross-multiplication in arbitrary-precision integers, and Lemma~\ref{lem:cw} gives $r_-\le\rho\le r_+$ as exact rationals. The logarithms are evaluated with $40$ significant digits and rounded outward.
+
+\emph{Floating point with an a priori error bound} (upper bound for $P=14$). The vector $x>0$ is itself an exact rational test vector. Each output entry of a gate is a sum of at most $16$ nonnegative products of an entry in $\{0,1\}$ with a floating-point number, so by the standard bound for sums of nonnegative terms \cite{Higham2002} it is computed with relative error at most $\gamma_{15}=15u/(1-15u)$, $u=2^{-53}$, whatever the summation order. The $2P$ gate applications in $M=L_0L_1$ compound to a relative error below $(1+\gamma_{15})^{2P}-1<10^{-13}$, and the final division adds at most $u$. The program multiplies the computed maximal quotient by $1+10^{-9}$, which dominates these errors.
+
+All computations for $P\le12$ were repeated in both modes; the floating-point and exact bounds agree to better than $10^{-9}$ in $\rho$ (the floating-point bounds being slightly more conservative because of the margin).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccc}
+\toprule
+$P$ & $\dim M^{\cc}_P$ & lower bound on $S_0$ & $\dim M^{\rel}_P$ & upper bound on $S_0$\\
+\midrule
+4  & $4^{3}$  & $0.163925$ & $4^{4}$  & $0.290484$\\
+6  & $4^{5}$  & $0.176645$ & $4^{6}$  & $0.270446$\\
+8  & $4^{7}$  & $0.191766$ & $4^{8}$  & $0.260544$\\
+10 & $4^{9}$  & $0.199202$ & $4^{10}$ & $0.254628$\\
+12 & $4^{11}$ & $0.204550$ & $4^{12}$ & $0.250701$\\
+14 & $4^{13}$ & $0.208311$ & $4^{14}$ & $0.247931^{*}$\\
+\bottomrule
+\end{tabular}
+\caption{Certified bounds $\ln r_-(M^{\cc}_P)/(2P)\le S_0\le \ln r_+(M^{\rel}_P)/(2P)$, rounded outward to six decimals. All entries are from exact integer Collatz--Wielandt certificates except the one marked $^{*}$, which uses floating point with the error bound of Section~\ref{sec:cert}.}\label{tab:bounds}
+\end{table}
+
+\begin{corollary}\label{cor:main}
+$0.2083\le S_0\le0.2480$.
+\end{corollary}
+
+At $P=14$ the certificates give $\rho(M^{\cc}_{14})\ge341.285$ (exact) and $\rho(M^{\rel}_{14})\le1034.89$ (floating point with error bound). The floating-point Collatz--Wielandt intervals $[341.284,\,341.842]$ and $[1032.77,\,1034.89]$ show that the slack of the quotients costs less than $10^{-4}$ in the entropy bounds; the bounds are limited by $P$, not by the certificates. The exact $P=14$ lower-bound certificate took five minutes and $2.7$\,GB of memory.
+
+\subsection{Independent checks}
+Besides the exact--floating comparison above, we checked the transfer matrices against brute-force enumeration: for $P=4$, $\operatorname{Tr}(M^{\cc}_4)^3=47$ and $\operatorname{Tr}(M^{\rel}_4)^2=48$ equal the numbers of $x$-periodic strip configurations of widths $6$ and $4$ satisfying exactly the constraints of Section~\ref{sec:tm}; and for the periodic $4$-row armchair transfer, $\operatorname{Tr}M^3=382$ equals the number of ground states of the $4\times 6$ torus found by enumerating all $2^{24}$ configurations with the Hamiltonian~\eqref{eq:H}.
+
+\section{Comparison with numerical values}\label{sec:numerics}
+
+The column transfer operator of the infinite plane is a brickwork of identical pair gates $G$, which is well suited to infinite matrix-product-state methods. We applied the iTEBD algorithm \cite{Vidal2007,OrusVidal2008} in a form without inverses to obtain approximate right and left fixed points $\psi$ and $\varphi$ of $L_0L_1$, and estimated $\lambda=\langle\varphi|L_0L_1|\psi\rangle/\langle\varphi|\psi\rangle$ per unit cell of two rows and two columns, so that $S_0\approx\frac14\ln\lambda$. This estimator is second order in the errors of $\psi$ and $\varphi$. Table~\ref{tab:itebd} shows the convergence in the bond dimension $\chi$ (runs with $300$ and $600$ iterations agree to $10^{-15}$). The values are not certified; we estimate
+\[
+S_0\approx0.230\,960\,937\,233\,0,
+\]
+with an uncertainty of a few units in $10^{-14}$, limited by double-precision arithmetic.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rl@{\qquad}rl}
+\toprule
+$\chi$ & estimate of $S_0$ & $\chi$ & estimate of $S_0$\\
+\midrule
+8  & $0.230\,951\,073\,2$ & 48  & $0.230\,960\,937\,230\,44$\\
+16 & $0.230\,960\,922\,4$ & 64  & $0.230\,960\,937\,232\,91$\\
+24 & $0.230\,960\,936\,197$ & 96  & $0.230\,960\,937\,233\,008$\\
+32 & $0.230\,960\,937\,220\,99$ & 128 & $0.230\,960\,937\,233\,008$\\
+\bottomrule
+\end{tabular}
+\caption{iTEBD estimates (not certified).}\label{tab:itebd}
+\end{table}
+
+Exact Perron eigenvalues of finite cylinders, periodic across the strip, oscillate around this value and approach it: with zigzag rows of circumference $W$ we obtain $\ln\rho/(2W)=0.231142,\ 0.231096,\ 0.230911,\ 0.230963,\ 0.230972,\ 0.230958$ for $W=12,14,\dots,22$, and in the armchair direction with $H$ rows, $0.231239$ ($H=8$) and $0.230923$ ($H=10$). These numbers are not bounds (see Section~\ref{sec:rp}).
+
+All three values are consistent:
+\[
+\underbrace{0.2083}_{\text{certified}}\ <\ \underbrace{0.230\,960\,93(14)}_{\text{population annealing \cite{GWJ2026meander}}}\ \approx\ \underbrace{0.230\,960\,937\,233}_{\text{iTEBD}}\ <\ \underbrace{0.2480}_{\text{certified}}.
+\]
+The iTEBD value lies inside the Monte Carlo error bar and adds six digits to it.
+
+\section{Why the certified interval is wide}\label{sec:rp}
+
+The gap between the bounds of Theorem~\ref{thm:strip} is about $0.55/P$ for the values in Table~\ref{tab:bounds}, so a certified interval of width $10^{-6}$ would need $P$ of order $10^5$ with this method. For models with symmetric (reflection-positive) transfer matrices, such as hard squares, the inequalities of Engel and Calkin--Wilf \cite{Engel1990,CalkinWilf1998,Friedland1997} give upper bounds from periodic cylinders and Rayleigh-quotient lower bounds that converge exponentially fast. These tools do not apply here, for the following reasons.
+
+\begin{enumerate}
+\item With zigzag rows as states, the transfer across one rung layer is a symmetric matrix $A$ (rungs at even columns) or $B$ (odd columns), but $A$ is indefinite: on the cylinder of circumference $W=6$ (20 admissible row states) it has the eigenvalue $-(1+\sqrt5)/2$. The two-layer transfer $AB$ has characteristic polynomial
+\[
+(x+1)^4(x-1)^{10}(x^3-24x^2+120x-49)(x^3+8x^2+16x-9),
+\]
+computed in exact integer arithmetic. The last cubic has discriminant $-4491<0$, so $AB$ has a pair of non-real eigenvalues and is not similar to a symmetric matrix. Since $\operatorname{Tr}(AB)^n$ counts ground states on tori, the spectrum does not depend on how the states are encoded.
+\item In the armchair direction the periodic two-column transfer also has non-real eigenvalues (numerically, $\max|\mathrm{Im}\,\lambda|/\rho\approx0.44$ for $H=6$).
+\item For reflection-positive models the periodic-cylinder value $\ln\rho_{\mathrm{per}}/(2W)$ is an upper bound for the entropy. Here the armchair cylinder with $H=6$ gives $0.230100$ and the zigzag cylinder with $W=10$ gives $0.230266$, both below the Monte Carlo and tensor-network values of $S_0$; so these cylinder values cannot be upper bounds unless both numerical estimates are wrong in the fourth decimal.
+\end{enumerate}
+
+Every mirror line of the honeycomb lattice either bisects bonds or contains bonds, and in neither case is the associated reflection kernel positive semidefinite; we found no other symmetric factorisation.
+
+\section{Remarks and limitations}
+
+\begin{itemize}
+\item Only the bounds of Table~\ref{tab:bounds} and Corollary~\ref{cor:main} are certified. The value $0.230\,960\,937\,233$ is a well-converged but uncertified numerical estimate.
+\item The upper bound for $P=14$ relies on a floating-point computation with an a priori error bound (Section~\ref{sec:cert}); it was not repeated in exact arithmetic because of its memory requirements ($4^{14}$ entries per vector). The exact certificates for $P\le12$ agree with the floating-point ones.
+\item We searched for a closed form without success: the cylinder spectra show no free-fermion structure (products of single-excitation ratios do not reappear among the leading eigenvalues for $W=6,\dots,12$), and an integer-relation search at 14 digits against standard constants ($\ln2$, $\ln3$, $\ln\phi$, $\pi$, Catalan's constant, $\zeta(3)$ and others) found nothing. We do not conjecture a closed form.
+\item Certified digits beyond the first would require a different method, for example a Collatz--Wielandt quotient for the infinite column transfer operator with a matrix-product test vector, or a computer-assisted proof of exponential decay of correlations.
+\item The novelty claims are relative to the literature found by the author up to 12 December 2026 (arXiv, journal databases, GitHub and Zenodo).
+\end{itemize}
+
+\section{Use of AI tools}\label{sec:ai}
+The ground-state argument, the transfer-matrix constructions, the programs, the numerical computations and the first drafts of the proofs and of the text were produced by an AI system (Anthropic Claude) under the author's direction. The claims and the references were re-checked in separate AI-assisted sessions, including an independent brute-force verification of the ground-state characterisation and of the transfer matrices, and an exact-integer re-certification of the bounds. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in December 2026; it was used to write and run the programs, to find and draft the arguments, and to draft the text, because this made the computation and its independent cross-checks feasible for a single author. The author directed the work, checked the results reported here against the independent checks described above, and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The programs (Python with NumPy, SciPy, mpmath and SymPy) for the strip bounds, the exact-integer certificates, the brute-force checks, the cylinder transfer matrices, the iTEBD computation and the reflection-positivity obstruction, together with the run logs, are public at \url{https://github.com/BhavJain07/open-problems-results} (directory \texttt{results/honeycomb-entropy}). The bounds for $P\le12$ are reproduced in about two minutes on a laptop.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

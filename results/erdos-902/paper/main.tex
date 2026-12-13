@@ -1,0 +1,270 @@
+\documentclass{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QR}{\mathrm{QR}}
+\newcommand{\sd}{\rtimes}
+
+\title[Cayley tournaments with property \texorpdfstring{$S_4$}{S4}]{Cayley tournaments with Sch\"utte's property \texorpdfstring{$S_4$}{S4}: an independent certificate-based verification that \texorpdfstring{$\QR_{67}$}{QR67} is the smallest}
+\author{Bhav Jain}
+\address{Boca Raton, Florida, USA}
+\email{bhavjain7@gmail.com}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 05C20; Secondary 05C25, 05C69, 05E18}
+\keywords{tournaments, Sch\"utte's problem, Erd\H{o}s problem 902, property $S_k$, Cayley tournaments, Paley tournament, domination number, computer-assisted proof, certificates}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+A tournament has Sch\"utte's property $S_k$ if every $k$ of its vertices are beaten by a common vertex, and $f(k)$ denotes the least order of such a tournament (Erd\H{o}s problem \#902). The values $f(1)=3$, $f(2)=7$, $f(3)=19$ are known, while $f(4)$ is only known to lie between $48$ (published) or $52$ (a recent unrefereed preprint) and $67$, the order of the Paley tournament $\QR_{67}$. We verify that no Cayley tournament on any of the $16$ groups of odd order $47\le n\le 65$ has property $S_4$, and that among the $2^{33}$ circulant tournaments on $\ZZ_{67}$ exactly two, $\QR_{67}$ and its converse, have $S_4$. Hence $\QR_{67}$ is, up to isomorphism, the unique smallest Cayley tournament with $S_4$, and no one-point extension of a Cayley tournament has $S_4$ on fewer than $68$ vertices. These statements are not new: the cyclic case was announced by D.~Fisher in 1996 without published data, and the full statement was deposited as a computational dataset by ORBSEER in October 2026. Our contribution is an independent computation by a different method, together with short certificates (one list of $4$-sets per group, $25{,}139$ in total) that a separate $76$-line checker verifies for all ${\approx}1.5\cdot 10^{10}$ connection sets in under half an hour on one core, and complete proofs of the reductions. The value of $f(4)$ is not affected.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{tournament} is an orientation of a complete graph; we write $x\to y$ if $x$ beats $y$. A vertex $w$ \emph{dominates} a set $X$ if $w\to x$ for all $x\in X$ (so $w\notin X$). Sch\"utte asked whether for every $k$ there is a tournament with
+\begin{quote}
+property $S_k$: every set of $k$ vertices is dominated by some vertex,
+\end{quote}
+and Erd\H{o}s~\cite{Erdos63} answered this affirmatively by a random construction. Let $f(k)$ be the least order of a tournament with $S_k$. Estimating $f(k)$ is Erd\H{o}s problem \#902~\cite{EP902}. In the language of domination in tournaments, $T$ has $S_k$ if and only if its domination number exceeds $k$~\cite{RMHH04}.
+
+\subsection*{Known bounds}
+It is easy to see that $f(1)=3$, and $f(2)=7$ and $f(3)=19$ are attained by the Paley (quadratic residue) tournaments $\QR_7$ and $\QR_{19}$~\cite{Erdos63,SzSz65}. In general
+\[
+(k+2)\,2^{k-1}-1\ \le\ f(k)\ \le\ (\ln 2+o(1))\,k^2 2^k ,
+\]
+the lower bound by E.~and G.~Szekeres~\cite{SzSz65} and the upper bound by Erd\H{o}s' random construction~\cite{Erdos63}. Graham and Spencer~\cite{GrahamSpencer71} showed that $\QR_p$ has $S_k$ whenever $p>k^2 2^{2k-2}$, which gives a constructive but weaker upper bound; see also~\cite{Tyszkiewicz00,BGHT03}. For $k=4$ the Szekeres bound gives $f(4)\ge 47$, and Reid, McRae, Hedetniemi and Hedetniemi~\cite[Cor.~7]{RMHH04} excluded $47$, so $f(4)\ge 48$ in the refereed literature. A preprint of V.~Mukunda~\cite{Mukunda26} (November 2026, not peer reviewed) claims $f(4)\ge 52$ by a hand argument, together with $f(k)\ge (k+\tfrac52)2^{k-1}-1$ for $k\ge 4$. On the other side, $\QR_{67}$ has $S_4$; this was stated in~\cite{GrahamSpencer71} and is proved without a computer in~\cite[Cor.~4.11]{JLZ26}. No tournament with $S_4$ on fewer than $67$ vertices is known, so
+\[
+48\ \le\ f(4)\ \le\ 67\qquad(\text{or }52\le f(4)\le 67\text{ granting~\cite{Mukunda26}}).
+\]
+Among Paley tournaments, $\QR_{67}$ is the smallest with $S_4$; this was found by D.~Fisher by computer (private communication reported in~\cite[p.~166]{RMHH04}; see also~\cite{Bozoki14,Jeffries26}), and the domination numbers of the Paley tournaments of order up to about $2000$ are tabulated by Brouwer~\cite{BrouwerPaley}, citing Lee~\cite{Lee01}. The stronger $n$-existentially closed property for tournaments has been studied in~\cite{AnanchuenCaccetta93,BonatoCameron06,BGP10,JLZ26}; Bonato, Gordinowicz and Pra{\l}at~\cite{BGP10} showed that there is no $4$-e.c.\ tournament of order $47$ or $48$ and that $\QR_{67}$ is the smallest Paley tournament that is $4$-e.c.; see also~\cite{Bollobas85} for Paley tournaments as pseudo-random tournaments. The OEIS sequence A362137~\cite{OEIS_A362137} lists the orders $1,3,7,19,67,331,1163$ of the smallest Paley tournaments with $S_k$, $0\le k\le 6$.
+
+\subsection*{Cayley tournaments}
+Since all known small extremal examples are Paley tournaments, it is natural to ask how far one can get with symmetric tournaments. Let $G$ be a finite group with identity $e$. A \emph{connection set} is a subset $D\subseteq G\setminus\{e\}$ containing exactly one element of each pair $\{g,g^{-1}\}$, $g\ne e$. The \emph{Cayley tournament} $T(G,D)$ has vertex set $G$ and arcs
+\[
+x\to y\iff x^{-1}y\in D .
+\]
+When $G=\ZZ_n$ these are the \emph{circulant} (or \emph{rotational}) tournaments. The Paley tournament $\QR_p$, for a prime $p\equiv 3\pmod 4$, is $T(\ZZ_p,\QR)$ where $\QR$ is the set of nonzero squares.
+
+\begin{theorem}\label{thm:A}
+Let $G$ be a group of odd order $n$ with $47\le n\le 65$. Then no Cayley tournament $T(G,D)$ has property $S_4$.
+\end{theorem}
+
+\begin{theorem}\label{thm:B}
+Among the $2^{33}$ connection sets $D\subseteq\ZZ_{67}$, exactly two give a tournament $T(\ZZ_{67},D)$ with property $S_4$, namely $D=\QR$ and $D=-\QR$. The two tournaments are isomorphic via $x\mapsto -x$.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Every Cayley tournament with property $S_4$ has at least $67$ vertices, and the Paley tournament $\QR_{67}$ is, up to isomorphism, the only Cayley tournament with property $S_4$ on $67$ vertices. In particular $\QR_{67}$ is the unique smallest circulant tournament with $S_4$, and (since $\QR_{67}$ is $4$-e.c.~\cite{BGP10}) also the unique smallest Cayley tournament that is $4$-existentially closed.
+\end{corollary}
+
+Theorem~\ref{thm:A} is a statement about the $16$ groups of odd order in $[47,65]$ (Lemma~\ref{lem:groups}). Both theorems are proved by exhaustive computation; Section~\ref{sec:alg} describes the algorithm and the certificates, and Section~\ref{sec:results} the results and the independent checks.
+
+\subsection*{Priority and what is new}
+We state the provenance plainly.
+\begin{itemize}
+\item \emph{Cyclic groups.} Reid et al.~\cite[p.~166]{RMHH04} report that ``Fisher verified via computer that the smallest rotational tournament with domination number $5$ is $\mathrm{QRT}_{67}$''. This is the cyclic case of Theorem~\ref{thm:A} together with Corollary~\ref{cor:main} for circulants, and it can be read as including the uniqueness part of Theorem~\ref{thm:B}. No data or method was published.
+\item \emph{Order $49$.} J.~Wilder~\cite{Wilder26} excluded both groups of order $49$ by SAT solving with DRAT certificates (GitHub, 2026, not peer reviewed), and also excluded circulants of odd order $33$ to $45$, which are already excluded by the general bound $f(4)\ge 47$.
+\item \emph{The full statement.} On 9 October 2026 a dataset by ORBSEER~\cite{ORBSEER26} was deposited on Zenodo that states exactly Theorems~\ref{thm:A} and~\ref{thm:B} and Corollary~\ref{cor:main}, including the five non-cyclic groups and the uniqueness on $\ZZ_{67}$. It rests on three independently written Python programs (depth-first searches with propagation, with and without symmetry breaking) that agree. Its section for checkable certificates is a placeholder.
+\end{itemize}
+Our computation was done independently (in November 2026) and we learned of~\cite{ORBSEER26} only afterwards. The present paper therefore does not claim priority for any of the statements above. What it adds is:
+\begin{enumerate}
+\item an independent derivation by a different method (a Gray-code sweep over all connection sets with a learned list of obstructions), confirmed by an algorithmically different depth-first search;
+\item \emph{short certificates}: for each group $G$ an explicit list $K_G$ of $4$-sets containing $e$, between $451$ and $2852$ of them, such that every connection set leaves some member of $K_G$ undominated. The certificates are checked by a separate program that uses no search and no symmetry, and checking all $16$ groups took $24$ minutes on one core at the lowest priority on a loaded laptop;
+\item a written account with complete proofs of the reductions (Section~\ref{sec:red}), including the enumeration of the groups, and the observation that one-point extensions of Cayley tournaments do not help (Proposition~\ref{prop:fixed}).
+\end{enumerate}
+None of this changes the bounds on $f(4)$: a smallest $S_4$ tournament, if it has fewer than $67$ vertices, is not a Cayley tournament.
+
+\section{Reductions}\label{sec:red}
+
+\begin{lemma}\label{lem:exist}
+A connection set in $G$ exists if and only if $G$ has no element of order $2$, that is, if and only if $|G|$ is odd. In that case $T(G,D)$ is a tournament, every left translation $\lambda_g\colon x\mapsto gx$ is an automorphism of it, and in particular it is vertex-transitive and regular of degree $(|G|-1)/2$.
+\end{lemma}
+\begin{proof}
+If $g=g^{-1}\neq e$, the pair $\{g,g^{-1}\}$ has one element and $D$ can neither contain it nor omit it. If there is no involution, $G\setminus\{e\}$ splits into pairs $\{g,g^{-1}\}$ of size $2$, and $D$ picks one from each; by Cauchy's theorem this happens exactly when $|G|$ is odd. For $x\ne y$, exactly one of $x^{-1}y$ and $(x^{-1}y)^{-1}=y^{-1}x$ lies in $D$, so exactly one of $x\to y$, $y\to x$ holds. Finally $(gx)^{-1}(gy)=x^{-1}y$, so $\lambda_g$ preserves arcs, and the out-neighbourhood of $x$ is $xD$, of size $|D|=(|G|-1)/2$.
+\end{proof}
+
+Thus Cayley tournaments exist only in odd order, and the number of connection sets of a group of order $n$ is $2^m$ with $m=(n-1)/2$.
+
+\begin{lemma}\label{lem:dom}
+Let $X\subseteq G$. A vertex $w$ dominates $X$ in $T(G,D)$ if and only if $w^{-1}X\subseteq D$. Every such $w$ lies outside $X$. Consequently $T(G,D)$ has property $S_4$ if and only if for every $3$-set $\{a,b,c\}\subseteq G\setminus\{e\}$ there is $t\in G$ with
+\begin{equation}\label{eq:dom}
+\{t,\ ta,\ tb,\ tc\}\subseteq D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By definition $w\to x$ iff $w^{-1}x\in D$, which gives the first statement. If $w\in X$ then $w^{-1}w=e\notin D$, so $w$ does not dominate $X$. For the last statement, let $X$ be any $4$-set and $x\in X$. By Lemma~\ref{lem:exist} the translation $\lambda_{x^{-1}}$ is an automorphism mapping $X$ to a $4$-set $\{e,a,b,c\}$, and it maps dominators of $X$ to dominators of $\{e,a,b,c\}$. So $S_4$ holds iff every $\{e,a,b,c\}$ has a dominator $w$, i.e.\ iff some $t=w^{-1}$ satisfies~\eqref{eq:dom}.
+\end{proof}
+
+\begin{remark}\label{rem:conv}
+(a) Some authors use the right-handed convention $x\to y$ iff $yx^{-1}\in D$. The map $x\mapsto x^{-1}$ is an isomorphism from that tournament to $T(G,D^{-1})$, and $D^{-1}$ is again a connection set. Since all connection sets are enumerated, Theorem~\ref{thm:A} holds for both conventions.
+
+(b) Some authors (e.g.~\cite{JLZ26}) define $S_k$ with the arcs reversed (every $k$-set beats a common vertex). The converse of $T(G,D)$ is $T(G,D^{-1})$, so again Theorems~\ref{thm:A} and~\ref{thm:B} are unaffected.
+
+(c) Every automorphism $\sigma$ of $G$ is an isomorphism $T(G,D)\cong T(G,\sigma(D))$. If $G$ is abelian, $\sigma(x)=x^{-1}$ gives $T(G,D)\cong T(G,D^{-1})$, so one may assume that a fixed element lies in $D$. The main computation uses no symmetry reduction at all; the independent search of Section~\ref{sec:audit} uses this one for the five abelian groups of order $59$ to $65$ and for $\ZZ_{67}$.
+\end{remark}
+
+\begin{lemma}\label{lem:groups}
+There are exactly $16$ groups of odd order $n$ with $47\le n\le 65$ (up to isomorphism):
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$n$ & groups\\
+\midrule
+$47,53,59,61$ & $\ZZ_n$\\
+$49$ & $\ZZ_{49}$, $\ZZ_7\times\ZZ_7$\\
+$51,\ 65$ & $\ZZ_n$\\
+$55$ & $\ZZ_{55}$, $\ZZ_{11}\sd\ZZ_5$\\
+$57$ & $\ZZ_{57}$, $\ZZ_{19}\sd\ZZ_3$\\
+$63$ & $\ZZ_{63}$, $\ZZ_3\times\ZZ_{21}$, $\ZZ_7\sd\ZZ_9$, $\ZZ_3\times(\ZZ_7\sd\ZZ_3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\ZZ_q\sd\ZZ_r$ denotes the unique non-abelian semidirect product in which a generator of $\ZZ_r$ acts on $\ZZ_q$ by multiplication by an element of order $r$ (for $\ZZ_7\sd\ZZ_9$: of order $3$, so that $\ZZ_9$ acts through its quotient $\ZZ_3$). Moreover $\ZZ_{67}$ is the only group of order $67$.
+\end{lemma}
+\begin{proof}
+Groups of prime order are cyclic, and groups of order $p^2$ are $\ZZ_{p^2}$ and $\ZZ_p^2$. For $n=pq$ with primes $p<q$ the Sylow $q$-subgroup is normal and there is a non-abelian group (then unique) iff $p\mid q-1$: this holds for $55=5\cdot 11$ and $57=3\cdot 19$ but not for $51=3\cdot17$ or $65=5\cdot 13$. For $n=63=9\cdot 7$ the number of Sylow $7$-subgroups divides $9$ and is $\equiv1\pmod 7$, hence equals $1$, so $G=\ZZ_7\sd P$ with $|P|=9$, $P\in\{\ZZ_9,\ZZ_3^2\}$, determined by a homomorphism $P\to\mathrm{Aut}(\ZZ_7)\cong\ZZ_6$ whose image lies in the subgroup of order $3$. If it is trivial we get $\ZZ_{63}$ or $\ZZ_3\times\ZZ_{21}$. If it is onto, its kernel has order $3$; for $P=\ZZ_9$ the kernel is the unique subgroup of order $3$ and all such maps differ by automorphisms of $P$ or $\ZZ_7$, giving $\ZZ_7\sd\ZZ_9$; for $P=\ZZ_3^2$ the kernel $C$ is a direct factor, $P=C\times C'$, giving $C\times(\ZZ_7\sd C')\cong\ZZ_3\times(\ZZ_7\sd\ZZ_3)$, and again all choices are equivalent under $\mathrm{Aut}(P)$. The resulting counts $1,2,1,1,2,2,1,1,4,1$ for $n=47,49,\dots,65$ agree with the SmallGroups library~\cite{BescheEickOBrien02} (OEIS A000001~\cite{OEIS_A000001}).
+\end{proof}
+
+The computation uses explicit multiplication tables: additive tables for the abelian groups, and for $\ZZ_q\sd\ZZ_r$ the rule $(a,b)(a',b')=(a+\rho^b a',\,b+b')$ with $(q,r,\rho)=(11,5,3)$, $(19,3,7)$, $(7,9,2)$, and $\ZZ_3\times(\ZZ_7\sd\ZZ_3)$ with $\rho=2$. Every table is checked for the group axioms (identity, Latin square, full associativity, inverses, no involution). An independent script recomputes, for every table, whether it is abelian, the order of the centre, the exponent and the histogram of element orders. These invariants distinguish the $16$ groups and match the labels; for instance $\ZZ_7\sd\ZZ_9$ is non-abelian with centre of order $3$ and $42$ elements of order $9$, while $\ZZ_3\times(\ZZ_7\sd\ZZ_3)$ is non-abelian with centre of order $3$ and exponent $21$.
+
+The next observation shows that adding one fixed point to a Cayley tournament does not help.
+
+\begin{proposition}\label{prop:fixed}
+Let $T$ be a tournament on $n+1\ge 5$ vertices, and suppose some group $H\le\mathrm{Aut}(T)$ fixes a vertex $\infty$ and acts regularly on the other $n$ vertices. If $T$ has $S_4$, then $T-\infty$ is a Cayley tournament on $H$ with $S_4$. Consequently, by Theorem~\ref{thm:A}, such a tournament with $S_4$ has at least $68$ vertices.
+\end{proposition}
+\begin{proof}
+Fix $v_0\ne\infty$ and identify $h\in H$ with $hv_0$. Put $D=\{d\in H: v_0\to dv_0\}$. Since $H$ acts by automorphisms, $hv_0\to kv_0$ iff $v_0\to h^{-1}kv_0$ iff $h^{-1}k\in D$, so $T-\infty=T(H,D)$. As $H$ is transitive on $V(T)\setminus\{\infty\}$ and fixes $\infty$, either $\infty$ beats all other vertices or it loses to all of them. In the first case a $4$-set containing $\infty$ has no dominator, since a dominator would have to beat $\infty$. In the second case $\infty$ dominates no nonempty set, so every $4$-set of $T-\infty$ is dominated within $T-\infty$, i.e.\ $T(H,D)$ has $S_4$. Then $n$ is odd (Lemma~\ref{lem:exist}), $n\ge 47$ by the Szekeres bound, and $n\ge 67$ by Theorem~\ref{thm:A}.
+\end{proof}
+
+\section{Algorithm and certificates}\label{sec:alg}
+
+\subsection*{Encoding}
+Fix a group $G$ of odd order $n$ by its table and list the pairs $\{g,g^{-1}\}$ as $\{r_i,r_i^{-1}\}$, $0\le i<m=(n-1)/2$, with $r_i<r_i^{-1}$ in the table's numbering. A vector $s\in\{0,1\}^m$ encodes the connection set
+\[
+D_s=\{r_i: s_i=0\}\cup\{r_i^{-1}: s_i=1\},
+\]
+and $s\mapsto D_s$ is a bijection onto the set of all connection sets.
+
+\subsection*{Certificates}
+For a $3$-set $\{a,b,c\}\subseteq G\setminus\{e\}$ say that $\{a,b,c\}$ \emph{kills} $s$ if no $t\in G$ satisfies~\eqref{eq:dom} for $D=D_s$, i.e.\ if the $4$-set $\{e,a,b,c\}$ is undominated in $T(G,D_s)$. A \emph{certificate} for $G$ is a list $K_G$ of $3$-sets such that every $s\in\{0,1\}^m$ is killed by some member of $K_G$. By Lemma~\ref{lem:dom}, a certificate for $G$ proves that no Cayley tournament on $G$ has $S_4$. The certificates are small because one undominated $4$-set rules out many connection sets at once.
+
+\subsection*{The sweep}
+The search program enumerates all $s\in\{0,1\}^m$ in Gray-code order, so consecutive vectors differ in one bit. It maintains, for each vertex $x$, the in-neighbourhood $\mathrm{In}(x)=xD_s^{-1}$ as a $128$-bit mask, which is updated by one XOR per vertex when a bit of $s$ flips. By Lemma~\ref{lem:dom}, $\{e,a,b,c\}$ is dominated iff
+\[
+\mathrm{In}(e)\cap\mathrm{In}(a)\cap\mathrm{In}(b)\cap\mathrm{In}(c)\neq\emptyset .
+\]
+For each $s$ the program first tests the $3$-sets already in the list $K$, moving each successful entry halfway towards the front of the list. If none of them kills $s$, it runs a full test over all $3$-sets $\{a,b,c\}$. Either it finds one that kills $s$ and appends it to $K$, or $T(G,D_s)$ has $S_4$ and $s$ is reported. At the end, if nothing was reported, $K$ is a certificate by construction. If some $s$ was reported, $K$ kills every other vector.
+
+\subsection*{The checker}
+The certificate is verified by a separate program that shares no code with the sweep and uses a different formulation. For $g\ne e$ let $p(g)$ be the index $i$ of its pair and $\sigma(g)=0$ if $g=r_i$, $1$ if $g=r_i^{-1}$. Then $g\in D_s$ iff $s_{p(g)}=\sigma(g)$. For a listed $3$-set $\{a,b,c\}$, put $X=\{e,a,b,c\}$. For each $y\notin X$, the condition ``$y$ dominates $X$'' says $y^{-1}x\in D_s$ for the four $x\in X$, which is a conjunction of four literals on $s$. If two literals require opposite values of the same bit (both $g$ and $g^{-1}$ in $D_s$), the conjunction is unsatisfiable and is dropped. Otherwise it is stored as a pair $(\mu,\nu)$ of bit masks, and $y$ dominates $X$ in $T(G,D_s)$ iff $s\wedge\mu=\nu$. The vertices $y\in X$ are skipped, which is correct by Lemma~\ref{lem:dom}. The checker then runs through all $2^m$ vectors $s$ in plain counting order and confirms for each that some listed $X$ has no stored pair with $s\wedge\mu=\nu$. It uses no adjacency bitsets, no Gray code and no symmetry. It also rechecks the group axioms of the table, rejects tables with involutions, and rejects malformed triples (repeated entries, $e$, or out-of-range elements). The checker is $76$ lines of C.
+
+\begin{lemma}\label{lem:sound}
+If the checker accepts $(G,K_G)$, then no Cayley tournament on $G$ has property $S_4$.
+\end{lemma}
+\begin{proof}
+For each $s$ the checker exhibits $X=\{e,a,b,c\}$ with $\{a,b,c\}\in K_G$ such that no $y\notin X$ satisfies the four membership conditions $y^{-1}x\in D_s$ ($x\in X$). The dropped conjunctions are unsatisfiable, and $y\in X$ never dominates $X$. So $X$ has no dominator in $T(G,D_s)$, and $T(G,D_s)$ fails $S_4$. Every connection set is $D_s$ for some $s$.
+\end{proof}
+
+\section{Results}\label{sec:results}
+
+\subsection*{Proof of Theorem~\ref{thm:A}}
+For each of the $16$ groups the sweep reported no connection set with $S_4$ and produced a certificate. Table~\ref{tab:res} lists the sizes. In total the sweep covered $15{,}443{,}427{,}328$ connection sets with $25{,}139$ certificate triples. The full test over all $\binom{n-1}{3}$ triples was needed only once per certificate entry (plus once per reported set on $\ZZ_{67}$); every other connection set was killed by the cached list. The sweep took about $12$ minutes on two cores for all $16$ groups.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+group $G$ & $n$ & $m$ & $2^m$ & $|K_G|$ & check (s) & DFS nodes\\
+\midrule
+$\ZZ_{47}$ & 47 & 23 & 8{,}388{,}608 & 451 & 1 & 390{,}235\\
+$\ZZ_{49}$ & 49 & 24 & 16{,}777{,}216 & 578 & 1 & 749{,}719\\
+$\ZZ_7\times\ZZ_7$ & 49 & 24 & 16{,}777{,}216 & 611 & 1 & 773{,}887\\
+$\ZZ_{51}$ & 51 & 25 & 33{,}554{,}432 & 714 & 2 & 1{,}454{,}727\\
+$\ZZ_{53}$ & 53 & 26 & 67{,}108{,}864 & 879 & 5 & 2{,}794{,}187\\
+$\ZZ_{55}$ & 55 & 27 & 134{,}217{,}728 & 1075 & 9 & 5{,}453{,}647\\
+$\ZZ_{11}\sd\ZZ_5$ & 55 & 27 & 134{,}217{,}728 & 1394 & 11 & 9{,}518{,}779\\
+$\ZZ_{57}$ & 57 & 28 & 268{,}435{,}456 & 1295 & 20 & 10{,}658{,}675\\
+$\ZZ_{19}\sd\ZZ_3$ & 57 & 28 & 268{,}435{,}456 & 1729 & 20 & 16{,}411{,}087\\
+$\ZZ_{59}$ & 59 & 29 & 536{,}870{,}912 & 1575 & 41 & $^*$10{,}423{,}456\\
+$\ZZ_{61}$ & 61 & 30 & 1{,}073{,}741{,}824 & 1866 & 97 & $^*$20{,}566{,}308\\
+$\ZZ_{63}$ & 63 & 31 & 2{,}147{,}483{,}648 & 2280 & 200 & $^*$40{,}885{,}180\\
+$\ZZ_3\times\ZZ_{21}$ & 63 & 31 & 2{,}147{,}483{,}648 & 2255 & 179 & $^*$48{,}218{,}212\\
+$\ZZ_7\sd\ZZ_9$ & 63 & 31 & 2{,}147{,}483{,}648 & 2847 & 237 & 149{,}768{,}831\\
+$\ZZ_3\times(\ZZ_7\sd\ZZ_3)$ & 63 & 31 & 2{,}147{,}483{,}648 & 2852 & 193 & 152{,}853{,}051\\
+$\ZZ_{65}$ & 65 & 32 & 4{,}294{,}967{,}296 & 2738 & 402 & $^*$81{,}321{,}406\\
+\bottomrule
+\end{tabular}
+\caption{The $16$ groups of odd order $47$ to $65$. $|K_G|$ is the number of $3$-sets in the certificate; ``check'' is the wall-clock time of the certificate checker on one core at the lowest scheduling priority (re-run for this paper); ``DFS nodes'' is the size of the search tree of the independent depth-first search of Section~\ref{sec:audit}, which found no $S_4$ connection set in any group. $^*$: with one element fixed in $D$ (Remark~\ref{rem:conv}(c)).}\label{tab:res}
+\end{table}
+
+\subsection*{Proof of Theorem~\ref{thm:B}}
+On $\ZZ_{67}$ the sweep ran over all $2^{33}=8{,}589{,}934{,}592$ connection sets and reported exactly two, $D=\QR_{67}$ and $D=-\QR_{67}$ (here $-\QR_{67}$ is the set of non-residues, since $-1$ is a non-residue modulo $67$). For both, the full tournament was written out and checked from the definition by a brute-force program over all $\binom{67}{4}=766{,}480$ four-sets, with no symmetry assumption; both have $S_4$. The map $x\mapsto -x$ is an automorphism of $\ZZ_{67}$ sending $\QR$ to $-\QR$, hence an isomorphism of the two tournaments (Remark~\ref{rem:conv}(c)); $T(\ZZ_{67},-\QR)$ is also the converse of $\QR_{67}$. Since $67$ is prime, $\ZZ_{67}$ is the only group of order $67$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+A Cayley tournament has odd order (Lemma~\ref{lem:exist}). A tournament with $S_4$ has at least $47$ vertices by the Szekeres bound~\cite{SzSz65}, so Theorem~\ref{thm:A} excludes all orders below $67$, and Theorem~\ref{thm:B} identifies all examples of order $67$. A $4$-e.c.\ tournament has $S_4$, and $\QR_{67}$ is $4$-e.c.~\cite{BGP10}.
+\end{proof}
+
+\subsection{Controls and independent checks}\label{sec:audit}
+\begin{itemize}
+\item \emph{Positive controls.} On $\ZZ_{67}$, a sweep restricted to a block of $1024$ vectors containing the Paley orientation reports it. The same code finds the known extremal circulants for $S_2$ on $\ZZ_7$ and for $S_3$ on $\ZZ_{19}$.
+\item \emph{Negative controls for the checker.} A truncated certificate for $\ZZ_{53}$ is rejected, and on $\ZZ_{67}$ the checker correctly reports the Paley vector as not killed.
+\item \emph{Independent exhaustive search.} A second program was written by a separate auditing session before it read the sweep code. It performs a depth-first search over the pairs $\{g,g^{-1}\}$ and keeps, for every vertex $x$, a superset $P(x)$ of the vertices that can still beat $x$ in some completion; a branch is pruned as soon as $P(e)\cap P(a)\cap P(b)\cap P(c)=\emptyset$ for some $\{a,b,c\}$. This pruning is sound, and at a leaf $P$ is exact, so the surviving leaves are exactly the connection sets with $S_4$. It uses no certificates. It reproduces the controls ($\pm\QR_7$ for $S_2$ on $\ZZ_7$; nothing for $S_3$ on $\ZZ_{17}$ and $\ZZ_{21}$; $\pm\QR_{19}$ on $\ZZ_{19}$), finds no $S_4$ connection set in any of the $16$ groups, and on $\ZZ_{67}$ with $1\in D$ fixed finds exactly $\QR_{67}$ (search tree of $161{,}777{,}908$ nodes, about $72$ minutes). Node counts are in Table~\ref{tab:res}.
+\item \emph{A third checker.} A naive checker, also written in the auditing session, which builds $D_s$ explicitly and tests each listed $4$-set against every $y$ by table lookups, accepted the certificates for $\ZZ_7\times\ZZ_7$ and $\ZZ_{11}\sd\ZZ_5$ and rejected the first $60$ triples of the $\ZZ_{53}$ certificate (leaving $6{,}787{,}049$ of $2^{26}$ vectors unkilled).
+\item \emph{Re-run for this paper.} The SHA-256 checksums of all group tables and certificates were re-verified against the recorded values, the group tables were re-checked with the invariant script above, and the certificate checker was recompiled and re-run on all $16$ groups, one process at a time at the lowest priority. Every certificate was accepted (``check'' column of Table~\ref{tab:res}; $1419$ seconds, about $24$ minutes, in total).
+\end{itemize}
+
+\section{Discussion}
+
+\subsection*{What is and is not known}
+\begin{itemize}
+\item $f(4)$ is open. The window is $48\le f(4)\le 67$ in the refereed literature, and $52\le f(4)\le67$ if the preprint~\cite{Mukunda26} is accepted. Nothing here improves either bound.
+\item For Cayley tournaments the question is settled: the minimum order with $S_4$ is $67$, attained only by $\QR_{67}$. This was announced by Fisher for circulants (1996) and deposited for all Cayley tournaments by ORBSEER (2026)~\cite{ORBSEER26}. The present paper gives an independent verification with compact certificates.
+\item Consequently a tournament with $S_4$ on fewer than $67$ vertices, if one exists, is not a Cayley tournament, and by Proposition~\ref{prop:fixed} it is not a one-point extension of one either. All even orders $48,\dots,66$ are outside the Cayley setting.
+\end{itemize}
+
+\subsection*{Limitations}
+\begin{itemize}
+\item The statements concern Cayley tournaments. Not every vertex-transitive tournament is a Cayley tournament~\cite{Mansilla04}. Every vertex-transitive tournament of prime order is a circulant (a Sylow $p$-subgroup of a transitive group of degree $p$ acts regularly), so the prime orders $47,53,59,61$ are fully covered. We did not classify non-Cayley vertex-transitive tournaments of the composite orders $49,51,55,57,63,65$ and make no claim about them.
+\item The proofs are computer-assisted. The certificates are checked by ordinary (not formally verified) programs, written by the same author with the same AI tools (Section~\ref{sec:ai}). The independent depth-first search and the agreement with~\cite{ORBSEER26}, which used different programs written by a different team, reduce but do not remove the risk of a shared error. There is no Lean or other formal proof; the enumeration of $2^{32}$ cases per group is beyond what we attempted to check in a proof assistant.
+\end{itemize}
+
+\subsection*{Further directions}
+Two families lie between Cayley and arbitrary tournaments: tournaments with a cyclic automorphism group having a few orbits (they include $\QR_{67}$, with orbits $\QR$, $-\QR$, $\{0\}$ under multiplication by squares), and non-Cayley vertex-transitive tournaments of orders $49$--$65$. We tried a counterexample-guided SAT approach on the first family and simulated annealing on structured and general tournaments near $67$ vertices. Neither the SAT approach nor the structured annealing recovered $\QR_{67}$ in its positive-control run, and the general annealing found no improving moves, so we report no result from these attempts. Any construction with $S_4$ on fewer than $67$ vertices, or an improvement of the lower bound beyond $52$, would be a genuine advance on Erd\H{o}s problem \#902.
+
+\section{Use of AI tools}\label{sec:ai}
+The programs (the sweep, the certificate checker, the group tables, the brute-force checker), the computations, the literature search and the first draft of this paper were produced by an AI system under the author's direction. The independent depth-first search and the naive certificate checker were written in a separate AI session that was instructed to audit the claims without first reading the original code. The AI system was Anthropic's Claude (Claude Opus models, used through the Claude Code tool) in November and December 2026. It was used to write and run the programs, to search the literature and to draft the text, because this made an exhaustive, independently cross-checked computation feasible for a single author. The novelty check that found the prior deposit~\cite{ORBSEER26} was also AI-assisted, and its outcome is reported in the introduction without qualification. The author directed the work, checked the results reported here against the independent checks described above, and takes full responsibility for the content. No AI tool is an author.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work.
+
+\noindent\textbf{Competing interests.} The author has no competing interests to declare.
+
+\noindent\textbf{Author contributions.} Sole author.
+
+\noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
+
+\noindent\textbf{Data availability.} The group tables, the certificates (\texttt{certs/killers\_<G>.txt}) with SHA-256 checksums, the two $S_4$ tournaments on $\ZZ_{67}$ in explicit form, the sweep, the certificate checker, the brute-force checker, the independent depth-first search and all logs are available at \url{https://github.com/BhavJain07/open-problems-results}, in the directory \texttt{results/erdos-902}. A certificate is checked with \texttt{check\_killers groups/<G>.tbl certs/killers\_<G>.txt 0 0 1}, which prints \texttt{OK all $2^m$ orientations killed} on success.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,67 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Bronder}
+Justin Bronder, \emph{{Non-planar line-all-even sets in $\mathbb{R}^3$ have
+  size at least $12$}}, \url{https://github.com/Aargau/line-all-even-r3}, 2026,
+  9 December 2026.
+
+\bibitem{ConwaySmith}
+John~H. Conway and Derek~A. Smith, \emph{{On Quaternions and Octonions: Their
+  Geometry, Arithmetic, and Symmetry}}, A K Peters, Natick, MA, 2003.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The Lean 4 theorem prover and
+  programming language}}, Automated Deduction -- CADE 28 (Cham), Lecture Notes
+  in Comput. Sci., vol. 12699, Springer, 2021, pp.~625--635.
+
+\bibitem{byigitt}
+{GitHub user \texttt{byigitt}}, \emph{{A 316-point counterexample to the
+  line-all-even conjecture}}, \url{https://github.com/byigitt/line-all-even},
+  2026, Repository created 27 November 2026; unrefereed.
+
+\bibitem{DMformal}
+{Google DeepMind}, \emph{{Formal papers: Lean formalization of
+  arXiv:2610.38864}},
+  \url{https://github.com/google-deepmind/formal-papers-2026}, 2026.
+
+\bibitem{He}
+Zixuan He, \emph{{Word repetition can destroy monotone contagion}}, Zenodo,
+  2026, 30 November 2026.
+
+\bibitem{KN1}
+Daniel Kalmanovich and Gabriel Nivasch, \emph{{All-even sets in $\mathbb{R}^2$
+  and $\mathbb{R}^3$}}, arXiv:2610.38864v1, 2026, 28 October 2026.
+
+\bibitem{KN2}
+\bysame, \emph{{Line-all-even sets in all dimensions}}, arXiv:2612.11566v1,
+  2026, 7 December 2026.
+
+\bibitem{Levinstein}
+Salem Levinstein, \emph{{Planar all-even sets without monotonically contagious
+  triangles}}, Zenodo, 2026, 25 November 2026.
+
+\bibitem{CMS}
+Mate Soos, Karsten Nohl, and Claude Castelluccia, \emph{{Extending SAT solvers
+  to cryptographic problems}}, Theory and Applications of Satisfiability
+  Testing -- SAT 2009 (Berlin), Lecture Notes in Comput. Sci., vol. 5584,
+  Springer, 2009, pp.~244--257.
+
+\bibitem{Mathlib}
+{The mathlib Community}, \emph{{The Lean mathematical library}}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020) (New York), ACM, 2020, pp.~367--381.
+
+\bibitem{Omega42059}
+{The Omega Institute}, \emph{{Research unit: decide the ten-point endpoint of
+  line-all-even Problem 5.1}},
+  \url{https://github.com/the-omega-institute/trureturing/issues/42059}, 2026,
+  Lean exclusion of ten-point spanning line-all-even sets, 9--10 December 2026.
+
+\end{thebibliography}

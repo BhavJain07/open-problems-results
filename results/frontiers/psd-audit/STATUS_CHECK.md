@@ -8,17 +8,31 @@
 - Saved copies are in `sources/novelty/`.
 - "Not found" means not found in what we could reach. It is not proof of absence.
 
+## Update 2026-12-12 (evening): Zhan (2021) read in full
+
+J. Zhan, "Model Risk of FRTB Standardized Approach: I. Sensitivity Based Method", SSRN 3934013, version dated 4 July 2021 (27 pp.), was read in full by hand on 2026-12-12. **It anticipates the core GIRR observation.** What it covers (all in §6, "Risk aggregation", pp. 21–25):
+
+- **Base GIRR tenor matrix not PSD.** Table 21 is the MAR21.46 formula (θ = 3%, 40% floor) to 4 decimals. Table 22 gives two negative eigenvalues, −0.165 and −0.1063 (our λmin = −0.165).
+- **Zero-delta-risk portfolio.** The 4×4 submatrix on 1Y/2Y/5Y/10Y has eigenvalue −0.00017 (we confirm −0.000173 with the exact formula; not a rounding artefact). Its eigenvector, (−0.513, 0.487, 0.487, −0.513) (printed as the first *column* of his Table 23), gives zero delta risk. All entries of this submatrix are unfloored.
+- **Interpretation.** He calls it "a possible capital arbitrage opportunity". He states that "none of the correlation matrices assigned by FRTB rules are guaranteed to be PSD" (as a general remark, with GIRR as the example), and that regulators may need to address it.
+- **Repair.** He clips the negative eigenvalues to zero and renormalises the diagonal (Tables 24–27). His portfolio then has ES 0.095.
+- **Across buckets (pp. 21–23).** He writes the nested aggregation with K_b = √max(0, ·) and the cross-bucket formula with a single ρ. He proves that the MAR21.4(5)(b) fallback (S_b clipped to ±K_b) gives a radicand ≥ (K_A − K_B)² ≥ 0 **for two buckets**, and concludes that coherence is kept.
+
+**Not in Zhan:** the high and low scenarios (his analysis is medium-only; his portfolio has radicand −0.021 in the high scenario but +0.021 in the low one, so its MAR21.7 capital is positive); any mechanism, θ-range or role of the floor; the 3-tenor butterfly; the printed Table 2; any formal proof; vega correlations; the CSR, equity or other γ matrices; the fallback failing for ≥ 3 buckets with indefinite γ (this qualifies his two-bucket argument, which does not extend); the 100% cap; SIMM; insurance; capital-understatement statistics.
+
+**Consequence.** The paper no longer claims priority for the base GIRR matrix being non-PSD or for a zero-capital GIRR delta portfolio. It credits Zhan in the abstract, the introduction, Sections 3–5 and the related work. The rows of the verdict table below are updated accordingly.
+
 ## Verdict
 
 | Claim | Status |
 |---|---|
-| Base GIRR delta tenor matrix (θ=3%, 40% floor) is not PSD (λmin = −0.165) | **Not found in any accessible source. One possible exception: Zhan (2021), SSRN 3934013, see below. It must be read before claiming priority.** |
-| A plain 3-tenor butterfly (6m/3y/15y, WS = (−1,2,−1)) gets K_b = 0 in the base scenario | Not found |
+| Base GIRR delta tenor matrix (θ=3%, 40% floor) is not PSD (λmin = −0.165) | **Known: Zhan (2021), SSRN 3934013, §6, Tables 21–22 (read 2026-12-12). No priority claimed.** |
+| A plain 3-tenor butterfly (6m/3y/15y, WS = (−1,2,−1)) gets K_b = 0 in the base scenario | The existence of a zero-K_b portfolio is **known** (Zhan 2021: 4-tenor eigenvector, λ = −0.00017). This specific 3-tenor integer witness is not in Zhan. |
 | The cause is the unfloored kernel exp(−θ\|ΔT\|/min), which is indefinite for every θ ∈ (0, 0.139] (Lean: (0, 1/29]); the 40% floor plays no role | Not found. No triangle-inequality or "valid correlation function" analysis of the GIRR form was found. One informal course page (RiskHub) asserts the opposite: "a well-behaved function of distance produces a consistent matrix automatically". |
 | GIRR high and low scenario matrices are not PSD (−0.361, −0.038); one integer witness is negative in all three | Not found for GIRR. That scenario transforms *can* break PSD is known in general: Reshko 2018 (BCBS d436 comment), RiskTrace 2026 (synthetic 3×3), ABA/AFMA 2014. |
 | Vega option-maturity kernel (α = 1%, MAR21.93/94) is not PSD, so every vega bucket in every risk class is indefinite (medium −0.018, low −0.040; GIRR vega 25×25: −0.088 / −0.182 / −0.171) | Not found |
 | CSR non-securitisation inter-bucket γ (BIS scope) is not PSD in the base scenario (−0.220); equity γ is not PSD in the high scenario (−0.231) | **Already stated informally.** GitHub `shreejitverma/The-Quant-Prep` PR #31 (merged 2026-10-16) says "the CSR non-securitisation matrix fails in the medium and high scenarios and the equity matrix in the high scenario". This is a code comment with no analysis. |
-| With one risk factor per bucket, the MAR21.4(5)(b) "alternative S_b" fallback cannot repair a negative across-bucket sum, and the rule text then has no defined value | Not found |
+| With one risk factor per bucket, the MAR21.4(5)(b) "alternative S_b" fallback cannot repair a negative across-bucket sum, and the rule text then has no defined value | Not found. Zhan (2021) proves the fallback works for two buckets; the failure needs ≥ 3 buckets and an indefinite γ. |
 | The high-scenario 100% cap breaks PSD in CSR, CTP, non-CTP, equity and commodity buckets (e.g. CSR index bucket −0.324, non-CTP −0.199) | The mechanism is noted generically in RiskTrace Remark 35 (3×3 toy). No concrete FRTB bucket was found. |
 | ISDA SIMM v2.9 (and v2.8) matrices are all PSD (IR tenor λmin +0.0016) | No published check found. RiskTrace lists it as open. |
 | Solvency II module matrices are PSD | Known: Milhaud, Poncelet & Saillard, *Risks* 6(2):36 (2018); RiskTrace Lemma 88. |
@@ -30,7 +44,7 @@
 
 1. **J. Zhan, "Model Risk of FRTB Standardized Approach: I. Sensitivity Based Method"**, SSRN 3934013 (dated 2021-07-04, posted ~Nov 2021).
    - Abstract (from search snippets): "a risky portfolio with zero FRTB delta risk measure due to non Positive Semi-Definite (PSD) correlation matrix assigned for aggregation … an obvious capital arbitrage opportunity which may need attention to address."
-   - **Full text not accessible** (SSRN 403 to automated fetch; no other copy found).
+   - Full text was not accessible at first (SSRN 403 to automated fetch); **read in full on 2026-12-12** from a copy the author downloaded (see the update section above).
    - Assessment: "zero delta risk measure" fits the within-bucket floor max(0,·) in K_b. In our audit, the GIRR tenor matrix is the *only* base-scenario within-bucket delta matrix that is indefinite (the CSR γ failure is across buckets, where there is no zero floor). So there is a substantial chance that Zhan already exhibits the base GIRR matrix as non-PSD with a zero-capital portfolio.
    - **Treat the core GIRR observation as possibly anticipated until the paper is read by hand.** Even if it is, these are not in his abstract: the Lean certificate, the 3-tenor mechanism and its θ-range, the vega kernel, the across-bucket fallback gap, and the cross-framework audit.
 2. **M. Reshko**, comment on BCBS d436 (Mar 2018), https://www.bis.org/2026-07/michaelreshko.pdf.
@@ -61,7 +75,7 @@
 
 ## Not accessible
 
-- SSRN (Zhan; Schulze 3265320 not tried)
+- SSRN (Zhan: later read from a copy the author downloaded, saved as `sources/novelty/zhan/ssrn-3934013.pdf`; Schulze 3265320 not tried)
 - ISDA site (2014 letter; SIMM 2016 principles document via fetch)
 - Risk.net full text
 - 17 scanned comment letters that could not be text-searched (listed in the agent log: HSBC, Nomura, Goldman Sachs, Credit Suisse, Barclays, UBS, RBS, DBS, …)
@@ -69,6 +83,6 @@
 
 ## Recommendation before any public claim
 
-1. Read Zhan (2021) in full by hand.
+1. ~~Read Zhan (2021) in full by hand.~~ Done 2026-12-12; it anticipates the base GIRR observation (see above).
 2. Spot-check the scanned d436 letters from HSBC and Nomura.
 3. Phrase the GIRR result as "we give a short, machine-checked certificate and the mechanism". Do not phrase it as "first to observe" unless step 1 clears it.

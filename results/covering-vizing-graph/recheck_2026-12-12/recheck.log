@@ -1,0 +1,15 @@
+s00 line (run separately):
+s00 r=2 G_r2_k2.txt[138] x max_r2_k3.txt[155] gammas=2,3 K=5 | vars 858 clauses 1706 | solve 0s exit=20 | cake_lpr: s VERIFIED UNSAT (0s) | proof 3.0M
+s01 r=2 G_r2_k2.txt[145] x max_r2_k3.txt[50] gammas=2,3 K=5 | m 11 n 12 V 132 K 5 vars 792 clauses 1574 | solve 0s exit=20 | cake_lpr: s VERIFIED UNSAT (0s) | proof 3.2M
+s02 r=2 G_r2_k2.txt[80] x max_r2_k3.txt[352] gammas=2,3 K=5 | m 10 n 13 V 130 K 5 vars 780 clauses 1550 | solve 1s exit=20 | cake_lpr: s VERIFIED UNSAT (0s) | proof 2.8M
+s03 r=2 max_r2_k3.txt[331] x max_r2_k3.txt[484] gammas=3,3 K=8 | m 13 n 13 V 169 K 8 vars 1521 clauses 3026 | solve 4s exit=20 | cake_lpr: s VERIFIED UNSAT (3s) | proof  59M
+s04 r=2 max_r2_k3.txt[249] x max_r2_k3.txt[326] gammas=3,3 K=8 | m 13 n 13 V 169 K 8 vars 1521 clauses 3026 | solve 10s exit=20 | cake_lpr: s VERIFIED UNSAT (6s) | proof 130M
+s05 r=2 max_r2_k3.txt[324] x max_r2_k3.txt[479] gammas=3,3 K=8 | m 13 n 13 V 169 K 8 vars 1521 clauses 3026 | solve 39s exit=20 | cake_lpr: s VERIFIED UNSAT (26s) | proof 402M
+s06 r=3 max_r3_k2.txt[3] x max_r3_k3.txt[21] gammas=2,3 K=5 | m 10 n 16 V 160 K 5 vars 960 clauses 1910 | solve 16s exit=20 | cake_lpr: s VERIFIED UNSAT (13s) | proof 151M
+s07 r=3 max_r3_k2.txt[33] x max_r3_k3.txt[93] gammas=2,3 K=5 | m 12 n 16 V 192 K 5 vars 1152 clauses 2294 | solve 17s exit=20 | cake_lpr: s VERIFIED UNSAT (10s) | proof 165M
+s08 r=3 max_r3_k3.txt[123] x max_r3_k3.txt[130] gammas=3,3 K=8 | m 16 n 16 V 256 K 8 vars 2304 clauses 4592 | solve 207s exit=20 | cake_lpr: s VERIFIED UNSAT (135s) | proof 2.4G
+s09 r=3 max_r3_k3.txt[22] x max_r3_k3.txt[122] gammas=3,3 K=8 | m 16 n 16 V 256 K 8 vars 2304 clauses 4592 | solve 41s exit=20 | cake_lpr: s VERIFIED UNSAT (31s) | proof 689M
+ALLDONE
+Positive controls: s00 K=7 UNSAT, K=8 SAT witness dominates (8 centres); s05 K=9 SAT witness ok; s09 K=9 SAT witness ok.
+Lean: lake env lean Packing/Path/Averaging exit 0 (124s/109s/103s); Axioms.lean -> all six theorems depend on [propext, Classical.choice, Quot.sound].
+Tools: folkman-5v/tools/cadical 3.1.0 (--lrat=true --binary=false), folkman-5v/tools/cake_lpr.

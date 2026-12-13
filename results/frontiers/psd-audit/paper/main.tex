@@ -19,7 +19,7 @@
 
 \newcommand{\WS}{\mathit{WS}}
 
-\title[Indefinite correlation parameters in the FRTB standardised approach]{Indefinite prescribed correlation matrices in the {FRTB} standardised approach, with a machine-checked certificate}
+\title[Indefinite correlation parameters in the FRTB standardised approach]{Indefinite prescribed correlation matrices in the {FRTB} standardised approach: mechanism, scenarios and a machine-checked certificate}
 \author{Bhav Jain}
 \address{Boca Raton, Florida, USA}
 \email{bhavjain7@gmail.com}
@@ -31,7 +31,7 @@
 \sloppy
 
 \begin{abstract}
-The standardised approach for market risk of the Basel Framework (FRTB, chapter MAR21) aggregates weighted sensitivities with prescribed correlation parameters inside a square root. The expression under the square root is floored at zero. We show that the prescribed general interest rate risk (GIRR) delta correlation between tenors of the same curve, $\rho_{kl}=\max\bigl(e^{-3\%\,|T_k-T_l|/\min(T_k,T_l)},40\%\bigr)$ on the ten regulatory tenors, is not positive semidefinite. Its smallest eigenvalue is $-0.165$, and $-0.361$ and $-0.038$ under the high and low correlation scenarios. A plain butterfly with weighted sensitivities $(-1,2,-1)$ on the $6$-month, $3$-year and $15$-year tenors therefore has zero bucket-level capital, and an explicit integer vector has zero capital in all three scenarios. The $40\%$ floor plays no role. The kernel $e^{-\theta|s-t|/\min(s,t)}$ is indefinite on these tenors for every $\theta\in(0,1/29]$, so recalibrating $\theta$ cannot repair it. The vega option-maturity correlation of MAR21.93--94 has the same defect, and so does every vega bucket of every risk class. Across buckets, the credit spread (medium scenario) and equity (high scenario) parameters are indefinite. For books with one risk factor per bucket, the fallback in MAR21.4(5)(b) does not restore a nonnegative radicand. The main statements about GIRR and vega are formally verified in Lean~4 with Mathlib. We also audit the ISDA SIMM~v2.9 parameters, which are positive semidefinite, and the Solvency~II, IAIS ICS, NAIC and Bermuda insurance matrices. Several Solvency~II natural-catastrophe matrices are indefinite but are harmless because their inputs are nonnegative. We quantify how far capital can be understated for hedged interest-rate books.
+The standardised approach for market risk of the Basel Framework (FRTB, chapter MAR21) aggregates weighted sensitivities with prescribed correlation parameters inside a square root. The expression under the square root is floored at zero. Zhan (2021) observed that the prescribed general interest rate risk (GIRR) delta correlation between tenors of the same curve, $\rho_{kl}=\max\bigl(e^{-3\%\,|T_k-T_l|/\min(T_k,T_l)},40\%\bigr)$ on the ten regulatory tenors, is not positive semidefinite (smallest eigenvalue $-0.165$), and constructed a hedged portfolio with zero delta risk. We explain this defect, extend it and certify it formally. The $40\%$ floor plays no role. The kernel $e^{-\theta|s-t|/\min(s,t)}$ is indefinite on these tenors for every $\theta\in(0,1/29]$, so recalibrating $\theta$ cannot repair it. A plain butterfly with weighted sensitivities $(-1,2,-1)$ on the $6$-month, $3$-year and $15$-year tenors has zero bucket-level capital. The high and low correlation scenario matrices are also indefinite (smallest eigenvalues $-0.361$ and $-0.038$), and an explicit integer vector has zero capital in all three scenarios, hence zero GIRR delta capital. The vega option-maturity correlation of MAR21.93--94 has the same defect, and so does every vega bucket of every risk class. Across buckets, the credit spread (medium scenario) and equity (high scenario) parameters are indefinite. For books with one risk factor per bucket, the fallback in MAR21.4(5)(b) then does not restore a nonnegative radicand. The main statements about GIRR and vega are formally verified in Lean~4 with Mathlib. We also audit the ISDA SIMM~v2.9 parameters, which are positive semidefinite, and the Solvency~II, IAIS ICS, NAIC and Bermuda insurance matrices. Several Solvency~II natural-catastrophe matrices are indefinite but are harmless because their inputs are nonnegative. We quantify how far capital can be understated for hedged interest-rate books.
 \end{abstract}
 
 \maketitle
@@ -44,7 +44,7 @@ K=\sqrt{\max\Bigl(0,\ \sum_k \WS_k^2+\sum_{k\ne l}\rho_{kl}\WS_k\WS_l\Bigr)}
 \end{equation}
 is computed from signed weighted sensitivities $\WS_k$ and a prescribed matrix $\rho=(\rho_{kl})$ with unit diagonal. If $\rho$ is positive semidefinite (PSD), then $K$ is the standard deviation of $\sum_k \WS_k X_k$ for random variables $X_k$ with unit variances and correlations $\rho_{kl}$. If $\rho$ is not PSD, no such random variables exist. Some nonzero portfolios then have a negative radicand, and the floor in~\eqref{eq:K} assigns them zero risk.
 
-Positive semidefiniteness of the prescribed matrices is not stated anywhere in the Basel texts. That the \emph{scenario} transformations of MAR21.6 can destroy it has been pointed out before~\cite{Reshko18,RiskTrace}. Reshko~\cite{Reshko18} explicitly assumed that the base (``medium'') matrices are PSD by construction. We show that this assumption fails for the most heavily used of them.
+Positive semidefiniteness of the prescribed matrices is not stated anywhere in the Basel texts. That the \emph{scenario} transformations of MAR21.6 can destroy it has been pointed out before~\cite{Reshko18,RiskTrace}. Reshko~\cite{Reshko18} explicitly assumed that the base (``medium'') matrices are PSD by construction. Zhan~\cite{Zhan21}, in a study of model risk in the sensitivities-based method, observed that this assumption fails for the most heavily used of them. He showed that the base GIRR delta tenor matrix is not PSD, with two negative eigenvalues ($-0.165$ and $-0.106$). He also built a portfolio with zero delta risk from the eigenvector of the negative eigenvalue ($-0.00017$) of its $4\times4$ principal submatrix on the $1$-, $2$-, $5$- and $10$-year tenors. He noted that this is a capital-arbitrage opportunity, remarked that none of the FRTB correlation matrices is guaranteed to be PSD, and gave a PSD repair by eigenvalue clipping. We explain why the GIRR matrix fails, extend the observation to the correlation scenarios, to vega and to the across-bucket parameters, and certify the central statements formally.
 
 \begin{theorem}\label{thm:main}
 Let $T=(0.25,0.5,1,2,3,5,10,15,20,30)$ and $\rho_{kl}=\max\bigl(e^{-0.03|T_k-T_l|/\min(T_k,T_l)},0.4\bigr)$ (MAR21.46). Let $\rho^{\mathrm{high}}_{kl}=\min(1.25\rho_{kl},1)$ and $\rho^{\mathrm{low}}_{kl}=\max(2\rho_{kl}-1,0.75\rho_{kl})$ for $k\ne l$ (MAR21.6).
@@ -56,6 +56,8 @@ Let $T=(0.25,0.5,1,2,3,5,10,15,20,30)$ and $\rho_{kl}=\max\bigl(e^{-0.03|T_k-T_l
 \end{enumerate}
 \end{theorem}
 
+For the medium matrix $\rho$, statement (1) is Zhan's observation~\cite{Zhan21}. The new parts are the scenario matrices, the integer witnesses in (2) and (3), the printed table in (4), and the formal proof. Zhan's portfolio is negative in the medium scenario, and also in the high one, but in the low scenario its radicand is $+0.021$. Since MAR21.7 takes the largest of the three scenario values, its capital requirement is positive. The vector in (2) has zero capital under MAR21.7 (Corollary~\ref{cor:zero}).
+
 The eigenvalues are floating-point values. Statements (2)--(4), and hence the failure of positive semidefiniteness, are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib} (Section~\ref{sec:lean}). The proofs use rigorous rational enclosures of every exponential; for the printed table, exact rational arithmetic suffices.
 
 The defect is not caused by the $40\%$ floor (Section~\ref{sec:mech}). On the three tenors of the butterfly the floor does not bind. The prescribed correlations
@@ -66,10 +68,10 @@ violate the triangle inequality for angles, $\arccos\rho(0.5,15)\le\arccos\rho(0
 
 \subsection*{Contributions}
 \begin{itemize}
-\item A short certificate that the GIRR delta tenor matrix is indefinite in every scenario, machine-checked in Lean, together with an economically ordinary witness (a three-tenor butterfly).
+\item A short certificate, machine-checked in Lean, that the GIRR delta tenor matrix is indefinite in every scenario (the medium case is due to Zhan~\cite{Zhan21}). It comes with an economically ordinary witness, a three-tenor butterfly with integer weights, and with an integer witness that has zero GIRR delta capital in all three scenarios.
 \item The mechanism. The ratio distance $|s-t|/\min(s,t)$ is not conditionally negative definite on the regulatory tenors, so $e^{-\theta|s-t|/\min(s,t)}$ is indefinite for all small $\theta$ (formally, for all $\theta\le 1/29$; numerically, for all $\theta\le 0.139$). We also give a formal proof that flooring can, in general, destroy positive semidefiniteness, but show that this is not what happens for GIRR.
 \item The vega option-maturity kernel (MAR21.93--94) is indefinite (formally verified). Hence so is every vega bucket that contains two option maturities on one underlying.
-\item A numerical audit of all FRTB correlation structures in all three scenarios (Table~\ref{tab:frtb}). It includes the observation that the alternative specification of MAR21.4(5)(b) cannot repair negative across-bucket radicands for single-factor buckets.
+\item A numerical audit of all FRTB correlation structures in all three scenarios (Table~\ref{tab:frtb}). It includes the observation that the alternative specification of MAR21.4(5)(b) cannot repair negative across-bucket radicands for single-factor buckets. Zhan~\cite{Zhan21} showed that the fallback works for two buckets; this does not extend to three or more.
 \item An audit of ISDA SIMM v2.9 and of the Solvency~II, IAIS ICS, NAIC and Bermuda matrices (Section~\ref{sec:other}).
 \item Estimates of the capital understatement for hedged interest-rate books (Section~\ref{sec:quant}).
 \end{itemize}
@@ -101,6 +103,8 @@ Theorem~\ref{thm:main} is checked as follows.
 \end{itemize}
 A four-tenor witness $(5,-6,6,-5)$ on $(0.5,1,15,30)$ is also negative in all three scenarios ($-11.49$, $-19.29$, $-3.68$). The butterfly is not negative in the low scenario, and in that scenario every $3\times3$ principal submatrix is PSD.
 
+\emph{Comparison with Zhan's example.} Zhan's witness~\cite{Zhan21} is the unit eigenvector $(-0.513,0.487,0.487,-0.513)$ on $(1,2,5,10)$, which is long the $2$- and $5$-year tenors and short the $1$- and $10$-year tenors. It has $x^{\mathsf T}\rho x=-0.00017$. The butterfly of Theorem~\ref{thm:main}(3) has three legs and integer weights. Its Rayleigh quotient $x^{\mathsf T}\rho x/x^{\mathsf T}x=-0.025$ is about $150$ times as negative.
+
 \begin{remark}\label{rem:bucket}
 A GIRR bucket also contains other curves of the same currency, with correlation $0.999\rho_{kl}$, an inflation factor ($40\%$) and a cross-currency basis factor ($0\%$). The tenor matrix is a principal submatrix of the bucket matrix, so the bucket matrix is indefinite as well. With two curves, inflation and basis it has smallest eigenvalue $-0.330$ (medium).
 \end{remark}
@@ -129,7 +133,7 @@ Q(\theta)\le\theta\Bigl(-22+759\theta-\tfrac{24011}{3}\theta^2+\tfrac{3545215}{4
 The cubic is increasing on $[0,1/29]$, and its value at $1/29$ is about $-2.3$.
 \end{proof}
 
-Numerically the unfloored $10\times10$ kernel is indefinite for every $\theta\le0.139$, and the floored one for every $\theta\le0.273$. The prescribed $\theta=0.03$ lies well inside both ranges.
+Numerically the unfloored $10\times10$ kernel is indefinite for every $\theta\le0.139$, and the floored one for every $\theta\le0.273$. The prescribed $\theta=0.03$ lies well inside both ranges. Zhan's four-tenor submatrix~\cite{Zhan21} also contains no floored entry, which is consistent with this mechanism.
 
 \subsection*{Floors}
 Flooring entrywise at a constant can also destroy positive semidefiniteness. It is not the issue here, but rules of the form $\max(f,c)$ are common.
@@ -180,13 +184,13 @@ If every bucket contains a single risk factor, the alternative specification of 
 \begin{proof}
 With one factor, $K_b=|\WS_b|=|S_b|$, so $\max(\min(S_b,K_b),-K_b)=S_b$. The radicand is then $S^{\mathsf T}\gamma S$, which is negative for $S$ in the negative cone of $\gamma$.
 \end{proof}
-The text of MAR21.4(5) does not specify a value in this case.
+The text of MAR21.4(5) does not specify a value in this case. Zhan~\cite{Zhan21} showed that for two buckets the fallback always works: with $|S_A|\le K_A$, $|S_B|\le K_B$ and $|\gamma|\le1$, the radicand is at least $(K_A-K_B)^2\ge0$. Proposition~\ref{prop:fallback} shows that this does not extend to three or more buckets when $\gamma$ is not PSD; a $2\times2$ matrix with unit diagonal and $|\gamma|\le1$ is always PSD.
 
 \subsection*{The 100\% cap} In the high scenario, entries $\ge0.8$ become $1$ while nearby entries are scaled by $1.25$. Two variables with correlation $1$ must have identical correlations with every other variable, so the matrix becomes indefinite. Examples: bond vs CDS of the same name and tenor ($0.999\to1$, but $0.8125\neq0.8117$ against other tenors); equity spot vs repo; commodity tenors ($0.99\to1$); and index or tranche names at the same tenor ($0.8\cdot1.25=1$). The effect is of order $10^{-3}$, except for CSR index buckets ($-0.32$) and non-CTP tranches ($-0.20$).
 
 \section{Capital understatement for hedged interest-rate books}\label{sec:quant}
 
-The regulatory value is not compared with a ``true'' correlation. As a reference we use the nearest correlation matrix in the Frobenius norm~\cite{Higham02} of each scenario matrix. It changes no entry by more than $0.066$ (medium), $0.148$ (high) or $0.015$ (low). The understatement of a book is $1-K_{\mathrm{reg}}/K_{\mathrm{ref}}$. Sensitivities are expressed in DV01 terms with the MAR21.42 risk weights divided by $\sqrt2$.
+The regulatory value is not compared with a ``true'' correlation. As a reference we use the nearest correlation matrix in the Frobenius norm~\cite{Higham02} of each scenario matrix. It changes no entry by more than $0.066$ (medium), $0.148$ (high) or $0.015$ (low). (Zhan~\cite{Zhan21} instead repairs the medium matrix by setting the negative eigenvalues to zero and rescaling to unit diagonal.) The understatement of a book is $1-K_{\mathrm{reg}}/K_{\mathrm{ref}}$. Sensitivities are expressed in DV01 terms with the MAR21.42 risk weights divided by $\sqrt2$.
 \begin{itemize}
 \item \emph{DV01-neutral 50/50 butterflies on all 120 tenor triples.} In the medium scenario $12$ have $K_b=0$; all of them have a 6-month wing (e.g.\ $6$m/$3$y/$15$y, $6$m/$2$y/$20$y), and the median understatement is $9.3\%$. In the high scenario $62$ have $K_b=0$. In the low scenario none do, and the largest understatement is $17\%$.
 \item \emph{Random DV01-neutral books on all ten tenors (Gaussian weights).} $8.8\%$ have $K_b=0$ in the medium scenario, $27\%$ in the high scenario and $0.8\%$ in the low scenario. $0.59\%$ have $K_b=0$ in all three scenarios, and so have zero GIRR delta capital. In the medium scenario the 90th percentile of the understatement is $62\%$.
@@ -224,11 +228,18 @@ The trust base therefore consists of the Lean kernel and the faithfulness of our
 \emph{Related work.}
 \begin{itemize}
 \item That FRTB scenario transforms need not preserve positive semidefiniteness was noted in a 2018 comment to the Basel Committee~\cite{Reshko18}; earlier comments made similar remarks about the 2013 design~\cite{ABAAFMA14}. A synthetic $3\times3$ example appears in~\cite{RiskTrace}, which lists the PSD question for the published scenario matrices as open.
-\item Zhan~\cite{Zhan21} describes, in the abstract of an SSRN paper, ``a risky portfolio with zero FRTB delta risk measure due to non positive semi-definite correlation matrix''. We could not access its full text, and it may concern the matrix of Theorem~\ref{thm:main}.
+\item Zhan~\cite[Section~6]{Zhan21} showed that the base GIRR delta tenor matrix is not PSD, with eigenvalues $-0.165$ and $-0.106$. He constructed a portfolio with zero delta risk on four tenors, called it a capital-arbitrage opportunity and gave a PSD repair. He also showed that the across-bucket fallback guarantees a nonnegative radicand for two buckets. He did not consider the scenario matrices, the reason for the failure, vega, or the across-bucket parameters $\gamma$.
 \item A public code repository comment (2026) states that the CSR and equity $\gamma$ matrices fail in some scenarios.
 \item The construction of valid correlation matrices and nearest-correlation repairs is classical~\cite{RebonatoJaeckel99,Higham02}.
 \end{itemize}
-To our knowledge, the following have not been published: the indefiniteness of the base GIRR tenor matrix with its mechanism and range in $\theta$, the vega kernel, and the failure of the across-bucket fallback.
+To our knowledge, the following have not been published:
+\begin{itemize}
+\item the mechanism of the GIRR failure and its range in $\theta$;
+\item the indefiniteness of the GIRR scenario matrices, and a witness with zero capital in all three scenarios;
+\item a formal proof;
+\item the vega kernel;
+\item the failure of the across-bucket fallback for three or more buckets.
+\end{itemize}
 
 \emph{Limitations.}
 \begin{itemize}
@@ -249,7 +260,7 @@ The computations, the Lean formalisation, the collection of the regulatory texts
 
 \noindent\textbf{Use of AI tools.} See Section~\ref{sec:ai}.
 
-\noindent\textbf{Data availability.} The Lean files, the scripts, the transcribed parameter tables and the rule-text excerpts will be made available with the public version of this note.
+\noindent\textbf{Data availability.} The Lean files, the scripts and the transcribed FRTB and insurance parameter tables are public at \url{https://github.com/BhavJain07/open-problems-results} (directories \texttt{results/frontiers/psd-audit} and \texttt{lean/Formal}). The ISDA SIMM parameters are licensed by ISDA and are not redistributed; they are available from ISDA.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

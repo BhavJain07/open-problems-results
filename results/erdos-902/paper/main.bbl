@@ -1,0 +1,116 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AnanchuenCaccetta93}
+Watcharaphong Ananchuen and Louis Caccetta, \emph{{On tournaments with a
+  prescribed property}}, Ars Combin. \textbf{36} (1993), 89--96.
+
+\bibitem{BescheEickOBrien02}
+Hans~Ulrich Besche, Bettina Eick, and E.~A. O'Brien, \emph{{A millennium
+  project: constructing small groups}}, Internat. J. Algebra Comput.
+  \textbf{12} (2002), no.~5, 623--644.
+
+\bibitem{EP902}
+Thomas~F. Bloom, \emph{{Erd\H{o}s Problem \#902}},
+  \url{https://www.erdosproblems.com/902}, Accessed 2026-12-12.
+
+\bibitem{Bollobas85}
+B\'ela Bollob\'as, \emph{{Random Graphs}}, Academic Press, London, 1985.
+
+\bibitem{BonatoCameron06}
+Anthony Bonato and Kathie Cameron, \emph{{On an adjacency property of almost
+  all tournaments}}, Discrete Math. \textbf{306} (2006), no.~19--20,
+  2327--2335.
+
+\bibitem{BGP10}
+Anthony Bonato, Przemys{\l}aw Gordinowicz, and Pawe{\l} Pra{\l}at,
+  \emph{{Bounds and constructions for $n$-e.c. tournaments}}, Contrib. Discrete
+  Math. \textbf{5} (2010), no.~2, 52--66.
+
+\bibitem{BGHT03}
+Mieczys{\l}aw Borowiecki, Jaros{\l}aw Grytczuk, Mariusz Ha{\l}uszczak, and
+  Zsolt Tuza, \emph{{Sch\"utte's tournament problem and intersecting families
+  of sets}}, Combin. Probab. Comput. \textbf{12} (2003), no.~4, 359--364.
+
+\bibitem{Bozoki14}
+S\'andor Boz\'oki, \emph{{Nontransitive dice sets realizing the Paley
+  tournaments for solving Sch\"utte's tournament problem}}, Miskolc Math. Notes
+  \textbf{15} (2014), no.~1, 39--50.
+
+\bibitem{BrouwerPaley}
+Andries~E. Brouwer, \emph{{Paley graphs}},
+  \url{https://aeb.win.tue.nl/graphs/Paley.html}, Table of domination numbers
+  of Paley tournaments; accessed 2026-12-12.
+
+\bibitem{Erdos63}
+Paul Erd\H{o}s, \emph{{On a problem in graph theory}}, Math. Gaz. \textbf{47}
+  (1963), no.~361, 220--223.
+
+\bibitem{GrahamSpencer71}
+Ronald~L. Graham and Joel~H. Spencer, \emph{{A constructive solution to a
+  tournament problem}}, Canad. Math. Bull. \textbf{14} (1971), 45--48.
+
+\bibitem{JLZ26}
+Nahid~Y. Javier, Bernardo Llano, and Rita Zuazua, \emph{{2- and 3-existentially
+  closed tournaments}}, Contrib. Discrete Math. \textbf{21} (2026), no.~1,
+  73--90.
+
+\bibitem{Jeffries26}
+Joel Jeffries, \emph{{Sch\"utte's property for sets of tournaments and an
+  application to dice games}}, arXiv:2604.08790, 2026.
+
+\bibitem{Lee01}
+Changwoo Lee, \emph{{The domination number of a tournament}}, Kangweon-Kyungki
+  Math. J. \textbf{9} (2001), 21--28.
+
+\bibitem{Mansilla04}
+S{\`o}nia~P. Mansilla, \emph{{Infinite families of non-Cayley vertex-transitive
+  tournaments}}, Discrete Math. \textbf{288} (2004), no.~1--3, 99--111.
+
+\bibitem{Mukunda26}
+Vittal Mukunda, \emph{{Improved lower bounds for Sch\"utte's tournament
+  problem}}, Preprint, 25 November 2026,
+  \url{https://github.com/Vittal-Mukunda/erdos-902-schutte}, 2026, Not peer
+  reviewed.
+
+\bibitem{OEIS_A000001}
+{OEIS Foundation Inc.}, \emph{{Sequence A000001: number of groups of order
+  $n$}}, The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A000001}, Accessed 2026-12-12.
+
+\bibitem{OEIS_A362137}
+\bysame, \emph{{Sequence A362137}}, The On-Line Encyclopedia of Integer
+  Sequences, \url{https://oeis.org/A362137}, Accessed 2026-11-29.
+
+\bibitem{ORBSEER26}
+{ORBSEER}, \emph{{Cayley tournaments with Sch\"utte's property $S_4$ on fewer
+  than 67 vertices: code, data and logs}}, Zenodo dataset, version 1.0.0, 9
+  October 2026, 2026.
+
+\bibitem{RMHH04}
+K.~Brooks Reid, Alice~A. McRae, Sandra~M. Hedetniemi, and Stephen~T.
+  Hedetniemi, \emph{{Domination and irredundance in tournaments}}, Australas.
+  J. Combin. \textbf{29} (2004), 157--172.
+
+\bibitem{SzSz65}
+Esther Szekeres and George Szekeres, \emph{{On a problem of Sch\"utte and
+  Erd\H{o}s}}, Math. Gaz. \textbf{49} (1965), 290--293.
+
+\bibitem{Tyszkiewicz00}
+Jerzy Tyszkiewicz, \emph{{A simple construction for tournaments with every $k$
+  players beaten by a single player}}, Amer. Math. Monthly \textbf{107} (2000),
+  no.~1, 53--54.
+
+\bibitem{Wilder26}
+Jared Wilder, \emph{{erdos902} and {erdos902-tournament-f4}}, GitHub
+  repositories, \url{https://github.com/jaredwilder/erdos902} and
+  \url{https://github.com/jaredwilder/erdos902-tournament-f4}, 2026, Accessed
+  2026-12-12.
+
+\end{thebibliography}

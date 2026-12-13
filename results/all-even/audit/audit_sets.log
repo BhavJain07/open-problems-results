@@ -1,0 +1,42 @@
+== results/all-even/results/lae_T_164.txt
+n = 164 distinct = 164 max|coord| = 4
+line-all-even: True | secant dirs: 829 | line counts in [60,162] | odd: 0
+affine rank: 3
+T-inv: True Td-inv: False centrally sym: False
+m_S(e1), m_S(e2), m_S(e3): [9, 9, 9]
+min line count direction(s): [(0, 1, -1), (0, 1, 1), (1, 0, -1), (1, 0, 1), (1, 1, 0), (1, -1, 0)]
+pi injective: True
+planar A all-even: True | planar secant dirs: 829 (3D: 829 )
+1,x,y,z admissible (exact): [True, True, True, True]
+rank{1,x,y,z} over Q: 4 (=4 means z non-affine)
+  p=2147483647: rows=12537 rank=160 nullity=4
+  p=1000000007: rows=12537 rank=160 nullity=4
+matches planar_nonrigid_164.txt : True
+all-even 3D test (164): (False, ('plane', (1, 0, 0)))
+== results/all-even/results/lae_T_180.txt
+n = 180 distinct = 180 max|coord| = 4
+line-all-even: True | secant dirs: 829 | line counts in [60,178] | odd: 0
+affine rank: 3
+T-inv: True Td-inv: False centrally sym: False
+m_S(e1), m_S(e2), m_S(e3): [9, 9, 9]
+min line count direction(s): [(0, 1, 1), (0, 1, -1), (1, 0, -1), (1, 0, 1), (1, 1, 0), (1, -1, 0)]
+pi injective: True
+planar A all-even: True | planar secant dirs: 829 (3D: 829 )
+1,x,y,z admissible (exact): [True, True, True, True]
+rank{1,x,y,z} over Q: 4 (=4 means z non-affine)
+  p=2147483647: rows=15281 rank=176 nullity=4
+  p=1000000007: rows=15281 rank=176 nullity=4
+== results/all-even/dl/byigitt/points.txt
+n = 316 distinct = 316 max|coord| = 4
+line-all-even: True | secant dirs: 1597 | line counts in [80,314] | odd: 0
+affine rank: 3
+T-inv: True Td-inv: True centrally sym: False
+m_S(e1), m_S(e2), m_S(e3): [9, 9, 9]
+min line count direction(s): [(0, 0, 1), (0, 1, 0), (1, 0, 0)]
+pi injective: True
+planar A all-even: True | planar secant dirs: 1597 (3D: 1597 )
+1,x,y,z admissible (exact): [True, True, True, True]
+rank{1,x,y,z} over Q: 4 (=4 means z non-affine)
+  p=2147483647: rows=48173 rank=312 nullity=4
+  p=1000000007: rows=48173 rank=312 nullity=4
+matches planar_nonrigid_316.txt : True

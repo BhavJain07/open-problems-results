@@ -1,0 +1,17 @@
+Re-check of 2026-12-12 (one niced process at a time). Tools: tools/geng, tools/plantri, audit/bin/g6_notcol, audit/bin/cyc_chi, scripts in this directory.
+
+1. Drawing certificates: scripts/check_drawing.py on all 5 certs/*drawing*.json -> all "OK: valid simple 2-planar drawing".
+2. P13: scripts/cyclic7.py -> n=13 e=20 faces=9 (4 pentagons, 5 quadrilaterals) 3-connected; F(P13) m=50, chi=7, omega=5, alpha=2, 25 crossings.
+   p13.py (stand-alone, no project code) on certs/cyclic7_G_colouring.json -> Euler 2, m=50, alpha=2, omega=5, 3-connected, stored 7-colouring proper.
+3. Generation stages of Theorem 1 re-run with audit/bin/g6_notcol (independent of kcol):
+   a=2 h=11: geng -c -d5 -q 11 28:32 | g6_notcol 5 -> read 3592401, not 5-colourable 687 (log: 687)
+             crit.py -> critical 22, contain K6-e 18, remaining = the 4 tested graphs (identical g6 strings)
+   a=2 h=12: geng -c -d5 -q 12 32:35 | g6_notcol 5 -> read 464685566, not 5-colourable 26296; sorted file identical to results/h12_chi6.g6
+             crit.py -> critical 9, all 9 contain K6-e   (5:44 wall)
+   a=3 h=9  18:20 -> read 884, 11 not 4-col; critical 3, 2 contain K5-e, remaining HQjUjqm (= tested graph)
+   a=3 h=10 20:22 -> read 10252, 24; critical 1, contains K5-e
+   a=3 h=11 24:24 -> read 121010, 96; critical 0
+   a=4 h=7  11    -> read 4, 1; critical 1, contains K4-e
+   a=5 h=5  5     -> read 1, 1; critical 1, contains K3-e
+4. Theorem 3, f=30: plantri -pm5 -e75 -d 30 | audit/bin/cyc_chi 7 -> maps 29821, chi=5:77 chi=6:29744 (same as kcol); f30_cycchi.txt. 37:36 wall.
+Not re-run: a=1 generation (pruned geng), f=32 colouring (kcol only).

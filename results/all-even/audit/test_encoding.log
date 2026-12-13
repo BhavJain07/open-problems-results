@@ -1,0 +1,13 @@
+box (3, 3, 3) ae xors 399 random tests done
+box (3, 3, 3) lae xors 50 random tests done
+box (4, 3, 3) ae xors 883 random tests done
+box (4, 3, 3) lae xors 74 random tests done
+box (4, 4, 3) ae xors 1811 random tests done
+box (4, 4, 3) lae xors 106 random tests done
+T results/lae_T_164.txt |G|= 12 violated LAE xors: 0
+   minus one orbit: violated 27
+T results/lae_T_180.txt |G|= 12 violated LAE xors: 0
+   minus one orbit: violated 33
+Td dl/byigitt/points.txt |G|= 24 violated LAE xors: 0
+   minus one orbit: violated 27
+ALL RANDOM TESTS MATCH

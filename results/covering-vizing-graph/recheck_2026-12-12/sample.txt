@@ -1,0 +1,10 @@
+2 G_r2_k2.txt 138 max_r2_k3.txt 155 s00
+2 G_r2_k2.txt 145 max_r2_k3.txt 50 s01
+2 G_r2_k2.txt 80 max_r2_k3.txt 352 s02
+2 max_r2_k3.txt 331 max_r2_k3.txt 484 s03
+2 max_r2_k3.txt 249 max_r2_k3.txt 326 s04
+2 max_r2_k3.txt 324 max_r2_k3.txt 479 s05
+3 max_r3_k2.txt 3 max_r3_k3.txt 21 s06
+3 max_r3_k2.txt 33 max_r3_k3.txt 93 s07
+3 max_r3_k3.txt 123 max_r3_k3.txt 130 s08
+3 max_r3_k3.txt 22 max_r3_k3.txt 122 s09

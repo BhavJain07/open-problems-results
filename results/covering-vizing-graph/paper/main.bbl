@@ -1,0 +1,88 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AliabadiKrop2026}
+Mohsen Aliabadi and Elliot Krop, \emph{{A $2/3$ bound for Vizing's
+  conjecture}}, arXiv:2607.01109, 2026.
+
+\bibitem{BG79}
+A.~M. Barcalkin and L.~F. German, \emph{{The external stability number of the
+  Cartesian product of graphs}}, Bul. Akad. \c{S}tiin\c{t}e RSS Moldoven.
+  (1979), no.~1, 5--8, In Russian.
+
+\bibitem{cadical}
+Armin Biere, Tobias Faller, Katalin Fazekas, Mathias Fleury, Nils Froleyks, and
+  Florian Pollitt, \emph{{CaDiCaL 2.0}}, In: Computer Aided Verification (CAV
+  2024), Lecture Notes in Comput. Sci. 14681, 133--152, 2024.
+
+\bibitem{BlidiaChellali2007}
+Mostafa Blidia and Mustapha Chellali, \emph{{A note on Vizing's generalized
+  conjecture}}, Opuscula Math. \textbf{27} (2007), no.~2, 181--185.
+
+\bibitem{BresarSurvey}
+Bo{\v{s}}tjan Bre{\v{s}}ar, Paul Dorbec, Wayne Goddard, Bert~L. Hartnell,
+  Michael~A. Henning, Sandi Klav{\v{z}}ar, and Douglas~F. Rall, \emph{{Vizing's
+  conjecture: a survey and recent results}}, J. Graph Theory \textbf{69}
+  (2012), no.~1, 46--76.
+
+\bibitem{CC26}
+Kai Cieliebak and Milan Cieliebak, \emph{{Covering numbers of metric spaces}},
+  arXiv:2611.15599 (v1 11 November 2026, v2 29 November 2026), 2026.
+
+\bibitem{ClarkSuen}
+W.~Edwin Clark and Stephen Suen, \emph{{Inequality related to Vizing's
+  conjecture}}, Electron. J. Combin. \textbf{7} (2000), Note 4, 3 pp.
+
+\bibitem{lean4}
+Leonardo de~Moura and Sebastian Ullrich, \emph{{The Lean 4 theorem prover and
+  programming language}}, Automated Deduction -- CADE 28, Lecture Notes in
+  Comput. Sci., vol. 12699, 2021, pp.~625--635.
+
+\bibitem{HiGHS}
+Q.~Huangfu and J.~A.~J. Hall, \emph{{Parallelizing the dual revised simplex
+  method}}, Math. Program. Comput. \textbf{10} (2018), no.~1, 119--142.
+
+\bibitem{lavidal}
+{lavidal}, \emph{{SolvedConjectures: Product metric covering numbers
+  (arXiv:2611.15599, Conjecture 1.1)}}, GitHub repository
+  \url{https://github.com/lavidal/SolvedConjectures}, commit 2fa62478 (30
+  November 2026), 2026, Directory
+  \texttt{papers/cieliebak-product-metric-covering} and Lean file
+  \texttt{SolvedConjectures/ProductMetricCovering.lean}.
+
+\bibitem{MeirMoon}
+A.~Meir and J.~W. Moon, \emph{{Relations between packing and covering numbers
+  of a tree}}, Pacific J. Math. \textbf{61} (1975), no.~1, 225--233.
+
+\bibitem{Shlomi2023}
+Tom Shlomi, \emph{{Bounds on $(t,r)$ broadcast domination of $n$-dimensional
+  grids}}, Discrete Math. Theor. Comput. Sci. \textbf{24} (2023), no.~1, Paper
+  No. 14, arXiv:1908.07586.
+
+\bibitem{Steiner2026}
+Raphael Steiner, \emph{{A constant-factor step towards Vizing's conjecture}},
+  arXiv:2606.14414, 2026.
+
+\bibitem{cakelpr}
+Yong~Kiam Tan, Marijn J.~H. Heule, and Magnus~O. Myreen, \emph{{cake\_lpr:
+  Verified propagation redundancy checking in CakeML}}, Tools and Algorithms
+  for the Construction and Analysis of Systems (TACAS 2021), Lecture Notes in
+  Comput. Sci., vol. 12652, 2021, pp.~223--241.
+
+\bibitem{mathlib}
+{The mathlib Community}, \emph{{The Lean mathematical library}}, Proceedings of
+  the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+  (CPP 2020), 2020, pp.~367--381.
+
+\bibitem{Vizing68}
+V.~G. Vizing, \emph{{Some unsolved problems in graph theory}}, Uspekhi Mat.
+  Nauk \textbf{23} (1968), no.~6, 117--134, In Russian; English translation in
+  Russian Math. Surveys 23 (1968), 125--141.
+
+\end{thebibliography}

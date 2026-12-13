@@ -1,0 +1,19 @@
+cc    P=14 K=46  rho in [341.285058759048, 0.0]  ln(r_lo)/2P=0.208311359911158  ln(r_hi)/2P=-inf
+      304.77 real       227.38 user        58.47 sys
+          2703065088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            40097326  page reclaims
+                 165  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  35  voluntary context switches
+              374737  involuntary context switches
+        992213281116  instructions retired
+        976794013286  cycles elapsed
+          3268960000  peak memory footprint

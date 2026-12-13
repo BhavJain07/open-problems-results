@@ -1,0 +1,128 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Azhari2025}
+M.~Azhari, H.~Jang, and U.~Yu, \emph{{The Wang--Landau study of the frustrated
+  $J_1$-$J_2$ Ising model on the honeycomb lattice: Phase diagrams and residual
+  entropy}}, Results Phys. \textbf{76} (2025), 108412.
+
+\bibitem{Barash2019}
+Lev~Yu. Barash, Jeffrey Marshall, Martin Weigel, and Itay Hen,
+  \emph{{Estimating the density of states of frustrated spin systems}}, New J.
+  Phys. \textbf{21} (2019), 073065.
+
+\bibitem{Batista2026}
+Carlos H.~D. Batista, M.~Schmidt, and F.~M. Zimmer, \emph{{The correlated
+  cluster mean-field approach to the frustrated Ising model on the honeycomb
+  lattice}}, Physica A \textbf{685} (2026), 131305, arXiv:2509.21512.
+
+\bibitem{Baxter1999}
+R.~J. Baxter, \emph{{Planar lattice gases with nearest-neighbour exclusion}},
+  Ann. Comb. \textbf{3} (1999), 191--203.
+
+\bibitem{Bobak2016}
+A.~Bob\'ak, T.~Lu\v{c}ivjansk\'y, M.~\v{Z}ukovi\v{c}, M.~Borovsk\'y, and
+  T.~Balcerzak, \emph{{Tricritical behaviour of the frustrated Ising
+  antiferromagnet on the honeycomb lattice}}, Phys. Lett. A \textbf{380}
+  (2016), 2693--2697.
+
+\bibitem{CalkinWilf1998}
+Neil~J. Calkin and Herbert~S. Wilf, \emph{{The number of independent sets in a
+  grid graph}}, SIAM J. Discrete Math. \textbf{11} (1998), no.~1, 54--60.
+
+\bibitem{Capobianco2008}
+Silvio Capobianco, \emph{{Multidimensional cellular automata and generalization
+  of Fekete's lemma}}, Discrete Math. Theor. Comput. Sci. \textbf{10} (2008),
+  no.~3, 95--104.
+
+\bibitem{Collatz1942}
+Lothar Collatz, \emph{{Einschlie{\ss}ungssatz f\"ur die charakteristischen
+  Zahlen von Matrizen}}, Math. Z. \textbf{48} (1942), 221--226.
+
+\bibitem{DiasSchmidt2023}
+P.~F. Dias and M.~Schmidt, \emph{{Zigzag phase transition in the frustrated
+  Ising honeycomb lattice}}, Phys. Rev. B \textbf{108} (2023), 014436.
+
+\bibitem{Engel1990}
+Konrad Engel, \emph{{On the Fibonacci number of an $m\times n$ lattice}},
+  Fibonacci Quart. \textbf{28} (1990), no.~1, 72--78.
+
+\bibitem{Friedland1997}
+Shmuel Friedland, \emph{{On the entropy of $\mathbb{Z}^d$ subshifts of finite
+  type}}, Linear Algebra Appl. \textbf{252} (1997), 199--220.
+
+\bibitem{GWJ2024entropy}
+Denis Gessert, Martin Weigel, and Wolfhard Janke, \emph{{Partition function
+  zeros of the frustrated $J_1$--$J_2$ Ising model on the honeycomb lattice}},
+  Entropy \textbf{26} (2024), 919.
+
+\bibitem{GWJ2026prb}
+\bysame, \emph{{Frustrated Ising model on the honeycomb lattice: Metastability
+  and universality}}, Phys. Rev. B \textbf{113} (2026), 104436,
+  arXiv:2509.03414.
+
+\bibitem{GWJ2026meander}
+\bysame, \emph{{Meandering stripes in the frustrated $J_1$-$J_2$ Ising model on
+  the honeycomb lattice}}, arXiv:2608.21261 [cond-mat.stat-mech], 2026,
+  Preprint, version 1, 21 August 2026.
+
+\bibitem{Higham2002}
+Nicholas~J. Higham, \emph{{Accuracy and Stability of Numerical Algorithms}}, 2
+  ed., SIAM, Philadelphia, 2002.
+
+\bibitem{HochmanMeyerovitch2010}
+Michael Hochman and Tom Meyerovitch, \emph{{A characterization of the entropies
+  of multidimensional shifts of finite type}}, Ann. of Math. (2) \textbf{171}
+  (2010), no.~3, 2011--2038.
+
+\bibitem{HornJohnson2013}
+Roger~A. Horn and Charles~R. Johnson, \emph{{Matrix Analysis}}, 2 ed.,
+  Cambridge University Press, Cambridge, 2013.
+
+\bibitem{LiTsengJiang2025}
+Shang-Wei Li, Yuan-Heng Tseng, and Fu-Jiun Jiang, \emph{{The phase transitions
+  of the frustrated $J_1$-$J_2$ Ising model on the honeycomb lattice}},
+  arXiv:2509.11437 [cond-mat.stat-mech], 2025.
+
+\bibitem{Lieb1967}
+Elliott~H. Lieb, \emph{{Residual entropy of square ice}}, Phys. Rev.
+  \textbf{162} (1967), 162--172.
+
+\bibitem{OrusVidal2008}
+R.~Or\'us and G.~Vidal, \emph{{Infinite time-evolving block decimation
+  algorithm beyond unitary evolution}}, Phys. Rev. B \textbf{78} (2008),
+  155117.
+
+\bibitem{Ruelle1978}
+David Ruelle, \emph{{Thermodynamic Formalism}}, Addison-Wesley, Reading, MA,
+  1978.
+
+\bibitem{SchmidtGodoy2021}
+M.~Schmidt and P.~F. Godoy, \emph{{Phase transitions in the Ising
+  antiferromagnet on the frustrated honeycomb lattice}}, J. Magn. Magn. Mater.
+  \textbf{537} (2021), 168151.
+
+\bibitem{Vidal2007}
+G.~Vidal, \emph{{Classical simulation of infinite-size quantum lattice systems
+  in one spatial dimension}}, Phys. Rev. Lett. \textbf{98} (2007), 070201.
+
+\bibitem{Zukovic2021}
+Milan \v{Z}ukovi\v{c}, \emph{{Critical properties of the frustrated Ising model
+  on a honeycomb lattice: A Monte Carlo study}}, Phys. Lett. A \textbf{404}
+  (2021), 127405.
+
+\bibitem{Wannier1950}
+G.~H. Wannier, \emph{{Antiferromagnetism. The triangular Ising net}}, Phys.
+  Rev. \textbf{79} (1950), 357--364.
+
+\bibitem{Wielandt1950}
+Helmut Wielandt, \emph{{Unzerlegbare, nicht negative Matrizen}}, Math. Z.
+  \textbf{52} (1950), 642--648.
+
+\end{thebibliography}

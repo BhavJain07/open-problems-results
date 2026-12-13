@@ -1,0 +1,10 @@
+KN40 universe, lae, spanning: SAT (0.2s) |S|=40 LAE(fresh)=True affrank=3
+KN40 universe, ae: UNSAT (65.9s)
+base-pipeline control |B|=36 |U|=40: SAT (0.0s) (40, True, 3)
+Td [-4,4]^3 lae spanning: SAT (5.3s) |S|=316 LAE(fresh)=True affrank=3
+   equals byigitt set: True  equals mirror: False
+T [-3,3]^3 lae spanning: UNSAT (0.4s)
+ae box (3, 3, 3): UNSAT (0.0s)
+ae box (4, 3, 3): UNSAT (0.1s)
+ae box (4, 4, 3): UNSAT (0.4s)
+ae box (4, 4, 4): UNSAT (1.7s)

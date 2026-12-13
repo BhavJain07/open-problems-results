@@ -1,0 +1,48 @@
+== box 5 4 4 ae (unrestricted)
+|U|=80 orbits=80 |G|=1 dirs=185 reps=185  t=0.0s
+normals=5309 reps=5309 t=0.0s
+vars=16597 clauses=72278 xors=5495 t=0.2s
+solve: False in 6.2s (cuts so far 0)
+real 6.59
+user 6.32
+sys 0.06
+== box 5 5 4 ae (unrestricted)
+|U|=100 orbits=100 |G|=1 dirs=233 reps=233  t=0.0s
+normals=8493 reps=8493 t=0.1s
+vars=30753 clauses=135454 xors=8727 t=0.5s
+solve: False in 44.3s (cuts so far 0)
+real 45.21
+user 43.10
+sys 0.52
+== box 6 5 4 ae (unrestricted)
+|U|=120 orbits=120 |G|=1 dirs=295 reps=295  t=0.0s
+normals=13683 reps=13683 t=0.1s
+vars=53733 clauses=237358 xors=13979 t=0.8s
+solve: False in 239.2s (cuts so far 0)
+real 240.71
+user 200.73
+sys 4.62
+== box 5 5 5 ae (unrestricted)
+|U|=125 orbits=125 |G|=1 dirs=289 reps=289  t=0.0s
+normals=13093 reps=13093 t=0.1s
+vars=57623 clauses=255945 xors=13383 t=0.8s
+solve: False in 124.3s (cuts so far 0)
+real 125.73
+user 95.81
+sys 1.27
+== box 6 5 5 ae --faces
+|U|=150 orbits=150 |G|=1 dirs=369 reps=369  t=0.1s
+normals=21465 reps=21465 t=0.2s
+vars=101145 clauses=450344 xors=21835 t=2.0s
+solve: False in 177.5s (cuts so far 0)
+real 180.92
+user 167.21
+sys 2.39
+== C3 [-2,2]^3 ae
+|U|=125 orbits=45 |G|=3 dirs=289 reps=97  t=0.0s
+normals=13093 reps=4365 t=0.1s
+vars=12070 clauses=56318 xors=4463 t=0.4s
+solve: False in 26.5s (cuts so far 0)
+real 27.08
+user 24.12
+sys 0.30
