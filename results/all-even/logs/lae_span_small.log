@@ -1,0 +1,12 @@
+== box 3 3 3 flags=--spanning
+|U|=27 orbits=27 |G|=1 dirs=49 reps=49  t=0.0s
+vars=280 clauses=809 xors=50 t=0.0s
+solve: False in 0.3s (cuts so far 0)
+== box 4 3 3 flags=--spanning
+|U|=36 orbits=36 |G|=1 dirs=73 reps=73  t=0.0s
+vars=493 clauses=1454 xors=74 t=0.0s
+solve: False in 10.7s (cuts so far 0)
+== box 4 4 3 flags=--spanning
+|U|=48 orbits=48 |G|=1 dirs=105 reps=105  t=0.0s
+vars=874 clauses=2615 xors=106 t=0.0s
+solve: False in 45.7s (cuts so far 0)

@@ -25,14 +25,14 @@
 \begin{document}
 \begin{abstract}
 Milojevi\'c and Sudakov conjectured that if $w_1,\dots,w_m>0$ sum to $1$ and $v_1,\dots,v_m$ are i.i.d.\ $\Ber(p)$, then $\PP[\sum_i w_iv_i\ge p]\ge p$ for every $0\le p\le 1/3$.
-By an observation of Milojevi\'c and Sudakov, the recent proof of the Manickam--Mikl\'os--Singhi (MMS) conjecture announced by Fan and Chen settles the range $p\le1/4$; conditional on that proof, the conjecture is open exactly on $(1/4,1/3)$.
+By their observation, any proof of the Manickam--Mikl\'os--Singhi (MMS) conjecture settles $p\le1/4$. Three proofs were announced in late 2026 (Fan--Chen; Iarovikova--Kupavskii--Tian; Wen--Lv), and Wen and Lv extend the range to $[0,1/4+\eta]$ for a constant $\eta>0$ that is not made explicit ($\eta<1/1000$ in their proof).
 We record the following contributions.
 (i)~The worst-case probability $\alpha(p)$ is supermultiplicative, $\alpha(qr)\ge\alpha(q)\alpha(r)$; consequently the worst ratio $\alpha(p)/p$ over $(0,1/3]$ is already attained on $(1/6,1/3]$. This sharpens the multiplicative closure of the set of good parameters found in the First Proof challenge.
-(ii)~Combining the colouring criterion with the solved cases of the MMS conjecture for $k\le 7$ (Chowdhury; Hartke--Stolee) gives $12$ good parameters in $(1/4,1/3)$, among them $3/11$, $5/17$, $3/10$ and $7/23$. Together with $2/7$ and $1/3$, these are the only good parameters known in that range.
+(ii)~The colouring criterion and the solved cases $k\le 7$ of the MMS conjecture (Chowdhury; Hartke--Stolee) give $12$ explicit good parameters in $[7/27,7/23]$, among them $3/11$, $5/17$ and $3/10$. All lie beyond the interval of Wen and Lv; together with $2/7$ and $1/3$, they are the only good parameters known above $1/4+\eta$.
 (iii)~An exact, independently checked branch-and-bound certificate proves the conjecture for every weight vector with at most \MMAX{} nonzero entries.
-(iv)~The colouring route through pointwise MMS can never certify any $p\in(1/\alpha_0,1/3)$, where $\alpha_0\approx3.1479$. We also give numerical evidence that Fan--Chen-type moment arguments stall near $p\approx0.27$.
+(iv)~The colouring route through pointwise MMS can never certify any $p\in(1/\alpha_0,1/3)$, where $\alpha_0\approx3.1479$; numerically, the moment inequalities of Fan and Chen do not reach beyond $p\approx0.27$.
 The structural statements are formalised in Lean~4 with Mathlib.
-We also explain why no perturbative argument can produce an interval of good parameters.
+We also explain why an interval of good parameters cannot be obtained by perturbing a single good parameter.
 \end{abstract}
 
 \maketitle
@@ -56,7 +56,8 @@ Taking $w=(1)$ gives $\alpha(p)\le p$, so $p\in\cG$ if and only if $\alpha(p)=p$
 \begin{itemize}
 \item $1/n\in\cG$ for all $n\ge1$, by a random-colouring coupling of Alon, Emek, Feldman and Tennenholtz \cite{AEFT}.
 \item $[0,10^{-46}]\subseteq\cG$. Milojevi\'c and Sudakov \cite{MS26} reduce the conjecture to a restricted form of the Manickam--Mikl\'os--Singhi (MMS) conjecture and apply Pokrovskiy's linear bound \cite{Pokrovskiy}. They observe that the full MMS conjecture would give $[0,1/4]\subseteq\cG$.
-\item Fan and Chen \cite{FanChen} (November 2026) announce a proof of the MMS conjecture for all $n\ge4k$, and derive $\PP[\sum_iw_iv_i\ge p]\ge p$ for $0<p\le1/4$ \cite[Cor.~5.2]{FanChen}. Hence, \emph{conditional on \cite{FanChen}}, $(0,1/4]\subseteq\cG$; see Corollary~\ref{cor:quarter}. This consequence is due to Milojevi\'c--Sudakov and Fan--Chen, not to us.
+\item Three proofs of the MMS conjecture for all $n\ge4k$ have been announced: by Fan and Chen \cite{FanChen} (November 2026), and by Iarovikova, Kupavskii and Tian \cite{IKT} and by Wen and Lv \cite{WenLv} (both December 2026). None has yet been refereed. Each implies $\PP[\sum_iw_iv_i\ge p]\ge p$ for $0<p\le1/4$ (stated in \cite[Cor.~5.2]{FanChen}). Hence, \emph{conditional on any of \cite{FanChen,IKT,WenLv}}, $(0,1/4]\subseteq\cG$; see Corollary~\ref{cor:quarter}. This consequence is due to Milojevi\'c--Sudakov and to these authors, not to us.
+\item Wen and Lv also prove $\mathrm{MMS}(n,k)$ for all $n\ge(4-\delta)k$ and $k\ge k_0$, for absolute constants $\delta>0$ and $k_0$ that are not made explicit \cite[Thm.~1.2]{WenLv}. With the observation of \cite{MS26} this gives Conjecture~\ref{conj:MS} for $0\le p\le1/4+\eta$, where $(4-\delta)^{-1}=1/4+\eta$ \cite[Thm.~1.4]{WenLv}. Their proof takes $\eta<1/1000$. They also prove $\PP[X>\mathbb{E}X]\ge p(1-p)$ for every nonzero real weight vector \cite[Thm.~1.5]{WenLv}, sharpening a bound of \cite{AEFT}.
 \item The conjecture fails for every $p\in(1/3,1)\setminus\{1/2\}$ \cite[Prop.~7]{MS26}.
 \item The question was Problem~3 of the second First Proof batch \cite{FP2}. The submission rated ``minor revisions'' (System~A, IMProofBench/ProofCouncil \cite{FP2A,ProofCouncil}) proved the following:
   \begin{itemize}
@@ -73,11 +74,14 @@ Taking $w=(1)$ gives $\alpha(p)\le p$, so $p\in\cG$ if and only if $\alpha(p)=p$
 \subsection*{Contributions}
 \begin{enumerate}
 \item \emph{Supermultiplicativity} (Theorem~\ref{thm:super}): $\alpha(qr)\ge\alpha(q)\alpha(r)$, and the same holds for bounded support. Hence $\inf_{0<p\le1/3}\alpha(p)/p=\inf_{1/6<p\le1/3}\alpha(p)/p$ (Corollary~\ref{cor:ratio}). Any constant-factor bound $\alpha(p)\ge c\,p$ proved on $(1/6,1/3]$ therefore holds on all of $(0,1/3]$. The multiplicative closure of $\cG$ is the special case $\alpha(q)=q$, $\alpha(r)=r$, due to \cite{FP2A}.
-\item \emph{New good parameters} (Theorem~\ref{thm:mms}): $k/n\in\cG$ whenever $3\le k\le7$ and $n\ge f(k)$, where $f(3),\dots,f(7)=11,14,17,20,23$. This yields $12$ new values in $(1/4,1/3)$ (Table~\ref{tab:values}); a further $32$ values in $(1/6,1/4)$ are superseded by Corollary~\ref{cor:quarter}, conditional on \cite{FanChen}.
+\item \emph{New good parameters} (Theorem~\ref{thm:mms}): $k/n\in\cG$ whenever $3\le k\le7$ and $n\ge f(k)$, where $f(3),\dots,f(7)=11,14,17,20,23$. This yields $12$ new, explicit values in $(1/4,1/3)$ (Table~\ref{tab:values}), all at least $7/27\approx0.2593$ and hence outside the interval $[0,1/4+\eta]$ of \cite{WenLv}. A further $32$ values in $(1/6,1/4)$ are superseded by Corollary~\ref{cor:quarter}, conditional on \cite{FanChen,IKT,WenLv}.
 \item \emph{Exact verification} (Theorem~\ref{thm:small}): Conjecture~\ref{conj:MS} holds for all $w$ with at most \MMAX{} nonzero weights. The proof is a rational certificate, re-verified by an independent checker.
-\item \emph{Limits of the MMS route} (Section~\ref{sec:mmsroute}): pointwise MMS fails for every $(n,k)$ with $3k<n<\alpha_0k$, so the colouring criterion certifies no $p\in(1/\alpha_0,1/3)$. Numerically, Fan--Chen's moment method does not appear to extend past $p\approx0.27$ (evidence only).
+\item \emph{Limits of the MMS route} (Section~\ref{sec:mmsroute}): pointwise MMS fails for every $(n,k)$ with $3k<n<\alpha_0k$, so the colouring criterion certifies no $p\in(1/\alpha_0,1/3)$. Numerically, the moment inequalities of Fan and Chen do not appear to extend past $p\approx0.27$ (evidence only; the different method of \cite{WenLv} reaches $1/4+\eta$, consistent with this).
 \item \emph{Formalisation}: the product and limit statements, including Theorem~\ref{thm:super} and Corollary~\ref{cor:ratio}, are proved in Lean~4/Mathlib \cite{mathlib} using only the standard axioms.
 \end{enumerate}
+
+\subsection*{Relation to the recent proofs of the MMS conjecture}
+If correct, the proofs in \cite{FanChen,IKT,WenLv} settle $p\le1/4$, and \cite{WenLv} settles $p\le1/4+\eta$ for a constant $\eta$ that is not made explicit ($\eta<1/1000$ in their proof). None of our results is implied by them: the $12$ parameters of Theorem~\ref{thm:mms} in $(1/4,1/3)$ are explicit and exceed $1/4+\eta$; Theorems~\ref{thm:super} and~\ref{thm:small} do not use MMS; and Proposition~\ref{prop:nogo} limits the colouring route that all three proofs feed into.
 
 \section{Supermultiplicativity}
 
@@ -150,7 +154,7 @@ The colouring criterion states that $\mathrm{MMS}(n,k)$ implies $k/n\in\cG$ (\ci
 To see this, colour $[m]$ uniformly at random with $n$ colours and choose a uniform $k$-set $J$ of colours. Then the indicators $v_i=\mathbf 1[\mathrm{colour}(i)\in J]$ are i.i.d.\ $\Ber(k/n)$. For every colouring, $\mathrm{MMS}(n,k)$ applied to $x_j=y_j-1/n$, where $y_j$ is the weight of colour class $j$, gives $\PP_J[\sum_{j\in J}y_j\ge k/n]\ge\binom{n-1}{k-1}/\binom nk=k/n$.
 
 \begin{corollary}[{Milojevi\'c--Sudakov \cite{MS26}; Fan--Chen \cite[Cor.~5.2]{FanChen}}]\label{cor:quarter}
-If $\mathrm{MMS}(n,k)$ holds for all $n\ge4k$ and all $k\ge8$, as claimed in \cite{FanChen}, then $(0,1/4]\subseteq\cG$. Consequently, conditional on \cite{FanChen}, Conjecture~\ref{conj:MS} holds if and only if $\cG\cap(1/4,1/3]$ is dense from the left in $(1/4,1/3]$.
+If $\mathrm{MMS}(n,k)$ holds for all $n\ge4k$ and all $k\ge8$, as claimed in \cite{FanChen,IKT,WenLv}, then $(0,1/4]\subseteq\cG$. Consequently, conditional on any of these, Conjecture~\ref{conj:MS} holds if and only if $\cG\cap(1/4,1/3]$ is dense from the left in $(1/4,1/3]$.
 \end{corollary}
 
 \begin{proof}
@@ -158,7 +162,7 @@ Fix $p\in(0,1/4]$ and, for $k\ge8$, put $n_k=\lceil k/p\rceil$ and $q_k=k/n_k$. 
 \end{proof}
 
 \begin{remark}
-The statement is the conditional corollary of \cite{MS26}, which \cite{FanChen} state unconditionally via a stability theorem. We include the short derivation only to record that it uses \cite{FanChen} for $k\ge8$ alone. For $k\ge8$, their proof does not rely on the floating-point computations of \cite{HS}; those enter only for $k\le7$. We have checked parts of \cite{FanChen} (all explicit algebraic and computer-assisted inequalities, and randomized exact tests of their general moment and spectral lemmas), but we have not independently verified the whole argument.
+The statement is the conditional corollary of \cite{MS26}, which \cite{FanChen} state unconditionally via a stability theorem; \cite[Thm.~1.4]{WenLv} extends it to $[0,1/4+\eta]$ in the same way. We include the short derivation only to record that it uses \cite{FanChen} for $k\ge8$ alone. For $k\ge8$, their proof does not rely on the floating-point computations of \cite{HS}; those enter only for $k\le7$. We have checked parts of \cite{FanChen} (all explicit algebraic and computer-assisted inequalities, and randomized exact tests of their general moment and spectral lemmas), but we have not independently verified the whole argument, nor those of \cite{IKT,WenLv}.
 \end{remark}
 
 The following values of $f$ are known:
@@ -173,13 +177,13 @@ $k/n\in\cG$ whenever $3\le k\le 7$ and $n\ge f(k)$.
 
 The values of this form in $(1/6,1/3)$ that are not of the form $1/b$ or $2/b$ (which were already known) are listed in Table~\ref{tab:values}.
 There are $44$ of them; $21$ admit a representation with $k\le5$, and so rest only on exact arguments.
-Conditional on \cite{FanChen}, the $32$ values below $1/4$ are superseded by Corollary~\ref{cor:quarter}.
+Conditional on \cite{FanChen,IKT,WenLv}, the $32$ values below $1/4$ are superseded by Corollary~\ref{cor:quarter}.
 The $12$ values in $(1/4,1/3)$, namely
 \[
 \tfrac{7}{27},\ \tfrac{6}{23},\ \tfrac{5}{19},\ \tfrac{4}{15},\ \tfrac{7}{26},\ \tfrac{3}{11},\ \tfrac{5}{18},\ \tfrac{7}{25},\ \tfrac{7}{24},\ \tfrac{5}{17},\ \tfrac{3}{10},\ \tfrac{7}{23},
 \]
-together with $2/7$ \cite{FP2A} and $1/3$ \cite{AEFT}, are all the good parameters in $(1/4,1/3]$ currently known.
-By Corollary~\ref{cor:quarter}, (conditionally) the whole conjecture is now equivalent to making this set dense from the left in $(1/4,1/3]$.
+all lie in $[7/27,7/23]$, above the interval $[0,1/4+\eta]$ of \cite[Thm.~1.4]{WenLv} (in their proof $\eta<1/1000$; even the value $\delta=0.1$ that they say is attainable gives only $p\le1/3.9<7/27$). Together with $2/7$ \cite{FP2A} and $1/3$ \cite{AEFT}, they are, as far as we know, all the good parameters currently known in $(1/4+\eta,1/3]$, and unlike $\eta$ they are explicit.
+By Corollary~\ref{cor:quarter} and \cite[Thm.~1.4]{WenLv}, (conditionally) the whole conjecture is now equivalent to making $\cG$ dense from the left in $(1/4+\eta,1/3]$.
 
 \begin{remark}
 In \cite{FP2A} it is observed that the pointwise criterion fails for $(n,k)=(10,3)$: seven loads $1/7$ and three loads $0$ give only $\binom73=35<36$ heavy triples. From this the authors conclude that $3/10$ needs ``genuinely averaged information''.
@@ -190,12 +194,12 @@ However, $3/10=6/20$ and $\mathrm{MMS}(20,6)$ holds \cite{HS}, so $3/10\in\cG$. 
 \centering\small
 \begin{tabular}{p{0.24\textwidth}p{0.66\textwidth}}
 \toprule
-\multicolumn{2}{l}{\emph{In $(1/4,1/3)$: still new}}\\
+\multicolumn{2}{l}{\emph{In $(1/4,1/3)$: new, all above the interval $[0,1/4+\eta]$ of \cite{WenLv}}}\\
 \midrule
 exact ($k\le5$) & $5/19$, $4/15$, $3/11$, $5/18$, $5/17$\\
 via $k\in\{6,7\}$ & $7/27$, $6/23$, $7/26$, $7/25$, $7/24$, $3/10$, $7/23$\\
 \midrule
-\multicolumn{2}{l}{\emph{In $(1/6,1/4)$: superseded by Corollary~\ref{cor:quarter}, conditional on \cite{FanChen}}}\\
+\multicolumn{2}{l}{\emph{In $(1/6,1/4)$: superseded by Corollary~\ref{cor:quarter}, conditional on \cite{FanChen,IKT,WenLv}}}\\
 \midrule
 exact ($k\le5$) & $5/29$, $4/23$, $3/17$, $5/28$, $5/27$, $3/16$, $4/21$, $5/26$, $5/24$, $4/19$, $3/14$, $5/23$, $5/22$, $3/13$, $4/17$, $5/21$\\
 via $k\in\{6,7\}$ & $7/41$, $6/35$, $7/40$, $7/39$, $7/38$, $7/37$, $6/31$, $7/36$, $7/34$, $6/29$, $7/33$, $7/32$, $7/31$, $7/30$, $6/25$, $7/29$\\
@@ -265,10 +269,10 @@ By the pivot-plus-dust example of \cite{FP2A}, for every fixed $p\in(0,1/3]$,
 \inf\{F_w(p)-p:\ \text{all } w_i<p\}=0.
 \]
 The example takes one weight $a=p-\varepsilon$ together with $N\to\infty$ equal weights $(1-a)/N$.
-Consequently, knowing $\alpha(p_0)=p_0$ at a single point leaves no margin to absorb a change of parameter. A perturbative or continuity argument, or a finite computation with an error term, cannot produce an interval of good parameters.
+Consequently, knowing $\alpha(p_0)=p_0$ at a single point leaves no margin to absorb a change of parameter. A perturbative or continuity argument starting from one good parameter, or a finite computation with an error term, cannot produce an interval of good parameters. The intervals that are known, $[0,10^{-46}]$ \cite{MS26}, and (conditionally on the recent preprints) $(0,1/4]$ \cite{FanChen,IKT,WenLv} and $[0,1/4+\eta]$ \cite{WenLv}, all come instead from MMS-type information for unboundedly many $k$.
 
-By Corollary~\ref{cor:dense}, producing a dense set of good parameters in $(1/6,1/3]$ is equivalent to the whole conjecture; conditional on \cite{FanChen}, density in $(1/4,1/3]$ suffices (Corollary~\ref{cor:quarter}).
-Through the colouring criterion this would require MMS-type information for unboundedly many $k$ at ratios $n/k\in(3,4)$, below the range $n\ge4k$ of \cite{FanChen}. Section~\ref{sec:mmsroute} shows that pointwise MMS cannot supply this near $n/k=3$.
+By Corollary~\ref{cor:dense}, producing a dense set of good parameters in $(1/6,1/3]$ is equivalent to the whole conjecture; conditional on \cite{FanChen,IKT,WenLv}, density in $(1/4+\eta,1/3]$ suffices (Corollary~\ref{cor:quarter} and \cite[Thm.~1.4]{WenLv}).
+Through the colouring criterion this would require MMS-type information for unboundedly many $k$ at ratios $n/k\in(3,4-\delta)$, below the range $n\ge(4-\delta)k$ of \cite{WenLv}. Section~\ref{sec:mmsroute} shows that pointwise MMS cannot supply this near $n/k=3$.
 \end{remark}
 
 For bounded support the picture is different. If $m$ is fixed, the pivot-plus-dust family is unavailable and a positive surplus appears: $3/256$ for $4\le m\le 7$ by \cite{Barritz}. Our certificates prove only the non-strict inequality.
@@ -302,6 +306,7 @@ For $4k<n<5k$, the argument of \cite{FanChen} combines a spectral counting step 
 \item In the sparse setting of \cite[Conj.~3]{MS26}, adding a Berry--Esseen bound moves the threshold only to $T\approx3.65$. Even an ideal counting input fails below $T\approx3.45$.
 \end{itemize}
 So, as far as this evidence goes, arguments of this type reach at most $p\approx0.27$, and new ideas are needed near $p=1/3$.
+This concerns the inequalities of \cite{FanChen} only. Wen and Lv \cite{WenLv} use a different argument (a Johnson-scheme spectral bound combined with the cap-move technique from Ling's proof of Samuels' conjecture) and go below $n=4k$; they state $n\ge(4-\delta)k$ with $\delta>0$ not explicit, remark that $\delta=0.1$ ($p\approx0.256$) is attainable, and note that their method cannot work for $n<3.5k$, that is, for $p>2/7$ \cite[\S10]{WenLv}. All of this is consistent with the evidence above.
 \end{remark}
 
 \section{Formalisation}

@@ -1,0 +1,20 @@
+== box 5 4 4 mode=ae group=none center=0
+|U|=80 orbits=80 |G|=1 dirs=185 reps=185  t=0.0s
+normals=5309 reps=5309 t=0.0s
+vars=16597 clauses=72278 xors=5495 t=0.4s
+solve: False in 17.1s
+== box 5 5 4 mode=ae group=none center=0
+|U|=100 orbits=100 |G|=1 dirs=233 reps=233  t=0.0s
+normals=8493 reps=8493 t=0.1s
+vars=30753 clauses=135454 xors=8727 t=0.6s
+solve: False in 141.6s
+== box 5 5 5 mode=ae group=none center=0
+|U|=125 orbits=125 |G|=1 dirs=289 reps=289  t=0.0s
+normals=13093 reps=13093 t=0.1s
+vars=57623 clauses=255945 xors=13383 t=1.9s
+solve: False in 307.5s (cuts so far 0)
+== box 6 5 5 mode=ae group=none center=0
+|U|=150 orbits=150 |G|=1 dirs=369 reps=369  t=0.0s
+normals=21465 reps=21465 t=0.2s
+vars=101145 clauses=450344 xors=21835 t=3.9s
+== box 6 6 5 mode=ae group=none center=0

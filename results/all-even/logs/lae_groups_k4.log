@@ -1,0 +1,15 @@
+== Td k=4
+solve: True in 16.6s (cuts so far 0)
+316 [(-4, -4, -1), (-4, -4, 3), (-4, -3, -2), (-4, -3, 0), (
+solve: True in 41.3s (cuts so far 0)
+316 [(-4, -4, -3), (-4, -4, 1), (-4, -3, -4), (-4, -3, -2), 
+solve: False in 8.5s (cuts so far 0)
+== O k=4
+solve: False in 0.0s (cuts so far 0)
+== T k=4
+solve: True in 132.0s (cuts so far 0)
+316 [(-4, -4, -3), (-4, -4, 1), (-4, -3, -4), (-4, -3, -2), 
+solve: True in 13.0s (cuts so far 0)
+180 [(-4, -4, 1), (-4, -2, 1), (-4, -2, 3), (-4, -1, -2), (-
+solve: True in 100.7s (cuts so far 0)
+164 [(-4, -4, -1), (-4, -2, -3), (-4, -2, -1), (-4, -1, -4),

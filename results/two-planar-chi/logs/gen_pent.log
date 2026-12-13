@@ -1,0 +1,20 @@
+./tools/plantri -pm5 -e30 -d 12 results/pent_f12.pc 
+1 cubic graphs written to results/pent_f12.pc; cpu=0.00 sec
+./tools/plantri -pm5 -e40 -d 16 results/pent_f16.pc 
+1 polytopes written to results/pent_f16.pc; cpu=0.00 sec
+./tools/plantri -pm5 -e45 -d 18 results/pent_f18.pc 
+1 polytopes written to results/pent_f18.pc; cpu=0.00 sec
+./tools/plantri -pm5 -e50 -d 20 results/pent_f20.pc 
+6 polytopes written to results/pent_f20.pc; cpu=0.00 sec
+./tools/plantri -pm5 -e55 -d 22 results/pent_f22.pc 
+14 polytopes written to results/pent_f22.pc; cpu=0.00 sec
+./tools/plantri -pm5 -e60 -d 24 results/pent_f24.pc 
+96 polytopes written to results/pent_f24.pc; cpu=0.15 sec
+./tools/plantri -pm5 -e65 -d 26 results/pent_f26.pc 
+518 polytopes written to results/pent_f26.pc; cpu=3.65 sec
+./tools/plantri -pm5 -e70 -d 28 results/pent_f28.pc 
+3917 polytopes written to results/pent_f28.pc; cpu=89.53 sec
+./tools/plantri -pm5 -e75 -d 30 results/pent_f30.pc 
+>E ./tools/plantri: fwrite() failed
+>E : No space left on device
+DONE

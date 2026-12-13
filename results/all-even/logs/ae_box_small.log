@@ -1,0 +1,20 @@
+== box 3 3 3 mode=ae group=none center=0
+|U|=27 orbits=27 |G|=1 dirs=49 reps=49  t=0.0s
+normals=349 reps=349 t=0.0s
+vars=771 clauses=3131 xors=399 t=0.0s
+solve: False in 0.0s
+== box 4 3 3 mode=ae group=none center=0
+|U|=36 orbits=36 |G|=1 dirs=73 reps=73  t=0.0s
+normals=809 reps=809 t=0.0s
+vars=1685 clauses=7050 xors=883 t=0.0s
+solve: False in 0.1s
+== box 4 4 3 mode=ae group=none center=0
+|U|=48 orbits=48 |G|=1 dirs=105 reps=105  t=0.0s
+normals=1705 reps=1705 t=0.0s
+vars=3839 clauses=16344 xors=1811 t=0.0s
+solve: False in 1.2s
+== box 4 4 4 mode=ae group=none center=0
+|U|=64 orbits=64 |G|=1 dirs=145 reps=145  t=0.0s
+normals=3217 reps=3217 t=0.0s
+vars=9058 clauses=38875 xors=3363 t=0.1s
+solve: False in 6.2s

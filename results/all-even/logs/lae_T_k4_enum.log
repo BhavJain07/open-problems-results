@@ -1,0 +1,17 @@
+solve: True in 52.4s (cuts so far 0)
+316 [(-4, -4, -3), (-4, -4, 1), (-4, -3,
+solve: True in 4.5s (cuts so far 0)
+180 [(-4, -4, 1), (-4, -2, 1), (-4, -2, 
+solve: True in 43.4s (cuts so far 0)
+164 [(-4, -4, -1), (-4, -2, -3), (-4, -2
+solve: True in 5.9s (cuts so far 0)
+180 [(-4, -4, 1), (-4, -3, 0), (-4, -3, 
+solve: True in 15.9s (cuts so far 0)
+316 [(-4, -4, -1), (-4, -4, 3), (-4, -3,
+solve: True in 27.8s (cuts so far 0)
+180 [(-4, -4, -1), (-4, -3, -2), (-4, -3
+solve: True in 7.3s (cuts so far 0)
+164 [(-4, -4, -1), (-4, -3, -2), (-4, -3
+solve: True in 13.1s (cuts so far 0)
+180 [(-4, -4, -1), (-4, -2, -3), (-4, -2
+exit 0

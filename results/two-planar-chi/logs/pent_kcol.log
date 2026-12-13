@@ -1,0 +1,15 @@
+f=28 start Mon Nov 30 00:03:57 EST 2026
+./tools/plantri -pm5 -e70 -d 28 
+3917 polytopes written to stdout; cpu=94.95 sec
+kcol pc K=7: 3917 maps; chi=5:5 chi=6:3912 nodes=1774529
+f=28 end Mon Nov 30 00:07:39 EST 2026
+f=30 start Mon Nov 30 00:07:39 EST 2026
+./tools/plantri -pm5 -e75 -d 30 
+29821 polytopes written to stdout; cpu=2377.89 sec
+kcol pc K=7: 29821 maps; chi=5:77 chi=6:29744 nodes=55103507
+f=30 end Mon Nov 30 01:15:18 EST 2026
+f=32 start Mon Nov 30 01:15:18 EST 2026
+./tools/plantri -pm5 -e80 -d 32 
+240430 polytopes written to stdout; cpu=47982.19 sec
+kcol pc K=7: 240430 maps; chi=5:19 chi=6:240411 nodes=1360128178
+f=32 end Mon Nov 30 15:05:11 EST 2026

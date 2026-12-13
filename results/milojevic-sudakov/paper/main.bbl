@@ -43,6 +43,10 @@ Stephen~G. Hartke and Derrick Stolee, \emph{A linear programming approach to
 Q.~Huangfu and J.~A.~J. Hall, \emph{Parallelizing the dual revised simplex
   method}, Math. Program. Comput. \textbf{10} (2018), 119--142.
 
+\bibitem{IKT}
+Elizaveta Iarovikova, Andrey Kupavskii, and Anyuan Tian, \emph{Proof of the
+  {MMS} conjecture}, arXiv:2612.08455, 2026.
+
 \bibitem{MarinoChiaselotti}
 G.~Marino and G.~Chiaselotti, \emph{A method to count the positive 3-subsets in
   a set of real numbers with non-negative sum}, European J. Combin. \textbf{23}
@@ -65,5 +69,10 @@ Johannes Schmitt, Tim Gehrunger, Jasper Dekoninck, Gergely B\'erczi, Uri
 {The mathlib Community}, \emph{The {L}ean mathematical library}, Proceedings of
   the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
   (CPP 2020), 2020, pp.~367--381.
+
+\bibitem{WenLv}
+Jie Wen and Benjian Lv, \emph{Counting nonnegative $k$-sums: {T}he
+  {M}anickam--{M}ikl\'os--{S}inghi conjecture and beyond}, arXiv:2612.12625,
+  2026.
 
 \end{thebibliography}

@@ -1,0 +1,16 @@
+== S8 x 2
+vars=128 clauses=341 xors=58 t=0.0s
+solve: True in 0.0s (cuts so far 0)
+solve: False in 0.0s (cuts so far 2)
+== S8 x 3
+vars=272 clauses=759 xors=90 t=0.0s
+solve: True in 0.0s (cuts so far 0)
+solve: False in 0.0s (cuts so far 3)
+== S8 x 4
+vars=468 clauses=1335 xors=128 t=0.0s
+solve: True in 0.0s (cuts so far 0)
+solve: False in 0.0s (cuts so far 6)
+== S8 x 5
+vars=720 clauses=2079 xors=158 t=0.0s
+solve: True in 0.0s (cuts so far 0)
+solve: False in 0.0s (cuts so far 9)

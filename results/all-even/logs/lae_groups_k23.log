@@ -1,0 +1,18 @@
+== Td k=2
+vars=114 clauses=340 xors=23 t=0.0s
+solve: False in 0.0s (cuts so far 0)
+== Td k=3
+vars=588 clauses=1951 xors=56 t=0.3s
+solve: False in 0.4s (cuts so far 0)
+== O k=2
+vars=63 clauses=179 xors=23 t=0.0s
+solve: False in 0.0s (cuts so far 0)
+== O k=3
+vars=321 clauses=1065 xors=56 t=0.2s
+solve: False in 0.0s (cuts so far 0)
+== T k=2
+vars=144 clauses=444 xors=32 t=0.0s
+solve: False in 0.0s (cuts so far 0)
+== T k=3
+vars=871 clauses=2961 xors=86 t=0.2s
+solve: False in 1.4s (cuts so far 0)

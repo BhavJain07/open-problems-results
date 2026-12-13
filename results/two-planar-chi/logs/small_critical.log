@@ -1,0 +1,8 @@
+kcol g6 K=4: 0 graphs, 0 not 4-colourable, nodes=0
+kcol g6 K=4: 0 graphs, 0 not 4-colourable, nodes=0
+kcol g6 K=4: 884 graphs, 11 not 4-colourable, nodes=8137
+kcol g6 K=4: 10252 graphs, 24 not 4-colourable, nodes=103671
+kcol g6 K=5: 3592401 graphs, 687 not 5-colourable, nodes=39618839
+kcol g6 K=2: 1 graphs, 1 not 2-colourable, nodes=5
+kcol g6 K=3: 4 graphs, 1 not 3-colourable, nodes=30
+kcol g6 K=4: 121010 graphs, 96 not 4-colourable, nodes=1342767

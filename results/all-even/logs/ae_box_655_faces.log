@@ -1,0 +1,5 @@
+|U|=150 orbits=150 |G|=1 dirs=369 reps=369  t=0.0s
+normals=21465 reps=21465 t=0.2s
+vars=101145 clauses=450344 xors=21835 t=3.4s
+solve: False in 388.4s (cuts so far 0)
+exit 0

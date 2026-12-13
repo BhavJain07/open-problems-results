@@ -1,0 +1,6 @@
+  iter 1000 t=6.3s |S|=7 |clause|=13
+  iter 2000 t=15.1s |S|=7 |clause|=13
+  iter 3000 t=27.2s |S|=8 |clause|=16
+  iter 4000 t=59.9s |S|=7 |clause|=10
+  iter 5000 t=96.0s |S|=7 |clause|=13
+  iter 6000 t=125.9s |S|=9 |clause|=23

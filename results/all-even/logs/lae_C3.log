@@ -1,0 +1,5 @@
+== box 2 2 2 mode=lae group=C3 center=1
+|U|=125 orbits=45 |G|=3 dirs=289 reps=97  t=0.0s
+vars=1063 clauses=3346 xors=98 t=0.0s
+solve: False in 127.8s (cuts so far 0)
+== box 3 3 3 mode=lae group=C3 center=1
