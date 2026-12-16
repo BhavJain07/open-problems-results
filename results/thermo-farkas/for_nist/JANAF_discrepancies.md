@@ -7,7 +7,7 @@ The relations used are the ones built into the tables:
 3. Between consecutive rows T1 < T2: T1·(S2 − S1) ≤ 1000·(H2 − H1) ≤ T2·(S2 − S1). This holds whenever Cp ≥ 0 and latent heats are not negative.
 4. The formation columns ΔfH and ΔfG of a species must follow from its own H, S and the H, S of its reference elements at the same temperature.
 
-The two CSV files list every entry: janaf_web_sign_rows.csv for item A and janaf_discrepancies_2026-12.csv for everything else.
+janaf_web_sign_rows.csv lists the rows in item A. janaf_discrepancies_2026-12.csv lists every failed check (3,925), including those caused by the sign loss in item A; it does not include 46 mismatches between (cr,l) composite tables and their single-phase tables.
 
 # A. Minus signs dropped in the online tables (472 rows in 457 tables)
 
@@ -43,8 +43,8 @@ The online tables for HBO2(cr) (B-049), NaAlCl4(cr) (Al-030) and K2B8O13(l) (B-1
 
 # E. Formation columns computed with older reference-element data
 
-- Chromium: in 12 compound tables (CrN, the CrOx oxides, Cr2O3, Cr2N, Cr3C2, Cr7C3, Cr23C6 and others), ΔfH from 400 K upward is off by a constant 0.1025 kJ/mol per Cr atom. That is the signature of compounds computed against an older Cr(ref) table. The current Cr(ref) includes the 311.5 K Néel anomaly.
-- Tungsten: 22 gaseous tungsten-compound tables show small mismatches (0.002–0.05 kJ/mol) above 3600 K, near the melting point of W, where the W(ref) table changes.
+- Chromium: in 12 compound tables (CrN, the CrOx oxides, Cr2O3, Cr2N, Cr3C2, Cr7C3, Cr23C6 and others), ΔfH from 400 K upward is off by a constant 0.1025 kJ/mol per Cr atom. That is the signature of compounds computed against an older Cr(ref) table. The current Cr(ref) appears to include the 311.5 K Néel anomaly.
+- Tungsten: 22 gaseous tungsten-compound tables show small mismatches (0.002–0.05 kJ/mol) above 3600 K, near the melting point of W, which suggests the W(ref) table was revised there.
 - 13 tables have large formation mismatches that grow with temperature, up to hundreds of kJ/mol: HS(g), S2O(g), H2P(g), Be4O4(g), PbCl4(g), KH(cr), CH+(g), CH3SiCl3(g), CH3SiF3(g), Hg2F2(cr), CsOH(l), Na3AlF6(l) and one ICl/B4C row.
 
 Each entry in the CSV files can be re-checked from the printed digits with exact rational arithmetic. The code and a formal proof of each entry are at https://github.com/BhavJain07/open-problems-results.
