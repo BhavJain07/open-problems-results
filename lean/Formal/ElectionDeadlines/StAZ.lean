@@ -7,7 +7,7 @@ Coverage: full. Event indices (0 = election day):
 * 1 `mail_receipt` (voter): A.R.S. § 16-548(A)
 * 2 `uocava_receipt` (voter): A.R.S. § 16-548(A), (B); § 16-543(B)
 * 3 `provisional_cure` (voter): A.R.S. § 16-550(A)
-* 4 `provisional_verification` (admin): A.R.S. § 16-584(D)
+* 4 `provisional_verification` (admin): A.R.S. § 16-584(E)
 * 5 `county_canvass` (admin): A.R.S. § 16-642(A)(1)(b), (C)
 * 6 `recount_auto_certify` (admin): A.R.S. § 16-662; § 16-661(A)
 * 7 `recount_auto` (court): A.R.S. §§ 16-663(A), 16-664(D), 16-665(A)
@@ -28,7 +28,7 @@ def evs : List Ev := [
   { preds := [], dl := (.off 0 0), lb := [] },
   { preds := [], dl := (.off 0 0), lb := [] },
   { preds := [], dl := (.biz 0 5), lb := [] },
-  { preds := [3], dl := (.off 0 5), lb := [] },
+  { preds := [], dl := (.off 0 10), lb := [] },
   { preds := [3, 4], dl := (.abs (.afterE 3 3)), lb := [] },
   { preds := [5], dl := (.off 5 1), lb := [] },
   { preds := [6], dl := .none, lb := [] },
@@ -53,51 +53,39 @@ def holRules : List Holiday := [
 def hols (y : Nat) : List Nat := holidayDays y holRules
 
 theorem G_2028_MIN : evalG evs 2028 (hols 2028) true =
-    [some 740963, some 740963, some 740963, some 740971, some 740971, some 740979, some 740980, some 740980, some 740983, some 740988, some 740988, some 741003, some 741008, some 741008, some 741008, some 740983, some 741005] := by decide
-
-/-- 2028: deadline of `provisional_verification` (E+5) precedes `provisional_cure` (E+8), with every constraint of the events it depends on satisfied. -/
-theorem conflict_2028_provisional_verification : conflictB evs 2028 (hols 2028)
-    [740963, 740963, 740963, 740971, 740971, 740979, 740980, 740980, 740983, 740988, 740988, 741003, 741008, 741008, 741008, 740983, 741005] 4 3 0 = true := by decide
+    [some 740963, some 740963, some 740963, some 740971, some 740973, some 740979, some 740980, some 740980, some 740983, some 740988, some 740988, some 741003, some 741008, some 741008, some 741008, some 740983, some 741005] := by decide
 theorem G_2028_MAX : evalG evs 2028 (hols 2028) false =
-    [some 740963, some 740963, some 740963, some 740971, some 740971, some 740979, some 740980, none, some 740983, some 740988, none, some 741003, some 741008, none, none, none, none] := by decide
+    [some 740963, some 740963, some 740963, some 740971, some 740973, some 740979, some 740980, none, some 740983, some 740988, none, some 741003, some 741008, none, none, none, none] := by decide
 
 /-- 2028: a lawful schedule (every statutory constraint met) in which the listed steps fall
 after the federal date (certificate deadline = meeting - 6, relief deadline = meeting - 1). -/
-def W2028 : List Nat := [740963, 740963, 740963, 740968, 740968, 740979, 740980, 740980, 740983, 740988, 740988, 741003, 741008, 741008, 741008, 740983, 741005]
+def W2028 : List Nat := [740963, 740963, 740963, 740971, 740973, 740979, 740980, 740980, 740983, 740988, 740988, 741003, 741008, 741008, 741008, 740983, 741005]
 theorem lawful_2028 : lawfulB evs 2028 (hols 2028) W2028 = true := by decide
 theorem overrun_2028_contest_decision : reliefDeadline 2028 < W2028.getD 12 0 := by decide
 theorem overrun_2028_contest_appeal_file : reliefDeadline 2028 < W2028.getD 13 0 := by decide
 theorem overrun_2028_contest_appeal_decision : reliefDeadline 2028 < W2028.getD 14 0 := by decide
 
 theorem G_2032_MIN : evalG evs 2032 (hols 2032) true =
-    [some 742419, some 742419, some 742419, some 742426, some 742426, some 742435, some 742436, some 742436, some 742439, some 742444, some 742444, some 742459, some 742464, some 742464, some 742464, some 742439, some 742461] := by decide
-
-/-- 2032: deadline of `provisional_verification` (E+5) precedes `provisional_cure` (E+7), with every constraint of the events it depends on satisfied. -/
-theorem conflict_2032_provisional_verification : conflictB evs 2032 (hols 2032)
-    [742419, 742419, 742419, 742426, 742426, 742435, 742436, 742436, 742439, 742444, 742444, 742459, 742464, 742464, 742464, 742439, 742461] 4 3 0 = true := by decide
+    [some 742419, some 742419, some 742419, some 742426, some 742429, some 742435, some 742436, some 742436, some 742439, some 742444, some 742444, some 742459, some 742464, some 742464, some 742464, some 742439, some 742461] := by decide
 theorem G_2032_MAX : evalG evs 2032 (hols 2032) false =
-    [some 742419, some 742419, some 742419, some 742426, some 742426, some 742435, some 742436, none, some 742439, some 742444, none, some 742459, some 742464, none, none, none, none] := by decide
+    [some 742419, some 742419, some 742419, some 742426, some 742429, some 742435, some 742436, none, some 742439, some 742444, none, some 742459, some 742464, none, none, none, none] := by decide
 
 /-- 2032: a lawful schedule (every statutory constraint met) in which the listed steps fall
 after the federal date (certificate deadline = meeting - 6, relief deadline = meeting - 1). -/
-def W2032 : List Nat := [742419, 742419, 742419, 742424, 742424, 742435, 742436, 742436, 742439, 742444, 742444, 742459, 742464, 742464, 742464, 742439, 742461]
+def W2032 : List Nat := [742419, 742419, 742419, 742426, 742429, 742435, 742436, 742436, 742439, 742444, 742444, 742459, 742464, 742464, 742464, 742439, 742461]
 theorem lawful_2032 : lawfulB evs 2032 (hols 2032) W2032 = true := by decide
 theorem overrun_2032_contest_decision : reliefDeadline 2032 < W2032.getD 12 0 := by decide
 theorem overrun_2032_contest_appeal_file : reliefDeadline 2032 < W2032.getD 13 0 := by decide
 theorem overrun_2032_contest_appeal_decision : reliefDeadline 2032 < W2032.getD 14 0 := by decide
 
 theorem G_2036_MIN : evalG evs 2036 (hols 2036) true =
-    [some 743882, some 743882, some 743882, some 743890, some 743890, some 743898, some 743899, some 743899, some 743902, some 743907, some 743907, some 743922, some 743927, some 743927, some 743927, some 743902, some 743924] := by decide
-
-/-- 2036: deadline of `provisional_verification` (E+5) precedes `provisional_cure` (E+8), with every constraint of the events it depends on satisfied. -/
-theorem conflict_2036_provisional_verification : conflictB evs 2036 (hols 2036)
-    [743882, 743882, 743882, 743890, 743890, 743898, 743899, 743899, 743902, 743907, 743907, 743922, 743927, 743927, 743927, 743902, 743924] 4 3 0 = true := by decide
+    [some 743882, some 743882, some 743882, some 743890, some 743892, some 743898, some 743899, some 743899, some 743902, some 743907, some 743907, some 743922, some 743927, some 743927, some 743927, some 743902, some 743924] := by decide
 theorem G_2036_MAX : evalG evs 2036 (hols 2036) false =
-    [some 743882, some 743882, some 743882, some 743890, some 743890, some 743898, some 743899, none, some 743902, some 743907, none, some 743922, some 743927, none, none, none, none] := by decide
+    [some 743882, some 743882, some 743882, some 743890, some 743892, some 743898, some 743899, none, some 743902, some 743907, none, some 743922, some 743927, none, none, none, none] := by decide
 
 /-- 2036: a lawful schedule (every statutory constraint met) in which the listed steps fall
 after the federal date (certificate deadline = meeting - 6, relief deadline = meeting - 1). -/
-def W2036 : List Nat := [743882, 743882, 743882, 743887, 743887, 743898, 743899, 743899, 743902, 743907, 743907, 743922, 743927, 743927, 743927, 743902, 743924]
+def W2036 : List Nat := [743882, 743882, 743882, 743890, 743892, 743898, 743899, 743899, 743902, 743907, 743907, 743922, 743927, 743927, 743927, 743902, 743924]
 theorem lawful_2036 : lawfulB evs 2036 (hols 2036) W2036 = true := by decide
 theorem overrun_2036_contest_decision : reliefDeadline 2036 < W2036.getD 12 0 := by decide
 theorem overrun_2036_contest_appeal_file : reliefDeadline 2036 < W2036.getD 13 0 := by decide

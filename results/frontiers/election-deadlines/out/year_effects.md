@@ -1,9 +1,7 @@
 | State | Variant | Event | 2028 | 2032 | 2036 |
 |---|---|---|---|---|---|
 | AZ | strict | provisional_cure | E+8 | E+7 | E+8 |
-| AZ | strict | provisional_verification | E+8 | E+7 | E+8 |
 | AZ | roll | provisional_cure | E+8 | E+7 | E+8 |
-| AZ | roll | provisional_verification | E+8 | E+7 | E+8 |
 | AZ | roll | county_canvass | E+17 | E+16 | E+16 |
 | AZ | roll | recount_auto_certify | E+20 | E+17 | E+17 |
 | AZ | roll | recount_auto | E+20 | E+17 | E+17 |

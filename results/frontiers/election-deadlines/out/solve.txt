@@ -18,7 +18,6 @@ AZ full
       L-MIN over: {'event': 'contest_decision', 'day': 45, 'date': '2028-12-22', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
       L-MIN over: {'event': 'contest_appeal_file', 'day': 45, 'date': '2028-12-22', 'threshold': 41, 'kind': 'party', 'cert_path': False, 'path': ['contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
       L-MIN over: {'event': 'contest_appeal_decision', 'day': 45, 'date': '2028-12-22', 'threshold': 41, 'kind': 'court', 'cert_path': False, 'path': ['contest_appeal_decision', 'contest_appeal_file', 'contest_decision', 'contest_hearing', 'contest_file', 'state_canvass'], 'path_verified': True}
-      conflict: {'event': 'provisional_verification', 'deadline_day': 5, 'pred': 'provisional_cure', 'pred_day': 8, 'min_delay': 0, 'lower_bound': 8}
 CA full
     2028 cert=INFEASIBLE? lit=CONFLICT [G-MIN term 36 res 267 | L-MIN term 36 res 44 | G-MAX res None]
     2032 cert=INFEASIBLE? lit=CONFLICT [G-MIN term 36 res 267 | L-MIN term 36 res 44 | G-MAX res None]

@@ -4075,7 +4075,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -4141,24 +4141,15 @@
          "path_verified": true
         }
        ],
-       "conflicts": [
-        {
-         "event": "provisional_verification",
-         "deadline_day": 5,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        }
-       ]
+       "conflicts": []
       },
       "L-MIN": {
        "t": {
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 5,
-        "provisional_verification": 5,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -4232,7 +4223,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -4341,14 +4332,6 @@
        ],
        "conflicts": [
         {
-         "event": "provisional_verification",
-         "deadline_day": 5,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        },
-        {
          "event": "electors_meet",
          "deadline_day": 42,
          "pred": "governor_certificate",
@@ -4385,8 +4368,8 @@
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 5,
-        "provisional_verification": 5,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -4525,7 +4508,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 17,
         "recount_auto_certify": 20,
         "recount_auto": 20,
@@ -4605,24 +4588,15 @@
          "path_verified": true
         }
        ],
-       "conflicts": [
-        {
-         "event": "provisional_verification",
-         "deadline_day": 6,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        }
-       ]
+       "conflicts": []
       },
       "L-MIN": {
        "t": {
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 6,
-        "provisional_verification": 6,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 17,
         "recount_auto_certify": 20,
         "recount_auto": 20,
@@ -4710,7 +4684,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 17,
         "recount_auto_certify": 20,
         "recount_auto": null,
@@ -4833,14 +4807,6 @@
        ],
        "conflicts": [
         {
-         "event": "provisional_verification",
-         "deadline_day": 6,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        },
-        {
          "event": "electors_meet",
          "deadline_day": 42,
          "pred": "governor_certificate",
@@ -4877,8 +4843,8 @@
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 6,
-        "provisional_verification": 6,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 17,
         "recount_auto_certify": 20,
         "recount_auto": null,
@@ -5034,7 +5000,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 7,
-        "provisional_verification": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -5100,24 +5066,15 @@
          "path_verified": true
         }
        ],
-       "conflicts": [
-        {
-         "event": "provisional_verification",
-         "deadline_day": 5,
-         "pred": "provisional_cure",
-         "pred_day": 7,
-         "min_delay": 0,
-         "lower_bound": 7
-        }
-       ]
+       "conflicts": []
       },
       "L-MIN": {
        "t": {
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 5,
-        "provisional_verification": 5,
+        "provisional_cure": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -5191,7 +5148,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 7,
-        "provisional_verification": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -5300,14 +5257,6 @@
        ],
        "conflicts": [
         {
-         "event": "provisional_verification",
-         "deadline_day": 5,
-         "pred": "provisional_cure",
-         "pred_day": 7,
-         "min_delay": 0,
-         "lower_bound": 7
-        },
-        {
          "event": "electors_meet",
          "deadline_day": 42,
          "pred": "governor_certificate",
@@ -5344,8 +5293,8 @@
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 5,
-        "provisional_verification": 5,
+        "provisional_cure": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -5485,7 +5434,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 7,
-        "provisional_verification": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -5565,24 +5514,15 @@
          "path_verified": true
         }
        ],
-       "conflicts": [
-        {
-         "event": "provisional_verification",
-         "deadline_day": 6,
-         "pred": "provisional_cure",
-         "pred_day": 7,
-         "min_delay": 0,
-         "lower_bound": 7
-        }
-       ]
+       "conflicts": []
       },
       "L-MIN": {
        "t": {
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 6,
-        "provisional_verification": 6,
+        "provisional_cure": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -5670,7 +5610,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 7,
-        "provisional_verification": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -5793,14 +5733,6 @@
        ],
        "conflicts": [
         {
-         "event": "provisional_verification",
-         "deadline_day": 6,
-         "pred": "provisional_cure",
-         "pred_day": 7,
-         "min_delay": 0,
-         "lower_bound": 7
-        },
-        {
          "event": "electors_meet",
          "deadline_day": 42,
          "pred": "governor_certificate",
@@ -5837,8 +5769,8 @@
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 6,
-        "provisional_verification": 6,
+        "provisional_cure": 7,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -5992,7 +5924,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -6058,24 +5990,15 @@
          "path_verified": true
         }
        ],
-       "conflicts": [
-        {
-         "event": "provisional_verification",
-         "deadline_day": 5,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        }
-       ]
+       "conflicts": []
       },
       "L-MIN": {
        "t": {
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 5,
-        "provisional_verification": 5,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -6149,7 +6072,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -6258,14 +6181,6 @@
        ],
        "conflicts": [
         {
-         "event": "provisional_verification",
-         "deadline_day": 5,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        },
-        {
          "event": "electors_meet",
          "deadline_day": 42,
          "pred": "governor_certificate",
@@ -6302,8 +6217,8 @@
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 5,
-        "provisional_verification": 5,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -6441,7 +6356,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -6521,24 +6436,15 @@
          "path_verified": true
         }
        ],
-       "conflicts": [
-        {
-         "event": "provisional_verification",
-         "deadline_day": 6,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        }
-       ]
+       "conflicts": []
       },
       "L-MIN": {
        "t": {
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 6,
-        "provisional_verification": 6,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": 17,
@@ -6626,7 +6532,7 @@
         "mail_receipt": 0,
         "uocava_receipt": 0,
         "provisional_cure": 8,
-        "provisional_verification": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,
@@ -6749,14 +6655,6 @@
        ],
        "conflicts": [
         {
-         "event": "provisional_verification",
-         "deadline_day": 6,
-         "pred": "provisional_cure",
-         "pred_day": 8,
-         "min_delay": 0,
-         "lower_bound": 8
-        },
-        {
          "event": "electors_meet",
          "deadline_day": 42,
          "pred": "governor_certificate",
@@ -6793,8 +6691,8 @@
         "E": 0,
         "mail_receipt": 0,
         "uocava_receipt": 0,
-        "provisional_cure": 6,
-        "provisional_verification": 6,
+        "provisional_cure": 8,
+        "provisional_verification": 10,
         "county_canvass": 16,
         "recount_auto_certify": 17,
         "recount_auto": null,

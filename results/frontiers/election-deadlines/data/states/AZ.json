@@ -114,25 +114,23 @@
     },
     {
       "id": "provisional_verification",
-      "label": "County verifies provisional ballots (signature roster comparison)",
+      "label": "County recorder verifies provisional ballots for proper registration",
       "kind": "admin",
-      "after": [
-        "provisional_cure"
-      ],
+      "after": [],
       "deadline": {
         "type": "offset",
         "anchor": "E",
-        "n": 5,
+        "n": 10,
         "unit": "calendar",
         "semantics": "within_after"
       },
       "presidential_specific": false,
       "conditional": "",
-      "citation": "A.R.S. § 16-584(D)",
+      "citation": "A.R.S. § 16-584(E)",
       "url": "https://www.azleg.gov/ars/16/00584.htm",
-      "quote": "Within five calendar days after a primary, general or special election that includes an election for a federal office and within three business days after any other election or not later than the time at which challenged early voting ballots are resolved, the signature shall be compared to the precinct signature roster",
+      "quote": "The ballot shall be verified for proper registration of the elector by the county recorder before being counted. The verification shall be made by the county recorder within ten calendar days after a general election that includes an election for a federal office and within five business days following any other election.",
       "verified": true,
-      "notes": "Alternative 'or not later than the time at which challenged early voting ballots are resolved' makes the effective limit ambiguous; see conflicts. [Dependency on provisional_cure added by the project lead to encode the conflict recorded in \"conflicts\" (16-584(D) vs 16-550(A)); it applies to conditional-provisional ballots whose voters supply ID.]"
+      "notes": "v2 correction: v1 cited 16-584(D) (five calendar days), but 16-584(D) governs only voters who moved within the county (16-584(C)), whose signature is compared with the roster of the former precinct; general provisional verification is 16-584(E), unchanged by Laws 2024, Ch. 1 (ten calendar days). No dependency on provisional_cure: conditional provisional ballots are a separate category from 16-584 provisional ballots ('a provisional ballot as prescribed by section 16-584 or a conditional provisional ballot as provided for in the secretary of state's instruction and procedures manual', 16-579(A)(2)); their ID deadline is 16-550(A) and no statute places their verification under 16-584(E). Even if it did, E+10 is never before the fifth business day."
     },
     {
       "id": "county_canvass",
@@ -419,18 +417,7 @@
       ]
     },
     {
-      "description": "Provisional ballot verification must occur 'within five calendar days' after a federal election, but conditional-provisional voters may supply ID through 'the fifth business day' (E+8 in 2028 because Veterans Day is observed Fri Nov 10), i.e. verification deadline can precede the cure deadline it depends on.",
-      "citations": [
-        "A.R.S. § 16-584(D)",
-        "A.R.S. § 16-550(A)"
-      ],
-      "quotes": [
-        "Within five calendar days after a primary, general or special election that includes an election for a federal office ... the signature shall be compared to the precinct signature roster",
-        "the voter shall provide proof of identification to the county recorder or other officer in charge of elections not later than the fifth business day after a primary, general or special election that includes a federal office"
-      ]
-    },
-    {
-      "description": "Session-law sunset: the 2024 fix shortening signature cure to the 'fifth calendar day' covers only 2024-2026 elections; for 2028+ the codified 'fifth business day' revives, while 16-584(D) provisional verification stays at five calendar days (see above).",
+      "description": "Session-law sunset: the 2024 fix shortening signature cure to the 'fifth calendar day' covers only 2024-2026 elections; for 2028+ the codified 'fifth business day' revives (E+7 or E+8). This creates no conflict with provisional-ballot verification, which 16-584(E) sets at ten calendar days (E+10).",
       "citations": [
         "Laws 2024, Ch. 1 (HB 2785), Sec. 22",
         "A.R.S. § 16-550(A)"
@@ -444,7 +431,7 @@
     {
       "act": "Laws 2024, Ch. 1 (HB 2785, mirror of SB 1733), emergency, approved 2024-02-09",
       "year": 2024,
-      "summary": "County general canvass 'not later than the third Thursday'; SOS 'not later than the third Monday'; no postponement of county canvass; SOS certifies recount facts within 24 h of last county canvass; recount hand count may start before machine recount ends; L&A test within 2 days of recount order; provisional verification 5 calendar days; 2024-2026-only 5-calendar-day signature cure.",
+      "summary": "County general canvass 'not later than the third Thursday'; SOS 'not later than the third Monday'; no postponement of county canvass; SOS certifies recount facts within 24 h of last county canvass; recount hand count may start before machine recount ends; L&A test within 2 days of recount order; moved-voter provisional signature comparison (16-584(D)) cut to 5 calendar days (general provisional verification, 16-584(E), unchanged at 10 calendar days); 2024-2026-only 5-calendar-day signature cure.",
       "citation": "https://www.azleg.gov/legtext/56leg/2R/laws/0001.pdf"
     },
     {

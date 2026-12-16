@@ -1,6 +1,6 @@
 | State | Cov. | Certificate level 2028/32/36 | Litigation level 2028/32/36 | Latest cert. path (G-MIN / L-MIN) | Latest step, courts instant (G-MIN) | Overrun steps (L-MIN, 2028) | Conflicts | Steps without statutory limit |
 |---|---|---|---|---|---|---|---|---|
-| AZ | full | C/C/C | I/I/I | E+20 / E+20 | E+45 | contest_appeal_decision, contest_appeal_file, contest_decision | 1 | recount_auto(court), contest_answer(party), contest_appeal_file(party), governor_certificate(admin) |
+| AZ | full | C/C/C | I/I/I | E+20 / E+20 | E+45 | contest_appeal_decision, contest_appeal_file, contest_decision | 0 | recount_auto(court), contest_answer(party), contest_appeal_file(party), governor_certificate(admin) |
 | CA | full | I?/I?/I? | K/K/K | E+36 / E+36 | E+267 | recount_complete, recount_start | 2 | recount_complete(admin) |
 | FL | full | C/C/C | I?/I?/I? | E+14 / E+14 | E+54 | contest_appeal_decision, contest_appeal_file | 0 | recount_manual(admin) |
 | GA | full | C/C/C | I/I/I | E+18 / E+18 | E+61 | contest_appeal_decision, contest_appeal_file, contest_decision, contest_hearing | 0 | recount_complete(admin) |

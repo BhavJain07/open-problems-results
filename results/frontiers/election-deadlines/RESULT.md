@@ -49,7 +49,7 @@ Deadlines that exist only in federal law (no state statute dates the governor's 
 Verification:
 - Python with exact `datetime` arithmetic and each state's holidays, plus the observed-day rules.
 - An independent Z3 encoding of the same constraint system. It agrees for all 51 jurisdictions, every year and scenario (0 mismatches).
-- Lean 4: 418 theorems (10 calendar theorems; 408 in 27 state files covering the 16 full states and the 11 sweep jurisdictions with findings), all checked with `decide` or `omega`.
+- Lean 4: 415 theorems (10 calendar theorems; 405 in 27 state files covering the 16 full states and the 11 sweep jurisdictions with findings), all checked with `decide` or `omega`.
   - The calendar theorems hold for all years.
   - For each state and year, Lean's evaluator reproduces the solver's G values.
   - Each **I** finding comes with an explicit schedule that satisfies *every* statutory constraint and has the step after the federal date.
@@ -71,7 +71,7 @@ Each cell gives the certificate level / litigation level, in the same order for 
 | **NY** | K K K | I I I | **Infeasible (litigation); conflict (certificate)** | The state board meets by E+34 and may adjourn up to 5 days (E+39), but 12-102 requires the lists, which include the board's determination, by E+36. A canvass challenge under 16-106 can be filed until E+66. The cure deadline for a UOCAVA ballot received at E+13 (E+27) falls after the county statements are due (E+25). |
 | **NC** | I I I | A A A | **Infeasible (certificate)** | With the 10-day adjournment the state canvass ends E+31, and the State Board certificate issues 6 days later, at **E+37 (Thu Dec 14, 2028)**. The governor acts only on receipt, and state law requires receipt only "before the Electoral College meeting" (E+41). Votes may also be recast for 14 days after the canvass (E+45), which conflicts with the E+37 certificate. |
 | **TX** | I I I | K K K | **Infeasible (recount)** | State canvass by E+33 (always a Sunday). Recount petition by the 3rd business day (E+36), approval E+40, recount held at least 7 days later, **E+47 at the earliest — after the electors meet**. No completion deadline, and a pending recount holds up the electors' certificates of election. The contest petition window runs to E+43, but the Governor must decide by E+35 (conflict). |
-| **AZ** | C C C | I I I | **Infeasible (contest)** | Contest filed by E+25, hearing by E+40 (10 days plus a 5-day continuance), judgment within 5 days after submission: **E+45 (Fri Dec 22, 2028)**, after the electors meet. The automatic recount has no completion deadline. Provisional verification is due within 5 calendar days (16-584(D)), but ID may be supplied through the 5th business day (16-550(A)): E+8 in 2028/2036 because of Veterans Day, E+7 in 2032. |
+| **AZ** | C C C | I I I | **Infeasible (contest)** | Contest filed by E+25, hearing by E+40 (10 days plus a 5-day continuance), judgment within 5 days after submission: **E+45 (Fri Dec 22, 2028)**, after the electors meet. The automatic recount has no completion deadline. |
 | **GA** | C C C | I I I | **Infeasible (contest)** | The governor certifies by E+18, one of the earliest dates. The recount request comes after certification, with no completion deadline. Contest within 5 days of (re)certification; return day at least 5 days after service; hearing fixed within 20 days of the return day, so **E+51**. Appeal within 10 days (E+61). |
 | **IL** | C C C | I I I | **Infeasible (contest)** | Board canvass E+31, Governor E+36: zero slack. Elector contests fall under the general article, filed within 30 days of the declaration (**E+61**), hearing at least 10 days after service. |
 | **MN** | C C C | I I I* | **Infeasible (contest)*** | *Only if ch. 209 applies to electors; its text omits them. Contest notice by E+23, trial within 20 days (**E+43**), appeal 10 days. In 2028 the E+16 canvass day is Thanksgiving; with the holiday rule the board meets E+20. |
@@ -86,7 +86,6 @@ Each cell gives the certificate level / litigation level, in the same order for 
 5. **VA:** recount completion (E+36, 24.2-801.1(E)) precedes the latest preliminary hearing (E+37; E+44 in 2032). Contest completion (E+36, 24.2-805) precedes the latest answer (E+40; E+47 in 2032).
 6. **CA:** final judgment in elector contests (E+36, §16003) precedes the statutory hearing schedule (§§16401(c), 16500, 16600). Mirror text.
 7. **MI:** expedited state canvass (E+13, 168.842(3)) precedes the default county deadline (E+14, 168.822(1)) unless the Secretary orders the optional 10th-day county deadline.
-8. **AZ:** provisional verification (5 calendar days) precedes the ID-cure deadline (5th business day).
 
 ### Stale federal references (pre-ECRA text still in force)
 - **OH** R.C. 3515.041: "As required by 3 U.S.C. 5".
@@ -163,5 +162,8 @@ We found no prior state-by-state **worst-case chain** computation, no exact per-
 - Data: `data/states/*.json`; sources: `sources/<STATE>/`; literature: `sources/lit/`.
 - Code: `src/edcal.py` (calendar), `src/solve.py` (solver), `src/z3check.py`, `src/check_quotes.py`, `src/export_lean.py`, `src/report.py`, `src/run_all.sh`.
 - Outputs: `out/results.json`, `out/summary.md`, `out/findings.md`, `out/year_effects.md`.
-- Lean: `lean/Formal/ElectionDeadlines/{Calendar,Model,St*}.lean`.
+- Lean: `/Users/bhavjain/sci-fi/formal/Formal/ElectionDeadlines/{Calendar,Model,St*}.lean`.
 - Paper: `paper/main.tex` and `paper/main.pdf`.
+
+## Version notes
+- v2 (2026-12-16): removed an Arizona provisional-ballot item that misread A.R.S. 16-584(D); corrected statute list for the Arizona contest timeline.

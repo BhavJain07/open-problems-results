@@ -5,11 +5,8 @@
 
 ## AZ (full)
 - 2028: contest_decision (A.R.S. § 16-676(B)) can lawfully fall on 2028-12-22 = E+45, after the relief deadline (E+41); chain: contest_decision <- contest_hearing <- contest_file <- state_canvass
-- 2028: CONFLICT provisional_verification (A.R.S. § 16-584(D)) deadline E+5 precedes provisional_cure (A.R.S. § 16-550(A)) at E+8
 - 2032: contest_decision (A.R.S. § 16-676(B)) can lawfully fall on 2032-12-17 = E+45, after the relief deadline (E+41); chain: contest_decision <- contest_hearing <- contest_file <- state_canvass
-- 2032: CONFLICT provisional_verification (A.R.S. § 16-584(D)) deadline E+5 precedes provisional_cure (A.R.S. § 16-550(A)) at E+7
 - 2036: contest_decision (A.R.S. § 16-676(B)) can lawfully fall on 2036-12-19 = E+45, after the relief deadline (E+41); chain: contest_decision <- contest_hearing <- contest_file <- state_canvass
-- 2036: CONFLICT provisional_verification (A.R.S. § 16-584(D)) deadline E+5 precedes provisional_cure (A.R.S. § 16-550(A)) at E+8
 
 ## CA (full)
 - 2028: recount_start (Cal. Elec. Code 15626(a), (c)) can lawfully fall on 2028-12-21 = E+44, after the certificate deadline (E+36) [rests on unverified text]; chain: recount_start <- recount_request
