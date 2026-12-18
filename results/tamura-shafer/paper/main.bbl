@@ -34,6 +34,11 @@ Andreas Distler and James~D. Mitchell, \emph{The number of nilpotent semigroups
 \bysame, \emph{Smallsemi -- a library of small semigroups}, GAP package,
   version 0.7.4, \url{https://github.com/gap-packages/smallsemi}, 2024.
 
+\bibitem{DFM26}
+Igor Dolinka, D.~G. FitzGerald, and James~D. Mitchell, \emph{Semirigidity and
+  the enumeration of nilpotent semigroups of index three}, Semigroup Forum
+  \textbf{112} (2026), 24--47, \doi{10.1007/s00233-025-10608-0}.
+
 \bibitem{GZ14}
 Aiping Gan and Xianzhong Zhao, \emph{Global determinism of {C}lifford
   semigroups}, J. Aust. Math. Soc. \textbf{97} (2014), 63--77.
@@ -64,9 +69,14 @@ Lingxi Li and Salvatore Tringali, \emph{On global isomorphisms and a closure
 Lingxi Li, Salvatore Tringali, and Chen Wang, \emph{On cancellativity and power
   semigroups}, arXiv:2611.40845, 2026.
 
+\bibitem{LTW26ce}
+\bysame, \emph{On the isomorphism problem for finite power semigroups},
+  Preprint, hexagon:2612.03696v1, \url{https://hexagonmath.org/2612.03696v1},
+  2026.
+
 \bibitem{LT26inv}
-Shuolin Liu and Salvatore Tringali, \emph{Kobayashi's problem for power
-  semigroups of inverse semigroups}, arXiv:2610.29525, 2026.
+Shuolin Liu and Salvatore Tringali, \emph{On inverse semigroups and their power
+  semigroups}, arXiv:2610.29525v2, 2026.
 
 \bibitem{LT26grp}
 \bysame, \emph{Power semigroups and two rigidity theorems for groups},
@@ -99,8 +109,9 @@ Takayuki Tamura, \emph{Isomorphism problem of power semigroups of completely
 
 \bibitem{Tam87}
 \bysame, \emph{On the recent results in the study of power semigroups},
-  Semigroups and Their Applications (Chico, 1986), Reidel, Dordrecht, 1987,
-  pp.~191--200.
+  Semigroups and Their Applications (Chico, California, 1986) (Simon~M.
+  Goberstein and Peter~M. Higgins, eds.), D. Reidel, Dordrecht, 1987,
+  pp.~191--200, \doi{10.1007/978-94-009-3839-7_22}.
 
 \bibitem{TS67}
 Takayuki Tamura and J.~Shafer, \emph{Power semigroups}, Math. Japon.
@@ -108,10 +119,14 @@ Takayuki Tamura and J.~Shafer, \emph{Power semigroups}, Math. Japon.
 
 \bibitem{Tri24}
 Salvatore Tringali, \emph{On the isomorphism problem for power semigroups},
-  arXiv:2402.11475, 2024.
+  Recent Progress in Ring and Factorization Theory (Graz, 2023) (Matej
+  Bre{\v{s}}ar, Alfred Geroldinger, Bruce Olberding, and Daniel Smertnig,
+  eds.), Springer Proc. Math. Stat., vol. 477, Springer, Cham, 2025,
+  pp.~429--437, \doi{10.1007/978-3-031-75326-8_20}.
 
 \bibitem{YZ25}
 Baomin Yu and Xianzhong Zhao, \emph{Global determinism of completely regular
-  semigroups}, arXiv:2502.05746, 2025.
+  semigroups}, Comm. Algebra (2026), published online 8 May 2026,
+  \doi{10.1080/00927872.2026.2659846}.
 
 \end{thebibliography}

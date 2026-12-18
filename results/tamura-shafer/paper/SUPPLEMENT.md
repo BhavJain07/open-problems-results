@@ -44,3 +44,9 @@ Versions 1 (doi:10.5281/zenodo.24787885) and 2 (doi:10.5281/zenodo.24801639) cov
 Changes in the arXiv version (December 2026) relative to Zenodo version 3, following an outside reader's comments; no mathematical content changed:
 
 - run histories, timings, file names of review reports and this change list were moved here from the paper; the data-availability statement now points to the repository snapshot that contains the order-8 computation.
+
+Changes in the version of 18 December 2026; no mathematical content changed:
+
+- Abstract and introduction: the finite problem has been answered in the negative by Li, Tringali and Wang (preprint hexagon:2612.03696v1), with two 3-nilpotent semigroups of order 93. The main theorem is now stated as: every semigroup of order at most 8 is globally determined, so a smallest counterexample has order between 9 and 93.
+- Kleitman–Rothschild–Spencer (1976): the paper now says that their argument has a gap and is regarded as incomplete (Dolinka–FitzGerald–Mitchell, Semigroup Forum 112 (2026)). It was cited only as motivation; no part of the proof uses it.
+- References updated: Tringali (Springer Proc. Math. Stat. 477, 2025) and Yu–Zhao (Comm. Algebra, 2026) are now cited in their published form; the Tamura (1987) entry now has the editors and DOI; Liu–Tringali (arXiv:2610.29525) has its new title.

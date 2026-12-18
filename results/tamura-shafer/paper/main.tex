@@ -32,14 +32,14 @@
 \author{Bhav Jain}
 \address{Boca Raton, Florida, USA}
 \email{bhavjain7@gmail.com}
-\date{December 6, 2026}
+\date{December 18, 2026}
 \subjclass[2020]{Primary 20M10; Secondary 20M14, 68V05}
 \keywords{power semigroup, global semigroup, globally determined, Tamura--Shafer problem, small semigroups, nilpotent semigroups, computer-assisted proof, graph isomorphism}
 
 \begin{document}
 
 \begin{abstract}
-For a semigroup $S$, the power semigroup $\Pow(S)$ is the set of nonempty subsets of $S$ under the setwise product. The Tamura--Shafer problem asks whether $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for finite semigroups $S$ and $T$. It goes back to the 1960s and is still open. We prove that the answer is yes whenever $|S|\le 8$.
+For a semigroup $S$, the power semigroup $\Pow(S)$ is the set of nonempty subsets of $S$ under the setwise product. The Tamura--Shafer problem asks whether $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for finite semigroups $S$ and $T$. It goes back to the 1960s. Li, Tringali and Wang have recently answered it in the negative, with two non-isomorphic $3$-nilpotent semigroups of order $93$ whose power semigroups are isomorphic. We prove that every semigroup of order at most $8$ is determined by its power semigroup: if $|S|\le 8$ and $\Pow(S)\cong\Pow(T)$, then $S\cong T$. Hence a smallest counterexample has order between $9$ and $93$.
 
 For $|S|\le 7$, and for the $22{,}507{,}624$ non-$3$-nilpotent semigroups of order $8$, the proof is an exhaustive comparison of power semigroups. Each comparison was carried out by two separately written programs. The $3$-nilpotent semigroups, $99.4\%$ of all semigroups of order $8$, need new theory. We prove, at every order, that isomorphisms of power semigroups preserve the colours that avoid the zero. From this we derive a localisation theorem and a support-twin theorem: a $3$-nilpotent semigroup in which non-annihilators with the same zero pattern have the same row and column is determined by its power semigroup. This covers $94.6\%$ of the $3$-nilpotent semigroups of order $8$. For the rest we prove two certificates that can be checked semigroup by semigroup. An orderly generator, validated against the exact formula of Distler and Mitchell, produces the remaining $99{,}210{,}645$ classes up to isomorphism and anti-isomorphism. Two separately written certifiers agree on every stratum. The $19$ residual cases are settled by an exact invariant or by commutativity. We also show that singletons are not intrinsic in power semigroups.
 \end{abstract}
@@ -50,7 +50,7 @@ For $|S|\le 7$, and for the $22{,}507{,}624$ non-$3$-nilpotent semigroups of ord
 
 Let $S$ be a semigroup. Its \emph{power semigroup} (or \emph{global semigroup}) $\Pow(S)$ is the set of all nonempty subsets of $S$ with the product $XY=\{xy: x\in X,\ y\in Y\}$. An isomorphism $S\to T$ induces an isomorphism $\Pow(S)\to\Pow(T)$. A class $\mathcal C$ of semigroups is \emph{globally determined} if $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for all $S,T\in\mathcal C$. We call a single semigroup $S$ \emph{globally determined} if $\Pow(S)\cong\Pow(T)$ implies $S\cong T$ for every semigroup $T$.
 
-Tamura and Shafer~\cite{TS67} asked whether the class of all semigroups is globally determined.  Mogiljanskaja~\cite{Mog73} showed that it is not. For finite semigroups the question remains open; it is Problem~5.1 of the Lyapin notebook~\cite{Lyapin}. Tamura announced a positive answer for finite semigroups~\cite{Tam87}, but no proof appeared. The question is recorded as open in~\cite{HN09} and in the recent papers~\cite{Tri24,LT26inv,DL26}.
+Tamura and Shafer~\cite{TS67} asked whether the class of all semigroups is globally determined.  Mogiljanskaja~\cite{Mog73} showed that it is not. For finite semigroups the question stayed open for a long time; it is Problem~5.1 of the Lyapin notebook~\cite{Lyapin}. Tamura announced a positive answer for finite semigroups~\cite{Tam87}, but no proof appeared. The question is recorded as open in~\cite{HN09} and in the papers~\cite{Tri24,LT26inv,DL26}. Li, Tringali and Wang~\cite{LTW26ce} have now answered it in the negative. From an action of the Klein four group on a $6$-element set they build two non-isomorphic $3$-nilpotent semigroups $S_\alpha$ and $S_\beta$, each of order $6+6+4+4+3\cdot24+1=93$, with $\Pow(S_\alpha)\cong\Pow(S_\beta)$.
 
 Many classes of finite semigroups are known to be globally determined:
 \begin{itemize}
@@ -64,11 +64,15 @@ Many classes of finite semigroups are known to be globally determined:
 \end{itemize}
 See also~\cite{Tri24,LT25,LT26grp,LTW26} for the cancellative and infinite settings.
 
-Almost all labelled finite semigroups, however, are $3$-nilpotent~\cite{KRS76}, i.e.\ satisfy $xyw=z$ for a fixed zero $z$ and all $x,y,w$; the same is expected up to isomorphism (see~\cite{Dis10}). Already at order $8$ they are $99.4\%$ of all semigroups up to isomorphism. None of the classes above contains a non-trivial $3$-nilpotent semigroup. Our main result is the following.
+Kleitman, Rothschild and Spencer~\cite{KRS76} argued that almost all labelled finite semigroups are $3$-nilpotent, i.e.\ satisfy $xyw=z$ for a fixed zero $z$ and all $x,y,w$. Their argument has a gap and is now regarded as incomplete, so the statement remains a conjecture, although a well-supported one~\cite{DFM26}. We cite it only as motivation; nothing in this paper depends on it. What we do use is an exact count: at order $8$ the $3$-nilpotent semigroups are $99.4\%$ of all semigroups up to isomorphism. None of the classes above contains a non-trivial $3$-nilpotent semigroup. Our main result is the following.
 
 \begin{theorem}\label{thm:main8}
 Let $S$ and $T$ be semigroups with $|S|\le 8$. If $\Pow(S)\cong\Pow(T)$, then $S\cong T$.
 \end{theorem}
+
+In other words, every semigroup of order at most $8$ is globally determined. Since $\Pow(S)\cong\Pow(T)$ forces $|S|=|T|$ (Lemma~\ref{lem:basic}(1)), Theorem~\ref{thm:main8} and the example of~\cite{LTW26ce} together show that the smallest order of a counterexample to the Tamura--Shafer problem lies between $9$ and $93$.
+
+The counterexample of~\cite{LTW26ce} is $3$-nilpotent, and the $3$-nilpotent semigroups were also the hard case here. At order $8$ they needed the new theory of Sections~\ref{sec:nil3} and~\ref{sec:local} and per-semigroup certificates (Section~\ref{sec:nil8}), while all other semigroups of order at most $8$ were settled by direct comparison of power semigroups. The example of~\cite{LTW26ce} is consistent with our general results: in $S_\alpha$, in the notation of~\cite{LTW26ce}, the elements $a_x$ and $b_x$ ($x\in\{1,\dots,6\}$) all have the same zero pattern (each row is non-zero exactly at the elements $p_g,q_g$, and each column is zero), but they do not have the same row, so the hypothesis of the support-twin theorem (Theorem~\ref{thm:twin-intro}) fails.
 
 The proof has several parts. The first is an exhaustive pairwise computation, which we carry out twice with separately written programs (Sections~\ref{sec:reduction}--\ref{sec:results}). All programs in this paper, including the second implementations and the reviews used as checks, were written with AI assistance (see Section~\ref{sec:trust}). Throughout, ``separately written'' and ``independent'' mean separate code written in separate sessions, without shared logic; they do not mean written by different people.
 
